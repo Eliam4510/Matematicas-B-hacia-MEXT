@@ -1,0 +1,10 @@
+{
+  "codigo": "ALG.VIETA3",
+  "tipo": "herramienta",
+  "nombre": "Intersección de una cúbica y una recta",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

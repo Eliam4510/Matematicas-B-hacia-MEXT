@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "49",
+  "20"
+ ],
+ "notas": "(sqrt3+sqrt2)^3=9sqrt3+11sqrt2; multiplicar por (sqrt3+sqrt2)/(3-2): 49+20sqrt6. Comprobado con sympy."
+}

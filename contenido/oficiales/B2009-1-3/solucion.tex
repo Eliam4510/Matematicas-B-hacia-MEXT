@@ -1,0 +1,72 @@
+% =====================================================================
+%  Cara B · MEXT 2009 · Sección 1 · Pregunta 3 (B2009-1-3)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Las desigualdades con letras las cubre
+%  verificar.py con comprobaciones explícitas (conjuntos solución de SymPy).
+% =====================================================================
+\FiguraLateral[La parábola $y = x^2$ queda sobre $y = -x$ fuera de $[-1, 0]$ y bajo $y = 2x + 1$ entre $1 - \sqrt{2}$ y $1 + \sqrt{2}$. La solución (azul) es el tramo donde se dan las dos cosas.]{solucion}
+\begin{Estrategia}
+Se pide resolver $-x < x^2 < 2x + 1$, es decir, $x^2 + x > 0$ y $x^2 - 2x - 1 < 0$ a la vez (\VerHerramienta{CUA.DESIG}). MEXT evalúa ordenar $1 - \sqrt{2}$ respecto de $-1$ y de $0$, y no dividir entre $x$. Cada una se lee por el signo de $a$ y sus raíces; \idea{la solución es la intersección}, que dos valores de prueba comprueban, uno a cada lado del extremo dudoso.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{Las dos a la vez: (i) $-x < x^2$ y (ii) $x^2 < 2x + 1$}{definición de $g < h < k$}
+\F{\Ini[(i)]{-x}{< x^2 \iff x^2 + x > 0 \iff x(x + 1) > 0}}{todo a un lado; sacar $x$}
+\F{Raíces $-1$ y $0$, con $a = 1 > 0$: $x < -1$ o $x > 0$}{fuera de ellas, signo de $a$}
+\F{\Ini[(ii)]{x^2}{< 2x + 1 \iff x^2 - 2x - 1 < 0}}{pasar todo a un lado}
+\F{$\frac{D}{4} = (-1)^2 - 1 \cdot (-1) = 2$; raíces $x = 1 \pm \sqrt{2}$}{fórmula de las raíces con $D/4$}
+\F{Con $a = 1 > 0$: $1 - \sqrt{2} < x < 1 + \sqrt{2}$}{entre ellas, signo opuesto}
+\F{Para $x < -1$: $1 - \sqrt{2} > -1$, porque $\sqrt{2} < 2$; ningún $x < -1$ cumple (ii)}{$2 < 4$}
+\F{Para $x > 0$: $1 - \sqrt{2} < 0$, porque $\sqrt{2} > 1$; queda $0 < x < 1 + \sqrt{2}$}{$1 < 2$; el extremo izquierdo lo pone (i)}
+\F{Comprobación: $x = 1$ cumple ($-1 < 1 < 3$); $x = -\frac{1}{4}$ cumple (ii), pero no (i), pues $-x = \frac{1}{4} > x^2 = \frac{1}{16}$}{un valor dentro y otro justo a la izquierda de $0$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{0}\Valor{2}{$1 + \sqrt{2}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Si el último miembro es $2x + k$, la desigualdad (i) no cambia ($x < -1$ o $x > 0$) y solo se mueve la (ii):
+\begin{Cuenta}
+\F{(ii): $x^2 - 2x - k < 0$, con $\frac{D}{4} = 1 + k$; tiene solución si y solo si $k > -1$}{si $D \le 0$, nunca es negativa}
+\F{Para $k > -1$: $1 - \sqrt{1 + k} < x < 1 + \sqrt{1 + k}$}{entre las raíces}
+\F{Si $k \le 3$: $1 - \sqrt{1 + k} \ge -1$; la rama $x < -1$ no aporta}{$\sqrt{1 + k} \le 2 \iff k \le 3$}
+\F{Si $k > 3$: $1 - \sqrt{1 + k} < -1$; esa rama da $1 - \sqrt{1 + k} < x < -1$}{ahora sí corta a (ii)}
+\end{Cuenta}
+Si $-1 < k \le 0$, la raíz izquierda es $\ge 0$, todo (ii) cae en $x > 0$ y la solución es (ii) entera; si $0 < k \le 3$, esa raíz es negativa y queda $0 < x < 1 + \sqrt{1 + k}$ ($k = 1$ es el problema).
+
+\Apartado{La matemática detrás}Cada desigualdad compara la parábola con una recta (figura), y las abscisas de los cortes dividen el eje en tramos donde la comparación no cambia de sentido: la solución es el tramo común. Hay que ordenar esas abscisas, $-1 < 1 - \sqrt{2} < 0 < 1 + \sqrt{2}$, sin calculadora, acotando el radical entre enteros:
+\begin{Cuenta}
+\F{$1 < \sqrt{2} < 2$}{$1 < 2 < 4$; la raíz cuadrada es creciente}
+\F{$-1 < 1 - \sqrt{2} < 0$}{restar de $1$ los tres miembros}
+\end{Cuenta}
+El esquema ya apareció con un valor absoluto abierto en doble desigualdad (\VerProblema{B2006-1-1}) y vuelve con un logaritmo y su dominio (\VerProblema{B2014-1-4}), un parámetro (\VerProblema{B2013-3}) y un discriminante (\VerProblema{B2015-1-1}).
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1.5 min · si se ve que $x + 1 > 0$ en el intervalo de (ii)}
+\begin{Cuenta}
+\F{(ii) da $1 - \sqrt{2} < x < 1 + \sqrt{2}$, con $1 - \sqrt{2} > -1$}{$\sqrt{2} < 2$}
+\F{Ahí $x + 1 > 0$: (i) equivale a $x > 0$, y queda $0 < x < 1 + \sqrt{2}$}{dividir entre un positivo}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2–3 min · separar, completar el cuadrado en cada una, intersecar}
+\begin{Cuenta}
+\F{(i) $x^2 + x > 0 \iff \left\lvert x + \frac{1}{2} \right\rvert > \frac{1}{2} \iff x < -1 \text{ o } x > 0$}{$\left(x + \frac{1}{2}\right)^2 > \frac{1}{4}$; $\lvert A \rvert > B$: dos ramas}
+\F{(ii) $x^2 - 2x - 1 < 0 \iff \lvert x - 1 \rvert < \sqrt{2}$\newline $\iff 1 - \sqrt{2} < x < 1 + \sqrt{2}$}{$(x - 1)^2 < 2$; $\lvert A \rvert < B \iff -B < A < B$}
+\F{Intersección: $0 < x < 1 + \sqrt{2}$}{$-1 < 1 - \sqrt{2} < 0$}
+\end{Cuenta}
+Vale siempre y evita la fórmula de raíces (\VerHerramienta{ALG.VABS}); el directo solo ahorra las ramas de (i), cuando se ve que $x + 1 > 0$ en (ii).
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Dividir $x^2 > -x$ entre $x$ da $x > -1$; con $1 - \sqrt{2} < x < 1 + \sqrt{2}$ queda $1 - \sqrt{2} < x < 1 + \sqrt{2}$.}
+\DondeError{Dividir entre $x$ conserva el sentido solo si $x > 0$; si $x < 0$ lo invierte, y $x^2 > -x$ da entonces $x < -1$. El intervalo hallado incluye $x = -\frac{1}{4}$, que no cumple $-x < x^2$.}
+\Comprobacion{Probar en la doble desigualdad original un punto entre $1 - \sqrt{2} \approx -0.41$ y 0: si falla, como $x = -\frac{1}{4}$ en la Solución, el extremo izquierdo no es $1 - \sqrt{2}$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Con $a > 0$ y raíces reales distintas $\alpha < \beta$, la cuadrática es negativa entre ellas y positiva fuera; nunca se divide entre la incógnita sin saber su signo.
+\Regla Una doble desigualdad son dos a la vez: se resuelve cada una y se interseca. Una raíz irracional se sitúa acotando el radical entre enteros: $1 < \sqrt{2} < 2$ da $-1 < 1 - \sqrt{2} < 0$.
+\end{LoQueTeLlevas}

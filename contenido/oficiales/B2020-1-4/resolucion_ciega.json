@@ -1,0 +1,9 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "-3",
+  "2",
+  "3"
+ ],
+ "notas": "R=px^2+qx+r: de f mod x^2, R=2x+3+p x^2 (R(0)=3,R'(0)=2); f(1)=2 da p=-3."
+}

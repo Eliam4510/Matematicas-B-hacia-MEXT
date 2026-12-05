@@ -1,0 +1,110 @@
+% =====================================================================
+%  Cara B · MEXT 2013 · Sección 2 (B2013-2)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Gráfica de $f(x) = 3x^2 - 4x + 1$: corta el eje $x$ en $\frac{1}{3}$ y en $1$ y queda bajo el eje entre ambos. La región rosa es la del inciso (3).]{solucion}
+\begin{Estrategia}
+La función $F$ se da de dos maneras: como integral de una $f$ desconocida con límite inferior $a$ y como polinomio en $x$ y $a$. Se piden $a$, el conjunto donde $F > 0$ y el área entre la gráfica de $f$ y el eje $x$. MEXT evalúa que cada expresión se lea con la propiedad que ofrece (\VerHerramienta{CAL.TFC}): en $x = a$ la integral se anula, de modo que \idea{$F(a) = 0$ determina $a$}, y la derivada de la integral es el integrando, de modo que $f = F'$. La condición $a \neq 0$ elige entre las dos raíces de la ecuación en $a$. Con $a$ conocido, (2) es el signo de una cúbica que se factoriza y (3), el área entre una parábola y el eje $x$ (\VerHerramienta{CAL.AREA}). Importa no confundir el signo de $F$ con el de $f$: $f$ dice cómo varía $F$, no si es positiva.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{El límite inferior $a$}
+% verif dato: F(x) = x**3 - 2*x**2 + x - a
+% verif: a = 2; f(x) = 3*x**2 - 4*x + 1
+\begin{Cuenta}
+\F{En $x = a$ el intervalo de integración tiene longitud cero:\newline
+   \M{F(a) = \int_a^a f(t)\,dt = 0}}{integral sobre un intervalo de longitud cero}
+\F{Por la segunda expresión:\newline
+   \M{F(a) = a^3 - 2a^2 + a - a = a^3 - 2a^2}}{se sustituye $x = a$}
+\F{Igualando, \M{a^3 - 2a^2 = 0 \iff a^2(a - 2) = 0}}{factor común $a^2$}
+\F{Las raíces son $0$ y $2$; como $a \neq 0$, resulta \M{a = 2}}{condición del enunciado}
+\F{Derivando respecto de $x$: \M{f(x) = F'(x) = 3x^2 - 4x + 1}}{se supone $f$ continua para aplicar el teorema fundamental del cálculo, \VerHerramienta{CAL.TFC}. La constante $-a$ no influye}
+\F{Comprobación con $a = 2$:\newline
+   \Ini{\int_2^x (3t^2 - 4t + 1)\,dt}{= \left[t^3 - 2t^2 + t\right]_2^x}}{regla de Barrow}
+\F{\Sig{= x^3 - 2x^2 + x - 2}}{coincide con $F(x)$ para todo $x$, no solo en $x = 2$; la primitiva vale $2$ en $t = 2$}
+\end{Cuenta}
+
+\Parte{(2)}{El signo de $F$}
+% verif: limpiar
+% verif dato: F(x) = x**3 - 2*x**2 + x - 2
+\begin{Cuenta}
+\F{Con $a = 2$: \M{F(x) = x^3 - 2x^2 + x - 2}}{valor de (1)}
+\F{$F(2) = 8 - 8 + 2 - 2 = 0$: $x = 2$ es raíz}{por (1), $F(a)=0$ y $a=2$}
+\F{\Ini{F(x)}{= x^2(x - 2) + (x - 2)}}{agrupar: $x^3 - 2x^2 = x^2(x - 2)$ y $x - 2$}
+\F{\Sig{= (x - 2)(x^2 + 1)}}{factor común $x - 2$}
+\F{Para todo $x$ real, $x^2 + 1 \ge 1 > 0$; luego $F(x)$ tiene el signo de $x - 2$}{un factor siempre positivo no cambia el signo}
+\F{\M{F(x) > 0 \iff x - 2 > 0 \iff x > 2}}{se divide entre $x^2 + 1 > 0$}
+\F{Comprobación: $F(0) = -2 < 0$ y $F(3) = 27 - 18 + 3 - 2 = 10 > 0$}{un punto a cada lado de $x = 2$}
+\end{Cuenta}
+
+\Parte{(3)}{El área entre la gráfica de $f$ y el eje $x$}
+% verif: limpiar
+% verif dato: f(x) = 3*x**2 - 4*x + 1
+% verif dato: F(x) = x**3 - 2*x**2 + x - 2
+% verif: S = Rational(4, 27)
+\begin{Cuenta}
+\F{\M{f(x) = 3x^2 - 4x + 1 = (3x - 1)(x - 1)}}{discriminante $16 - 12 = 4$; ceros $\frac{1}{3}$ y $1$}
+\F{El coeficiente principal $3$ es positivo, luego $f < 0$ entre sus ceros; por ejemplo, $f\left(\frac{2}{3}\right) = -\frac{1}{3}$}{la parábola queda bajo el eje entre los ceros}
+\F{La región limitada por el eje $x$ y la gráfica es la comprendida entre esos dos ceros consecutivos, con el eje arriba:\newline
+   \M{S = \int_{1/3}^{1} \bigl(0 - f(x)\bigr)\,dx = -\int_{1/3}^{1} (3x^2 - 4x + 1)\,dx}}{curva de arriba menos curva de abajo (\VerHerramienta{CAL.AREA})}
+\F{\M{S = -\bigl[F(x)\bigr]_{1/3}^{1}
+       = F\left(\dfrac{1}{3}\right) - F(1)}}{regla de Barrow; se reutiliza la $F$ del enunciado, pues $F' = f$}
+\F{$F(1) = 1 - 2 + 1 - 2 = -2$}{}
+\F{$F\left(\dfrac{1}{3}\right) = \dfrac{1 - 6 + 9}{27} - 2 = -\dfrac{50}{27}$}{denominador común $27$}
+\F{\M{S = -\dfrac{50}{27} + 2 = \dfrac{4}{27}}}{el término constante $-a$ se cancela en la resta}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[Las tres casillas suman los 30 puntos del problema.]{\Valor{1}{2}\Valor{2}{$x > 2$}\Valor{3}{$\dfrac{4}{27}$}}
+
+\begin{Discusion}
+\Apartado{Generalización: de qué depende $a$}
+La Solución halló $a$ con $F(a) = 0$. Esa condición es necesaria y, además, suficiente. Sea $G(x) = x^3 - 2x^2 + x$, primitiva de $f$: entonces $\int_a^x f(t)\,dt = G(x) - G(a)$, y esa integral coincide con $F(x) = G(x) - a$ para todo $x$ si y solo si $G(a) = a$.
+% verif: limpiar
+% verif dato: G(x) = x**3 - 2*x**2 + x
+\begin{Cuenta}
+\F{$\bigl(G(x) - G(a)\bigr) - \bigl(G(x) - a\bigr) = a - G(a)$}{diferencia de las dos expresiones: no depende de $x$}
+\F{$G(a) = a \iff a^3 - 2a^2 + a = a \iff a^2(a - 2) = 0$}{misma ecuación de (1)}
+\F{Con $a = 0$: $\int_0^x f(t)\,dt = G(x) = x^3 - 2x^2 + x = F(x)$}{también cumple: sin $a \neq 0$ habría dos soluciones}
+\end{Cuenta}
+Con $a = 0$, en (2) quedaría $F(x) = x(x - 1)^2$, positiva si y solo si $x > 0$ y $x \neq 1$. En (3) la derivada $f = F'$ y el área serían las mismas, porque cambiar $a$ solo desplaza verticalmente a $F$. En general, si $F(x) = G(x) - c$ con $G$ primitiva de $f$, el límite inferior es solución de $G(a) = c$, ecuación que puede tener varias raíces; el enunciado aporta la condición que elige una.
+
+\Apartado{La matemática detrás: el signo de $F$ y el de $f$}
+Como $F' = f$, la factorización $f(x) = 3\left(x - \frac{1}{3}\right)(x - 1)$ dice cómo varía $F$: crece en $\left(-\infty, \frac{1}{3}\right]$, decrece en $\left[\frac{1}{3}, 1\right]$ y crece en $[1, \infty)$. Eso no dice si $F$ es positiva. Para saberlo se comparan con $0$ los valores de $F$ en los dos extremos locales:
+% verif: limpiar
+% verif dato: F(x) = x**3 - 2*x**2 + x - 2
+\begin{Cuenta}
+\F{$F\left(\dfrac{1}{3}\right) = \dfrac{1}{27} - \dfrac{2}{9} + \dfrac{1}{3} - 2 = \dfrac{4}{27} - 2 = -\dfrac{50}{27}$}{máximo local de $F$}
+\F{$F(1) = 1 - 2 + 1 - 2 = -2$}{mínimo local de $F$}
+\F{Ambos son negativos, y $F \le F\left(\dfrac{1}{3}\right) < 0$ en $(-\infty, 1]$}{$F$ sube hasta $\frac{1}{3}$ y baja hasta $1$}
+\F{En $[1, \infty)$, $F$ es estrictamente creciente y $F(2) = 0$: $F(x) > 0 \iff x > 2$}{una sola raíz}
+\end{Cuenta}
+Es el resultado de (2) sin factorizar. Sirve cuando $F$ no es un polinomio, como en la práctica de transferencia, donde no hay factorización posible. Es también el recuento de soluciones de $F(x) = 0$ para una cúbica de coeficiente principal positivo: si $0$ queda por encima del máximo local, hay una sola raíz (\VerHerramienta{CAL.CUBICA}). También aparecen funciones definidas por integrales con límite variable en \VerProblema{B2018-3} y \VerProblema{B2008-3}.
+
+\Apartado{Método directo y método general}
+El inciso (3) admite un camino más corto que la Solución. Una parábola $y = k(x - r)(x - s)$, con $r < s$, limita con el eje $x$ una región de área $\frac{\lvert k \rvert}{6}(s - r)^3$ (\VerProfundizar{B2019-1-3}).
+% verif: limpiar
+% verif dato: F(x) = x**3 - 2*x**2 + x - 2
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · parábola con dos ceros reales y región entre ellos}
+\begin{Cuenta}
+\F{\M{f(x) = 3\left(x - \dfrac{1}{3}\right)(x - 1)}}{coeficiente principal $3$ y ceros $\frac{1}{3}$ y $1$}
+\F{\M{S = \dfrac{\lvert 3 \rvert}{6}\left(1 - \dfrac{1}{3}\right)^3 = \dfrac{1}{2} \cdot \dfrac{8}{27} = \dfrac{4}{27}}}{fórmula de $\frac{1}{6}$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · primitiva de $f$ y regla de Barrow}
+Es el de la Solución y vale para cualquier $f$ continua entre dos ceros consecutivos. Si el intervalo incluye varios cambios de signo, se suman las áreas de los tramos. Aquí la primitiva ya viene dada. La fórmula directa exige que $f$ sea cuadrática y que la región vaya de un cero al otro; con ceros racionales, como aquí, ahorra un par de minutos, y con ceros irracionales ahorra más, porque solo interviene $s - r$. Su riesgo es usar el coeficiente principal de $F$ ($1$) y no el de $f$ ($3$), que da $\frac{1}{6} \cdot \frac{8}{27} = \frac{4}{81}$. Basta acotar la región para detectarlo: contiene el triángulo de vértices $\left(\frac{1}{3}, 0\right)$, $(1, 0)$ y $\left(\frac{2}{3}, -\frac{1}{3}\right)$, de área $\frac{3}{27}$, y cabe en el rectángulo de base $\frac{2}{3}$ y altura $\frac{1}{3}$, de área $\frac{6}{27}$; el área está entre $\frac{3}{27}$ y $\frac{6}{27}$, y $\frac{4}{81}$ queda fuera. La misma fórmula da el área entre una parábola y una recta que la corta dos veces, pues la diferencia sigue siendo cuadrática, como en \VerProblema{B2017-2}. Para una cúbica, la diferencia tiene grado tres. Entre un cero doble $r$ y un cero simple $s$ de $f(x)=k(x-r)^2(x-s)$, el área con el eje $x$ es $\frac{\lvert k\rvert}{12}\lvert s-r\rvert^4$, como en \VerProblema{B2015-3}. Con tres ceros simples se integra por tramos.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $F' = f$, el signo de $F$ es el de $f$: $f(x) = (3x - 1)(x - 1) > 0 \iff x < \frac{1}{3}$ o $x > 1$, de modo que $F(x) > 0$ en $\left(-\infty, \frac{1}{3}\right) \cup (1, \infty)$.}
+\DondeError{El signo de $f = F'$ indica dónde $F$ crece o decrece, no dónde $F$ es positiva. $F$ crece en $\left(-\infty, \frac{1}{3}\right)$, pero en ese tramo sigue por debajo de $F\left(\frac{1}{3}\right) = -\frac{50}{27}$. El signo de $F$ solo cambia en sus propios ceros, y $F(2) = 0$, mientras que $F$ cambia de sentido en los ceros de $f$ en los que $f$ cambia de signo.}
+\Comprobacion{Evaluar $F$ en un punto del conjunto hallado: $0 < \frac{1}{3}$ y, por la expresión dada, $F(0) = -a = -2 < 0$. Basta un valor para refutarlo, sin factorizar nada.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $f$ es continua en un intervalo $I$, $a \in I$ y $F(x) = \int_a^x f(t)\,dt$, entonces $F(a) = 0$ y $F' = f$ en $I$. Si además $F$ se da por una expresión $E(x)$ derivable y de derivada continua en $I$, entonces la igualdad $F = E$ exige $f = E'$. Con esa derivada fijada, la condición $E(a) = 0$ es necesaria y suficiente (porque $\int_a^x E' = E(x) - E(a)$); si $E(a) = 0$ tiene varias raíces, las condiciones del enunciado ($a \neq 0$) eligen entre ellas.
+\Regla El signo de $f=F'$ determina los tramos de monotonía de $F$. Para hallar el signo de $F$, se puede factorizar o localizar sus ceros por monotonía, comparando con $0$ los valores de $F$ en los extremos de cada tramo, incluidos los límites donde los extremos quedan fuera del dominio.
+\Regla Para una $f$ continua, el área entre su gráfica y el eje $x$, de un cero $r$ al siguiente $s$, es $\lvert F(s) - F(r) \rvert$ sea cual sea el límite inferior de $F$. Si $f$ es una parábola $k(x - r)(x - s)$, vale $\frac{\lvert k \rvert}{6}(s - r)^3$, con el $k$ de $f$ y no el de $F$.
+\end{LoQueTeLlevas}

@@ -1,0 +1,92 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2023 · Sección 1 · Pregunta 1 (B2023-1-1)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Fijar $X > 0$ y aplicar la definición de logaritmo: $X = 32^{7/10}$.}
+\Pista{Escribir la base como potencia de $2$: $32 = 2^5$.}
+\Pista{Separar el exponente $\frac{7}{2}$ en parte entera y fracción $\frac{1}{2}$.}
+\Respuesta{\Valor{1}{$8\sqrt{2}$}}
+% verif: X = 8*sqrt(2)
+\begin{Cuenta}
+\F{Dominio: $X > 0$}{argumento del logaritmo}
+\F{\M{\log_{32} X = \dfrac{7}{10} \iff X = 32^{7/10}}}{definición de logaritmo}
+\F{\Ini{X}{= \bigl(2^5\bigr)^{7/10} = 2^{5 \cdot (7/10)} = 2^{7/2}}}{$32 = 2^5$}
+\F{\Sig{= 2^3 \cdot 2^{1/2} = 8\sqrt{2}}}{$7/2 = 3 + 1/2$; $X > 0$}
+\F{Comprobación: $\log_{32}\bigl(8\sqrt{2}\bigr) = \log_{2^5}\bigl(2^{7/2}\bigr) = \dfrac{7/2}{5} = \dfrac{7}{10}$}{$\log_{b^k} b^r = r/k$}
+\end{Cuenta}
+\SiSeObtuvo{$4\sqrt{2}$}{error al separar $\frac{7}{2}$ (se tomó $2 + \frac{1}{2}$ en lugar de $3 + \frac{1}{2}$). Como $\frac{3}{5} < \frac{7}{10} < \frac{4}{5}$, debe cumplirse $32^{3/5} < X < 32^{4/5}$, es decir, $8 < X < 16$, mientras $4\sqrt{2} \approx 5.66 < 8$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{La incógnita está en la base del logaritmo: imponer $x > 0$ y $x \neq 1$.}
+\Pista{Pasar a forma exponencial: $x^{-3/2} = 27 = 3^3$.}
+\Pista{Elevar ambos miembros a $-\frac{2}{3}$ (válido porque $x > 0$) para despejar $x$.}
+\Respuesta{$x = \frac{1}{9}$.}
+% verif: x = Rational(1, 9)
+\begin{Cuenta}
+\F{Dominio de la base: $x > 0$ y $x \neq 1$}{condiciones de existencia de $\log_x$}
+\F{\M{\log_x 27 = -\dfrac{3}{2} \iff x^{-3/2} = 27 = 3^3}}{definición de logaritmo; $27 = 3^3$}
+\F{\M{x = \bigl(3^3\bigr)^{-2/3} = 3^{-2} = \dfrac{1}{9}}}{elevar a $-2/3$; $\frac{1}{9} > 0$ y $\frac{1}{9} \neq 1$}
+\F{Comprobación: $\log_{1/9} 27 = \log_{3^{-2}} 3^3 = \dfrac{3}{-2} = -\dfrac{3}{2}$}{$\log_{b^k} b^r = r/k$}
+\end{Cuenta}
+\SiSeObtuvo{$x = 9$}{se omitió el signo menos del exponente al despejar. Con $x = 9$ resulta $\log_9 27 = \frac{3}{2} \neq -\frac{3}{2}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{El cuarto término de una progresión geométrica es $a_4 = a_1 r^3$, con $r > 0$ por ser términos positivos.}
+\Pista{Usar $\log_{64} a_4 = \frac{5}{2}$ para hallar $a_4 = 64^{5/2}$ (o desarrollar $\log_{64}(64 r^3)$).}
+\Pista{Escribir $64 = 2^6$ para comparar potencias de $2$ y despejar $r$.}
+\Respuesta{$r = 8$.}
+% verif dato: a_1 = 64
+% verif: a_4 = 32768; r = 8
+\begin{Cuenta}
+\F{Como los términos son positivos y $a_1 = 64 > 0$, la razón cumple $r > 0$ y $a_4 = 64 r^3 > 0$}{progresión geométrica}
+\F{\M{\log_{64} a_4 = \dfrac{5}{2} \iff a_4 = 64^{5/2} = \bigl(2^6\bigr)^{5/2} = 2^{15}}}{definición de logaritmo; $64 = 2^6$}
+\F{\M{64 r^3 = 2^{15} \iff 2^6 r^3 = 2^{15} \iff r^3 = 2^9}}{dividir entre $2^6 = 64$}
+\F{\M{r = \bigl(2^9\bigr)^{1/3} = 2^3 = 8}}{raíz cúbica real única; $8 > 0$}
+\F{Comprobación: $a_4 = 64 \cdot 8^3 = 8^2 \cdot 8^3 = 8^5$ y $\log_{64}(8^5) = \log_{8^2}(8^5) = \dfrac{5}{2}$}{en base $8$}
+\end{Cuenta}
+\SiSeObtuvo{$r = 4\sqrt[4]{2}$}{se escribió $a_4 = a_1 r^4$ en lugar de $a_1 r^3$, obteniendo $r^4 = 2^9$ en lugar de $r^3 = 2^9$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{El argumento del logaritmo es un valor absoluto: basta que sea positivo, $|2x - 1| > 0$, es decir, $x \neq \frac{1}{2}$. El dominio no es $x > 0$.}
+\Pista{Pasar a forma exponencial, $|2x - 1| = 16^{3/8}$, y escribir $16 = 2^4$ como en el problema (\VerHerramienta{LOG.ECLOG}).}
+\Pista{Una ecuación $|A| = B$ con $B > 0$ tiene dos soluciones, $A = B$ y $A = -B$ (\VerHerramienta{ALG.VABS}). La distancia entre ellas es su diferencia.}
+\Respuesta{$x = \dfrac{1 + 2\sqrt{2}}{2}$ y $x = \dfrac{1 - 2\sqrt{2}}{2}$; la distancia entre ellas es $2\sqrt{2}$.}
+\begin{Cuenta}
+\F{Dominio: $|2x - 1| > 0 \iff x \neq \dfrac{1}{2}$}{el argumento del logaritmo debe ser positivo}
+\F{\M{\log_{16}|2x - 1| = \dfrac{3}{8} \iff |2x - 1| = 16^{3/8}}}{definición de logaritmo}
+\F{\Ini{16^{3/8}}{= \bigl(2^4\bigr)^{3/8} = 2^{3/2}}}{$16 = 2^4$; $(a^m)^n = a^{mn}$}
+\F{\SigA{= 2 \cdot 2^{1/2} = 2\sqrt{2}}}{$\frac{3}{2} = 1 + \frac{1}{2}$}
+\F{\M{|2x - 1| = 2\sqrt{2} \iff 2x - 1 = \pm 2\sqrt{2}}}{$|A| = B$ con $B > 0$: $A = B$ o $A = -B$}
+\F{\M{x = \dfrac{1 + 2\sqrt{2}}{2} \ \text{o}\ x = \dfrac{1 - 2\sqrt{2}}{2}}}{despejar $x$}
+\F{Las dos cumplen $x \neq \frac{1}{2}$; la segunda es negativa, $\frac{1 - 2\sqrt{2}}{2} \approx -0.91$, y es solución}{el dominio exige $|2x - 1| > 0$, no $x > 0$}
+\F{Distancia: \M{\dfrac{1 + 2\sqrt{2}}{2} - \dfrac{1 - 2\sqrt{2}}{2} = \dfrac{4\sqrt{2}}{2} = 2\sqrt{2}}}{diferencia de las dos soluciones}
+\F{Comprobación: con $x = \frac{1 - 2\sqrt{2}}{2}$, $|2x - 1| = |-2\sqrt{2}| = 2\sqrt{2}$ y $\log_{16} 2^{3/2} = \dfrac{3/2}{4} = \dfrac{3}{8}$}{$\log_{b^k} b^r = r/k$}
+\end{Cuenta}
+\SiSeObtuvo{$x = \frac{1 + 2\sqrt{2}}{2}$ solamente}{se descartó $\frac{1 - 2\sqrt{2}}{2} \approx -0.91$ por ser negativo, como si el dominio fuera $x > 0$. El argumento del logaritmo es $|2x - 1|$, que en esa solución vale $2\sqrt{2} > 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Pasar a forma exponencial: $b^{9/8} = 16\sqrt{2}$. Escribir $16\sqrt{2}$ como una potencia de $2$ (\VerHerramienta{LOG.ECLOG}).}
+\Pista{Despejar $b$ elevando a $\frac{8}{9}$. Como $b \mapsto b^{9/8}$ es estrictamente creciente en $b > 0$, el valor es único.}
+\Pista{En (2), comparar con $1$: si $0 < b < 1$, toda potencia de $b$ con exponente positivo está entre $0$ y $1$. Después, comprobar que cada $A$ de ese intervalo se alcanza despejando $b = A^{8/9}$.}
+\Respuesta{(1) $b = 16$. (2) $0 < A < 1$; como $16\sqrt{2} > 1$, la igualdad de (1) no admite ninguna base menor que $1$. Con $A = \frac{\sqrt{2}}{32}$, $b = \dfrac{1}{16}$.}
+\begin{Cuenta}
+\F{(1) \M{\log_b\bigl(16\sqrt{2}\bigr) = \dfrac{9}{8} \iff b^{9/8} = 16\sqrt{2}}}{definición de logaritmo}
+\F{\M{16\sqrt{2} = 2^4 \cdot 2^{1/2} = 2^{9/2}}}{$\sqrt{2} = 2^{1/2}$}
+\F{\M{b = \bigl(2^{9/2}\bigr)^{8/9} = 2^4 = 16}}{elevar a $\frac{8}{9}$; $16 > 0$ y $16 \neq 1$}
+\F{Comprobación: $\log_{16} 2^{9/2} = \log_{2^4} 2^{9/2} = \dfrac{9/2}{4} = \dfrac{9}{8}$}{$\log_{b^k} b^r = r/k$}
+\F{(2) \M{\log_b A = \dfrac{9}{8} \iff b^{9/8} = A}}{definición de logaritmo; $A > 0$}
+\F{Si $0 < b < 1$, entonces $0 < b^{9/8} < 1$}{exponente positivo: $b^{9/8} < 1^{9/8} = 1$}
+\F{Recíprocamente, si $0 < A < 1$, la base \M{b = A^{8/9}} cumple $0 < b < 1$ y $b^{9/8} = A$}{elevar a $\frac{8}{9} > 0$ conserva el orden: $0 < A^{8/9} < 1$}
+\F{Existe $b$ con $0 < b < 1$ si y solo si \M{0 < A < 1}}{con $A = 1$ saldría $b = 1$, que no es base; con $A > 1$, $b > 1$}
+\F{Con $A = 16\sqrt{2} > 1$, la igualdad de (1) no tiene solución con $0 < b < 1$}{la única base es $b = 16$}
+\F{\M{A = \dfrac{\sqrt{2}}{32} = 2^{1/2} \cdot 2^{-5} = 2^{-9/2}}}{$32 = 2^5$; $0 < A < 1$, así que la base existe}
+\F{\M{b = \bigl(2^{-9/2}\bigr)^{8/9} = 2^{-4} = \dfrac{1}{16}}}{elevar a $\frac{8}{9}$; $0 < \frac{1}{16} < 1$}
+\F{Comprobación: $\log_{1/16} 2^{-9/2} = \log_{2^{-4}} 2^{-9/2} = \dfrac{-9/2}{-4} = \dfrac{9}{8}$}{$\log_{b^k} b^r = r/k$ con $k = -4$}
+\end{Cuenta}
+El valor $b = 16$ es único, porque $b \mapsto b^{9/8}$ es estrictamente creciente. Con exponente positivo, la base y el argumento quedan del mismo lado de $1$: un argumento mayor que $1$ exige una base mayor que $1$ ($16$), y uno menor que $1$, una base menor que $1$ ($\frac{1}{16}$). Con exponente negativo, como en la variación, quedan en lados opuestos.
+\SiSeObtuvo{$b = 2^{81/16}$}{se elevó a $\frac{9}{8}$ en lugar de a su inverso $\frac{8}{9}$. Con ese $b$, $\log_b\bigl(16\sqrt{2}\bigr) = \frac{9/2}{81/16} = \frac{8}{9}$, no $\frac{9}{8}$.}
+\end{SolucionPractica}

@@ -1,0 +1,38 @@
+% Figura lateral · MEXT 2025 · Sección 2 (B2025-2), inciso (1)
+% C_1: y = ln(2x) + 5/2 (x > 0), C_2: y = -2x^2 + 3 (a = 3), tangente l: y = 2x + 3/2 a C_1 en (1/2, 5/2).
+% l y C_2 se cortan en x = -3/2 y x = 1/2; región entre ambas en rosa (área 8/3).
+% Ventana: x en [-1.75, 1.25], y en [-1.9, 3.5]. Escala x=11.2mm, y=7.4mm (3.0 u -> 33.6 mm; 5.4 u -> 40 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=11.2mm, y=7.4mm,
+  xmin=-1.75, xmax=1.25, ymin=-1.9, ymax=3.5,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick={-1.5,0.5}, xticklabels={$-\frac{3}{2}$,$\frac{1}{2}$}, ytick=\empty,
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.04)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% región entre C_2 (arriba) y l (abajo) en [-3/2, 1/2]
+\addplot[name path=par, draw=none, domain=-1.5:0.5, samples=60] {-2*x^2 + 3};
+\addplot[name path=rec, draw=none, domain=-1.5:0.5, samples=2] {2*x + 1.5};
+\addplot[fill=rosa, draw=none] fill between[of=par and rec];
+% parábola C_2 (y >= -1.9 exige |x| <= 1.565)
+\addplot[line width=.7pt, color=tinta, domain=-1.56:1.1, samples=80, smooth] {-2*x^2 + 3};
+% curva C_1 (empieza en x = 0.06, y = 0.38)
+\addplot[line width=.7pt, color=tinta, domain=0.06:1.17, samples=80, smooth] {ln(2*x) + 2.5};
+% tangente l (elemento buscado, azul 0.9 pt)
+\addplot[line width=.9pt, color=azul, domain=-1.7:0.95, samples=2] {2*x + 1.5};
+% puntos resultado: cortes de l con C_2 y punto de contacto con C_1
+\fill[color=azul] (axis cs:-1.5,-1.5) circle[radius=.65mm];
+\fill[color=azul] (axis cs:0.5,2.5) circle[radius=.65mm];
+% rótulos
+\node[anchor=north east, inner sep=1pt] at (axis cs:0,0) {O};
+\node[anchor=west, inner sep=1pt] at (axis cs:1.12,0.62) {$C_2$};
+\node[anchor=west, inner sep=1pt] at (axis cs:1.19,3.36) {$C_1$};
+\node[anchor=north west, inner sep=1.5pt, text=azul, font=\sffamily\fontsize{8}{9}\selectfont] at (axis cs:-1.12,-1.02) {$l$};
+\end{axis}
+\end{tikzpicture}%

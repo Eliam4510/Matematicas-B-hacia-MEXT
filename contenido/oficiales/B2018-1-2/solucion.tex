@@ -1,0 +1,68 @@
+% =====================================================================
+%  Cara B · MEXT 2018 · Sección 1 · Pregunta 2 (B2018-1-2)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Los comentarios «% verif» declaran los
+%  valores con los que verificar.py comprueba cada renglón.
+% =====================================================================
+\begin{Estrategia}
+Todas las potencias tienen base 2, pero están sumadas con una constante: la ecuación no es de la forma $2^A = 2^B$ y no se pueden igualar exponentes. Sí se escriben todas con $2^x$, porque $2^{x+2} = 4 \cdot 2^x$ y $2^{-x} = 1/2^x$, y con $u = 2^x$ queda una ecuación de segundo grado. MEXT evalúa ese cambio y, sobre todo, \idea{la condición $u > 0$} (\VerHerramienta{EXP.ECEXP}): el enunciado pide «la» solución real, en singular, y una de las raíces en $u$ se descarta. Resolvemos en $u$ y volvemos a $x$.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: u = 1/4; x = -2
+\begin{Cuenta}
+\F{Sea $u = 2^x$, con $u > 0$. Entonces $2^{x+2} = 2^2 \cdot 2^x = 4u$ y $2^{-x} = 1/u$}{leyes de los exponentes}
+\F{\M{4u - \dfrac{1}{u} + 3 = 0}}{la ecuación en $u$}
+\F{\M{4u^2 + 3u - 1 = 0}}{multiplicar por $u \neq 0$}
+\F{\M{4u^2 + 3u - 1 = (4u - 1)(u + 1)}}{$D = 3^2 + 4 \cdot 4 = 25$; raíces $(-3 \pm 5)/8$}
+\F{Raíces: $u = 1/4$ y $u = -1$}{cada factor igual a cero}
+\F{$u = -1$ no sirve: $u = 2^x$ es positivo}{$2^x > 0$ para todo $x$}
+\F{$2^x = 1/4 = 2^{-2}$, de donde $x = -2$}{igual base, igual exponente}
+\F{Comprobación: $2^{-2+2} - 2^{2} + 3 = 1 - 4 + 3 = 0$}{sustituir en el enunciado}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$-2$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Con $2^{x+2} - 2^{-x} + c = 0$, para cualquier número real $c$, la ecuación en $u$ es de segundo grado:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{4u - \frac{1}{u} + c = 0 \iff 4u^2 + cu - 1 = 0}}{multiplicar por $u \neq 0$}
+\F{\M{D = c^2 + 16 > 0}}{dos raíces reales distintas, para todo $c$}
+\F{Producto de las raíces: $u_1 u_2 = -1/4$}{término independiente entre coeficiente principal}
+\F{Los signos de $u_1$ y $u_2$ son opuestos: una sola raíz es positiva}{el producto es negativo}
+\F{\M{u = \dfrac{-c + \sqrt{c^2 + 16}}{8}, \qquad x = \log_2 u}}{la raíz positiva}
+\F{Con $c = 3$: $u = \dfrac{-3 + 5}{8} = \dfrac{1}{4}$ y $x = -2$}{la respuesta del problema}
+\end{Cuenta}
+La ecuación tiene una única solución real para todo $c$. La raíz negativa no es una casualidad de los números del problema: aparece siempre, porque el producto de las raíces es negativo.
+
+\Apartado{La matemática detrás}La sustitución $u = 2^x$ es una biyección de $\mathbb{R}$ sobre $(0, \infty)$ (\VerHerramienta{EXP.ECEXP}). Por eso la ecuación en $x$ tiene tantas soluciones como raíces positivas la ecuación en $u$: cada una da un único $x = \log_2 u$ y las raíces $u \le 0$ no dan ninguno. Aquí hay una raíz positiva y otra negativa; con $4^x - 5 \cdot 2^x + 4 = 0$ resulta $u^2 - 5u + 4 = (u - 1)(u - 4) = 0$, las dos raíces son positivas y hay dos soluciones, $x = 0$ y $x = 2$. Descartar o conservar una raíz exige siempre mirar su signo. El mismo cambio reaparece en \VerProblema{B2012-1-2} y, con $X = 2^x > 0$ sobre $8^x$, $4^x$ y $2^x$, en \VerProblema{B2014-3}; descartar una raíz por su signo, en \VerProblema{B2017-1-3}.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif dato: f(x) = 2**(x + 2) - 2**(-x) + 3
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · si la solución es un entero pequeño}
+\begin{Cuenta}
+\F{\M{f(x) = 2^{x+2} - 2^{-x} + 3} es estrictamente creciente}{$2^{x+2}$ crece y $-2^{-x}$ crece}
+\F{\M{f(0) = 6,\quad f(-1) = 3,\quad f(-2) = 0}}{$f(0) > 0$: raíz en $x < 0$}
+\F{No hay otra solución: $x = -2$}{una función estrictamente creciente toma cada valor una sola vez}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · el cambio $u = 2^x$ de la Solución}
+El tanteo exige adivinar la solución y que sea un entero; el cambio de variable vale siempre, también con soluciones como $\log_2 5$, y da además el número de soluciones. En el examen conviene el cambio de variable, y la monotonía como comprobación de la unicidad.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{De $4u^2 + 3u - 1 = (4u - 1)(u + 1) = 0$ se toman las dos raíces: $2^x = \frac{1}{4}$ da $x = -2$, y $2^x = -1$ da $x = \log_2(-1)$, otra «solución».}
+\DondeError{$u = -1$ es raíz de la ecuación en $u$, pero $u = 2^x$ nunca es negativo: $2^x = -1$ no tiene solución real y $\log_2(-1)$ no existe. La condición $u > 0$ es parte del cambio de variable.}
+\Comprobacion{Una potencia de 2 es siempre positiva: solo $u = \frac{1}{4}$ pasa. Sustituir en el enunciado el valor obtenido: $x = -2$ da $1 - 4 + 3 = 0$. Esa sustitución delata además otros errores: $2^{x+2}$ escrito como $2 \cdot 2^x$ o como $2^x + 4$ (es $4 \cdot 2^x$), o $u = \frac{1}{4}$ dado en lugar de $x$; ninguno de los valores así obtenidos anula el enunciado.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Con base $a > 0$ y $a \neq 1$, si aparecen $a^{x+k}$, $a^{-x}$ o $a^{2x}$ en la misma ecuación, se sustituye $u = a^x$ con $u > 0$: $a^{x+k} = a^k u$, $a^{-x} = 1/u$ y $a^{2x} = u^2$.
+\Regla Con base $a > 0$ y $a \neq 1$, cada raíz $u > 0$ da exactamente una solución, $x = \log_a u$; toda raíz $u \le 0$ se descarta. El número de soluciones es el de raíces positivas.
+\Regla Si el lado izquierdo es estrictamente monótono, hay a lo sumo una solución: un tanteo con enteros más la monotonía puede bastar.
+\end{LoQueTeLlevas}

@@ -1,0 +1,21 @@
+{
+  "id": "B2017-1-6",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "ALG.ENT"
+  ],
+  "problemas_citados": [
+    "B2025-1-6",
+    "B2012-1-5",
+    "B2008-1-5"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 2,
+  "nivel_inversa": 3,
+  "notas": ""
+}

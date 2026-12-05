@@ -1,0 +1,7 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\frac{1}{2}"
+  ],
+  "notas": "tan(theta/2)=sen/(1+cos) con cos=3/5, sen=4/5 => 1/2; la bisectriz es y=x/2."
+}

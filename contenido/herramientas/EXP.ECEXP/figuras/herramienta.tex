@@ -1,0 +1,31 @@
+% Figura de la Herramienta: la curva y = a^x (aquí a = 2) y la recta y = c con c = 3.
+% x0 = log_2 3 ≈ 1.585. Ventana x en [-2.6, 3.0], y en [-0.3, 5].
+% Escala: 6 mm por unidad en x, 6 mm en y (cabe en las 4 columnas exteriores, 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=6mm, y=6mm,
+  xmin=-2.6, xmax=3.0, ymin=-0.3, ymax=5,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% referencia: la recta y = c (discontinua), desde el eje y hasta el punto
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt]
+  (axis cs:0,3) -- (axis cs:2.7,3);
+% guía punteada de la solución hasta el eje x
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:1.585,3) -- (axis cs:1.585,0);
+% curva y = a^x
+\addplot[line width=.7pt, color=tinta, domain=-2.6:2.32, samples=80, smooth] {2^x};
+% solución (resultado): punto azul
+\fill[color=azul] (axis cs:1.585,3) circle[radius=.65mm];
+% rótulos
+\node[anchor=east, inner sep=2pt] at (axis cs:0,3) {$c$};
+\node[anchor=north, inner sep=1.4pt, yshift=-1mm] at (axis cs:1.585,0) {$\log_a c$};
+\node[anchor=south west, inner sep=0pt] at (axis cs:-2.55,1.0) {$y = a^x$};
+\end{axis}
+\end{tikzpicture}%

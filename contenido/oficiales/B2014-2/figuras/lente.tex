@@ -1,0 +1,45 @@
+% Figura centrada · MEXT 2014 · Sección 2 (B2014-2), inciso (3)
+% Caso r = 1/2: C de centro O1(0, 0) y radio 1; C_r de centro O2(sqrt(3)/2, 0) ≈ (0.8660, 0) y radio 1/2.
+% Puntos comunes P(sqrt(3)/2, 1/2) y Q(sqrt(3)/2, -1/2): PQ es un diámetro de C_r (la cuerda pasa por O2).
+% Ángulo recto en O2; ángulo de 30° en O1 y de 60° en P. Lente: semidisco de C_r (a la izquierda de PQ)
+% más el segmento de C (a la derecha de PQ).
+% Escala 30 mm por unidad (ancho 2 u = 60 mm <= 87.9 mm).
+\begin{tikzpicture}[x=30mm, y=30mm, font=\fontsize{8.5}{10}\selectfont]
+  % lente (región rosa)
+  \begin{scope}
+    \clip (0,0) circle[radius=1];
+    \fill[color=rosa] (0.8660,0) circle[radius=0.5];
+  \end{scope}
+
+  % circunferencias (trazo principal)
+  \draw[line width=.7pt, color=tinta] (0,0) circle[radius=1];
+  \draw[line width=.7pt, color=tinta] (0.8660,0) circle[radius=0.5];
+
+  % triángulo O1 P O2 y cuerda común PQ, diámetro de C_r (azul)
+  \draw[line width=.9pt, color=azul] (0,0) -- (0.8660,0.5) -- (0.8660,0) -- (0,0);
+  \draw[line width=.9pt, color=azul] (0.8660,0) -- (0.8660,-0.5);
+
+  % ángulos: recto en O2, 30° en O1 y 60° en P
+  \draw[line width=.45pt, color=azul] (0.7660,0) -- (0.7660,0.1) -- (0.8660,0.1);
+  \draw[line width=.6pt, color=azul] (0,0) ++(0:0.25) arc[start angle=0, end angle=30, radius=0.25];
+  \draw[line width=.6pt, color=azul] (0.8660,0.5) ++(-150:0.14) arc[start angle=-150, end angle=-90, radius=0.14];
+
+  % puntos
+  \draw[line width=.5pt, color=tinta, fill=papel] (0,0) circle[radius=.6mm];
+  \draw[line width=.5pt, color=tinta, fill=papel] (0.8660,0) circle[radius=.6mm];
+  \draw[line width=.5pt, color=tinta, fill=papel] (0.8660,0.5) circle[radius=.6mm];
+  \draw[line width=.5pt, color=tinta, fill=papel] (0.8660,-0.5) circle[radius=.6mm];
+
+  % rótulos
+  \node[anchor=east, inner sep=1.6pt] at (0,0) {$\mathrm{O}_1$};
+  \node[anchor=north east, inner sep=1.4pt] at (0.8660,0) {$\mathrm{O}_2$};
+  \node[anchor=south west, inner sep=1.2pt] at (0.8660,0.5) {$\mathrm{P}$};
+  \node[anchor=north west, inner sep=1.2pt] at (0.8660,-0.5) {$\mathrm{Q}$};
+  \node[anchor=south east, inner sep=1.4pt, text=azul] at (0.40,0.26) {$1$};
+  \node[anchor=west, inner sep=1.6pt, text=azul] at (0.8660,0.25) {$\frac{1}{2}$};
+  \node[anchor=north, inner sep=1.5pt, text=azul] at (0.62,0) {$\frac{\sqrt{3}}{2}$};
+  \node[text=azul, inner sep=0pt] at (0.5796,0.1553) {$30^\circ$};
+  \node[text=azul, inner sep=0pt] at (0.7160,0.2400) {$60^\circ$};
+  \node[anchor=south east, inner sep=1.2pt] at (-0.7071,0.7071) {$C$};
+  \node[anchor=south west, inner sep=1.2pt] at (1.2,0.38) {$C_r$};
+\end{tikzpicture}%

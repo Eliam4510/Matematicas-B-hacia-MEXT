@@ -1,0 +1,54 @@
+\begin{Estrategia}
+Se piden las dos diferencias comunes posibles y, para la mayor, el término general y un índice de suma. MEXT evalúa si se aprovecha la dependencia lineal de los términos en sus índices antes de multiplicarlos. Con $a_1$ como ancla, los dos productos llevan el mismo coeficiente de $d^2$. Esa cancelación y el dato $a_{11}$ dan una ecuación en $d$. La suma se expresa con los extremos por la \VerHerramienta{SUC.PA}.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Diferencias compatibles con los dos datos}
+Escribimos $x=a_1$, de modo que $a_j=x+(j-1)d$. El dato $a_{11}=25$ da $x=25-10d$.
+\begin{Cuenta}
+\F{\M{a_5a_7=x^2+10xd+24d^2}}{producto de $x+4d$ y $x+6d$}
+\F{\M{a_4a_9=x^2+11xd+24d^2}}{producto de $x+3d$ y $x+8d$}
+\F{\M{a_5a_7-a_4a_9=(10-11)xd=-xd}}{se cancelan los cuadrados}
+\F{\M{-(25-10d)d=60\iff 2d^2-5d-12=0}}{$x=25-10d$ y división entre $5$}
+\F{\M{2d^2-5d-12=(d-4)(2d+3)}}{factorización}
+\F{\M{d=4\quad\text{o}\quad d=-\dfrac{3}{2}}}{ambas raíces son admisibles; $4$ es mayor}
+\end{Cuenta}
+
+\Parte{(2)}{Término general e índice}
+\begin{Cuenta}
+\F{\M{a_1=25-10\cdot4=-15}}{se toma la mayor de las dos diferencias}
+\F{\M{a_n=-15+4(n-1)=4n-19}}{término a distancia $n-1$ del primero}
+\F{\M{S_n=\dfrac{n(-15+4n-19)}2=n(2n-17)}}{número de términos por la media de los extremos}
+\F{\M{n(2n-17)=195\iff 2n^2-17n-195=0}}{se impone la suma pedida}
+\F{\M{2n^2-17n-195=(n-15)(2n+13)}}{factorización}
+\F{\M{n=15\quad\text{o}\quad n=-\dfrac{13}{2}}}{$n$ debe ser entero positivo: queda $15$}
+\F{\M{15(2\cdot15-17)=195}}{comprobación de la suma}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{A}{4}\Valor{B}{$-\dfrac{3}{2}$}\Valor{C}{$-15$}\Valor{D}{4}\Valor{E}{19}\Valor{F}{15}}
+
+\begin{Discusion}
+\Apartado{Elegir el origen de los índices}
+Al comparar dos productos $(x+rd)(x+sd)$ y $(x+ud)(x+vd)$, los $x^2$ siempre se cancelan. Los términos en $d^2$ se cancelan si $rs=uv$. Aquí $4\cdot6=3\cdot8$, de modo que en (1) basta conservar el término mixto. Ese reconocimiento reduce tanto la cuenta como la posibilidad de perder un signo.
+
+\Apartado{El índice entero se busca entre los divisores}
+En (2), como $n$ es un entero positivo, $n(2n-17)=195$ obliga a que $n$ sea divisor de $195=3\cdot5\cdot13$. Además, el segundo factor debe ser positivo, de modo que $n\ge9$. Los primeros divisores a partir de $9$ son $13$ y $15$: $13\cdot9=117$ y $15\cdot13=195$. Como ambos factores son positivos y crecen a partir de $n=9$, el índice $15$ es el único.
+
+\begin{MetodoDirecto}{Método directo}{≈ 5 min · ancla en el primer término}
+Detectar la cancelación anterior y despejar $a_1$ a partir de $a_{11}$. Factorizar la ecuación en $d$. Para la ecuación en $n$, usar los divisores de la suma pedida.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 7 min · ancla en el término conocido}
+Escribir $a_j=25+(j-11)d$ y expandir el producto cruzado. Aunque el término en $d^2$ ya no se cancela en esa escritura, se obtiene la misma ecuación cuadrática. Es útil si no se ve una cancelación o si el enunciado da otros índices.
+\end{Discusion}
+
+\begin{Trampa}
+\Error{Se toma $a_{11}=a_1+11d$; entonces $x=25-11d$, $-(25-11d)d=60$ y resulta $11d^2-25d-60=0$.}
+\DondeError{Del término $1$ al término $11$ hay diez saltos de tamaño $d$, no once: $a_{11}=a_1+10d$. En general, $a_n=a_1+(n-1)d$.}
+\Comprobacion{La fórmula con $n=1$ debe devolver $a_1$, y la versión errónea $a_n=a_1+nd$ da $a_1+d$. Además, el discriminante de $11d^2-25d-60=0$ es $25^2+4\cdot11\cdot60=3265$, que no es un cuadrado perfecto, de modo que las dos diferencias serían irracionales; con $a_{11}=a_1+10d$ salen $4$ y $-\frac32$. La irracionalidad es una señal para revisar la cuenta. Al probar una de esas raíces con los datos del enunciado, el producto cruzado vale $10d^2-25d=60-d^2$; es distinto de $60$ porque $d=0$ no es raíz. Si se escribe $a_j=x+jd$ para todos los términos, se recupera la misma ecuación $2d^2-5d-12=0$, pero $x=25-11d=-19$ para $d=4$. Ese $x$ corresponde al índice cero. La prueba con $j=1$ detecta que es distinto de $a_1$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En una progresión aritmética, $a_n=a_k+(n-k)d$. Elegir el ancla que simplifica el cálculo.
+\Regla Al igualar una suma a un valor dado, resolver la ecuación en $n$ y conservar exclusivamente los enteros positivos que satisfacen la condición.
+\end{LoQueTeLlevas}

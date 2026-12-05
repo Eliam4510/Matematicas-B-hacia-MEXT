@@ -1,0 +1,10 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "-2",
+  "5",
+  "a \\ge 4",
+  "0 < a \\le 3"
+ ],
+ "notas": "A=-2, B=5 (-2<x<5). Necesaria: (-2,5) dentro de (2-a,2+a) => a>=4 (opcion 6). Suficiente: (2-a,2+a) dentro de (-2,5) => 0<a<=3 (opcion 8).  Formato original del resolutor: números de opción 2, 1, 6, 8 (②, ①, ⑥, ⑧), que equivalen a los valores de la lista; se transcriben como valores para que verificar.py los compare con la clave."
+}

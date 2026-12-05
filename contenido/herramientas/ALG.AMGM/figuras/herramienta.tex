@@ -1,0 +1,20 @@
+% Figura de la Herramienta · ALG.AMGM (sin números sueltos: a, b generales, dibujada con a = 1, b = 4)
+% Semicircunferencia de diámetro a + b = 5 (centro (2.5, 0), radio 2.5). El punto (1, 0) divide el
+% diámetro en a = 1 y b = 4; la perpendicular por él mide sqrt(1 * 4) = 2 (azul); el radio vertical
+% (discontinuo) mide 2.5 = (a + b)/2. Escala 7.5 mm por unidad: 37.5 mm de ancho, 18.8 mm de alto.
+\begin{tikzpicture}[x=7.5mm, y=7.5mm, font=\fontsize{8.5}{10}\selectfont]
+% semicircunferencia y diámetro (trazo principal)
+\draw[line width=.7pt, color=tinta] (5,0) arc[start angle=0, end angle=180, radius=2.5] -- cycle;
+% radio (referencia, discontinuo)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (2.5,0) -- (2.5,2.5);
+% altura sqrt(ab) (elemento buscado, azul)
+\draw[line width=.9pt, color=azul] (1,0) -- (1,2);
+% puntos: extremo de la altura (resultado), unión de a y b (dato)
+\fill[color=azul] (1,2) circle[radius=.65mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (1,0) circle[radius=.6mm];
+% rótulos
+\node[anchor=north, inner sep=1.4pt] at (0.5,0) {$a$};
+\node[anchor=north, inner sep=1.4pt] at (3,0) {$b$};
+\node[anchor=west, inner sep=1pt] at (1.07,0.85) {$\sqrt{ab}$};
+\node[anchor=west, inner sep=1pt] at (2.58,1.25) {$\dfrac{a + b}{2}$};
+\end{tikzpicture}%

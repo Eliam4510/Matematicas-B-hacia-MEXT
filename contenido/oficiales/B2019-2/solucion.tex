@@ -1,0 +1,65 @@
+\begin{Estrategia}
+Al bajar una unidad los dos índices, el inciso (ii) dice que $I(m,n)=I(m,n-1)+I(m-1,n)$ para $m,n\geq 2$: cada entrada interior es la suma de sus dos vecinas, la anterior de su fila y la anterior de su columna. MEXT evalúa si esa regla de dos índices se puede leer como una sucesión de diferencias al fijar una fila. Usamos la suma de vecinas de la \VerHerramienta{CMB.PASCAL} y el borde unitario. Las dos filas pedidas se obtienen al acumular incrementos. Para el valor aislado, basta avanzar por su columna.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Las dos filas como sucesiones}
+Trabajamos con índices positivos. En las diferencias usamos $k\geq 2$.
+\begin{Cuenta}
+\F{$I(2,k)-I(2,k-1)=I(1,k)=1$}{inciso (ii) en la segunda fila}
+\F{$I(2,1)=1$}{borde del inciso (i)}
+\F{$I(2,n)=1+(n-1)=n$}{$n-1$ incrementos de una unidad}
+\F{$I(3,k)-I(3,k-1)=I(2,k)=k$}{inciso (ii) en la tercera fila}
+\F{$I(3,1)=1$}{borde del inciso (i)}
+\F{\Ini{I(3,n)}{=1+\sum_{k=2}^{n}k}}{suma de las diferencias}
+\F{\Sig{=\sum_{k=1}^{n}k=\dfrac{n(n+1)}{2}}}{el término inicial completa la suma}
+\end{Cuenta}
+
+\Parte{(2)}{La entrada de la quinta fila}
+\begin{Cuenta}
+\F{$I(k,2)-I(k-1,2)=I(k,1)=1$}{inciso (ii) en la segunda columna}
+\F{$I(1,2)=1$}{borde del inciso (i)}
+\F{$I(m,2)=1+(m-1)=m$}{$m-1$ incrementos de una unidad}
+\F{$I(3,3)=\dfrac{3\cdot4}{2}=6$}{tercera fila del inciso (1)}
+\F{$I(4,3)=I(3,3)+I(4,2)$}{inciso (ii)}
+\F{$I(4,3)=6+4=10$}{sustitución}
+\F{$I(5,3)=I(4,3)+I(5,2)$}{inciso (ii)}
+\F{$I(5,3)=10+5=15$}{sustitución}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$n$}\Valor{2}{$\dfrac{n(n+1)}{2}$}\Valor{3}{15}}
+
+\begin{Discusion}
+\Apartado{Generalización}
+La esquina es $(1,1)$. Para aplicar la fórmula de la Herramienta se toman $a=m-1$ y $b=n-1$.
+\begin{Cuenta}
+\F{$I(m,n)=\binom{m+n-2}{m-1}$}{cambio de origen de los índices}
+\F{$I(m,n)=I(n,m)$}{elegir las posiciones de un tipo o las del otro}
+\F{$I(5,3)=I(3,5)=15$}{comprobación del inciso (2) con la tercera fila del inciso (1)}
+\end{Cuenta}
+
+\Apartado{Por qué se suman las vecinas}
+Se puede leer la tabla como un conteo de recorridos. Desde la esquina se avanza una unidad en uno de los dos índices en cada paso. El último paso identifica la casilla anterior y separa los recorridos en dos grupos disjuntos. En un borde solo hay un recorrido. En el interior, elegir los lugares de los pasos que aumentan el primer índice determina el recorrido completo. La misma partición por el último paso permite contar caminos en la red de \VerProblema{B2016-1-5}.
+
+\Apartado{Elección del método}
+\begin{MetodoDirecto}{Diferencias y sumas locales}{≈ 4 min · filas próximas al borde}
+Para obtener una fila como fórmula se suman sus incrementos. Si después solo se necesita una casilla cercana, bastan las sumas que la conectan con las filas ya calculadas.
+\end{MetodoDirecto}
+\TituloMetodo{Coeficiente binomial}{≈ 5 min con la justificación · cualquier par de índices}
+Con los mismos bordes y la misma recurrencia, el coeficiente evita llenar una tabla grande.
+\begin{Cuenta}
+\F{$I(5,3)=\binom{6}{4}=\binom{6}{2}=15$}{elegir el tipo de paso menos numeroso}
+\end{Cuenta}
+\end{Discusion}
+
+\begin{Trampa}
+\Error{Tomar los índices como cantidades de pasos da $I(5,3)=\binom{8}{5}=56$.}
+\DondeError{El recorrido empieza en $(1,1)$. Cada índice excede en una unidad el número de pasos en su dirección.}
+\Comprobacion{Probar la fórmula propuesta en $I(2,1)$. Daría $\binom{3}{2}=3$ y el borde exige $1$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Al fijar una fila en la regla de Pascal, la diferencia entre dos entradas consecutivas es la entrada de la fila anterior en la columna de llegada.
+\Regla En una tabla de Pascal con bordes unitarios y esquina en $(1,1)$, la entrada de índices $(m,n)$ vale $\binom{m+n-2}{m-1}$: el coeficiente binomial se forma con las distancias $m-1$ y $n-1$ desde la esquina.
+\end{LoQueTeLlevas}

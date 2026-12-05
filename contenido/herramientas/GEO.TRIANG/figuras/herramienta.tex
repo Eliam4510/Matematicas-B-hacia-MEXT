@@ -1,0 +1,28 @@
+% Figura lateral de la Herramienta GEO.TRIANG
+% Triángulo ABC con vértices A(0, 0), B(3.4, 0), C(1.1, 2.2) y pie de altura H(1.1, 0).
+% Escala: x=9.5mm, y=9.5mm (ancho 3.4 * 9.5 = 32.3 mm; con rótulos <= 41.9 mm).
+\begin{tikzpicture}[x=9.5mm, y=9.5mm, font=\fontsize{8.5}{10}\selectfont]
+% ángulo A en azul
+\draw[line width=.7pt, color=azul] (0.45,0) arc[start angle=0, end angle=63.435, radius=0.45];
+\node[text=azul, inner sep=1pt] at (0.64,0.34) {$A$};
+% altura h = b sin A (referencia discontinua) y ángulo recto en H
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (1.1,2.2) -- (1.1,0);
+\draw[line width=.4pt, color=gris60] (1.1,0.18) -- (1.28,0.18) -- (1.28,0);
+\node[anchor=west, inner sep=1.5pt, text=gris60] at (1.1,1.08) {$h$};
+% lados del triángulo (trazo principal)
+\draw[line width=.7pt, color=tinta] (0,0) -- (3.4,0) -- (1.1,2.2) -- cycle;
+% vértices (datos: círculos huecos rellenos de papel)
+\draw[line width=.5pt, color=tinta, fill=papel] (0,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (3.4,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (1.1,2.2) circle[radius=.6mm];
+% rótulos de vértices
+\node[anchor=north east, inner sep=1.4pt] at (0,0) {$\mathrm{A}$};
+\node[anchor=north west, inner sep=1.4pt] at (3.4,0) {$\mathrm{B}$};
+\node[anchor=south, inner sep=1.6pt] at (1.1,2.2) {$\mathrm{C}$};
+\node[anchor=north, inner sep=1.4pt, text=gris60] at (1.1,0) {$\mathrm{H}$};
+% rótulos de lados a, b y llave inferior para c
+\node[anchor=south west, inner sep=1.2pt] at (2.25,1.1) {$a$};
+\node[anchor=south east, inner sep=1.2pt] at (0.52,1.1) {$b$};
+\draw[line width=.45pt, color=gris60, decorate, decoration={brace, mirror, amplitude=1mm}]
+  (0.03,-0.38) -- (3.37,-0.38) node[midway, below=1.2mm, inner sep=.5pt, text=tinta] {$c$};
+\end{tikzpicture}%

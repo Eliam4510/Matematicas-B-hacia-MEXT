@@ -1,0 +1,115 @@
+% =====================================================================
+%  Cara B · MEXT 2017 · Sección 2 (B2017-2)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Los comentarios «% verif» declaran los
+%  valores con los que verificar.py comprueba cada renglón.
+% =====================================================================
+\FiguraLateral[La región (rosa) entre la parábola y $l$, para $a = -\frac{3}{2}$ y $b = \frac{1}{2}$. La tangente en $(b, b^2)$ (discontinua) es perpendicular a $l$.]{solucion}
+\begin{Estrategia}
+Se pide el área $S$ de la región entre la parábola $y = x^2$ y una recta $l$ que la corta en $x = a$ y $x = b$ (inciso (1)); la relación entre $a$ y $b$ cuando $l$ es perpendicular a la tangente en $(b, b^2)$ (inciso (2)); y el mínimo de $S$ con esa condición (inciso (3)). Los incisos se encadenan: $S$ depende solo de $b - a$, la perpendicularidad deja $a$ en función de $b$ y $S$ pasa a ser función de una variable. MEXT evalúa tres herramientas. La primera es el área entre curvas (\VerHerramienta{CAL.AREA}), que aquí se reduce a la fórmula de $\frac{1}{6}$ (\VerProfundizar{B2019-1-3}) y se deduce para $y = x^2$. La segunda son las pendientes de la cuerda, $a + b$, y de la tangente, $2b$ (\VerHerramienta{CAL.TANGEN}). La tercera, en (3), es la \idea{desigualdad entre las medias aritmética y geométrica} (\VerHerramienta{ALG.AMGM}), aplicada a $b - a = 2b + \frac{1}{2b}$, que evita derivar. Con la perpendicularidad, el orden $a < b$ del enunciado obliga a que $b > 0$. Ese signo permite aplicar la desigualdad y reconocer cuándo se alcanza la cota.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{El área $S$ en función de $a$ y $b$}
+% verif dato: f(x) = x**2
+% verif: y = (a + b)*x - a*b
+\begin{Cuenta}
+\F{La recta $l$ pasa por $(a, a^2)$ y $(b, b^2)$, con $a \neq b$; su pendiente es\newline
+   \M{\dfrac{b^2 - a^2}{b - a} = \dfrac{(b - a)(b + a)}{b - a} = a + b}}{pendiente de la cuerda}
+\F{Ecuación de $l$:\newline
+   \M{y = (a + b)(x - a) + a^2 = (a + b)\,x - ab}}{forma punto-pendiente por $(a, a^2)$; $-a(a + b) + a^2 = -ab$}
+\F{\M{(a + b)\,x - ab - x^2 = -(x - a)(x - b)}}{recta menos parábola: raíces $a$ y $b$, coeficiente principal $-1$}
+\F{Si $a < x < b$, entonces $x - a > 0$ y $b - x > 0$, de modo que $-(x - a)(x - b) = (x - a)(b - x) > 0$}{entre los cortes la recta queda por encima de la parábola}
+\F{\Ini{S}{= \int_a^b \bigl[(a + b)\,x - ab - x^2\bigr]\,dx}}{arriba menos abajo (\VerHerramienta{CAL.AREA})}
+\F{\Sig{= \int_a^b (x - a)(b - x)\,dx}}{recta menos parábola $= (x - a)(b - x)$}
+\F{Como $b - x = (b - a) - (x - a)$, resulta\newline
+   \M{(x - a)(b - x) = (b - a)(x - a) - (x - a)^2}}{sumar y restar $a$ en $b - x$}
+\F{\Ini{S}{= \left[\dfrac{(b - a)(x - a)^2}{2} - \dfrac{(x - a)^3}{3}\right]_a^b}}{primitiva de $(x - a)^n$: $\frac{(x - a)^{n + 1}}{n + 1}$}
+\F{\Sig{= \dfrac{(b - a)^3}{2} - \dfrac{(b - a)^3}{3} - 0}}{en $x = a$ se anulan los dos términos}
+\F{\Sig{= \dfrac{(b - a)^3}{6}}}{$\frac{1}{2} - \frac{1}{3} = \frac{1}{6}$}
+\F{Comprobación con $a = 0$ y $b = 1$: $l$ es $y = x$ y\newline
+   \M{\int_0^1 (x - x^2)\,dx = \dfrac{1}{2} - \dfrac{1}{3} = \dfrac{1}{6} = \dfrac{(1 - 0)^3}{6}}}{valor conocido con una primitiva elemental}
+\end{Cuenta}
+
+\Parte{(2)}{La condición de perpendicularidad}
+\begin{Cuenta}
+\F{La pendiente de $l$ es $a + b$, por (1). Con $f(x) = x^2$ y $f'(x) = 2x$, la tangente en $(b, b^2)$ tiene pendiente $f'(b) = 2b$}{derivada de $x^2$}
+\F{Dos rectas no verticales son perpendiculares si y solo si el producto de sus pendientes es $-1$; aquí\newline
+   \M{(a + b)(2b) = -1}}{ninguna es vertical: $l$ corta la parábola en dos abscisas distintas}
+\F{El producto es no nulo, luego $b \neq 0$ y $a + b = -\dfrac{1}{2b}$}{dividir entre $2b \neq 0$}
+\F{\M{a = -b - \dfrac{1}{2b}}}{despejar $a$}
+\F{Por $a < b$: \M{b - a = 2b + \dfrac{1}{2b} = \dfrac{4b^2 + 1}{2b} > 0}}{$a < b \iff b - a > 0$}
+\F{El numerador $4b^2 + 1$ es positivo; entonces $2b > 0$, es decir, $b > 0$ (y $a < 0$)}{una fracción es positiva solo si numerador y denominador tienen el mismo signo}
+\end{Cuenta}
+
+\Parte{(3)}{El mínimo de $S$}
+% verif: u = 2*b + 1/(2*b)
+\begin{Cuenta}
+\F{Por (2), $u = b - a = 2b + \dfrac{1}{2b}$ con $b > 0$, y por (1)\newline
+   \M{S = \dfrac{u^3}{6} = \dfrac{1}{6}\left(2b + \dfrac{1}{2b}\right)^3}}{sustituir $a$ de (2) en (1)}
+\F{Los números $2b$ y $\dfrac{1}{2b}$ son positivos y su producto es $2b \cdot \dfrac{1}{2b} = 1$}{producto constante: $b$ se cancela}
+\F{\M{u = 2b + \dfrac{1}{2b} \ge 2\sqrt{2b \cdot \dfrac{1}{2b}} = 2}}{desigualdad entre las medias (\VerHerramienta{ALG.AMGM})}
+\F{Hay igualdad si y solo si $2b = \dfrac{1}{2b}$, es decir, $4b^2 = 1$; con $b > 0$ resulta $b = \dfrac{1}{2}$}{caso de igualdad; $b = -\frac{1}{2}$ no es admisible}
+\F{Como $t \mapsto t^3$ es estrictamente creciente, $u \ge 2 > 0$ implica $u^3 \ge 8$:\newline
+   \M{S = \dfrac{u^3}{6} \ge \dfrac{8}{6} = \dfrac{4}{3}}}{una función estrictamente creciente conserva el orden}
+\F{La cota se alcanza: $b = \dfrac{1}{2}$ cumple $b > 0$. El mínimo es $m = \dfrac{4}{3}$, y se alcanza en $b = \dfrac{1}{2}$}{la igualdad es admisible}
+\F{Comprobación: con $b = \dfrac{1}{2}$, $a = -\dfrac{1}{2} - 1 = -\dfrac{3}{2}$ y $b - a = 2$; luego $S = \dfrac{2^3}{6} = \dfrac{4}{3}$. Las pendientes son $a + b = -1$ y $2b = 1$, de producto $-1$}{la configuración cumple (2) y da el área hallada}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{1}{6}(b - a)^3$}\Valor{2}{$-b - \dfrac{1}{2b}$}\Valor{3}{$\dfrac{4}{3}$}\Valor{4}{$\dfrac{1}{2}$}}
+
+\begin{Discusion}
+\Apartado{La recta $l$ es la normal a la parábola}La recta perpendicular a la tangente en un punto de la curva es la normal en ese punto. Con $t \neq 0$ como abscisa de contacto, la normal a $y = x^2$ en $(t, t^2)$ vuelve a cortar la parábola en un solo punto más:
+% verif: limpiar
+% verif dato: f(x) = x**2
+\begin{Cuenta}
+\F{Normal en $(t, t^2)$: $y = -\dfrac{1}{2t}(x - t) + t^2$}{pendiente opuesta e inversa de $f'(t) = 2t$}
+\F{\M{x^2 - t^2 + \dfrac{x - t}{2t} = 0 \iff (x - t)\left(x + t + \dfrac{1}{2t}\right) = 0}}{normal igualada a la parábola; $x^2 - t^2 = (x - t)(x + t)$}
+\F{Raíces: $x = t$ y $x = -t - \dfrac{1}{2t}$}{la segunda es la $a$ de (2) cuando $t = b$}
+\end{Cuenta}
+Si $t > 0$, el segundo corte queda a la izquierda, $-t - \frac{1}{2t} < 0 < t$, y el contacto es el extremo derecho de la región: es la situación del enunciado. Si $t < 0$, ocurre lo contrario: el segundo corte, $-t - \frac{1}{2t} > 0 > t$, queda a la derecha y el contacto es el extremo izquierdo. De ahí que la condición «perpendicular a la tangente en $(b, b^2)$» junto con $a < b$ deje solo $b > 0$. La parábola es simétrica respecto del eje $y$, y la normal en $-t$ es la imagen especular de la normal en $t$: encierra la misma área. Sin la convención del enunciado, el mínimo $\frac{4}{3}$ se alcanzaría en dos rectas, las normales en $t = \pm\frac{1}{2}$.
+
+\Apartado{Por qué el área depende solo de $b - a$}En (1) el resultado no depende de $a$ y $b$ por separado, sino de su diferencia. La causa es geométrica y se ve con dos transformaciones que dejan fija la parábola.
+
+\Entrada{Cizalla.}La transformación $(x, y) \mapsto (x + h,\ y + 2hx + h^2)$ envía cada punto $(x, x^2)$ de la parábola a $(x + h, (x + h)^2)$ y lleva rectas en rectas. Conserva las longitudes verticales y, por tanto, las áreas (su determinante es $1$). Traslada la región de abscisas $a$ y $b$ a la de abscisas $a + h$ y $b + h$, con la misma área.
+
+\Entrada{Escala.}La transformación $(x, y) \mapsto (\lambda x,\ \lambda^2 y)$, con $\lambda > 0$, también deja fija la parábola y multiplica las áreas por $\lambda^3$.
+
+\Entrada{Consecuencia.}$S = c\,(b - a)^3$, donde $c$ es el área de ancho $1$: con $a = 0$ y $b = 1$ resulta $c = \frac{1}{6}$. Para $y = kx^2 + \cdots$, con $k \neq 0$, la parábola menos la recta es $k(x - a)(x - b)$ y el área es $\frac{\lvert k \rvert}{6}(b - a)^3$. Para una cúbica y una recta, la diferencia tiene grado tres y esta fórmula deja de aplicarse.
+
+La desigualdad del inciso (3) también tiene una lectura geométrica. Si $\mu = 2b$ es la pendiente de la tangente en $(b, b^2)$, la normal tiene pendiente $-\frac{1}{\mu}$ y el ancho es $b - a = \mu + \frac{1}{\mu}$. Como $\mu + \frac{1}{\mu} - 2 = \frac{(\mu - 1)^2}{\mu} \ge 0$ para $\mu > 0$, el ancho mínimo corresponde a $\mu = 1$, es decir, $b = \frac{1}{2}$: una tangente de pendiente $1$ y una normal de pendiente $-1$, simétricas respecto de la vertical. La figura de la Solución muestra esa configuración.
+
+\Apartado{Método directo frente a método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 3 min · fórmula de $\frac{1}{6}$ y desigualdad entre las medias}
+\begin{Cuenta}
+\F{\M{S = \dfrac{(b - a)^3}{6}}}{recta menos parábola $= -(x - a)(x - b)$ (\VerHerramienta{CAL.AREA})}
+\F{\M{(a + b)(2b) = -1 \iff a = -b - \dfrac{1}{2b}}}{producto de pendientes $-1$}
+\F{\M{b - a = 2b + \dfrac{1}{2b} \ge 2}, con igualdad en $b = \dfrac{1}{2}$}{desigualdad entre las medias, $b > 0$}
+\F{\M{m = \dfrac{2^3}{6} = \dfrac{4}{3}}}{$u \mapsto u^3$ crece en $u > 0$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 5 min · integral directa y derivada, sin atajos}
+La fórmula de $\frac{1}{6}$ exige que la diferencia sea cuadrática con raíces conocidas; si no, se integra la diferencia entre los cortes, como en (1). Para el mínimo, la derivada vale aunque los dos sumandos no tengan producto constante y cuando el dominio excluye el valor de igualdad, caso en que la desigualdad entre las medias solo da una cota que no se alcanza. Aquí es más larga porque el producto $2b \cdot \frac{1}{2b} = 1$ ya es constante:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{u(b) = 2b + \dfrac{1}{2b}, \qquad u'(b) = 2 - \dfrac{1}{2b^2} = \dfrac{4b^2 - 1}{2b^2}}}{derivada de $2b + \frac{1}{2}b^{-1}$}
+\F{En $b > 0$: $u'(b) < 0$ si $0 < b < \dfrac{1}{2}$ y $u'(b) > 0$ si $b > \dfrac{1}{2}$}{signo de $4b^2 - 1$; $2b^2 > 0$}
+\F{$u$ decrece hasta $b = \dfrac{1}{2}$ y crece después: su mínimo global en $b > 0$ es $u\left(\dfrac{1}{2}\right) = 1 + 1 = 2$}{único crítico con cambio de signo (\VerHerramienta{CAL.EXTR})}
+\F{$S = \dfrac{u^3}{6}$ y $t \mapsto t^3$ es creciente en $t > 0$, de modo que $S$ es mínimo donde lo es $u$: $m = \dfrac{8}{6} = \dfrac{4}{3}$}{misma conclusión que el método directo}
+\end{Cuenta}
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{La ecuación $4b^2 = 1$ da $b = \frac{1}{2}$ y $b = -\frac{1}{2}$. Con $b = -\frac{1}{2}$ resulta $a = \frac{1}{2} + 1 = \frac{3}{2}$ y $S = \frac{1}{6}(b - a)^3 = \frac{1}{6}(-2)^3 = -\frac{4}{3}$. Se toma el menor de los dos valores: el mínimo sería $m = -\frac{4}{3}$ en $b = -\frac{1}{2}$.}
+\DondeError{La fórmula $S = \frac{1}{6}(b - a)^3$ vale solo si $a < b$, y $b = -\frac{1}{2}$ la viola: da $a = \frac{3}{2} > b$, con lo que $b - a = -2$ y la «área» sale negativa. La condición $a < b$ de (2) ya había dejado solo $b > 0$.}
+\Comprobacion{Verificar con los valores hallados que $a < b$ y que el área es positiva. Con $b = -\frac{1}{2}$ y $a = \frac{3}{2}$ ninguna de las dos cosas se cumple; con $b = \frac{1}{2}$ y $a = -\frac{3}{2}$ sí.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si una parábola $y = kx^2 + \cdots$ y una recta se cortan en $x = a$ y $x = b$, con $k \neq 0$ y $a < b$, el área que limitan es $\frac{\lvert k \rvert}{6}(b - a)^3$, pues la diferencia es $k(x - a)(x - b)$; solo depende del ancho $b - a$. Para $y = x^2$, la recta que une los cortes tiene pendiente $a + b$.
+\Regla Dos rectas no verticales son perpendiculares si y solo si el producto de sus pendientes es $-1$. Cuando el enunciado impone un orden ($a < b$), se debe deducir el signo que fuerza y descartar las raíces que lo violan.
+\Regla Si $\alpha, \beta, t > 0$, entonces $\alpha t + \frac{\beta}{t} \ge 2\sqrt{\alpha\beta}$, con igualdad en $t = \sqrt{\beta/\alpha}$; es el mínimo solo si ese valor pertenece al dominio. Como $u \mapsto u^3$ es creciente, $S = \frac{1}{6}u^3$ es mínima donde lo es $u = b - a$. Otro problema de optimización con un parámetro es \VerProblema{B2006-3}.
+\end{LoQueTeLlevas}

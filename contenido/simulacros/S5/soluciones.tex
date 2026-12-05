@@ -1,0 +1,252 @@
+\SolSim{1 (1)}{Inecuación logarítmica}
+\IdeaSim{Cada filtro multiplica por $\frac45$ la cantidad de impurezas. Los logaritmos decimales convierten la potencia en un producto, y al dividir entre un logaritmo negativo el sentido de la desigualdad se invierte.}
+
+Tras $n$ filtros queda la fracción $\left(\frac45\right)^{n}$ de las impurezas iniciales, y se busca el menor entero positivo $n$ tal que
+\[
+\left(\frac45\right)^{n}<\frac{1}{100}.
+\]
+Los dos miembros son positivos y $\log_{10}$ es creciente, de modo que la desigualdad equivale a
+$n\log_{10}\frac45<\log_{10}\frac{1}{100}=-2$. Con $\log_{10}5=1-\log_{10}2$ y $\log_{10}2\approx0.3010$,
+\[
+\log_{10}\frac45=2\log_{10}2-\left(1-\log_{10}2\right)=3\log_{10}2-1\approx-0.0970.
+\]
+Este logaritmo es negativo porque $\frac45<1$. La condición queda $-0.0970\,n<-2$ y, al dividir entre
+$-0.0970$, el sentido se invierte:
+\[
+n>\frac{2}{0.0970}\approx20.6\ldots
+\]
+El menor entero que lo cumple es $21$. Con los datos del enunciado, $20\cdot0.0970=1.94<2$ y
+$21\cdot0.0970=2.037>2$. El redondeo de $\log_{10}2$ cambia $\log_{10}\frac45$ en menos de $1.5\cdot10^{-4}$;
+multiplicado por $21$, el cambio es menor que $0.004$, muy inferior a las distancias de $1.94$ y de $2.037$
+a $2$. La respuesta no depende del redondeo.
+
+\TrampaSim{Hay dos errores distintos. El primero es dividir entre $-0.0970$ sin invertir el sentido: da $n<20.6\ldots$, una
+cota superior que el contexto descarta, pues cada filtro adicional reduce las impurezas y las soluciones son todos los enteros
+a partir de cierto valor, no los que quedan por debajo de él. El segundo es redondear hacia abajo la cota correcta
+$n>20.6\ldots$ y escribir $20$: con $20$ filtros queda todavía el $1.15$~\% de las impurezas, pues
+$\left(\frac45\right)^{20}\approx0.0115>0.01$. Con una desigualdad estricta hacia arriba se toma el primer entero mayor
+que la cota.}
+\RepasoSim{\VerHerramienta{LOG.INEC} y \VerProblema{B2014-1-4}. Para el uso de valores decimales de $\log_{10}2$ y de $\log_{10}3$, \VerHerramienta{LOG.DIG} y \VerProblema{B2019-1-6}.}
+
+\SolSim{1 (2)}{Camino mínimo por reflexión}
+\IdeaSim{Reflejar uno de los puntos en la recta convierte el recorrido quebrado en un segmento, siempre que el punto reflejado y el otro queden a distinto lado de la recta.}
+
+Los puntos $\mathrm{P}(-1,4)$ y $\mathrm{R}(5,2)$ tienen ordenada mayor que $1$: están del mismo lado de la recta $y=1$.
+Se refleja $\mathrm{P}$ en esa recta. La reflexión conserva la abscisa y lleva la ordenada $4$ a $2\cdot1-4=-2$, de modo que el
+simétrico es $\mathrm{P}'(-1,-2)$. La recta $y=1$ es la mediatriz de $\mathrm{PP}'$, por lo que $\mathrm{PQ}=\mathrm{P}'\mathrm{Q}$ para
+todo punto $\mathrm{Q}$ de la recta. Por la desigualdad triangular,
+\[
+\mathrm{PQ}+\mathrm{QR}=\mathrm{P}'\mathrm{Q}+\mathrm{QR}\ \ge\ \mathrm{P}'\mathrm{R}
+=\sqrt{(5+1)^2+(2+2)^2}=\sqrt{52}=2\sqrt{13}.
+\]
+La igualdad exige que $\mathrm{Q}$ esté en el segmento $\mathrm{P}'\mathrm{R}$. Ese segmento une un punto de ordenada $-2$ con otro
+de ordenada $2$, así que corta la recta $y=1$. Sus puntos son
+\[
+\mathrm{P}'+t\,(\mathrm{R}-\mathrm{P}')=(-1+6t,\ -2+4t),\qquad 0\le t\le1,
+\]
+y la condición $-2+4t=1$ da $t=\frac34$, que está en $[0,1]$, y $\mathrm{Q}=\left(\frac72,1\right)$. La cota se alcanza y el mínimo es
+$2\sqrt{13}$.
+
+Comprobación directa en $\mathrm{Q}\left(\frac72,1\right)$:
+\[
+\mathrm{PQ}=\sqrt{\left(\tfrac92\right)^2+3^2}=\frac{3\sqrt{13}}{2},\qquad
+\mathrm{QR}=\sqrt{\left(\tfrac32\right)^2+1^2}=\frac{\sqrt{13}}{2},
+\]
+cuya suma es $2\sqrt{13}$. Las pendientes de $\mathrm{PQ}$ y de $\mathrm{QR}$ son $-\frac23$ y $\frac23$: los dos tramos forman
+ángulos iguales con la recta, como exige la reflexión.
+
+\TrampaSim{La distancia directa $\mathrm{PR}=\sqrt{40}=2\sqrt{10}$ es menor que $2\sqrt{13}$, pero el segmento $\mathrm{PR}$ no toca la
+recta $y=1$: es una cota que no se alcanza. Reflejar en el eje $x$ en lugar de en la recta dada lleva a
+$\mathrm{P}''(-1,-4)$ y a $\sqrt{72}=6\sqrt2$.}
+\RepasoSim{\VerHerramienta{CAL.EXTR} y \VerProblema{B2010-5}. La simetría respecto de una recta, en \VerHerramienta{GEO.BISEC}.}
+
+\SolSim{1 (3)}{Colinealidad y ortogonalidad}
+\IdeaSim{Tres puntos están alineados cuando los vectores desde uno de ellos son paralelos, es decir, cuando su determinante se anula. La pertenencia al segmento elige entre las soluciones, y la ortogonalidad se expresa con el producto escalar.}
+
+Los vectores desde $\mathrm{A}$ son $\overrightarrow{\mathrm{AB}}=(x+3,\,1)$ y $\overrightarrow{\mathrm{AC}}=(8,\,x+5)$. Son paralelos si y solo si
+\[
+(x+3)(x+5)-1\cdot8=x^2+8x+7=(x+1)(x+7)=0,
+\]
+con dos soluciones, $x=-1$ y $x=-7$. La condición «$\mathrm{B}$ está en el segmento $\mathrm{AC}$» equivale a
+$\overrightarrow{\mathrm{AB}}=t\,\overrightarrow{\mathrm{AC}}$ con $0\le t\le1$.
+Si $x=-1$, $\overrightarrow{\mathrm{AB}}=(2,1)$ y $\overrightarrow{\mathrm{AC}}=(8,4)$, de modo que $t=\frac14$. Si $x=-7$,
+$\overrightarrow{\mathrm{AB}}=(-4,1)$ y $\overrightarrow{\mathrm{AC}}=(8,-2)$, de modo que $t=-\frac12<0$: $\mathrm{B}$ queda del otro lado de
+$\mathrm{A}$, fuera del segmento. Por tanto $x=-1$, y entonces $\overrightarrow{\mathrm{AC}}=(8,4)$.
+
+El vector $\vec d=(3,y)$ es ortogonal a $\overrightarrow{\mathrm{AC}}$ si su producto escalar con él es nulo:
+$3\cdot8+4y=0$, de donde $y=-6$.
+
+\TrampaSim{Las dos raíces del determinante dan puntos alineados, pero solo una cumple la condición del segmento. Con $x=-7$, el vector
+$\overrightarrow{\mathrm{AC}}$ sería $(8,-2)$ y la segunda casilla saldría $12$, valor que corresponde a una configuración excluida por el
+enunciado.}
+\PautaSim{Cada casilla vale $4$ puntos y se califica por separado.}
+\RepasoSim{\VerHerramienta{VEC.PARAL} y \VerProblema{B2023-1-6}. La colinealidad de tres puntos, también en \VerProblema{B2006-1-4}.}
+
+\SolSim{1 (4)}{Ángulo doble}
+\IdeaSim{La relación entre $b$ y $2a$ convierte $\cos b$ en el seno del ángulo doble. El intervalo de $a$ fija el signo de $\sin a$.}
+
+Como $0<a<\frac\pi2$, se tiene $\sin a>0$, y de $\sin^2a=1-\frac49=\frac59$ resulta $\sin a=\frac{\sqrt5}{3}$. De $b=2a-\frac\pi2$,
+\[
+\cos b=\cos\left(2a-\frac\pi2\right)=\cos2a\cos\frac\pi2+\sin2a\sin\frac\pi2=\sin2a.
+\]
+Por la fórmula del ángulo doble,
+\[
+\sin2a=2\sin a\cos a=2\cdot\frac{\sqrt5}{3}\cdot\frac23=\frac{4\sqrt5}{9}.
+\]
+Comprobación: $\cos a=\frac23<\frac{\sqrt2}{2}$ implica $a>\frac\pi4$, de modo que $b=2a-\frac\pi2$ está en $\left(0,\frac\pi2\right)$ y su
+coseno es positivo, como el resultado.
+
+\TrampaSim{La otra raíz de $\sin^2a=\frac59$, $-\frac{\sqrt5}{3}$, daría $-\frac{4\sqrt5}{9}$; el intervalo de $a$ la descarta. Además,
+$\cos2a=-\frac19$ interviene en $\sin b=-\cos2a$, no en $\cos b$.}
+\RepasoSim{\VerHerramienta{TRI.DOBLE} y \VerProblema{B2015-1-2}.}
+
+\SolSim{1 (5)}{Conteo de puntos enteros}
+\IdeaSim{El interior del triángulo se describe con tres desigualdades estrictas. Se fija $y$, la variable de mayor coeficiente, y para cada valor se cuentan los $x$ positivos que cumplen la desigualdad estricta; las filas donde el límite es entero merecen una atención aparte.}
+
+El triángulo tiene vértices $(0,0)$, $\left(\frac{100}{3},0\right)$ y $\left(0,\frac{100}{13}\right)$. Sus puntos estrictamente
+interiores son los que cumplen $x>0$, $y>0$ y $3x+13y<100$; con coordenadas enteras, $x\ge1$ e $y\ge1$.
+Como $x\ge1$, la desigualdad exige $13y<100-3x\le97$, de modo que $y\le7$. Para cada $y$ de $1$ a $7$, los $x$ positivos admitidos son los
+enteros con $3x<100-13y$:
+\[
+\begin{array}{c|ccccccc}
+y & 1 & 2 & 3 & 4 & 5 & 6 & 7\\\hline
+100-13y & 87 & 74 & 61 & 48 & 35 & 22 & 9\\
+x\ \text{máximo} & 28 & 24 & 20 & 15 & 11 & 7 & 2
+\end{array}
+\]
+En las filas $y=1,4,7$ el número $100-13y$ es múltiplo de $3$ ($87$, $48$ y $9$): como la desigualdad es estricta, el mayor $x$ es una
+unidad menor que el cociente ($29-1$, $16-1$ y $3-1$). En las demás filas es la parte entera del cociente. La suma es
+\[
+28+24+20+15+11+7+2=107.
+\]
+Contraste: si se contara también el lado inclinado ($\le$ en lugar de $<$), entrarían además los tres puntos $(29,1)$, $(16,4)$ y $(3,7)$, que están sobre la recta
+$3x+13y=100$ y tienen coordenadas enteras positivas; el total sería $110$. Con $3x+13y<30$, la misma técnica da $5$ puntos con $y=1$ y $1$ con $y=2$, y la
+lista $(1,1),\dots,(5,1),(1,2)$ lo confirma.
+
+\TrampaSim{Tomar la parte entera de $(100-13y)/3$ también en las filas donde el cociente es entero cuenta los puntos de la recta y da
+$110$. El enunciado pide puntos estrictamente interiores, lo que excluye los tres lados: no cuentan los puntos de la recta ni los de los ejes $x=0$, $y=0$.}
+\RepasoSim{\VerHerramienta{ALG.ENT} y \VerProblema{B2017-1-6}.}
+
+\SolSim{1 (6)}{Recta tangente a una cúbica}
+\IdeaSim{La tangencia entre una recta y la gráfica de un polinomio equivale a una raíz múltiple de la ecuación que iguala sus ordenadas. Agrupando los términos con $m$ aparece un factor lineal independiente de $m$; la raíz doble sale de dos casos: que ese factor divida también al cociente, o que el cociente tenga una raíz doble.}
+
+La recta es tangente a la curva en el punto de abscisa $x_0$ exactamente cuando $x_0$ es raíz de multiplicidad al menos $2$ de la
+diferencia entre las dos funciones, es decir, de la ecuación $x^{3}+3x^{2}-4x=m(1-x)$. Al pasar todo a un lado y agrupar,
+\[
+x^{3}+3x^{2}+(m-4)x-m=x(x-1)(x+4)+m(x-1)=(x-1)\left(x^{2}+4x+m\right).
+\]
+Hay raíz doble en dos casos y solo en ellos: el factor $x-1$ divide también al cuadrático, o el cuadrático tiene una raíz doble.
+
+\textbf{(a)} Si $x=1$ es raíz del cuadrático, $1+4+m=0$ y $m=-5$. Entonces
+\[
+x^2+4x-5=(x-1)(x+5)\quad\text{y}\quad x^{3}+3x^{2}-9x+5=(x-1)^2(x+5),
+\]
+con raíz doble $1$ y raíz simple $-5$: la recta $y=5x-5$ es tangente en $(1,0)$.
+
+\textbf{(b)} Si el cuadrático tiene raíz doble, su discriminante $16-4m$ se anula: $m=4$. Entonces
+\[
+x^2+4x+4=(x+2)^2\quad\text{y}\quad x^{3}+3x^{2}-4=(x-1)(x+2)^2,
+\]
+con raíz doble $-2$ y raíz simple $1$: la recta $y=4-4x$ es tangente en $(-2,12)$ y vuelve a cortar la curva en $(1,0)$.
+
+En ningún caso hay raíz triple, pues eso exigiría que el cuadrático fuera $(x-1)^2$. En orden creciente, $m=-5$ y $m=4$.
+
+Contraste: por el método del punto de contacto, la tangente en $x=s$ tiene pendiente $3s^2+6s-4$ y pasa por $(1,0)$ si
+$s^3+3s^2-4s+(3s^2+6s-4)(1-s)=0$, es decir, $s^3-3s+2=(s-1)^2(s+2)=0$. Con $s=1$ la pendiente es $5=-m$, y con $s=-2$ es
+$-4=-m$: los mismos dos valores.
+
+\TrampaSim{Anular solo el discriminante del cuadrático da $m=4$ y pierde el caso $m=-5$, en el que la raíz doble nace de que $1$ anula
+ambos factores. Tampoco basta pensar que, como la recta y la curva pasan por $(1,0)$, la tangencia es ahí: con $m=4$ el punto de
+contacto es $(-2,12)$.}
+\PautaSim{Cada casilla vale $4$ puntos y se califica por separado.}
+\RepasoSim{\VerHerramienta{ALG.RESTO} y \VerProblema{B2018-1-3}; para la recta tangente, \VerHerramienta{CAL.TANGEN}.}
+
+\SolSim{2}{Estudio de una cúbica}
+\IdeaSim{La raíz dada permite dividir $f$ entre $x-6$ y reducir la factorización a una ecuación cuadrática. Los signos de $f$ se leen en esa factorización, y los de $f'$, en la suya. Con el coeficiente principal negativo, el esquema habitual de signos y de monotonía queda invertido, y que $f$ sea negativa no dice si crece o decrece.}
+
+\textbf{Factorización de $f$ (casillas~1 y 2).} La raíz dada cumple
+\[
+f(6)=-72+144+198-270=0.
+\]
+Al multiplicar $f$ por $-3$,
+\[
+-3f(x)=x^{3}-12x^{2}-99x+810,
+\]
+y la división sintética entre $x-6$ da
+\[
+\begin{array}{r|rrrr}
+6 & 1 & -12 & -99 & 810\\
+  &   & 6 & -36 & -810\\\hline
+  & 1 & -6 & -135 & 0
+\end{array}
+\]
+de modo que $-3f(x)=(x-6)\left(x^{2}-6x-135\right)$. El discriminante del cociente es $36+540=576=24^{2}$, y sus raíces son
+$\frac{6\pm24}{2}$, es decir, $15$ y $-9$. Así
+\[
+f(x)=-\frac13(x-6)(x+9)(x-15),
+\]
+con tres raíces simples distintas. Como $-9<15$, las casillas~1 y 2 contienen $-9$ y $15$. Comprobación con Vieta: la suma de las
+raíces es $-\dfrac{4}{-1/3}=12=-9+6+15$ y su producto es $-\dfrac{-270}{-1/3}=-810=(-9)\cdot6\cdot15$.
+
+\textbf{Signo de $f$ (casillas~3 y 4).} Las tres raíces son simples, así que el signo de $f$ cambia en cada una. Si $-9<x<6$, se tiene
+$x+9>0$, $x-6<0$ y $x-15<0$; el producto $(x+9)(x-6)(x-15)$ es positivo y, por el factor $-\frac13$, $f(x)<0$: \emph{negative}.
+Si $6<x<15$, el producto es negativo ($x-15<0$ y los otros dos factores son positivos) y $f(x)>0$: \emph{positive}.
+Comprobación numérica: $f(0)=-270<0$ y $f(10)=-\frac{1000}{3}+400+330-270=\frac{380}{3}>0$.
+
+\textbf{Derivada (casillas~5 a 8).} Se tiene
+\[
+f'(x)=-x^{2}+8x+33=-\left(x^{2}-8x-33\right)=-(x-11)(x+3),
+\]
+pues el discriminante de $x^{2}-8x-33$ es $64+132=196=14^{2}$ y sus raíces son $\frac{8\pm14}{2}$, es decir, $11$ y $-3$. Las casillas~5 y 6
+contienen $8$ y $33$. Con $-3<11$, las casillas~7 y 8 contienen $-3$ y $11$.
+
+\textbf{Monotonía (casillas~9 a 11).} El signo de $f'$ es opuesto al del producto $(x+3)(x-11)$. Si $x<-3$, ambos factores son negativos,
+el producto es positivo y $f'(x)<0$: \emph{decreasing}. Si $-3<x<11$, el producto es negativo y $f'(x)>0$: \emph{increasing}. Si $x>11$,
+ambos factores son positivos y $f'(x)<0$: \emph{decreasing}.
+
+\TrampaSim{El coeficiente principal es $-\frac13$. Aplicar el esquema de una cúbica de coeficiente positivo cambia las casillas~3 y 4 y las
+casillas~9 a 11 (creciente, decreciente, creciente). Además, «negativa» y «decreciente» son propiedades distintas, y los puntos
+críticos $-3$ y $11$ no son raíces de $f$: en el tramo $(-9,6)$ la función es negativa, pero decrece hasta $x=-3$, donde vale
+$f(-3)=-324$, y crece después; en $(6,15)$ es positiva y alcanza su máximo local en $x=11$, con $f(11)=\frac{400}{3}$. Por eso no sirve
+buscar la raíz entre los puntos críticos.}
+\PautaSim{Cada casilla vale $4$ puntos, hasta $44$, y se califica por separado.}
+\RepasoSim{\VerHerramienta{CAL.CUBICA} y \VerProblema{B2023-2}. La división por el factor conocido $x-6$, en \VerHerramienta{ALG.RESTO}.}
+
+\SolSim{3}{Probabilidad sin reposición con cifras}
+\IdeaSim{Al no devolver las cartas, las extracciones no son independientes, pero las $6\cdot5\cdot4=120$ ternas ordenadas de números distintos son equiprobables. Los múltiplos de $4$ dependen solo de las dos últimas cifras, $X-Y$ solo de $a-b$, y la carta $c$ se escoge entre las cuatro que quedan.}
+
+El espacio muestral son las ternas ordenadas $(a,b,c)$ de números distintos del $1$ al $6$, en total $6\cdot5\cdot4=120$. Cada una tiene
+probabilidad $\frac16\cdot\frac15\cdot\frac14=\frac1{120}$, pues en cada extracción cada carta que queda es igual de probable.
+Fijados dos de los números, el tercero es cualquiera de las cuatro cartas restantes. Por tanto, cada par ordenado $(a,b)$ de números
+distintos corresponde a $4$ ternas, y los $30$ pares son equiprobables.
+
+\textbf{(1) Progresión aritmética.} La condición $b-a=c-b$ significa que $b=a+d$ y $c=a+2d$, donde $d=b-a$ es la razón común. Como las
+cartas son distintas, $d\ne0$, y los tres términos deben estar entre $1$ y $6$. Si $d=1$, el primer término es $a=1,\dots,4$: $4$ ternas; si
+$d=-1$, es $a=3,\dots,6$: $4$ ternas. Si $d=2$, $a\in\{1,2\}$, y si $d=-2$, $a\in\{5,6\}$: $2$ ternas en cada caso. Con $|d|\ge3$ no caben
+tres términos. Hay $12$ ternas favorables y la probabilidad es $\frac{12}{120}=\frac1{10}$.
+
+\textbf{(2) Múltiplos de $4$.} Como $100a$ es múltiplo de $4$, $X\equiv10b+c\equiv2b+c\pmod4$, y $a$ no interviene. Como $2b$ es par,
+$c$ debe ser par. Si $c=2$, $2b+2\equiv0\pmod4$ exige $b$ impar: $b\in\{1,3,5\}$. Si $c=4$, $2b+4\equiv0\pmod4$ exige $b$ par y
+distinto de $c$: $b\in\{2,6\}$. Si $c=6$, $2b+6\equiv0\pmod4$ exige $b$ impar: $b\in\{1,3,5\}$. Los pares $(b,c)$ válidos son $(1,2),(3,2),(5,2),(2,4),(6,4),(1,6),(3,6),(5,6)$: $8$ pares. Para cada uno, $a$ es cualquiera de las cuatro
+cartas restantes, de modo que hay $8\cdot4=32$ ternas y la probabilidad es $\frac{32}{120}=\frac4{15}$.
+
+Para el mayor $X$ conviene $a=6$. Entonces $b$ y $c$ no pueden ser $6$, y de los pares válidos sin el $6$, $(1,2),(3,2),(5,2),(2,4)$, el de
+mayor $10b+c$ es $(5,2)$: $X=652=4\cdot163$. Si $a\le5$, $X<600$. El número $656=4\cdot164$ sería mayor, pero repite el $6$ y no se puede formar.
+
+\textbf{(3) Diferencia.} Se tiene $X-Y=(100a+10b+c)-(100b+10a+c)=90(a-b)$, y $c$ no interviene. Entonces $X>Y$ equivale a $a>b$. Como
+$a\ne b$, el intercambio de $a$ y $b$ pone en correspondencia los pares con $a>b$ y los pares con $a<b$: $15$ de los $30$ pares cumplen
+$a>b$, y la probabilidad es $\frac12$. Para $X-Y>200$ hace falta $90(a-b)>200$; como $90\cdot2=180<200<270=90\cdot3$, esto equivale a
+$a-b\ge3$. Los pares son $(4,1),(5,2),(6,3)$ con diferencia $3$, $(5,1),(6,2)$ con diferencia $4$ y $(6,1)$ con diferencia $5$: $6$ de $30$.
+La probabilidad es $\frac15$.
+
+\textbf{(4) Suma máxima.} Se tiene $X+Y=110(a+b)+2c$. Si $a+b\le10$, la suma no pasa de $110\cdot10+2\cdot6=1112$. El valor $a+b=11$ solo
+lo dan $\{a,b\}=\{5,6\}$, y entonces $c$ es una de las cartas $1,2,3,4$. La mayor es $c=4$, de modo que el máximo es
+$110\cdot11+2\cdot4=1218$, con $(a,b,c)=(5,6,4)$ o $(6,5,4)$. Comprobación con $(5,6,4)$: $X=564$, $Y=654$ y $X+Y=1218$.
+
+\TrampaSim{Tratar las extracciones como independientes, con $6^3=216$ ternas, cambia las respuestas: $\frac{18}{216}=\frac1{12}$ en (1),
+porque entran las ternas constantes; $\frac{15}{36}=\frac5{12}$ para $X>Y$ en (3), porque hay empates $a=b$; y $1332=666+666$ en (4), que
+exigiría tres cartas~$6$. También en el modelo correcto hay que descartar el $656$ en (2), que repite el $6$, y contar en (1) las
+progresiones decrecientes: solo las crecientes darían $\frac6{120}=\frac1{20}$. En (3), la diferencia $a-b=2$ da $180$, que no supera
+$200$: incluirla daría $\frac{10}{30}=\frac13$.}
+\PautaSim{Cada casilla vale $4$ puntos: $4$, $8$, $8$ y $4$ puntos en los incisos (1) a (4).}
+\RepasoSim{\VerHerramienta{PRO.DADOS} y \VerProblema{B2023-3}. Las ordenaciones sin repetición de cifras, en \VerHerramienta{CMB.PERM}.}

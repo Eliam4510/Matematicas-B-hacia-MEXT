@@ -1,0 +1,23 @@
+{
+  "id": "B2007-1-4",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 2,
+  "nivel_transferencia": 2,
+  "nivel_combinada": 2,
+  "nivel_inversa": 3,
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "GEO.TRIANG"
+  ],
+  "problemas_citados": [
+    "B2008-2",
+    "B2014-2",
+    "B2020-2"
+  ],
+  "dificultad_propuesta": null,
+  "notas": ""
+}

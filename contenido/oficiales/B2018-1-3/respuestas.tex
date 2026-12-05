@@ -1,0 +1,117 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2018 · Sección 1 · Pregunta 3 (B2018-1-3)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{«Divisible por $(x - 2)^2$» significa raíz doble en $x = 2$: dos condiciones sobre $P$.}
+\Pista{Imponer $P(2) = 0$ y $P^{\prime}(2) = 0$; las dos son lineales en $a$ y $b$.}
+\Pista{Salen $2a + b = -3$ y $3a + b = -7$.}
+\Respuesta{\Valor{1}{$-4$}\Valor{2}{5}}
+% verif dato: P(x) = x**4 + a*x**3 + b*x**2 - 4*x + 4
+% verif: a = -4; b = 5
+\begin{Cuenta}
+\F{\Ini{P(2)}{= 16 + 8a + 4b - 8 + 4}}{sustituir $x$ por $2$}
+\F{\Sig{= 8a + 4b + 12 = 0}}{primera condición: $2a + b = -3$}
+\F{$P'(x) = 4x^3 + 3ax^2 + 2bx - 4$}{derivada término a término}
+\F{\Ini{P'(2)}{= 32 + 12a + 4b - 4}}{sustituir $x$ por $2$}
+\F{\Sig{= 12a + 4b + 28 = 0}}{segunda condición: $3a + b = -7$}
+\F{Restando: $a = -7 - (-3) = -4$, y $b = -3 - 2a = 5$}{$b$ se elimina}
+\F{$P(x) = x^4 - 4x^3 + 5x^2 - 4x + 4 = (x - 2)^2(x^2 + 1)$}{comprobación: desarrollar el producto}
+\end{Cuenta}
+\SiSeObtuvo{$a = 1$, $b = -5$}{se impuso $P(-2) = 0$ en lugar de $P^{\prime}(2) = 0$; con ese par, $P^{\prime}(2) = 20$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Si $c$ es una raíz doble, $P^{\prime}(c) = 0$: esa ecuación no contiene a $k$ y da los candidatos para $c$.}
+\Pista{Para cada candidato, la condición $P(c) = 0$ da el valor de $k$.}
+\Pista{La otra raíz sale de que la suma de las tres raíces es $0$, pues no hay término en $x^2$.}
+\Respuesta{Si $k = 2$, raíz doble $1$ y raíz simple $-2$. Si $k = -2$, raíz doble $-1$ y raíz simple $2$.}
+% verif dato: P(x) = x**3 - 3*x + k
+\begin{Cuenta}
+\F{$P'(x) = 3x^2 - 3 = 0$, de donde $x^2 = 1$ y $c = 1$ o $c = -1$}{una raíz doble anula $P'$}
+% verif: k = 2
+\F{Si $c = 1$: $P(1) = 1 - 3 + k = k - 2 = 0$, de donde $k = 2$}{$P(c) = 0$}
+\F{$P(x) = x^3 - 3x + 2 = (x - 1)^2(x + 2)$}{desarrollar el producto}
+\F{Suma de raíces $1 + 1 + r = 0$, de donde $r = -2$}{no hay término en $x^2$: Vieta}
+% verif: limpiar
+% verif dato: P(x) = x**3 - 3*x + k
+% verif: k = -2
+\F{Si $c = -1$: $P(-1) = -1 + 3 + k = k + 2 = 0$, de donde $k = -2$}{$P(c) = 0$}
+\F{$P(x) = x^3 - 3x - 2 = (x + 1)^2(x - 2)$}{desarrollar el producto}
+\F{Suma de raíces $-1 - 1 + r = 0$, de donde $r = 2$}{no hay término en $x^2$: Vieta}
+\F{Con el discriminante de $x^3 + px + q$, $4p^3 + 27q^2 = 0$: $p = -3$ y $q = k$ dan $-108 + 27k^2 = 0$, de donde $k = \pm 2$}{raíz múltiple si y solo si el discriminante se anula; con $p \neq 0$, doble}
+\end{Cuenta}
+\SiSeObtuvo{solo $k = 2$}{se resolvió $x^2 = 1$ quedándose con $x = 1$. Las dos soluciones son candidatas, y cada una da un valor de $k$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Tangente al eje $x$ en $x = -1$ significa que $x = -1$ es raíz doble de $y$.}
+\Pista{El punto $(0, 3)$ da $c$ directamente; las otras dos condiciones son $f(-1) = 0$ y $f^{\prime}(-1) = 0$.}
+\Pista{Para (2), la tercera raíz sale de la suma de las raíces, $-a$.}
+\Respuesta{(1) $a = 5$, $b = 7$, $c = 3$. (2) El punto $(-3, 0)$.}
+% verif dato: f(x) = x**3 + a*x**2 + b*x + c
+% verif: a = 5; b = 7; c = 3
+\begin{Cuenta}
+\F{$f(0) = c = 3$}{la gráfica pasa por $(0, 3)$}
+\F{\Ini{f(-1)}{= -1 + a - b + 3}}{sustituir $x$ por $-1$}
+\F{\Sig{= a - b + 2 = 0}}{primera condición: $a - b = -2$}
+\F{$f'(x) = 3x^2 + 2ax + b$}{derivada término a término}
+\F{\Ini{f'(-1)}{= 3 - 2a + b}}{sustituir $x$ por $-1$}
+\F{\Sig{= 0}}{tangente al eje $x$: pendiente nula; $2a - b = 3$}
+\F{Restando: $a = 3 - (-2) = 5$, y $b = a + 2 = 7$}{$b$ se elimina}
+\F{$f(x) = x^3 + 5x^2 + 7x + 3 = (x + 1)^2(x + 3)$}{desarrollar el producto}
+\F{Tercera raíz $r$: $-1 - 1 + r = -a = -5$, de donde $r = -3$}{suma de raíces: $-a$}
+\F{El otro punto es $(-3, 0)$}{$f(-3) = 0$}
+\F{Otra vía, más corta: $f$ es mónico con la raíz doble $-1$, de modo que $f(x) = (x + 1)^2(x - r)$ y $f(0) = -r = 3$ da $r = -3$}{forma factorizada}
+\F{$(x + 1)^2(x + 3) = x^3 + 5x^2 + 7x + 3$: se leen $a = 5$, $b = 7$ y $c = 3$}{desarrollar el producto}
+\end{Cuenta}
+\SiSeObtuvo{$(-1, 0)$}{es el punto de tangencia, que ya era dato. La raíz doble cuenta dos veces en la suma de raíces: la tercera raíz es $-a - 2(-1) = -3$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{«Divisible por $(x - 1)^2$» da dos condiciones sobre $P$ en $x = 1$ (\VerHerramienta{ALG.RESTO}); con ellas se hallan $a$ y $b$.}
+\Pista{Con $a$ y $b$ conocidos, dividir dos veces entre $x - 1$ con la regla de Ruffini: queda $P = (x - 1)^2$ por una cuadrática, y la desigualdad se estudia sobre los factores.}
+\Pista{El cuadrado $(x - 1)^2$ nunca es negativo y solo se anula en $x = 1$; el signo de la cuadrática se lee entre sus raíces, como en \VerHerramienta{CUA.DESIG}. Atención al punto $x = 1$.}
+\Respuesta{$a = -4$ y $b = -2$; $P(x) > 0$ si y solo si $x < -3$, $-1 < x < 1$ o $x > 1$.}
+% verif dato: P(x) = x**4 + 2*x**3 + a*x**2 + b*x + 3
+% verif: a = -4; b = -2
+\begin{Cuenta}
+\F{\Ini{P(1)}{= 1 + 2 + a + b + 3}}{sustituir $x$ por $1$}
+\F{\Sig{= a + b + 6 = 0}}{primera condición: $a + b = -6$}
+\F{$P'(x) = 4x^3 + 6x^2 + 2ax + b$}{derivada término a término}
+\F{\Ini{P'(1)}{= 4 + 6 + 2a + b}}{sustituir $x$ por $1$}
+\F{\Sig{= 2a + b + 10 = 0}}{segunda condición: $2a + b = -10$}
+\F{Restando la primera ecuación de la segunda: $a = -10 - (-6) = -4$, y $b = -6 - a = -2$}{$b$ se elimina; $b$, de $a + b = -6$}
+\F{Ruffini con $1$ sobre $1, 2, -4, -2, 3$: da $1, 3, -1, -3$ y luego $1, 4, 3$, con restos $0$ y $0$}{dos restos nulos: $(x - 1)^2$ divide a $P$}
+\F{$P(x) = (x - 1)^2(x^2 + 4x + 3) = (x - 1)^2(x + 1)(x + 3)$}{$x^2 + 4x + 3 = (x + 1)(x + 3)$}
+\F{$(x - 1)^2 \ge 0$ y vale $0$ solo en $x = 1$: $P(x) > 0$ si y solo si $x \ne 1$ y $(x + 1)(x + 3) > 0$}{producto positivo: el cuadrado no es negativo, y nulo solo en $1$}
+\F{$(x + 1)(x + 3) > 0$ si y solo si $x < -3$ o $x > -1$}{parábola abierta hacia arriba: positiva fuera de las raíces $-3$ y $-1$}
+\F{Quitando $x = 1$, que está en $x > -1$: $x < -3$, $-1 < x < 1$ o $x > 1$}{$P(1) = 0$ no cumple $P(x) > 0$}
+\F{Comprobación: $P(-4) = 75$, $P(-2) = -9$, $P(0) = 3$, $P(1) = 0$ y $P(2) = 15$}{signos $+$, $-$, $+$, $0$, $+$: coinciden con el resultado}
+\end{Cuenta}
+\SiSeObtuvo{$x < -3$ o $x > -1$}{se resolvió solo la cuadrática. El factor $(x - 1)^2$ anula $P$ en $x = 1$, que está en $x > -1$, y la desigualdad es estricta: $x = 1$ no cumple $P(x) > 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{El resto de dividir entre $(x - 1)^2$ es una recta que coincide con $P$ en valor y en derivada en $x = 1$: $R(x) = P(1) + P^{\prime}(1)(x - 1)$ (\VerHerramienta{ALG.RESTO}).}
+\Pista{Igualar $R(x)$ con $2x - 3$: la pendiente da $P^{\prime}(1)$ y el valor en $x = 1$ da $P(1)$.}
+\Pista{Con $P(1) = 2a + b - 5$ y $P^{\prime}(1) = 5a + b + 4$ queda un sistema lineal en $a$ y $b$, el mismo del problema con otro segundo miembro.}
+\Respuesta{$a = -2$ y $b = 8$.}
+% verif dato: P(x) = x**4 + a*x**3 + a*x**2 + b*x - 6
+% verif: a = -2; b = 8
+\begin{Cuenta}
+\F{$R(x) = P(1) + P^{\prime}(1)(x - 1)$, de grado menor que $2$, es el resto de dividir entre $(x - 1)^2$}{raíz doble $1$: $R$ y $P$ coinciden en valor y en derivada}
+\F{$R(1) = 2 \cdot 1 - 3 = -1$ y $R^{\prime}(x) = 2$, de donde $P(1) = -1$ y $P^{\prime}(1) = 2$}{$R(x) = 2x - 3$}
+\F{\Ini{P(1)}{= 1 + a + a + b - 6}}{sustituir $x$ por $1$}
+\F{\Sig{= 2a + b - 5 = -1}}{primera condición: $2a + b = 4$}
+\F{$P'(x) = 4x^3 + 3ax^2 + 2ax + b$}{derivada término a término}
+\F{\Ini{P'(1)}{= 4 + 3a + 2a + b}}{sustituir $x$ por $1$}
+\F{\Sig{= 5a + b + 4 = 2}}{segunda condición: $5a + b = -2$}
+\F{Restando: $3a = -2 - 4 = -6$, de donde $a = -2$; y $b = 4 - 2a = 8$}{$b$ se elimina; $b$, de $2a + b = 4$}
+\F{\Ini[Comprobación:]{P(x)}{= x^4 - 2x^3 - 2x^2 + 8x - 6}}{con $a = -2$ y $b = 8$}
+\F{\Sig{= (x - 1)^2(x^2 - 3) + 2x - 3}}{desarrollar el producto: cociente $x^2 - 3$ y resto $2x - 3$}
+\end{Cuenta}
+La respuesta es única: el sistema es el del problema, de determinante $2 \cdot 1 - 1 \cdot 5 = -3 \neq 0$, y tiene una sola solución para cada resto $ux + v$ que se fije; el problema es el caso del resto nulo.
+\SiSeObtuvo{$a = -\frac{4}{3}$, $b = \frac{14}{3}$}{se tomó el término independiente del resto, $-3$, como $P(1)$. Pero $P(1)$ es el valor del resto en $x = 1$, $2 \cdot 1 - 3 = -1$; solo la pendiente, $2$, da $P^{\prime}(1)$. Los valores no enteros delatan el error.}
+\end{SolucionPractica}

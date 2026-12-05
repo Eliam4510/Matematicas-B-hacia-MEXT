@@ -1,0 +1,79 @@
+% =====================================================================
+%  Cara B · MEXT 2008 · Sección 1 · Pregunta 4 (B2008-1-4)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Las dos tangentes desde $\mathrm{P}$ (azul) tocan a $C$ en $\mathrm{A}$ y en $\mathrm{A}'$; los radios $\mathrm{OA}$ y $\mathrm{OA}'$ son perpendiculares a ellas. Ambas miden $\sqrt{13}$.]{solucion}
+\begin{Estrategia}
+La tangente a una circunferencia es perpendicular al radio en el punto de contacto: el triángulo $\mathrm{OAP}$, con $\mathrm{O}$ el centro de $C$, es rectángulo en $\mathrm{A}$. MEXT evalúa reconocer que la longitud pedida no necesita el punto $\mathrm{A}$, que ni siquiera es único (hay dos tangentes por $\mathrm{P}$): basta \idea{el cuadrado de la hipotenusa menos el del radio}, $\mathrm{AP}^2 = \mathrm{OP}^2 - r^2$ (\VerHerramienta{GEO.TANG}). Se completa el cuadrado para leer el centro y el radio, se comprueba que $\mathrm{P}$ es exterior y se aplica el teorema de Pitágoras.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: r = sqrt(5); AP = sqrt(13)
+\begin{Cuenta}
+\F{\M{x^2 + y^2 - 2x - 4 = 0 \iff (x - 1)^2 + y^2 = 5}}{completar el cuadrado: $x^2 - 2x = (x - 1)^2 - 1$}
+\F{Centro $\mathrm{O}(1, 0)$ y radio $r = \sqrt{5}$}{forma $(x - p)^2 + (y - q)^2 = r^2$}
+\F{\M{\mathrm{OP}^2 = (4 - 1)^2 + (3 - 0)^2 = 9 + 9 = 18}}{distancia entre $\mathrm{O}$ y $\mathrm{P}$}
+\F{$\mathrm{OP}^2 = 18 > 5 = r^2$: $\mathrm{P}$ es exterior a $C$}{hay tangentes por $\mathrm{P}$}
+\F{El triángulo $\mathrm{OAP}$ es rectángulo en $\mathrm{A}$, con hipotenusa $\mathrm{OP}$}{tangente $\perp$ radio}
+\F{\Ini{\mathrm{AP}^2}{= \mathrm{OP}^2 - \mathrm{OA}^2}}{Pitágoras}
+\F{\Sig{= 18 - 5 = 13}}{$\mathrm{OA} = r$}
+\F{Por tanto, $\mathrm{AP} = \sqrt{13}$}{$\mathrm{AP} > 0$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\sqrt{13}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}La cuenta no depende de cuál de las dos tangentes se tome: el otro punto de contacto, $\mathrm{A}'$, da el mismo triángulo rectángulo, con la misma hipotenusa y el mismo cateto $r$, y $\mathrm{A}'\mathrm{P} = \mathrm{AP}$. Con otra circunferencia $(x - p)^2 + (y - q)^2 = r^2$ y otro punto exterior $\mathrm{P}(x_1, y_1)$, el cuadrado de la tangente es el valor de la ecuación en $\mathrm{P}$:
+% verif dato: p = 1; q = 0; r = sqrt(5); x1 = 4; y1 = 3
+% verif: pot = 13
+\begin{Cuenta}
+\F{\Ini{\mathrm{OP}^2 - r^2}{= (x_1 - p)^2 + (y_1 - q)^2 - r^2}}{distancia entre $\mathrm{O}(p, q)$ y $\mathrm{P}(x_1, y_1)$}
+\F{\Sig{= x_1^2 + y_1^2 - 2px_1 - 2qy_1 + p^2 + q^2 - r^2}}{se desarrollan los cuadrados}
+\F{Aquí, $x^2 + y^2 - 2x - 4$ en $(4, 3)$ vale $4^2 + 3^2 - 2 \cdot 4 - 4 = 13$}{la ecuación $x^2 + y^2 + ax + by + c = 0$ con $a = -2$, $b = 0$, $c = -4$}
+\end{Cuenta}
+El signo de ese valor clasifica a $\mathrm{P}$: positivo, exterior (dos tangentes); nulo, sobre la curva (una tangente y $\mathrm{AP} = 0$); negativo, interior (ninguna tangente). Aquí vale $13 > 0$.
+
+\Apartado{La matemática detrás}El enunciado combina dos hechos de la circunferencia. El primero es que la tangente en $\mathrm{A}$ es perpendicular al radio $\mathrm{OA}$: de ahí el ángulo recto y el teorema de Pitágoras. El segundo es que $\mathrm{OP}^2 - r^2$ es la \textit{potencia} de $\mathrm{P}$ respecto de $C$: para cualquier recta por $\mathrm{P}$ que corte a $C$ en $\mathrm{X}$ e $\mathrm{Y}$, el producto $\mathrm{PX} \cdot \mathrm{PY}$ vale lo mismo, y para la tangente ($\mathrm{X} = \mathrm{Y} = \mathrm{A}$) es $\mathrm{AP}^2$. Se ve con la recta $\mathrm{OP}$, que corta a $C$ a las distancias $\mathrm{OP} - r$ y $\mathrm{OP} + r$ de $\mathrm{P}$:
+% verif: limpiar
+% verif dato: OP = sqrt(18); r = sqrt(5)
+\begin{Cuenta}
+\F{\M{(\mathrm{OP} - r)(\mathrm{OP} + r) = \mathrm{OP}^2 - r^2 = 18 - 5 = 13}}{diferencia de cuadrados}
+\end{Cuenta}
+El primer hecho se usa al revés en \VerProblema{B2009-2}: dada la tangente a una parábola en un punto, el centro de la circunferencia que la toca ahí está en la normal. Y la configuración de este problema, un punto exterior y una circunferencia, reaparece en \VerProblema{B2019-1-4}, donde ya no se pregunta por la longitud de la tangente, sino por su pendiente.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 30 s · ecuación general de la circunferencia}
+\begin{Cuenta}
+\F{\M{\mathrm{AP}^2 = 4^2 + 3^2 - 2 \cdot 4 - 4 = 13 > 0}}{valor de la ecuación en $\mathrm{P}$; $\mathrm{P}$ exterior}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · completar el cuadrado y Pitágoras, como en la Solución}
+Vale para cualquier circunferencia y cualquier punto exterior, con la ecuación en la forma que sea. El método directo exige que $x^2$ e $y^2$ tengan coeficiente $1$. Si tienen otro coeficiente común, se divide toda la ecuación por él. Al duplicar la ecuación de $C$, el valor en $\mathrm{P}$ también se duplicaría: daría $26$ en vez de $13$. Si se conoce el centro y el radio, es igual de corto calcular $\mathrm{OP}^2 - r^2$.
+\TituloMetodo{Método por coordenadas}{≈ 6 min · solo como comprobación numérica}
+Se hallan los contactos y se mide $\mathrm{AP}$. Si $\mathrm{A}$ es de contacto, $\mathrm{OA} \perp \mathrm{AP}$ y $\mathrm{A}$ está en $C$, de modo que $(x_1 - p)(x - p) + (y_1 - q)(y - q) = r^2$ (recta que une los contactos, \VerHerramienta{GEO.TANG}):
+% verif: limpiar
+% verif: x = (11 + sqrt(65))/6; y = (5 - sqrt(65))/6
+\begin{Cuenta}
+\F{\M{(4 - 1)(x - 1) + 3y = 5 \iff 3x + 3y = 8}}{recta de los contactos}
+\F{Con $y = \dfrac{8}{3} - x$ queda $9x^2 - 33x + 14 = 0$, de donde $x = \dfrac{11 \pm \sqrt{65}}{6}$ e $y = \dfrac{5 \mp \sqrt{65}}{6}$}{contactos $\mathrm{A}$ y $\mathrm{A}'$}
+\F{\Ini{\mathrm{AP}^2}{= \left(\dfrac{11 + \sqrt{65}}{6} - 4\right)^2 + \left(\dfrac{5 - \sqrt{65}}{6} - 3\right)^2}}{distancia entre $\mathrm{A}$ y $\mathrm{P}$}
+\F{\Sig{= \dfrac{(\sqrt{65} - 13)^2 + (\sqrt{65} + 13)^2}{36} = \dfrac{468}{36} = 13}}{la misma cuenta para $\mathrm{A}'$ da también 13}
+\end{Cuenta}
+Con radicales como $\sqrt{65}$ el riesgo de error es alto: el método sirve para confirmar $\sqrt{13}$ y para ver que los dos contactos dan la misma longitud.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Leer el término independiente como el cuadrado del radio: en $x^2 + y^2 - 2x - 4 = 0$, el centro es $(1, 0)$ y, al pasar $-4$ al otro lado, $r^2 = 4$. Entonces $\mathrm{AP}^2 = 18 - 4 = 14$ y $\mathrm{AP} = \sqrt{14}$.}
+\DondeError{Completar el cuadrado de $x$ suma $1$ en los dos lados: $x^2 - 2x + 1 + y^2 = 4 + 1$, luego $r^2 = 5$. En general, $r^2 = p^2 + q^2 - c$, no $-c$: aquí $1 + 0 + 4 = 5$.}
+\Comprobacion{El punto $(0, 2)$ cumple la ecuación, pues $0 + 4 - 0 - 4 = 0$, y está a distancia $\sqrt{(0 - 1)^2 + (2 - 0)^2} = \sqrt{5}$ del centro $(1, 0)$: con $r^2 = 4$ no cuadra.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Desde un punto exterior $\mathrm{P}$ a una circunferencia de centro $\mathrm{O}$ y radio $r$, cada tangente mide $\sqrt{\mathrm{OP}^2 - r^2}$ (tangente $\perp$ radio y Pitágoras), la misma para las dos tangentes; no hace falta hallar el punto de contacto.
+\Regla Si la ecuación es $x^2 + y^2 + ax + by + c = 0$, el valor $\mathrm{OP}^2 - r^2$ es el de la ecuación en $\mathrm{P}$: positivo si $\mathrm{P}$ es exterior.
+\Regla Al leer el radio de $x^2 + y^2 + ax + by + c = 0$, de centro $(p, q) = \bigl(-\frac{a}{2}, -\frac{b}{2}\bigr)$, se tiene $r^2 = p^2 + q^2 - c$, no $-c$.
+\end{LoQueTeLlevas}

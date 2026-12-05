@@ -1,0 +1,65 @@
+% =====================================================================
+%  Cara B · MEXT 2023 · Sección 1 · Pregunta 5 (B2023-1-5)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+% verif dato: f(a) = 1/(4 - a**3); u(a) = 4 - a**3
+\FiguraLateral[La función crece de $\frac{8}{59}$ a $\frac{8}{5}$ cuando $-\frac{3}{2} \le a \le \frac{3}{2}$. La asíntota vertical (de trazos), $a = 4^{1/3} \approx 1.59$, queda justo fuera del intervalo.]{solucion}
+\begin{Estrategia}
+MEXT premia hallar el mínimo sin derivar: la función encadena $a^3$, un cambio de signo y un inverso, y \idea{una función monótona alcanza sus extremos en los del intervalo} (\VerHerramienta{ALG.MONO}). Antes se comprueba que $4 - a^3$ no se anula.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{Si $a < b$, entonces $a^3 < b^3$ y $4 - a^3 > 4 - b^3$: $u(a) = 4 - a^3$ es decreciente\newline
+   \M{b^3 - a^3 = (b - a)\bigl(a^2 + ab + b^2\bigr)}}{diferencia de cubos; el segundo factor es positivo si $a \neq b$}
+\F{\M{u\!\left(-\dfrac{3}{2}\right) = 4 + \dfrac{27}{8} = \dfrac{59}{8},\quad u\!\left(\dfrac{3}{2}\right) = 4 - \dfrac{27}{8} = \dfrac{5}{8}}}{$\left(\frac{3}{2}\right)^3 = \frac{27}{8}$, y $a^3$ es impar}
+\F{\M{\dfrac{5}{8} \le 4 - a^3 \le \dfrac{59}{8}}: $u > 0$ en todo el intervalo}{$u$ decreciente: sus valores van de $\frac{59}{8}$ a $\frac{5}{8}$}
+\F{\M{\dfrac{8}{59} \le \dfrac{1}{4 - a^3} \le \dfrac{8}{5}}}{el inverso invierte el orden entre números positivos}
+\F{La cota inferior se alcanza en $a = -\frac{3}{2}$, donde $u = \frac{59}{8}$\newline
+   \M{f\!\left(-\dfrac{3}{2}\right) = \dfrac{1}{4 + 27/8} = \dfrac{1}{59/8} = \dfrac{8}{59}}}{$f = 1/u$ es creciente: decreciente compuesta con decreciente}
+\F{Comprobación: $f(0) = \dfrac{1}{4} = 0.25$, y $\dfrac{8}{59} \approx 0.136 < 0.25 < 1.6 = \dfrac{8}{5}$}{un punto interior queda entre los dos extremos}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{8}{59}$}}
+
+\begin{Discusion}
+\Apartado{Generalización: el inverso y su cero}Con $f(a) = 1/(k - a^3)$ sobre $[-r, r]$, la Solución se repite mientras el denominador conserve el signo, es decir, mientras no se anule en el intervalo:
+% verif: limpiar
+\begin{Cuenta}
+\F{$k - a^3 = 0$ solo si $a = \sqrt[3]{k}$. Con $k = 4$: $\sqrt[3]{4} \approx 1.587 > \frac{3}{2}$, pues $\bigl(\frac{3}{2}\bigr)^3 = 3.375 < 4$}{único cero del denominador ($a^3$ es creciente); queda fuera del intervalo}
+\F{Si $0 < r^3 < k$: \M{\min f = \dfrac{1}{k + r^3},\quad \max f = \dfrac{1}{k - r^3}}}{$f$ creciente en $[-r, r]$: mínimo en $-r$, máximo en $r$}
+\end{Cuenta}
+El intervalo termina a $0.09$ del cero: la condición de signo se comprueba, no se supone. La misma lectura decide \VerProblema{B2013-1-1} y el inciso (3) de \VerProblema{B2013-3} (intervalo abierto), y cierra \VerProblema{B2018-1-1} (acotar $1/(xy)$ es acotar $xy$ al revés); en \VerProblema{B2014-3} y \VerProblema{B2019-1-5} la función no es monótona.
+
+\Apartado{Método directo y método general}
+% verif dato: f(a) = 1/(4 - a**3)
+\begin{MetodoDirecto}{Método directo}{≈ 30 s · cuando se reconoce la monotonía}
+\begin{Cuenta}
+\F{$a^3 \le \frac{27}{8} < 4$, luego $4 - a^3 > 0$ en el intervalo}{signo comprobado en $a = \frac{3}{2}$, donde $a^3$ es máximo}
+\F{Con denominador positivo, la fracción es mínima donde este es máximo, en $a = -\frac{3}{2}$: $f\bigl(-\frac{3}{2}\bigr) = \frac{1}{59/8} = \frac{8}{59}$}{$4 - a^3$ es máximo en el extremo izquierdo}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · derivada, sin necesidad de reconocer la monotonía}
+% verif dato: f(a) = 1/(4 - a**3)
+\begin{Cuenta}
+\F{$4 - a^3 \ge \frac{5}{8} > 0$: $f$ es continua y derivable}{el denominador no se anula}
+\F{\M{f'(a) = \dfrac{3a^2}{(4 - a^3)^2}}}{regla del cociente: $(4 - a^3)' = -3a^2$}
+\F{$f'(a) \ge 0$ en el intervalo, y $f'(a) = 0$ solo en $a = 0$: $f$ es creciente, aunque $f'(0) = 0$}{numerador $3a^2 \ge 0$; denominador, un cuadrado positivo}
+\end{Cuenta}
+El punto crítico $a = 0$ no es un extremo: $f'$ no cambia de signo allí, igual que en $a^3$. Si cambiara, habría que comparar $f$ en los puntos críticos y en los extremos. La continuidad no es un trámite: sobre $\left[-\frac{3}{2}, 2\right]$ también $f' \ge 0$ donde $f$ está definida, pero $f$ salta de $+\infty$ a $-\infty$ en $\sqrt[3]{4}$ (\VerHerramienta{ALG.MONO}).
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{$\frac{1}{4 - a^3}$ es mínimo donde $4 - a^3$ es mínimo, en $a = \frac{3}{2}$: $4 - \frac{27}{8} = \frac{5}{8}$, y el mínimo es $\frac{8}{5}$.}
+\DondeError{El inverso invierte el orden: $\frac{8}{5}$ es el máximo; el mínimo sale del denominador máximo, $\frac{59}{8}$. Al mismo $\frac{8}{5}$ lleva $a = -\frac{3}{2}$ con $4 - \frac{27}{8}$ en lugar de $4 + \frac{27}{8}$.}
+\Comprobacion{$f(0) = \frac{1}{4} < \frac{8}{5}$: un mínimo no supera el valor de ningún otro punto. Delata las dos vías.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Una función continua y monótona en $[\alpha, \beta]$ alcanza sus extremos en $\alpha$ y $\beta$. La monotonía se reconoce por piezas; una suma de sentidos opuestos o una potencia par con el $0$ dentro del intervalo no la garantizan.
+\Regla $1/u$ invierte el orden si $u$ es continua y no se anula en el intervalo. Para $u$ monótona, $u(\alpha)\,u(\beta) > 0$ garantiza que $u$ no se anula en el intervalo (aquí $\sqrt[3]{4} \approx 1.59 > \frac{3}{2}$); con $u > 0$, el menor denominador da el mayor valor.
+\end{LoQueTeLlevas}

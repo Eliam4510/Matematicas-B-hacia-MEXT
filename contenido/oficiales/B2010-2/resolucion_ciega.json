@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "-4",
+  "-1"
+ ],
+ "notas": "x^3=6x-4 mod x^2+2x-2; P=(a+4)x-1; x irracional => a=-4, P=-1."
+}

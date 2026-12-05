@@ -1,0 +1,43 @@
+% =====================================================================
+%  Herramienta · Focos de la parábola y de la elipse (GEO.CONICA)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2025 · Sección 1 · Pregunta 3). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral{herramienta}
+\begin{Resultado}
+Sea $(h, k)$ el punto al que pasa el origen cuando la curva se traslada desde su forma canónica (se sustituye $x$ por $x - h$ e $y$ por $y - k$).
+\begin{Lista}
+\item \Entrada{Parábola de eje vertical.} Con $p \neq 0$, la curva $(x - h)^2 = 4p\,(y - k)$ es el conjunto de los puntos que equidistan del foco $\mathrm{F}(h, k + p)$ y de la directriz $y = k - p$. Su vértice es $(h, k)$ y \idea{el foco está a distancia $\lvert p \rvert$ del vértice}, hacia arriba si $p > 0$ y hacia abajo si $p < 0$. El coeficiente de $y$ es $4p$: $y = x^2$ corresponde a $p = \frac{1}{4}$. Con eje horizontal, $(y - k)^2 = 4p\,(x - h)$ tiene foco $(h + p, k)$ y directriz $x = h - p$.
+\item \Entrada{Elipse de eje mayor horizontal.} Con $a > b > 0$ y $c = \sqrt{a^2 - b^2}$, la curva $\frac{(x - h)^2}{a^2} + \frac{(y - k)^2}{b^2} = 1$ tiene focos $\mathrm{F}_1(h - c, k)$ y $\mathrm{F}_2(h + c, k)$, y todo punto $\mathrm{P}$ de ella cumple $\mathrm{PF}_1 + \mathrm{PF}_2 = 2a$. En particular, el extremo $(h, k + b)$ del eje menor está a distancia $a$ de cada foco, porque $b^2 + c^2 = a^2$. Si $b > a$, el eje mayor es vertical, $c = \sqrt{b^2 - a^2}$, los focos son $(h, k \pm c)$ y la suma vale $2b$.
+\end{Lista}
+\end{Resultado}
+
+% verif: limpiar
+\begin{Demostracion}
+\begin{Cuenta}
+\F{\Entrada{Parábola} ($h = k = 0$). Un punto $\mathrm{P}(x, y)$ equidista del foco $(0, p)$ y de la directriz $y = -p$ si y solo si\newline
+   \M{x^2 + (y - p)^2 = (y + p)^2 \iff x^2 = 4py}}{distancias no negativas: igualarlas equivale a igualar sus cuadrados; $(y + p)^2 - (y - p)^2 = 4py$}
+\F{Una traslación conserva distancias y rectas: lleva el foco al foco y la directriz a la directriz, y la ecuación pasa a $(x - h)^2 = 4p\,(y - k)$}{$(x, y) \mapsto (x + h, y + k)$}
+\F{\Entrada{Elipse} ($h = k = 0$; $\mathrm{F}_1(-c, 0)$, $\mathrm{F}_2(c, 0)$). Para $\mathrm{P}(x, y)$ de la curva\newline
+   \M{y^2 = b^2 - \dfrac{b^2}{a^2}\,x^2,\qquad \lvert x \rvert \le a}}{despejar $y^2$; $\dfrac{x^2}{a^2} \le 1$ porque $y^2 \ge 0$}
+\F{\M{\mathrm{PF}_2^2 = (x - c)^2 + y^2 = \dfrac{c^2}{a^2}\,x^2 - 2cx + a^2}}{$1 - \dfrac{b^2}{a^2} = \dfrac{c^2}{a^2}$ y $b^2 + c^2 = a^2$}
+\F{\M{\mathrm{PF}_2^2 = \left(a - \dfrac{c}{a}\,x\right)^2}}{cuadrado de un binomio}
+\F{$a - \dfrac{c}{a}\,x \ge a - c > 0$, luego $\mathrm{PF}_2 = a - \dfrac{c}{a}\,x$}{$x \le a$ y $0 < c < a$}
+\F{Cambiando $c$ por $-c$: $\mathrm{PF}_1 = a + \dfrac{c}{a}\,x$}{misma cuenta con $\mathrm{F}_1(-c, 0)$; ahora $a + \dfrac{c}{a}\,x \ge a - c > 0$ por $x \ge -a$}
+\F{\M{\mathrm{PF}_1 + \mathrm{PF}_2 = 2a}\FinDemostracion}{los términos en $x$ se cancelan}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Se da una parábola, trasladada o no, y se pide su foco, su directriz o la distancia del vértice al foco: se lleva a $(x - h)^2 = 4p\,(y - k)$ y se lee $(h, k + p)$, como en \VerProblema{B2025-1-3}. Si la ecuación viene desarrollada, se completa el cuadrado en la variable que aparece al cuadrado.
+\item El enunciado dice que un punto equidista de un punto fijo y de una recta fija: es la definición de foco y directriz, y al igualar los cuadrados de las distancias resulta la ecuación, como en la demostración.
+\item Se dan datos de una elipse (semieje menor, distancia entre focos, longitud del eje mayor) y se pide el dato que falta o la distancia de un punto de la curva a un foco: bastan $b^2 + c^2 = a^2$ y $\mathrm{PF}_1 + \mathrm{PF}_2 = 2a$. En \VerProblema{B2024-3}, dos elipses con un foco común piden usar las dos relaciones.
+\item Como comprobación: un punto de la parábola debe equidistar del foco y de la directriz, y uno de la elipse debe sumar $2a$ a los focos.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Las ecuaciones canónicas y las coordenadas que se deducen de ellas suponen ejes paralelos a los coordenados. La equidistancia al foco y a la directriz, y las relaciones entre semiejes y distancias focales de la elipse, se conservan al girar la curva. Si el eje de la parábola es oblicuo, como con foco $(1, 0)$ y directriz $x + y = 0$, la ecuación $x^2 - 2xy + y^2 - 4x + 2 = 0$ conserva un término en $xy$ y no es de la forma canónica, y se vuelve a la definición, con la distancia de un punto a una recta. En la hipérbola $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$, $\lvert\mathrm{PF}_1 - \mathrm{PF}_2\rvert = 2a$ y $c^2 = a^2 + b^2$: no se confunde con $a^2 = b^2 + c^2$ de la elipse, ni la diferencia con la suma. Y $\mathrm{PF}_1 + \mathrm{PF}_2 = 2a$ vale solo en la curva: dentro de ella la suma es menor que $2a$ y fuera, mayor.
+\end{CuandoNoSirve}
+\end{Herramienta}

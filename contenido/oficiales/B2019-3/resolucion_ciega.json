@@ -1,0 +1,14 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "h'(x)",
+    "f'(x)",
+    "g'(x)",
+    "g(x)",
+    "f(x)",
+    "h(x)",
+    "\\dfrac{1}{2} - \\dfrac{1}{e}",
+    "\\dfrac{1}{e} - \\dfrac{1}{3}"
+  ],
+  "notas": "Para x<0: h'=1+x < f'=e^x < g'=1; integrando en [x,0] invierte: g<f<h. I_1=1/2-1/e, I_2=1/e-1/3."
+}

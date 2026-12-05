@@ -1,0 +1,37 @@
+% Figura de la Solución · MEXT 2013 · Sección 2 (B2013-2)
+% y = f(x) = 3x^2 - 4x + 1 = (3x - 1)(x - 1); ceros 1/3 y 1; mínimo en (2/3, -1/3).
+% Ventana x en [-0.25, 1.45], y en [-0.55, 1.6]. Escala: 22 mm por unidad en x
+% (1.7 unidades = 37.4 mm, caben en las 4 columnas) y 17 mm en y. La curva se dibuja
+% de x = -0.1 a x = 1.4. Región rosa: entre la curva y el eje, de 1/3 a 1.
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=22mm, y=17mm,
+  xmin=-0.25, xmax=1.45, ymin=-0.55, ymax=1.6,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.04)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% región entre el eje (arriba) y la parábola (abajo), de 1/3 a 1
+\addplot[name path=ejex, draw=none, domain=0.3333333:1, samples=2] {0};
+\addplot[name path=parab, draw=none, domain=0.3333333:1, samples=60] {3*x^2 - 4*x + 1};
+\addplot[fill=rosa, draw=none] fill between[of=ejex and parab];
+% guías punteadas hasta el mínimo
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:0.6666667,0) -- (axis cs:0.6666667,-0.3333333)
+  (axis cs:0,-0.3333333) -- (axis cs:0.6666667,-0.3333333);
+% parábola (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=-0.1:1.4, samples=100, smooth] {3*x^2 - 4*x + 1};
+% ceros (resultados: azul relleno)
+\fill[color=azul] (axis cs:0.3333333,0) circle[radius=.65mm];
+\fill[color=azul] (axis cs:1,0) circle[radius=.65mm];
+% rótulos
+\node[anchor=north, inner sep=1.2pt, yshift=-.6mm] at (axis cs:0.3333333,0) {$\frac{1}{3}$};
+\node[anchor=north, inner sep=1.2pt, yshift=-.6mm] at (axis cs:1,0) {$1$};
+\node[anchor=east, inner sep=1.5pt] at (axis cs:0,-0.3333333) {$-\frac{1}{3}$};
+\node[anchor=west, inner sep=1.2pt] at (axis cs:1.38,1.25) {$f$};
+\end{axis}
+\end{tikzpicture}%

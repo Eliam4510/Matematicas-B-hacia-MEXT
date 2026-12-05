@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "\\dfrac{15}{16}"
+ ],
+ "notas": "u=log2 x, log4 x=u/2; u^2+u/2+1 mínimo en u=-1/4: 15/16."
+}

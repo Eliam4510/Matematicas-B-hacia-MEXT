@@ -1,0 +1,103 @@
+% =====================================================================
+%  Cara B · MEXT 2016 · Sección 2 (B2016-2)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Modelo: contenido/oficiales/B2019-1-3/.
+% =====================================================================
+\FiguraLateral[Proyección oblicua de $\mathrm{C}$ con $r = 1$: el semicilindro $y \ge 0$ cortado por el plano $z = y$. En rosa, la sección por $x = t$ con $t = \frac{1}{2}$; en azul, su arista sobre el plano inclinado; en discontinuo, las aristas ocultas.]{solucion}
+\begin{Estrategia}
+El inciso (1) fija el plano $x=t$. La condición $0\le z\le y$ solo admite puntos con $y\ge 0$. Al combinarla con la cota que impone el cilindro, se reconoce \idea{el triángulo bajo la recta $z=y$}. En (2) se integra su área (\VerHerramienta{CAL.VOLSEC}), como en \VerProblema{B2017-3}. Los incisos (3) y (4) pasan del volumen al área de una pared. Las longitudes del inciso (3) son el arco recorrido en la base y la altura vertical sobre ella. Al abrir la pared cilíndrica en un plano, esas longitudes se convierten en la abscisa $a$ y la ordenada $b$. El área es entonces $\int b\,da$. MEXT evalúa dos cosas: leer la condición implícita $y \ge 0$, que da la sección triangular, y pasar de una pared curva a una región plana mediante el desarrollo.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Área de la sección por $x = t$}
+% verif: s = sqrt(r**2 - t**2); S = (r**2 - t**2)/2
+\begin{Cuenta}
+\F{Los puntos de $\mathrm{C}$ cumplen $x^2 + y^2 \le r^2$ y $0 \le z \le y$. La segunda condición obliga a $y \ge 0$}{si $y < 0$ no existe $z$ con $0 \le z \le y$}
+\F{En el plano $x = t$, con $-r \le t \le r$, la primera condición queda $y^2 \le r^2 - t^2$. Con $y \ge 0$,\newline
+   \M{0 \le y \le s,\qquad s = \sqrt{r^2 - t^2}}}{$r^2 - t^2 \ge 0$, porque $\lvert t \rvert \le r$}
+\F{La sección es el conjunto de los $(y, z)$ con $0 \le z \le y \le s$: el triángulo de vértices $(0, 0)$, $(s, 0)$ y $(s, s)$}{rectángulo isósceles: la recta $z = y$ es la diagonal del cuadrado $[0, s]^2$}
+\F{\Ini{S(t)}{= \dfrac{1}{2}\,s \cdot s = \dfrac{1}{2}\,s^2 = \dfrac{1}{2}(r^2 - t^2)}}{$\frac{1}{2}\,c^2$ para catetos $c$; $s^2 = r^2 - t^2$, sin raíz}
+\F{Comprobación: $S(\pm r) = 0$}{en $t = \pm r$ la sección se reduce a un punto}
+\end{Cuenta}
+\Figura[Izquierda, la planta con $r = 1$ y $t = \frac{3}{5}$: el plano $x = t$ corta el semidisco $y \ge 0$ en el segmento $0 \le y \le s = \frac{4}{5}$ (azul). Derecha, la sección en el plano $x = t$, vista de frente en las coordenadas $(y, z)$: el triángulo de vértices $(0, 0)$, $(s, 0)$ y $(s, s)$; la hipotenusa está sobre la recta $z = y$.]{seccion}
+
+\Parte{(2)}{Volumen de $\mathrm{C}$}
+% verif: V = 2*r**3/3
+\begin{Cuenta}
+\F{Como $x^2 \le r^2$, el sólido está entre los planos $x = -r$ y $x = r$}{valores extremos de $t$}
+\F{\M{V = \int_{-r}^{r} S(t)\,dt}}{volumen por secciones (\VerHerramienta{CAL.VOLSEC})}
+\F{\Ini{V}{= \int_{-r}^{r} \dfrac{1}{2}(r^2 - t^2)\,dt = \int_{0}^{r} (r^2 - t^2)\,dt}}{integrando par: $\int_{-r}^{r} = 2\int_0^r$}
+\F{\Sig{= \left[r^2 t - \dfrac{t^3}{3}\right]_0^r = r^3 - \dfrac{r^3}{3} = \dfrac{2}{3}\,r^3}}{primitiva respecto de $t$, con $r$ constante}
+\F{Comprobación: $0 \le S(t) \le \dfrac{r^2}{2}$ y el intervalo mide $2r$, luego $0 \le V \le r^3$, y $\dfrac{2}{3}\,r^3$ lo cumple}{$V$ queda entre el mínimo y el máximo de $S$, multiplicados por la longitud $2r$ del intervalo}
+\end{Cuenta}
+
+\Parte{(3)}{Las longitudes $a$ y $b$}
+% verif: a = r*theta; b = r*sin(theta)
+\begin{Cuenta}
+\F{Los puntos de la circunferencia de la base son $\mathrm{P}(r\cos\theta,\ r\sin\theta,\ 0)$, y $(r, 0, 0)$ corresponde a $\theta = 0$. El arco de $(r, 0, 0)$ a $\mathrm{P}$ subtiende el ángulo central $\theta$, luego\newline
+   \M{a = r\theta}}{longitud de arco $=$ radio $\times$ ángulo en radianes}
+\F{Sobre $\mathrm{P}$, el sólido llega hasta el plano $z = y$, es decir, hasta la altura $y = r\sin\theta$. El segmento es vertical y su longitud es la diferencia de alturas:\newline
+   \M{b = r\sin\theta - 0 = r\sin\theta}}{$\sin\theta \ge 0$ si $0 \le \theta \le \pi$: $b$ es una longitud}
+\end{Cuenta}
+
+\Parte{(4)}{Área de la cara lateral}
+% verif: A = 2*r**2
+\Figura[Izquierda, la planta con $r = 1$ y $\theta = \frac{\pi}{3}$: el arco $a = r\theta$ (azul) va de $(r, 0)$ a $\mathrm{P}$. Derecha, la pared desarrollada en el plano $(a, z)$: la región $0 \le z \le b$ bajo la curva $b = r\sin\frac{a}{r}$, con $0 \le a \le \pi r$ (rosa); en $a = r\theta$ el segmento vertical azul mide $b = \frac{\sqrt{3}}{2}$.]{desarrollo}
+\begin{Cuenta}
+\F{La cara lateral es la parte de $x^2 + y^2 = r^2$ comprendida entre $z = 0$ y $z = y$, con $0 \le \theta \le \pi$. Un cilindro se abre sobre un plano sin estirarlo ni encogerlo: la cara se desarrolla en la región del plano $(a, z)$ dada por\newline
+   \M{0 \le a \le \pi r,\qquad 0 \le z \le b}}{el desarrollo conserva longitudes y, por tanto, áreas; $a = \pi r$ corresponde a $\theta = \pi$}
+\F{\Ini{A}{= \int_0^{\pi r} b\,da}}{área bajo la gráfica de $b$ como función de $a$}
+\F{\Sig{= \int_0^{\pi} r\sin\theta \cdot r\,d\theta}}{$a = r\theta$, de donde $da = r\,d\theta$; $b = r\sin\theta$}
+\F{\Sig{= r^2\bigl[-\cos\theta\bigr]_0^{\pi} = r^2\,(1 + 1) = 2r^2}}{primitiva de $\sin\theta$}
+\F{Comprobación: $2r^2$ es una longitud al cuadrado, como un área, y es menor que el rectángulo $\pi r \times r$ que contiene al desarrollo, de área $\pi r^2$}{$2 < \pi$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{1}{2}(r^2 - t^2)$}\Valor{2}{$\dfrac{2}{3}\,r^3$}\Valor{3}{$r\theta$}\Valor{4}{$r\sin\theta$}\Valor{5}{$2r^2$}}
+
+\begin{Discusion}
+\Apartado{Generalización a un plano de pendiente $k$}Si el plano de corte es $z = k\,y$, con $k > 0$, el plano pasa por el mismo diámetro y solo cambia su inclinación. Los pasos de la Solución se repiten con la altura multiplicada por $k$:
+% verif: limpiar
+% verif dato: s = sqrt(r**2 - t**2)
+\begin{Cuenta}
+\F{La sección es el triángulo de vértices $(0, 0)$, $(s, 0)$ y $(s, k\,s)$, de catetos $s$ y $k\,s$: \M{S(t) = \dfrac{1}{2}\,s \cdot k\,s = \dfrac{k}{2}(r^2 - t^2)}}{$\frac{1}{2}\,\cdot$ base $\cdot$ altura}
+\F{\Ini{V}{= \int_{-r}^{r} \dfrac{k}{2}(r^2 - t^2)\,dt = k \cdot \dfrac{2}{3}\,r^3}}{la integral de la Solución, multiplicada por $k$}
+\F{La altura sobre $\mathrm{P}$ es $b = k\,r\sin\theta$ y\newline
+   \M{A = \int_0^{\pi} r \cdot k\,r\sin\theta\,d\theta = 2k\,r^2}}{misma integral, multiplicada por $k$}
+\end{Cuenta}
+Sea $h = k\,r$ la altura del plano sobre el punto $(0, r, 0)$, el más alejado del diámetro: los resultados son $\frac{2}{3}\,r^2 h$ y $2r\,h$, y el problema es el caso $h = r$.
+
+\Apartado{La matemática detrás}El volumen por secciones vale con cualquier dirección de corte: lo que cambia es la dificultad de la sección. Con planos $y = u$, $0 \le u \le r$, la sección es un rectángulo de lados $2\sqrt{r^2 - u^2}$ (en $x$) y $u$ (en $z$), y la integral exige una sustitución, pero da el mismo volumen, lo que sirve de comprobación independiente de (2):
+% verif: limpiar
+\begin{Cuenta}
+\F{\Ini{V}{= \int_0^r 2u\sqrt{r^2 - u^2}\,du = \left[-\dfrac{2}{3}(r^2 - u^2)^{3/2}\right]_0^r}}{sección rectangular de área $2u\sqrt{r^2 - u^2}$; primitiva con $w = r^2 - u^2$}
+\F{\Sig{= 0 + \dfrac{2}{3}\,r^3 = \dfrac{2}{3}\,r^3}}{coincide con (2)}
+\end{Cuenta}
+Con planos $z = u$ la sección sería un segmento circular, cuya área exige una función trigonométrica inversa: no conviene. El corte $x = t$ del enunciado simplifica el cálculo porque la circunferencia $x^2 + y^2 = r^2$ deja entonces una cota constante para $y$, y $0 \le z \le y$ completa un triángulo.
+
+La cara lateral se trata como una región plana porque el cilindro es una superficie desarrollable: todas sus generatrices son paralelas y la altura se mide a lo largo de ellas. En general, sobre una curva horizontal regular por tramos, una pared de generatrices verticales de longitud integrable $b\ge 0$ tiene área $\int b\,da$, donde $a$ es la longitud de arco y la pared se recorre una sola vez. Si se inclinan las generatrices, el área de cada tira depende también del ángulo que forma la generatriz con la tangente a la base. Por ejemplo, sobre una base recta de longitud $1$, con generatrices de longitud $1$ que forman $30^\circ$ con ella, el paralelogramo tiene área $\sin30^\circ=\frac12$. Cuando la curva es una circunferencia de radio $r$ y se usa el ángulo $\theta$, $da = r\,d\theta$: el factor $r$ es el que conviene no olvidar.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · incisos (2) y (4) · solo con un plano que pasa por un diámetro de la base}
+\begin{Cuenta}
+\F{Para la cuña de un semicilindro de radio $r$ cortada por un plano que pasa por el diámetro de la base, con altura $h$ sobre el punto más alejado del diámetro: \M{V = \dfrac{2}{3}\,r^2 h,\qquad A = 2r\,h}}{Generalización de esta Discusión}
+\F{Aquí el plano $z = y$ alcanza $h = r$ en $(0, r)$: \M{V = \dfrac{2}{3}\,r^3,\qquad A = 2r^2}}{$h = r$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 8 min · incisos (1) a (4), sin fórmula memorizada}
+Es el camino de la Solución. El examen no da la fórmula de la cuña, y deducirla cuesta lo mismo que resolver el problema, de modo que el método directo solo ahorra tiempo a quien la recuerda. Tampoco vale cuando el plano no pasa por un diámetro, por ejemplo con $0 \le z \le y + r$: la sección deja de ser un triángulo y la fórmula de $V$ ya no se cumple. El método general sirve siempre que la cota de $z$ se lea en las desigualdades.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Para $x = t$, la variable $y$ recorre toda la cuerda $-s \le y \le s$ de la circunferencia, de longitud $2s$, y la altura $z = y$ llega hasta $s$. La sección es un triángulo de base $2s$ y altura $s$, de área $\frac{1}{2}\cdot 2s \cdot s = r^2 - t^2$, y el volumen es $V = \int_{-r}^{r} (r^2 - t^2)\,dt = \frac{4}{3}\,r^3$.}
+\DondeError{La condición $0 \le z \le y$ no tiene solución con $y < 0$: la mitad de la cuerda, $-s \le y < 0$, no pertenece a $\mathrm{C}$. La sección tiene por base $0 \le y \le s$, de longitud $s$, y su área es la mitad de la falsa. Se olvidó la desigualdad implícita $y \ge 0$.}
+\Comprobacion{Tomar $t = 0$. La sección está en el plano $x = 0$, con $0 \le z \le y \le r$: queda dentro del cuadrado $[0, r]^2$, de área $r^2$, y por debajo de su diagonal $z = y$, así que su área es $\frac{r^2}{2}$. El valor falso, $r^2$, sería el del cuadrado entero.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En un sólido definido por desigualdades, escoger el plano de corte que deje una cota constante para una variable y una cota sencilla para la otra, de modo que la sección sea una figura de área conocida (aquí, con $s = \sqrt{r^2 - t^2}$, $0 \le y \le s$ y $0 \le z \le y$: un triángulo), y leer en las desigualdades \textit{todas} las condiciones, también las implícitas: $0 \le z \le y$ obliga a $y \ge 0$.
+\Regla El área de una pared cilíndrica de base una circunferencia de radio $r$ y altura vertical $b(\theta) \ge 0$ sobre el ángulo $\theta$ es $\int r\,b(\theta)\,d\theta$: el ancho del desarrollo es la longitud de arco $r\,d\theta$, no $d\theta$.
+\Regla Un semicilindro de radio $r$ cortado por un plano que pasa por el diámetro de la base, con altura $h$ sobre el punto más alejado, tiene volumen $\frac{2}{3}\,r^2 h$ y cara lateral de área $2r\,h$; con un plano que no pasa por el diámetro, no vale.
+\end{LoQueTeLlevas}

@@ -1,0 +1,82 @@
+\begin{SolucionPractica}{gemela}
+\Pista{Sumar la diferencia al sustraendo y examinar si puede aparecer algún acarreo.}
+\Pista{Fijada la primera cifra del minuendo, emparejar la menor cifra libre. Examinar qué se conserva al intercambiar los pares de las decenas y las unidades.}
+\Respuesta{\Valor{1}{9}}
+Sean $S$ el sustraendo y $M$ el minuendo. En cada par se escribe primero la cifra de $S$ y luego la de $M$.
+\begin{Cuenta}
+\F{$M=S+81111$}{cada columna de S añade uno antes de contar posibles acarreos}
+\F{$8+1=9$ es la mayor suma posible sin acarreo entrante}{desde las unidades, ninguna columna genera un acarreo}
+\F{La primera cifra de M es $8$}{no llega acarreo a las decenas de millar}
+\F{$(0,1)$, $(2,3)$, $(4,5)$ y $(6,7)$}{la menor cifra libre debe aparecer en S y emparejarse con la siguiente}
+\F{$3\cdot3!=18$ restas}{el par que contiene el cero admite tres posiciones en S; los otros pares se permutan}
+\F{Al intercambiar los pares de las decenas y las unidades, se conserva la diferencia y se invierte el orden de esas dos cifras de $S$.}{cada par aporta la misma diferencia; la cifra inicial queda intacta}
+\F{$18/2=9$ restas}{en cada pareja, exactamente un sustraendo tiene unidades mayores que decenas}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Con cero disponible, examinar el primer acarreo y la columna inmediatamente posterior.}
+\Pista{Una vez fijados los pares, controlar qué número recibe el cero y dónde puede quedar.}
+\Respuesta{96 restas.}
+Sean $M$ el minuendo, $S$ el sustraendo, $\sigma$ la suma de cifras y $k$ el número de acarreos al sumar $S+11111$.
+\begin{Cuenta}
+\F{Un primer acarreo requeriría $9+1=10$}{el $9$ pasa a estar usado y también el $0$ que sale de la columna}
+\F{En la columna siguiente, el acarreo podría continuar con $8$ o $9$}{con $8$ saldría otro $0$ y $9$ ya se usó}
+\F{Por tanto habría exactamente un acarreo}{si el primero saliera de la última columna, M tendría seis cifras y quedaría fuera}
+\F{$\sigma(M)+\sigma(S)=45$ y $\sigma(11111)=5$}{se usan las diez cifras una vez; la diferencia tiene cinco unos}
+\F{$\sigma(M)=\sigma(S)+5-9k$}{cada acarreo reduce la suma de cifras en nueve}
+\F{$2\sigma(M)=45+5-9k=50-9k$}{se sustituye $\sigma(S)=45-\sigma(M)$}
+\F{Así, $k$ es par y tiene que ser $0$}{la izquierda es par y un único acarreo es imposible}
+\F{$(0,1)$, $(2,3)$, $(4,5)$, $(6,7)$, $(8,9)$}{pares forzados desde la menor cifra disponible}
+\F{$4\cdot4!=96$}{cuatro posiciones no iniciales para el par con cero y permutación de los demás}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Empezar por la baldosa de menor número.}
+\Pista{Después de retirar cada par, aplicar la misma razón al menor número que queda.}
+\Respuesta{\Valor{1}{720}}
+\begin{Cuenta}
+\F{$(1,2)$ es obligatorio}{la baldosa $1$ solo puede emparejarse con $2$}
+\F{$(3,4)$, $(5,6)$ y $(7,8)$ son obligatorios}{se toma en cada paso la menor baldosa libre}
+\F{$(9,10)$ y $(11,12)$ completan los seis pares}{se repite el argumento}
+\F{$6!=720$}{los pares son distintos, las vitrinas están numeradas y el orden dentro de cada una es fijo}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Un número es múltiplo de seis cuando es par y múltiplo de tres. Decidir qué cifras determinan cada condición.}
+\Pista{La divisibilidad entre tres depende solo de la suma de las cifras. Como se usan cinco de las seis cifras, esa suma depende de la cifra que queda fuera.}
+\Pista{Para cada cifra que puede quedar fuera, contar las unidades pares posibles y cuidar que la primera cifra no sea cero.}
+\Respuesta{$108$ números.}
+\begin{Cuenta}
+\F{$0+1+2+3+4+5=15=3\cdot5$}{suma de las seis cifras disponibles}
+\F{Si queda fuera la cifra $d$, las cinco cifras usadas suman $15-d$}{cada número se forma con cinco de las seis cifras}
+\F{$15-d$ es múltiplo de $3$ solo si $d=0$ o $d=3$}{un entero y la suma de sus cifras dejan el mismo resto al dividirse entre $3$; $15$ es múltiplo de $3$}
+\F{Si queda fuera el $0$, las cifras son $1,2,3,4,5$ y la unidad es $2$ o $4$}{múltiplo de $6$ equivale a múltiplo de $3$ y par}
+\F{$2\cdot4!=48$ números}{dos unidades posibles y las otras cuatro cifras se ordenan libremente}
+\F{Si queda fuera el $3$, las cifras son $0,1,2,4,5$ y la unidad es $0$, $2$ o $4$}{ahora hay tres cifras pares}
+\F{Con unidad $0$ hay $4!=24$ números}{las otras cuatro cifras no incluyen el cero}
+\F{Con unidad $2$ o $4$ hay $2\cdot3\cdot3!=36$ números}{la primera cifra no es $0$ ni la unidad, de modo que tiene tres opciones, y las otras tres se ordenan}
+\F{$24+36=60$ números}{casos con unidad $0$ y con unidad $2$ o $4$}
+\F{$48+60=108$}{los dos casos de cifra omitida no se solapan}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{Un entero y la suma de sus cifras tienen el mismo resto al dividir entre nueve.}
+\Pista{La suma de cifras del minuendo y del sustraendo es fija. Hallar el resto de la suma del minuendo y acotarla.}
+\Pista{Al sumar la diferencia al sustraendo, cada acarreo reduce en nueve la suma de cifras del resultado.}
+\Respuesta{La única suma posible es $23$. La criba descarta $25719$. El número $25619$ pasa la criba, pero tampoco puede ser el minuendo.}
+Sean $M$ el minuendo, $S$ el sustraendo y $\sigma$ la suma de cifras.
+\begin{Cuenta}
+\F{$\sigma(M)-\sigma(S)\equiv 22222\equiv 1\pmod 9$}{cada potencia de diez deja resto uno}
+\F{$2\sigma(M)-45\equiv1\pmod 9$, luego $\sigma(M)\equiv5\pmod 9$}{las cifras de M y S suman $45$ e invertir el doble módulo nueve equivale a multiplicar por $5$}
+\F{$15\leq\sigma(M)\leq35$, así que quedan $23$ y $32$}{sumas de las cinco cifras menores y de las cinco mayores}
+\F{$2\sigma(M)=55-9k\leq55$}{al sumar $22222$ a S, la diferencia aporta diez y cada uno de los $k$ acarreos resta nueve}
+\F{$25718-3496=22222$ con $\sigma(25718)=23$}{se descarta $32$ por la cota y este ejemplo realiza $23$ con las nueve cifras}
+\F{$2+5+7+1+9=24$}{el candidato $25719$ tiene resto $6$ en la suma de cifras y queda descartado por la criba}
+\F{$2+5+6+1+9=23$ y $25619-22222=3397$}{la suma pasa la criba, pero el sustraendo tendría dos cifras iguales a $3$}
+\end{Cuenta}
+La propiedad del oficial es que, con diferencia $11111$ y sin cero, no hay acarreos y todas las columnas son equivalentes. Con $22222$ se pierde: $\sigma(M)=23$ corresponde a $k=1$ en $2\sigma(M)=55-9k$, de modo que toda resta válida tiene exactamente un acarreo. La criba por suma de cifras es solo una condición necesaria, como muestra $25619$.
+\end{SolucionPractica}

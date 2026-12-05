@@ -1,0 +1,22 @@
+{
+  "id": "B2020-1-4",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "ALG.RESTO"
+  ],
+  "problemas_citados": [
+    "B2018-1-3",
+    "B2015-3",
+    "B2008-1-2",
+    "B2010-2"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "nivel_inversa": 3,
+  "notas": ""
+}

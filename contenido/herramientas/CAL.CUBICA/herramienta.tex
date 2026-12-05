@@ -1,0 +1,36 @@
+% =====================================================================
+%  Herramienta · Estudio de una cúbica: signo y crecimiento (CAL.CUBICA)
+%  Va ANTES del primer oficial de su sub-tema: B2023-2.
+%  Anatomía obligatoria: Resultado · Demostración · Cuándo sirve · Cuándo no sirve.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral{herramienta}
+\begin{Resultado}
+Sea $f(x) = ax^3 + bx^2 + cx + d$, $a > 0$. Si $f'(x) = 3a(x - \alpha)(x - \beta)$ con $\alpha < \beta$, \idea{$f$ crece en $(-\infty, \alpha]$, decrece en $[\alpha, \beta]$ y crece en $[\beta, \infty)$}, y $f(x) = k$ tiene tres soluciones reales si $f(\beta) < k < f(\alpha)$, dos si $k \in \{f(\alpha), f(\beta)\}$ y una en otro caso. En general, $r$ es raíz múltiple de $f$ si y solo si $f(r) = f'(r) = 0$; entonces $f(x) = a(x - r)^2(x - s)$ con $s$ real y, para $x \neq r$, $f(x)$ tiene el signo de $x - s$.
+\end{Resultado}
+
+\begin{Demostracion}
+% verif dato: g(x) = a*(x - r)**2*(x - s)
+\begin{Cuenta}
+\F{En $f'(x) = 3a(x - \alpha)(x - \beta)$ con $a > 0$ y $\alpha < \beta$:\newline
+   $f'(x) > 0$ si $x < \alpha$ o $x > \beta$, y $f'(x) < 0$ si $\alpha < x < \beta$}{producto de dos factores lineales}
+\F{Por el teorema del valor medio (\VerHerramienta{CAL.TVM}), dados $x_1 < x_2$ en un intervalo donde $f^{\prime} > 0$ en su interior, existe $c \in (x_1, x_2)$ con $f(x_2) - f(x_1) = f^{\prime}(c)(x_2 - x_1) > 0$}{$f$ crece donde $f^{\prime} > 0$; análogamente decrece donde $f^{\prime} < 0$}
+\F{En cada uno de los tres tramos $f$ es continua y estrictamente monótona, con límites $-\infty$ en $-\infty$ y $+\infty$ en $+\infty$: sus imágenes son $(-\infty, f(\alpha)]$, $[f(\beta), f(\alpha)]$ y $[f(\beta), \infty)$, y $f(x) = k$ tiene a lo sumo una solución por tramo}{valor intermedio e inyectividad}
+\F{Si $f(\beta) < k < f(\alpha)$, $k$ está en las tres imágenes: tres soluciones. Si $k = f(\alpha)$, $\alpha$ es la solución de los dos primeros tramos y queda una en $(\beta, \infty)$: dos; análogo con $f(\beta)$. Si $k > f(\alpha)$ o $k < f(\beta)$, $k$ está en una sola imagen: una solución}{$\alpha$ y $\beta$ pertenecen a dos tramos}
+\F{Si $g(x) = a(x - r)^2(x - s)$, entonces $g(r) = 0$ y\newline
+   \M{g'(x) = a(x - r)(3x - r - 2s)}, luego $g'(r) = 0$}{toda raíz doble anula a la derivada}
+\F{Recíprocamente, dividiendo $f$ por $(x - r)^2$ queda $f(x) = (x - r)^2 q(x) + u(x - r) + v$; imponer $f(r) = 0$ y que $f'(r)$ se anule fuerza $v = 0$ y $u = 0$. Entonces $f(x) = (x - r)^2 q(x)$, con $q$ de grado $1$ y coeficiente principal $a$, es decir, $q(x) = a(x - s)$ con $s$ real ($s = r$ si la raíz es triple)}{el resto lineal es idénticamente nulo}
+\F{En $g(x) = a(x - r)^2(x - s)$ con $a > 0$, se tiene $a(x - r)^2 > 0$ para todo $x \neq r$, por lo que $g(x)$ lleva el signo de $x - s$. Por último, $g'(x) = 0$ en $r$ y en $(r + 2s)/3$, que es mayor que $r$ si $r < s$ y menor si $r > s$\FinDemostracion}{un cuadrado no nulo es positivo; el máximo local es el punto crítico menor}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Cuando un problema pide factorizar una cúbica con raíz doble y estudiar su signo y crecimiento: derivar primero $f'$ y probar sus dos raíces en $f$ localiza la raíz doble $r$ de inmediato, y la suma de raíces $2r + s = -b/a$ (Vieta) entrega $s$ sin dividir polinomios; se comprueba con el término independiente, $d = -a\,r^2 s$. La condición $f(r) = f'(r) = 0$ es la de \VerProblema{B2018-1-3} y la de la cúbica tangente al eje de \VerProblema{B2015-3}; el resto de dividir entre $(x - r)^2$, que es $f'(r)(x - r) + f(r)$, se usa en \VerProblema{B2020-1-4}.
+\item Para distinguir el signo de $f(x)$ del sentido de variación: una raíz doble no cambia el signo de $f(x)$ al cruzarla, y el crecimiento depende exclusivamente del signo de $f'(x)$. Si $s \neq r$, los puntos críticos son $r$ y $(r + 2s)/3$: en $r$ la gráfica toca el eje sin cruzarlo, con máximo local si $r < s$ y mínimo local si $r > s$.
+\item Para contar cuántas soluciones reales tiene $f(x) = k$, comparando $k$ con $f(\alpha)$ y $f(\beta)$. Si $k$ es uno de esos valores, $f(x) - k$ tiene una raíz doble en el punto crítico y la otra sale de la suma de raíces: así se localiza dónde se repite el valor de un extremo local, como en \VerProblema{B2014-3}.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si el coeficiente principal es negativo ($a < 0$), los signos se invierten: $f$ decrece en $(-\infty, \alpha]$, crece en $[\alpha, \beta]$ y decrece en $[\beta, \infty)$ (mínimo local en $\alpha$, máximo en $\beta$), y en la forma $a(x - r)^2(x - s)$ el signo de $f(x)$ es el de $-(x - s)$. Si el discriminante de $f'$ es $\le 0$, $f'$ no cambia de signo y la cúbica es estrictamente monótona en todo $\mathbb{R}$ sin extremos locales. Si ninguna raíz de $f'$ anula a $f$, o si los coeficientes dependen de un parámetro y no se sabe de antemano si hay raíz múltiple, derivar primero no es el camino corto: se busca una raíz evidente, se divide y se estudia el factor cuadrático restante, como en \VerProblema{B2024-2}, donde la raíz múltiple aparece solo para valores concretos del parámetro.
+\end{CuandoNoSirve}
+\end{Herramienta}

@@ -1,0 +1,97 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2015 · Sección 1 · Pregunta 4 (B2015-1-4)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Imponer que el argumento del $\log_3$ exterior sea estrictamente positivo.}
+\Pista{Desanidar de afuera hacia adentro usando que $\log_2$ y $\log_3$ son estrictamente crecientes ($2 > 1$ y $3 > 1$).}
+\Pista{La cadena de cotas es $0 \to 2^0 = 1 \to 3^1 = 3 \to 2^3 = 8$, y queda un paso final con base $3$.}
+\Respuesta{\Valor{1}{6561}}
+\begin{Cuenta}
+\F{Dominio del $\log_3$ exterior: \M{\log_2\bigl(\log_3(\log_2(\log_3 x))\bigr) > 0}}{argumento positivo}
+\F{\M{\iff \log_3\bigl(\log_2(\log_3 x)\bigr) > 2^0 = 1}}{$\log_2$ creciente ($2 > 1$)}
+\F{\M{\iff \log_2(\log_3 x) > 3^1 = 3}}{$\log_3$ creciente ($3 > 1$)}
+\F{\M{\iff \log_3 x > 2^3 = 8}}{$\log_2$ creciente ($2 > 1$)}
+\F{\M{\iff x > 3^8 = 6561}}{$\log_3$ creciente ($3 > 1$); $3^8 = 81^2 = 6561$}
+\F{Comprobación en $x = 6561$: $6561 \to 8 \to 3 \to 1 \to 0$, donde $\log_3 0$ no existe}{frontera del dominio}
+\end{Cuenta}
+\SiSeObtuvo{$9$}{se impuso la positividad solo hasta el argumento del penúltimo logaritmo, $\log_3(\log_2(\log_3 x)) > 0$, que da $x > 3^2 = 9$; falta la condición del logaritmo exterior, $\log_2(\log_3(\log_2(\log_3 x))) > 0$.}
+\SiSeObtuvo{$19683$}{se arrastró la cadena de cotas del oficial ($1 \to 2 \to 9$) y se cerró con $3^9 = 19683$, en lugar de recalcular con las bases de esta función: $1 \to 3 \to 8 \to 3^8$.}
+\SiSeObtuvo{$729$}{se evaluó la torre $3^{2^3}$ de izquierda a derecha como $(3^2)^3 = 3^{2 \cdot 3} = 3^6 = 729$ (o se confundió $2^3 = 8$ con $2 \cdot 3 = 6$). La evaluación correcta es de arriba hacia abajo: $3^{2^3} = 3^8 = 6561$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Exigir que el argumento del $\log_2$ exterior sea positivo: $\log_{1/2}(\log_3 x) > 0$.}
+\Pista{Como $0 < \frac{1}{2} < 1$, $\log_{1/2}$ es estrictamente decreciente e invierte el sentido de la desigualdad.}
+\Pista{No olvidar que $\log_{1/2} u$ también requiere $u > 0$: resulta $0 < \log_3 x < 1$.}
+\Respuesta{$1 < x < 3$.}
+\begin{Cuenta}
+\F{Dominio del $\log_2$ exterior: \M{\log_{1/2}(\log_3 x) > 0}}{argumento de $\log_2$ positivo}
+\F{Además, el argumento de $\log_{1/2}$ exige \M{\log_3 x > 0}}{dominio del logaritmo interior}
+\F{En $\log_3 x > 0$: \M{\log_{1/2}(\log_3 x) > \log_{1/2} 1 \iff \log_3 x < 1}}{$\log_{1/2}$ decreciente ($0 < 1/2 < 1$)}
+\F{Reuniendo ambas condiciones: \M{0 < \log_3 x < 1}}{intersección con el dominio de $\log_{1/2}$}
+\F{\M{\iff 3^0 < x < 3^1 \iff 1 < x < 3}}{$\log_3$ creciente ($3 > 1$)}
+\F{Comprobación con $x = \sqrt{3} \in (1, 3)$: $\log_3\sqrt{3} = \dfrac{1}{2}$, $\log_{1/2}\dfrac{1}{2} = 1$, $\log_2 1 = 0$}{válido en $\mathbb{R}$}
+\end{Cuenta}
+\SiSeObtuvo{$x < 3$ (o $0 < x < 3$)}{se invirtió correctamente la desigualdad con base $1/2$, pero se omitió el dominio $\log_3 x > 0$ del logaritmo intermedio. Para $x = 1$, $\log_3 1 = 0$ deja indefinido a $\log_{1/2} 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Una raíz cuadrada en el denominador exige que el radicando sea estrictamente positivo.}
+\Pista{Al despejar $\log_2(\log_3(x - 2)) < 1$, imponer también el dominio del $\log_2$: $\log_3(x - 2) > 0$.}
+\Pista{Resolver la doble desigualdad $0 < \log_3(x - 2) < 2$ usando la monotonía creciente de $\log_3$.}
+\Respuesta{$3 < x < 11$.}
+\begin{Cuenta}
+\F{Radicando en el denominador: \M{1 - \log_2\bigl(\log_3(x - 2)\bigr) > 0}}{estricto ($> 0$) para no dividir entre $0$}
+\F{\M{\iff \log_2\bigl(\log_3(x - 2)\bigr) < 1}}{despejar el logaritmo}
+\F{Dominio de $\log_2$: \M{\log_3(x - 2) > 0}}{argumento positivo; garantiza $x - 2 > 0$}
+\F{Como $\log_2$ es creciente ($2 > 1$): \M{\log_3(x - 2) < 2^1 = 2}}{$1 = \log_2 2$}
+\F{Reuniendo ambas: \M{0 < \log_3(x - 2) < 2}}{intersección con el dominio}
+\F{\M{\iff 3^0 < x - 2 < 3^2 \iff 1 < x - 2 < 9}}{$\log_3$ creciente ($3 > 1$)}
+\F{\M{\iff 3 < x < 11}}{sumar $2$ en los tres miembros}
+\F{Comprobación con $x = 5 \in (3, 11)$: $\log_3 3 = 1$, $\log_2 1 = 0$, $h(5) = \dfrac{1}{\sqrt{1 - 0}} = 1$}{valor real bien definido}
+\end{Cuenta}
+\SiSeObtuvo{$2 < x < 11$}{se impuso $x - 2 > 0$ ($x > 2$) en lugar de $\log_3(x - 2) > 0$ ($x > 3$). Para $x = \frac{5}{2}$, $\log_3\frac{1}{2} < 0$ y $\log_2$ no está definido.}
+\end{SolucionPractica}
+\begin{SolucionPractica}{combinada}
+\Pista{Componer tres veces exige que $x$, $f(x)$ y $f(f(x))$ estén en el dominio de $f$, es decir, que sean mayores que $1$ (\VerHerramienta{ALG.COMP}).}
+\Pista{La condición más exigente es la exterior, $f(f(x)) > 1$: desanidar de afuera hacia adentro, como en el problema, y comprobar que las otras dos quedan implicadas.}
+\Pista{En (2), invertir capa por capa: $f(y) = 0$ da $y = 2$; después se resuelve $f(z) = 2$ y, por último, $f(x) = z$.}
+\Respuesta{(1) $x > 9$. (2) $x = 33$.}
+\begin{Cuenta}
+\F{(1) Dominio de $f$: $x - 1 > 0 \iff x > 1$}{argumento del logaritmo positivo}
+\F{$(f \circ f \circ f)(x) = f\bigl(f(f(x))\bigr)$ existe si y solo si $x > 1$, $f(x) > 1$ y $f(f(x)) > 1$}{cada capa debe estar en el dominio de $f$}
+\F{\M{f(f(x)) > 1 \iff \log_2\bigl(f(x) - 1\bigr) > 1}}{definición de $f$}
+\F{\M{\iff f(x) - 1 > 2^1 \iff f(x) > 3}}{$\log_2$ es estrictamente creciente ($2 > 1$)}
+\F{\M{f(x) > 3 \iff \log_2(x - 1) > 3}}{definición de $f$}
+\F{\M{\iff x - 1 > 2^3 \iff x > 9}}{$\log_2$ es estrictamente creciente}
+\F{$f(x) > 3$ implica $f(x) > 1$, y $x > 9$ implica $x > 3$ y $x > 1$: las otras dos condiciones quedan implicadas}{cotas $1 < 3 < 9$}
+\F{Comprobación en la frontera $x = 9$: $f(9) = \log_2 8 = 3$, $f(3) = \log_2 2 = 1$ y $f(1) = \log_2 0$ no existe}{la cadena $9 \to 3 \to 1$ termina en el argumento $0$}
+\F{(2) $f(y) = 0 \iff \log_2(y - 1) = 0 \iff y = 2$}{$y - 1 = 2^0 = 1$}
+\F{$f(f(f(x))) = 0 \iff f(f(x)) = 2$}{con $y = f(f(x))$}
+\F{$f(z) = 2 \iff z - 1 = 2^2 \iff z = 5$, de modo que $f(x) = 5$}{con $z = f(x)$}
+\F{\M{f(x) = 5 \iff x - 1 = 2^5 \iff x = 33}}{definición de logaritmo; $33 > 9$ está en el dominio}
+\F{Comprobación: $f(33) = \log_2 32 = 5$, $f(5) = \log_2 4 = 2$ y $f(2) = \log_2 1 = 0$}{las tres capas}
+\end{Cuenta}
+\SiSeObtuvo{(1) $x > 3$}{se impuso solo $f(x) > 1$, que es el dominio de $f \circ f$. Con $x = 5$, $f(5) = 2$, $f(2) = 0$ y $f(0) = \log_2(-1)$ no existe: falta la condición de la capa exterior.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Desanidar de afuera hacia adentro, como en el problema, empezando por la condición del $\log_2$ exterior: $\log_3\bigl(\log_2(\log_c x)\bigr) > 0$.}
+\Pista{Con $c > 1$ la cadena de cotas es $0 \to 1 \to 2 \to c^2$. Igualar la última cota a $256$.}
+\Pista{En (2), $\log_c$ es decreciente si $0 < c < 1$: el último paso invierte el sentido de la desigualdad.}
+\Respuesta{(1) $c = 16$. (2) $0 < x < c^2$, un intervalo acotado: nunca es de la forma $x > k$.}
+\begin{Cuenta}
+\F{(1) $h(x)$ existe si $\log_3\bigl(\log_2(\log_c x)\bigr) > 0$}{argumento positivo del $\log_2$ exterior}
+\F{\M{\iff \log_2(\log_c x) > 3^0 = 1}}{$\log_3$ es estrictamente creciente ($3 > 1$)}
+\F{\M{\iff \log_c x > 2^1 = 2}}{$\log_2$ es estrictamente creciente ($2 > 1$)}
+\F{\M{\iff x > c^2}}{con $c > 1$, $\log_c$ es estrictamente creciente; $c^2 > 0$}
+\F{El dominio máximo es $x > c^2$; igualarlo a $x > 256$ da $c^2 = 256$, es decir, $c = 16$}{$c > 1$ descarta $c = -16$}
+\F{Comprobación en $x = 256$: $\log_{16} 256 = 2$, $\log_2 2 = 1$, $\log_3 1 = 0$ y $\log_2 0$ no existe}{$256$ es la frontera del dominio}
+\F{(2) Con $0 < c < 1$, $\log_c$ es estrictamente decreciente}{$0 < c < 1$}
+\F{\M{\log_c x > 2 = \log_c c^2 \iff 0 < x < c^2}}{invierte el sentido; $x > 0$ por el dominio de $\log_c$}
+\F{Los dos pasos anteriores no cambian: dependen solo de las bases $3$ y $2$}{bases mayores que $1$}
+\F{Dominio máximo: $0 < x < c^2$; por ejemplo, con $c = \frac{1}{4}$ es $0 < x < \frac{1}{16}$}{$c^2 < 1$}
+\end{Cuenta}
+Con $c > 1$ el dominio es una semirrecta $x > c^2$ y el valor de $c$ queda determinado por su extremo, porque $c \mapsto c^2$ es estrictamente creciente en $c > 1$. Con $0 < c < 1$ el dominio está acotado por $c^2 < 1$ y no contiene valores grandes de $x$: no puede ser de la forma $x > k$.
+\SiSeObtuvo{(1) $c = 256$}{se igualó la cota del dominio a $c$ y no a $c^2$. Con $c = 256$ el dominio sería $x > 256^2 = 65536$.}
+\end{SolucionPractica}

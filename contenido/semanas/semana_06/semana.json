@@ -1,0 +1,15 @@
+{
+  "semana": 6,
+  "titulo": "Áreas, integrales y tangentes",
+  "lema": "Decidir qué curva limita la región y qué depende de la variable de integración ordena áreas, funciones integrales y tangentes.",
+  "presentacion": "La semana reúne las aplicaciones de la integral que el examen pide con más frecuencia: el área entre curvas, con la parábola, la cúbica y la circunferencia como fronteras, y la derivada de una función definida por una integral. Se les suman la optimización de un ángulo y las rectas tangentes, trazadas por un punto o comunes a dos curvas; en dos de los problemas la tangente es el primer paso hacia el área. Todos los problemas de la semana son largos, de varios incisos encadenados: MEXT evalúa que se decida antes de calcular qué curva queda arriba, dónde cambia la frontera y qué letra figura dentro del integrando. El día 7 mezcla las herramientas de la semana con otras de las semanas anteriores bajo reloj.",
+  "dias": {
+    "1": "Área entre curvas: parábola y cúbica",
+    "2": "Funciones definidas por una integral",
+    "3": "Área con la frontera partida",
+    "4": "Circunferencia tangente a una parábola",
+    "5": "Función integral y ángulo máximo",
+    "6": "Tangentes a una cúbica y comunes"
+  },
+  "estado": "terminado"
+}

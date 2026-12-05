@@ -1,0 +1,38 @@
+% Figura centrada · MEXT 2016 · Sección 2 (B2016-2)
+% Izquierda: planta (z = 0), semidisco x^2 + y^2 <= 1, y >= 0, con el plano x = t, t = 3/5, y el segmento
+% 0 <= y <= s, s = sqrt(1 - t^2) = 4/5 (azul). Derecha: la sección en el plano x = t, vista de frente en
+% coordenadas (y, z): triángulo (0, 0), (s, 0), (s, s), rectángulo isósceles de catetos s.
+% Escala: 20 mm por unidad en ambos paneles. Ancho total: de -1.15 a 2.85 = 4.0 u * 20 mm = 80 mm <= 87.9 mm.
+\begin{tikzpicture}[x=20mm, y=20mm, font=\fontsize{8.5}{10}\selectfont]
+% ---------------- planta ----------------
+\fill[color=rosa] (-1,0) arc[start angle=180, end angle=0, radius=1] -- cycle;
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (-1.15,0) -- (1.3,0);
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (0,0) -- (0,1.2);
+\node[anchor=west, inner sep=1pt] at (1.3,0) {$x$};
+\node[anchor=south, inner sep=1pt] at (0,1.2) {$y$};
+\draw[line width=.7pt, color=tinta] (-1,0) arc[start angle=180, end angle=0, radius=1];
+% guía en x = t y segmento 0 <= y <= s (elemento buscado, azul)
+\draw[line width=.9pt, color=azul] (0.6,0) -- (0.6,0.8);
+\draw[line width=.5pt, color=tinta, fill=papel] (-1,0) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (1,0) circle[radius=.55mm];
+\fill[color=azul] (0.6,0.8) circle[radius=.65mm];
+\fill[color=azul] (0.6,0) circle[radius=.65mm];
+\node[anchor=north, inner sep=1.6pt] at (0.6,0) {$t$};
+\node[anchor=north east, inner sep=1.4pt] at (-1,0) {$-r$};
+\node[anchor=north west, inner sep=1.4pt] at (1,0) {$r$};
+\node[anchor=east, inner sep=1.5pt, text=azul] at (0.57,0.42) {$\sqrt{r^2 - t^2}$};
+% ---------------- sección en el plano x = t ----------------
+\begin{scope}[xshift=1.75*20mm]
+\fill[color=rosa] (0,0) -- (0.8,0) -- (0.8,0.8) -- cycle;
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (-0.2,0) -- (1.1,0);
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (0,-0.1) -- (0,1.1);
+\node[anchor=west, inner sep=1pt] at (1.1,0) {$y$};
+\node[anchor=south, inner sep=1pt] at (0,1.1) {$z$};
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0,0) -- (0.8,0.8);
+\draw[line width=.9pt, color=azul] (0,0) -- (0.8,0) -- (0.8,0.8) -- cycle;
+\draw[line width=.45pt, color=azul] (0.8,0.12) -- (0.68,0.12) -- (0.68,0);
+\node[anchor=north, inner sep=1.6pt, text=azul] at (0.4,0) {$s$};
+\node[anchor=west, inner sep=1.6pt, text=azul] at (0.8,0.4) {$s$};
+\node[anchor=south east, inner sep=1.4pt, text=gris80] at (0.4,0.42) {$z = y$};
+\end{scope}
+\end{tikzpicture}%

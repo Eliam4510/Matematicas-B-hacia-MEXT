@@ -1,0 +1,122 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2012 · Sección 1 · Pregunta 1 (B2012-1-1)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Eliminar la base auxiliar $5$ mediante el cambio de base inverso.}
+\Pista{Escribir $16 = 4^2$ y $9 = 3^2$ para reducir $k$ a un logaritmo en base $3$.}
+\Pista{Reescribir $3^{3k} = (3^k)^3$ y aplicar $3^{\log_3 b} = b$.}
+\Respuesta{\Valor{1}{64}}
+% verif: k = log(4, 3)
+\begin{Cuenta}
+\F{\Ini{k}{= \dfrac{\log_5 16}{\log_5 9} = \log_9 16}}{cambio de base inverso (\VerHerramienta{LOG.BASE})}
+\F{\Sig{= \log_{3^2} 4^2 = \log_3 4}}{$\log_{a^m} b^m = \log_a b$}
+\F{$3^{3k} = (3^{\log_3 4})^3 = 4^3 = 64$}{$3^{\log_3 4} = 4$}
+\end{Cuenta}
+\SiSeObtuvo{$512$}{se confundió $9^k = 16$ con $3^k = 8$ al dividir $16$ entre $2$ en vez de tomar $\sqrt{16} = 4$, obteniendo $8^3 = 512$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Eliminar la base auxiliar $11$ para obtener $k = \log_8 25$.}
+\Pista{Expresar base y argumento como potencias: $8 = 2^3$ y $25 = 5^2$, y aplicar $\log_{a^m} b^n = \frac{n}{m}\log_a b$.}
+\Pista{Multiplicar por $6$ para cancelar el denominador $3$ antes de aplicar $2^{\log_2 x} = x$.}
+\Respuesta{$625$.}
+% verif: k = Rational(2, 3)*log(5, 2)
+\begin{Cuenta}
+\F{\Ini{k}{= \dfrac{\log_{11} 25}{\log_{11} 8} = \log_8 25}}{cambio de base inverso (\VerHerramienta{LOG.BASE})}
+\F{\Sig{= \log_{2^3} 5^2 = \dfrac{2}{3}\log_2 5}}{$\log_{a^m} b^n = \frac{n}{m}\log_a b$}
+\F{$6k = 6 \cdot \dfrac{2}{3}\log_2 5 = 4\log_2 5 = \log_2 5^4$}{propiedad de la potencia}
+\F{$2^{6k} = 2^{\log_2 5^4} = 5^4 = 625$}{$2^{\log_2 x} = x$}
+\end{Cuenta}
+\SiSeObtuvo{$15625$}{se omitió el factor $\frac{2}{3}$ y se escribió $\log_{2^3} 5^2 = \log_2 5$, obteniendo $6\log_2 5$ en lugar de $4\log_2 5$ y $5^6 = 15625$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Eliminar la base auxiliar $5$ en $a$ y en $b$ por separado.}
+\Pista{Las bases $4$ y $8$ son potencias de $2$: expresar $a$ y $b$ como múltiplos de logaritmos en base $2$ y observar qué coeficientes cancelan los factores $2$ y $3$ del exponente.}
+\Pista{Reunir la diferencia $2a - 3b$ en un único logaritmo de base $2$ y aplicar $2^{\log_2 x} = x$.}
+\Respuesta{$25$.}
+% verif: a = log(75, 4); b = log(3, 8)
+\begin{Cuenta}
+\F{$a = \dfrac{\log_5 75}{\log_5 4} = \log_4 75 = \dfrac{1}{2}\log_2 75$}{cambio de base; $4 = 2^2$}
+\F{$b = \dfrac{\log_5 3}{\log_5 8} = \log_8 3 = \dfrac{1}{3}\log_2 3$}{cambio de base; $8 = 2^3$}
+\F{$2a = \log_2 75$,\qquad $3b = \log_2 3$}{multiplicar por $2$ y por $3$}
+\F{\Ini{2a - 3b}{= \log_2 75 - \log_2 3 = \log_2 \dfrac{75}{3} = \log_2 25}}{propiedad del cociente (\VerHerramienta{LOG.PROP})}
+\F{$2^{2a - 3b} = 2^{\log_2 25} = 25$}{$2^{\log_2 x} = x$}
+\end{Cuenta}
+\SiSeObtuvo{$225$}{se sumaron $2a + 3b = \log_2(75 \cdot 3) = \log_2 225$ en lugar de restar $2a - 3b$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Con $u = \log_a b$, el cambio de base inverso da $\log_b a = \frac{1}{u}$ (\VerHerramienta{LOG.BASE}): la condición es una igualdad simétrica en $u$ y su inverso.}
+\Pista{No hace falta despejar $u$. Escribir $u^3 + \frac{1}{u^3}$ con el cubo de $u + \frac{1}{u}$ (\VerHerramienta{ALG.SIM}), y la diferencia $u - \frac{1}{u}$ con su cuadrado.}
+\Pista{El cuadrado deja dos signos posibles para $u - \frac{1}{u}$: lo decide la hipótesis $a > b > 1$, que dice si $u$ es menor o mayor que $1$.}
+\Respuesta{(1) $110$. (2) $-\sqrt{21}$.}
+% verif: u = (5 - sqrt(21))/2
+\begin{Cuenta}
+\F{Sea $u = \log_a b$. Como $a > b > 1$, es $0 < u < 1$}{$\log_a$ es creciente y $1 < b < a$ da $0 < \log_a b < \log_a a = 1$}
+\F{$\log_b a = \dfrac{1}{u}$}{cambio de base inverso (\VerHerramienta{LOG.BASE})}
+\F{La condición es $u + \dfrac{1}{u} = 5$}{enunciado}
+\F{(1) \Ini{\Bigl(u + \dfrac{1}{u}\Bigr)^{3}}{= u^3 + 3u^2 \cdot \dfrac{1}{u} + 3u \cdot \dfrac{1}{u^2} + \dfrac{1}{u^3}}}{cubo de una suma}
+\F{\Sig{= u^3 + \dfrac{1}{u^3} + 3\Bigl(u + \dfrac{1}{u}\Bigr)}}{$3u^2 \cdot \frac{1}{u} = 3u$ y $3u \cdot \frac{1}{u^2} = \frac{3}{u}$}
+\F{\Ini{u^3 + \dfrac{1}{u^3}}{= \Bigl(u + \dfrac{1}{u}\Bigr)^{3} - 3\Bigl(u + \dfrac{1}{u}\Bigr)}}{despejar del renglón anterior}
+\F{\Sig{= 5^3 - 3 \cdot 5 = 125 - 15 = 110}}{sustituir $u + \frac{1}{u} = 5$}
+\F{(2) \Ini{\Bigl(u - \dfrac{1}{u}\Bigr)^{2}}{= u^2 - 2 + \dfrac{1}{u^2}}}{cuadrado de una diferencia}
+\F{\Sig{= \Bigl(u + \dfrac{1}{u}\Bigr)^{2} - 4 = 25 - 4 = 21}}{$\bigl(u + \frac{1}{u}\bigr)^2 = u^2 + 2 + \frac{1}{u^2}$}
+\F{Como $0 < u < 1$, es $\dfrac{1}{u} > 1 > u$ y $u - \dfrac{1}{u} < 0$}{signo de la diferencia}
+\F{\M{u - \dfrac{1}{u} = -\sqrt{21}}}{raíz negativa de $21$}
+\F{Comprobación: $u^2 - 5u + 1 = 0$ da $u = \dfrac{5 - \sqrt{21}}{2} \approx 0.209$, la raíz menor que $1$, y $\dfrac{1}{u} = \dfrac{5 + \sqrt{21}}{2}$}{fórmula cuadrática; el producto de las raíces es $1$}
+\F{Con ellos: \M{u - \dfrac{1}{u} = -\sqrt{21}} y \M{u^3 + \dfrac{1}{u^3} = 110}}{restar y sumar los cubos}
+\end{Cuenta}
+\SiSeObtuvo{(2) $\sqrt{21}$}{se tomó la raíz positiva del cuadrado. Como $a > b$, el logaritmo $\log_a b$ es el menor de los dos números $u$ y $\frac{1}{u}$, de modo que la diferencia $u - \frac{1}{u}$ es negativa.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{En los dos incisos, eliminar la base auxiliar con el cambio de base inverso: $k$ es un logaritmo de base $4$ en (1) y de base $b$ en (2) (\VerHerramienta{LOG.BASE}).}
+\Pista{Quitar primero la potencia de $2$: la ecuación del enunciado dice cuánto vale $2^k$, y de ahí sale $k$.}
+\Pista{Igualar ese valor de $k$ con el logaritmo y despejar. En (2), pasar a logaritmos naturales deja una ecuación para $\ln b$.}
+\Respuesta{(1) $a = 81$. (2) $b = 16$, único.}
+\begin{Cuenta}
+\F{(1) \Ini{k}{= \dfrac{\log_5 a}{\log_5 4} = \log_4 a}}{cambio de base inverso (\VerHerramienta{LOG.BASE})}
+\F{\Sig{= \log_{2^2} a = \dfrac{1}{2}\log_2 a}}{$\log_{c^m} a = \frac{1}{m}\log_c a$}
+\F{\M{2^{3k} = (2^k)^3 = 729 = 9^3}}{$9^3 = 729$}
+\F{\M{2^k = 9}}{la raíz cúbica real de un número es única}
+\F{\M{k = \log_2 9}}{definición de logaritmo}
+\F{\M{\dfrac{1}{2}\log_2 a = \log_2 9 \iff \log_2 a = 2\log_2 9 = \log_2 81}}{multiplicar por $2$; $2\log_2 9 = \log_2 9^2$}
+\F{\M{a = 81}}{$\log_2$ es inyectiva}
+\F{Comprobación: $k = \log_4 81 = \log_2 9$ y $2^{3k} = 9^3 = 729$}{$4^{\log_2 9} = 81$}
+\F{(2) \Ini{k}{= \dfrac{\log_7 625}{\log_7 b} = \log_b 625}}{cambio de base inverso}
+\F{\Sig{= \log_b 5^4 = 4\log_b 5}}{$625 = 5^4$}
+\F{\M{2^{2k} = (2^k)^2 = 25 \implies 2^k = 5}}{$2^k > 0$: se toma la raíz positiva}
+\F{\M{k = \log_2 5}}{definición de logaritmo}
+\F{\M{4\,\dfrac{\ln 5}{\ln b} = \dfrac{\ln 5}{\ln 2} \iff \ln b = 4\ln 2 = \ln 16}}{cambio a base $e$; $\ln 5 \neq 0$}
+\F{\M{b = 16}}{$\ln$ es inyectiva}
+\F{Es el único valor: con $b > 1$, $\ln b > 0$ y $k = \dfrac{4\ln 5}{\ln b}$ decrece al crecer $b$; además $2^{2k}$ crece con $k$}{una composición de funciones estrictamente monótonas toma cada valor una sola vez}
+\F{Comprobación: $k = \log_{16} 625 = \log_2 5$ y $2^{2k} = 5^2 = 25$}{$16^{\log_2 5} = 5^4 = 625$}
+\end{Cuenta}
+\SiSeObtuvo{(1) $a = 9$}{se tomó $k = \log_2 a$, olvidando que la base $4 = 2^2$ aporta el factor $\frac{1}{2}$. Con $k = \log_2 a$ resulta $2^{3k} = a^3 = 729$ y $a = 9$, pero $\log_4 9 \neq \log_2 9$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{Eliminar la base auxiliar: $k_N = \log_4 N = \frac{1}{2}\log_2 N$, de modo que $2^{5k_N}$ es una potencia de $N$ con exponente fraccionario (\VerHerramienta{LOG.BASE}).}
+\Pista{Ese exponente es $\frac{5}{2}$: la potencia es $N^2\sqrt{N}$. Preguntarse cuándo $\sqrt{N}$ es racional, y qué ocurre con $N = 10$ frente a $N = 25$.}
+\Pista{En (3), con $N = 12 = 2^2 \cdot 3$, la potencia es $12^{m/2}$: separar los casos de $m$ par y $m$ impar.}
+\Respuesta{(1) $3125$ para $N = 25$ y $100\sqrt{10}$ para $N = 10$. (2) $N = 4, 9, 16, 25, 36$. (3) Todos los $m$ pares.}
+\begin{Cuenta}
+\F{\M{k_N = \dfrac{\log_7 N}{\log_7 4} = \log_4 N = \dfrac{1}{2}\log_2 N}}{cambio de base inverso; $4 = 2^2$ (\VerHerramienta{LOG.BASE})}
+\F{\M{2^{5k_N} = 2^{\frac{5}{2}\log_2 N} = \bigl(2^{\log_2 N}\bigr)^{5/2} = N^{5/2}}}{$2^{\log_2 N} = N$ (\VerHerramienta{LOG.PROP})}
+\F{(1) \Ini{25^{5/2}}{= (5^2)^{5/2}}}{$25 = 5^2$}
+\F{\Sig{= 5^5 = 3125}}{$\bigl(5^2\bigr)^{5/2} = 5^5$}
+\F{\Ini{10^{5/2}}{= 10^2 \cdot \sqrt{10}}}{$10^{5/2} = 10^2 \cdot 10^{1/2}$}
+\F{\Sig{= 100\sqrt{10} \approx 316.2}}{$\sqrt{10}$ es irracional}
+\Fsolo{La propiedad que se aprovecha, la misma del problema, es que el argumento sea un cuadrado perfecto: $9 = 3^2$ allí y $25 = 5^2$ aquí, de modo que la raíz cuadrada que trae el exponente $\frac{5}{2}$ sale exacta. Con $N = 10$, que no lo es, queda un factor $\sqrt{10}$ y el resultado es irracional.}
+\F{(2) \M{N^{5/2} = N^2\sqrt{N}}, con $N^2$ entero positivo}{$N^{5/2} = N^2 \cdot N^{1/2}$}
+\F{$N^2\sqrt{N}$ es entero si y solo si $\sqrt{N}$ es entero, es decir, si $N$ es un cuadrado perfecto}{si $N^2\sqrt{N}$ es entero, $\sqrt{N}$ es racional, y la raíz racional de un entero es entera}
+\F{Cuadrados perfectos con $2 \le N \le 40$: \M{N \in \{4, 9, 16, 25, 36\}}}{$N = 2^2, 3^2, 4^2, 5^2, 6^2$; $7^2 = 49 > 40$}
+\F{Comprobación: \M{4^{5/2} = 2^5 = 32} y \M{36^{5/2} = 6^5 = 7776}}{con $N = a^2$, $N^{5/2} = a^5$}
+\F{(3) \M{2^{m k_{12}} = 12^{m/2}}}{$2^{m k_N} = N^{m/2}$, como arriba}
+\F{Si $m = 2j$: \M{12^{m/2} = 12^{j}}, entero}{$m$ par}
+\F{Si $m$ es impar: \M{12^{m/2} = 12^{(m-1)/2}\sqrt{12} = 12^{(m-1)/2} \cdot 2\sqrt{3}}, irracional}{$12^{(m-1)/2}$ es un entero positivo y $\sqrt{3}$ es irracional}
+\F{Es entero si y solo si $m$ es par}{sin la propiedad ($12$ no es cuadrado perfecto), el exponente tiene que compensarla}
+\end{Cuenta}
+\SiSeObtuvo{(2) $N = 4$ y $N = 16$}{se pensó que $N$ debía ser potencia de la base $4$ del denominador. Basta con que $N$ sea cuadrado perfecto: $9$, $25$ y $36$ también dan $N^{5/2}$ entero.}
+\end{SolucionPractica}

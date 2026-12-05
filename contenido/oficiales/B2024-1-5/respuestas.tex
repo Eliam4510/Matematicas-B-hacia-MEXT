@@ -1,0 +1,108 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2024 · Sección 1 · Pregunta 5 (B2024-1-5)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada práctica: 1–3 pistas graduadas, Respuesta, Solución completa
+%  (Cuenta) y, si conviene, «Si se obtuvo…» con el error típico.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{El sistema es homogéneo y cuadrado: hay soluciones no triviales si y solo si el determinante de la matriz de coeficientes es nulo, una vez pasados todos los términos al lado izquierdo.}
+\Pista{Comparar la fila 3 con la suma de las filas 1 y 2: al restarlas quedan ceros.}
+\Pista{El determinante queda de segundo grado en $a$: el producto de las dos raíces es $\gamma/\alpha$, si el discriminante es positivo.}
+\Respuesta{\Valor{1}{$-2$}}
+\begin{Cuenta}
+\F{Pasamos todo al lado izquierdo:\newline
+   \M{\begin{cases} (a - 4)x + 2y + z = 0 \\ 3x + (a - 1)y + z = 0 \\ (a - 1)x + (a + 1)y + 3z = 0 \end{cases}}}{restar $4x$, $y$ y $x - y$}
+\F{Hay soluciones no triviales si y solo si\newline
+   \M{\det A(a) = \det \begin{pmatrix} a - 4 & 2 & 1 \\ 3 & a - 1 & 1 \\ a - 1 & a + 1 & 3 \end{pmatrix} = 0}}{(\VerHerramienta{ALG.SISH})}
+\F{Entradas de $F_3 - F_1 - F_2$:\newline
+   \M{(a - 1) - (a - 4) - 3 = 0,\quad (a + 1) - 2 - (a - 1) = 0}\newline
+   \M{3 - 1 - 1 = 1}}{la fila 3 pasa a ser $(0,\ 0,\ 1)$; $\det$ no cambia}
+\F{\Ini[Por la fila 3:]{\det A(a)}{= 1 \cdot \bigl[(a - 4)(a - 1) - 2 \cdot 3\bigr]}}{cofactor del $1$, de signo $+$}
+\F{\Sig{= a^2 - 5a + 4 - 6 = a^2 - 5a - 2}}{}
+\F{\M{D = (-5)^2 - 4 \cdot 1 \cdot (-2) = 33 > 0}}{dos raíces reales distintas}
+\F{\M{a_1 a_2 = \dfrac{-2}{1} = -2}}{producto de raíces: $\gamma/\alpha$}
+\end{Cuenta}
+\SiSeObtuvo{$-18$}{se leyó la matriz sin trasladar $4x$, $y$ y $x - y$: con $\begin{pmatrix} a & 2 & 1 \\ 3 & a & 1 \\ a & a & 3 \end{pmatrix}$ el determinante es $a^2 + 5a - 18$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Pasar $kx$, $ky$ y $kz$ al lado izquierdo: el parámetro queda en la diagonal y la condición es $\det(A - kI) = 0$.}
+\Pista{Con $t = 2 - k$ la diagonal es $t, t, t$, y el determinante tridiagonal se desarrolla por la primera fila.}
+\Pista{Para el mayor $k$, la primera ecuación da $y$ en función de $x$ y la tercera da $z$.}
+\Respuesta{$k = 2$, $k = 2 - \sqrt{2}$ y $k = 2 + \sqrt{2}$; para el mayor, $(x, y, z) = (1, -\sqrt{2}, 1)$.}
+\begin{Cuenta}
+\F{\M{\begin{cases} (2 - k)x - y = 0 \\ -x + (2 - k)y - z = 0 \\ -y + (2 - k)z = 0 \end{cases}}}{pasar $kx$, $ky$ y $kz$ al lado izquierdo}
+\F{\M{\det \begin{pmatrix} t & -1 & 0 \\ -1 & t & -1 \\ 0 & -1 & t \end{pmatrix} = 0,\quad t = 2 - k}}{solución no trivial $\iff$ $\det = 0$ (\VerHerramienta{ALG.SISH})}
+\F{\Ini[Por la fila 1:]{\det}{= t\,(t^2 - 1) - (-1)\,(-t)}}{cofactores de $t$ y de $-1$ (con signo $-$); el tercer elemento es $0$}
+\F{\Sig{= t^3 - t - t = t\,(t^2 - 2)}}{}
+\F{\M{t = 0 \ \text{o}\ t = \pm\sqrt{2}}}{$t\,(t^2 - 2) = 0$}
+\F{\M{k = 2 - t \in \{2,\ 2 - \sqrt{2},\ 2 + \sqrt{2}\}}}{tres valores reales}
+\F{Mayor: $k = 2 + \sqrt{2}$, es decir, $t = -\sqrt{2}$}{$\sqrt{2} > 0$}
+\F{Con $x = 1$: $y = t\,x = -\sqrt{2}$}{fila 1: $t x - y = 0$}
+\F{\M{-y + t z = \sqrt{2} - \sqrt{2}\,z = 0 \iff z = 1}}{fila 3}
+\F{Fila 2: $-1 + t\,y - z = -1 + 2 - 1 = 0$}{comprobación: $(-\sqrt{2})(-\sqrt{2}) = 2$}
+\F{El rango es 2: el menor de las filas 1 y 2, columnas 2 y 3, vale $\begin{vmatrix} -1 & 0 \\ t & -1 \end{vmatrix} = 1$}{la solución con $x = 1$ es única}
+\end{Cuenta}
+\SiSeObtuvo{$k = 0$ o $k = \pm\sqrt{2}$}{se confundió $t = 2 - k$ con $k$. Con $k = 0$ el determinante vale $t\,(t^2 - 2) = 2 \cdot 2 = 4 \neq 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Tres vectores de $\mathbb{R}^3$ son linealmente dependientes si y solo si el determinante de la matriz que los tiene por filas es nulo.}
+\Pista{Comparar $\vec{w}$ con $\vec{u} + 2\vec{v}$: la diferencia tiene dos componentes nulas.}
+\Pista{El determinante resulta de segundo grado en $a$: la suma de las raíces es $-\beta/\alpha$ si el discriminante es positivo.}
+\Respuesta{La suma es $1$.}
+\begin{Cuenta}
+\F{\M{\det \begin{pmatrix} a & 1 & 1 \\ 4 & a - 1 & 1 \\ a + 8 & 2a - 1 & 6 \end{pmatrix} = 0}}{dependencia lineal $\iff$ $\det = 0$}
+\F{Entradas de $F_3 - F_1 - 2F_2$:\newline
+   \M{(a + 8) - a - 8 = 0,\quad (2a - 1) - 1 - 2(a - 1) = 0}\newline
+   \M{6 - 1 - 2 = 3}}{la fila 3 pasa a ser $(0,\ 0,\ 3)$; $\det$ no cambia}
+\F{\Ini[Por la fila 3:]{\det}{= 3 \cdot \bigl[a(a - 1) - 1 \cdot 4\bigr]}}{cofactor del $3$, de signo $+$}
+\F{\Sig{= 3\,(a^2 - a - 4)}}{}
+\F{\M{a^2 - a - 4 = 0,\quad D = (-1)^2 - 4 \cdot 1 \cdot (-4) = 17 > 0}}{dos raíces reales distintas}
+\F{\M{a_1 + a_2 = -\dfrac{-1}{1} = 1}}{suma de raíces: $-\beta/\alpha$}
+\F{Comprobación: $a = \dfrac{1 \pm \sqrt{17}}{2}$ y $\dfrac{1 + \sqrt{17}}{2} + \dfrac{1 - \sqrt{17}}{2} = 1$}{fórmula general}
+\end{Cuenta}
+\SiSeObtuvo{$-1$}{se tomó $\beta/\alpha$ en lugar de $-\beta/\alpha$. La comprobación con las raíces $(1 \pm \sqrt{17})/2$ da suma $1$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Pasar todo al lado izquierdo y plantear $\det = 0$ (\VerHerramienta{ALG.SISH}): resulta una ecuación de segundo grado en $a$ cuyos coeficientes dependen de $k$.}
+\Pista{El número de valores reales de $a$ lo da el discriminante de esa ecuación (\VerHerramienta{CUA.DISC}), que ahora es una expresión en $k$.}
+\Pista{Un único valor de $a$ es discriminante igual a $0$; ninguno es discriminante negativo, una desigualdad de segundo grado en $k$.}
+\Respuesta{(1) $k = 0$, con $a = 0$, y $k = -4$, con $a = -2$. (2) $-4 < k < 0$.}
+\begin{Cuenta}
+\F{Pasando $ky$ al lado izquierdo en la segunda ecuación:\newline
+   \M{\begin{cases} ax + ky = 0 \\ x + (a - k)\,y = 0 \end{cases}}}{restar $ky$ en la segunda ecuación}
+\F{\M{\det = a\,(a - k) - k \cdot 1 = a^2 - ka - k = 0}}{solución distinta de $(0, 0)$ $\iff$ $\det = 0$}
+\F{\M{D = (-k)^2 - 4 \cdot 1 \cdot (-k) = k^2 + 4k = k\,(k + 4)}}{discriminante de la ecuación en $a$}
+\F{(1) Un solo valor de $a$:\newline
+   \M{D = 0 \iff k = 0 \ \text{o}\ k = -4}}{raíz doble de la ecuación en $a$}
+\F{Con $k = 0$: \M{a^2 = 0}, y $a = 0$}{ecuación $a^2 - 0 \cdot a - 0 = 0$}
+\F{Con $k = -4$: \M{a^2 + 4a + 4 = (a + 2)^2 = 0}, y $a = -2$}{ecuación $a^2 + 4a + 4 = 0$}
+\F{(2) Ningún valor:\newline
+   \M{D < 0 \iff k\,(k + 4) < 0 \iff -4 < k < 0}}{producto negativo: factores de signo contrario}
+\F{Comprobación con $k = -4$ y $a = -2$: \M{-2x - 4y = 0},\ \M{x + 2y = 0}, de solución $(x, y) = (-2t, t)$}{la misma ecuación dos veces: hay soluciones distintas de $(0, 0)$}
+\F{Comprobación con $k = -2$: \M{a^2 + 2a + 2 = 0},\ \M{D = 4 - 8 = -4 < 0}}{dentro del intervalo no hay valor real de $a$}
+\end{Cuenta}
+\SiSeObtuvo{$-4 \le k \le 0$ en (2)}{se incluyeron los extremos, donde $D = 0$: ahí hay exactamente un valor de $a$ ($a = 0$ con $k = 0$ y $a = -2$ con $k = -4$), y no ninguno.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Pasar todo al lado izquierdo y calcular el determinante con $c$ como letra: restar de la fila 3 las filas 1 y 2 anula el parámetro $a$ en esa fila.}
+\Pista{El determinante es una cuadrática en $a$: el producto de sus raíces es el término independiente entre el coeficiente de $a^2$ (\VerHerramienta{CUA.VIETA}); comprobar después el discriminante.}
+\Pista{Para (2), $a = 1$ debe anular el determinante; la suma de las raíces da el otro valor.}
+\Respuesta{(1) $c = 4$. (2) $c = \dfrac{11}{4}$, y el otro valor es $a = \dfrac{7}{2}$.}
+\begin{Cuenta}
+\F{Con todo pasado al lado izquierdo, la matriz de coeficientes es\newline
+   \M{A = \begin{pmatrix} a - c & 1 & 1 \\ 1 & a - 2 & 2 \\ a - 2 & a - 1 & 4 \end{pmatrix}}}{restar $cx$, $2y$ y $2x + y$ en las tres ecuaciones}
+\F{\M{F_3 - F_1 - F_2 = (c - 3,\ 0,\ 1)}}{$(a - 2) - (a - c) - 1 = c - 3$; el parámetro $a$ desaparece de la fila y $\det$ no cambia}
+\F{\Ini[Por la fila 3:]{\det A}{= (c - 3)(4 - a) + \bigl[(a - c)(a - 2) - 1\bigr]}}{cofactores: $2 - (a - 2) = 4 - a$ y $(a - c)(a - 2) - 1 \cdot 1$}
+\F{\Sig{= a^2 + (1 - 2c)\,a + 6c - 13}}{desarrollar y agrupar las potencias de $a$}
+\F{(1) \M{a_1 a_2 = 6c - 13 = 11 \iff c = 4}}{producto de raíces $\gamma/\alpha$}
+\F{\M{D = (1 - 2c)^2 - 4\,(6c - 13) = (2c - 7)^2 + 4 > 0}}{raíces reales y distintas para todo $c$; con $c = 4$, $D = 5$}
+\F{(2) \M{1 + (1 - 2c) + 6c - 13 = 4c - 11 = 0}, de donde $c = \frac{11}{4}$}{$a = 1$ anula el determinante}
+\F{\M{a_1 + a_2 = 2c - 1 = \dfrac{9}{2}}, de donde $a_2 = \dfrac{9}{2} - 1 = \dfrac{7}{2}$}{suma de raíces $-\beta/\alpha$}
+\F{\M{a_1 a_2 = 6c - 13 = \dfrac{7}{2} = 1 \cdot \dfrac{7}{2}}}{comprobación con el producto}
+\end{Cuenta}
+\SiSeObtuvo{$c = 6$ en (1)}{se igualó a $11$ la suma de las raíces, $2c - 1$, en lugar del producto, $6c - 13$. Con $c = 6$ el producto vale $23$.}
+\end{SolucionPractica}

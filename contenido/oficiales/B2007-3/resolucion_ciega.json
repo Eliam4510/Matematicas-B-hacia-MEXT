@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "445"
+ ],
+ "notas": "Division polinomial: (n^2+8n+10)/(n+9)=n-1+19/(n+9); suma directa de partes enteras n=1..30."
+}

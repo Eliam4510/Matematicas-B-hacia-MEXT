@@ -1,0 +1,10 @@
+{
+  "codigo": "CUA.DESIG",
+  "tipo": "herramienta",
+  "nombre": "Desigualdades cuadráticas",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

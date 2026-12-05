@@ -1,0 +1,72 @@
+% =====================================================================
+%  Cara B · MEXT 2012 · Sección 1 · Pregunta 3 (B2012-1-3)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+% verif dato: f(x) = -p*x + 2; g(x) = 5*x + 1
+\begin{Estrategia}
+La igualdad $f(g(x)) = g(f(x))$ no fija ningún valor de $x$ y pide un parámetro: es una identidad en $x$. MEXT evalúa componer bien, con $g(x)$ entero y entre paréntesis en el lugar de la variable de $f$ (\VerHerramienta{ALG.COMP}), y saber que dos polinomios de primer grado coinciden \idea{si y solo si tienen los mismos coeficientes}. Componemos en los dos órdenes, igualamos coeficientes y comprobamos.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: p = -9
+\begin{Cuenta}
+\F{\Ini{f(g(x))}{= f(5x + 1) = -p\,(5x + 1) + 2}}{se sustituye $g(x)$, entero y entre paréntesis}
+\F{\Sig{= -5p\,x - p + 2}}{propiedad distributiva}
+\F{\Ini{g(f(x))}{= g(-px + 2) = 5\,(-px + 2) + 1}}{se sustituye $f(x)$ en $g$}
+\F{\Sig{= -5p\,x + 11}}{$5 \cdot 2 + 1 = 11$}
+\F{La igualdad vale para todo $x$: los coeficientes de $x$ coinciden, $-5p = -5p$, y los términos independientes también deben coincidir}{dos polinomios son iguales si y solo si tienen los mismos coeficientes}
+\F{\M{-p + 2 = 11}, de donde $p = -9$}{términos independientes}
+\F{Comprobación con $p = -9$, es decir, $f(x) = 9x + 2$:\newline
+   \M{f(g(x)) = 9(5x + 1) + 2 = 45x + 11}}{se sustituye $g(x)$ en $f$}
+\F{\M{g(f(x)) = 5(9x + 2) + 1 = 45x + 11}}{las dos composiciones coinciden}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$-9$}}
+
+\begin{Discusion}
+\Apartado{Generalización: cuándo conmutan dos funciones afines}Para $f(x) = \alpha x + \beta$ y $g(x) = \gamma x + \delta$, las dos composiciones tienen la misma pendiente, $\alpha\gamma$, y la igualdad solo depende de los términos independientes:
+% verif: limpiar
+% verif dato: f(x) = alpha*x + beta; g(x) = gamma*x + delta
+\begin{Cuenta}
+\F{\Ini{f(g(x))}{= \alpha(\gamma x + \delta) + \beta = \alpha\gamma\,x + \alpha\delta + \beta}}{se sustituye $g(x)$ en $f$}
+\F{\Ini{g(f(x))}{= \gamma(\alpha x + \beta) + \delta = \alpha\gamma\,x + \gamma\beta + \delta}}{se sustituye $f(x)$ en $g$}
+\F{\M{f(g(x)) = g(f(x)) \iff \alpha\delta + \beta = \gamma\beta + \delta}}{igualar los términos independientes}
+\F{\M{\alpha\delta + \beta = \gamma\beta + \delta \iff (\alpha - 1)\,\delta = (\gamma - 1)\,\beta}}{pasar $\delta$ y $\beta$ al otro lado}
+\F{Con $\alpha = -p$, $\beta = 2$, $\gamma = 5$, $\delta = 1$: $(-p - 1) \cdot 1 = (5 - 1) \cdot 2$, de donde $p = -9$}{la condición del problema}
+\end{Cuenta}
+La condición tiene una lectura geométrica. Si $\gamma \neq 1$, $g$ tiene un único punto fijo, $x_0$, y las dos funciones conmutan si y solo si $f$ deja fijo ese mismo punto:
+% verif: x_0 = delta/(1 - gamma)
+\begin{Cuenta}
+\F{\M{g(x_0) = x_0 \iff \gamma x_0 + \delta = x_0 \iff x_0 = \dfrac{\delta}{1 - \gamma}}}{punto fijo de $g$}
+\F{\M{f(x_0) = x_0 \iff \beta\,(1 - \gamma) = (1 - \alpha)\,\delta}}{sustituir $x_0$ y multiplicar por $1 - \gamma$; con signo cambiado, es la condición de arriba}
+\end{Cuenta}
+La razón no depende de las fórmulas. Si $f$ y $g$ conmutan, $g\bigl(f(x_0)\bigr) = f\bigl(g(x_0)\bigr) = f(x_0)$, porque $g(x_0) = x_0$: el punto $f(x_0)$ también es fijo para $g$, y como el único es $x_0$, resulta $f(x_0) = x_0$. Con $\alpha, \gamma \neq 1$, las dos funciones son homotecias de la recta de centro $x_0$, $f(x) - x_0 = \alpha\,(x - x_0)$ y $g(x) - x_0 = \gamma\,(x - x_0)$, y en cualquier orden multiplican por $\alpha\gamma$ la distancia al centro. Esta escritura, centrada en el punto fijo, reaparece al iterar una función de primer grado en \VerProblema{B2016-3}. Si $f$ no es afín, dejar fijo $x_0$ solo es necesario: $f(x) = x^2$ y $g(x) = 2x$ comparten el punto fijo $0$ y no conmutan, porque $f(g(x)) = 4x^2$ y $g(f(x)) = 2x^2$.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif dato: f(x) = -p*x + 2; g(x) = 5*x + 1
+% verif: p = -9
+\begin{MetodoDirecto}{Método directo}{≈ 20 s · $f$ y $g$ de primer grado: misma pendiente, basta un valor}
+\begin{Cuenta}
+\F{En $x = 0$: \M{f(g(0)) = f(1) = -p + 2,\quad g(f(0)) = g(2) = 11}, de donde $p = -9$}{coinciden en $x = 0$; los coeficientes de $x$ ya coinciden para todo $p$}
+\end{Cuenta}
+\end{MetodoDirecto}
+Basta un valor porque las dos composiciones son rectas de igual pendiente, $-5p$: si coinciden en un punto, coinciden en todos; con otras funciones, un valor da solo una condición necesaria.
+\TituloMetodo{Método general}{≈ 2 min · componer en los dos órdenes e igualar coeficientes; vale para polinomios, y para fracciones una vez quitados los denominadores}
+Es el de la Solución: conviene cuando hay varios parámetros o las funciones no son de primer grado. La lectura por el punto fijo de $g$, del primer apartado, es una comprobación independiente: $f$ debe dejarlo fijo. Aquí, $g$ fija $x_0 = -\frac{1}{4}$ y $f\bigl(-\frac{1}{4}\bigr) = \frac{p}{4} + 2 = -\frac{1}{4}$ da $p = -9$.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Cambiar el signo al distribuir el factor $-p$: $f(g(x)) = -p\,(5x + 1) + 2 = -5px + p + 2$. Al igualar con $g(f(x)) = -5px + 11$ queda $p + 2 = 11$, y se concluye que $p = 9$.}
+\DondeError{El factor $-p$ multiplica a $1$ y da $-p$, no $+p$: $f(g(x)) = -5px - p + 2$ y la condición es $-p + 2 = 11$. Este error no avisa, porque da un valor plausible; perder $-p$ por completo deja, en cambio, $2 = 11$, que sí lo delata.}
+\Comprobacion{Con $p = 9$ es $f(x) = -9x + 2$, y en $x = 0$ resulta $f(g(0)) = f(1) = -7$, mientras que $g(f(0)) = g(2) = 11$: las composiciones no coinciden.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla $f(g(x))$ se forma escribiendo $g(x)$ entero y entre paréntesis donde $f$ tiene la variable; en general, $f(g(x)) \neq g(f(x))$.
+\Regla Una igualdad entre funciones vale para todo $x$: se igualan los coeficientes (la misma idea, con $k$ en lugar de $x$, en \VerProblema{B2013-1-2}). Si $f$ y $g$ son de primer grado, las dos composiciones tienen la misma pendiente y basta igualarlas en $x = 0$; si además $g(x) = \gamma x + \delta$ con $\gamma \neq 1$, equivale a que $f$ deje fijo el punto fijo de $g$.
+\end{LoQueTeLlevas}

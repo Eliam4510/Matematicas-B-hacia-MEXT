@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=8mm,y=8mm,font=\fontsize{8.5}{10}\selectfont]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3,0);
+  \coordinate (C) at (60:2);
+  \draw[tinta,line width=0.7pt] (A)
+    -- node[below] {$\sqrt q$} (B)
+    -- node[above right] {$\sqrt p$} (C)
+    -- node[above left] {$\sqrt r$} cycle;
+  \draw[azul,line width=0.6pt] (0.53,0) arc[start angle=0,end angle=60,radius=4.24mm];
+  \node[azul] at (30:0.95) {$60^\circ$};
+\end{tikzpicture}

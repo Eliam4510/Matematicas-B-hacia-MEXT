@@ -1,0 +1,28 @@
+% Figura lateral · MEXT 2016 · Sección 2 (B2016-2)
+% Proyección oblicua (caballera): (x, y, z) -> (x + 0.42 y, z + 0.26 y); r = 1; observador delante (y < 0), a la derecha y arriba.
+% Sólido C: semicilindro y >= 0 recortado por el plano z = y. Visibles: el diámetro (arista) y la curva superior
+% (cosθ, sinθ, sinθ) -> (cosθ + 0.42 sinθ, 1.26 sinθ). Ocultos (tras la cara inclinada): el arco de la base
+% (cosθ + 0.42 sinθ, 0.26 sinθ). Sección x = t con t = 1/2 (s = sqrt(3)/2 = 0.866025):
+% (t, 0, 0) -> (0.5, 0); (t, s, 0) -> (0.863731, 0.225167); (t, s, s) -> (0.863731, 1.091192).
+% Escala: 15 mm por unidad (ancho 2.42 * 15 = 36.3 mm; con rótulos <= 41.9 mm).
+\begin{tikzpicture}[x=15mm, y=15mm, font=\fontsize{8.5}{10}\selectfont]
+% sección x = t: relleno y aristas ocultas (la base y la pared quedan detrás de la cara inclinada)
+\fill[color=rosa] (0.5,0) -- (0.863731,0.225167) -- (0.863731,1.091192) -- cycle;
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0.5,0) -- (0.863731,0.225167) -- (0.863731,1.091192);
+% arco de la base (oculto)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] plot[domain=0:180, samples=61, variable=\th] ({cos(\th)+0.42*sin(\th)}, {0.26*sin(\th)});
+% curva superior y diámetro (trazo principal)
+\draw[line width=.7pt, color=tinta] plot[domain=0:180, samples=61, variable=\th] ({cos(\th)+0.42*sin(\th)}, {1.26*sin(\th)});
+\draw[line width=.7pt, color=tinta] (-1,0) -- (1,0);
+% arista de la sección sobre la cara inclinada (elemento buscado)
+\draw[line width=.9pt, color=azul] (0.5,0) -- (0.863731,1.091192);
+% puntos
+\draw[line width=.5pt, color=tinta, fill=papel] (-1,0) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (1,0) circle[radius=.55mm];
+\fill[color=azul] (0.5,0) circle[radius=.65mm];
+% rótulos
+\node[anchor=north, inner sep=1.6pt] at (0.5,0) {$x = t$};
+\node[anchor=east, inner sep=1.4pt, yshift=1mm] at (-1,0) {$-r$};
+\node[anchor=north west, inner sep=1.2pt] at (1,0) {$r$};
+\node[anchor=center, inner sep=0pt, text=gris80] at (-0.45,0.36) {$z = y$};
+\end{tikzpicture}%

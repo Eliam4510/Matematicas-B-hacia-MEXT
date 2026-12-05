@@ -1,0 +1,114 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2010 · Problema 2 (B2010-2)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Reducir $P$ módulo $x^2 + 3x + 1$: se sustituye $x^2 = -3x - 1$ cada vez que aparece, y queda $ux + v$, que vale lo mismo que $P$ en las raíces.}
+\Pista{Las raíces de $x^2 + 3x + 1$ son irracionales: para que $ux + v$ sea racional hay que anular $u$.}
+\Respuesta{\Valor{A}{$-11$}\Valor{B}{7}}
+% verif dato: P(x) = x**3 - x**2 + a*x + 3
+% verif dato: x = (-3 + sqrt(5))/2
+\begin{Cuenta}
+\F{\M{x = \dfrac{-3 \pm \sqrt{9 - 4}}{2} = \dfrac{-3 \pm \sqrt{5}}{2}}}{dos raíces irracionales: 5 no es cuadrado perfecto}
+\F{\M{x^2 = -3x - 1}}{despejar $x^2$ de la ecuación}
+\F{\M{x^3 = x \cdot x^2 = -3x^2 - x = -3(-3x - 1) - x = 8x + 3}}{sustituir $x^2$ otra vez}
+\F{\M{P = (8x + 3) - (-3x - 1) + ax + 3 = (a + 11)x + 7}}{sustituir $x^3$ y $x^2$}
+\F{En cada raíz, $P = (a + 11)x + 7$; con $x$ irracional, $P$ racional exige $a + 11 = 0$}{$ux + v$ racional $\iff u = 0$}
+\F{\M{a = -11, \qquad P = 7}}{el valor es el término constante del resto}
+\F{\Ini[Comprobación por división:]{x^3 - x^2 - 11x + 3}{= (x^2 + 3x + 1)(x - 4) + 7}}{cociente $x - 4$ y resto $7$}
+\end{Cuenta}
+\SiSeObtuvo{$\mathrm{B} = 0$}{se igualó a cero el resto. El resto solo debe ser racional: con $a = -11$ vale $7$, no $0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Con $\alpha^3 = 2$, cada potencia de $\alpha$ se reduce a grado menor que 3.}
+\Pista{Agrupar los términos por $\alpha^2$, $\alpha$ y los constantes. Como $x^3 - 2$ no tiene raíces racionales, es irreducible y $1$, $\alpha$, $\alpha^2$ son independientes sobre los racionales: se anulan los coeficientes de $\alpha$ y de $\alpha^2$.}
+\Respuesta{$a = -5/2$, $b = -2$ y el valor es 6.}
+% verif dato: alpha = 2**(1/3)
+\begin{Cuenta}
+\F{\M{\alpha^3 = 2, \qquad \alpha^4 = 2\alpha, \qquad \alpha^5 = 2\alpha^2}}{$\alpha^3 = 2$ por $\alpha$ y por $\alpha^2$}
+\F{\M{\alpha^5 + a\alpha^4 + 3\alpha^3 + b\alpha^2 + 5\alpha}}{el valor que debe ser racional}
+\F{\SigA{= 2\alpha^2 + 2a\alpha + 6 + b\alpha^2 + 5\alpha}}{sustituir las potencias}
+\F{\SigA{= (b + 2)\alpha^2 + (2a + 5)\alpha + 6}}{agrupar por potencias de $\alpha$}
+\F{$x^3 - 2$ no tiene raíces racionales, luego es irreducible y $1$, $\alpha$, $\alpha^2$ son independientes sobre $\mathbb{Q}$}{las únicas raíces racionales posibles son $\pm 1$ y $\pm 2$}
+\F{\M{b + 2 = 0, \qquad 2a + 5 = 0}}{coeficientes de $\alpha^2$ y de $\alpha$}
+\F{\M{b = -2, \qquad a = -\dfrac{5}{2}, \qquad \text{valor} = 6}}{el valor es el término constante}
+\end{Cuenta}
+\SiSeObtuvo{$a = -5/2$ y $b = 0$}{se anuló solo el coeficiente de $\alpha$; queda $2\alpha^2 + 6$, irracional.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{$\omega$ es raíz de una cuadrática con coeficientes racionales: comprobar que $\omega^2 - \omega + 1 = 0$.}
+\Pista{Multiplicar por $\omega + 1$ para llegar a una potencia de $\omega$ igual a $-1$, y reducir los exponentes 100 y 50 con ese exponente.}
+\Respuesta{$p = -3/2$ y $q = 1/2$.}
+% verif dato: omega = (1 + sqrt(3)*I)/2
+\begin{Cuenta}
+\F{\Ini{\omega^2}{= \dfrac{(1 + \sqrt{3}\,i)^2}{4} = \dfrac{1 + 2\sqrt{3}\,i - 3}{4}}}{cuadrado de una suma; $i^2 = -1$}
+\F{\Sig{= \dfrac{-1 + \sqrt{3}\,i}{2}}}{}
+\F{\M{\omega^2 - \omega + 1 = \dfrac{-1 + \sqrt{3}\,i}{2} - \dfrac{1 + \sqrt{3}\,i}{2} + 1 = 0}}{$\omega$ es raíz de $x^2 - x + 1$}
+\F{\M{\omega^3 + 1 = (\omega + 1)(\omega^2 - \omega + 1) = 0}}{suma de cubos}
+\F{\M{\omega^3 = -1}}{despejar}
+\F{$\omega^{100} = (\omega^3)^{33}\,\omega = -\omega$ y $\omega^{50} = (\omega^3)^{16}\,\omega^2 = \omega^2$}{$100 = 3 \cdot 33 + 1$ y $50 = 3 \cdot 16 + 2$; $(-1)^{33} = -1$}
+\F{\M{\omega^{100} + 2\omega^{50} = -\omega + 2\omega^2 = -\omega + 2(\omega - 1) = \omega - 2}}{$\omega^2 = \omega - 1$}
+\F{\Ini{\omega - 2}{= \dfrac{1 + \sqrt{3}\,i}{2} - 2}}{sustituir $\omega$}
+\F{\Sig{= -\dfrac{3}{2} + \dfrac{1}{2}\sqrt{3}\,i}}{}
+\end{Cuenta}
+\SiSeObtuvo{$p = -1/2$ y $q = 3/2$}{se usó $\omega^3 = 1$ en lugar de $\omega^3 = -1$: con $x^2 - x + 1$, el factor $\omega + 1$ lleva a una suma de cubos, no a una diferencia.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Con la ecuación se reduce cada potencia de $\alpha$ a la forma $u\alpha + v$ (\VerHerramienta{ALG.PMIN}); lo mismo vale para $\beta$, con los mismos $u$ y $v$.}
+\Pista{Al sumar las dos reducciones queda $u(\alpha + \beta) + 2v$, y $\alpha + \beta$ sale de las relaciones entre raíces y coeficientes (\VerHerramienta{CUA.VIETA}), sin calcular las raíces.}
+\Pista{La ecuación con soluciones $\alpha^3$ y $\beta^3$ es $t^2 - St + P = 0$, con $S = \alpha^3 + \beta^3$ y $P = \alpha^3\beta^3 = (\alpha\beta)^3$.}
+\Respuesta{(1) $\alpha^4 + \beta^4 = 34$ y $\alpha^5 + \beta^5 = 82$. (2) $t^2 - 14t - 1 = 0$.}
+% verif dato: alpha = 1 + sqrt(2); beta = 1 - sqrt(2)
+\begin{Cuenta}
+\F{(1) Vieta en $x^2 - 2x - 1 = 0$: $\alpha + \beta = 2$ y $\alpha\beta = -1$}{suma y producto de las soluciones}
+\F{\M{\alpha^2 = 2\alpha + 1}}{despejar $\alpha^2$ de la ecuación; igual para $\beta$}
+\F{\M{\alpha^3 = \alpha \cdot \alpha^2 = 2\alpha^2 + \alpha = 2(2\alpha + 1) + \alpha = 5\alpha + 2}}{multiplicar por $\alpha$ y sustituir $\alpha^2$}
+\F{\M{\alpha^4 = \alpha \cdot \alpha^3 = 5\alpha^2 + 2\alpha = 5(2\alpha + 1) + 2\alpha = 12\alpha + 5}}{otra vez}
+\F{\Ini{\alpha^5}{= \alpha \cdot \alpha^4 = 12\alpha^2 + 5\alpha}}{otra vez}
+\F{\Sig{= 12(2\alpha + 1) + 5\alpha = 29\alpha + 12}}{sustituir $\alpha^2$}
+\F{Con $\beta$ ocurre lo mismo: $\beta^3 = 5\beta + 2$, $\beta^4 = 12\beta + 5$ y $\beta^5 = 29\beta + 12$}{$\beta$ cumple la misma ecuación}
+\F{\Ini{\alpha^4 + \beta^4}{= 12(\alpha + \beta) + 10}}{sumar las dos reducciones; $5 + 5 = 10$}
+\F{\Sig{= 12 \cdot 2 + 10 = 34}}{$\alpha + \beta = 2$}
+\F{\Ini{\alpha^5 + \beta^5}{= 29(\alpha + \beta) + 24}}{sumar las dos reducciones; $12 + 12 = 24$}
+\F{\Sig{= 29 \cdot 2 + 24 = 82}}{$\alpha + \beta = 2$}
+\F{Comprobación: $\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta = 6$ y\newline
+   \M{\alpha^4 + \beta^4 = (\alpha^2 + \beta^2)^2 - 2(\alpha\beta)^2 = 36 - 2 = 34}}{otra vía, solo con Vieta}
+\F{(2) \M{\alpha^3 + \beta^3 = 5(\alpha + \beta) + 4 = 14}}{sumar $\alpha^3 = 5\alpha + 2$ y $\beta^3 = 5\beta + 2$}
+\F{\M{\alpha^3\beta^3 = (\alpha\beta)^3 = (-1)^3 = -1}}{producto de potencias}
+\F{La ecuación con soluciones $\alpha^3$ y $\beta^3$ es $t^2 - (\alpha^3 + \beta^3)\,t + \alpha^3\beta^3 = 0$, es decir, \M{t^2 - 14t - 1 = 0}}{Vieta al revés: $t^2 - St + P$}
+\F{Comprobación: $\alpha^3 = 5\alpha + 2 = 7 + 5\sqrt{2}$, con $(7 + 5\sqrt{2})^2 = 99 + 70\sqrt{2}$ y $14(7 + 5\sqrt{2}) = 98 + 70\sqrt{2}$}{desarrollar}
+\F{\M{(99 + 70\sqrt{2}) - (98 + 70\sqrt{2}) - 1 = 0}}{valor de $t^2 - 14t - 1$ en $t = \alpha^3$}
+\end{Cuenta}
+\SiSeObtuvo{$\alpha^4 + \beta^4 = 36$}{se elevó al cuadrado $\alpha^2 + \beta^2 = 6$ sin restar el doble producto $2(\alpha\beta)^2 = 2$: $\alpha^4 + \beta^4 = (\alpha^2 + \beta^2)^2 - 2(\alpha\beta)^2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Con $p$ en la ecuación, reducir $P$ con $x^2 = -px + 2$ (\VerHerramienta{ALG.PMIN}): el resto es de la forma $ux + v$, con $u$ y $v$ expresiones en $p$.}
+\Pista{Con $x$ irracional y $p$ racional, $ux + v$ solo es racional si $u = 0$: eso da una ecuación en $p$.}
+\Pista{Entre los valores de $p$ que salen, comprobar el discriminante de $x^2 + px - 2$: la hipótesis pide soluciones irracionales.}
+\Respuesta{(1) $p = 2$. (2) $P = 3$.}
+% verif dato: P(x) = x**3 + x**2 - 4*x + 5
+% verif dato: x = (-p + sqrt(p**2 + 8))/2
+\begin{Cuenta}
+\F{\M{x^2 = -px + 2}}{despejar $x^2$ de $x^2 + px - 2 = 0$}
+\F{\Ini{x^3}{= x \cdot x^2 = -px^2 + 2x}}{multiplicar por $x$}
+\F{\Sig{= -p(-px + 2) + 2x = (p^2 + 2)x - 2p}}{sustituir $x^2$ otra vez}
+\F{\Ini{P}{= (p^2 + 2)x - 2p + (-px + 2) - 4x + 5}}{sustituir $x^3$ y $x^2$}
+\F{\Sig{= (p^2 - p - 2)x + 7 - 2p}}{agrupar por potencias de $x$}
+% verif: limpiar
+% verif dato: P(x) = x**3 + x**2 - 4*x + 5
+\F{(1) $P$ racional con $x$ irracional exige $p^2 - p - 2 = 0$: si no, $x = \dfrac{P + 2p - 7}{p^2 - p - 2}$ sería racional}{$p$ y $P$ racionales}
+\F{\M{p^2 - p - 2 = (p - 2)(p + 1) = 0 \iff p = 2 \text{ o } p = -1}}{factorizar}
+\F{Con $p = -1$: la ecuación es $x^2 - x - 2 = (x - 2)(x + 1)$, de soluciones racionales $2$ y $-1$. Se descarta}{discriminante $p^2 + 8 = 9 = 3^2$}
+\F{Con $p = 2$: la ecuación es $x^2 + 2x - 2 = 0$, de soluciones $-1 \pm \sqrt{3}$, irracionales. Vale}{discriminante $p^2 + 8 = 12$, no cuadrado}
+\F{(2) \M{P = 7 - 2p = 7 - 4 = 3}}{término constante del resto con $p = 2$}
+\F{Comprobación por división:\newline
+   \M{x^3 + x^2 - 4x + 5 = (x^2 + 2x - 2)(x - 1) + 3}}{cociente $x - 1$ y resto $3$}
+\F{Con $x = -1 + \sqrt{3}$: $P = (6x - 4) + (2 - 2x) - 4x + 5 = 3$}{$x^2 = 2 - 2x$ y $x^3 = 6x - 4$}
+\end{Cuenta}
+\SiSeObtuvo{$p = 2$ o $p = -1$}{se anuló el coeficiente de $x$ sin revisar la hipótesis. Con $p = -1$ las soluciones son $2$ y $-1$, racionales, y $P$ vale $9$ en ambas; no cumple «soluciones irracionales».}
+\end{SolucionPractica}

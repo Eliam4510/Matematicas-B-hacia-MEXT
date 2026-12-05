@@ -1,0 +1,23 @@
+\begin{Herramienta}
+\begin{Resultado}
+Sea $f(x)=ax+b$ con $a,b$ reales. Para $a\ne1$, el único punto fijo tiene abscisa $p=b/(1-a)$. La notación $f^n$ indica $n$ aplicaciones: $f^1(x)=f(x)$ y $f^n(x)=f\bigl(f^{n-1}(x)\bigr)$ para $n\ge2$. Para $a\ne1$, se cumple $f^n(x)=p+a^n(x-p)$ para todo $n\ge1$. La distancia al punto fijo se multiplica por $|a|$ en cada paso. En particular, si $|a|<1$, todas las órbitas convergen a $p$.
+\end{Resultado}
+\begin{Demostracion}
+\begin{Cuenta}
+\F{\M{ap+b=p\ \iff\ (1-a)p=b}}{ecuación de punto fijo}
+\F{\M{f(x)-p=ax+b-p=a(x-p)}}{porque $b=(1-a)p$}
+\F{\M{f^{n+1}(x)-p=a\bigl(f^n(x)-p\bigr)}}{aplicar el renglón anterior a $f^n(x)$}
+\F{\M{f^n(x)-p=a^n(x-p)}\FinDemostracion}{iterar la multiplicación, desde $n=1$}
+\end{Cuenta}
+\end{Demostracion}
+\begin{CuandoSirve}
+\item Aparece una composición repetida de la misma función afín. Tras restar el punto fijo, cada composición aporta un factor $a$.
+\item Se pide un límite o el número de iteraciones para acercarse a una cota. Controlar $|a|^n|x-p|$.
+\item Con $a<0$, se alterna el lado del punto fijo para un dato inicial distinto de él. La distancia permite comprobar el cálculo sin seguir los signos.
+\end{CuandoSirve}
+\begin{CuandoNoSirve}
+Para $a=1$ se tiene una traslación y se suma $b$ en cada paso. Si $|a|\ge1$ y $a\ne1$, la fórmula con punto fijo sigue siendo válida, pero para $x\ne p$ la distancia no tiende a cero. En una función no afín, centrar en un punto fijo no garantiza una multiplicación exacta por un factor constante.
+
+En una recurrencia $u_k=au_{k-1}+h_k$ con $a\ne0$, el cambio de escala de la \VerHerramienta{SUC.REC1} admite añadidos variables. Si todos los $h_k$ son iguales a $b$ y $u_1=f(x)$, ambos métodos calculan $u_n=f^n(x)$. El cambio de escala lleva a una suma de potencias. Para $a\ne1$, centrar en el punto fijo permite obtener la fórmula con una sola potencia.
+\end{CuandoNoSirve}
+\end{Herramienta}

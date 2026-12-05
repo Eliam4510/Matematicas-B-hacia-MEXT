@@ -1,0 +1,20 @@
+{
+  "id": "B2012-1-1",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "LOG.BASE",
+    "LOG.PROP",
+    "ALG.SIM"
+  ],
+  "problemas_citados": [],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 2,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "nivel_inversa": 3,
+  "nivel_intencion": 2,
+  "notas": ""
+}

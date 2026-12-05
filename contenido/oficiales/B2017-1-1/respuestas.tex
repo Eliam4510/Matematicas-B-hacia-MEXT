@@ -1,0 +1,109 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2017 · Sección 1 · Pregunta 1 (B2017-1-1)
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{El coeficiente 2 pasa al exponente del argumento.}
+\Pista{Con $\bigl(2\sqrt{2}\bigr)^2 = 8$, reunir los dos logaritmos en uno: el argumento es una potencia de 10.}
+\Respuesta{\Valor{1}{1}}
+\begin{Cuenta}
+\F{\Ini{2\log_{10} 2\sqrt{2}}{= \log_{10}\bigl[\bigl(2\sqrt{2}\bigr)^2\bigr] = \log_{10} 8}}{$n\log_b u = \log_b u^n$ y $\bigl(2\sqrt{2}\bigr)^2 = 4 \cdot 2$}
+\F{\M{\log_{10}\dfrac{5}{4} + \log_{10} 8 = \log_{10}\left(\dfrac{5}{4} \cdot 8\right)}}{suma de logaritmos: logaritmo del producto}
+\F{\M{\dfrac{5}{4} \cdot 8 = 10}}{$8 / 4 = 2$}
+\F{\M{\log_{10} 10 = 1}}{$\log_b b = 1$}
+\end{Cuenta}
+\SiSeObtuvo{$\log_{10} 5\sqrt{2}$}{el coeficiente 2 multiplicó al argumento, $2 \cdot 2\sqrt{2} = 4\sqrt{2}$, en lugar de pasar al exponente.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Descomponer el argumento en potencias de 2, 3 y 5 y separar el logaritmo.}
+\Pista{Falta $\log_{10} 5$: se obtiene de $5 = 10/2$.}
+\Respuesta{$\log_{10}\frac{9\sqrt{2}}{5} = \frac{3}{2}a + 2b - 1$.}
+% verif dato: a = log(2, 10); b = log(3, 10)
+\begin{Cuenta}
+\F{\Ini{\log_{10}\dfrac{9\sqrt{2}}{5}}{= \log_{10} 3^2 + \log_{10} 2^{1/2} - \log_{10} 5}}{producto y cociente}
+\F{\Sig{= 2b + \dfrac{1}{2}a - \log_{10} 5}}{$\log_b u^r = r\log_b u$}
+\F{\M{\log_{10} 5 = \log_{10}\dfrac{10}{2} = 1 - a}}{cociente, con $\log_{10} 10 = 1$}
+\F{\M{\log_{10}\dfrac{9\sqrt{2}}{5} = 2b + \dfrac{a}{2} - (1 - a) = \dfrac{3}{2}a + 2b - 1}}{sustituir y agrupar}
+\F{Comprobación, con $a \approx 0.3010$ y $b \approx 0.4771$: $0.4515 + 0.9542 - 1 \approx 0.406$}{coincide con $\log_{10} 2.5456 \approx 0.406$}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{a}{2} + 2b - \log_{10} 5$}{falta expresar $\log_{10} 5$ con los datos; se hace con $5 = 10/2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Escribir cada raíz como potencia $1/2$: el factor $1/2$ sale del logaritmo.}
+\Pista{En (2), pasar los coeficientes al exponente, reunir los logaritmos y aplicar $b^{\log_b u} = u$.}
+\Respuesta{(1) 3. (2) 18.}
+\begin{Cuenta}
+\F{\Ini[(1)]{\log_2\sqrt{12} + \log_2\sqrt{\dfrac{16}{3}}}{= \dfrac{1}{2}\log_2 12 + \dfrac{1}{2}\log_2\dfrac{16}{3}}}{$\sqrt{u} = u^{1/2}$ y $\log_b u^r = r\log_b u$}
+\F{\Sig{= \dfrac{1}{2}\log_2\left(12 \cdot \dfrac{16}{3}\right)}}{suma de logaritmos: logaritmo del producto}
+\F{\Sig{= \dfrac{1}{2}\log_2 64 = \dfrac{1}{2} \cdot 6 = 3}}{$12 \cdot 16/3 = 64 = 2^6$}
+\F{\Ini[(2)]{7^{2\log_7 3 + \log_7 2}}{= 7^{\log_7 9 + \log_7 2}}}{$n\log_b u = \log_b u^n$}
+\F{\Sig{= 7^{\log_7 18}}}{$9 \cdot 2 = 18$}
+\F{\Sig{= 18}}{$b^{\log_b u} = u$}
+\end{Cuenta}
+\SiSeObtuvo{6 en (1)}{se olvidó el factor $1/2$ de las raíces: $\log_2 64 = 6$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{La suma de dos logaritmos de la misma base es el logaritmo del producto: la primera condición da $xy$.}
+\Pista{En (1), $x^2 + y^2 = (x + y)^2 - 2xy$: basta conocer la suma y el producto, sin resolver ninguna ecuación.}
+\Pista{En (2), con la suma $x + y$ y el producto $xy$, los números $x$ e $y$ son las raíces de una ecuación de segundo grado (\VerHerramienta{CUA.VIETA}).}
+\Respuesta{(1) $x^2 + y^2 = 641$. (2) $x = 4$ e $y = 25$, o al revés.}
+\begin{Cuenta}
+\F{\M{\log_{10} x + \log_{10} y = \log_{10}(xy) = 2}}{suma de logaritmos: logaritmo del producto}
+\F{\M{xy = 10^2 = 100}}{definición de logaritmo}
+\F{(1) \M{x^2 + y^2 = (x + y)^2 - 2xy = 29^2 - 2 \cdot 100 = 641}}{$(x + y)^2 = x^2 + 2xy + y^2$}
+\F{(2) $x$ e $y$ son las raíces de \M{t^2 - 29t + 100 = 0}}{suma 29 y producto 100: $t^2 - st + p = 0$}
+\F{\M{D = 29^2 - 4 \cdot 100 = 441 = 21^2}}{dos raíces reales}
+\F{\M{t = \dfrac{29 \pm 21}{2}}, es decir, $t = 25$ o $t = 4$}{fórmula cuadrática}
+\F{Las dos raíces son positivas: $x = 4$ e $y = 25$, o $x = 25$ e $y = 4$}{se cumple $x, y > 0$; el sistema es simétrico en $x$ e $y$}
+\F{Comprobación: \M{\log_{10} 4 + \log_{10} 25 = \log_{10} 100 = 2} y $4 + 25 = 29$}{las dos condiciones}
+\F{Comprobación de (1): \M{4^2 + 25^2 = 16 + 625 = 641}}{con los valores de $x$ e $y$}
+\end{Cuenta}
+\SiSeObtuvo{$xy = 2$}{el 2 de la condición es el logaritmo del producto, no el producto: $\log_{10}(xy) = 2$ significa $xy = 10^2 = 100$. Con $xy = 2$ y $x + y = 29$ las raíces serían irracionales.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Pasar el coeficiente 2 al exponente del argumento y reunir los dos logaritmos en uno solo.}
+\Pista{Si $\log_{10} u = 3$, entonces $u = 10^3$. Despejar $a^2$ y quedarse con la raíz positiva.}
+\Pista{En (2), repetir la cuenta con $c$ en lugar de 3: el resultado es una fórmula en $c$. Para $c = 2$ debe dar el número del problema original, $5\sqrt{5}$.}
+\Respuesta{(1) $a = 25\sqrt{2}$. (2) $a = \dfrac{\sqrt{5}}{2} \cdot 10^{c/2}$, y es el único.}
+\begin{Cuenta}
+\F{\Ini[(1)]{\log_{10}\dfrac{4}{5} + 2\log_{10} a}{= \log_{10}\dfrac{4}{5} + \log_{10} a^2}}{$n\log_b u = \log_b u^n$}
+\F{\Sig{= \log_{10}\left(\dfrac{4}{5}\,a^2\right) = 3}}{suma de logaritmos: logaritmo del producto}
+\F{\M{\dfrac{4}{5}\,a^2 = 10^3 = 1000}}{definición de logaritmo}
+\F{\M{a^2 = 1250 = 625 \cdot 2}, de donde $a = 25\sqrt{2}$}{$a > 0$: la raíz negativa no está en el dominio de $\log_{10} a$}
+\F{Comprobación: \M{\dfrac{4}{5} \cdot \bigl(25\sqrt{2}\bigr)^2 = \dfrac{4}{5} \cdot 1250 = 1000 = 10^3}}{el argumento reunido vale $10^3$}
+\F{(2) \M{\dfrac{4}{5}\,a^2 = 10^c}, de donde \M{a^2 = \dfrac{5}{4} \cdot 10^c}}{misma cuenta, con $c$ en lugar de 3}
+\F{\M{a = \dfrac{\sqrt{5}}{2} \cdot 10^{c/2}}}{raíz positiva; $\sqrt{10^c} = 10^{c/2}$}
+\F{Con $c = 3$: \M{\dfrac{\sqrt{5}}{2} \cdot 10^{3/2} = \dfrac{\sqrt{5}}{2} \cdot 10\sqrt{10} = 5\sqrt{50} = 25\sqrt{2}}}{coincide con (1)}
+\F{Con $c = 2$: \M{\dfrac{\sqrt{5}}{2} \cdot 10 = 5\sqrt{5}}}{el número del problema original, cuyo resultado es 2}
+\end{Cuenta}
+La respuesta es única porque, para cada $c$, la condición equivale a $a^2 = \frac{5}{4}\cdot 10^c$, que tiene una sola raíz positiva, y $a > 0$ es obligatorio en el dominio del logaritmo. Además, $a \mapsto \log_{10}\frac{4}{5} + 2\log_{10} a$ es creciente y toma todos los valores reales: cada $c$ se alcanza exactamente una vez.
+\SiSeObtuvo{$a = 1250$}{se trató $2\log_{10} a$ como $\log_{10} a$: de $\frac{4}{5}\,a = 1000$ sale $a = 1250$, que es el valor de $a^2$, no el de $a$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{Descomponer los dos argumentos en potencias de 2 y de 5, $\frac{4}{5} = 2^2 \cdot 5^{-1}$ y $5\sqrt{5} = 5^{3/2}$, y pasar el coeficiente $n$ al exponente.}
+\Pista{Con $\log_{10} 5 = 1 - \log_{10} 2$, el número $\log_{10}\bigl(2^p 5^q\bigr)$ vale $q + (p - q)\log_{10} 2$.}
+\Pista{En (2), $\log_{10} 2$ es irracional: con $u$ y $v$ racionales, $u + v\log_{10} 2$ es racional solo si $v = 0$.}
+\Respuesta{(1) El argumento reunido es $2^2 \cdot 5^{3n/2 - 1}$ y $N(n) = \left(\frac{3n}{2} - 1\right) + \left(3 - \frac{3n}{2}\right)\log_{10} 2$. (2) Solo $n = 2$, el coeficiente del enunciado: es el único que iguala los exponentes de 2 y de 5.}
+\begin{Cuenta}
+\F{\Ini[(1)]{N(n)}{= \log_{10}\dfrac{4}{5} + \log_{10}\bigl(5\sqrt{5}\bigr)^n}}{$n\log_b u = \log_b u^n$, también con $n$ racional}
+\F{$\dfrac{4}{5} = 2^2 \cdot 5^{-1}$ y $\bigl(5\sqrt{5}\bigr)^n = \bigl(5^{3/2}\bigr)^n = 5^{3n/2}$}{descomposición en primos; $5\sqrt{5} = 5^1 \cdot 5^{1/2}$}
+\F{\M{N(n) = \log_{10}\bigl(2^2 \cdot 5^{3n/2 - 1}\bigr)}}{suma de logaritmos: logaritmo del producto; se suman los exponentes de 5}
+\F{\Sig{= 2\log_{10} 2 + \left(\dfrac{3n}{2} - 1\right)\log_{10} 5}}{producto y potencia}
+\F{\M{N(n) = \left(\dfrac{3n}{2} - 1\right) + \left(3 - \dfrac{3n}{2}\right)\log_{10} 2}}{$\log_{10} 5 = 1 - \log_{10} 2$; $2 - \bigl(\frac{3n}{2} - 1\bigr) = 3 - \frac{3n}{2}$}
+\F{Con $u = \dfrac{3n}{2} - 1$ y $v = 3 - \dfrac{3n}{2}$, los dos son racionales si $n$ lo es}{coeficientes de la forma pedida}
+\F{(2) Si $\log_{10} 2 = \dfrac{r}{s}$, con $r$ y $s$ enteros positivos, sería $10^r = 2^s$}{$\log_{10} 2 > 0$; definición de logaritmo}
+\F{Imposible: 5 divide a $10^r$ y no divide a $2^s$}{unicidad de la factorización en primos: $\log_{10} 2$ es irracional}
+\F{Si $v \neq 0$ y $u + v\log_{10} 2$ fuera racional, también lo sería $\log_{10} 2 = \dfrac{(u + v\log_{10} 2) - u}{v}$}{despejar; cociente de racionales}
+\F{$N(n)$ es racional si y solo si $v = 3 - \dfrac{3n}{2} = 0$, es decir, $n = 2$}{con $v = 0$, $N(n) = u$ es racional}
+\F{Con $n = 2$: el argumento es \M{2^2 \cdot 5^{2} = 10^2}}{los exponentes de 2 y de 5 coinciden: una potencia de 10}
+\F{Con $n = 1$: \M{N(1) = \dfrac{1}{2} + \dfrac{3}{2}\log_{10} 2}}{argumento $2^2 \cdot 5^{1/2} = 4\sqrt{5}$; $v = \frac{3}{2} \neq 0$: irracional}
+\F{Con $n = \frac{4}{3}$: \M{N = \log_{10}\bigl(2^2 \cdot 5\bigr) = \log_{10} 20 = 1 + \log_{10} 2}}{exponente de 5 entero, pero $v = 1 \neq 0$: irracional}
+\end{Cuenta}
+La propiedad que explota la solución está en los exponentes de los números del oficial. El factor $\frac{4}{5}$ aporta $2^2$ y un 5 en el denominador, y cada factor $5\sqrt{5}$ aporta $5^{3/2}$. El resultado es racional solo si el exponente de 5 llega a 2, la pareja exacta del $2^2$: $\frac{3n}{2} - 1 = 2$. Dos factores $5\sqrt{5}$ dan $5^3$, que con el $5^{-1}$ deja $5^2$, de modo que el coeficiente 2 del enunciado es el único que funciona: los números del oficial están elegidos para eso. El valor $n = 2$ es un coeficiente, no el resultado del oficial, que es el valor de $u$ para ese $n$. Que el exponente de 5 sea entero no basta, como muestra el caso $n = \frac{4}{3}$, cuyo argumento es 20.
+\SiSeObtuvo{$n = \frac{4}{3}$}{se olvidó el $5^{-1}$ de $\frac{4}{5}$ y se exigió que el exponente $\frac{3n}{2}$ fuera 2. Con $n = \frac{4}{3}$ el argumento es $2^2 \cdot 5 = 20$ y $N = 1 + \log_{10} 2$, que es irracional.}
+\end{SolucionPractica}

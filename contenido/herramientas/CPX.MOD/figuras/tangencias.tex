@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=4mm,y=4mm,font=\fontsize{8.5}{10}\selectfont]
+  \begin{scope}[yshift=17.76mm]
+    \coordinate (O) at (0,0);
+    \coordinate (Beta) at (3,0);
+    \coordinate (T) at (1,0);
+    \draw[tinta,line width=.7pt] (O) circle[radius=4mm];
+    \draw[tinta,line width=.7pt] (Beta) circle[radius=8mm];
+    \draw[gris60,line width=.6pt,dash pattern=on 2.6pt off 1.8pt] (O)--(Beta);
+    \filldraw[fill=papel,draw=tinta] (O) circle[radius=.6mm];
+    \filldraw[fill=papel,draw=tinta] (Beta) circle[radius=.6mm];
+    \fill[azul] (T) circle[radius=.65mm];
+    \node[anchor=north east, inner sep=0pt, xshift=-.5mm, yshift=-.5mm] at (O) {$u$};
+    \node[anchor=north west, inner sep=0pt, xshift=.8mm, yshift=-.6mm] at (Beta) {$v$};
+    \node[anchor=south west, inner sep=0pt, xshift=.9mm, yshift=.4mm] at (T) {$z$};
+  \end{scope}
+  \coordinate (O) at (0,0);
+  \coordinate (Beta) at (1,0);
+  \coordinate (T) at (-1,0);
+  \draw[tinta,line width=.7pt] (O) circle[radius=4mm];
+  \draw[tinta,line width=.7pt] (Beta) circle[radius=8mm];
+  \draw[gris60,line width=.6pt,dash pattern=on 2.6pt off 1.8pt] (T)--(Beta);
+  \filldraw[fill=papel,draw=tinta] (O) circle[radius=.6mm];
+  \filldraw[fill=papel,draw=tinta] (Beta) circle[radius=.6mm];
+  \fill[azul] (T) circle[radius=.65mm];
+  \node[anchor=north east, inner sep=0pt, xshift=-.5mm, yshift=-.5mm] at (O) {$u$};
+  \node[anchor=north west, inner sep=0pt, xshift=.8mm, yshift=-.6mm] at (Beta) {$v$};
+  \node[anchor=east, inner sep=0pt, xshift=-.9mm] at (T) {$z$};
+\end{tikzpicture}

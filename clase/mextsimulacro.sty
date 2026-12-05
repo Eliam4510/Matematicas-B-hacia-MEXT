@@ -1,0 +1,253 @@
+% =====================================================================
+%  mextsimulacro.sty · Semana 9: simulacros de examen (ESTANDAR §18)
+%  Lo carga build.py después de \documentclass{mextlibro}.
+%
+%  · \AdvertenciaSimulacros: página de aviso antes de la portadilla de la
+%    semana 9.
+%  · Cuadernillo de cada simulacro (tipo de página «simulacro»): portada en
+%    inglés, problemas en la voz del examen y hoja de respuestas.
+%  · Solucionario de los simulacros, al final del libro (tipo «solsim»):
+%    portadilla, una página de sello por simulacro, clave y soluciones.
+%
+%  El marco de estas páginas se dibuja con un gancho propio, después del de
+%  la clase: en los tipos «simulacro» y «solsim» la clase solo pone el papel.
+%  Las etiquetas llevan el número del simulacro explícito (no se expanden
+%  macros al salir la página).
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mextsimulacro}[2026/12/02 Simulacros de examen]
+
+\def\est@t@simulacro{simulacro}
+\def\est@t@solsim{solsim}
+\gdef\mx@simnum{0}\gdef\mx@simera{}\gdef\mx@simdir{.}
+
+% ---- Marco: franja, folio, cornisa y pestaña --------------------------
+\newcommand\mx@marcoSim[3]{% color, tinte de la franja, cornisa
+  \est@lados
+  \begin{tikzpicture}[overlay, x=1mm, y=1mm]
+    \fill[#2] (0,0) rectangle (177.8,-9);
+    \draw[#1, line width=.6pt] (0,-9) -- (177.8,-9);
+    \ifnum\est@lado=0
+      \node[anchor=base west, inner sep=0pt, font=\est@ffolio, text=#1] (f) at (24,-6) {\thepage};
+      \node[anchor=base west, inner sep=0pt, font=\est@fcornisa, text=#1] at ([xshift=3mm]f.base east) {#3};
+    \else
+      \node[anchor=base east, inner sep=0pt, font=\est@ffolio, text=#1] (f) at (153.8,-6) {\thepage};
+      \node[anchor=base east, inner sep=0pt, font=\est@fcornisa, text=#1] at ([xshift=-3mm]f.base west) {#3};
+    \fi
+    \ifx\est@tipo\est@t@simulacro
+      \est@pestana{9}{azul}{\est@ffolio\fontsize{13}{13}\selectfont 9}%
+    \else
+      \est@pestana{10}{gris80}{\rotatebox{\ifnum\est@lado=1 -90\else 90\fi}%
+        {\sffamily\bfseries\fontsize{8}{9}\selectfont Simulacros}}%
+    \fi
+  \end{tikzpicture}}
+\newcommand\mx@fondoSim{%
+  \ifx\est@tipo\est@t@simulacro
+    \mx@marcoSim{azul}{tinteAzul}{\textbf{Simulacro \mx@simnum}\enspace·\enspace Era \mx@simera}\fi
+  \ifx\est@tipo\est@t@solsim
+    \mx@marcoSim{gris80}{gris08}{\textbf{Soluciones del simulacro \mx@simnum}\enspace·\enspace Era \mx@simera}\fi}
+\AddToHook{shipout/background}{\put(0,0){\mx@fondoSim}}
+
+% ---- Página de advertencia (recto; su dorso queda en blanco) ----------
+\newcommand\AdvertenciaSimulacros[2]{% título, texto
+  \mx@vaciarFigura
+  \mx@recto[advertencia-simulacros]\gdef\est@tipo{leyenda}\mx@marcaCont{}%
+  \pdfbookmark[0]{#1}{advertencia-simulacros}%
+  \noindent\mx@posicion\mx@etiqueta{advertencia-simulacros}%
+  \vspace*{58mm}%
+  \begin{center}
+    {\color{azul}\fontsize{30}{30}\selectfont\faIcon{lock}}\par\vspace{9mm}
+    {\sffamily\bfseries\fontsize{24}{28}\selectfont\color{tinta}#1\par}\vspace{7mm}
+    \begin{minipage}{100mm}\centering\rmfamily\fontsize{13}{19.5}\selectfont\color{tinta}#2\end{minipage}\par
+  \end{center}
+  \clearpage}
+
+% ---- Plan de la semana 9 en la portadilla: como PlanSemana (mextestilo
+%      §13), con «Contenido» en lugar de «Problemas oficiales»
+\newenvironment{PlanSemanaSim}{\par\vspace{1mm}\noindent\fDatos
+  \renewcommand\arraystretch{1}\setlength\tabcolsep{0pt}%
+  \arrayrulecolor{gris15}\setlength\arrayrulewidth{.4pt}%
+  \tabularx{\linewidth}{@{}p{8mm}>{\bandera\sffamily\bfseries}p{40mm}@{\hspace{3mm}}>{\bandera\fontsize{8.5}{12}\selectfont}X@{\hspace{2mm}}>{\raggedleft\arraybackslash\fTab}p{8mm}@{\hspace{3mm}}>{\raggedleft\arraybackslash\fTab}p{8mm}@{}}
+  {\fontsize{8}{10}\selectfont\color{gris60}Día} & {\fontsize{8}{10}\selectfont\mdseries\color{gris60}Tema} &
+  {\fontsize{8}{10}\selectfont\color{gris60}Contenido} & {\fontsize{8}{10}\selectfont\color{gris60}Min} &
+  {\fontsize{8}{10}\selectfont\color{gris60}Pág.}\\[1mm]
+  \noalign{{\color{azul}\hrule height .6pt}}}
+ {\endtabularx\par}
+
+% ---- Dorso de la portadilla de la semana 9 -----------------------------
+% Solo folio, como la Parte 0: la página no es de ningún día
+\newcommand\PaginaSemanaSim{\clearpage\gdef\est@tipo{leyenda}\mx@marcaCont{}%
+  \noindent\mx@posicion\mx@etiqueta{como-presentar}\par\nointerlineskip}
+\newcommand\TituloSimulacros[1]{\noindent{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{tinta}#1}\par
+  \vspace{2.5mm}}
+% Tabla del registro de resultados: una fila por simulacro
+\newenvironment{RegistroSim}{\par\vspace{1mm}\noindent
+  \fDatos\renewcommand\arraystretch{1}\setlength\tabcolsep{0pt}%
+  \arrayrulecolor{gris15}\setlength\arrayrulewidth{.4pt}%
+  \tabularx{\linewidth}{@{}p{11mm}p{18mm}p{18mm}p{16mm}X@{}}
+  {\fontsize{8}{10}\selectfont\color{gris60}Sim.} & {\fontsize{8}{10}\selectfont\color{gris60}Fecha} &
+  {\fontsize{8}{10}\selectfont\color{gris60}Puntos} & {\fontsize{8}{10}\selectfont\color{gris60}Tiempo} &
+  {\fontsize{8}{10}\selectfont\color{gris60}Errores (lectura · herramienta · cálculo · tiempo)}\\[1mm]
+  \noalign{{\color{azul}\hrule height .6pt}}}
+ {\endtabularx\par}
+\newcommand\FilaRegistroSim[1]{\rule{0pt}{8.5mm}{\sffamily\bfseries\color{azul}#1} & & {\color{gris60}\hfill /100\hspace{3mm}} & & \\\hline}
+
+% ---- Cuadernillo: portada (recto) --------------------------------------
+% \AbrirSimulacro{número}{era}{carpeta}
+\newcommand\AbrirSimulacro[3]{%
+  \mx@vaciarFigura
+  \mx@recto[simulacro]\gdef\est@tipo{simulacro}\gdef\mx@simnum{#1}\gdef\mx@simera{#2}%
+  \gdef\mx@simdir{#3}\mx@marcaCont{}%
+  \pdfbookmark[1]{Simulacro #1 · Era #2}{sim.#1}%
+  \noindent\mx@posicion\mx@etiqueta{sim:#1}\par}
+% Portada en inglés, como la del cuadernillo oficial
+\newcommand\PortadaSimulacro[5]{% número, era, minutos y puntos, páginas, instrucciones (\item …)
+  \vspace*{10mm}%
+  {\fEspaciado\color{azul}MOCK EXAMINATION #1 OF 6\par}\vspace{3mm}
+  {\sffamily\bfseries\fontsize{30}{34}\selectfont\color{tinta}MATHEMATICS (B)\par}\vspace{3mm}
+  {\begin{otherlanguage}{english}\rmfamily\itshape\fontsize{12}{15}\selectfont\color{gris80}%
+    \raggedright Modelled on the MEXT undergraduate examinations of #2\par\end{otherlanguage}}\vspace{2mm}
+  {\sffamily\fontsize{10}{12}\selectfont\color{tinta}#3\par}
+  \vspace{9mm}\FileteH[tinta]{.8pt}{0pt}{4mm}%
+  {\sffamily\bfseries\fontsize{11}{13}\selectfont\color{tinta}Instructions\par}\vspace{2mm}
+  \begin{VozExamen}[10.5]
+  \begin{list}{\arabic{enumi}.}{\usecounter{enumi}\setlength\leftmargin{7mm}\setlength\labelwidth{5mm}%
+    \setlength\labelsep{2mm}\setlength\itemsep{2.2mm}\setlength\parsep{0pt}\setlength\topsep{0pt}}#5\end{list}
+  \end{VozExamen}
+  \vspace{2mm}\FileteH[tinta]{.8pt}{2mm}{0pt}%
+  \vfill
+  \noindent{\fDatos\color{gris60}\bandera #4\par}}
+
+% ---- Cuadernillo: problemas --------------------------------------------
+% \begin{ExamenSim}{número} … \end{ExamenSim}: empieza en página nueva, en
+% la voz del examen. Dentro: \ProblemaSim, \PreguntaSim, \Inciso, \casilla,
+% \FiguraSim.
+\newif\ifmx@primeraPreg
+\newif\ifmx@primerProb
+\newlength\EspacioPregunta \setlength\EspacioPregunta{22mm}
+\newlength\EspacioInciso \setlength\EspacioInciso{16mm}
+\newenvironment{ExamenSim}[1]{\clearpage\gdef\est@tipo{simulacro}\mx@marcaCont{}\gdef\mx@simexn{#1}%
+  \noindent\mx@posicion\mx@etiqueta{simex:#1}\par\nointerlineskip
+  \global\mx@primerProbtrue
+  \begin{VozExamen}[10.5]%
+  \def\Inciso##1{\par\ifmx@primeraPreg\global\mx@primeraPregfalse\else\vspace{\EspacioInciso}\fi
+    \Needspace{20mm}\noindent\hangindent=8mm\hangafter=1\makebox[8mm][l]{##1}\ignorespaces}}
+ {\par\end{VozExamen}\par\nointerlineskip
+  \edef\mx@tmp{\noexpand\mx@etiqueta{finsimex:\mx@simexn}}\noindent\mx@tmp\par}
+% \ProblemaSim{número}{instrucción}: cada problema empieza en página nueva;
+% con asterisco sigue en la misma página (problemas cortos de 2010)
+\NewDocumentCommand\ProblemaSim{smm}{%
+  \par
+  \ifmx@primerProb\global\mx@primerProbfalse
+  \else\IfBooleanTF{#1}{\vspace{\EspacioPregunta}\Needspace{40mm}}{\clearpage}\fi
+  \global\mx@primeraPregtrue
+  \noindent\tikz[baseline=(n.base)]\node[draw=tinta, line width=.6pt, inner sep=0pt, minimum width=7mm,
+    minimum height=7mm, font=\sffamily\bfseries\fontsize{13}{13}\selectfont](n){#2};%
+  \if\relax\detokenize{#3}\relax\else\hspace{3mm}#3\fi\par\vspace{4mm}}
+% La variante con estrella registra una unidad sin imprimir su rótulo.
+\NewDocumentCommand\PreguntaSim{sm}{%
+  \IfBooleanTF{#1}{\ignorespaces}{%
+    \par\ifmx@primeraPreg\global\mx@primeraPregfalse\else\vspace{\EspacioPregunta}\fi
+    \Needspace{24mm}\noindent\hangindent=8mm\hangafter=1\makebox[8mm][l]{#2}\ignorespaces}}
+\newcommand\FiguraSim[1]{\par\addvspace{3mm}{\centering\input{\mx@simdir/figuras/#1}\par}\addvspace{3mm}}
+
+% ---- Cuadernillo: hoja de respuestas -----------------------------------
+\newcommand\HojaRespuestasSim[2]{% número, filas
+  \clearpage\gdef\est@tipo{simulacro}% si la hoja ocupa dos páginas, la segunda lleva el rótulo de continuación
+  \mx@marcaCont{\textbf{ANSWER SHEET}\hspace{1.4mm}·\hspace{1.4mm}continuación}%
+  \noindent\mx@posicion\mx@etiqueta{hojasim:#1}%
+  {\sffamily\bfseries\fontsize{16}{19}\selectfont\color{tinta}ANSWER SHEET}\hfill
+  {\sffamily\fontsize{9}{11}\selectfont\color{gris60}Mock examination #1\enspace·\enspace Mathematics (B)}\par
+  \vspace{1.5mm}\FileteH[tinta]{.8pt}{0pt}{3mm}%
+  {\begin{otherlanguage}{english}\fDatos\color{gris60}\bandera
+    Write only the answer in each box. Fractions in lowest terms; radicals in simplest form.\par\end{otherlanguage}}
+  \vspace{3mm}#2\par}
+\NewDocumentCommand\FilaRespuestaSim{omm}{% ancla de la última fila, rótulo, campos
+  \par\Needspace{14mm}\noindent\IfValueT{#1}{\mx@etiqueta{#1}}%
+  \makebox[15mm][l]{\sffamily\bfseries\fontsize{10}{12}\selectfont\color{tinta}#2}%
+  \parbox[t]{\dimexpr\linewidth-15mm\relax}{\raggedright\lineskip=3mm #3\unpenalty\unskip}\par\vspace{2.6mm}}% sin
+% el \hspace ni el \allowbreak finales del último campo: si no, un renglón lleno abría otro vacío (+4.1 pt de aire)
+\newcommand\CampoSim[1]{\mbox{\tikz[baseline=-1mm]{%
+  \draw[line width=.5pt, tinta] (0,-4.2mm) rectangle (56mm,6.2mm);
+  \node[circle, draw=tinta, line width=.4pt, inner sep=0pt, minimum size=3.4mm,
+    font=\fNum, text=tinta] at (2.6mm,3.6mm) {#1};}}\hspace{4mm}\allowbreak}
+\newcommand\CerrarSimulacro{\par\clearpage}
+
+% ---- Solucionario de los simulacros --------------------------------------
+\newcommand\PortadillaSolSimulacros[1]{% filas del índice
+  \mx@vaciarFigura
+  \mx@recto[portadilla-solsim]\gdef\est@tipo{blanco}\mx@marcaCont{}%
+  \pdfbookmark[0]{Solucionario · Simulacros de examen}{solsimulacros}%
+  \noindent\mx@posicion\mx@etiqueta{solsimulacros}%
+  \begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm, shift={(current page.north west)}]
+    \fill[gris80] (0,0) rectangle (177.8,-64);
+    \node[anchor=base east, inner sep=0pt, text=white!25!gris80, font=\fontsize{58}{58}\selectfont]
+      at (153.8,-50) {\faIcon{lock}};
+    \node[anchor=base west, inner sep=0pt, text=white!75!gris80, font=\fEspaciado\fontsize{9}{10}\selectfont]
+      at (20,-21) {SOLUCIONARIO};
+    \node[anchor=base west, inner sep=0pt, text=white, align=left,
+      font=\sffamily\bfseries\fontsize{25}{29}\selectfont] at (20,-34.5) {Simulacros de examen};
+    \node[anchor=base west, inner sep=0pt, text=white!85!gris80, text width=112mm, align=left,
+      font=\rmfamily\itshape\fontsize{10.5}{13}\selectfont] at (20,-48.5)
+      {Clave, soluciones completas y qué repasar de cada simulacro. Cada parte está sellada hasta que se presenta su simulacro.};
+    \fill[azul] (0,-64) rectangle (177.8,-66.5);
+  \end{tikzpicture}%
+  \par\vspace*{54mm}%
+  \Subtitulo{Cómo consultar estas soluciones}%
+  \begin{Lista}
+    \item \textbf{Al terminar los 60 minutos:} solo la clave, al dorso de la página de sello de cada simulacro, para anotar los puntos.
+    \item \textbf{Al día siguiente, en el análisis:} las soluciones completas y, al final de cada una, qué repasar en el libro.
+    \item \textbf{Página de sello:} cada simulacro empieza con una. Si ese simulacro aún no se ha presentado, no se pasa de ella.
+  \end{Lista}\par\vspace{4mm}%
+  \Subtitulo{Índice}%
+  \FileteH[azul]{.6pt}{1mm}{1mm}%
+  #1\par
+  \clearpage}
+% Página de sello (recto); la clave y las soluciones empiezan al dorso
+\newcommand\SelloSolSimulacro[3]{% número, era, día
+  \mx@vaciarFigura
+  \mx@recto[sello-simulacro]\gdef\est@tipo{solsim}\gdef\mx@simnum{#1}\gdef\mx@simera{#2}\mx@marcaCont{}%
+  \pdfbookmark[1]{Simulacro #1 · Soluciones}{solsim.#1}%
+  \noindent\mx@posicion\mx@etiqueta{solsim:#1}%
+  \vspace*{62mm}%
+  \begin{center}
+    {\color{gris80}\fontsize{30}{30}\selectfont\faIcon{lock}}\par\vspace{9mm}
+    {\sffamily\bfseries\fontsize{22}{26}\selectfont\color{tinta}Soluciones del simulacro #1\par}\vspace{2mm}
+    {\sffamily\fontsize{11}{13}\selectfont\color{gris60}Era #2\par}\vspace{8mm}
+    \begin{minipage}{100mm}\centering\rmfamily\fontsize{12}{18}\selectfont\color{tinta}%
+      Selladas hasta presentar el simulacro #1, el día #3. Si todavía no se ha presentado, no se pasa de esta página.\end{minipage}\par
+  \end{center}
+  \clearpage}
+% Clave: tabla de respuestas y puntos
+\newenvironment{ClaveSim}[2][7.4mm]{\def\mx@altoClaveSim{#1}%
+  \noindent\mx@posicion\mx@etiqueta{clave:#2}%
+  \Subtitulo{Clave del simulacro #2}\par\vspace{1mm}\noindent
+  \fDatos\renewcommand\arraystretch{1}\setlength\tabcolsep{0pt}%
+  \arrayrulecolor{gris15}\setlength\arrayrulewidth{.4pt}%
+  \tabularx{\linewidth}{@{}p{16mm}X@{\hspace{2mm}}>{\raggedleft\arraybackslash}p{14mm}@{}}
+  {\fontsize{8}{10}\selectfont\color{gris60}Pregunta} & {\fontsize{8}{10}\selectfont\color{gris60}Respuestas} &
+  {\fontsize{8}{10}\selectfont\color{gris60}Puntos}\\[1mm]
+  \noalign{{\color{azul}\hrule height .6pt}}}
+ {\endtabularx\par\vspace{4mm}}
+% La celda de respuestas deja 1.2 mm de aire sobre y bajo su tinta, para que las fracciones grandes no toquen
+% los filetes; la fila crece solo si hace falta. Si la respuesta no cabe en un renglón,
+% va en un párrafo alineado por su primer renglón, con el mismo aire.
+\newcommand\FilaClaveSim[3]{\rule[-2.2mm]{0pt}{\mx@altoClaveSim}{\sffamily\bfseries\color{tinta}#1} &
+  {\fontsize{9.5}{12}\selectfont\mx@celdaClave{#2}} & #3\\\hline}
+\newcommand\mx@celdaClave[1]{\sbox\z@{#1}%
+  \ifdim\wd\z@>\linewidth \sbox\z@{\parbox[t]{\linewidth}{\raggedright #1}}\fi
+  \raisebox{0pt}[\dimexpr\ht\z@+1.2mm\relax][\dimexpr\dp\z@+1.2mm\relax]{\usebox\z@}}
+% Soluciones: una sección por pregunta
+\newcommand\SolSim[2]{% pregunta («1 (3)»), tema
+  \par\addvspace{6mm}\Needspace{40mm}\FileteH[gris80]{.4pt}{0pt}{2.4mm}%
+  \noindent\mx@inicioPieza{\textbf{#1}\pmedio continuación}%
+  {\sffamily\bfseries\fontsize{13}{15}\selectfont\color{tinta}#1}%
+  \if\relax\detokenize{#2}\relax\else\hspace{3mm}{\fDatos\color{gris60}#2}\fi\par\vspace{1.6mm}}
+\newcommand\IdeaSim[1]{\par\addvspace{1.2mm}\noindent\Entrada{Idea.}#1\par}
+\newcommand\TrampaSim[1]{\par\addvspace{1.2mm}\noindent\Entrada{Trampa.}#1\par}
+% Pauta de puntos parciales de un problema de desarrollo (meta.json: "desarrollo": true)
+\newcommand\PautaSim[1]{\par\addvspace{1.2mm}\noindent\Entrada{Pauta de puntos.}#1\par}
+\newcommand\RepasoSim[1]{\par\addvspace{1.6mm}\noindent{\fDatos\color{azul}\remite\hspace{1.2mm}%
+  \textbf{Qué repasar:} #1}\par}
+\newcommand\CerrarSolSimulacro[1]{\par\noindent\mx@etiqueta{finsolsim:#1}\par}
+\endinput

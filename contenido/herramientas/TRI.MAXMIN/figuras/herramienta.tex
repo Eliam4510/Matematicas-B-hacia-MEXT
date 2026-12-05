@@ -1,0 +1,41 @@
+% Figura genérica de la Herramienta (TRI.MAXMIN): circunferencia unitaria con
+% arco restringido u en [u1, u2] (dibujado con u1 = -30° y u2 = 135°).
+% Escala 9.8 mm/u; ventana [-1.22, 1.22] x [-1.25, 1.32] (ancho <= 36 mm < 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=9.8mm, y=9.8mm,
+  xmin=-1.22, xmax=1.22, ymin=-1.25, ymax=1.32,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$\cos u$}, ylabel={$\sin u$},
+  xlabel style={at={(ticklabel* cs:1.02)}, anchor=west, inner sep=1pt, xshift=2.5pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt, yshift=2.5pt},
+]
+% radios de los extremos del arco y proyección horizontal del mínimo
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:0,0) -- (axis cs:0.866025,-0.5)
+  (axis cs:0,0) -- (axis cs:-0.707107,0.707107)
+  (axis cs:0,-0.5) -- (axis cs:0.866025,-0.5);
+% circunferencia unitaria completa (trazo principal)
+\draw[line width=.7pt, color=tinta] (axis cs:0,0) circle[radius=9.8mm];
+% arco restringido u en [u1, u2] = [-30°, 135°] (azul)
+\draw[line width=1.1pt, color=azul]
+  (axis cs:0.866025,-0.5) arc[start angle=-30, end angle=135, radius=9.8mm];
+% polo sur fuera del arco (referencia gris60)
+\draw[line width=.5pt, color=gris60, fill=papel] (axis cs:0,-1) circle[radius=.55mm];
+% extremo u2 (cerrado, no óptimo): relleno tinta
+\fill[color=tinta] (axis cs:-0.707107,0.707107) circle[radius=.6mm];
+% extremos alcanzados: máximo en pi/2 y mínimo en u1
+\fill[color=azul] (axis cs:0,1) circle[radius=.65mm];
+\fill[color=azul] (axis cs:0.866025,-0.5) circle[radius=.65mm];
+% rótulos
+\node[anchor=north east, inner sep=1.2pt] at (axis cs:0,0) {O};
+\node[anchor=south west, inner sep=1.2pt] at (axis cs:0.04,0.98) {$1$};
+\node[anchor=north west, inner sep=1.2pt, text=gris60] at (axis cs:0.04,-1.02) {$-1$};
+\node[anchor=east, inner sep=1.4pt, xshift=-2pt] at (axis cs:0,-0.5) {$\sin u_1$};
+\node[anchor=north west, inner sep=1pt] at (axis cs:0.86,-0.52) {$u_1$};
+\node[anchor=south east, inner sep=1pt] at (axis cs:-0.72,0.72) {$u_2$};
+\end{axis}
+\end{tikzpicture}%

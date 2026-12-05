@@ -1,0 +1,45 @@
+\begin{Estrategia}
+Se pide una suma de treinta partes enteras. MEXT evalúa si se reconoce un cociente entero en cada índice y se localiza el único umbral del residuo. Al dividir los polinomios obtenemos un término lineal entero y una fracción positiva decreciente. La \VerHerramienta{SUC.ENTERA} permite sacar el término lineal y contar cuántas veces se añade una unidad. Escribimos $\lfloor x\rfloor$ para la $[x]$ del enunciado.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{\M{n^2+8n+10=(n+9)(n-1)+19}}{división polinomial}
+\F{\M{\dfrac{n^2+8n+10}{n+9}=n-1+\dfrac{19}{n+9}}}{$n+9>0$ en los índices pedidos}
+\F{$a_n=n-1+\left\lfloor\dfrac{19}{n+9}\right\rfloor$}{$n-1$ es entero}
+\F{\M{0<\dfrac{19}{n+9}\le\dfrac{19}{10}<2}}{el denominador toma su menor valor en $n=1$}
+\F{\M{\dfrac{19}{n+9}\ge1\iff n\le10}}{se multiplica por el denominador positivo}
+\F{$a_n=n$ para $1\le n\le10$; $a_n=n-1$ para $11\le n\le30$}{la parte entera del residuo vale $1$ o $0$}
+\F{\M{\sum_{n=1}^{30}a_n=\sum_{n=1}^{30}(n-1)+10}}{diez índices aportan una unidad}
+\F{\M{\dfrac{30\cdot29}{2}+10=435+10=445}}{la parte lineal recorre los enteros de $0$ a $29$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{445}}
+
+\begin{Discusion}
+\Apartado{Contar las aportaciones del residuo}
+Si una fracción residual positiva queda por debajo de $2$, cada índice aporta una unidad cuando el residuo alcanza $1$, y cero en caso contrario. Con denominadores positivos crecientes se puede contar todo el tramo con una sola desigualdad. Si el residuo atraviesa más enteros, cada umbral $\ell$ aporta una unidad por índice con residuo al menos $\ell$.
+
+\begin{MetodoDirecto}{Método directo}{≈ 3 min · localizar el umbral y sumar}
+La cuenta principal suma la parte lineal y añade la corrección. También se puede comprobar el total sumando cada tramo. El valor $10$ aparece en ambos porque corresponde a dos índices distintos.
+\begin{Cuenta}
+\F{\M{\sum_{n=1}^{10}a_n=1+\cdots+10=\dfrac{10\cdot11}{2}=55}}{primer tramo, diez términos}
+\F{\M{\sum_{n=11}^{30}a_n=10+\cdots+29=\dfrac{20(10+29)}2=390}}{segundo tramo, veinte términos}
+\F{\M{55+390=445}}{suma de los tramos}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 8 min aquí · división entera en cada índice}
+Para cada $n$ se puede dividir el numerador entre el denominador y sumar los cocientes enteros obtenidos. Cuando el denominador es positivo, el cociente se elige con un resto entre cero incluido y el denominador excluido. Esta vía no necesita un residuo monótono y aquí repite treinta divisiones.
+\end{Discusion}
+
+\begin{Trampa}
+\Error{Para sumar, basta desechar la fracción residual y usar $a_n=n-1$ en todos los índices.}
+\DondeError{Que el residuo sea una fracción no garantiza que sea menor que $1$. Para $n=10$ la fracción es $19/19=1$, y para los índices anteriores es mayor.}
+\Comprobacion{Probar $n=1$: el cociente original es $19/10$ y su parte entera es $1$. La regla propuesta daría $0$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Sacar de la parte entera el cociente polinomial solo si toma valores enteros. Examinar después el tamaño del residuo.
+\Regla Cuando el residuo $r$ vale exactamente un entero $k$, su parte entera $\lfloor r\rfloor$ ya es $k$. Verificar a qué tramo pertenece el índice de igualdad.
+\end{LoQueTeLlevas}

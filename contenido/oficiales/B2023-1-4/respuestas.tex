@@ -1,0 +1,116 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2023 · Sección 1 · Pregunta 4 (B2023-1-4)
+%  Van al final de la semana. El rótulo de cada entrada («25 a · Práctica
+%  gemela (p. N)») lo pone la clase. Cada práctica: 1–3 pistas
+%  graduadas, Respuesta, Solución completa (Cuenta) y, si conviene,
+%  «Si se obtuvo…» con el error típico.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Las abscisas de los tres puntos comunes son las raíces de una cúbica: la de $f(x) = mx + n$.}
+\Pista{La suma de las tres raíces es $-b/a$, con $b$ el coeficiente de $x^2$ de la curva.}
+\Pista{Con la abscisa hallada, la ordenada se lee en la ecuación de la curva.}
+\Respuesta{\Valor{1}{$(-1, -1)$}}
+% verif dato: f(x) = x**3 + 2*x**2 - 3*x - 5
+% verif: r = -1; m = 2; n = 1
+\begin{Cuenta}
+\F{La ecuación $f(x) = mx + n$ equivale a
+   \M{x^3 + 2x^2 - (3 + m)\,x - (5 + n) = 0}}{ecuación de intersección: $b = 2$}
+\F{\M{2 + (-3) + r = -\dfrac{2}{1} = -2}}{suma de raíces $-b/a$}
+\F{\M{r = -2 - \bigl(2 + (-3)\bigr) = -2 + 1 = -1}}{despejar $r$}
+\F{\Ini{f(-1)}{= (-1)^3 + 2 \cdot (-1)^2 - 3 \cdot (-1) - 5}}{ordenada en la curva}
+\F{\Sig{= -1 + 2 + 3 - 5 = -1}}{}
+\F{Comprobación: \M{m = \dfrac{5 - (-5)}{2 - (-3)} = 2},\newline
+   y la recta es $y = 2(x - 2) + 5 = 2x + 1$}{recta por los dos puntos; $n = 1$}
+\F{En $x = -1$ la recta da $2 \cdot (-1) + 1 = -1$}{coincide con $f(-1)$}
+\F{\M{x^3 + 2x^2 - 5x - 6 = (x - 2)(x + 3)(x + 1)}}{raíces $2$, $-3$ y $-1$}
+\end{Cuenta}
+\SiSeObtuvo{$(3, 31)$}{se usó $b/a = 2$ como suma de raíces y no $-b/a = -2$, de donde $r = 2 - (2 - 3) = 3$. La comprobación lo detecta: $f(3) = 31$, y la recta $y = 2x + 1$ da $7$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{La pendiente de la tangente es la derivada en $x = 4$: así se obtiene la recta.}
+\Pista{La abscisa de tangencia es raíz doble de la ecuación de intersección: cuenta dos veces en la suma de raíces.}
+\Pista{La suma de las tres raíces es $-b/a = 6$; después, la ordenada en la curva.}
+\Respuesta{$l\colon y = 9x - 32$; el otro punto es $(-2, -50)$.}
+% verif dato: f(x) = x**3 - 6*x**2 + 9*x
+% verif: m = 9; n = -32; r = -2
+\begin{Cuenta}
+\F{\M{f'(x) = 3x^2 - 12x + 9}}{derivada}
+\F{\M{m = f'(4) = 48 - 48 + 9 = 9}}{pendiente de la tangente}
+\F{\M{f(4) = 64 - 96 + 36 = 4}}{ordenada del punto de tangencia}
+\F{\M{y = 9(x - 4) + 4 = 9x - 32}}{$y = f'(a)(x - a) + f(a)$; $n = -32$}
+\F{\M{x^3 - 6x^2 + 9x = 9x - 32 \iff x^3 - 6x^2 + 32 = 0}}{ecuación de intersección: $b = -6$}
+\F{\M{4 + 4 + r = -\dfrac{-6}{1} = 6}}{tangente: $4$ cuenta dos veces; suma de raíces}
+\F{\M{r = 6 - 8 = -2}}{despejar $r$}
+\F{\M{f(-2) = -8 - 24 - 18 = -50}}{ordenada en la curva: punto $(-2, -50)$}
+\F{\M{x^3 - 6x^2 + 32 = (x - 4)^2(x + 2)}}{comprobación: raíz doble $4$ y raíz simple $-2$}
+\F{En $x = -2$ la recta da $9 \cdot (-2) - 32 = -50$}{coincide con $f(-2)$}
+\end{Cuenta}
+\SiSeObtuvo{$(2, 2)$}{se contó una sola vez la abscisa de tangencia: $4 + r = 6$. El punto $(2, 2)$ no está en la recta, que da $9 \cdot 2 - 32 = -14$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{La ecuación $x^3 - 6x^2 + 8x = mx$ tiene la raíz $x = 0$: sacar factor común.}
+\Pista{Las abscisas de $\mathrm{O}$, $\mathrm{P}$ y $\mathrm{Q}$ suman $-b/a$; las de $\mathrm{P}$ y $\mathrm{Q}$ son las raíces de la cuadrática que queda.}
+\Pista{Para la diferencia: $(q - p)^2 = (p + q)^2 - 4pq$, con la suma y el producto de la cuadrática.}
+\Respuesta{(1) La abscisa es $3$. (2) $m = 3$, con $\mathrm{P}(1, 3)$ y $\mathrm{Q}(5, 15)$.}
+% verif dato: f(x) = x**3 - 6*x**2 + 8*x
+% verif: p = 1; q = 5; m = 3
+\begin{Cuenta}
+\F{\M{x^3 - 6x^2 + 8x = mx \iff x\,(x^2 - 6x + 8 - m) = 0}}{ecuación de intersección; factor común $x$}
+\F{Las abscisas de $\mathrm{P}$ y $\mathrm{Q}$ son las raíces de $x^2 - 6x + (8 - m) = 0$}{la raíz $0$ es la de $\mathrm{O}$}
+\F{\M{0 + p + q = -\dfrac{-6}{1} = 6}}{(1) suma de raíces de la cúbica: $p + q = 6$}
+\F{\M{\dfrac{p + q}{2} = 3}}{abscisa del punto medio de $\mathrm{PQ}$}
+\F{\M{pq = 8 - m}}{producto de las raíces de la cuadrática}
+\F{\M{(q - p)^2 = (p + q)^2 - 4pq = 36 - 4(8 - m) = 4 + 4m}}{(2) $(q - p)^2 = (q + p)^2 - 4pq$}
+\F{\M{(q - p)^2 = 16 \iff 4 + 4m = 16 \iff m = 3}}{diferencia $4$ entre las abscisas}
+\F{\M{x^2 - 6x + 5 = (x - 1)(x - 5) = 0}}{con $m = 3$: $p = 1$ y $q = 5$}
+\F{\M{y = 3x}: $\mathrm{P}(1, 3)$ y $\mathrm{Q}(5, 15)$}{los puntos están en la recta}
+\F{Comprobación: $f(1) = 1 - 6 + 8 = 3$ y $f(5) = 125 - 150 + 40 = 15$}{también están en $C$}
+\end{Cuenta}
+\SiSeObtuvo{$m = 0$}{se igualó $(q - p)^2$ a $4$, la diferencia, y no a $16$, su cuadrado: con $m = 0$ las abscisas son $2$ y $4$, y su diferencia es $2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{El punto $\mathrm{A}$ está en la curva y en todas las rectas $l_m$: $x = 1$ es siempre raíz de la ecuación de intersección, y quedan otras dos raíces, $p$ y $q$.}
+\Pista{La suma y el producto de $p$ y $q$ salen de las relaciones de Vieta de la cúbica (\VerHerramienta{ALG.VIETA3}): son las raíces de una cuadrática en la que aparece $m$.}
+\Pista{Tres puntos distintos exigen que esa cuadrática tenga dos raíces reales distintas (\VerHerramienta{CUA.DISC}) y que ninguna coincida con $1$.}
+\Respuesta{(1) $m > -\dfrac{9}{4}$ y $m \neq 0$. (2) Los puntos $(2, 2)$ y $(-3, -18)$.}
+% verif dato: f(x) = x**3 - 3*x
+\begin{Cuenta}
+\F{\M{x^3 - 3x = m(x - 1) - 2}}{ecuación de intersección de $C$ con $l_m$}
+\F{\M{x^3 - (3 + m)\,x + (m + 2) = 0}}{todo al primer miembro: no hay término en $x^2$, de modo que $b = 0$}
+\F{\M{1 - (3 + m) + (m + 2) = 0}}{$x = 1$ es raíz: $\mathrm{A}$ es un punto común}
+\F{Las raíces son $1$, $p$ y $q$, y\newline
+   \M{1 + p + q = -\dfrac{0}{1} = 0,\quad p + q = -1}}{suma de raíces $-b/a$ de la cúbica}
+\F{\M{1 \cdot p + 1 \cdot q + pq = \dfrac{-(3 + m)}{1},\quad pq = -(m + 2)}}{suma de los productos de dos en dos, $c/a$; con $p + q = -1$}
+\F{$p$ y $q$ son las raíces de \M{t^2 + t - (m + 2) = 0}, con discriminante \M{D = 1 + 4(m + 2) = 4m + 9}}{suma $-1$ y producto $-(m + 2)$}
+\F{(1) $p \neq q$ reales: \M{D > 0 \iff m > -\dfrac{9}{4}}}{con $D = 0$ las raíces coinciden y con $D < 0$ no son reales}
+\F{Además $p \neq 1$ y $q \neq 1$: \M{1 + 1 - (m + 2) = 0 \iff m = 0}}{sustituir $t = 1$ en la cuadrática: $t = 1$ es raíz solo con $m = 0$}
+\F{Con $m = 0$: \M{t^2 + t - 2 = (t - 1)(t + 2)}, raíces $1$ y $-2$}{la abscisa $1$ se repite: solo dos puntos comunes}
+\F{(2) Con $m = 4$: \M{t^2 + t - 6 = (t - 2)(t + 3)}, raíces $2$ y $-3$}{suma $-1$ y producto $-6$}
+\F{\M{f(2) = 8 - 6 = 2},\quad \M{f(-3) = -27 + 9 = -18}}{ordenadas en la curva: $(2, 2)$ y $(-3, -18)$}
+\F{Comprobación: $l_4\colon y = 4(x - 1) - 2 = 4x - 6$, que en $x = 2$ da $2$ y en $x = -3$ da $-18$}{también están en la recta}
+\end{Cuenta}
+\SiSeObtuvo{$m > -\dfrac{9}{4}$ en (1)}{se impuso solo $D > 0$. Con $m = 0$ la cuadrática tiene la raíz $1$, que coincide con la abscisa de $\mathrm{A}$: quedan solo dos puntos comunes.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{La recta $y = mx + n$ y la curva se cortan donde $x^3 + px^2 - 5x + 2 = mx + n$: una cúbica cuyas raíces son $1$, $5$ y $-2$.}
+\Pista{Para $p$ basta la suma de las raíces, $-b/a$ (\VerHerramienta{ALG.VIETA3}), que no depende de la recta.}
+\Pista{Para la recta, comparar con $(x - 1)(x - 5)(x + 2)$ los coeficientes de $x$ y los términos independientes.}
+\Respuesta{(1) $p = -4$. (2) $l\colon y = 2x - 8$.}
+% verif: p = -4; m = 2; n = -8
+\begin{Cuenta}
+\F{\M{x^3 + px^2 - 5x + 2 = mx + n}}{ecuación de intersección de $C$ con $l\colon y = mx + n$}
+\F{\M{x^3 + px^2 - (5 + m)\,x + (2 - n) = 0}}{todo al primer miembro: el coeficiente de $x^2$ es $b = p$}
+\F{\M{1 + 5 + (-2) = -\dfrac{p}{1}}, es decir, $4 = -p$}{(1) suma de raíces $-b/a$; no depende de $m$ ni de $n$}
+\F{\M{p = -4}}{única solución: $p$ queda fijado por las tres abscisas}
+\F{\M{(x - 1)(x - 5)(x + 2) = x^3 - 4x^2 - 7x + 10}}{(2) producto de los tres factores}
+\F{\M{5 + m = 7,\quad m = 2}}{coeficiente de $x$: $-(5 + m) = -7$}
+\F{\M{2 - n = 10,\quad n = -8}}{término independiente: $2 - n = 10$}
+\F{Comprobación: \M{f(1) = 1 - 4 - 5 + 2 = -6 = 2 \cdot 1 - 8} y \M{f(5) = 125 - 100 - 25 + 2 = 2 = 2 \cdot 5 - 8}}{los puntos $(1, -6)$ y $(5, 2)$ están en $C$ y en $l$}
+\F{\M{f(-2) = -8 - 16 + 10 + 2 = -12 = 2 \cdot (-2) - 8}}{el punto $(-2, -12)$ está en $C$ y en $l$}
+\end{Cuenta}
+\SiSeObtuvo{$p = 4$}{se tomó $b/a$ y no $-b/a$ como suma de raíces. Con $p = 4$ las abscisas comunes sumarían $-4$, y no $4$.}
+\end{SolucionPractica}

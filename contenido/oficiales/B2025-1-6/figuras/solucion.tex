@@ -1,0 +1,39 @@
+% Figura de la solución · MEXT 2025 · Sección 1 · Pregunta 6
+% Hipérbola (a - 2)(b + 1) = 6, es decir, a = 2 + 6/(b + 1), con b en el eje horizontal y a en el vertical.
+% Asíntotas b = -1 y a = 2 (referencias, discontinuas). Los ocho puntos de coordenadas enteras
+% (b, a): (-7, 1), (-4, 0), (-3, -1), (-2, -4), (0, 8), (1, 5), (2, 4), (5, 3).
+% Los extremos b = -7 y b = 5 van en azul; los otros seis, huecos.
+% Ventana b en [-8.2, 6.2], a en [-5, 9.5]; escala 2.5 mm por unidad en los dos ejes.
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=2.5mm, y=2.5mm,
+  xmin=-8.2, xmax=6.2, ymin=-5, ymax=9.5,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$b$}, ylabel={$a$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south, yshift=1.8mm, inner sep=1.2pt},
+]
+% asíntotas b = -1 y a = 2
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (axis cs:-1,-5) -- (axis cs:-1,9.5);
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (axis cs:-8.2,2) -- (axis cs:6.2,2);
+% las dos ramas de a = 2 + 6/(b + 1)
+\addplot[line width=.7pt, color=tinta, domain=-0.2:6.2, samples=60, smooth] {2 + 6/(x + 1)};
+\addplot[line width=.7pt, color=tinta, domain=-8.2:-1.857, samples=60, smooth] {2 + 6/(x + 1)};
+% seis puntos huecos
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:-4,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:-3,-1) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:-2,-4) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:0,8) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:1,5) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:2,4) circle[radius=.6mm];
+% extremos: b = -7 y b = 5 (azul)
+\fill[color=azul] (axis cs:-7,1) circle[radius=.65mm];
+\fill[color=azul] (axis cs:5,3) circle[radius=.65mm];
+% rótulos de los extremos bajo el eje
+\node[anchor=north, inner sep=1.4pt, yshift=-.6mm] at (axis cs:-7,0) {$-7$};
+\node[anchor=north, inner sep=1.4pt, yshift=-.6mm] at (axis cs:5,0) {$5$};
+\end{axis}
+\end{tikzpicture}%

@@ -1,0 +1,101 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2013 · Sección 2 (B2013-2)
+%  Por práctica: 1–3 pistas graduadas, Respuesta, solución completa en
+%  Cuenta (estilo libro de soluciones del Chart) y, si conviene, «Si se
+%  obtuvo…». Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Evaluar las dos expresiones de $F$ en $x = a$: la integral vale $0$. Queda una ecuación en $a$ con un factor $a^2$.}
+\Pista{Con $a$ hallado, $x = a$ es raíz de $F$: factorizar $F$ y comprobar que el factor restante no se anula en los reales.}
+\Pista{$f = F'$. El área entre la gráfica de $f$ y el eje $x$ se calcula entre los ceros de $f$, con el coeficiente principal de $f$, o bien como diferencia de valores de $F$.}
+\Respuesta{\Valor{1}{4}\Valor{2}{$x > 4$}\Valor{3}{$\dfrac{32}{27}$}}
+% verif dato: F(x) = x**3 - 4*x**2 + 4*x - 4*a
+% verif: a = 4; f(x) = 3*x**2 - 8*x + 4
+\begin{Cuenta}
+\F{\M{F(a) = a^3 - 4a^2 + 4a - 4a = a^2(a - 4) = 0}}{$F(a) = 0$ por la integral}
+\F{Las raíces son $0$ y $4$; como $a \neq 0$, resulta \M{a = 4}}{condición del enunciado}
+\F{\Ini{F(x)}{= x^3 - 4x^2 + 4x - 16 = x^2(x - 4) + 4(x - 4)}}{agrupar con $a = 4$}
+\F{\Sig{= (x - 4)(x^2 + 4)}}{factor común $x - 4$}
+\F{\M{x^2 + 4 \ge 4 > 0}, luego \M{F(x) > 0 \iff x > 4}}{el factor restante es siempre positivo}
+\F{\M{f(x) = F'(x) = 3x^2 - 8x + 4 = (3x - 2)(x - 2)}}{discriminante $64 - 48 = 16$; ceros $\frac{2}{3}$ y $2$}
+\F{$f < 0$ entre $\frac{2}{3}$ y $2$ (coeficiente principal $3 > 0$)}{la parábola queda bajo el eje entre sus ceros}
+\F{\Ini{S}{= -\int_{2/3}^{2} f(x)\,dx = -\bigl[\,x^3 - 4x^2 + 4x\,\bigr]_{2/3}^{2}}}{curva de arriba menos curva de abajo}
+\F{\Sig{= \left(\dfrac{8}{27} - \dfrac{16}{9} + \dfrac{8}{3}\right) - (8 - 16 + 8)}}{valores de la primitiva en $\frac{2}{3}$ y en $2$}
+\F{\Sig{= \dfrac{8 - 48 + 72}{27} = \dfrac{32}{27}}}{denominador común $27$}
+\F{Con la fórmula de $\frac{1}{6}$: \M{S = \dfrac{3}{6}\left(2 - \dfrac{2}{3}\right)^3 = \dfrac{1}{2} \cdot \dfrac{64}{27} = \dfrac{32}{27}}}{comprobación con el coeficiente $3$ de $f$}
+\end{Cuenta}
+\SiSeObtuvo{$x < \frac{2}{3}$ o $x > 2$ en (2)}{es el conjunto donde $f > 0$, es decir, donde $F$ crece, y no el signo de $F$; por ejemplo, $F(0) = -4a = -16 < 0$.}
+\SiSeObtuvo{$\frac{32}{81}$ en (3)}{se usó el coeficiente principal de $F$ ($1$) en la fórmula de $\frac{1}{6}$ en lugar del de $f$ ($3$).}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Al evaluar $F(a) = 0$ aparece una ecuación en $a$ cuya raíz no nula es doble: hay un único valor de $a$.}
+\Pista{Con $a$ hallado, factorizar $F$: el cociente de $F$ entre $x - a$ es un cuadrado. Para $F(x) \ge 0$ hay que incluir los ceros de $F$.}
+\Pista{Los extremos locales de $F$ están en los ceros de $f = F'$; evaluar $F$ allí.}
+\Respuesta{$a = 4$; $F(x) \ge 0$ si y solo si $x = 2$ o $x \ge 4$; máximo local $0$ (en $x = 2$) y mínimo local $-\dfrac{32}{27}$ (en $x = \dfrac{10}{3}$).}
+% verif dato: F(x) = x**3 - 8*x**2 + 20*x - 4*a
+% verif: a = 4; f(x) = 3*x**2 - 16*x + 20
+\begin{Cuenta}
+\F{\M{F(a) = a^3 - 8a^2 + 20a - 4a = a(a - 4)^2 = 0}}{$F(a) = 0$ por la integral}
+\F{Las raíces son $0$ y $4$; como $a \neq 0$, resulta \M{a = 4}}{condición del enunciado; $4$ es raíz doble}
+\F{\M{F(x) = x^3 - 8x^2 + 20x - 16}, con \M{F(4) = 64 - 128 + 80 - 16 = 0}}{sustituir $a = 4$}
+\F{\Ini{F(x)}{= (x - 4)(x^2 - 4x + 4)}}{división entre $x - 4$ (coeficientes $1, -4, 4$)}
+\F{\Sig{= (x - 4)(x - 2)^2}}{$x^2 - 4x + 4$ es un cuadrado}
+\F{$(x - 2)^2 \ge 0$, con igualdad solo en $x = 2$: \M{F(x) \ge 0 \iff x = 2 \text{ o } x \ge 4}}{si $x \neq 2$, $F$ tiene el signo de $x - 4$; en $x = 2$, $F = 0$}
+\F{\M{f(x) = F'(x) = 3x^2 - 16x + 20 = (3x - 10)(x - 2)}}{discriminante $256 - 240 = 16$; ceros $2$ y $\frac{10}{3}$}
+\F{$f > 0$ si $x < 2$, $f < 0$ en $\left(2, \frac{10}{3}\right)$ y $f > 0$ si $x > \frac{10}{3}$}{$F$ crece, decrece y vuelve a crecer}
+\F{Máximo local en $x = 2$: \M{F(2) = (2 - 4)(2 - 2)^2 = 0}}{$F$ toca el eje sin cruzarlo}
+\F{Mínimo local en $x = \frac{10}{3}$: \M{F\left(\dfrac{10}{3}\right) = \left(\dfrac{10}{3} - 4\right)\left(\dfrac{10}{3} - 2\right)^2 = -\dfrac{2}{3} \cdot \dfrac{16}{9} = -\dfrac{32}{27}}}{valor de la forma factorizada}
+\end{Cuenta}
+\SiSeObtuvo{$x \ge 4$ en (2)}{se omitió el cero doble: $F(2) = 0$ cumple $F \ge 0$ aunque a su alrededor $F$ sea negativa.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Como en el oficial, $F(a) = 0$. Aquí se resuelve con un logaritmo y la condición $a > 0$.}
+\Pista{$F' = f$: derivar $x\ln x - x$. Para el signo de $F$ no hay factorización: en $(0, 1]$ se acota cada término, y en $[1, \infty)$ se usa que $F$ crece.}
+\Pista{El área es la de $\int_1^{e^2} f$, y $F$ es primitiva de $f$: bastan dos valores de $F$.}
+\Respuesta{\Valor{1}{$e^2$}\Valor{2}{$x > e^2$}\Valor{3}{$e^2 + 1$}}
+% verif dato: F(x) = x*log(x) - x - a
+% verif: a = exp(2); f(x) = log(x)
+\begin{Cuenta}
+\F{\M{F(a) = a\ln a - a - a = a(\ln a - 2) = 0}}{$F(a) = 0$ por la integral}
+\F{Como $a > 0$, \M{\ln a = 2}, es decir, \M{a = e^2}}{se divide entre $a > 0$}
+\F{\M{f(x) = F'(x) = \ln x + x \cdot \dfrac{1}{x} - 1 = \ln x}}{regla del producto}
+\F{Si $0 < x \le 1$: $x\ln x \le 0$, de modo que $F(x) = x\ln x - x - e^2 < 0$}{$\ln x \le 0$, $-x < 0$ y $-e^2 < 0$}
+\F{Si $x > 1$: $F'(x) = \ln x > 0$, luego $F$ es estrictamente creciente en $[1, \infty)$}{signo de $f$}
+\F{\M{F(e^2) = e^2 \cdot 2 - e^2 - e^2 = 0}}{por (1)}
+\F{Entonces \M{F(x) > 0 \iff x > e^2}}{una sola raíz en $[1, \infty)$ y $F < 0$ en $(0, 1]$}
+\F{En $[1, e^2]$ se tiene $f = \ln x \ge 0$; el eje queda abajo y la región es la de $x \in [1, e^2]$:\newline
+   \M{S = \int_1^{e^2} \ln x\,dx = F(e^2) - F(1)}}{$F$ es primitiva de $f$: regla de Barrow}
+\F{\M{F(1) = 1 \cdot 0 - 1 - e^2 = -1 - e^2}}{valor de $F$ en $x = 1$}
+\F{\M{S = 0 - (-1 - e^2) = e^2 + 1}}{el límite inferior $a$ se cancela}
+\F{Con la primitiva $x\ln x - x$: \M{\bigl[x\ln x - x\bigr]_1^{e^2} = (2e^2 - e^2) - (0 - 1) = e^2 + 1}}{comprobación}
+\end{Cuenta}
+\SiSeObtuvo{$e^2 - 1$ en (3)}{se restó mal el valor de la primitiva en $x = 1$, que es $-1$ y no $1$: $e^2 - (-1) = e^2 + 1$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{$F$ es la primitiva de $f$ que se anula en $x = 0$ (\VerHerramienta{CAL.TFC}). Para factorizarla, sacar factor común $x$.}
+\Pista{Como $F' = f$, el teorema del valor medio aplicado a $F$ en $[-3, 3]$ (\VerHerramienta{CAL.TVM}) da un $c$ con $F(3) - F(-3) = f(c)\,\bigl(3 - (-3)\bigr)$: $f(c)$ es el valor medio de $f$. Solo valen los $c$ del intervalo abierto.}
+\Pista{La forma factorizada de $F$ dice dónde se anula; aplicar el teorema entre raíces consecutivas de $F$ y comparar con los ceros de $f$.}
+\Respuesta{(1) $F(x) = x(x - 1)(x - 2)$. (2) Valor medio $11$ y $c = -1$. (3) Los ceros de $f$ son $1 - \dfrac{\sqrt{3}}{3} \approx 0.42$ y $1 + \dfrac{\sqrt{3}}{3} \approx 1.58$.}
+\begin{Cuenta}
+\F{(1) \M{F(x) = \int_0^x \left(3t^2 - 6t + 2\right)dt = \left[t^3 - 3t^2 + 2t\right]_0^x}}{primitiva de $f$, nula en $x = 0$ (\VerHerramienta{CAL.TFC})}
+\F{\Ini{F(x)}{= x^3 - 3x^2 + 2x = x\left(x^2 - 3x + 2\right)}}{factor común $x$}
+\F{\Sig{= x(x - 1)(x - 2)}}{raíces de $x^2 - 3x + 2$: $1$ y $2$}
+\F{Comprobación: $F'(x) = 3x^2 - 6x + 2 = f(x)$ y $F(0) = 0$}{$F' = f$ y límite inferior $0$}
+\F{(2) $F$ es continua en $[-3, 3]$ y derivable en $(-3, 3)$, con $F' = f$: existe $c \in (-3, 3)$ tal que\newline
+   \M{F(3) - F(-3) = f(c)\,\bigl(3 - (-3)\bigr)}}{teorema del valor medio aplicado a $F$ (\VerHerramienta{CAL.TVM})}
+\F{$F(3) = 3 \cdot 2 \cdot 1 = 6$ y $F(-3) = (-3)(-4)(-5) = -60$}{valores de la forma factorizada}
+\F{Valor medio de $f$: \M{\dfrac{F(3) - F(-3)}{3 - (-3)} = \dfrac{6 - (-60)}{6} = 11}}{$\frac{1}{6}\int_{-3}^{3} f(t)\,dt = \frac{F(3) - F(-3)}{6}$}
+\F{\M{f(c) = 11 \iff 3c^2 - 6c - 9 = 0}}{se resta $11$ en $3c^2 - 6c + 2 = 11$}
+\F{\M{3c^2 - 6c - 9 = 3(c - 3)(c + 1)}}{factor común $3$ y $c^2 - 2c - 3 = (c - 3)(c + 1)$}
+\F{Las soluciones son $c = 3$ y $c = -1$; solo $c = -1$ está en $(-3, 3)$}{$c = 3$ es el extremo derecho: el teorema da $c$ en el intervalo abierto}
+\F{Comprobación: $f(-1) = 3 + 6 + 2 = 11$ y $6 f(-1) = 66 = F(3) - F(-3)$}{el valor de $c$ cumple la igualdad}
+\F{(3) $F(0) = F(1) = F(2) = 0$: el teorema en $[0, 1]$ y en $[1, 2]$ da $c_1 \in (0, 1)$ y $c_2 \in (1, 2)$ con $f(c_1) = f(c_2) = 0$}{$F(1) - F(0) = 0 = f(c_1) \cdot 1$ y lo mismo en $[1, 2]$}
+\F{\M{f(t) = 0 \iff t = \dfrac{6 \pm \sqrt{12}}{6} = 1 \pm \dfrac{\sqrt{3}}{3}}}{fórmula cuadrática: discriminante $36 - 24 = 12$}
+\F{$1 - \dfrac{\sqrt{3}}{3} \approx 0.42 \in (0, 1)$ y $1 + \dfrac{\sqrt{3}}{3} \approx 1.58 \in (1, 2)$}{$0 < \frac{\sqrt{3}}{3} < 1$}
+\F{Son los únicos ceros de $f$, que es de segundo grado}{a lo sumo dos raíces: uno por intervalo}
+\end{Cuenta}
+\SiSeObtuvo{$c = -1$ y $c = 3$ en (2)}{se dieron las dos raíces de $3(c - 3)(c + 1) = 0$ sin comparar con el intervalo. El teorema asegura $c$ en $(-3, 3)$, abierto: $c = 3$ es el extremo y queda excluido.}
+\end{SolucionPractica}

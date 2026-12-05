@@ -1,0 +1,49 @@
+% Figura lateral · Herramienta «Comparación de funciones por sus derivadas» (CAL.COMPF)
+% Dos curvas pasando por el mismo punto (a, F(a)): F (azul, F' > 0) y G (tinta, G' < 0),
+% junto a la horizontal y = F(a). Muestra por qué F' > 0 implica F > F(a) para x > a
+% pero F < F(a) para x < a.
+% Ventana x en [-0.2, 3.1], y en [-0.2, 3.45]. Escala x=9.6mm, y=9.6mm (cabe en 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont,
+  declare function={
+    F(\x)=1.6+0.92*(\x-1.5)+0.14*(\x-1.5)*(\x-1.5);
+    G(\x)=1.6-0.65*(\x-1.5)+0.08*(\x-1.5)*(\x-1.5);
+  }]
+\begin{axis}[
+  x=9.6mm, y=9.6mm,
+  xmin=-0.2, xmax=3.1, ymin=-0.2, ymax=3.45,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.04)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% guía vertical en x = a y horizontal de referencia y = F(a)
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:1.5,0) -- (axis cs:1.5,3.12);
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt]
+  (axis cs:0,1.6) -- (axis cs:3.0,1.6);
+
+% curva G (G' < 0, tinta) y curva F (F' > 0, azul)
+\addplot[line width=.7pt, color=tinta, domain=0.25:2.85, samples=80, smooth] {G(x)};
+\addplot[line width=.9pt, color=azul, domain=0.25:2.80, samples=80, smooth] {F(x)};
+
+% punto común (a, F(a))
+\draw[line width=.55pt, color=azul, fill=papel] (axis cs:1.5,1.6) circle[radius=.62mm];
+
+% rótulos en ejes
+\node[anchor=north, inner sep=1.4pt, yshift=-.5mm] at (axis cs:1.5,0) {$a$};
+\node[anchor=east, inner sep=1.4pt, xshift=-.3mm] at (axis cs:0,1.6) {$F(a)$};
+
+% separación x < a y x > a arriba
+\node[anchor=south, inner sep=1pt, text=gris60, font=\fontsize{8}{9}\selectfont] at (axis cs:0.78,3.14) {$x < a$};
+\node[anchor=south, inner sep=1pt, text=gris60, font=\fontsize{8}{9}\selectfont] at (axis cs:2.28,3.14) {$x > a$};
+
+% rótulos de las curvas y de signo de F - F(a), todos en blanco libre
+\node[anchor=south east, inner sep=1.2pt, text=azul] at (axis cs:2.42,2.62) {$F^{\prime} > 0$};
+\node[anchor=south west, inner sep=1pt, text=tinta] at (axis cs:0.22,2.62) {$G^{\prime} < 0$};
+\node[anchor=north, inner sep=1pt, text=azul, font=\fontsize{8}{9}\selectfont] at (axis cs:0.78,0.48) {$F < F(a)$};
+\node[anchor=center, inner sep=1pt, text=azul, font=\fontsize{8}{9}\selectfont] at (axis cs:2.62,1.86) {$F > F(a)$};
+\end{axis}
+\end{tikzpicture}%

@@ -1,0 +1,134 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2025 · Sección 1 · Pregunta 2 (B2025-1-2)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Como $f$ es un polinomio, cumple las hipótesis en $[-2, 2]$; calcular la pendiente de la secante entre $x = -2$ y $x = 2$.}
+\Pista{Resolver $f'(c) = m$ y quedarse con la solución positiva que pertenezca a $(-2, 2)$.}
+\Pista{Leer la forma impresa $\frac{\cnum{1}}{3}$: el denominador ya está dado, de modo que $c$ debe escribirse con denominador $3$.}
+\Respuesta{\Valor{1}{$2\sqrt{3}$}}
+% verif dato: f(x) = x**3 - 2*x + 1
+% verif: m = 2
+\begin{Cuenta}
+\F{$f$ es un polinomio: continua en $[-2, 2]$ y derivable en $(-2, 2)$}{hipótesis del TVM}
+\F{$f(-2) = (-2)^3 - 2(-2) + 1 = -3$,\qquad $f(2) = 2^3 - 2(2) + 1 = 5$}{}
+\F{\M{m = \dfrac{f(2) - f(-2)}{2 - (-2)} = \dfrac{5 - (-3)}{4} = 2}}{pendiente de la secante}
+\F{$f'(x) = 3x^2 - 2$; la ecuación $f'(c) = m$ es $3c^2 - 2 = 2 \iff c^2 = \dfrac{4}{3}$}{}
+\F{Las soluciones son $c = \pm \dfrac{2}{\sqrt{3}} = \pm \dfrac{2\sqrt{3}}{3}$; ambas están en $(-2, 2)$}{pues $2/\sqrt{3} \approx 1.15 < 2$}
+\F{Como se pide el valor positivo ($c > 0$), resulta $c = \dfrac{2\sqrt{3}}{3}$}{racionalizado, con denominador $3$}
+\F{Comparando con $\dfrac{\cnum{1}}{3}$, la casilla vale $2\sqrt{3}$}{la casilla pide solo el numerador}
+\end{Cuenta}
+\SiSeObtuvo{$2$}{se dejó $c = \frac{2}{\sqrt{3}}$ sin racionalizar y se anotó su numerador; en $\frac{\cnum{1}}{3}$ eso da $c = \frac{2}{3} \approx 0.67$, que no es solución.}
+\SiSeObtuvo{$\sqrt{30}$}{no se dividió entre $b - a = 4$: con $m = 8$ resulta $c^2 = \frac{10}{3}$ y $c = \frac{\sqrt{30}}{3}$, pero la pendiente es $\frac{8}{4} = 2$ y $f'\bigl(\frac{\sqrt{30}}{3}\bigr) = 8 \neq 2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{El dominio de $\ln x$ es $(0, \infty)$, que contiene por completo a $[1, e^2]$.}
+\Pista{Igualar $f'(c) = 1/c$ con la pendiente media $\frac{\ln(e^2) - \ln 1}{e^2 - 1}$ y despejar $c$.}
+\Respuesta{$c = \dfrac{e^2 - 1}{2}$.}
+% verif dato: f(x) = log(x)
+\begin{Cuenta}
+\F{Como $[1, e^2] \subset (0, \infty)$, $f(x) = \ln x$ es continua en $[1, e^2]$ y derivable en $(1, e^2)$}{hipótesis del TVM}
+\F{\M{\dfrac{f(e^2) - f(1)}{e^2 - 1} = \dfrac{2 - 0}{e^2 - 1} = \dfrac{2}{e^2 - 1}}}{$\ln(e^2) = 2$ y $\ln 1 = 0$}
+\F{$f'(x) = \dfrac{1}{x}$; la condición $f'(c) = \dfrac{2}{e^2 - 1}$ da $\dfrac{1}{c} = \dfrac{2}{e^2 - 1}$, luego $c = \dfrac{e^2 - 1}{2}$}{}
+\F{Comprobación: como $e^2 > 3$, se cumple $1 < \dfrac{e^2 - 1}{2} < e^2$}{pertenece a $(1, e^2)$}
+\end{Cuenta}
+\SiSeObtuvo{$c = \dfrac{e^2 + 1}{2}$}{es el punto medio de $[1, e^2]$, donde $f'\!\bigl(\frac{e^2 + 1}{2}\bigr) = \frac{2}{e^2 + 1} \neq \frac{2}{e^2 - 1}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Comprobar las hipótesis del teorema del valor medio para $f(x) = \sqrt{x}$ en $[9, 10]$ y expresar $\sqrt{10} - 3$ en función de $f'(c)$.}
+\Pista{Acotar $9 < c < 10 < 16$ para encuadrar $2\sqrt{c}$ entre dos enteros y luego invertir las desigualdades.}
+\Respuesta{Demostración directa mediante el teorema del valor medio en $[9, 10]$.}
+% verif dato: f(x) = sqrt(x)
+\begin{Cuenta}
+\F{Como $[9, 10] \subset (0, \infty)$, $f(x) = \sqrt{x}$ es continua en $[9, 10]$ y derivable en $(9, 10)$}{hipótesis del TVM}
+\F{$f'(x) = \dfrac{1}{2\sqrt{x}}$; por el TVM existe $c \in (9, 10)$ tal que\newline
+   \M{\dfrac{\sqrt{10} - \sqrt{9}}{10 - 9} = \dfrac{1}{2\sqrt{c}}}}{conclusión del teorema}
+\F{Es decir, $\sqrt{10} - 3 = \dfrac{1}{2\sqrt{c}}$ para algún $c \in (9, 10)$}{$\sqrt{9} = 3$ y $10 - 9 = 1$}
+\F{Como $9 < c < 10 < 16$, se tiene $3 < \sqrt{c} < 4$ y $6 < 2\sqrt{c} < 8$}{$\sqrt{x}$ es estrictamente creciente}
+\F{Al tomar recíprocos entre positivos se invierte el sentido:\newline
+   \M{\dfrac{1}{8} < \dfrac{1}{2\sqrt{c}} < \dfrac{1}{6}}, luego $\dfrac{1}{8} < \sqrt{10} - 3 < \dfrac{1}{6}$\FinDemostracion}{acotación buscada}
+\end{Cuenta}
+\SiSeObtuvo{los extremos invertidos ($\frac{1}{6}$ a la izquierda y $\frac{1}{8}$ a la derecha)}{al invertir desigualdades entre números positivos ($6 < 2\sqrt{c} < 8$), el sentido se invierte: $\frac{1}{8} < \frac{1}{2\sqrt{c}} < \frac{1}{6}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Plantear $f(x) = 18$: al multiplicar por $x > 0$ queda una ecuación de segundo grado. Como $f(a) = f(b)$, la pendiente de la secante es $0$ y el teorema del valor medio (\VerHerramienta{CAL.TVM}) da un $c$ con $f'(c) = 0$.}
+\Pista{Para (2), aplicar la desigualdad entre las medias (\VerHerramienta{ALG.AMGM}) a los dos números positivos $x$ y $\frac{45}{x}$, cuyo producto es constante; la igualdad exige que los dos números coincidan.}
+\Pista{Para (3), $f(x) = h$ es otra ecuación de segundo grado: las relaciones entre raíces y coeficientes (\VerHerramienta{CUA.VIETA}) dan $ab$ sin resolverla.}
+\Respuesta{(1) $a = 3$, $b = 15$ y $c = 3\sqrt{5}$. (2) $f(x) \ge 6\sqrt{5}$, con igualdad solo en $x = 3\sqrt{5}$, que es el $c$ de (1). (3) $ab = 45$ para todo $h > 6\sqrt{5}$, luego $c = \sqrt{45} = \sqrt{ab}$.}
+% verif dato: f(x) = x + 45/x
+\begin{Cuenta}
+\F{(1) \M{x + \dfrac{45}{x} = 18 \iff x^2 - 18x + 45 = 0}}{se multiplica por $x > 0$}
+\F{\M{x^2 - 18x + 45 = (x - 3)(x - 15)}, de donde $a = 3$ y $b = 15$}{raíces $3 < 15$, ambas positivas}
+\F{Comprobación: \M{f(3) = 3 + \dfrac{45}{3} = 18},\qquad \M{f(15) = 15 + \dfrac{45}{15} = 18}}{los dos valen $18$}
+\F{$f$ es continua en $[3, 15]$ y derivable en $(3, 15)$, pues $0 \notin [3, 15]$}{hipótesis del teorema del valor medio}
+\F{\M{\dfrac{f(15) - f(3)}{15 - 3} = \dfrac{18 - 18}{12} = 0}}{pendiente nula de la secante}
+\F{\M{f'(x) = 1 - \dfrac{45}{x^2}}; \M{f'(c) = 0 \iff c^2 = 45}, y con $c > 0$ resulta $c = 3\sqrt{5}$}{el teorema asegura un $c \in (3, 15)$ con $f'(c) = 0$}
+\F{$c = 3\sqrt{5} \in (3, 15)$, pues $9 < 45 < 225$}{$3^2 < c^2 < 15^2$}
+\F{(2) Para $x > 0$, $x$ y $\dfrac{45}{x}$ son positivos y su producto vale $45$}{condición de la desigualdad entre las medias}
+\F{\Ini{\dfrac{1}{2}\left(x + \dfrac{45}{x}\right)}{\ge \sqrt{x \cdot \dfrac{45}{x}}}}{media aritmética mayor o igual que la geométrica}
+\F{\Sig{= \sqrt{45} = 3\sqrt{5}}}{el producto no depende de $x$}
+\F{Multiplicando por $2$: \M{f(x) \ge 6\sqrt{5}} para todo $x > 0$}{cota inferior constante}
+\F{La igualdad se da si y solo si $x = \dfrac{45}{x}$, es decir, $x^2 = 45$ y $x = 3\sqrt{5}$}{caso de igualdad de las medias}
+\F{$x = 3\sqrt{5} = c$, y \M{f\bigl(3\sqrt{5}\bigr) = 3\sqrt{5} + \dfrac{45}{3\sqrt{5}} = 3\sqrt{5} + 3\sqrt{5} = 6\sqrt{5}}}{el punto de (1) es donde $f$ alcanza su mínimo}
+\F{Comprobación: $f(3) = f(15) = 18 > 6\sqrt{5} \approx 13.4$}{los extremos del intervalo quedan por encima del mínimo}
+\F{(3) \M{x + \dfrac{45}{x} = h \iff x^2 - hx + 45 = 0}}{se multiplica por $x > 0$}
+\F{Discriminante \M{h^2 - 180 > 0 \iff h > 6\sqrt{5}}, con $h > 0$; las raíces suman $h > 0$ y su producto es $45 > 0$: dos raíces positivas $a < b$}{$180 = \bigl(6\sqrt{5}\bigr)^2$}
+\F{\M{ab = 45}}{relaciones entre raíces y coeficientes}
+\F{El teorema da $c \in (a, b)$ con $f'(c) = 0$, es decir, $c^2 = 45 = ab$ y $c = \sqrt{ab}$}{para todo $h$ resulta el mismo $c = 3\sqrt{5}$}
+\end{Cuenta}
+El punto del teorema no depende de $h$: es la media geométrica de $a$ y $b$ y, a la vez, el único $x$ en el que la desigualdad entre las medias es una igualdad, o sea, el mínimo de $f$. La tangente horizontal del teorema y el caso de igualdad de las medias describen el mismo punto.
+\SiSeObtuvo{$f(x) \ge 90$}{se olvidó la raíz: la desigualdad entre las medias da $\frac{1}{2}f(x) \ge \sqrt{45}$, no $\frac{1}{2}f(x) \ge 45$. Con $f(x) \ge 90$ sería falso que $f\bigl(3\sqrt{5}\bigr) = 6\sqrt{5} \approx 13.4$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{La pendiente de la secante en $[0, 2]$ depende de $k$: calcularla en función de $k$ y escribir también $f'\bigl(\frac{3}{2}\bigr)$ en función de $k$.}
+\Pista{Igualar las dos expresiones da una ecuación de primer grado en $k$. Si el coeficiente de $k$ no es cero, la solución es única.}
+\Pista{En (2), con $k$ ya fijo, $f'(c) = m$ es una ecuación de segundo grado en $c$, y $c = \frac{3}{2}$ ya es una de sus raíces.}
+\Respuesta{(1) $k = -\dfrac{11}{4}$, único. (2) $c = \dfrac{3}{2}$ y $c = \dfrac{1}{3}$.}
+% verif dato: f(x) = x**3 + k*x**2
+\begin{Cuenta}
+\F{(1) \M{f(0) = 0},\qquad \M{f(2) = 8 + 4k}}{valores en los extremos, en función de $k$}
+\F{\M{m = \dfrac{f(2) - f(0)}{2 - 0} = \dfrac{8 + 4k}{2} = 4 + 2k}}{pendiente de la secante}
+\F{\M{f'(x) = 3x^2 + 2kx}, luego \M{f'\!\left(\dfrac{3}{2}\right) = \dfrac{27}{4} + 3k}}{derivada en $c = \frac{3}{2}$}
+\F{\M{\dfrac{27}{4} + 3k = 4 + 2k}, de donde $k = 4 - \dfrac{27}{4} = -\dfrac{11}{4}$}{condición $f'(c) = m$, de primer grado en $k$}
+\F{Comprobación: con $k = -\dfrac{11}{4}$, \M{m = 4 - \dfrac{11}{2} = -\dfrac{3}{2}} y \M{f'\!\left(\dfrac{3}{2}\right) = \dfrac{27}{4} - \dfrac{33}{4} = -\dfrac{3}{2}}}{las dos expresiones coinciden}
+\F{(2) Con $k = -\dfrac{11}{4}$: \M{f'(c) = 3c^2 - \dfrac{11}{2}c = -\dfrac{3}{2} \iff 6c^2 - 11c + 3 = 0}}{se multiplica por $2$}
+\F{\M{6c^2 - 11c + 3 = (2c - 3)(3c - 1)}, de donde $c = \dfrac{3}{2}$ o $c = \dfrac{1}{3}$}{suma de raíces $\frac{11}{6}$ y producto $\frac{1}{2}$, como en la ecuación}
+\F{Los dos valores están en $(0, 2)$: $0 < \dfrac{1}{3} < \dfrac{3}{2} < 2$}{ambos cumplen la conclusión del teorema}
+\end{Cuenta}
+La respuesta de (1) es única porque la condición es $\frac{27}{4} + 3k = 4 + 2k$, de primer grado en $k$ con coeficiente $3 - 2 = 1 \neq 0$. En general, si el punto dado es $c_0$, la condición $3c_0^2 + 2kc_0 = 4 + 2k$ equivale a $k\,(2c_0 - 2) = 4 - 3c_0^2$: tiene una sola solución $k$ si $c_0 \neq 1$ y ninguna si $c_0 = 1$, pues entonces queda $0 = 1$. Con $k = -\frac{11}{4}$ el teorema asegura al menos un punto, pero aquí hay dos, uno de los cuales no estaba en el enunciado.
+\SiSeObtuvo{$k = -\dfrac{5}{4}$}{no se dividió entre $b - a = 2$: de $\frac{27}{4} + 3k = 8 + 4k$ sale $k = -\frac{5}{4}$, pero entonces la pendiente es $\frac{8 - 5}{2} = \frac{3}{2}$ y $f'\bigl(\frac{3}{2}\bigr) = \frac{27}{4} - \frac{15}{4} = 3 \neq \frac{3}{2}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{Separar $f$ en $x^3$ y la parte de primer grado $\ell(x) = -1234x + 5678$: la secante de una recta tiene la misma pendiente que la recta en cualquier intervalo, de modo que $\ell$ se cancela en la ecuación $f'(c) = m$.}
+\Pista{La pendiente de la secante de $x^3$ en $[a, b]$ es $\frac{b^3 - a^3}{b - a} = a^2 + ab + b^2$; calcular cuánto vale con $a = -r$ y $b = r$.}
+\Pista{En (2), el término $3x^2$ es par: no altera la secante en $[-9, 9]$, pero sí la derivada. En (3), $\ell$ se sigue cancelando; lo que cambia es el valor de $a^2 + ab + b^2$.}
+\Respuesta{(1) $c = 3\sqrt{3}$: la parte de primer grado $-1234x + 5678$ se cancela en cualquier intervalo y queda $3c^2 = a^2 + ab + b^2$; en el intervalo simétrico $[-9, 9]$ ese segundo miembro vale $9^2$, de modo que $c = 9/\sqrt{3}$. (2) $c = -1 \pm 2\sqrt{7}$: el término par $3x^2$ no cambia la secante pero sí la derivada, y los dos puntos dejan de ser opuestos. (3) $c = \sqrt{39}$: $1234$ y $5678$ se siguen cancelando; se pierde la forma $c = r/\sqrt{3}$.}
+% verif dato: f(x) = x**3 - 1234*x + 5678; g(x) = x**3 + 3*x**2 - 1234*x + 5678
+\begin{Cuenta}
+\F{(1) \M{f(x) = x^3 + \ell(x)}, con \M{\ell(x) = -1234x + 5678}}{$\ell$ es de primer grado}
+\F{En cualquier $[a, b]$: \M{\dfrac{\ell(b) - \ell(a)}{b - a} = \dfrac{-1234\,(b - a)}{b - a} = -1234}, y $\ell'(x) = -1234$ para todo $x$}{la secante de una recta tiene su misma pendiente}
+\F{\M{m = \dfrac{b^3 - a^3}{b - a} - 1234 = a^2 + ab + b^2 - 1234} y \M{f'(c) = 3c^2 - 1234}}{$5678$ desaparece en la diferencia $\ell(b) - \ell(a)$}
+\F{$f'(c) = m \iff 3c^2 = a^2 + ab + b^2$}{$-1234$ se cancela: ni $1234$ ni $5678$ intervienen, en ningún intervalo}
+\F{En $[-9, 9]$: \M{a^2 + ab + b^2 = 81 - 81 + 81 = 81}, luego $3c^2 = 81$}{con $a = -9$ y $b = 9$}
+\F{$c^2 = 27$, y con $c > 0$ resulta $c = 3\sqrt{3} \approx 5.20$, que pertenece a $(-9, 9)$}{raíz positiva}
+\F{En general, en $[-r, r]$: $a^2 + ab + b^2 = r^2 - r^2 + r^2 = r^2$, luego $3c^2 = r^2$ y $c = \dfrac{r}{\sqrt{3}}$; aquí, $\dfrac{9}{\sqrt{3}} = 3\sqrt{3}$}{lo que aporta la simetría del intervalo}
+\F{Comprobación directa, innecesaria para el cálculo: $f(9) = -4699$, $f(-9) = 16055$ y \M{\dfrac{-4699 - 16055}{18} = -1153 = 81 - 1234}}{coincide con $f'\bigl(3\sqrt{3}\bigr) = 3 \cdot 27 - 1234$}
+\F{(2) \M{g(x) = x^3 + 3x^2 + \ell(x)}, con el mismo $\ell$}{$3x^2$ es par: $3(-x)^2 = 3x^2$}
+\F{\Ini{\dfrac{g(9) - g(-9)}{18}}{= \dfrac{9^3 - (-9)^3 + 3\bigl(9^2 - (-9)^2\bigr)}{18} - 1234}}{secante en $[-9, 9]$}
+\F{\Sig{= 81 + 0 - 1234 = -1153}}{$9^3 - (-9)^3 = 18 \cdot 81$; el término par aporta $0$}
+\F{\M{g'(x) = 3x^2 + 6x - 1234}; la condición \M{3c^2 + 6c - 1234 = -1153} equivale a $c^2 + 2c - 27 = 0$}{el término par sí aparece en la derivada, como $6c$}
+\F{\M{(c + 1)^2 = 28}, de donde $c = -1 + 2\sqrt{7} \approx 4.29$ o $c = -1 - 2\sqrt{7} \approx -6.29$}{ambos pertenecen a $(-9, 9)$}
+\F{La suma de los dos valores es $-2 \neq 0$: ya no son opuestos y no valen $\pm 3\sqrt{3}$}{el término par desplaza los puntos}
+\F{(3) En $[-9, 12]$ la parte de primer grado se sigue cancelando: $f'(c) = m \iff 3c^2 = a^2 + ab + b^2$}{como en (1), válido en cualquier intervalo}
+\F{\M{a^2 + ab + b^2 = 81 - 108 + 144 = 117}, luego $3c^2 = 117$}{con $a = -9$ y $b = 12$}
+\F{$c^2 = 39$, y con $c > 0$ resulta $c = \sqrt{39} \approx 6.24 \in (-9, 12)$}{raíz positiva}
+\F{Comprobación directa, innecesaria para el cálculo: $f(12) = 1728 - 14808 + 5678 = -7402$ y \M{\dfrac{-7402 - 16055}{12 - (-9)} = \dfrac{-23457}{21} = -1117 = 117 - 1234}}{coincide con $f'\bigl(\sqrt{39}\bigr) = 3 \cdot 39 - 1234$}
+\F{Sin simetría, $a^2 + ab + b^2$ no se reduce al cuadrado de un extremo: $\sqrt{39}$ no es $\dfrac{9}{\sqrt{3}} = \sqrt{27}$ ni $\dfrac{12}{\sqrt{3}} = \sqrt{48}$}{se pierde la forma $c = r/\sqrt{3}$}
+\end{Cuenta}
+Los números grandes no son la propiedad que se aprovecha, sino un señuelo: están en la parte de primer grado $-1234x + 5678$, cuya secante tiene en cualquier intervalo la misma pendiente $-1234$ que su derivada, de modo que nunca influyen en los puntos del teorema. Lo que aporta el intervalo simétrico es otra cosa: sin término en $x^2$, la ecuación es $3c^2 = a^2 + ab + b^2$, y en $[-r, r]$ el segundo miembro vale $r^2$, de donde $c = r/\sqrt{3}$ para cualquier $f(x) = \alpha x^3 + \beta x + \gamma$ con $\alpha \neq 0$. En (2), el término par $3x^2$ se cancela en la secante, por la simetría, pero no en la derivada, y los puntos dejan de ser opuestos. En (3), $1234$ y $5678$ se siguen cancelando; lo que se pierde es la forma $r/\sqrt{3}$, porque $a^2 + ab + b^2 = 117$ depende de los dos extremos.
+\SiSeObtuvo{(1) $c = 3$}{de $3c^2 = 81$ se despejó $c = \frac{9}{3}$ en lugar de $c^2 = 27$. Con $c = 3$ resulta $f'(3) = 27 - 1234 = -1207$, y no $-1153$.}
+\end{SolucionPractica}

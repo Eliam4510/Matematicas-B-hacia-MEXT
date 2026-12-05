@@ -1,0 +1,43 @@
+% =====================================================================
+%  Herramienta · Discriminante y número de raíces reales (CUA.DISC)
+%  Va ANTES del primer oficial de su sub-tema. El título sale de
+%  meta.json («nombre») vía datos/herramientas.csv; el pie «Primera
+%  aplicación» lo genera la clase. Anatomía: Resultado · Demostración ·
+%  Cuándo sirve en el examen · Cuándo no sirve.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Tres parábolas con el mismo coeficiente principal. Si $D > 0$ cortan el eje $x$ en dos puntos; si $D = 0$ lo tocan en el vértice; si $D < 0$ no lo alcanzan.]{herramienta}
+\begin{Resultado}
+Sean $f(x) = ax^2 + bx + c$, con $a$, $b$, $c$ reales y $a \neq 0$, y $D = b^2 - 4ac$ su discriminante. La ecuación $f(x) = 0$ tiene dos raíces reales distintas si $D > 0$, una raíz doble $x_0 = -b/(2a)$ si $D = 0$, y ninguna raíz real si $D < 0$. Una recta $y = mx + n$ es tangente a $y = f(x)$ si y solo si el discriminante de $f(x) - (mx + n)$ es nulo, y \idea{la raíz doble es la abscisa del punto de tangencia}. Si $b = 2b'$, basta con $D/4 = b'^2 - ac$.
+\end{Resultado}
+
+% verif dato: f(x) = a*x**2 + b*x + c; D = b**2 - 4*a*c; g(x) = a*x**2 + (b - m)*x + (c - n)
+\begin{Demostracion}
+\begin{Cuenta}
+\F{\M{f(x) = a\left(x + \dfrac{b}{2a}\right)^2 - \dfrac{D}{4a}}}{completar el cuadrado}
+\F{\M{f(x) = 0 \iff \left(x + \dfrac{b}{2a}\right)^2 = \dfrac{D}{4a^2}}}{pasar $D/4a$ al otro lado y dividir entre $a \neq 0$}
+\F{Si $D < 0$, el lado derecho es negativo y un cuadrado real no lo iguala: no hay raíz real; las dos soluciones complejas, $x = (-b \pm i\sqrt{-D})/(2a)$, son conjugadas y distintas}{un cuadrado real es $\ge 0$; $a$, $b$ reales: conjugadas; $\sqrt{-D} > 0$: distintas}
+\F{Si $D = 0$, hay una sola raíz, la abscisa del vértice, y allí se anula $f$:\newline
+   \M{x_0 = -\dfrac{b}{2a},\qquad f(x_0) = -\dfrac{D}{4a} = 0}}{raíz doble; el vértice está sobre el eje $x$}
+\F{Si $D > 0$, hay dos raíces distintas, $x = (-b \pm \sqrt{D})/(2a)$}{$\sqrt{D} > 0$}
+\F{Sea $g(x) = f(x) - (mx + n)$, con discriminante $D_g$:\newline
+   \M{g(x) = ax^2 + (b - m)x + (c - n)}\newline
+   \M{D_g = (b - m)^2 - 4a(c - n)}}{otra cuadrática con el mismo $a$}
+\F{Si $D_g = 0$, con $x_0$ la raíz doble, $g(x) = a(x - x_0)^2$: entonces $f(x_0) = mx_0 + n$ y $f'(x_0) = m$, es decir, la recta pasa por el punto y tiene su pendiente}{caso $D = 0$ aplicado a $g$; derivar en $x_0$}
+\F{Recíprocamente, si la recta es tangente en $x_0$, $g(x_0) = 0$ y $g'(x_0) = 0$, y entonces\newline
+   \M{g(x) = a(x - x_0)^2 + g'(x_0)(x - x_0) + g(x_0)}\newline
+   \M{\phantom{g(x)} = a(x - x_0)^2}, de modo que $D_g = 0$\FinDemostracion}{desarrollo de la cuadrática $g$ en $x_0$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado habla de tangencia, de «un solo punto común» o de una raíz doble, y al igualar las dos expresiones queda una ecuación de segundo grado: se impone $D = 0$, como en \VerProblema{B2006-1-2}. Con una sustitución como $s = x^2$, la tangencia de una circunferencia y una parábola da una raíz doble en $s$, como en \VerProblema{B2018-2}.
+\item Hay que contar las soluciones reales según un parámetro: $D > 0$, $D = 0$ y $D < 0$ separan los casos de dos, una y ninguna raíz. Con una sustitución como $t = x^2$ se aplica a la ecuación en $t$, recordando que cada raíz $t > 0$ da dos valores de $x$, $t = 0$ da uno y $t < 0$ ninguno, como en \VerProblema{B2020-1-3}; con un valor absoluto, a la rama que corresponde, como en \VerProblema{B2013-3}.
+\item El enunciado admite soluciones complejas: un factor cuadrático aporta dos soluciones distintas si $D \neq 0$ y una doble si $D = 0$, y en ambos casos se comprueba si alguna coincide con la raíz de otro factor (en $(x + 1)(x^2 + 3x + 2)$, $D = 1$ y solo hay dos soluciones distintas), como en \VerProblema{B2024-2}.
+\item El enunciado dice «tiene solución» o «tiene alguna raíz real»: la condición es $D \ge 0$, también tras una sustitución cuya variable recorre todos los reales, como $u = \log_{10} x$ en \VerProblema{B2015-1-1}. En una recta y una circunferencia, al sustituir una variable queda una cuadrática y «se cortan» equivale a $D \ge 0$; aun así, suele ser más corto comparar la distancia del centro a la recta con el radio ($d \le r$ se cortan, $d = r$ son tangentes), como en \VerProblema{B2019-1-4}; el discriminante queda como comprobación.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+El discriminante cuenta las raíces reales, no dice dónde están: si se piden raíces positivas, mayores que un número o dentro de un intervalo, hace falta además su suma, su producto o el signo de $f$ en el punto de comparación (\VerProfundizar{B2020-1-3}). Tampoco sirve si al igualar no queda una cuadrática: con una cúbica, una exponencial o un logaritmo, la tangencia en $x_0$ se impone igualando valores y derivadas, y un polinomio $P$ tiene raíz doble en $x_0$ si y solo si $P(x_0) = P'(x_0) = 0$, como en \VerProblema{B2015-3} y \VerProblema{B2018-1-3}. Y exige $a \neq 0$: si el coeficiente principal depende de un parámetro, ese valor se examina aparte; por ejemplo, $ax^2 + 2x + 1 = 0$ tiene $D = 4 - 4a$, nulo para $a = 1$, pero con $a = 0$ queda $2x + 1 = 0$, que también tiene una sola solución, $x = -\frac{1}{2}$, y $D$ no la detecta.
+\end{CuandoNoSirve}
+\end{Herramienta}

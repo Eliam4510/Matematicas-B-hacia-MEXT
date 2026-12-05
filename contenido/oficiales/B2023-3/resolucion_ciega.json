@@ -1,0 +1,12 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "\\frac{5}{54}",
+  "112",
+  "\\frac{1}{4}",
+  "\\frac{1}{6}",
+  "\\frac{1}{9}",
+  "495"
+ ],
+ "notas": "Conteo sobre 216 casos. a<b<c: C(6,3)=20. Mult. de 4: basta 10b+c (9 de 36 pares). X=Y iff a=c. X-Y=99(a-c): 198 iff a-c=2 (4 de 36); max 99*5."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "B2009-3",
+  "tipo": "oficial",
+  "estado": "verificado",
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "VEC.AREAS",
+    "VEC.PARAL"
+  ],
+  "problemas_citados": [],
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_variacion": 3,
+  "nivel_transferencia": 2,
+  "nivel_combinada": 4
+}

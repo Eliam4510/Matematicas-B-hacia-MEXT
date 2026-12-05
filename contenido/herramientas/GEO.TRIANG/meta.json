@@ -1,0 +1,10 @@
+{
+  "codigo": "GEO.TRIANG",
+  "tipo": "herramienta",
+  "nombre": "Triángulos: lados, ángulos y áreas",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

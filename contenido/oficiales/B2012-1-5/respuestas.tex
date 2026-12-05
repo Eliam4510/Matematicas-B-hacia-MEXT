@@ -1,0 +1,107 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2012 · Sección 1 · Pregunta 5 (B2012-1-5)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Factorizar el trinomio; un primo positivo solo se descompone como $1 \cdot p$ o $(-1)(-p)$.}
+\Pista{Completar el cuadrado: $n^2 - 16n + 39 = (n - 8)^2 - 5^2$.}
+\Pista{Plantear $n - 3 = \pm 1$ y $n - 13 = \pm 1$, y descartar los casos con $p \le 0$.}
+\Respuesta{\Valor{1}{11}}
+% verif dato: p = n**2 - 16*n + 39
+\begin{Cuenta}
+\F{\Ini{p}{= n^2 - 16n + 39 = (n - 8)^2 - 25}}{completar el cuadrado: $8^2 = 64$ y $64 - 39 = 25$}
+\F{\Sig{= \bigl[(n - 8) - 5\bigr]\bigl[(n - 8) + 5\bigr] = (n - 13)(n - 3)}}{diferencia de cuadrados}
+% verif: n = 4
+% verif dato: p = n**2 - 16*n + 39
+\F{$n - 3 = 1$: $n = 4$ y $p = 1 \cdot (-9) = -9$}{$p$ negativo: se descarta}
+% verif: n = 2
+% verif dato: p = n**2 - 16*n + 39
+\F{$n - 3 = -1$: $n = 2$ y $p = (-1)(-11) = 11$}{ambos factores negativos}
+% verif: n = 14
+% verif dato: p = n**2 - 16*n + 39
+\F{$n - 13 = 1$: $n = 14$ y $p = 11 \cdot 1 = 11$}{ambos factores positivos}
+% verif: n = 12
+% verif dato: p = n**2 - 16*n + 39
+\F{$n - 13 = -1$: $n = 12$ y $p = 9 \cdot (-1) = -9$}{$p$ negativo: se descarta}
+% verif: n = 2
+% verif dato: p = n**2 - 16*n + 39
+\F{Comprobación: $2^2 - 16 \cdot 2 + 39 = 4 - 32 + 39 = 11$}{$11$ es primo}
+\end{Cuenta}
+\SiSeObtuvo{$p = 9$}{es el valor absoluto de $-9$, que sale con $n = 4$ y con $n = 12$; esos valores contradicen $p > 0$, y $9$ tampoco es primo.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{El coeficiente principal ya no es 1: factorizar con las raíces como $2(n - r_1)(n - r_2)$.}
+\Pista{Para un natural $n$, el factor que contiene a $2n$ vale al menos 3: no puede ser $\pm 1$.}
+\Pista{Entonces el otro factor, $n - 5$, debe valer $1$ o $-1$.}
+\Respuesta{$n = 6$ y el primo es $13$.}
+% verif dato: p = 2*n**2 - 9*n - 5
+\begin{Cuenta}
+\F{Discriminante: \M{(-9)^2 - 4 \cdot 2 \cdot (-5) = 81 + 40 = 121 = 11^2}}{cuadrado perfecto: se factoriza en $\mathbb{Z}$}
+\F{Raíces: $n = \dfrac{9 + 11}{4} = 5$ y $n = \dfrac{9 - 11}{4} = -\dfrac{1}{2}$}{fórmula de la ecuación de segundo grado}
+\F{\Ini{p}{= 2n^2 - 9n - 5 = 2(n - 5)\left(n + \dfrac{1}{2}\right)}}{$a(n - r_1)(n - r_2)$}
+\F{\Sig{= (n - 5)(2n + 1)}}{el 2 entra en el segundo factor}
+\F{Con $n \ge 1$: $2n + 1 \ge 3$, que no vale $\pm 1$}{descarta $2n + 1 = \pm 1$}
+% verif: n = 6
+% verif dato: p = 2*n**2 - 9*n - 5
+\F{$n - 5 = 1$: $n = 6$ y $p = 1 \cdot 13 = 13$}{primo: válido}
+% verif: n = 4
+% verif dato: p = 2*n**2 - 9*n - 5
+\F{$n - 5 = -1$: $n = 4$ y $p = (-1) \cdot 9 = -9$}{$p$ negativo: se descarta}
+% verif: n = 6
+% verif dato: p = 2*n**2 - 9*n - 5
+\F{Comprobación: $2 \cdot 6^2 - 9 \cdot 6 - 5 = 72 - 54 - 5 = 13$}{$13$ es primo}
+\end{Cuenta}
+\SiSeObtuvo{$n = 5$}{es una raíz del trinomio: allí $p = 0$, que no es primo.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{(1) Diferencia de cubos: $n^3 - 1 = (n - 1)(n^2 + n + 1)$. Estudiar cuándo uno de los factores vale 1.}
+\Pista{(2) $a^2 - b^2 = (a - b)(a + b)$ y $31$ es primo: los únicos divisores positivos son $1$ y $31$.}
+\Respuesta{(1) $n = 2$, con $n^3 - 1 = 7$. (2) $(a, b) = (16, 15)$.}
+% verif dato: p = n**3 - 1
+\begin{Cuenta}
+\F{(1) \Ini{p}{= n^3 - 1 = (n - 1)(n^2 + n + 1)}}{diferencia de cubos}
+\F{Para $n \ge 3$: $n - 1 \ge 2$ y $n^2 + n + 1 \ge 13$}{dos factores mayores que 1: $p$ es compuesto}
+% verif: n = 1
+% verif dato: p = n**3 - 1
+\F{$n = 1$: $p = 0$, que no es primo}{el factor $n - 1$ vale 0}
+% verif: n = 2
+% verif dato: p = n**3 - 1
+\F{$n = 2$: $p = 1 \cdot 7 = 7$, que es primo}{el factor $n - 1$ vale 1}
+% verif: limpiar
+% verif: a = 16; b = 15
+\F{(2) $(a - b)(a + b) = 31$, con $a > b \ge 1$}{diferencia de cuadrados}
+\F{$a - b < a + b$ y $31$ es primo: $a - b = 1$ y $a + b = 31$}{el menor divisor positivo es 1}
+\F{Sumando: $2a = 32$, de donde $a = 16$ y $b = 15$}{$a + b = 31$ y $a - b = 1$}
+\F{Comprobación: $16^2 - 15^2 = 256 - 225 = 31$}{}
+\end{Cuenta}
+\SiSeObtuvo{$n = 1$}{anula el factor $n - 1$ en lugar de hacerlo igual a $1$: $1^3 - 1 = 0$ no es primo.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Un vértice $(h, k)$ y coeficiente principal 1 dan la forma $y = (x - h)^2 + k$ (\VerHerramienta{CUA.VERT}). Desarrollarla da $b$ y $c$.}
+\Pista{Como $81 = 9^2$, la forma vértice es una diferencia de cuadrados y se factoriza en enteros. Un primo positivo solo es producto de dos enteros si un factor vale $1$ o $-1$ (\VerHerramienta{ALG.DIV}).}
+\Pista{En (3), entre las raíces $f$ es negativa y $-f(n)$ es un producto de dos naturales positivos: un factor debe valer 1.}
+\Respuesta{(1) $b = -32$ y $c = 175$. (2) $n = 6$ y $n = 26$, con $f(n) = 19$. (3) $n = 8$ y $n = 24$, con $-f(n) = 17$.}
+% verif: limpiar
+\begin{Cuenta}
+\F{(1) Forma vértice: \M{f(x) = (x - 16)^2 - 81}}{vértice $(16, -81)$ y coeficiente principal 1}
+\F{\M{f(x) = x^2 - 32x + 256 - 81 = x^2 - 32x + 175}}{desarrollar; de donde $b = -32$ y $c = 175$}
+\F{(2) \Ini{f(n)}{= (n - 16)^2 - 9^2}}{$81 = 9^2$}
+\F{\Sig{= \bigl[(n - 16) - 9\bigr]\bigl[(n - 16) + 9\bigr]}}{diferencia de cuadrados}
+\F{\Sig{= (n - 25)(n - 7)}}{reducir cada corchete}
+\F{Si $f(n)$ es un primo positivo, uno de los dos factores vale $1$ o $-1$}{los divisores enteros de un primo son $\pm 1$ y $\pm p$ (\VerHerramienta{ALG.DIV})}
+\F{$n - 7 = 1$: $n = 8$ y $f(8) = (-17) \cdot 1 = -17$}{negativo: no vale}
+\F{$n - 7 = -1$: $n = 6$ y $f(6) = (-19)(-1) = 19$}{primo positivo}
+\F{$n - 25 = 1$: $n = 26$ y $f(26) = 1 \cdot 19 = 19$}{primo positivo}
+\F{$n - 25 = -1$: $n = 24$ y $f(24) = (-1) \cdot 17 = -17$}{negativo: no vale}
+\F{(3) $f(n) < 0 \iff 7 < n < 25$}{entre las raíces, con la parábola abierta hacia arriba}
+\F{En ese tramo, \M{-f(n) = 81 - (n - 16)^2 = (n - 7)(25 - n)}}{producto de dos naturales positivos}
+\F{$-f(n)$ es primo si $n - 7 = 1$ o $25 - n = 1$: $n = 8$, con $1 \cdot 17$, o $n = 24$, con $17 \cdot 1$}{un factor vale 1; el otro es el primo}
+\F{Comprobación: $6 + 26 = 8 + 24 = 32 = 2 \cdot 16$}{la parábola es simétrica respecto de $x = 16$, la abscisa del vértice}
+\end{Cuenta}
+Los valores primos son $19$ en (2) y $17$ en (3). El resto de los naturales deja los dos factores con valor absoluto mayor que 1 o hace $f(n) = 0$.
+\SiSeObtuvo{(2) $n = 6,\ 8,\ 24$ y $26$}{se aceptaron los valores de $n$ para los que $\lvert f(n)\rvert$ es primo. Con $n = 8$ y $n = 24$, $f(n) = -17$ no es positivo; esos valores son la respuesta de (3), con $-f(n) = 17$.}
+\end{SolucionPractica}

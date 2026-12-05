@@ -1,0 +1,10 @@
+{
+  "codigo": "ALG.LOGICA",
+  "tipo": "herramienta",
+  "nombre": "Condición necesaria y condición suficiente",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

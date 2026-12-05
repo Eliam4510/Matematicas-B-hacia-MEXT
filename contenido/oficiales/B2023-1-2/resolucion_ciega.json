@@ -1,0 +1,7 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\dfrac{9}{4}"
+  ],
+  "notas": "Angulo inscrito obtuso 11pi/12 => angulo central interior BOC = 2pi - 11pi/6 = pi/6; Area = (1/2)*9*sin(pi/6) = 9/4."
+}

@@ -1,0 +1,34 @@
+% Figura de B2017-1-2 · circunferencia unitaria con X = sqrt(3)/2 y arco abierto (pi/6, 11pi/6) en azul.
+% sqrt(3)/2 ≈ 0.86603; cortes en (sqrt(3)/2, 1/2) [30°] y (sqrt(3)/2, -1/2) [330°].
+% Escala: 13 mm por unidad. Ventana X en [-1.3, 1.55], Y en [-1.3, 1.35]: 37.05 mm de ancho (<= 41.9 mm).
+\begin{tikzpicture}[x=13mm, y=13mm, font=\fontsize{8.5}{10}\selectfont]
+% ejes X, Y
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (-1.3,0) -- (1.42,0);
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (0,-1.3) -- (0,1.35);
+\node[anchor=west, inner sep=1pt] at (1.44,0) {$X$};
+\node[anchor=south, inner sep=1pt] at (0,1.37) {$Y$};
+\node[anchor=north east, inner sep=1.2pt] at (0,0) {O};
+
+% circunferencia unitaria (trazo principal)
+\draw[line width=.7pt, color=tinta] (0,0) circle[radius=1];
+
+% radios auxiliares hacia los cortes
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (0,0) -- (30:1)
+  (0,0) -- (330:1);
+
+% recta vertical X = sqrt(3)/2 (referencia discontinua)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0.86603,-1.2) -- (0.86603,1.15);
+\node[anchor=south, inner sep=1pt] at (0.86603,1.15) {$X = \frac{\sqrt{3}}{2}$};
+
+% arco solución abierto (pi/6, 11pi/6) en azul
+\draw[line width=.9pt, color=azul] (30:1) arc[start angle=30, end angle=330, radius=1];
+
+% extremos huecos
+\draw[line width=.5pt, color=azul, fill=papel] (30:1) circle[radius=.6mm];
+\draw[line width=.5pt, color=azul, fill=papel] (330:1) circle[radius=.6mm];
+
+% rótulos de los ángulos fuera del círculo y a la derecha de X = sqrt(3)/2
+\node[anchor=west, inner sep=1pt] at (0.94,0.54) {$\frac{\pi}{6}$};
+\node[anchor=west, inner sep=1pt] at (0.94,-0.54) {$\frac{11\pi}{6}$};
+\end{tikzpicture}%

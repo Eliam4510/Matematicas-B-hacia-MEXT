@@ -1,0 +1,108 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2025 · Sección 1 · Pregunta 6 (B2025-1-6)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+% verif: limpiar
+\Pista{Pasar todo al primer miembro y sumar una constante para completar un producto de dos factores enteros.}
+\Pista{El factor $b + 1$ divide al número fijo del segundo miembro, con signo positivo y negativo; $b = -1$ no cuenta.}
+\Pista{Los extremos de $b$ salen de los divisores extremos, $\pm$ el número fijo.}
+\Respuesta{\Valor{1}{$-9$}\Valor{2}{7}}
+\begin{Cuenta}
+\F{\M{a(b + 1) = 4(b + 3) \iff ab + a - 4b = 12}}{desarrollar y pasar $4b$ al primer miembro}
+\F{\M{(a - 4)(b + 1) = ab + a - 4b - 4}}{producto de binomios}
+\F{\M{(a - 4)(b + 1) = 12 - 4 = 8}}{restar 4 a los dos miembros de $ab + a - 4b = 12$}
+\F{\M{b + 1 \in \{-8, -4, -2, -1, 1, 2, 4, 8\}}}{divisores de 8, con signo; $b + 1 \neq 0$}
+\F{\M{b \in \{-9, -5, -3, -2, 0, 1, 3, 7\}}}{restar 1 a cada divisor}
+\F{\M{a = 4 + \dfrac{8}{b + 1} \in \{3, 2, 0, -4, 12, 8, 6, 5\}}}{en el orden de $b$; $a - 4 = 8/(b + 1)$ es entero}
+\F{$b = -9,\ a = 3$: \M{3 \cdot (-8) = -24 = 4 \cdot (-6)}}{comprobación del menor}
+\F{$b = 7,\ a = 5$: \M{5 \cdot 8 = 40 = 4 \cdot 10}}{comprobación del mayor}
+\end{Cuenta}
+\SiSeObtuvo{(i) $0$}{solo se tomaron los divisores positivos de 8. Falta $b + 1 = -8$, que da $b = -9$ y $a = 3$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+% verif: limpiar
+\Pista{Buscar un producto $(a + p)(2b + q)$ que contenga los términos $2ab$ y $-3a$.}
+\Pista{Con $(a + 2)(2b - 3)$ queda un número fijo; el factor $2b - 3$ es impar, así que solo valen los divisores impares.}
+\Pista{Para cada divisor impar $u$ de ese número, $2b - 3 = u$ y $a + 2$ es el cociente.}
+\Respuesta{Los cuatro pares $(a, b) = (8, 2),\ (0, 4),\ (-12, 1),\ (-4, -1)$.}
+\begin{Cuenta}
+\F{\M{(a + 2)(2b - 3) = 2ab - 3a + 4b - 6}}{producto de binomios}
+\F{\M{(a + 2)(2b - 3) = 16 - 6 = 10}}{restar 6 a los dos miembros de $2ab - 3a + 4b = 16$}
+\F{\M{2b - 3 \in \{-5, -1, 1, 5\}}}{impar y divisor de 10; se descartan $\pm 2$ y $\pm 10$}
+\F{\M{2b - 3 = 1 \Rightarrow b = 2;\quad a + 2 = 10 \Rightarrow a = 8}}{$b = (u + 3)/2$, $a = 10/u - 2$}
+\F{\M{2b - 3 = 5 \Rightarrow b = 4;\quad a + 2 = 2 \Rightarrow a = 0}}{}
+\F{\M{2b - 3 = -1 \Rightarrow b = 1;\quad a + 2 = -10 \Rightarrow a = -12}}{}
+\F{\M{2b - 3 = -5 \Rightarrow b = -1;\quad a + 2 = -2 \Rightarrow a = -4}}{}
+\F{Comprobación: $2 \cdot 8 \cdot 2 - 3 \cdot 8 + 4 \cdot 2 = 32 - 24 + 8 = 16$ y $2 \cdot 0 \cdot 4 - 0 + 4 \cdot 4 = 16$}{pares $(8, 2)$ y $(0, 4)$}
+\F{$2 \cdot (-12) \cdot 1 + 36 + 4 = 16$ y $2 \cdot (-4) \cdot (-1) + 12 - 4 = 16$}{pares $(-12, 1)$ y $(-4, -1)$}
+\end{Cuenta}
+\SiSeObtuvo{ocho pares}{se aceptaron también $2b - 3 = \pm 2$ y $\pm 10$, que dan $b = 5/2$, $1/2$, $13/2$ y $-7/2$: $b$ no es entero. El factor $2b - 3$ siempre es impar.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+% verif: limpiar
+\Pista{Multiplicar por $8xy$ y completar el producto $(x - 8)(y - 8)$.}
+\Pista{Como $1/y > 0$, se tiene $1/x < 1/8$, de donde $x > 8$; lo mismo vale para $y$. Los dos factores son positivos.}
+\Pista{Con $x \le y$ basta tomar $x - 8 \le 8$, porque el producto es 64.}
+\Respuesta{Cuatro pares con $x \le y$: $(9, 72),\ (10, 40),\ (12, 24),\ (16, 16)$. En total, 7 pares ordenados.}
+\begin{Cuenta}
+\F{\M{\dfrac{1}{x} + \dfrac{1}{y} = \dfrac{1}{8} \iff 8y + 8x = xy}}{multiplicar por $8xy$}
+\F{\M{(x - 8)(y - 8) = xy - 8x - 8y + 64}}{producto de binomios}
+\F{\M{(x - 8)(y - 8) = 64}}{$xy - 8x - 8y = 0$}
+\F{\M{\dfrac{1}{x} = \dfrac{1}{8} - \dfrac{1}{y} < \dfrac{1}{8}}, de donde $x > 8$; igual, $y > 8$}{$1/y > 0$: los dos factores son positivos}
+\F{\M{x - 8 \in \{1, 2, 4, 8\}}}{divisores positivos de 64 que no superan $\sqrt{64} = 8$}
+\F{\M{y - 8 = 64, 32, 16, 8}}{$64/(x - 8)$}
+\F{\M{(x, y) = (9, 72),\ (10, 40),\ (12, 24),\ (16, 16)}}{sumar 8}
+\F{Pares ordenados: $3 \cdot 2 + 1 = 7$}{cada par con $x < y$ se invierte; $(16, 16)$ no}
+\F{Comprobación: $\dfrac{1}{9} + \dfrac{1}{72} = \dfrac{8 + 1}{72} = \dfrac{1}{8}$}{par $(9, 72)$}
+\end{Cuenta}
+Aquí los divisores negativos no valen, porque el enunciado pide enteros positivos; en el problema oficial valían todos.
+\SiSeObtuvo{$(7, -56)$ entre las soluciones}{con $x - 8 = -1$ y $y - 8 = -64$ la ecuación se cumple, pues $\frac{1}{7} - \frac{1}{56} = \frac{1}{8}$, pero $y$ es negativo y el enunciado pide enteros positivos.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+% verif: limpiar
+\Pista{Si $\alpha$ y $\beta$ son las raíces, $\alpha + \beta$ y $\alpha\beta$ se escriben con $k$ (\VerHerramienta{CUA.VIETA}): eliminar $k$ entre las dos relaciones.}
+\Pista{Queda una ecuación en $\alpha$ y $\beta$ con un producto y términos de primer grado: se factoriza como en el problema, sumando una constante a los dos miembros (\VerHerramienta{ALG.ENT}).}
+\Pista{El producto de dos enteros es una constante: cada factor es un divisor de ella, con los dos signos. Al final, $k = \alpha + \beta$.}
+\Respuesta{Cuatro valores: $k = 18$ (raíces 2 y 16), $k = 10$ (4 y 6), $k = -14$ (0 y $-14$) y $k = -6$ ($-2$ y $-4$).}
+\begin{Cuenta}
+\F{Con $\alpha$ y $\beta$ las raíces: $\alpha + \beta = k$ y $\alpha\beta = k + 14$}{relaciones de Vieta}
+\F{\M{\alpha\beta = (\alpha + \beta) + 14}}{sustituir $k = \alpha + \beta$ en la segunda}
+\F{\M{(\alpha - 1)(\beta - 1) = \alpha\beta - \alpha - \beta + 1 = 15}}{producto de binomios; $\alpha\beta - \alpha - \beta = 14$}
+\F{$\alpha - 1$ y $\beta - 1$ son enteros de producto 15: divisores de 15 con los dos signos}{$\alpha$ y $\beta$ enteros}
+\F{Parejas $\{\alpha - 1, \beta - 1\}$: $\{1, 15\}$, $\{3, 5\}$, $\{-1, -15\}$ y $\{-3, -5\}$}{15 no es cuadrado perfecto: los dos factores son distintos}
+\F{Raíces $\{\alpha, \beta\}$: $\{2, 16\}$, $\{4, 6\}$, $\{0, -14\}$ y $\{-2, -4\}$}{sumar 1 a cada factor}
+\F{\M{k = \alpha + \beta = 18,\ 10,\ -14,\ -6}}{Vieta}
+\F{Comprobación: $k = 10$ da $x^2 - 10x + 24 = (x - 4)(x - 6)$, y $k = -14$ da $x^2 + 14x = x(x + 14)$}{$k + 14 = 24$ y $k + 14 = 0$}
+\F{$k = 18$ da $x^2 - 18x + 32 = (x - 2)(x - 16)$, y $k = -6$ da $x^2 + 6x + 8 = (x + 2)(x + 4)$}{$k + 14 = 32$ y $k + 14 = 8$}
+\end{Cuenta}
+Cada una de las cuatro parejas de factores da un valor distinto de $k$, y no hay más: si las raíces son enteras, cumplen $(\alpha - 1)(\beta - 1) = 15$.
+\SiSeObtuvo{$k = 18$ y $k = 10$}{solo se tomaron los divisores positivos de 15. Los factores negativos, $(-1, -15)$ y $(-3, -5)$, también valen y dan las raíces $0, -14$ y $-2, -4$, es decir, $k = -14$ y $k = -6$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+% verif: limpiar
+\Pista{Pasar $k(b + 1)$ al primer miembro y sacar factor común $b + 1$: queda un producto de dos enteros igual a una constante (\VerHerramienta{ALG.ENT}).}
+\Pista{El factor $b + 1$ divide a esa constante, que es positiva porque $k > 0$: su mayor valor es la propia constante.}
+\Pista{Con $k$ hallado, listar los divisores de la constante con los dos signos y deshacer el desplazamiento $b = (b + 1) - 1$.}
+\Respuesta{(1) $k = 3$. (2) El menor valor de $b$ es $-10$ y hay 6 pares $(a, b)$.}
+\begin{Cuenta}
+\F{\M{a(b + 1) = k(b + 4) \iff (a - k)(b + 1) = 3k}}{$k(b + 4) = k(b + 1) + 3k$; pasar $k(b + 1)$ y sacar factor común}
+\F{$b + 1 \neq 0$: si fuera 0, el producto sería $0 \neq 3k$}{$k > 0$}
+\F{$b + 1$ divide a $3k > 0$, de modo que $-3k \le b + 1 \le 3k$}{un divisor $d$ de $N > 0$ cumple $\lvert d \rvert \le N$}
+\F{(1) El valor $b + 1 = 3k$ se alcanza: basta $a - k = 1$, es decir, $a = k + 1$, entero}{$(a - k)(b + 1) = 1 \cdot 3k$}
+\F{El mayor $b$ es $3k - 1$; \M{3k - 1 = 8 \iff k = 3}}{restar 1; despejar $k$}
+\F{(2) Con $k = 3$: \M{(a - 3)(b + 1) = 9}}{$3k = 9$}
+\F{\M{b + 1 \in \{-9, -3, -1, 1, 3, 9\}}}{divisores de 9, con los dos signos}
+\F{\M{b \in \{-10, -4, -2, 0, 2, 8\}}}{restar 1 a cada divisor}
+\F{\M{a = 3 + \dfrac{9}{b + 1} \in \{2, 0, -6, 12, 6, 4\}}}{en el orden de $b$; $a - 3 = 9/(b + 1)$}
+\F{El menor $b$ es $-10$, con $a = 2$; hay 6 pares $(a, b)$}{un par por divisor: $2 \cdot 3 = 6$}
+\F{Comprobación: $(a, b) = (4, 8)$ da $4 \cdot 9 = 36 = 3 \cdot 12$, y $(2, -10)$ da $2 \cdot (-9) = -18 = 3 \cdot (-6)$}{$a(b + 1) = 3(b + 4)$}
+\end{Cuenta}
+El valor de $k$ es único: el mayor $b$ es $3k - 1$, que crece con $k$.
+\SiSeObtuvo{(2) el menor valor de $b$ es $-8$}{se supuso que el menor es el opuesto del mayor. Es $b + 1$ el que va de $-9$ a $9$; al restar 1 el intervalo deja de ser simétrico, y $b = -8$ ni siquiera es solución, porque $-7$ no divide a 9.}
+\end{SolucionPractica}

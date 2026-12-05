@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "2",
+  "-2"
+ ],
+ "notas": "Discriminante a^2-4=0; el orden de las dos casillas es intercambiable. La resolución las dio como -2 y 2; se guardan en el orden de la clave (2 | -2, orden indistinto), sin cambiar su contenido, para que la respuesta impresa siga el orden de la clave (ESTANDAR §4.4)."
+}

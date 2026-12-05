@@ -1,0 +1,53 @@
+% =====================================================================
+%  Para profundizar · MEXT 2016 · Sección 1 · Pregunta 3 (B2016-1-3)
+%  Empieza SIEMPRE con \Puente{…} y cierra con «Dónde ahorra tiempo».
+% =====================================================================
+\begin{ParaProfundizar}{Identidades suma a producto y concavidad del seno}
+\Puente{La configuración del problema —dos ángulos no negativos de suma fija cuya suma de senos se quiere maximizar o minimizar— reaparece siempre que un punto móvil reparte un arco o un ángulo fijo en dos partes. Las identidades suma a producto y la concavidad de $\sin x$ en $[0, \pi]$ explican en una línea por qué el máximo cae en el centro y el mínimo en los bordes.}
+Toda suma o diferencia de dos senos o cosenos se factoriza en un producto mediante el promedio y la semidiferencia de los ángulos; al mismo tiempo, en $[0, \pi]$ la curvatura hacia abajo del seno \idea{sitúa cada valor medio por debajo de la curva} y fija los extremos sin derivar.
+
+\FiguraLateral[Concavidad de $\sin t$ en $[0, \pi]$: la cuerda entre $(x, \sin x)$ y $(y, \sin y)$ queda por debajo de la curva, de modo que $\frac{\sin x + \sin y}{2} \le \sin\frac{x+y}{2}$.]{profundizar}
+\begin{Formula}
+\Entrada{Identidades suma a producto.}Para $x, y \in \mathbb{R}$,
+\[\begin{aligned}
+\sin x + \sin y &= 2\sin\frac{x + y}{2}\cos\frac{x - y}{2}, \\
+\sin x - \sin y &= 2\cos\frac{x + y}{2}\sin\frac{x - y}{2}, \\
+\cos x + \cos y &= 2\cos\frac{x + y}{2}\cos\frac{x - y}{2}, \\
+\cos x - \cos y &= -2\sin\frac{x + y}{2}\sin\frac{x - y}{2}.
+\end{aligned}\]
+\Entrada{Desigualdad de Jensen.}Si $x, y \in [0, \pi]$, entonces $\dfrac{\sin x + \sin y}{2} \le \sin\dfrac{x + y}{2}$, con igualdad solo si $x = y$.
+\end{Formula}
+
+\Subtema{Demostración de las otras tres identidades}
+La primera identidad ya se demostró (\VerHerramienta{TRI.MAXMIN}); las otras tres salen igual, con $\alpha = \frac{x + y}{2}$ y $\beta = \frac{x - y}{2}$, de modo que $x = \alpha + \beta$ y $y = \alpha - \beta$, sumando o restando $\sin(\alpha \pm \beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta$ y $\cos(\alpha \pm \beta) = \cos\alpha\cos\beta \mp \sin\alpha\sin\beta$.
+% verif dato: alpha = (x + y)/2; beta = (x - y)/2
+\begin{Cuenta}
+\F{\Ini{\sin x - \sin y}{= \sin(\alpha + \beta) - \sin(\alpha - \beta)}}{resta de $\sin(\alpha \pm \beta)$}
+\F{\Sig{= 2\cos\dfrac{x + y}{2}\sin\dfrac{x - y}{2}}}{se cancelan los términos en $\sin\alpha\cos\beta$}
+\F{\Ini{\cos x + \cos y}{= \cos(\alpha + \beta) + \cos(\alpha - \beta)}}{suma de $\cos(\alpha \pm \beta)$}
+\F{\Sig{= 2\cos\dfrac{x + y}{2}\cos\dfrac{x - y}{2}}}{se cancelan los términos en $\sin\alpha\sin\beta$}
+\F{\Ini{\cos x - \cos y}{= \cos(\alpha + \beta) - \cos(\alpha - \beta)}}{resta de $\cos(\alpha \pm \beta)$}
+\F{\Sig{= -2\sin\dfrac{x + y}{2}\sin\dfrac{x - y}{2}}\FinDemostracion}{se cancelan los términos en $\cos\alpha\cos\beta$}
+\end{Cuenta}
+
+\Subtema{Visión geométrica por concavidad y desigualdad de Jensen en $[0, \pi]$}
+% verif: limpiar
+\begin{Cuenta}
+\F{Para $h(t) = \sin t$ en $[0, \pi]$, $h'(t) = \cos t$ y $h''(t) = -\sin t \le 0$}{concavidad hacia abajo en $[0, \pi]$}
+\F{Geométricamente, toda cuerda secante entre $(x, \sin x)$ y $(y, \sin y)$ queda por debajo de la curva: en el punto medio horizontal $t = \frac{x + y}{2}$, la ordenada de la cuerda no supera la de la curva, esto es\newline
+   \M{\dfrac{\sin x + \sin y}{2} \le \sin\dfrac{x + y}{2}}}{desigualdad de Jensen}
+\F{Algebraicamente, como $\cos\frac{x - y}{2} \le 1$ y $\sin\frac{x + y}{2} \ge 0$ para $x, y \in [0, \pi]$,\newline
+   \M{\sin x + \sin y = 2\sin\dfrac{x + y}{2}\cos\dfrac{x - y}{2} \le 2\sin\dfrac{x + y}{2}}}{la igualdad exige $\cos\frac{x-y}{2} = 1$, o sea $x = y$}
+\F{Con suma fija $x + y = S \in (0, \pi]$ y $x, y \ge 0$, al crecer $|x - y|$ desde $0$ hasta $S$, la semidiferencia $\frac{|x - y|}{2}$ crece en $\left[0, \frac{S}{2}\right] \subseteq \left[0, \frac{\pi}{2}\right]$ y $\cos\frac{x - y}{2}$ decrece monótonamente}{cuerdas más anchas quedan más abajo}
+\F{Por eso el máximo cae en el centro $x = y = \frac{S}{2}$ (en nuestro problema, $2\sin\frac{\pi}{3} = \sqrt{3}$) y el mínimo en los extremos $(0, S)$ y $(S, 0)$ (donde vale $\sin S = \frac{\sqrt{3}}{2}$)}{punto medio vs. bordes}
+\F{Si $\pi < S < 2\pi$, Jensen deja de valer (el seno no es cóncavo en todo $[0, S]$), pero $\cos\frac{x - y}{2}$ sigue decreciendo con $\lvert x - y \rvert$, pues $\frac{S}{2} < \pi$: el máximo sigue en el centro y el mínimo, $\sin S < 0$, en los bordes}{monotonía del coseno en $[0, \pi)$}
+\end{Cuenta}
+
+\Subtema{Dónde ahorra tiempo en el examen}
+\begin{Lista}
+\item \VerProblema{B2008-2}: con $\theta_1 = \angle\mathrm{AOD}$ y $\theta_2 = \angle\mathrm{DOC}$, de suma fija, el área del cuadrilátero $\mathrm{OADC}$ es $\frac{1}{2}R^2(\sin\theta_1 + \sin\theta_2)$: el máximo cae en el punto medio del arco, sin derivar.
+\item \VerProblema{B2006-2}: la razón entre áreas de triángulos en un semicírculo conduce a $\sin(\theta_1 + \theta_2) = \sin\theta_2$; reescribir $\sin(\theta_1 + \theta_2) - \sin\theta_2 = 0$ como producto da la relación angular en un solo paso.
+\item \VerProblema{B2019-1-5}: con $\cos x = \sin\left(\frac{\pi}{2} - x\right)$, la suma $\sin x + \cos x$ tiene ángulos de suma fija $\frac{\pi}{2}$ y suma a producto devuelve la amplitud $\sqrt{2}$; pero allí $x$ puede ser negativo y el arco de $x - \frac{\pi}{4}$ no es simétrico respecto de $0$: hay que leerlo completo, sin la regla de «centro y bordes».
+\end{Lista}
+Cuando aparezca una suma o diferencia de dos senos o cosenos con ángulos ligados por una relación lineal, pasar a producto ahorra derivadas y casos; con $x + y$ fijo, el factor constante, $2\sin\frac{x + y}{2}$ en la suma de senos y $2\cos\frac{x + y}{2}$ en la de cosenos, intercambia el máximo y el mínimo si es negativo.
+\end{ParaProfundizar}

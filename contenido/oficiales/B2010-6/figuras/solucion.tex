@@ -1,0 +1,45 @@
+% Figura de la solución · MEXT 2010 · Problema 6 (B2010-6)
+% Curva ④: f(x) = x^3 - 12x^2 + 48x - 68 = (x - 4)^3 - 4, inflexión en (4, -4).
+% Curva trasladada: y = x^3, centrada en el origen (0, 0).
+% Ventana x en [-2.6, 6.5], y en [-13.5, 10.5]. Escala: x = 3.55 mm, y = 1.50 mm
+% (ancho del eje 9.1 * 3.55 = 32.3 mm; con rótulos cabe holgado en 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont,
+  declare function={f(\x)=(\x-4)^3 - 4;}]
+\begin{axis}[
+  x=3.55mm, y=1.50mm,
+  xmin=-2.6, xmax=6.5, ymin=-13.5, ymax=10.5,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% guías punteadas desde (4, -4) hasta los ejes
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:4,-4) -- (axis cs:4,0)
+  (axis cs:4,-4) -- (axis cs:0,-4);
+% flecha de traslación de (4, -4) al origen (referencia discontinua)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt,
+  -{Stealth[length=1.7mm, width=1.2mm]}, shorten <=1.1mm, shorten >=1.1mm]
+  (axis cs:4,-4) -- (axis cs:0,0);
+% curva ④: y = (x - 4)^3 - 4 (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=1.9:6.4, samples=100, smooth] {f(x)};
+% curva trasladada: y = x^3 (elemento buscado: azul, continua)
+\addplot[line width=.9pt, color=azul, domain=-2.35:2.15, samples=100, smooth] {x^3};
+% marcas y rótulos en los ejes (4 arriba para no cruzar la guía vertical)
+\draw[line width=.4pt, color=tinta]
+  (axis cs:4,-0.45) -- (axis cs:4,0.45)
+  (axis cs:-0.2,-4) -- (axis cs:0.2,-4);
+\node[anchor=south, inner sep=1.2pt, yshift=.5mm] at (axis cs:4,0) {$4$};
+\node[anchor=north east, inner sep=1pt, xshift=-.2mm, yshift=-1.5pt] at (axis cs:0,-4) {$-4$};
+% puntos: inflexión original (hueco) y origen (azul relleno)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:4,-4) circle[radius=.6mm];
+\fill[color=azul] (axis cs:0,0) circle[radius=.65mm];
+% rótulos de curvas y punto
+\node[anchor=west, inner sep=1.2pt, text=azul] at (axis cs:2.18,8.1) {$y = x^3$};
+\node[anchor=west, inner sep=1.2pt] at (axis cs:4.15,-5.5) {$(4, -4)$};
+\node[anchor=south east, inner sep=1.2pt] at (axis cs:5.85,2.8) {$y = f(x)$};
+\end{axis}
+\end{tikzpicture}%

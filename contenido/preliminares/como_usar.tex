@@ -1,0 +1,152 @@
+% =====================================================================
+%  Parte 0 · Cómo está organizado este libro (cuatro páginas: dos pliegos)
+%  Al estilo de «本書の構成» del Chart: páginas reales del libro (semana 3,
+%  la del ejemplo de oro) recortadas y ampliadas, con marcas numeradas y
+%  llamadas rojas punteadas hacia la explicación de cada pieza.
+%  Macros: clase/mextcomousar.sty. Miniaturas y posiciones:
+%  clase/comousar/ (scripts/miniaturas_como_usar.py).
+%  Pliego 1 (pp. 18-19): la semana, el día, la Herramienta y el Problema.
+%  Pliego 2 (pp. 20-21): la Solución al dorso, Trampa y Lo que te llevas,
+%  la Práctica, Para profundizar, el día 7 y el solucionario.
+% =====================================================================
+\TituloPreliminar{organizado}{Cómo está organizado este libro}
+
+Cada semana se estudia en orden, día por día, con un \textbf{cuaderno de trabajo aparte} y un reloj a mano. Estas cuatro páginas recorren las piezas del libro sobre páginas reales de la semana~3. Toda la composición responde a un mismo principio: cada problema se intenta antes de ver su solución. Por eso la solución está siempre al dorso del enunciado y algunas páginas quedan en blanco a propósito.\par
+\vspace{1mm}\noindent{\fDatos\color{gris60}Los números rojos remiten a la explicación de cada pieza. En las miniaturas de soluciones y respuestas, el texto se sustituye por líneas grises para no adelantar ningún resultado.}\par
+\vspace{3mm}
+
+% ------------------------------------------------------------ p. 18 · semana y día
+\noindent\begin{tikzpicture}[x=1mm, y=1mm]
+\path (0,0) -- (\linewidth,0);
+\gdef\CUy{0pt}\CUColumnaX{75.9mm}
+\CUSubtitulo{La semana}
+\CUMini{mSem}{semana}{.42}{0pt}{\CUy}
+\CUMarca{1}{mSem}{semana-banda}
+\CUMarca{2}{mSem}{semana-tira}
+\CUMarca{3}{mSem}{semana-pestana}
+\CUMarca{4}{mSem}{semana-plan}
+\CUColumna
+\CUNota{1}{mSem}{Portadilla.}{Abre cada semana en página impar: número, título y una frase con la idea que la recorre.}
+\CUNota{2}{mSem}{Tira de temas y presentación.}{Los temas de la semana en proporción a sus días y, debajo, qué se estudia y por qué importa en el examen.}
+\CUNota{3}{mSem}{Pestaña.}{En el canto de cada página, el número de la semana, para abrir el libro por ella sin consultar el índice.}
+\CUNota{4}{mSem}{Plan de la semana.}{Los siete días con su tema, sus problemas oficiales, los minutos previstos y la página en que empieza cada uno.}
+\CUSiguiente{6mm}
+\CUSubtitulo{El día}
+\CUMini{mDia}{dia}{.5}{0pt}{\CUy}
+\CUMarca{5}{mDia}{dia-cabecera}
+\CUMarca{6}{mDia}{dia-plan}
+\CUMarca{7}{mDia}{dia-opcional}
+\CUColumna
+\CUNota{5}{mDia}{Cabecera del día.}{Cada día empieza en página nueva, con su tema y su duración prevista. Al terminar se anotan la fecha y el tiempo empleado.}
+\CUNota{6}{mDia}{Plan del día.}{Las piezas en orden de estudio, con su página y sus minutos, y una casilla \CUCasilla{} para marcar cada una. Abre con el calentamiento y cierra escribiendo de memoria «Lo que te llevas».}
+\CUNota{7}{mDia}{Lo opcional.}{En gris y fuera de la duración prevista: las prácticas con variación y Para profundizar.}
+\CUFin
+\end{tikzpicture}
+
+\clearpage
+% ------------------------------------------------------------ p. 19 · Herramienta y Problema
+\noindent\begin{tikzpicture}[x=1mm, y=1mm]
+\path (0,0) -- (\linewidth,0);
+\gdef\CUy{0pt}\CUColumnaX{72.9mm}
+\CUSubtitulo{La Herramienta}
+\CUMini{mHer}{herramienta}{.47}{0pt}{\CUy}
+\CUSiguiente{1.6mm}
+\CUMini{mHerPie}{herramienta-pie}{.47}{0pt}{\CUy}
+\CUMarca{8}{mHer}{herr-resultado}
+\CUMarca{9}{mHer}{herr-demostracion}
+\CUMarca{10}{mHer}{herr-cuando}
+\CUMarca{11}{mHerPie}{herr-pie}
+\CUColumna
+\CUNota{8}{mHer}{Resultado.}{Precede al primer problema de su sub-tema. Enuncia el resultado con sus hipótesis exactas, con una figura si ayuda.}
+\CUNota{9}{mHer}{Demostración.}{Breve y renglón por renglón; a la derecha, tras~\marcaenlinea, la razón de cada paso.}
+\CUNota{10}{mHer}{Cuándo sirve y cuándo no.}{Las señales del enunciado que piden la Herramienta y sus límites, con la alternativa que conviene entonces.}
+\CUNota{11}{mHer}{Primera aplicación.}{El problema que la estrena se intenta con la Herramienta a la vista; los siguientes de su sub-tema, sin consultarla.}
+\CUSiguiente{6mm}
+\CUSubtitulo{El Problema}
+\CUMini{mPro}{problema}{.48}{0pt}{\CUy}
+\CUSiguiente{1.6mm}
+\CUMini{mProPie}{problema-pie}{.48}{0pt}{\CUy}
+\CUMarca{12}{mPro}{prob-cabecera}
+\CUMarca{13}{mPro}{prob-enunciado}
+\CUMarca{14}{mPro}{prob-traduccion}
+\CUMarca{15}{mProPie}{prob-registro}
+\CUMarca{16}{mProPie}{prob-dorso}
+\CUColumna
+\CUNota{12}{mPro}{Cabecera y ficha técnica.}{Número del 1 al 125 en el orden de estudio, cita del examen y nivel de 1 a 5; debajo, tiempos, puntos, Herramienta y problemas afines (véase «Símbolos y notación»).}
+\CUNota{13}{mPro}{Enunciado original.}{El texto literal del examen, en inglés, dentro de un filete doble, con sus casillas.}
+\CUNota{14}{mPro}{Traducción y vocabulario.}{Una traducción fiel y solo los términos técnicos necesarios.}
+\CUNota{15}{mPro}{Registro.}{Se resuelve en el cuaderno dentro del tiempo límite; antes de pasar la hoja se anotan la respuesta y el tiempo empleado.}
+\CUNota{16}{mPro}{Barrera recto/verso.}{El problema empieza en página impar y su solución, al dorso: enunciado y solución nunca están a la vista a la vez.}
+\CUFin
+\end{tikzpicture}
+
+\clearpage
+% ------------------------------------------------------------ p. 20 · Solución, Trampa y Práctica
+\noindent\begin{tikzpicture}[x=1mm, y=1mm]
+\path (0,0) -- (\linewidth,0);
+\gdef\CUy{0pt}
+\CUSubtitulo{La Solución, al dorso del Problema}
+\CUMini{mSol}{solucion}{.43}{0pt}{\CUy}
+\CUMarca{17}{mSol}{sol-enunciado}
+\CUMarca{18}{mSol}{sol-estrategia}
+\CUMarca{19}{mSol}{sol-solucion}
+\CUMarca{20}{mSol}{sol-respuesta}
+\CUMarca{21}{mSol}{sol-discusion}
+\CUSigue{discusion-sigue}{21}{La Discusión sigue en la p.~\CUDato{discusion-sigue}}
+\CUColumna
+\CUNota{17}{mSol}{Enunciado reimpreso.}{Para estudiar la solución sin volver la hoja.}
+\CUNota{18}{mSol}{Estrategia.}{Qué pide el problema, qué evalúa MEXT, qué herramienta se aplica y por qué funciona, en pocas líneas; la figura, a su lado.}
+\CUNota{19}{mSol}{Solución y columna de justificaciones.}{La cuenta completa, renglón por renglón; a la derecha, tras un filete fino y~\marcaenlinea, la razón de cada renglón.}
+\CUNota{20}{mSol}{Respuesta.}{Todas las casillas en el orden de la clave oficial y, si la clave lo indica, el reparto de los puntos.}
+\CUNota{21}{mSol}{Discusión.}{Tras la respuesta: generalización, matemática de fondo y método directo frente al general, con su costo en minutos.}
+\CUSiguiente{3.5mm}
+\CUMini{mTra}{trampa}{.43}{0pt}{\CUy}
+\CUMarca{22}{mTra}{prac-trampa}
+\CUMarca{23}{mTra}{prac-llevas}
+\CUColumna
+\CUNota{22}{mTra}{Trampa.}{Un razonamiento erróneo verosímil, tachado; dónde falla y una comprobación de cinco segundos.}
+\CUNota{23}{mTra}{Lo que te llevas.}{De una a tres reglas para la hoja de fórmulas, que se escriben de memoria al cierre del día.}
+\CUSiguiente{2.5mm}
+\CUMini{mPra}{practica}{.48}{0pt}{\CUy}
+\CUMarca{24}{mPra}{prac-gemela}
+\CUMarca{25}{mPra}{prac-variacion}
+\CUMarca{26}{mPra}{prac-transferencia}
+\CUColumna
+\CUNota{24}{mPra}{Práctica gemela.}{El mismo esqueleto con otros números, en el formato del examen; se resuelve el mismo día.}
+\CUNota{25}{mPra}{Práctica con variación.}{Opcional: cambia una condición, el dominio o el sentido de la pregunta.}
+\CUNota{26}{mPra}{Práctica de transferencia.}{La misma idea en otro contexto; se resuelve tres días después, en el calentamiento. Cada práctica indica su nivel y su tiempo objetivo.}
+\CUFin
+\end{tikzpicture}
+
+\clearpage
+% ------------------------------------------------------------ p. 21 · Profundizar, día 7 y solucionario
+\noindent\begin{tikzpicture}[x=1mm, y=1mm]
+\path (0,0) -- (\linewidth,0);
+\gdef\CUy{0pt}\CUColumnaX{64mm}
+\CUSubtitulo{Para profundizar}
+\CUMini{mPrf}{profundizar}{.36}{0pt}{\CUy}
+\CUMarca{27}{mPrf}{prof-chip}
+\CUColumna
+\CUNota{27}{mPrf}{Para profundizar.}{Páginas propias con marco lavanda: una fórmula, un teorema o un atajo que ahorra tiempo en otros problemas del examen. Empieza uniendo la configuración del problema con esa situación de examen y cierra con «Dónde ahorra tiempo en el examen». Es opcional.}
+\CUSiguiente{6mm}
+\CUSubtitulo{El día 7}
+\CUMini{mD7}{dia7}{.42}{0pt}{\CUy}
+\CUMarca{28}{mD7}{dia7-plan}
+\CUMarca{29}{mD7}{dia7-esencial}
+\CUColumna
+\CUNota{28}{mD7}{Repaso de la semana.}{80 minutos sin problemas nuevos: un mixto cronometrado de 35 minutos (cuatro problemas intercalados y dos oficiales en frío), corrección con pistas, reintentos y hoja de fórmulas de memoria.}
+\CUNota{29}{mD7}{Lo esencial de la semana.}{Las reglas de la semana; cada una se marca «la sé» o «la repaso».}
+\CUSiguiente{6mm}
+\CUSubtitulo{Pistas y respuestas, al final del libro}
+\CUMini{mPis}{pistas}{.42}{0pt}{\CUy}
+\CUMarca{30}{mPis}{pistas-pista}
+\CUColumna
+\CUNota{30}{mPis}{Pistas.}{Por semana y por número de problema: el enunciado de cada práctica y de una a tres pistas graduadas. Se lee una pista y se vuelve a intentar.}
+\CUSiguiente{3mm}
+\CUMini{mRes}{respuestas}{.42}{0pt}{\CUy}
+\CUMarca{31}{mRes}{resp-respuesta}
+\CUColumna
+\CUNota{31}{mRes}{Respuestas.}{Al dorso de las pistas, en papel blanco: la respuesta, la solución completa con sus justificaciones tras~$\leftarrow$ y, a veces, «Si se obtuvo…», el diagnóstico de un error frecuente.}
+\CUFin
+\end{tikzpicture}%
+\par

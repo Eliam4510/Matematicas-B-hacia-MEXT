@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "60",
+  "125"
+ ],
+ "notas": "Media 960/16=60; varianza 2000/16=125; desviacion sqrt(125)."
+}

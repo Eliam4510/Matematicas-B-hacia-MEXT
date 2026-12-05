@@ -1,0 +1,8 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\sqrt{3}",
+    "\\sqrt{2}"
+  ],
+  "notas": "Rectangulo ABCD: AD=sqrt(3), angulo AQP=5pi/12 externo a AQD => angulo ADP=pi/4 => PD=sqrt(2)."
+}

@@ -1,0 +1,48 @@
+% Figura genérica de la Herramienta: sin números.
+% f(x) = 2/5 x^2 + 1/5 x + 1/2, p = -2, q = 3, x0 = 1/2.
+% Ventana x en [-2.6, 3.6], y en [-0.3, 5]. Escala: 6 mm por unidad en x,
+% 5.6 mm en y (cabe en las 4 columnas exteriores, 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont,
+  declare function={f(\x)=0.4*\x*\x+0.2*\x+0.5;}]
+\begin{axis}[
+  x=6mm, y=5.6mm,
+  xmin=-2.6, xmax=3.6, ymin=-0.3, ymax=5,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% guías punteadas en p, x0 y q
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:-2,1.7) -- (axis cs:-2,0)
+  (axis cs:0.5,0.7) -- (axis cs:0.5,0)
+  (axis cs:3,4.7) -- (axis cs:3,0);
+% cuerda PQ (discontinua), prolongada un poco: pendiente 3/5
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-2.5:3.5, samples=2] {1.7+0.6*(x+2)};
+% parábola
+\addplot[line width=.7pt, color=tinta, domain=-2.6:3.45, samples=100, smooth] {f(x)};
+% tangente paralela en x0 = 1/2 (azul, continua)
+\addplot[line width=.9pt, color=azul, domain=-1.6:2.6, samples=2] {0.7+0.6*(x-0.5)};
+% puntos
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:-2,1.7) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:3,4.7) circle[radius=.6mm];
+\fill[color=azul] (axis cs:0.5,0.7) circle[radius=.65mm];
+% rótulos literales
+% P arriba y a la derecha de su punto, en el blanco entre la rama de la
+% parábola y la cuerda (así la rama no le pasa por encima)
+\node[anchor=south west, inner sep=0pt] at (axis cs:-1.97,2.03) {P};
+\node[anchor=south east, inner sep=1.2pt] at (axis cs:2.92,4.75) {Q};
+% rótulos del eje 1 mm más abajo; (p + q)/2 en línea, a 8.5 pt
+\node[anchor=north, inner sep=1.4pt, yshift=-1mm] at (axis cs:-2,0) {$p$};
+\node[anchor=north, inner sep=1.4pt, yshift=-1mm] at (axis cs:3,0) {$q$};
+\node[anchor=north, inner sep=1.4pt, yshift=-1mm] at (axis cs:0.5,0) {$(p + q)/2$};
+% dos llaves iguales: de p a x0 y de x0 a q
+\draw[line width=.45pt, color=gris60, decorate, decoration={brace, mirror, amplitude=1mm}]
+  (axis cs:-1.97,-1.45) -- (axis cs:0.47,-1.45);
+\draw[line width=.45pt, color=gris60, decorate, decoration={brace, mirror, amplitude=1mm}]
+  (axis cs:0.53,-1.45) -- (axis cs:2.97,-1.45);
+\end{axis}
+\end{tikzpicture}%

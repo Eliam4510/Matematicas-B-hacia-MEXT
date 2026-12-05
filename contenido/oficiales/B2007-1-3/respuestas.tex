@@ -1,0 +1,95 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2007 · Sección 1 · Pregunta 3 (B2007-1-3)
+%  Van al final de la semana. Por práctica: pistas graduadas, Respuesta,
+%  solución completa en Cuenta y, si conviene, «Si se obtuvo…».
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Cada argumento es un producto de potencias de 3 y de 5: leer los dos exponentes de cada uno.}
+\Pista{$\log_3 \sqrt{3}$ vale $\frac{1}{2}$, y $9 = 3^2$ en el último término.}
+\Pista{Los términos con $\log_3 5$ se cancelan, como los de $\log_2 3$ en el oficial.}
+\Respuesta{\Valor{1}{3}}
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\log_3 \sqrt{3} = \dfrac{1}{2}\log_3 3 = \dfrac{1}{2}, \quad 10\log_3 \sqrt{3} = 5}}{$\log_b x^r = r\log_b x$ y $\log_b b = 1$}
+\F{\M{\log_3 \dfrac{\sqrt{5}}{9} = \log_3 \sqrt{5} - \log_3 9 = \dfrac{1}{2}\log_3 5 - 2}}{cociente; $9 = 3^2$}
+\F{\M{5 - \dfrac{1}{2}\log_3 5 + \left(\dfrac{1}{2}\log_3 5 - 2\right) = 5 - 2 = 3}}{los términos con $\log_3 5$ se anulan}
+\F{Comprobación: \M{\log_3 \left[(\sqrt{3})^{10} \cdot 5^{-1/2} \cdot \dfrac{\sqrt{5}}{9}\right] = \log_3 \dfrac{243}{9} = \log_3 27 = 3}}{un solo logaritmo; $(\sqrt{3})^{10} = 3^5 = 243$}
+\end{Cuenta}
+\SiSeObtuvo{$5$}{se olvidó el $-\log_3 9 = -2$ del cociente. El tercer término no es $\log_3 \sqrt{5}$ sino $\log_3 \sqrt{5} - \log_3 9$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Los dos primeros términos y el $-1$ del tercero no dependen de $a$: sumarlos.}
+\Pista{Lo que queda es $\frac{1}{2}\log_2 a - \frac{1}{2}\log_2 3$: agruparlo en un solo logaritmo.}
+\Pista{Despejar $\log_2 (a/3)$ y aplicar la definición de logaritmo.}
+\Respuesta{$a = 12$.}
+% verif: a = 12
+\begin{Cuenta}
+\F{\M{\log_2 \dfrac{\sqrt{a}}{2} = \dfrac{1}{2}\log_2 a - 1}}{cociente; $\sqrt{a} = a^{1/2}$, con $a > 0$}
+\F{\M{2 - \dfrac{1}{2}\log_2 3 + \dfrac{1}{2}\log_2 a - 1 = 1 + \dfrac{1}{2}\log_2 \dfrac{a}{3}}}{$4\log_2 \sqrt{2} = 2$; diferencia de logaritmos}
+\F{\M{1 + \dfrac{1}{2}\log_2 \dfrac{a}{3} = 2 \iff \log_2 \dfrac{a}{3} = 2}}{restar 1 y multiplicar por 2}
+\F{\M{\dfrac{a}{3} = 2^2 = 4}, de donde $a = 12$}{definición de logaritmo}
+\F{Comprobación: \M{\dfrac{\sqrt{12}}{2} = \sqrt{3}}, y entonces la expresión es $2 - \dfrac{1}{2}\log_2 3 + \dfrac{1}{2}\log_2 3 = 2$}{se cancela el $\log_2 3$}
+\end{Cuenta}
+\SiSeObtuvo{$a = 6$}{se olvidó el factor $\frac{1}{2}$: de $\frac{1}{2}\log_2 \frac{a}{3} = 1$ sale $\log_2 \frac{a}{3} = 2$, no $1$. Con $a = 6$ la expresión vale $1 + \frac{1}{2} = \frac{3}{2}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Descomponer cada número en factores de 2, 3 y 10, y recordar que $\log_{10} 10 = 1$.}
+\Pista{En (1), $45 = 9 \cdot 5$ y $5 = 10/2$.}
+\Pista{En (2), $\sqrt{18} = 3\sqrt{2}$: escribir el todo como un solo logaritmo y reconocer una potencia de 10.}
+\Respuesta{(1) $\log_{10} 45 = 2q - p + 1$. (2) El valor es $4$.}
+% verif dato: p = log(2)/log(10); q = log(3)/log(10)
+\begin{Cuenta}
+\F{\Ini[(1)]{\log_{10} 45}{= \log_{10} \left(3^2 \cdot \dfrac{10}{2}\right)}}{$45 = 9 \cdot 5$ y $5 = \frac{10}{2}$}
+\F{\Sig{= 2\log_{10} 3 + \log_{10} 10 - \log_{10} 2}}{producto, cociente y potencia}
+\F{\Sig{= 2q + 1 - p}}{$\log_{10} 10 = 1$}
+\F{Inciso (2):\newline \M{\log_{10} \sqrt{18} - \log_{10} 3 + \log_{10} \bigl(5000\sqrt{2}\bigr)}}{expresión del enunciado}
+\F{\SigA{= \log_{10} \dfrac{\sqrt{18} \cdot 5000\sqrt{2}}{3}}}{suma y diferencia de logaritmos}
+\F{\SigA{= \log_{10} \dfrac{3\sqrt{2} \cdot 5000\sqrt{2}}{3}}}{$\sqrt{18} = 3\sqrt{2}$}
+\F{\SigA{= \log_{10} 10000 = 4}}{$\sqrt{2} \cdot \sqrt{2} = 2$; $10000 = 10^4$}
+\end{Cuenta}
+\SiSeObtuvo{$2q - p$ en (1)}{se omitió el $\log_{10} 10 = 1$ de $5 = \frac{10}{2}$: $\log_{10} 5$ vale $1 - p$ y no $-p$. Con $p \approx 0.301$ y $q \approx 0.477$, $\log_{10} 45 \approx 1.653$, y no $0.653$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{La suma de logaritmos de la misma base es el logaritmo del producto: la condición fija $xy$.}
+\Pista{Con producto constante, la suma de dos números positivos tiene una cota inferior (\VerHerramienta{ALG.AMGM}). Comprobar que la igualdad se alcanza con $x, y > 0$.}
+\Pista{En (2), $\frac{1}{x} + \frac{1}{y} = \frac{x + y}{xy}$. En (3), los números $a = \log_2 x$ y $b = \log_2 y$ tienen suma constante y pueden ser negativos: la cota del producto sale de $\bigl(\frac{a - b}{2}\bigr)^2 \ge 0$, no de AM-GM.}
+\Respuesta{(1) Mínimo 32, con $x = y = 16$. (2) Mínimo $\frac{1}{8}$. (3) Máximo 16.}
+\begin{Cuenta}
+\F{\M{\log_2 x + \log_2 y = \log_2 (xy) = 8}}{suma de logaritmos: logaritmo del producto}
+\F{\M{xy = 2^8 = 256}}{definición de logaritmo}
+\F{(1) \M{\dfrac{x + y}{2} \ge \sqrt{xy} = \sqrt{256} = 16}, de donde \M{x + y \ge 32}}{AM-GM con $x, y > 0$}
+\F{Igualdad si $x = y$: \M{x^2 = 256}, de donde $x = y = 16$}{la igualdad de AM-GM es $x = y$; $x > 0$}
+\F{Comprobación: \M{\log_2 16 + \log_2 16 = 4 + 4 = 8} y $16 + 16 = 32$}{la cota se alcanza, de modo que es el mínimo}
+\F{(2) \M{\dfrac{1}{x} + \dfrac{1}{y} = \dfrac{x + y}{xy} \ge \dfrac{32}{256} = \dfrac{1}{8}}}{común denominador; $xy = 256$ y $x + y \ge 32$}
+\F{Mínimo $\dfrac{1}{8}$, en $x = y = 16$}{la misma igualdad: $\frac{1}{16} + \frac{1}{16} = \frac{1}{8}$}
+\F{(3) Con $a = \log_2 x$ y $b = \log_2 y$: \M{a + b = 8} y \M{ab \le \left(\dfrac{a + b}{2}\right)^2 = 16}}{cota del producto con suma constante, $ab \le \bigl(\frac{a + b}{2}\bigr)^2$: no es AM-GM, que exige $a, b \ge 0$, y vale para todos los reales}
+\F{Igualdad si $a = b = 4$, es decir, $x = y = 16$}{$16 - ab = \bigl(\frac{a - b}{2}\bigr)^2$, nulo solo si $a = b$}
+\F{Máximo \M{\log_2 16 \cdot \log_2 16 = 4 \cdot 4 = 16}}{se alcanza en $x = y = 16$}
+\end{Cuenta}
+No hay valor máximo de $x + y$ ni mínimo de $\log_2 x \cdot \log_2 y$: con $y = 256/x$, $x + y$ crece sin cota cuando $x \to \infty$, y $\log_2 x \cdot \log_2 y$ toma valores tan negativos como se quiera.
+\SiSeObtuvo{$xy = 8$}{se tomó la suma de los logaritmos, 8, como el producto. La condición dice $\log_2 (xy) = 8$, de modo que $xy = 2^8 = 256$. Con $xy = 8$ el mínimo de $x + y$ sería $2\sqrt{8} \approx 5.66$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Las propiedades de los logaritmos valen en cualquier base: reducir $E(b)$ como en el problema original, donde la base era 2.}
+\Pista{Los términos con $\log_b 3$ se cancelan y queda un múltiplo de $\log_b 2$.}
+\Pista{En (1), $\log_b 2 = \frac{1}{4}$ significa, por definición de logaritmo, que $b^{1/4} = 2$. En (2), el signo de $\log_b 2$ depende de que $b$ sea mayor o menor que 1.}
+\Respuesta{(1) $b = 16$. (2) $0 < b < 1$.}
+\begin{Cuenta}
+\F{\M{4\log_b \sqrt{2} = 4 \cdot \dfrac{1}{2}\log_b 2 = 2\log_b 2}}{$\sqrt{2} = 2^{1/2}$ y $\log_b u^r = r\log_b u$}
+\F{\M{\log_b \dfrac{\sqrt{3}}{2} = \dfrac{1}{2}\log_b 3 - \log_b 2}}{cociente y potencia}
+\F{\Ini{E(b)}{= 2\log_b 2 - \dfrac{1}{2}\log_b 3 + \dfrac{1}{2}\log_b 3 - \log_b 2}}{sustituir}
+\F{\Sig{= \log_b 2}}{los términos con $\log_b 3$ se anulan}
+\F{Con $b = 2$: $E(2) = \log_2 2 = 1$}{caso del problema original}
+\F{(1) \M{\log_b 2 = \dfrac{1}{4} \iff b^{1/4} = 2}}{definición de logaritmo}
+\F{\M{b = 2^4 = 16}}{elevar a la cuarta potencia; $b > 0$}
+\F{Comprobación: \M{16^{1/4} = 2}, de modo que $\log_{16} 2 = \dfrac{1}{4}$}{definición de logaritmo}
+\F{(2) Sea $u = \log_b 2$, es decir, $b^u = 2$. Si $b > 1$, $b^u$ es creciente y $b^u = 2 > 1 = b^0$, luego $u > 0$}{con $b > 1$ el exponente conserva el orden}
+\F{Si $0 < b < 1$, $b^u$ es decreciente y $b^u = 2 > 1 = b^0$, luego $u < 0$}{con $b < 1$ el exponente invierte el orden}
+\end{Cuenta}
+La respuesta de (1) es única: $b^{1/4} = 2$ con $b > 0$ solo se cumple con $b = 16$. En (2), $E(b) < 0$ si y solo si $0 < b < 1$: con $b > 1$, $E(b)$ es positivo, y $b = 1$ no es una base.
+\SiSeObtuvo{$b = 2^{1/4}$}{la base y el argumento se intercambiaron: de $\log_b 2 = \frac{1}{4}$ se resolvió $\log_2 b = \frac{1}{4}$. Con $b = 2^{1/4}$, $\log_b 2 = 4$.}
+\end{SolucionPractica}

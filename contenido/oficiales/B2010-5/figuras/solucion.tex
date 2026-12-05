@@ -1,0 +1,36 @@
+% Figura lateral · MEXT 2010 · Problema 5
+% Puntos A(1, 2), B(-1, 1), C(1, 0), D(-1, 0) y P(t0, 0) con t0 = sqrt(10) - 3 = 0.162278.
+% Ángulos en P (grados): alfa = 67.2731 (PC a PA), theta = 72.0189 (PA a PB), beta = 40.7081 (PB a PD).
+% Escala: x = y = 11 mm por unidad (ancho total <= 41.9 mm). Estilo de D: curva principal tinta 0.7 pt,
+% elemento buscado (ángulo APB) azul 0.9 pt, referencias discontinuas gris60, ejes 0.4 pt.
+\begin{tikzpicture}[x=11mm, y=11mm, font=\fontsize{8.5}{10}\selectfont]
+% eje x
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (-1.5,0) -- (1.7,0);
+\node[anchor=north, inner sep=1pt] at (1.62,-0.06) {$x$};
+% segmento CD (dominio de P)
+\draw[line width=.7pt, color=tinta] (-1,0) -- (1,0);
+% perpendiculares AC y BD (referencias)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (1,0) -- (1,2) (-1,0) -- (-1,1);
+% rayos PA y PB (elemento buscado: el ángulo APB)
+\draw[line width=.9pt, color=azul] (1,2) -- (0.162278,0) -- (-1,1);
+% arcos de los ángulos en P
+\draw[line width=.6pt, color=gris80] (0.162278,0) ++(0:0.38) arc[start angle=0, end angle=67.2731, radius=0.38];
+\draw[line width=.6pt, color=gris80] (0.162278,0) ++(139.2920:0.38) arc[start angle=139.2920, end angle=180, radius=0.38];
+\draw[line width=.7pt, color=azul] (0.162278,0) ++(67.2731:0.55) arc[start angle=67.2731, end angle=139.2920, radius=0.55];
+% rótulos de los ángulos
+\node[text=gris80, inner sep=0pt] at (0.690,0.345) {$\alpha$};
+\node[text=gris80, inner sep=0pt] at (-0.420,0.215) {$\beta$};
+\node[text=azul, inner sep=0pt] at (-0.020,0.790) {$\theta$};
+% puntos: datos huecos, resultado relleno
+\draw[line width=.5pt, color=tinta, fill=papel] (1,2) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (-1,1) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (1,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (-1,0) circle[radius=.6mm];
+\fill[color=azul] (0.162278,0) circle[radius=.65mm];
+% rótulos de los puntos
+\node[anchor=south west, inner sep=1.2pt] at (1,2) {$\mathrm{A}$};
+\node[anchor=south east, inner sep=1.2pt] at (-1,1) {$\mathrm{B}$};
+\node[anchor=north west, inner sep=1.6pt] at (1,0) {$\mathrm{C}$};
+\node[anchor=north east, inner sep=1.6pt] at (-1,0) {$\mathrm{D}$};
+\node[anchor=north, inner sep=1.8pt, text=azul] at (0.162278,0) {$\mathrm{P}$};
+\end{tikzpicture}%

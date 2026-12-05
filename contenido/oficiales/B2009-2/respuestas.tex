@@ -1,0 +1,82 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2009 · Sección 2 (B2009-2)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{La normal en el punto de contacto contiene al centro: hallarla con la derivada de $y = \frac{1}{4}x^2$ en $x = 2$.}
+\Pista{Como $C$ toca el eje $x$ desde arriba, el centro es $(h, r)$; la normal da $h$ en función de $r$ y la condición $\mathrm{OP} = r$ conduce a una ecuación de segundo grado en $r$.}
+\Pista{La ecuación da dos radios. La condición «contenida en $D$» exige $h \ge r$ y descarta uno de ellos.}
+\Respuesta{\Valor{1}{$2 - \sqrt{2}$}}
+% verif dato: f(x) = x**2/4
+\begin{Cuenta}
+\F{$f(x) = \dfrac{1}{4}x^2$, de donde $f'(x) = \dfrac{x}{2}$ y $f'(2) = 1$: la tangente en $\mathrm{P}(2, 1)$ tiene pendiente $1$}{derivada}
+\F{La normal tiene pendiente $-1$: $y - 1 = -(x - 2)$, es decir, \M{x + y = 3}}{perpendicular a la tangente}
+\F{El centro es $\mathrm{O}(h, r)$ con $h + r = 3$, es decir, $h = 3 - r$}{toca el eje $x$ desde arriba; $\mathrm{O}$ está en la normal}
+\F{Como $h - 2 = 1 - r$: \M{(h - 2)^2 + (r - 1)^2 = r^2 \iff 2(r - 1)^2 = r^2}}{$\mathrm{OP} = r$}
+\F{\M{r^2 - 4r + 2 = 0 \iff r = 2 \pm \sqrt{2}}}{$\Delta = 16 - 8 = 8$}
+\F{Contenida en $D$: \M{h \ge r \iff 3 - r \ge r \iff r \le \dfrac{3}{2}}}{abscisa del centro al menos $r$}
+\F{$2 + \sqrt{2} \approx 3.41 > \dfrac{3}{2}$ (centro de abscisa $1 - \sqrt{2} < 0$): se descarta}{fuera de $D$}
+\F{$2 - \sqrt{2} \approx 0.59 \le \dfrac{3}{2}$ (centro $(1 + \sqrt{2}, 2 - \sqrt{2})$): $r = 2 - \sqrt{2}$}{cumple $h \ge r$}
+\F{Comprobación con tangentes iguales: la tangente $y = x - 1$ corta al eje $x$ en $\mathrm{T}(1, 0)$ y $\mathrm{TP} = \sqrt{2}$; el contacto es $\mathrm{X}(1 + \sqrt{2}, 0)$ y la normal da $r = 3 - (1 + \sqrt{2}) = 2 - \sqrt{2}$}{$\mathrm{TX} = \mathrm{TP}$ y $1-\sqrt{2}<0$ queda fuera de $D$}
+\end{Cuenta}
+\SiSeObtuvo{$2 + \sqrt{2}$}{no se aplicó la condición de $D$: el centro de esa circunferencia, $(1 - \sqrt{2}, 2 + \sqrt{2})$, tiene abscisa negativa y la circunferencia cruza el eje $y$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Ahora la circunferencia toca el eje $y$: por estar contenida en $D$, la abscisa del centro es $r$. La normal en $(2, 2)$ es la misma que en el problema.}
+\Pista{Con el centro $(r, k)$, la normal da $k$ en función de $r$, y la condición $\mathrm{OP} = r$ conduce a una ecuación de segundo grado en $r$.}
+\Pista{La condición de $D$ que descarta una raíz es ahora $k \ge r$, porque el centro debe quedar por encima de $y = r$.}
+\Respuesta{$10 - 4\sqrt{5}$}
+% verif dato: f(x) = x**2/2
+\begin{Cuenta}
+\F{La normal en $\mathrm{P}(2, 2)$ es $x + 2y = 6$}{$f'(2) = 2$, pendiente $-\dfrac{1}{2}$}
+\F{El centro es $\mathrm{O}(r, k)$, con $r + 2k = 6$, es decir, $k = \dfrac{6 - r}{2}$}{toca el eje $y$ desde la derecha; $\mathrm{O}$ está en la normal}
+\F{Como $k - 2 = \dfrac{2 - r}{2}$: \M{(r - 2)^2 + \left(\dfrac{2 - r}{2}\right)^2 = r^2 \iff 5(r - 2)^2 = 4r^2}}{$\mathrm{OP} = r$}
+\F{\M{r^2 - 20r + 20 = 0 \iff r = 10 \pm 4\sqrt{5}}}{$\dfrac{\Delta}{4} = 100 - 20 = 80$}
+\F{Contenida en $D$: \M{k \ge r \iff \dfrac{6 - r}{2} \ge r \iff r \le 2}}{ordenada del centro al menos $r$}
+\F{$10 + 4\sqrt{5} \approx 18.94 > 2$ (ordenada del centro $-2 - 2\sqrt{5} < 0$): se descarta}{fuera de $D$}
+\F{$10 - 4\sqrt{5} \approx 1.06 \le 2$ (centro $(10 - 4\sqrt{5}, 2\sqrt{5} - 2)$): $r = 10 - 4\sqrt{5}$}{cumple $k \ge r$}
+\F{Comprobación con tangentes iguales: la tangente $y = 2x - 2$ corta al eje $y$ en $\mathrm{T}(0, -2)$ y $\mathrm{TP} = 2\sqrt{5}$; el contacto es $\mathrm{Y}(0, 2\sqrt{5} - 2)$ y en la normal $r = x = 6 - 2(2\sqrt{5} - 2) = 10 - 4\sqrt{5}$}{$\mathrm{TY} = \mathrm{TP}$ y $-2-2\sqrt{5}<0$ queda fuera de $D$}
+\end{Cuenta}
+\SiSeObtuvo{$10 + 4\sqrt{5}$}{se dejó la raíz mayor por no aplicar la condición de $D$: su centro tendría ordenada negativa y la circunferencia cruzaría el eje $x$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Derivar $f(x) = \dfrac{1}{x}$ en $x = 2$ da la pendiente de la tangente y, con ella, la de la normal.}
+\Pista{Con el centro $(h, r)$, la normal da $h$ en función de $r$; imponer $\mathrm{OP} = r$ y resolver la ecuación de segundo grado.}
+\Pista{Las dos raíces dan circunferencias tangentes a la curva y al eje. Comparar cada una con el valor de $r$ que cumple $h = r$ (frontera de $D$) para descartar una.}
+\Respuesta{$\dfrac{17 - 4\sqrt{17}}{2}$}
+% verif dato: f(x) = 1/x
+\begin{Cuenta}
+\F{$f(x) = \dfrac{1}{x}$, de donde $f'(x) = -\dfrac{1}{x^2}$ y $f'(2) = -\dfrac{1}{4}$: la tangente en $\mathrm{P}\left(2, \dfrac{1}{2}\right)$ tiene pendiente $-\dfrac{1}{4}$}{derivada}
+\F{La normal tiene pendiente $4$: \M{y - \dfrac{1}{2} = 4(x - 2) \iff y = 4x - \dfrac{15}{2}}}{perpendicular a la tangente}
+\F{El centro es $\mathrm{O}(h, r)$, con $r = 4h - \dfrac{15}{2}$, es decir, $h = \dfrac{2r + 15}{8}$}{toca el eje $x$ desde arriba; $\mathrm{O}$ está en la normal}
+\F{Como $h - 2 = \dfrac{2r - 1}{8}$ y $r - \dfrac{1}{2} = \dfrac{2r - 1}{2}$: \M{(h - 2)^2 + \left(r - \dfrac{1}{2}\right)^2 = r^2 \iff \dfrac{17}{64}(2r - 1)^2 = r^2}}{$\mathrm{OP} = r$; $\dfrac{1}{64} + \dfrac{1}{4} = \dfrac{17}{64}$}
+\F{\M{17(2r - 1)^2 = 64r^2 \iff 4r^2 - 68r + 17 = 0}}{se desarrolla $17(4r^2 - 4r + 1) - 64r^2$}
+\F{\M{r = \dfrac{68 \pm \sqrt{4352}}{8} = \dfrac{17 \pm 4\sqrt{17}}{2}}}{$4352 = 16^2 \cdot 17$}
+\F{Contenida en $D$: \M{h \ge r \iff \dfrac{2r + 15}{8} \ge r \iff r \le \dfrac{5}{2}}}{abscisa del centro al menos $r$}
+\F{$\dfrac{17 + 4\sqrt{17}}{2} \approx 16.75 > \dfrac{5}{2}$ (centro de abscisa $\approx 6.06$): se descarta}{cruza el eje $y$}
+\F{$\dfrac{17 - 4\sqrt{17}}{2} \approx 0.25 \le \dfrac{5}{2}$ (centro de abscisa $4 - \dfrac{\sqrt{17}}{2} \approx 1.94$): $r = \dfrac{17 - 4\sqrt{17}}{2}$}{cumple $h \ge r$}
+\F{Comprobación con tangentes iguales: la tangente en $\mathrm{P}$ corta al eje $x$ en $\mathrm{T}(4, 0)$ y $\mathrm{TP} = \dfrac{\sqrt{17}}{2}$}{tangente $y = -\dfrac{1}{4}x + 1$}
+\F{Los contactos con el eje $x$ tienen abscisas $h = 4 \pm \dfrac{\sqrt{17}}{2}$, ambas positivas}{los segmentos tangentes desde $\mathrm{T}$ tienen igual longitud}
+\F{El signo de $h$ no descarta ningún candidato: se evalúa $r = 4h - \dfrac{15}{2}$ en ambos y solo $h = 4 - \dfrac{\sqrt{17}}{2}$ cumple $h \ge r$}{la normal da el radio y la condición del dominio da el signo admisible}
+\end{Cuenta}
+\SiSeObtuvo{$\dfrac{17 + 4\sqrt{17}}{2}$}{es la raíz mayor, que tiene el centro más a la derecha pero un radio tan grande que la circunferencia cruza el eje $y$: no está contenida en $D$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Mirar la separación vertical de cada punto respecto del centro. Sirve para decidir si siempre queda fuera, cualquiera que sea $h$.}
+\Pista{La tangente forma un triángulo rectángulo con el radio y el segmento que une el punto exterior al centro. Trabajar con los cuadrados de las longitudes.}
+\Pista{Resolver las dos desigualdades en $h$ por separado y tomar la intersección de sus intervalos.}
+\Respuesta{Ambos puntos son exteriores para cualquier $h$. El intervalo pedido es $[3,5]$. La cota de $\mathrm{P}$ se alcanza en $h = 5$ y la de $\mathrm{Q}$ en $h = 3$.}
+\begin{Cuenta}
+\F{(1) La separación vertical del centro a $\mathrm{P}$ es $6$ y a $\mathrm{Q}$ es $9$. Ambas superan el radio $4$}{la distancia al centro es al menos la separación vertical}
+\F{(2) Sean $L_P$ y $L_Q$ las longitudes de los segmentos tangentes. Entonces
+   \M{L_P^2 = (h + 1)^2 + 20, \qquad L_Q^2 = (h - 8)^2 + 65}}{del cuadrado de la distancia al centro se resta $r^2$, por Pitágoras}
+\F{Para $\mathrm{P}$, la cota equivale a
+   \M{(h + 1)^2 \le 36 \iff -7 \le h \le 5}}{el cuadrado de $2\sqrt{14}$ es $56$}
+\F{Para $\mathrm{Q}$, la cota equivale a
+   \M{(h - 8)^2 \le 25 \iff 3 \le h \le 13}}{el cuadrado de $3\sqrt{10}$ es $90$}
+\F{Las dos condiciones se cumplen en $[3,5]$. La de $\mathrm{P}$ es igualdad en $5$ y la de $\mathrm{Q}$ en $3$}{intersección de intervalos y sus fronteras, con el criterio de \VerHerramienta{CUA.DESIG}}
+\end{Cuenta}
+\SiSeObtuvo{$h = 2$ como admisible}{restar el radio de la distancia al centro mide el trayecto hasta el punto más cercano de la circunferencia. El segmento tangente es un cateto y para $\mathrm{Q}$ su cuadrado vale $101$, por encima de $90$.}
+\end{SolucionPractica}

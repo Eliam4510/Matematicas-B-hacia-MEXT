@@ -1,0 +1,90 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2008 · Sección 1 · Pregunta 3 (B2008-1-3)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Imponer primero el dominio estricto del argumento: $x + 4 > 0$.}
+\Pista{Como $\log_3$ es creciente ($3 > 1$), la desigualdad $\le$ se conserva: $x + 4 \le 3^2$.}
+\Pista{Reunir la cota abierta del dominio con la cota cerrada de la inecuación.}
+\Respuesta{\Valor{1}{$-4$}\Valor{2}{5}}
+\begin{Cuenta}
+\F{Dominio: $x + 4 > 0$, es decir, $x > -4$}{estricto: $\log_3 0$ no existe}
+\F{En $x > -4$: \M{\log_3(x + 4) \le 2 = \log_3 9 \iff x + 4 \le 9}}{$\log_3$ creciente ($3 > 1$); $3^2 = 9$}
+\F{\M{\iff x \le 5}}{restar $4$}
+\F{Intersección con el dominio: \M{-4 < x \le 5}}{$-4$ abierto, $5$ cerrado}
+\F{Comprobación: en $x = 5$, $\log_3 9 = 2 \le 2$; en $x = -4$, $\log_3 0$ no existe}{borde derecho incluido, izquierdo excluido}
+\end{Cuenta}
+\SiSeObtuvo{$0$ en la primera casilla}{se exigió $x > 0$ en lugar de $x + 4 > 0$. Se pierden soluciones como $x = -2$, donde $\log_3 2 < 2$ se cumple.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Fijar el dominio del logaritmo: $6 - x > 0$ da una cota superior abierta para $x$.}
+\Pista{Como $0 < \frac{1}{3} < 1$, $\log_{1/3}$ es estrictamente decreciente e invierte $\ge$ en $\le$.}
+\Pista{Calcular $(1/3)^{-2} = 9$ y combinar la cota inferior cerrada con la cota superior abierta del dominio.}
+\Respuesta{$-3 \le x < 6$ (extremo $-3$ cerrado; extremo $6$ abierto).}
+\begin{Cuenta}
+\F{Dominio: $6 - x > 0 \iff x < 6$}{estricto; extremo derecho abierto}
+\F{En $x < 6$: \M{\log_{1/3}(6 - x) \ge -2 = \log_{1/3} 9}}{$(1/3)^{-2} = 3^2 = 9$}
+\F{\M{\iff 6 - x \le 9}}{$\log_{1/3}$ decreciente ($0 < 1/3 < 1$): invierte $\ge$}
+\F{\M{\iff -x \le 3 \iff x \ge -3}}{extremo izquierdo cerrado}
+\F{Intersección con $x < 6$: \M{-3 \le x < 6}}{$-3$ cerrado por $\ge$; $6$ abierto por el dominio}
+\F{Comprobación: en $x = -3$, $\log_{1/3} 9 = -2 \ge -2$; en $x = 6$, $\log_{1/3} 0$ no existe}{borde izquierdo incluido, derecho excluido}
+\end{Cuenta}
+\SiSeObtuvo{$x \le -3$}{no se invirtió $\ge$ al quitar $\log_{1/3}$ (se escribió $6 - x \ge 9$). Para $x = -21 < -3$, $6 - (-21) = 27$ y $\log_{1/3} 27 = -3 < -2$.}
+\SiSeObtuvo{$x \ge -3$}{se invirtió bien, pero se omitió el dominio $6 - x > 0$. En $x = 7$, $\log_{1/3}(-1)$ no existe. Con base menor que $1$ y $\ge$, el argumento queda acotado por arriba y el dominio vuelve a ser necesario.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Para que $f(x)$ sea real, deben cumplirse a la vez dos condiciones: el argumento del logaritmo positivo y el radicando no negativo ($\ge 0$).}
+\Pista{Despejar $\log_5(2x - 3) \le 2$ y usar que $\log_5$ es estrictamente creciente ($5 > 1$).}
+\Pista{Combinar $2x - 3 > 0$ (extremo abierto) con $2x - 3 \le 25$ (extremo cerrado).}
+\Respuesta{$\frac{3}{2} < x \le 14$.}
+\begin{Cuenta}
+\F{Dominio del logaritmo: $2x - 3 > 0 \iff x > \dfrac{3}{2}$}{argumento estrictamente positivo}
+\F{En $x > \frac{3}{2}$: \M{2 - \log_5(2x - 3) \ge 0 \iff \log_5(2x - 3) \le 2}}{radicando no negativo ($\ge 0$)}
+\F{\M{\iff 2x - 3 \le 5^2 = 25 \iff 2x \le 28 \iff x \le 14}}{$\log_5$ creciente ($5 > 1$)}
+\F{Intersección con el dominio: \M{\dfrac{3}{2} < x \le 14}}{$\frac{3}{2}$ abierto; $14$ cerrado}
+\F{Comprobación: en $x = 14$, $\sqrt{2 - \log_5 25} = 0$; en $x = 4$, $\sqrt{2 - \log_5 5} = 1$}{extremo $14$ y punto interior}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{3}{2} \le x \le 14$}{se aplicó $\ge 0$ también al argumento del logaritmo. En $x = \frac{3}{2}$ resulta $\log_5 0$, indefinido.}
+\end{SolucionPractica}
+\begin{SolucionPractica}{combinada}
+\Pista{Partir del intervalo de $x$: acotar $x + 2$ y aplicar $\log_3$, que es estrictamente creciente, para acotar el logaritmo entre dos números (\VerHerramienta{LOG.INEC}).}
+\Pista{Con el logaritmo acotado, acotar el denominador $8 - \log_3(x + 2)$ y comprobar que es positivo. Después, pasar al inverso: es la misma técnica de monotonía (\VerHerramienta{ALG.MONO}).}
+\Pista{El inverso de un número positivo invierte el orden: el mayor denominador da el menor valor de $f$. Calcular en qué $x$ se alcanza cada extremo.}
+\Respuesta{Mínimo $\dfrac{1}{7}$, en $x = 1$; máximo $\dfrac{1}{5}$, en $x = 25$.}
+\begin{Cuenta}
+\F{De $1 \le x \le 25$ se obtiene $3 \le x + 2 \le 27$}{sumar $2$}
+\F{\M{\log_3 3 \le \log_3(x + 2) \le \log_3 27}}{$\log_3$ es estrictamente creciente ($3 > 1$)}
+\F{\M{\iff 1 \le \log_3(x + 2) \le 3}}{$\log_3 3 = 1$ y $\log_3 27 = 3$}
+\F{\M{-3 \le -\log_3(x + 2) \le -1}}{multiplicar por $-1$ invierte el sentido}
+\F{\M{\iff 5 \le 8 - \log_3(x + 2) \le 7}}{sumar $8$}
+\F{El denominador es positivo en todo el intervalo, así que $f$ está definida}{$5 \le 8 - \log_3(x + 2) \le 7$}
+\F{\M{\dfrac{1}{7} \le \dfrac{1}{8 - \log_3(x + 2)} \le \dfrac{1}{5}}}{$t \mapsto \frac{1}{t}$ es decreciente en $t > 0$}
+\F{Mínimo $\frac{1}{7}$: denominador $7$, es decir, $\log_3(x + 2) = 1$, $x + 2 = 3$ y $x = 1$}{extremo izquierdo del intervalo}
+\F{Máximo $\frac{1}{5}$: denominador $5$, es decir, $\log_3(x + 2) = 3$, $x + 2 = 27$ y $x = 25$}{extremo derecho del intervalo}
+\F{Comprobación: $f(1) = \dfrac{1}{8 - 1} = \dfrac{1}{7}$, $f(25) = \dfrac{1}{8 - 3} = \dfrac{1}{5}$ y $f(7) = \dfrac{1}{8 - 2} = \dfrac{1}{6}$}{$\log_3 3 = 1$, $\log_3 27 = 3$ y $\log_3 9 = 2$: $\frac{1}{7} < \frac{1}{6} < \frac{1}{5}$}
+\end{Cuenta}
+La función $f$ es estrictamente creciente en el intervalo: $\log_3(x + 2)$ crece, $8 - \log_3(x + 2)$ decrece y su inverso crece. Dos cambios de sentido dejan el sentido original, y por eso el mínimo está en el extremo izquierdo y el máximo en el derecho.
+\SiSeObtuvo{mínimo $\frac{1}{7}$ en $x = 25$ y máximo $\frac{1}{5}$ en $x = 1$}{se supuso que $f$ decrece porque el logaritmo se resta en el denominador. La resta invierte el orden una vez, pero el paso al inverso lo vuelve a invertir, y $f$ crece: $f(25) = \frac{1}{8 - 3} = \frac{1}{5}$ y $f(1) = \frac{1}{8 - 1} = \frac{1}{7}$. Los valores extremos son correctos, pero están asignados a los puntos cambiados.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Fijar el dominio $x + 1 > 0$. Con $a > 1$, quitar el logaritmo conserva el sentido de la desigualdad: $x + 1 \le a^3$.}
+\Pista{El extremo $-1$ lo pone el dominio y no depende de $a$: solo el extremo derecho, $a^3 - 1$, permite hallar $a$.}
+\Pista{En (2), con $0 < a < 1$ el logaritmo es decreciente: el sentido se invierte y el extremo $a^3 - 1$ pasa a ser una cota inferior.}
+\Respuesta{(1) $a = 4$. (2) No existe: con $0 < a < 1$ el conjunto solución no está acotado superiormente. Con $a = \frac{1}{2}$ es $x \ge -\frac{7}{8}$.}
+\begin{Cuenta}
+\F{(1) Dominio: $x + 1 > 0 \iff x > -1$}{argumento positivo}
+\F{Con $a > 1$: \M{\log_a(x + 1) \le 3 = \log_a a^3 \iff x + 1 \le a^3}}{$\log_a$ es estrictamente creciente ($a > 1$); $3 = \log_a a^3$}
+\F{El conjunto solución es \M{-1 < x \le a^3 - 1}}{intersección con el dominio}
+\F{\M{a^3 - 1 = 63 \iff a^3 = 64 \iff a = 4}}{raíz cúbica real única; $4 > 1$}
+\F{Comprobación: en $x = 63$, $\log_4 64 = 3$; en $x = 0$, $\log_4 1 = 0 \le 3$; en $x = 64$, $\log_4 65 > 3$}{extremo derecho, punto interior y punto exterior}
+\F{(2) Con $0 < a < 1$, $\log_a$ es decreciente: \M{\log_a(x + 1) \le 3 = \log_a a^3 \iff x + 1 \ge a^3}}{invierte el sentido}
+\F{El conjunto solución es \M{x \ge a^3 - 1}}{$a^3 - 1 > -1$: ya está dentro del dominio $x > -1$}
+\F{Contiene a todo $x \ge a^3 - 1$: no tiene cota superior y no puede ser $-1 < x \le 63$}{ningún $a$ con $0 < a < 1$ sirve}
+\F{Con $a = \frac{1}{2}$: \M{x \ge \dfrac{1}{8} - 1 = -\dfrac{7}{8}}}{$\left(\frac{1}{2}\right)^3 = \frac{1}{8}$}
+\F{Comprobación: en $x = -\frac{7}{8}$, $\log_{1/2}\frac{1}{8} = 3$; en $x = 0$, $\log_{1/2} 1 = 0 \le 3$; en $x = -\frac{19}{20}$, $\log_{1/2}\frac{1}{20} > 3$}{extremo, punto interior y punto fuera de la solución}
+\end{Cuenta}
+El valor $a = 4$ es único, porque $a \mapsto a^3 - 1$ es estrictamente creciente. Con base mayor que $1$, el extremo izquierdo $-1$ viene del dominio y el derecho, de la desigualdad; con base menor que $1$ se intercambian los papeles y el dominio ya no añade ninguna cota.
+\SiSeObtuvo{(1) $a = \sqrt[3]{63}$}{se igualó $a^3$ al extremo $63$, olvidando que al despejar $x$ en $x + 1 \le a^3$ el extremo derecho queda en $a^3 - 1$: con $a = \sqrt[3]{63}$ el conjunto solución sería $-1 < x \le 62$.}
+\end{SolucionPractica}

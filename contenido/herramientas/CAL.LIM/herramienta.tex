@@ -1,0 +1,38 @@
+% =====================================================================
+%  Herramienta · Límites e indeterminaciones (CAL.LIM)
+%  Va ANTES del primer oficial de su sub-tema. El título sale de
+%  meta.json («nombre») vía datos/herramientas.csv; el pie «Primera
+%  aplicación» lo genera la clase.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Sean $P(t)$ y $Q(t)$ polinomios no nulos con $P(a) = Q(a) = 0$ (forma $0/0$ en $t = a$). Entonces $P(t) = (t - a)\,P_1(t)$ y $Q(t) = (t - a)\,Q_1(t)$; como el límite $t \to a$ solo involucra valores $t \neq a$, \idea{el factor no nulo $(t - a)$ se cancela} y, si $Q_1(a) \neq 0$,
+\[ \lim_{t \to a} \frac{P(t)}{Q(t)} = \lim_{t \to a} \frac{P_1(t)}{Q_1(t)} = \frac{P_1(a)}{Q_1(a)}. \]
+En general, con $P(t) = (t - a)^m P^{*}(t)$, $Q(t) = (t - a)^n Q^{*}(t)$, $P^{*}(a) \neq 0$ y $Q^{*}(a) \neq 0$, el límite vale $P^{*}(a)/Q^{*}(a)$ si $m = n$, $0$ si $m > n$ y no es finito si $m < n$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Como $P(a) = 0$ y $Q(a) = 0$, existen polinomios $P_1(t)$ y $Q_1(t)$ con\newline
+   \M{P(t) = (t - a)\,P_1(t),\qquad Q(t) = (t - a)\,Q_1(t)}}{teorema del factor (\VerHerramienta{ALG.RESTO})}
+\F{Como $Q$ no es el polinomio nulo, tiene un número finito de raíces y $Q(t) \neq 0$ para todo $t \neq a$ suficientemente próximo a $a$. Para esos $t$,\newline
+   \M{\dfrac{P(t)}{Q(t)} = \dfrac{(t - a)\,P_1(t)}{(t - a)\,Q_1(t)} = \dfrac{P_1(t)}{Q_1(t)}}}{$t - a \neq 0$: se puede dividir}
+\F{El límite cuando $t \to a$ depende solo de valores $t \neq a$ próximos a $a$, de donde\newline
+   \M{\lim_{t \to a} \dfrac{P(t)}{Q(t)} = \lim_{t \to a} \dfrac{P_1(t)}{Q_1(t)}}}{coinciden en un entorno perforado de $a$: mismo límite}
+\F{Si $Q_1(a) \neq 0$, la función racional $P_1/Q_1$ es continua en $a$, por lo que\newline
+   \M{\lim_{t \to a} \dfrac{P_1(t)}{Q_1(t)} = \dfrac{P_1(a)}{Q_1(a)}.}}{sustitución directa por continuidad}
+\F{Con multiplicidades $m$ y $n$ se cancela la menor potencia común de $(t - a)$ y se aplica lo anterior: queda $P^{*}/Q^{*}$ si $m = n$; sobra el factor $(t - a)^{m - n}$, que tiende a $0$, si $m > n$; si $m < n$, el denominador tiende a $0$ y el numerador a $P^{*}(a) \neq 0$.\FinDemostracion}{misma cancelación, repetida}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Al sustituir $t = a$ en un cociente polinómico aparece $0/0$: el propio valor $a$ indica ya un factor seguro, $(t - a)$, para factorizar o dividir por Ruffini sin tantear.
+\item Para comprobar la factorización o evitarla: al derivar $P(t) = (t - a)\,P_1(t)$ resulta $P_1(a) = P^{\prime}(a)$, y lo mismo con $Q$, de modo que, si $Q^{\prime}(a) \neq 0$, el límite vale $P^{\prime}(a)/Q^{\prime}(a)$. Más en general, si $f$ es derivable en $a$, $\lim_{t \to a} \frac{f(t) - f(a)}{t - a} = f^{\prime}(a)$ y, si $f^{\prime}(a) \neq 0$, su recíproco $\lim_{t \to a} \frac{t - a}{f(t) - f(a)}$ vale $1/f^{\prime}(a)$, también cuando $f$ no es polinómica.
+\item Con una raíz cuadrada, como en $\sqrt{t + k} - c$ con $c > 0$: el producto con el conjugado es $(\sqrt{t + k} - c)(\sqrt{t + k} + c) = t + k - c^2$, que vale $t - a$ con $a = c^2 - k$. El conjugado hace aparecer el factor $(t - a)$, que se cancela como en el Resultado, y el otro factor, $\sqrt{t + k} + c$, tiende a $2c \neq 0$.
+\item Si el enunciado afirma que $\lim_{t \to a} \frac{P(t)}{Q(t)} = L$ es finito y $Q(a) = 0$, entonces necesariamente $P(a) = 0$, pues $P(t) = \frac{P(t)}{Q(t)}\,Q(t) \to L \cdot 0 = 0$. Esa condición da una ecuación para el parámetro desconocido del numerador; el valor $L$, tras cancelar $(t - a)$, da la otra.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si $Q(a) = 0$ pero $P(a) \neq 0$, no hay forma $0/0$ ni factor común que cancelar: el cociente diverge y no existe límite finito (leído al revés, este hecho es el último punto de «Cuándo sirve»). Con funciones trascendentes, como $\frac{\sin x}{x}$ o $\frac{e^x - 1}{x}$ cuando $x \to 0$, la factorización polinómica no se aplica y se acude a los límites notables o a la lectura como derivada del segundo punto. Tampoco cubre los límites con la variable que tiende a infinito, como el inciso (4) de \VerProblema{B2018-3} y el de \VerProblema{B2016-3}: no hay un punto $a$ donde factorizar y se razona con el comportamiento de cada término para valores grandes.
+\end{CuandoNoSirve}
+\end{Herramienta}

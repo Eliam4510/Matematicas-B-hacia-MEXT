@@ -1,0 +1,95 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2025 · Sección 2 (B2025-2)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{La derivada de $\ln(6x)$ es $\frac{1}{x}$, porque la constante $\ln 6$ no se deriva: da la pendiente y el punto de contacto de $l$. Con $a = \frac{7}{2}$, $C_2$ pasa por ese punto, de modo que su abscisa es uno de los cortes de $C_2$ con $l$.}
+\Pista{El otro corte sale de la suma de las raíces de la diferencia $g - l$. El área es $\frac{\lvert k \rvert}{6}(q - p)^3$, con $k$ el coeficiente de $x^2$ de esa diferencia, no el parámetro $a$.}
+\Pista{En (2), escribir la tangente a cada curva en su contacto ($t$ en $C_1$, $s$ en $C_2$) e igualar pendientes y ordenadas en el origen. La ecuación en $t$ se resuelve haciendo coincidir el término con $e$, y la derivada de su función prueba la unicidad.}
+\Respuesta{\Valor{1}{6}\Valor{2}{2}\Valor{3}{$\dfrac{8}{9}$}\Valor{4}{$\sqrt{e}$}\Valor{5}{$\dfrac{5}{2}$}}
+% verif dato: f(x) = log(6*x) + 3
+\begin{Cuenta}
+\F{$f'(x) = \dfrac{1}{x}$; en $x = \frac{1}{6}$ la pendiente es $f'\bigl(\frac{1}{6}\bigr) = 6$ y $f\bigl(\frac{1}{6}\bigr) = \ln 1 + 3 = 3$}{$\ln(6x) = \ln 6 + \ln x$}
+\F{\M{l\colon\ y = 6\left(x - \dfrac{1}{6}\right) + 3 = 6x + 2}}{$y = f'(t)(x - t) + f(t)$}
+\F{\M{g(x) - l(x) = -18x^2 + \dfrac{7}{2} - 6x - 2 = -18x^2 - 6x + \dfrac{3}{2}}}{con $g(x) = -18x^2 + \frac{7}{2}$}
+\F{$g\bigl(\frac{1}{6}\bigr) = -\dfrac{1}{2} + \dfrac{7}{2} = 3 = f\bigl(\frac{1}{6}\bigr)$, luego $q = \dfrac{1}{6}$ es un corte}{$C_2$ pasa por el punto de contacto}
+\F{$p + q = -\dfrac{-6}{-18} = -\dfrac{1}{3}$, de donde $p = -\dfrac{1}{3} - \dfrac{1}{6} = -\dfrac{1}{2}$}{suma de raíces $-B/A$}
+\F{\M{A = \dfrac{\lvert k \rvert}{6}(q - p)^3 = \dfrac{18}{6}\left(\dfrac{2}{3}\right)^3 = \dfrac{8}{9}}}{fórmula de $\frac{1}{6}$ con $k = -18$ y $q - p = \frac{2}{3}$}
+\F{Comprobación: $g(x) - l(x) = -18\bigl(x + \frac{1}{6}\bigr)^2 + 2$ y $\dfrac{2}{3}\cdot\dfrac{2}{3}\cdot 2 = \dfrac{8}{9}$}{segmento parabólico: $\frac{2}{3}$ de base por altura máxima}
+\F{Tangente a $C_1$ en $t$: \M{y = \dfrac{x}{t} + \ln(6t) + 2}}{$f(t) - t f'(t) = \ln(6t) + 3 - 1$}
+\F{Tangente a $C_2$ en $s$, con $g'(s) = -36s$: \M{y = -36s\,x + 18s^2 + a}}{ordenada $g(s) - s g'(s)$}
+\F{$\dfrac{1}{t} = -36s$, de donde $s = -\dfrac{1}{36t}$ y $18s^2 = \dfrac{1}{72t^2}$}{misma pendiente}
+\F{\M{\ln(6t) + 2 - \dfrac{1}{72t^2} = a}}{misma ordenada en el origen}
+\F{Con $a = \dfrac{5}{2} - \dfrac{1}{2e}$: \M{\ln(6t) - \dfrac{1}{72t^2} = \dfrac{1}{2} - \dfrac{1}{2e}}}{$a - 2 = \frac{1}{2} - \frac{1}{2e}$}
+\F{Probar $\dfrac{1}{72t^2} = \dfrac{1}{2e}$, es decir, $t_0 = \dfrac{\sqrt{e}}{6}$; y $\ln(6t_0) = \ln\sqrt{e} = \dfrac{1}{2}$}{la ecuación se cumple}
+\F{$\varphi(t) = \ln(6t) + 2 - \dfrac{1}{72t^2} - a$ cumple $\varphi'(t) = \dfrac{1}{t} + \dfrac{1}{36t^3} > 0$ en $t > 0$}{estrictamente creciente: $t_0$ es la única raíz}
+\F{Pendiente $\dfrac{1}{t_0} = \dfrac{6}{\sqrt{e}}$ y ordenada en el origen $\ln(6t_0) + 2 = \dfrac{5}{2}$: $y = \dfrac{6}{\sqrt{e}}\,x + \dfrac{5}{2}$}{casillas \cnum{4} y \cnum{5}}
+\end{Cuenta}
+\SiSeObtuvo{$\dfrac{14}{81}$ en \cnum{3}}{se usó el parámetro $a = \frac{7}{2}$ como coeficiente de la fórmula de $\frac{1}{6}$: $\frac{7/2}{6}\bigl(\frac{2}{3}\bigr)^3 = \frac{14}{81}$, en lugar de $\lvert k \rvert = 18$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{La tangente a $C_1$ en $t$ tiene pendiente $\frac{1}{t}$: imponer que valga $\frac{1}{2}$ fija el contacto con $C_1$, y la misma pendiente fija el contacto $s$ con $C_2$.}
+\Pista{Igualar las ordenadas en el origen de las dos tangentes y despejar $a$.}
+\Pista{Para la unicidad, plantear la ecuación en $t$ con $a$ ya fijado, para una pendiente cualquiera, y estudiar el signo de su derivada.}
+\Respuesta{$a = \ln 2 - \dfrac{1}{16}$; la tangente común es $y = \dfrac{x}{2} + \ln 2$, y es la única.}
+% verif dato: f(x) = log(x) + 1; g(x) = -x**2 + a
+\begin{Cuenta}
+\F{Tangente a $C_1$ en $t$: $f'(t) = \dfrac{1}{t}$ y \M{y = \dfrac{x}{t} + \ln t}}{ordenada $f(t) - t f'(t) = \ln t + 1 - 1$}
+\F{Tangente a $C_2$ en $s$: $g'(s) = -2s$ y \M{y = -2s\,x + s^2 + a}}{$g(s) - s g'(s) = -s^2 + a + 2s^2$}
+\F{$\dfrac{1}{t} = \dfrac{1}{2}$ da $t = 2$, y $-2s = \dfrac{1}{2}$ da $s = -\dfrac{1}{4}$}{pendiente $\frac{1}{2}$ en las dos}
+\F{$\ln 2 = s^2 + a = \dfrac{1}{16} + a$, de donde $a = \ln 2 - \dfrac{1}{16}$}{ordenadas en el origen iguales}
+\F{Recta: \M{y = \dfrac{x}{2} + \ln 2}}{pendiente $\frac{1}{2}$ y ordenada $\ln 2$}
+\F{Para una pendiente cualquiera, $\dfrac{1}{t} = -2s$ da $s = -\dfrac{1}{2t}$ y $s^2 = \dfrac{1}{4t^2}$; la ecuación en $t$ es\newline
+   \M{\varphi(t) = \ln t - \dfrac{1}{4t^2} - a = 0}}{ordenadas iguales}
+\F{$\varphi'(t) = \dfrac{1}{t} + \dfrac{1}{2t^3} > 0$ en $t > 0$ y $\varphi(2) = \ln 2 - \dfrac{1}{16} - a = 0$}{estrictamente creciente: $t = 2$ es la única raíz}
+\end{Cuenta}
+\SiSeObtuvo{$a = \ln 2 + \dfrac{15}{16}$}{se igualó la ordenada del contacto, $f(2) = \ln 2 + 1$, y no la ordenada en el origen de la tangente, $\ln 2$: $\ln 2 + 1 = \frac{1}{16} + a$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{La tangente a $\sqrt{x}$ en $t$ tiene pendiente $\frac{1}{2\sqrt{t}}$; conviene escribir $w = \sqrt{t}$, con $w > 0$.}
+\Pista{Igualar pendiente y ordenada en el origen con la tangente a $C_2$ en $s$: resulta una ecuación cúbica en $w$ con una raíz racional.}
+\Pista{Factorizar la cúbica y descartar las raíces negativas, pues $w > 0$.}
+\Respuesta{\Valor{1}{2}\Valor{2}{$\dfrac{1}{8}$}\Valor{3}{$\dfrac{1}{16}$}\Valor{4}{$\dfrac{1}{4}$}}
+% verif dato: f(x) = sqrt(x); g(x) = -x**2 - Rational(7, 8)
+\begin{Cuenta}
+\F{Con $w = \sqrt{t} > 0$: $f'(t) = \dfrac{1}{2w}$ y la tangente a $C_1$ es\newline
+   \M{y = \dfrac{x}{2w} + \dfrac{w}{2}}}{ordenada $f(t) - t f'(t) = w - \frac{w}{2}$}
+\F{Tangente a $C_2$ en $s$, con $g'(s) = -2s$: \M{y = -2s\,x + s^2 - \dfrac{7}{8}}}{ordenada $g(s) - s g'(s)$}
+\F{$\dfrac{1}{2w} = -2s$, de donde $s = -\dfrac{1}{4w}$ y $s^2 = \dfrac{1}{16w^2}$}{misma pendiente}
+\F{\M{\dfrac{w}{2} = \dfrac{1}{16w^2} - \dfrac{7}{8} \iff 8w^3 + 14w^2 - 1 = 0}}{misma ordenada en el origen; se multiplica por $16w^2$}
+\F{$8w^3 + 14w^2 - 1 = (4w - 1)(2w^2 + 4w + 1)$}{raíz racional $w = \frac{1}{4}$}
+\F{$2w^2 + 4w + 1 = 0$ da $w = -1 \pm \dfrac{\sqrt{2}}{2}$, ambos negativos}{se descartan: $w > 0$}
+\F{Luego $w = \dfrac{1}{4}$, $t = w^2 = \dfrac{1}{16}$ y el contacto con $C_1$ es $\left(\dfrac{1}{16}, \dfrac{1}{4}\right)$}{$f(t) = w$}
+\F{Pendiente $\dfrac{1}{2w} = 2$ y ordenada en el origen $\dfrac{w}{2} = \dfrac{1}{8}$: $y = 2x + \dfrac{1}{8}$}{casillas \cnum{1} y \cnum{2}}
+\F{Comprobación en $C_2$: $s = -\dfrac{1}{4w} = -1$, pendiente $-2s = 2$ y ordenada $s^2 - \dfrac{7}{8} = \dfrac{1}{8}$}{coinciden con las de $C_1$}
+\end{Cuenta}
+\SiSeObtuvo{$\dfrac{1}{4}$ en \cnum{3}}{es $w = \sqrt{t}$, no la abscisa del contacto: $t = w^2 = \frac{1}{16}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Una recta no vertical es tangente a la parábola si y solo si la ecuación de sus puntos comunes tiene una raíz doble, es decir, si su discriminante es nulo, según \VerHerramienta{CUA.DISC}.}
+\Pista{Con $n = -\frac{m^2}{4}$, la recta es tangente a $\Gamma$ si y solo si la distancia de su centro a la recta es igual al radio (\VerHerramienta{GEO.TANG}). La ecuación resultante es cuadrática en $m^2$.}
+\Pista{Para (3), repetir la ecuación con el radio $1$ y comprobar si algún valor $m^2 \ge 0$ la cumple.}
+\Respuesta{(2) $y = 2x - 1$, $y = -2x - 1$, $y = 2\sqrt{11}\,x - 11$ e $y = -2\sqrt{11}\,x - 11$. (3) Ninguna.}
+\begin{Cuenta}
+\F{(1) Una recta vertical corta a $\mathrm{P}$ en un solo punto y no es tangente. Para $y = mx + n$: \M{x^2 = mx + n \iff x^2 - mx - n = 0}}{abscisas de los puntos comunes}
+\F{Es tangente si y solo si hay una raíz doble: \M{\Delta = m^2 + 4n = 0 \iff n = -\dfrac{m^2}{4}}}{discriminante nulo (\VerHerramienta{CUA.DISC})}
+\F{Entonces \M{x^2 - mx + \dfrac{m^2}{4} = \left(x - \dfrac{m}{2}\right)^2}, y el contacto está en $x = \dfrac{m}{2}$}{raíz doble}
+\F{(2) Las tangentes a $\mathrm{P}$ son \M{mx - y - \dfrac{m^2}{4} = 0}}{por (1); las verticales no son tangentes a $\mathrm{P}$}
+\F{Distancia del centro $(0, 4)$ de $\Gamma$ a la recta: \M{\dfrac{\left\lvert -4 - \frac{m^2}{4}\right\rvert}{\sqrt{m^2 + 1}} = \dfrac{4 + \frac{m^2}{4}}{\sqrt{m^2 + 1}}}}{$\frac{\lvert Ax_0 + By_0 + C\rvert}{\sqrt{A^2 + B^2}}$ (\VerHerramienta{GEO.TANG})}
+\F{Es tangente a $\Gamma$ si esa distancia es el radio: \M{\dfrac{4 + \frac{m^2}{4}}{\sqrt{m^2 + 1}} = \sqrt{5}}}{distancia del centro a la recta $= r$}
+\F{Con $w = m^2 \ge 0$: \M{\left(4 + \dfrac{w}{4}\right)^2 = 5(w + 1)}}{los dos miembros son positivos: elevar al cuadrado es una equivalencia}
+\F{\M{w^2 - 48w + 176 = 0}}{$16 + 2w + \frac{w^2}{16} = 5w + 5$, por $16$}
+\F{\M{w^2 - 48w + 176 = (w - 4)(w - 44) = 0}, de donde $w = 4$ o $w = 44$}{$4 + 44 = 48$ y $4 \cdot 44 = 176$}
+\F{$m^2 = 4$ da $m = \pm 2$ y $n = -1$; $m^2 = 44$ da $m = \pm 2\sqrt{11}$ y $n = -11$}{$n = -\frac{m^2}{4}$}
+\F{Las cuatro rectas son\newline
+   \M{y = 2x - 1,\quad y = -2x - 1}\newline
+   \M{y = 2\sqrt{11}\,x - 11,\quad y = -2\sqrt{11}\,x - 11}}{simétricas dos a dos respecto del eje $y$}
+\F{Comprobación con $y = 2x - 1$: toca a $\mathrm{P}$ en $(1, 1)$, y el pie de la perpendicular desde $(0, 4)$ es $(2, 3)$, que está en $\Gamma$: $2^2 + (3 - 4)^2 = 5$}{distancia $\frac{5}{\sqrt{5}} = \sqrt{5}$}
+\F{(3) Con radio $1$: \M{\left(4 + \dfrac{w}{4}\right)^2 = w + 1 \iff w^2 + 16w + 240 = 0}}{$16 + 2w + \frac{w^2}{16} = w + 1$, por $16$}
+\F{Para $w \ge 0$ es \M{w^2 + 16w + 240 \ge 240 > 0}: ningún $m$ real cumple la condición, y no hay rectas tangentes comunes}{suma de términos no negativos y $240$}
+\F{Comprobación: los puntos de la circunferencia cumplen $y > x^2$, pues $y^2 - 7y + 15 > 0$ (discriminante $49 - 60 < 0$), y las tangentes a $\mathrm{P}$ cumplen $y \le x^2$}{la circunferencia queda dentro de la parábola y no toca ninguna tangente}
+\end{Cuenta}
+\SiSeObtuvo{$m = \pm 2$ únicamente en (2)}{se descartó la raíz $w = 44$ por no ser un cuadrado perfecto. También $m = \pm 2\sqrt{11}$ cumple la ecuación, y la distancia $\frac{4 + 11}{\sqrt{45}} = \sqrt{5}$ lo confirma: la ecuación en $w$ tiene dos raíces positivas y da cuatro rectas.}
+\end{SolucionPractica}

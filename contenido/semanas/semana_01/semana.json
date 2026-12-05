@@ -1,0 +1,15 @@
+{
+  "semana": 1,
+  "titulo": "Álgebra y cuadráticas sin calcular",
+  "lema": "Reconocer qué resultado ahorra la cuenta es la mitad del problema.",
+  "presentacion": "La semana reúne el álgebra y las cuadráticas con que se abre la Sección 1: valor absoluto y radicales, racionalización y expresiones simétricas, desigualdad entre medias, monotonía y lógica, forma canónica, discriminante, relaciones entre raíces y coeficientes, desigualdades cuadráticas y composición de funciones. Son en su mayoría problemas cortos de la Sección 1 —con un problema largo de cierre el día 6— en que MEXT evalúa si se elige el resultado adecuado antes de calcular, y por eso cada sub-tema abre con su herramienta. El día 7 las mezcla, de modo que elegir entre ellas pasa a ser parte del ejercicio.",
+  "dias": {
+    "1": "Valor absoluto y radicales",
+    "2": "Conjugados, expresiones simétricas y medias",
+    "3": "Monotonía y condiciones necesarias o suficientes",
+    "4": "Vértice, discriminante, raíces y desigualdades",
+    "5": "Composición de funciones y discriminante",
+    "6": "Discriminante y número de soluciones"
+  },
+  "estado": "terminado"
+}

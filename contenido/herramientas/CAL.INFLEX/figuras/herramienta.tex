@@ -1,0 +1,42 @@
+% Figura genérica de la Herramienta CAL.INFLEX: sin números.
+% Curva original: f(x) = 1/2 (x - 2)^3 - 3/2 (x - 2) + 12/5, inflexión en (2, 2.4).
+% Curva trasladada impar: g(x) = 1/2 x^3 - 3/2 x, centrada en (0, 0).
+% Ventana x en [-2.2, 3.8], y en [-1.7, 3.9]. Escala: x = 4.9 mm, y = 5.2 mm
+% (ancho del eje 6.0 * 4.9 = 29.4 mm; con rótulos cabe holgado en 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont,
+  declare function={
+    f(\x)=0.5*(\x-2)^3 - 1.5*(\x-2) + 2.4;
+    g(\x)=0.5*\x^3 - 1.5*\x;
+  }]
+\begin{axis}[
+  x=4.9mm, y=5.2mm,
+  xmin=-2.2, xmax=3.8, ymin=-1.7, ymax=3.9,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% guía vertical desde el punto de inflexión al eje x
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:2,2.4) -- (axis cs:2,0);
+% flecha de traslación del punto de inflexión al origen (referencia discontinua)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt,
+  -{Stealth[length=1.7mm, width=1.2mm]}, shorten <=1.1mm, shorten >=1.1mm]
+  (axis cs:2,2.4) -- (axis cs:0,0);
+% curva original y = f(x) (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=0.15:3.55, samples=100, smooth] {f(x)};
+% curva trasladada Y = aX^3 + pX (elemento buscado: azul, continua)
+\addplot[line width=.9pt, color=azul, domain=-2.0:2.0, samples=100, smooth] {g(x)};
+% puntos: centro original (hueco) y origen (azul relleno)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:2,2.4) circle[radius=.6mm];
+\fill[color=azul] (axis cs:0,0) circle[radius=.65mm];
+% rótulos
+\node[anchor=north, inner sep=1.2pt, yshift=-.6mm] at (axis cs:2,0) {$\alpha$};
+\node[anchor=south west, inner sep=1.2pt] at (axis cs:2.05,2.48) {$(\alpha, f(\alpha))$};
+\node[anchor=south, inner sep=1.2pt] at (axis cs:1.55,3.55) {$y = f(x)$};
+\node[anchor=north, inner sep=1.2pt, text=azul] at (axis cs:0.65,-1.82) {$Y = aX^3 + pX$};
+\end{axis}
+\end{tikzpicture}%

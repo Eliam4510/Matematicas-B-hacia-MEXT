@@ -1,0 +1,74 @@
+% =====================================================================
+%  Cara B · MEXT 2018 · Sección 1 · Pregunta 3 (B2018-1-3)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Modelo: contenido/oficiales/B2019-1-3/.
+% =====================================================================
+\begin{Estrategia}
+«Divisible por $(x - 1)^2$» significa que $x = 1$ es una raíz doble del polinomio $P$: no basta $P(1) = 0$, hace falta además que se anule la derivada, $P^{\prime}(1) = 0$ (\VerHerramienta{ALG.RESTO}). MEXT evalúa esa traducción: con dos incógnitas, $a$ y $b$, que aparecen en primer grado, y dos condiciones, el sistema es lineal y se resuelve restando. La misma pareja llega también como «raíz doble en $c$» o «tangente al eje $x$ en $x = c$». Imponemos las dos condiciones y comprobamos el resultado con la regla de Ruffini.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif dato: P(x) = x**4 + a*x**3 + a*x**2 + b*x - 6
+% verif: a = -3; b = 11
+\begin{Cuenta}
+\F{Sea $P(x) = x^4 + ax^3 + ax^2 + bx - 6$. $(x - 1)^2$ divide a $P$ si y solo si $P(1) = 0$ y $P'(1) = 0$}{raíz doble en $1$}
+\F{\Ini{P(1)}{= 1 + a + a + b - 6}}{sustituir $x$ por $1$}
+\F{\Sig{= 2a + b - 5 = 0}}{primera condición: $2a + b = 5$}
+\F{$P'(x) = 4x^3 + 3ax^2 + 2ax + b$}{derivada término a término}
+\F{\Ini{P'(1)}{= 4 + 3a + 2a + b}}{sustituir $x$ por $1$}
+\F{\Sig{= 5a + b + 4 = 0}}{segunda condición: $5a + b = -4$}
+\F{Restando la primera ecuación de la segunda: $3a = -9$, de donde $a = -3$; y $b = 5 - 2a = 5 + 6 = 11$}{$b$ se elimina; $b$, de $2a + b = 5$}
+\F{Comprobación con la regla de Ruffini, dos veces entre $x - 1$: $1, -3, -3, 11, -6$ da $1, -2, -5, 6$ y luego $1, -1, -6$, con restos $0$ y $0$; $P(x) = (x - 1)^2(x^2 - x - 6)$}{dos restos nulos: $(x - 1)^2$ divide a $P$}
+\F{$x^2 - x - 6 = (x - 3)(x + 2)$, de modo que $P(x) = (x - 1)^2(x - 3)(x + 2)$}{las demás raíces son $3$ y $-2$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$-3$}\Valor{2}{11}}
+
+\begin{Discusion}
+\Apartado{Generalización}Con un término independiente $k$ cualquiera en lugar de $-6$, las mismas dos condiciones dan la solución en función de $k$:
+% verif dato: P(x) = x**4 + a*x**3 + a*x**2 + b*x + k
+% verif: a = (k - 3)/3; b = 1 - 5*k/3
+\begin{Cuenta}
+\F{$P(1) = 2a + b + 1 + k = 0$, de donde $2a + b = -1 - k$; y $P'(1) = 5a + b + 4 = 0$, de donde $5a + b = -4$}{sustituir $x$ por $1$; $k$ no interviene en $P'$}
+\F{Restando: $3a = -4 + 1 + k = k - 3$, de donde $a = (k - 3)/3$; y $b = -1 - k - 2a = 1 - 5k/3$}{$b$ se elimina; $b$, de la primera ecuación}
+\F{Con $k = -6$: $a = -3$ y $b = 11$}{la respuesta del problema}
+\end{Cuenta}
+El par $(a, b)$ es único: el determinante del sistema, $2 \cdot 1 - 1 \cdot 5 = -3$, no es nulo.
+
+\Apartado{La matemática detrás}Si $P = (x - 1)^2 S$, entonces $P^{\prime} = (x - 1)\bigl(2S + (x - 1)S^{\prime}\bigr)$: una raíz doble de $P$ es raíz de $P$ y de $P^{\prime}$, y el recíproco también vale (\VerHerramienta{ALG.RESTO}). Por eso las raíces múltiples (dobles o de orden mayor) son las raíces comunes de $P$ y $P^{\prime}$, y su existencia equivale a que el discriminante sea nulo: $x^3 + px + q$ tiene una raíz múltiple si y solo si $4p^3 + 27q^2 = 0$, y esa raíz es doble salvo si $p = q = 0$, en que $0$ es raíz triple. Una raíz triple en $1$ exigiría además $P^{\prime\prime}(1) = 12 + 8a = 0$. Aquí las dos primeras condiciones ya fijan $a = -3$ y $P^{\prime\prime}(1) = -12 \neq 0$: la raíz es exactamente doble. Tres condiciones para dos parámetros solo son compatibles con un término independiente especial: en la Generalización, $a = (k - 3)/3 = -3/2$ obliga a $k = -3/2$, y entonces $P = (x - 1)^3(x + 3/2)$. La misma pareja reaparece como tangencia al eje en \VerProblema{B2015-3}; con el discriminante se decide en una cuadrática (\VerProblema{B2006-1-2}), y la raíz doble de $f$ anula a $f^{\prime}$ en \VerProblema{B2023-2}.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · cualquier polinomio con parámetros}
+\begin{Cuenta}
+\F{\M{P(1) = 2a + b - 5 = 0,\quad P'(1) = 5a + b + 4 = 0}}{raíz doble: $P$ y $P'$ se anulan}
+\F{\M{a = -3,\quad b = 11}}{restar las ecuaciones}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · identificar coeficientes, da también las otras raíces}
+% verif dato: P(x) = x**4 + a*x**3 + a*x**2 + b*x - 6
+% verif: p = -1; q = -6; a = -3; b = 11
+\begin{Cuenta}
+\F{\Ini{(x - 1)^2(x^2 + px + q)}{= (x^2 - 2x + 1)(x^2 + px + q)}}{$(x - 1)^2 = x^2 - 2x + 1$}
+\F{Coeficientes del producto: de $x^3$, $p - 2$; de $x^2$, $q - 2p + 1$; de $x$, $p - 2q$; término independiente, $q$}{desarrollar y agrupar potencias iguales}
+\F{Término independiente: $q = -6$}{comparar con $P$}
+\F{Coeficientes de $x^3$ y $x^2$: $p - 2 = a$ y $q - 2p + 1 = a$; entonces $p - 2 = -5 - 2p$, de donde $p = -1$ y $a = -3$}{$q - 2p + 1 = -5 - 2p$}
+\F{$b = p - 2q = -1 + 12 = 11$}{coeficiente de $x$}
+\end{Cuenta}
+El general desarrolla un producto, pero vale con cualquier divisor y da el cociente $x^2 - x - 6$, como Ruffini; con la raíz doble conocida, el directo es más corto.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Derivar sin contar los dos términos con $a$: $P^{\prime}(x) = 4x^3 + 3ax^2 + b$, de donde $P^{\prime}(1) = 4 + 3a + b = 0$. Con $2a + b = 5$ resulta $a = -9$ y $b = 23$.}
+\DondeError{El parámetro $a$ multiplica a $x^3$ y a $x^2$, y ambos términos se derivan: $P^{\prime}(1) = 4 + 3a + 2a + b$. Con $a = -9$ y $b = 23$ vale $-18 \neq 0$.}
+\Comprobacion{Dividir dos veces entre $x - 1$ con Ruffini: los dos restos deben ser $0$. Con $a = -9$ y $b = 23$, $1, -9, -9, 23, -6$ da $1, -8, -17, 6$ (resto $0$) y $1, -7, -24$ (resto $-18$).}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla $(x - c)^2$ divide a $P$ si y solo si $P(c) = P^{\prime}(c) = 0$: dos condiciones, dos parámetros.
+\Regla Con parámetros en primer grado, las dos condiciones dan un sistema lineal: se restan.
+\Regla Comprobación independiente: dos divisiones de Ruffini entre $x - c$, con restos nulos.
+\end{LoQueTeLlevas}

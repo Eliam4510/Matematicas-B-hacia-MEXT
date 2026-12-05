@@ -1,0 +1,116 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2012 · Sección 1 · Pregunta 2 (B2012-1-2)
+%  Van al final de la semana. El rótulo de cada entrada («55 a · Práctica
+%  gemela (p. N)») lo pone la clase. Cada práctica: pistas graduadas,
+%  Respuesta, Solución completa (Cuenta) y, si conviene, «Si se obtuvo…».
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Con la sustitución $t = 2^x$, o multiplicando numerador y denominador por $2^x$, el cociente queda escrito con una sola potencia.}
+\Pista{Multiplicar numerador y denominador por $2^x$ y llamar $u = 4^x$: queda una ecuación de primer grado en $u$.}
+\Pista{El valor de $u$ es una potencia de 2: igualar exponentes y despejar $x$, que no es $u$.}
+\Respuesta{\Valor{1}{$\frac{3}{2}$}}
+% verif: x = 3/2; u = 8
+\begin{Cuenta}
+\F{\M{\dfrac{2^x - 2^{-x}}{2^x + 2^{-x}} = \dfrac{4^x - 1}{4^x + 1}}}{multiplicar numerador y denominador por $2^x$}
+\F{Con $u = 4^x$:\newline
+   \M{\dfrac{u - 1}{u + 1} = \dfrac{7}{9}}}{ecuación en $u$}
+\F{\M{9\,(u - 1) = 7\,(u + 1)}}{producto cruzado; $u + 1 > 0$}
+\F{\M{2u = 16, \quad u = 8}}{pasar los términos en $u$ a la izquierda}
+\F{\M{4^x = 8 \iff 2^{2x} = 2^3}}{$4 = 2^2$ y $8 = 2^3$}
+\F{$2x = 3$, de donde $x = \dfrac{3}{2}$}{exponentes iguales}
+\F{\Ini[Comprobación:]{\dfrac{2^{3/2} - 2^{-3/2}}{2^{3/2} + 2^{-3/2}}}{= \dfrac{2\sqrt{2} - \sqrt{2}/4}{2\sqrt{2} + \sqrt{2}/4}}}{$2^{3/2} = 2\sqrt{2}$ y $2^{-3/2} = \sqrt{2}/4$}
+\F{\Sig{= \dfrac{7\sqrt{2}/4}{9\sqrt{2}/4} = \dfrac{7}{9}}}{}
+\end{Cuenta}
+\SiSeObtuvo{$x = 8$}{se dio el valor de $u = 4^x$ en lugar del de $x$. La comprobación lo detecta: $4^8 = 65536 \neq 8$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Multiplicar numerador y denominador por $2^x$ y escribir $u = 4^x$; la condición que limita a $k$ viene de que $4^x > 0$.}
+\Pista{Despejar $u$ en función de $k$ de una ecuación de primer grado y exigir $u > 0$.}
+\Pista{Con $k = 2$, se despeja $4^x$ y se toma logaritmo en base 2; el resultado no es un número entero.}
+\Respuesta{Hay solución si y solo si $-1 < k < 3$, y entonces $x = \frac{1}{2}\log_2\frac{k + 1}{3 - k}$. Para $k = 2$, $x = \frac{1}{2}\log_2 3$.}
+\begin{Cuenta}
+\F{\M{\dfrac{3 \cdot 2^x - 2^{-x}}{2^x + 2^{-x}} = \dfrac{3u - 1}{u + 1} = k}}{multiplicar numerador y denominador por $2^x$; $u = 4^x > 0$}
+\F{\M{u\,(3 - k) = k + 1}}{de $3u - 1 = k\,(u + 1)$}
+\F{Si $k = 3$ no hay solución: el primer miembro se anula y el segundo vale 4}{$u \cdot 0 = 0 \neq 4$}
+\F{Si $k \neq 3$: \M{u = \dfrac{k + 1}{3 - k}}}{dividir entre $3 - k$}
+\F{$u > 0$ si y solo si $-1 < k < 3$}{cociente positivo: numerador y denominador del mismo signo}
+\F{\M{x = \dfrac{1}{2}\log_2 \dfrac{k + 1}{3 - k}}}{$4^x = u \iff x = \tfrac{1}{2}\log_2 u$}
+% verif dato: k = 2
+% verif: u = 3; x = log(3, 2)/2
+\F{Con $k = 2$: \M{u = \dfrac{2 + 1}{3 - 2} = 3}}{$-1 < 2 < 3$: hay solución}
+\F{\M{4^x = 3 \iff 2^{2x} = 3, \quad x = \dfrac{1}{2}\log_2 3}}{definición de logaritmo}
+\F{\Ini[Comprobación:]{\dfrac{3 \cdot 2^{x} - 2^{-x}}{2^{x} + 2^{-x}}}{= \dfrac{3\sqrt{3} - 1/\sqrt{3}}{\sqrt{3} + 1/\sqrt{3}} = \dfrac{8/\sqrt{3}}{4/\sqrt{3}} = 2}}{$2^x = \sqrt{4^x} = \sqrt{3}$ y $2^{-x} = 1/\sqrt{3}$}
+\end{Cuenta}
+% verif: limpiar
+\SiSeObtuvo{$-1 < k < 1$ (y sin solución para $k = 2$)}{se aplicó sin adaptar la cota del oficial; el coeficiente $3$ en $3 \cdot 2^x$ desplaza el límite superior de $1$ a $3$, por lo que el recorrido es $(-1, 3)$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Es la misma idea con base $e$: multiplicar numerador y denominador por $e^x$ y llamar $u = e^{2x}$.}
+\Pista{Despejar $u$ de $\frac{u - 1}{u + 1} = \frac{3}{5}$ y tomar logaritmo natural para hallar $x$.}
+\Pista{Para $f(2x)$, el mismo cociente se escribe con $u^2 = e^{4x}$ en lugar de $u$.}
+\Respuesta{(1) $x = \ln 2$. (2) $f(2x) = \frac{15}{17}$.}
+% verif dato: f(x) = (exp(x) - exp(-x))/(exp(x) + exp(-x))
+% verif: u = 4; x = log(2)
+\begin{Cuenta}
+\F{\Ini[(1)]{f(x)}{= \dfrac{e^x - e^{-x}}{e^x + e^{-x}} = \dfrac{u - 1}{u + 1}}}{multiplicar numerador y denominador por $e^x$; $u = e^{2x} > 0$}
+\F{\M{\dfrac{u - 1}{u + 1} = \dfrac{3}{5}}}{la condición del enunciado}
+\F{\M{5\,(u - 1) = 3\,(u + 1)}}{producto cruzado}
+\F{\M{2u = 8, \quad u = 4}}{agrupar los términos en $u$}
+\F{\M{e^{2x} = 4 \iff 2x = \ln 4 = 2\ln 2}}{logaritmo natural}
+\F{\M{x = \ln 2}}{}
+\F{\Ini[Comprobación:]{f(\ln 2)}{= \dfrac{2 - 1/2}{2 + 1/2} = \dfrac{3/2}{5/2} = \dfrac{3}{5}}}{$e^{\ln 2} = 2$ y $e^{-\ln 2} = 1/2$}
+\F{\Ini[(2)]{f(2x)}{= \dfrac{e^{2x} - e^{-2x}}{e^{2x} + e^{-2x}} = \dfrac{u^2 - 1}{u^2 + 1}}}{multiplicar numerador y denominador por $e^{2x}$; $e^{4x} = u^2$}
+\F{\Sig{= \dfrac{16 - 1}{16 + 1} = \dfrac{15}{17}}}{$u = 4$}
+\F{Con $f(x) = \dfrac{u - 1}{u + 1}$:\newline
+   \M{\dfrac{2f(x)}{1 + f(x)^2} = \dfrac{2(u - 1)(u + 1)}{(u + 1)^2 + (u - 1)^2} = \dfrac{u^2 - 1}{u^2 + 1}}}{denominador: $2(u^2 + 1)$}
+\F{\Ini[Comprobación:]{f(2x)}{= \dfrac{2f(x)}{1 + f(x)^2} = \dfrac{6/5}{34/25} = \dfrac{15}{17}}}{renglón anterior, con $f(x) = 3/5$}
+\end{Cuenta}
+Duplicar $x$ no duplica el valor de $f$.
+\SiSeObtuvo{$f(2x) = \frac{6}{5}$}{se supuso $f(2x) = 2f(x)$. Ese valor es imposible: el cociente es siempre menor que 1 en valor absoluto.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Escribir $4^x + 4^{-x}$ con $t = 2^x + 2^{-x}$, elevando $t$ al cuadrado (\VerHerramienta{ALG.SIM}): $h$ queda como un polinomio de segundo grado en $t$.}
+\Pista{Por la desigualdad entre las medias (\VerHerramienta{ALG.AMGM}), $t \ge 2$: el mínimo del polinomio se busca solo para $t \ge 2$.}
+\Pista{Comparar el vértice de la parábola con $t = 2$: si queda dentro, ahí está el mínimo; si queda fuera, el mínimo está en $t = 2$. Después se deshace el cambio.}
+\Respuesta{(1) Mínimo $-4$, en un solo valor, $x = 0$. (2) Mínimo $-\frac{33}{4}$, en dos valores, $x = 1$ y $x = -1$.}
+\begin{Cuenta}
+\F{Sea $t = 2^x + 2^{-x}$. Entonces $t^2 = 4^x + 2 + 4^{-x}$, de donde $4^x + 4^{-x} = t^2 - 2$}{cuadrado de una suma; $2^x \cdot 2^{-x} = 1$}
+\F{\M{h = t^2 - 2 - mt}}{sustituir}
+\F{\M{t = 2^x + 2^{-x} \ge 2\sqrt{2^x \cdot 2^{-x}} = 2}}{media aritmética mayor o igual que la geométrica; $2^x > 0$}
+\F{La igualdad $t = 2$ se da si y solo si $2^x = 2^{-x}$, es decir, $x = 0$}{caso de igualdad de la desigualdad entre las medias}
+\F{(1) $m = 3$: \M{t^2 - 3t - 2 = \left(t - \dfrac{3}{2}\right)^2 - \dfrac{17}{4}}}{completar el cuadrado}
+\F{El vértice $t = 3/2$ no cumple $t \ge 2$: para $t \ge 2$ la parábola crece}{está a la derecha del vértice}
+\F{Mínimo en $t = 2$: $4 - 6 - 2 = -4$, y $t = 2$ solo con $x = 0$}{un solo valor de $x$}
+\F{Comprobación: $h(0) = 1 + 1 - 3(1 + 1) = -4$}{$4^0 = 2^0 = 1$}
+\F{(2) $m = 5$: \M{t^2 - 5t - 2 = \left(t - \dfrac{5}{2}\right)^2 - \dfrac{33}{4}}}{completar el cuadrado}
+\F{El vértice $t = 5/2$ cumple $t \ge 2$; su valor, $-\dfrac{33}{4}$, es el mínimo si algún $x$ da $t = 5/2$}{menor valor de la parábola}
+\F{$2^x + 2^{-x} = \dfrac{5}{2}$ con $u = 2^x$: $2u^2 - 5u + 2 = 0$, de donde $u = 2$ o $u = \dfrac{1}{2}$}{multiplicar por $2u$; $D = 25 - 16 = 9$ y $(5 \pm 3)/4$}
+\F{$x = 1$ o $x = -1$: dos valores}{$2^1 = 2$ y $2^{-1} = \frac{1}{2}$}
+\F{Comprobación: $h(1) = 4 + \dfrac{1}{4} - 5\left(2 + \dfrac{1}{2}\right) = -\dfrac{33}{4}$}{$h(-1) = h(1)$: $h$ es par}
+\end{Cuenta}
+Con $m = 3$ el vértice queda fuera de $t \ge 2$ y el mínimo está en el borde; con $m = 5$ queda dentro.
+\SiSeObtuvo{(1) $-\frac{17}{4}$}{se tomó el vértice $t = \frac{3}{2}$ sin comprobar $t \ge 2$. La suma $2^x + 2^{-x}$ nunca es menor que 2, así que ese valor no se alcanza: con $x$ real, $h \ge -4$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Multiplicar numerador y denominador por $a$ después de sustituir $x = 1$: queda una ecuación en $a^2$.}
+\Pista{Para (2), llamar $r$ al valor de $f(1)$ y despejar $a^2$ en función de $r$; imponer $a^2 > 0$ y $a \neq 1$.}
+\Pista{Pensar cuántas bases $a > 0$ tienen un mismo valor de $a^2$.}
+\Respuesta{(1) $a = 3$. (2) $f(1)$ toma exactamente los valores de $(-1, 0) \cup (0, 1)$, y cada uno lo da una sola base.}
+\begin{Cuenta}
+\F{\M{f(1) = \dfrac{a - a^{-1}}{a + a^{-1}} = \dfrac{a^2 - 1}{a^2 + 1}}}{multiplicar numerador y denominador por $a$}
+\F{(1) \M{\dfrac{a^2 - 1}{a^2 + 1} = \dfrac{4}{5} \iff 5(a^2 - 1) = 4(a^2 + 1)}}{producto cruzado; $a^2 + 1 > 0$}
+\F{$a^2 = 9$, de donde $a = 3$}{$a > 0$: se descarta $-3$}
+\F{Comprobación: $f(1) = \dfrac{3 - 1/3}{3 + 1/3} = \dfrac{8/3}{10/3} = \dfrac{4}{5}$}{}
+\F{(2) Con $r = f(1)$ y $s = a^2$: \M{r = \dfrac{s - 1}{s + 1}}}{$s > 0$ y $s \neq 1$, porque $a > 0$ y $a \neq 1$}
+\F{\M{r(s + 1) = s - 1 \iff s = \dfrac{1 + r}{1 - r}}}{despejar $s$; $r \neq 1$, pues $\frac{s - 1}{s + 1} < 1$}
+\F{$s > 0 \iff -1 < r < 1$}{$1 + r$ y $1 - r$ con el mismo signo}
+\F{$s \neq 1 \iff r \neq 0$}{$1 + r = 1 - r$ solo si $r = 0$}
+\F{Cada $r \in (-1, 0) \cup (0, 1)$ da un único $s > 0$ y un único $a = \sqrt{s} > 0$}{$a$ y $s = a^2$ se determinan mutuamente si $a > 0$}
+\F{Si $r > 0$, $s > 1$ y $a > 1$; si $r < 0$, $a < 1$. Ejemplo: $r = -\dfrac{4}{5}$ da $s = \dfrac{1/5}{9/5} = \dfrac{1}{9}$ y $a = \dfrac{1}{3}$}{$a \to 1/a$ cambia el signo de $f(1)$}
+\end{Cuenta}
+\SiSeObtuvo{(1) $a = \pm 3$}{se dejó $a^2 = 9$ sin aplicar $a > 0$. La base de $a^x$ es positiva: $(-3)^x$ no está definida para todo $x$ real.}
+\end{SolucionPractica}

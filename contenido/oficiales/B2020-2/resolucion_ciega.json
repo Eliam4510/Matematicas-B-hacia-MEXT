@@ -1,0 +1,9 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "\\frac{67}{72}",
+  "\\frac{4}{5}",
+  "12"
+ ],
+ "notas": "Enumeracion de 216 casos con sympy/python. Triangulo de lados raiz(x): (sqrt x+sqrt y)^2>z con z maximo (201 casos). Recto: suma de dos = tercero (45 ordenados, 36 distintos). 60 grados: p=q+r-sqrt(qr); casos (1,3,4) y permutaciones; bc/a maximo 12 con a=1."
+}

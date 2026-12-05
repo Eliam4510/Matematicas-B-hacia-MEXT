@@ -1,0 +1,110 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2006 · Sección 2 (B2006-2)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Con el radio $R$, el triángulo de vértice $\mathrm{O}$ y ángulo central $\theta$ tiene área $\frac{1}{2}R^2\sin\theta$: la razón de áreas es la razón de los senos de los tres ángulos centrales, que suman $\pi$.}
+\Pista{Dos senos iguales dan ángulos iguales o suplementarios; descartar el segundo caso con $\alpha > 0$ y deducir la relación entre $\alpha$ y $\beta$.}
+\Pista{Igualar $\sin\alpha = \sin 2\beta = 2\sin\beta\cos\beta$ con la razón dada para hallar $\cos\beta$; el área lleva el factor $\frac{1}{2}R^2$.}
+\Respuesta{\Valor{1}{$1 : 3$}\Valor{2}{$\frac{7\sqrt{35}}{9}$}}
+% verif dato: R = 2
+\begin{Cuenta}
+\F{Con $R = 2$, $\frac{1}{2}R^2 = 2$ y\newline
+   \M{S_{\mathrm{OAB}} = 2\sin\alpha,\quad S_{\mathrm{OBC}} = 2\sin\beta,\quad S_{\mathrm{OCD}} = 2\sin\gamma}}{$\frac{1}{2}R^2\sin\theta$; $\alpha + \beta + \gamma = \pi$}
+\F{\M{\sin\alpha : \sin\beta : \sin\gamma = 1 : 3 : 3}, de donde $\sin\alpha : \sin\beta = 1 : 3$}{se cancela el factor $2$}
+\F{$\sin\beta = \sin\gamma$ y $\beta + \gamma = \pi$ daría $\alpha = 0$; luego\newline
+   \M{\gamma = \beta,\qquad \alpha = \pi - 2\beta}}{descarte del caso suplementario}
+\F{Con $\sin\alpha = \dfrac{1}{3}\sin\beta$: \M{2\sin\beta\cos\beta = \dfrac{1}{3}\sin\beta \implies \cos\beta = \dfrac{1}{6}}}{$\sin\alpha = \sin 2\beta$; $\sin\beta > 0$}
+\F{\Ini{\sin\beta}{= \sqrt{1 - \dfrac{1}{36}} = \dfrac{\sqrt{35}}{6}}}{$\sin\beta > 0$}
+\F{\Ini{\sin\alpha}{= \dfrac{1}{3}\sin\beta = \dfrac{1}{3} \cdot \dfrac{\sqrt{35}}{6} = \dfrac{\sqrt{35}}{18}}}{razón $1 : 3$}
+\F{\Ini{S}{= \dfrac{1}{2}R^2(\sin\alpha + \sin\beta + \sin\gamma)}}{los tres triángulos forman $\mathrm{ABCD}$}
+\F{\Sig{= 2\left(\dfrac{\sqrt{35}}{18} + \dfrac{\sqrt{35}}{6} + \dfrac{\sqrt{35}}{6}\right) = 2 \cdot \dfrac{7\sqrt{35}}{18} = \dfrac{7\sqrt{35}}{9}}}{$\dfrac{1}{18} + \dfrac{1}{6} + \dfrac{1}{6} = \dfrac{7}{18}$}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{7\sqrt{35}}{36}$}{se omitió el factor $R^2 = 4$ del área $\frac{1}{2}R^2\sin\theta$: es el área para radio $1$ con la misma razón.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Ahora son iguales las áreas de los triángulos de los extremos, $\mathrm{OAB}$ y $\mathrm{OCD}$: determinar qué ángulos centrales coinciden y cómo se expresa el tercero.}
+\Pista{Con $\alpha = \gamma$, la suma de los tres ángulos da $\beta = \pi - 2\alpha$; igualar $\sin 2\alpha$ con la razón de senos para hallar $\cos\alpha$.}
+\Pista{Para $1 : m : 1$ aparece $\cos\alpha = \frac{m}{2}$; el ángulo $\alpha$ debe ser agudo y positivo, y $\beta = \pi - 2\alpha$ debe ser positivo.}
+\Respuesta{Área $\frac{5\sqrt{5}}{9}$; la configuración existe si y solo si $0 < m < 2$.}
+% verif: limpiar
+% verif dato: R = 1
+\begin{Cuenta}
+\F{\M{\sin\alpha : \sin\beta : \sin\gamma = 3 : 4 : 3}}{$S = \frac{1}{2}\sin\theta$ para $R = 1$}
+\F{$\sin\alpha = \sin\gamma$ y $\alpha + \gamma = \pi$ daría $\beta = 0$; luego\newline
+   \M{\gamma = \alpha,\qquad \beta = \pi - 2\alpha}}{descarte del caso suplementario}
+\F{Con $\sin\beta = \sin 2\alpha$ y $\sin\beta = \dfrac{4}{3}\sin\alpha$: \M{2\sin\alpha\cos\alpha = \dfrac{4}{3}\sin\alpha \implies \cos\alpha = \dfrac{2}{3}}}{$\sin\alpha > 0$}
+\F{\M{\sin\alpha = \sqrt{1 - \dfrac{4}{9}} = \dfrac{\sqrt{5}}{3},\qquad \sin\beta = \dfrac{4}{3} \cdot \dfrac{\sqrt{5}}{3} = \dfrac{4\sqrt{5}}{9}}}{$\sin\alpha > 0$}
+\F{\Ini{S}{= \dfrac{1}{2}(2\sin\alpha + \sin\beta) = \dfrac{1}{2}\left(\dfrac{2\sqrt{5}}{3} + \dfrac{4\sqrt{5}}{9}\right)}}{$\gamma = \alpha$}
+\F{\Sig{= \dfrac{1}{2} \cdot \dfrac{10\sqrt{5}}{9} = \dfrac{5\sqrt{5}}{9}}}{$\dfrac{6}{9} + \dfrac{4}{9} = \dfrac{10}{9}$}
+\F{Para $1 : m : 1$: $\sin\beta = m\sin\alpha$ y $\sin\beta = 2\sin\alpha\cos\alpha$, luego \M{\cos\alpha = \dfrac{m}{2}}}{$\sin\alpha > 0$}
+\F{Como $2\alpha = \pi - \beta < \pi$, $\alpha \in \left(0, \dfrac{\pi}{2}\right)$ y $\cos\alpha \in (0, 1)$: \M{0 < m < 2}}{condición necesaria}
+\F{Recíprocamente, si $0 < m < 2$, $\alpha = \arccos\dfrac{m}{2}$, $\gamma = \alpha$ y $\beta = \pi - 2\alpha > 0$ cumplen $\sin\alpha : \sin\beta : \sin\gamma = 1 : m : 1$}{condición suficiente; $1$, $m$, $1$ son lados de un triángulo}
+\end{Cuenta}
+\SiSeObtuvo{$0 < m \leq 2$}{con $m = 2$ resulta $\cos\alpha = 1$, $\alpha = \gamma = 0$ y los triángulos $\mathrm{OAB}$ y $\mathrm{OCD}$ serían degenerados (área nula), no $1 : 2 : 1$: el extremo $m = 2$ no vale.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Con $\mathrm{O}$ interior, los tres ángulos centrales son menores que $\pi$, pero suman $2\pi$, no $\pi$. Las áreas son $\frac{1}{2}R^2\sin\theta$ con $R = 4$.}
+\Pista{Dos senos iguales: ¿ángulos iguales o suplementarios? Si fueran suplementarios, el tercer ángulo valdría $\pi$ y $\mathrm{O}$ estaría sobre un lado.}
+\Pista{Con $\angle\mathrm{COA} = \angle\mathrm{AOB} = y$, el tercer ángulo es $2\pi - 2y$ y $\sin(2\pi - 2y) = -\sin 2y$: el signo decide el de $\cos y$.}
+\Respuesta{$\cos\angle\mathrm{AOB} = -\frac{3}{8}$; área del triángulo $\mathrm{ABC}$: $\frac{11\sqrt{55}}{4}$.}
+% verif: limpiar
+% verif dato: R = 4
+\begin{Cuenta}
+\F{Sean $x = \angle\mathrm{BOC}$, $y = \angle\mathrm{COA}$, $z = \angle\mathrm{AOB}$. Con $\mathrm{O}$ interior, $x, y, z \in (0, \pi)$ y\newline
+   \M{x + y + z = 2\pi}}{los tres ángulos rodean $\mathrm{O}$}
+\F{Con $R = 4$, $\frac{1}{2}R^2 = 8$: \M{S_{\mathrm{OBC}} = 8\sin x,\quad S_{\mathrm{OCA}} = 8\sin y,\quad S_{\mathrm{OAB}} = 8\sin z}}{$\frac{1}{2}R^2\sin\theta$}
+\F{\M{\sin x : \sin y : \sin z = 3 : 4 : 4}, luego $\sin y = \sin z$}{se cancela el factor $8$}
+\F{Si fuera $y + z = \pi$, resultaría $x = \pi$ y $\mathrm{O}$ estaría en $\mathrm{BC}$, contra la hipótesis. Luego\newline
+   \M{z = y,\qquad x = 2\pi - 2y}}{descarte del caso suplementario}
+\F{\M{\sin x = \sin(2\pi - 2y) = -\sin 2y = -2\sin y\cos y}}{$\sin(2\pi - t) = -\sin t$}
+\F{Con $\sin x = \dfrac{3}{4}\sin y$: \M{-2\cos y = \dfrac{3}{4} \implies \cos y = -\dfrac{3}{8}}}{$\sin y > 0$}
+\F{\M{\cos\angle\mathrm{AOB} = \cos z = \cos y = -\dfrac{3}{8}}}{$z = y$; ángulo obtuso, como exige $x = 2\pi - 2y < \pi$}
+\F{\Ini{\sin y}{= \sqrt{1 - \dfrac{9}{64}} = \dfrac{\sqrt{55}}{8}}}{$\sin y > 0$}
+\F{\Ini{\sin x}{= \dfrac{3}{4}\sin y = \dfrac{3}{4} \cdot \dfrac{\sqrt{55}}{8} = \dfrac{3\sqrt{55}}{32}}}{razón $3 : 4$}
+\F{\Ini{S}{= \dfrac{1}{2}R^2(\sin x + \sin y + \sin z)}}{los tres triángulos forman $\mathrm{ABC}$}
+\F{\Sig{= 8\left(\dfrac{3\sqrt{55}}{32} + \dfrac{\sqrt{55}}{8} + \dfrac{\sqrt{55}}{8}\right)}}{valores de los senos; $z = y$}
+\F{\Sig{= 8 \cdot \dfrac{11\sqrt{55}}{32} = \dfrac{11\sqrt{55}}{4}}}{$\dfrac{3}{32} + \dfrac{4}{32} + \dfrac{4}{32} = \dfrac{11}{32}$}
+\end{Cuenta}
+\SiSeObtuvo{$\cos\angle\mathrm{AOB} = \frac{3}{8}$}{se usó $x + y + z = \pi$, como en el oficial, y por tanto $\sin x = \sin 2y$. Con $\mathrm{O}$ interior la suma es $2\pi$. El área coincide porque solo depende de los senos, de modo que no delata el error; sí lo delata el ángulo: $x = 2\pi - 2y < \pi$ exige $y > \frac{\pi}{2}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{La cuerda de un arco $\theta$ en una circunferencia de radio $R$ mide $2R\sin\frac{\theta}{2}$; como $\mathrm{AD}$ es un diámetro, los tres ángulos centrales suman $\pi$ (\VerHerramienta{GEO.POLINS}).}
+\Pista{El área es la suma de las de los tres triángulos con vértice $\mathrm{O}$, de áreas $\frac{1}{2}\sin\alpha$, $\frac{1}{2}\sin\beta$ y $\frac{1}{2}\sin\gamma$. Con $\beta$ conocido, $\gamma$ queda en función de $\alpha$ y el problema es un extremo de una suma de senos (\VerHerramienta{TRI.MAXMIN}).}
+\Pista{Escribir $\sin\alpha + \cos\alpha$ como un solo seno y leerlo en el arco que recorre su argumento. Si un extremo del intervalo de $\alpha$ está excluido, el valor correspondiente no se alcanza.}
+\Respuesta{(1) $\beta = \frac{\pi}{2}$ y $S = \frac{1}{2}\,(1 + \sin\alpha + \cos\alpha)$, con $0 < \alpha < \frac{\pi}{2}$. (2) $S_{\max} = \frac{1 + \sqrt{2}}{2}$, con $\alpha = \gamma = \frac{\pi}{4}$ y razón de áreas $1 : \sqrt{2} : 1$. (3) $1 < S \le \frac{1 + \sqrt{2}}{2}$.}
+\begin{Cuenta}
+\F{(1) \Ini[Cuerda de arco $\beta$:]{\mathrm{BC}}{= 2\sin\dfrac{\beta}{2} = \sqrt{2}}}{radio $1$}
+\F{\M{\sin\dfrac{\beta}{2} = \dfrac{\sqrt{2}}{2} \implies \dfrac{\beta}{2} = \dfrac{\pi}{4},\quad \beta = \dfrac{\pi}{2}}}{$\frac{\beta}{2} \in \left(0, \frac{\pi}{2}\right)$, donde el seno es inyectivo}
+\F{\M{\alpha + \beta + \gamma = \pi \implies \alpha + \gamma = \dfrac{\pi}{2},\quad 0 < \alpha < \dfrac{\pi}{2}}}{$\mathrm{AD}$ es un diámetro; $\alpha, \gamma > 0$}
+\F{\M{\sin\beta = 1,\qquad \sin\gamma = \sin\left(\dfrac{\pi}{2} - \alpha\right) = \cos\alpha}}{ángulos complementarios}
+\F{\Ini{S}{= \dfrac{1}{2}(\sin\alpha + \sin\beta + \sin\gamma)}}{tres triángulos con vértice $\mathrm{O}$: $\frac{1}{2}\sin\theta$}
+\F{\Sig{= \dfrac{1}{2}\,(1 + \sin\alpha + \cos\alpha)}}{valores anteriores}
+\end{Cuenta}
+\begin{Cuenta}
+\F{(2) \Ini{\sin\alpha + \cos\alpha}{= \sqrt{2}\left(\sin\alpha\cos\dfrac{\pi}{4} + \cos\alpha\sin\dfrac{\pi}{4}\right)}}{$\cos\frac{\pi}{4} = \sin\frac{\pi}{4} = \frac{\sqrt{2}}{2}$}
+\F{\Sig{= \sqrt{2}\sin\left(\alpha + \dfrac{\pi}{4}\right)}}{seno de una suma}
+\F{Con $u = \alpha + \dfrac{\pi}{4}$:\newline
+   \M{S = \dfrac{1}{2}\left(1 + \sqrt{2}\sin u\right)}}{inciso (1)}
+\F{Como $0 < \alpha < \dfrac{\pi}{2}$:\newline
+   \M{u \in \left(\dfrac{\pi}{4}, \dfrac{3\pi}{4}\right)}}{se suma $\frac{\pi}{4}$}
+\F{En ese arco está $u = \dfrac{\pi}{2}$, donde $\sin u = 1$: el máximo se alcanza en el interior}{$\sin u \le 1$, con igualdad solo en $u = \frac{\pi}{2}$}
+\F{\Ini[Máximo:]{S_{\max}}{= \dfrac{1}{2}\left(1 + \sqrt{2}\right) = \dfrac{1 + \sqrt{2}}{2}}}{$u = \frac{\pi}{2}$, es decir, $\alpha = \frac{\pi}{4}$}
+\F{Entonces $\gamma = \dfrac{\pi}{2} - \dfrac{\pi}{4} = \dfrac{\pi}{4}$: el máximo se alcanza con $\alpha = \gamma$}{$\alpha + \gamma = \frac{\pi}{2}$}
+\F{\M{\sin\alpha : \sin\beta : \sin\gamma = \dfrac{\sqrt{2}}{2} : 1 : \dfrac{\sqrt{2}}{2} = 1 : \sqrt{2} : 1}}{áreas proporcionales a los senos; se multiplica por $\sqrt{2}$}
+\F{Control: \Ini{\sin\alpha + \sin\gamma}{= 2\sin\dfrac{\alpha + \gamma}{2}\cos\dfrac{\alpha - \gamma}{2}}}{suma de senos a producto}
+\F{\Sig{= \sqrt{2}\cos\left(\alpha - \dfrac{\pi}{4}\right) \le \sqrt{2}}}{$\frac{\alpha + \gamma}{2} = \frac{\pi}{4}$; igualdad si $\alpha = \gamma$}
+\end{Cuenta}
+\begin{Cuenta}
+\F{(3) En los extremos del arco, $\sin u = \dfrac{\sqrt{2}}{2}$, valor que no se alcanza}{$\sin\frac{\pi}{4} = \sin\frac{3\pi}{4} = \frac{\sqrt{2}}{2}$; con $\alpha = 0$, $\mathrm{B}$ sería $\mathrm{A}$, y con $\alpha = \frac{\pi}{2}$, $\mathrm{C}$ sería $\mathrm{D}$}
+\F{El seno sube de $\dfrac{\sqrt{2}}{2}$ a $1$ en $u = \dfrac{\pi}{2}$ y vuelve a bajar: \M{\dfrac{\sqrt{2}}{2} < \sin u \le 1}}{el arco abierto $\left(\frac{\pi}{4}, \frac{3\pi}{4}\right)$ es simétrico respecto de $\frac{\pi}{2}$}
+\F{\M{2 < 1 + \sqrt{2}\sin u \le 1 + \sqrt{2}}}{$\sqrt{2} \cdot \frac{\sqrt{2}}{2} = 1$}
+\F{\M{1 < S \le \dfrac{1 + \sqrt{2}}{2}}}{dividir entre $2$}
+\F{$S$ es continua en $\alpha$ y toma todos los valores de $\left(1, \frac{1 + \sqrt{2}}{2}\right]$}{valor intermedio}
+\F{El valor $1$ es el límite cuando $\mathrm{B}$ tiende a $\mathrm{A}$: queda el triángulo $\mathrm{ACD}$, de base $2$ y altura $1$}{$\frac{1}{2} \cdot 2 \cdot 1 = 1$}
+\end{Cuenta}
+\SiSeObtuvo{$1 \le S \le \frac{1 + \sqrt{2}}{2}$}{se incluyó el valor $1$, que exigiría $\alpha = 0$ o $\alpha = \frac{\pi}{2}$: $\mathrm{B}$ coincidiría con $\mathrm{A}$ o $\mathrm{C}$ con $\mathrm{D}$, y no habría cuadrilátero.}
+\SiSeObtuvo{$\frac{3\sqrt{3}}{4}$}{es el área máxima cuando $\mathrm{BC}$ no está fijo, con $\alpha = \beta = \gamma = \frac{\pi}{3}$, que da $\mathrm{BC} = 1$. Con $\mathrm{BC} = \sqrt{2}$ ese caso no existe, y el máximo es menor.}
+\end{SolucionPractica}

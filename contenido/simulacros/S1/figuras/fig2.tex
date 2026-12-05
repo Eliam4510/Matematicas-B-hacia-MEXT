@@ -1,0 +1,23 @@
+% Circunferencia por A, B y C. D es una posición genérica en el arco admisible.
+\begin{tikzpicture}[x=4.3mm, y=4.3mm, font=\fontsize{9.5}{11}\selectfont]
+\coordinate (A) at (4,0);
+\coordinate (B) at (0,0);
+\coordinate (C) at (-5,5);
+\coordinate (O) at (2,7);
+\coordinate (D) at ($(O)+(96:7.2801099)$);
+\draw[line width=.5pt, color=gris60] (O) circle[radius=7.2801099];
+\draw[line width=.7pt, color=tinta] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[line width=.5pt, color=tinta] (A) -- (C);
+\draw[line width=.5pt, color=tinta] (B) ++(0:.75) arc[start angle=0, end angle=135, radius=.75];
+\node[inner sep=0pt, font=\fontsize{8}{9}\selectfont] at (.25,1.2) {$135^\circ$};
+\fill[color=tinta] (A) circle[radius=.5mm];
+\fill[color=tinta] (B) circle[radius=.5mm];
+\fill[color=tinta] (C) circle[radius=.5mm];
+\fill[color=tinta] (D) circle[radius=.5mm];
+\node[anchor=north west, inner sep=2pt] at (A) {$\mathrm A$};
+\node[anchor=north east, inner sep=2pt] at (B) {$\mathrm B$};
+\node[anchor=east, inner sep=2pt] at (C) {$\mathrm C$};
+\node[anchor=south, inner sep=2pt] at (D) {$\mathrm D$};
+\node[anchor=south, inner sep=2pt] at ($(A)!.5!(B)$) {$4$};
+\path (C) -- (B) node[pos=.55, sloped, above, inner sep=1.5pt] {$5\sqrt2$};
+\end{tikzpicture}%

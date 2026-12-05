@@ -1,0 +1,37 @@
+% =====================================================================
+%  Herramienta · Raíces de la unidad y potencias de complejos (CPX.OPER)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2018 · Sección 1 · Pregunta 5). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Raíces sextas de la unidad: vértices de un hexágono regular inscrito en la circunferencia de radio 1. Aquí $z = \cos\frac{\pi}{3} + i\sin\frac{\pi}{3}$, de modo que $z^6 = 1$.]{herramienta}
+\begin{Resultado}
+Con $i = \sqrt{-1}$, para todo real $\theta$ y todo entero $m$ se cumple la fórmula de De Moivre, $(\cos\theta + i\sin\theta)^m = \cos m\theta + i\sin m\theta$. Sea $n \ge 2$ un entero y $z$ un complejo con $z^n = 1$ (por ejemplo, $z = \cos\frac{2\pi}{n} + i\sin\frac{2\pi}{n}$). Entonces las potencias se repiten con periodo $n$, $z^{qn + r} = z^r$ para todo entero $q$, y, si $z \neq 1$, \idea{la suma de un periodo completo es cero}:
+\[ \begin{aligned} 1 + z + z^2 + \dots + z^{n-1} &= 0, \\ z + z^2 + \dots + z^{n-1} &= -1. \end{aligned} \]
+Cualesquiera $n$ potencias consecutivas de $z$ suman cero; con $z = 1$ la suma de $n$ términos vale $n$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Sea $c(\theta) = \cos\theta + i\sin\theta$. El producto $c(\alpha)\,c(\beta)$ tiene parte real $\cos\alpha\cos\beta - \sin\alpha\sin\beta$ y parte imaginaria $\sin\alpha\cos\beta + \cos\alpha\sin\beta$}{se desarrolla, con $i^2 = -1$}
+\F{\M{c(\alpha)\,c(\beta) = \cos(\alpha + \beta) + i\sin(\alpha + \beta) = c(\alpha + \beta)}}{fórmulas de adición del coseno y del seno}
+\F{Con $\alpha = m\theta$ y $\beta = \theta$: $c(m\theta)\,c(\theta) = c\bigl((m + 1)\theta\bigr)$, de modo que $c(\theta)^m = c(m\theta)$ para todo entero $m \ge 1$}{inducción sobre $m$}
+\F{$c(\theta)\,c(-\theta) = \cos^2\theta + \sin^2\theta = 1$, de modo que $c(\theta)^{-1} = c(-\theta)$ y la fórmula vale también para $m \le 0$}{producto de conjugados; se aplica el caso anterior con $-\theta$}
+\F{Con $\theta = \dfrac{2\pi}{n}$: $z^n = \cos 2\pi + i\sin 2\pi = 1$, y $z \neq 1$ porque $\cos\dfrac{2\pi}{n} < 1$}{De Moivre; el coseno decrece desde $1$ en $[0, \pi]$ y $0 < \dfrac{2\pi}{n} \le \pi$}
+\F{Si $m = qn + r$: $z^m = (z^n)^q\,z^r = z^r$}{$z^n = 1$}
+\F{\M{(z - 1)(1 + z + z^2 + \dots + z^{n-1}) = z^n - 1 = 0}}{se cancelan los términos intermedios; $z^n = 1$}
+\F{Como $z - 1 \neq 0$, el otro factor es nulo: $1 + z + \dots + z^{n-1} = 0$\FinDemostracion}{producto nulo con un factor no nulo}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado da un complejo de módulo $1$ y argumento $\frac{2\pi}{n}$ (o indica $z^n=1$ con $z\ne1$), y pide una suma de potencias consecutivas: se completa el periodo, la suma completa es cero y se resta lo que falta, sin calcular ninguna potencia; es el caso de \VerProblema{B2018-1-5}.
+\item Una ecuación polinómica puede revelar un ciclo de potencias. Por ejemplo, si $z^4+1=0$, entonces $z^4=-1$ y $z^8=1$, por lo que $z^{27}=z^3$. Para otro problema sobre potencias de una raíz de un polinomio, véase \VerProblema{B2009-1-1}.
+\item Como comprobación: las potencias $z^k$ se calculan con De Moivre y se suman por separado las partes real e imaginaria; o se dibujan como vértices del polígono regular, cuya suma es el vector nulo.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+El resultado exige $z^n = 1$ con $z \neq 1$ y $n$ términos consecutivos. Con $z = 1$ la suma vale $n$; con $z = i$, que cumple $z^4 = 1$ pero no $z^6 = 1$, la suma $1 + z + \dots + z^5$ vale $1 + i$; y con $z = \cos\frac{2\pi}{3} + i\sin\frac{2\pi}{3}$ la suma de cuatro términos $1 + z + z^2 + z^3$ vale $1$, no $0$. Si $z$ no es raíz de la unidad, como $z = 1 + i$, las potencias no se repiten y se usa la suma geométrica general, $1 + z + \dots + z^{m-1} = \frac{z^m - 1}{z - 1}$ para $z \neq 1$, que da $\sum_{k=0}^{4}(1 + i)^k = -4 + 5i$; y si el módulo no es $1$, De Moivre lleva el factor $r^m$: $\bigl(r(\cos\theta + i\sin\theta)\bigr)^m = r^m(\cos m\theta + i\sin m\theta)$.
+\end{CuandoNoSirve}
+\end{Herramienta}

@@ -1,0 +1,66 @@
+% =====================================================================
+%  Cara B · MEXT 2014 · Sección 1 · Pregunta 1 (B2014-1-1)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Modelo: contenido/oficiales/B2019-1-3/.
+% =====================================================================
+\begin{Estrategia}
+Se pide la constante $k$ para que $\sqrt{2}x^2 - \sqrt{3}x + k = 0$ tenga por raíces a $\sin\theta$ y $\cos\theta$ con $0 \le \theta \le \frac{\pi}{2}$. La señal es que las dos raíces son $\sin\theta$ y $\cos\theta$: \idea{su suma y su producto no son independientes}, porque $(\sin\theta + \cos\theta)^2 = 1 + 2\sin\theta\cos\theta$ (\VerHerramienta{TRI.PIT}). MEXT evalúa combinar esta relación con las de Vieta (\VerHerramienta{CUA.VIETA}): la suma da $\sin\theta + \cos\theta$, el producto da $k$ en función de $\sin\theta\cos\theta$, y la identidad fija $k$ sin hallar $\theta$. Que exista $\theta \in [0, \frac{\pi}{2}]$ se confirma con raíces reales (discriminante $D \ge 0$), de suma positiva y producto no negativo.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: s = sqrt(3)/sqrt(2); k = sqrt(2)/4; p = 1/4; D = 1
+\begin{Cuenta}
+\F{Sean $s = \sin\theta + \cos\theta$ y $p = \sin\theta\cos\theta$. Suma de las raíces:\newline
+   \M{s = \dfrac{\sqrt{3}}{\sqrt{2}}}}{Vieta: $-\frac{b}{a}$ (\VerHerramienta{CUA.VIETA})}
+\F{Producto de las raíces:\newline
+   \M{p = \dfrac{k}{\sqrt{2}}}}{Vieta: $\frac{c}{a}$}
+\F{\Ini{(\sin\theta + \cos\theta)^2}{= \sin^2\theta + \cos^2\theta + 2\sin\theta\cos\theta}}{$\sin^2\theta + \cos^2\theta = 1$}
+\F{\Sig{= 1 + 2p}}{}
+\F{$s^2 = \dfrac{3}{2} = 1 + 2p$, de donde $p = \dfrac{1}{4}$}{igualar con la relación anterior}
+\F{$\dfrac{k}{\sqrt{2}} = \dfrac{1}{4}$, luego $k = \dfrac{\sqrt{2}}{4}$}{despejar $k = \sqrt{2}\,p$}
+\F{Existencia de $\theta$: $D = (-\sqrt{3})^2 - 4\sqrt{2}\cdot\frac{\sqrt{2}}{4} = 3 - 2 = 1 > 0$}{raíces reales: $D > 0 \iff s^2 < 2$}
+\F{Como $s > 0$ y $p = \frac{1}{4} > 0$, las raíces son positivas; además $s^2 - 2p = \frac{3}{2} - \frac{1}{2} = 1$ es la suma de sus cuadrados, luego son $\cos\theta$ y $\sin\theta$ de un $\theta$ del primer cuadrante}{suma y producto positivos: $p > 0 \iff s^2 > 1$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{\sqrt{2}}{4}$}}
+
+\begin{Discusion}
+\Apartado{Cota $|\sin\theta + \cos\theta| \le \sqrt{2}$ y existencia}En $ax^2 + bx + c = 0$ ($a \neq 0$) con raíces $\sin\theta$ y $\cos\theta$, Vieta da $c = \frac{b^2 - a^2}{2a}$, pero eso no basta: como $\sin\theta + \cos\theta$ vale $\sqrt{2}\sin(\theta + \frac{\pi}{4})$, es necesario que $\lvert s\rvert \le \sqrt{2}$ (y $1 \le s \le \sqrt{2}$ en $[0, \frac{\pi}{2}]$). Si la ecuación fuera $\sqrt{2}x^2 - 3x + k = 0$ ($s = \frac{3}{\sqrt{2}} > \sqrt{2}$):
+% verif: limpiar
+% verif: k = 7*sqrt(2)/4; D = -5
+\begin{Cuenta}
+\F{$\left(\dfrac{3}{\sqrt{2}}\right)^2 = 1 + \sqrt{2}\,k \implies k = \dfrac{7\sqrt{2}}{4}$;\qquad $D = (-3)^2 - 4\sqrt{2}\cdot\dfrac{7\sqrt{2}}{4} = -5 < 0$}{sin $\theta$ real}
+\end{Cuenta}
+Geométricamente, $u^2 + v^2 = 1$ corta a $u + v = s$ si y solo si $\lvert s\rvert \le \sqrt{2}$.
+
+\Apartado{La matemática detrás}Cuando las dos raíces son $\sin\theta$ y $\cos\theta$, su suma y su producto dejan de ser independientes: la identidad pitagórica (ya vista en \VerProblema{B2009-1-5}) impone $s^2 = 1 + 2p$, una relación entre los coeficientes de la ecuación que fija $k$. La composición $\sin\theta + \cos\theta = \sqrt{2}\sin(\theta + \frac{\pi}{4})$, que da la cota, vuelve en \VerProblema{B2019-1-5}; el producto $\sin\theta\cos\theta = \frac{1}{2}\sin 2\theta$, en \VerProblema{B2024-1-3}; y evaluar expresiones simétricas de las raíces solo con Vieta es la técnica de \VerProblema{B2007-1-5}.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif: s = sqrt(3)/sqrt(2); p = 1/4; k = sqrt(2)/4
+\begin{MetodoDirecto}{Método directo (Vieta + identidad pitagórica)}{≈ 2 min · raíces $\sin\theta$ y $\cos\theta$}
+\begin{Cuenta}
+\F{$s = \dfrac{\sqrt{3}}{\sqrt{2}}$, $p = \dfrac{k}{\sqrt{2}}$, $1 + 2p = s^2 = \dfrac{3}{2} \implies p = \dfrac{1}{4} \implies k = \dfrac{\sqrt{2}}{4}$}{comprobar $1 \le s \le \sqrt{2}$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · hallar $\theta$; conviene si además se piden $\theta$ o las raíces}
+% verif: limpiar
+\begin{Cuenta}
+\F{$\sin\theta + \cos\theta = \sqrt{2}\sin(\theta + \frac{\pi}{4}) = \frac{\sqrt{3}}{\sqrt{2}}$, de donde $\sin(\theta + \frac{\pi}{4}) = \frac{\sqrt{3}}{2}$}{composición en un solo seno}
+\F{Con $\theta + \frac{\pi}{4} \in [\frac{\pi}{4}, \frac{3\pi}{4}]$: $\theta + \frac{\pi}{4} = \frac{\pi}{3}$ o $\frac{2\pi}{3}$, luego $\theta = \frac{\pi}{12}$ o $\frac{5\pi}{12}$}{intervalo de $\theta + \frac{\pi}{4}$}
+\F{$\sin\theta\cos\theta = \frac{1}{2}\sin 2\theta = \frac{1}{2}\cdot\frac{1}{2} = \frac{1}{4}$, luego $k = \sqrt{2}\cdot\frac{1}{4} = \frac{\sqrt{2}}{4}$}{$\sin\frac{\pi}{6} = \sin\frac{5\pi}{6} = \frac{1}{2}$}
+\end{Cuenta}
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{En $\sqrt{2}x^2 - \sqrt{3}x + k = 0$, la suma es $\frac{\sqrt{3}}{\sqrt{2}}$ y el producto es $k$; así $\frac{3}{2} = 1 + 2k$, luego $k = \frac{1}{4}$.}
+\DondeError{Al aplicar Vieta se omitió dividir $k$ entre $a = \sqrt{2}$: el producto es $\frac{k}{\sqrt{2}}$, no $k$. Dividiendo antes la ecuación entre $\sqrt{2}$, $x^2 - \frac{\sqrt{3}}{\sqrt{2}}x + \frac{k}{\sqrt{2}} = 0$, Vieta se lee sin error; y la casilla pide $k$, no $p = \frac{1}{4}$.}
+\Comprobacion{Como $(\sin\theta - \cos\theta)^2 = 2 - s^2 = \frac{1}{2}$, el discriminante debe valer $D = a^2(\sin\theta - \cos\theta)^2 = 2 \cdot \frac{1}{2} = 1$. Con $k = \frac{1}{4}$ resulta $D = 3 - 4\sqrt{2}\cdot\frac{1}{4} = 3 - \sqrt{2} \neq 1$; con $k = \frac{\sqrt{2}}{4}$, $D = 3 - 2 = 1$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $ax^2 + bx + c = 0$ tiene raíces $\sin\theta$ y $\cos\theta$, usar $s = -\frac{b}{a}$, $p = \frac{c}{a}$ (dividir entre $a$) y $s^2 = 1 + 2p$.
+\Regla Verificar existencia real de $\theta$: se requiere $\lvert s\rvert \le \sqrt{2}$ ($D \ge 0$), y en $[0, \frac{\pi}{2}]$, $s > 0$ y $p \ge 0$ ($1 \le s \le \sqrt{2}$).
+\end{LoQueTeLlevas}

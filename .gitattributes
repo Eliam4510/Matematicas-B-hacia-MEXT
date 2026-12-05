@@ -1,0 +1,4 @@
+# Finales de línea LF en todo el repositorio (los scripts escriben LF)
+* text=auto eol=lf
+*.png binary
+*.pdf binary

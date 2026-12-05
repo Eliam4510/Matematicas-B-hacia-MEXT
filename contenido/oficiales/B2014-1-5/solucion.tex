@@ -1,0 +1,80 @@
+% =====================================================================
+%  Cara B · MEXT 2014 · Sección 1 · Pregunta 5 (B2014-1-5)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+El enunciado es, palabra por palabra, el de \VerProblema{B2019-1-1}: MEXT lo volvió a usar en 2019 cambiando solo el número. Aquí dos de los tres primos llevan exponente mayor que 1: $600 = 2^3 \cdot 3 \cdot 5^2$. Lo que se evalúa es la fórmula completa (\VerHerramienta{ALG.DIV}): \idea{cada exponente se aumenta en uno y los resultados se multiplican} para contar, y la suma de los divisores lleva en cada primo la suma de todas sus potencias, desde $p^0$ hasta $p^a$. Factorizamos, aplicamos las dos fórmulas y comprobamos remultiplicando la factorización, que es donde más se falla.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: limpiar
+\begin{Cuenta}
+\F{$600 = 6 \cdot 100 = (2 \cdot 3)(2^2 \cdot 5^2) = 2^3 \cdot 3 \cdot 5^2$}{2, 3 y 5 son primos; se juntan los factores 2}
+\F{Los divisores son $2^{b_1} \cdot 3^{b_2} \cdot 5^{b_3}$ con $b_1 \in \{0, 1, 2, 3\}$, $b_2 \in \{0, 1\}$, $b_3 \in \{0, 1, 2\}$}{cada exponente va de 0 al exponente de 600}
+\F{\M{\tau(600) = (3 + 1)(1 + 1)(2 + 1) = 4 \cdot 2 \cdot 3 = 24}}{exponentes más uno}
+\F{\M{\sigma(600) = (1 + 2 + 4 + 8)(1 + 3)(1 + 5 + 25)}}{$1 + p + \cdots + p^a$ por primo}
+\F{$1 + 2 + 4 + 8 = 15$,\quad $1 + 3 = 4$,\quad $1 + 5 + 25 = 31$}{sumas de potencias}
+\F{\M{\sigma(600) = 15 \cdot 4 \cdot 31 = 60 \cdot 31 = 1860}}{producto de las tres sumas}
+\F{Comprobación: $2^3 \cdot 3 \cdot 5^2 = 8 \cdot 75 = 600$}{remultiplicar}
+\F{Comprobación: $15 \cdot 4 \cdot 31 = 15 \cdot 124 = 1860$}{otro agrupamiento}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 5 puntos a cada casilla.]{\Valor{1}{24}\Valor{2}{1860}}
+
+\begin{Discusion}
+\Apartado{Generalización}Con los mismos exponentes se contestan otras preguntas sobre los divisores de 600. Un divisor es $2^{b_1} 3^{b_2} 5^{b_3}$, y cada condición restringe un exponente:
+% verif: limpiar
+\begin{Cuenta}
+\F{Impares: $b_1 = 0$, con $b_2$ y $b_3$ libres: $2 \cdot 3 = 6$ divisores}{los divisores de $75 = 3 \cdot 5^2$}
+\F{Múltiplos de 5: $b_3 \in \{1, 2\}$: $4 \cdot 2 \cdot 2 = 16$ divisores}{exponente de 5 no nulo}
+\F{Cuadrados perfectos: $b_1 \in \{0, 2\}$, $b_2 = 0$, $b_3 \in \{0, 2\}$: $2 \cdot 1 \cdot 2 = 4$ divisores}{exponentes pares: $1, 4, 25, 100$}
+\F{Suma de los impares: $(1 + 3)(1 + 5 + 25) = 4 \cdot 31 = 124$}{se omite el factor de 2 en $\sigma$}
+\end{Cuenta}
+
+\Apartado{La matemática detrás}El \textit{teorema fundamental de la aritmética} dice que todo entero $n \ge 2$ se escribe de una sola manera como producto de primos, salvo el orden. Gracias a él, los divisores de 600 corresponden uno a uno a las ternas de exponentes $(b_1, b_2, b_3)$ de la caja $4 \times 2 \times 3$, y la suma de todos ellos es un producto:
+% verif: limpiar
+\begin{Cuenta}
+\F{Al desarrollar $(1 + 2 + 4 + 8)(1 + 3)(1 + 5 + 25)$ salen $4 \cdot 2 \cdot 3 = 24$ productos $2^{b_1} 3^{b_2} 5^{b_3}$, todos distintos}{distributiva; unicidad de la factorización}
+\F{Son los 24 divisores, sin repetir: suman $\sigma(600)$}{todo divisor de 600 tiene sus exponentes en la caja}
+\end{Cuenta}
+El emparejamiento $d \leftrightarrow 600/d$ del método general da además dos corolarios:
+\begin{Cuenta}
+\F{Suma de los inversos: \M{\sum_{d \mid 600} \frac{1}{d} = \frac{1}{600} \sum_{d \mid 600} \frac{600}{d} = \frac{\sigma(600)}{600} = \frac{1860}{600} = \frac{31}{10}}}{$d \mapsto 600/d$ los permuta}
+\F{Producto de los divisores: $600^{12}$}{12 pares $d \cdot (600/d) = 600$}
+\end{Cuenta}
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · factorizar y aplicar las fórmulas}
+\begin{Cuenta}
+\F{\M{600 = 2^3 \cdot 3 \cdot 5^2 \implies \tau = 4 \cdot 2 \cdot 3 = 24}}{Herramienta}
+\F{\M{\sigma = 15 \cdot 4 \cdot 31 = 1860}}{}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 5 min · listar los divisores por pares}
+\begin{Cuenta}
+\F{$24^2 = 576 < 600 < 625 = 25^2$: basta probar $d = 1, 2, \ldots, 24$}{si $d\,e = 600$ con $d \le e$, entonces $d \le \sqrt{600} < 25$}
+\F{Divisores $d \le 24$: $1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24$, que son 12, de modo que $\tau = 2 \cdot 12 = 24$}{cada $d$ trae su complementario $600/d$, distinto de $d$}
+\F{Complementarios: $600, 300, 200, 150, 120, 100, 75, 60, 50, 40, 30, 25$}{$600/d$ para cada $d$ de la lista}
+\F{$1 + 2 + 3 + 4 + 5 + 6 + 8 + 10 + 12 + 15 + 20 + 24 = 110$}{divisores pequeños}
+\F{$600 + 300 + 200 + 150 + 120 + 100 = 1470$}{complementarios}
+\F{$75 + 60 + 50 + 40 + 30 + 25 = 280$}{}
+\F{\M{\sigma = 110 + 1470 + 280 = 110 + 1750 = 1860}}{las dos listas}
+\end{Cuenta}
+La lista por pares coincide con el método directo, pero exige 24 pruebas de divisibilidad y 23 sumas; con exponentes grandes, la fórmula es la única vía razonable. En el examen conviene el método directo seguido de la comprobación por remultiplicación.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Los exponentes de $600 = 2^3 \cdot 3 \cdot 5^2$ se suman: $\tau = 3 + 1 + 2 = 6$; y en la suma de los divisores cada primo aporta sus potencias desde $p$: $\sigma = (2 + 4 + 8) \cdot 3 \cdot (5 + 25) = 1260$.}
+\DondeError{Cada exponente $a$ da $a + 1$ opciones, de $0$ a $a$, y las opciones de primos distintos se multiplican, no se suman. En $\sigma$, cada paréntesis empieza en $p^0 = 1$, que corresponde a no tomar ese primo: $1 + p + \cdots + p^a$. Resultado correcto: $\tau = 4 \cdot 2 \cdot 3 = 24$ y $\sigma = 15 \cdot 4 \cdot 31 = 1860$.}
+\Comprobacion{Los divisores de 600 menores que 10 ya son siete (1, 2, 3, 4, 5, 6 y 8), más que los 6 obtenidos. Y los cinco mayores, $600 + 300 + 200 + 150 + 120 = 1370$, ya superan a 1260.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $n = p_1^{a_1} \cdots p_k^{a_k}$, con primos $p_i$ distintos y $a_i \ge 1$, entonces $\tau(n) = \prod (a_i + 1)$ y $\sigma(n) = \prod (1 + p_i + \cdots + p_i^{a_i})$: los exponentes se aumentan en uno y se multiplican, nunca se suman; cada suma empieza en $p_i^0 = 1$.
+\Regla Para contar o sumar solo ciertos divisores (impares, múltiplos de 5, cuadrados), se restringe el rango del exponente correspondiente y se vuelve a multiplicar.
+\Regla Como comprobación, remultiplicar la factorización y acotar $\sigma(n)$ por debajo con unos pocos divisores grandes, que se escriben al instante ($n$, $n/2$, $n/3$, \ldots, los que sean enteros); además, $\tau(n)$ es impar solo si $n$ es un cuadrado perfecto.
+\end{LoQueTeLlevas}

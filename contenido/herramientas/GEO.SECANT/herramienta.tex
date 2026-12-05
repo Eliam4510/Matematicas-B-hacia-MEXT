@@ -1,0 +1,73 @@
+% =====================================================================
+%  Herramienta · Circunferencias secantes (GEO.SECANT)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2014 · Sección 2). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Radios $\mathrm{O}_1\mathrm{P}$ y $\mathrm{O}_2\mathrm{P}$ (ángulo $\varphi$) y tangentes en $\mathrm{P}$ (discontinuas; el ángulo exterior a los discos mide $\psi = \pi - \varphi$). En rosa, la lente.]{herramienta}
+\begin{Resultado}
+Sean $C_1$ y $C_2$ circunferencias de centros $\mathrm{O}_1$, $\mathrm{O}_2$ y radios $R_1, R_2 > 0$, con $d = \mathrm{O}_1\mathrm{O}_2$ y
+\[ \lvert R_1 - R_2 \rvert < d < R_1 + R_2, \]
+de modo que se cortan en exactamente dos puntos $\mathrm{P}$ y $\mathrm{Q}$. La \textit{lente} es la intersección de los dos discos. Sea $\varphi = \angle\mathrm{O}_1\mathrm{P}\mathrm{O}_2 \in (0, \pi)$ el ángulo entre los radios en $\mathrm{P}$.
+\begin{Lista}
+\item \Entrada{Cuerda común.} La recta $\mathrm{O}_1\mathrm{O}_2$ es la mediatriz de $\mathrm{PQ}$, el ángulo entre los radios en $\mathrm{Q}$ es también $\varphi$ y $\mathrm{PQ} = 2R_1R_2\sin\varphi/d$.
+\item \Entrada{Distancia entre centros.} La ley de cosenos en $\triangle\mathrm{O}_1\mathrm{P}\mathrm{O}_2$ da $d^2 = R_1^2 + R_2^2 - 2R_1R_2\cos\varphi$. Recíprocamente, toda terna $(R_1, R_2, \varphi)$ con $R_1, R_2 > 0$ y $0 < \varphi < \pi$ corresponde a circunferencias secantes.
+\item \Entrada{Tangentes en $\mathrm{P}$.} Son perpendiculares a los radios. De los cuatro ángulos que forman, el exterior a ambos discos y el de la lente miden \idea{$\psi = \pi - \varphi$}, y los otros dos, que solo contienen puntos de uno de los discos, miden $\varphi$. Las circunferencias son ortogonales ($\varphi = \frac{\pi}{2}$) si y solo si $d^2 = R_1^2 + R_2^2$.
+\item \Entrada{Área de la lente.} Los ángulos de $\triangle\mathrm{O}_1\mathrm{P}\mathrm{O}_2$ en los centros, $\beta_1 = \angle\mathrm{O}_2\mathrm{O}_1\mathrm{P}$ y $\beta_2 = \angle\mathrm{O}_1\mathrm{O}_2\mathrm{P}$, están en $(0, \pi)$, se miden en radianes y cumplen $\beta_1 + \beta_2 + \varphi = \pi$ y
+\[ \cos\beta_1 = \dfrac{R_1^2 + d^2 - R_2^2}{2R_1d}, \quad \cos\beta_2 = \dfrac{R_2^2 + d^2 - R_1^2}{2R_2d}. \]
+La cuerda $\mathrm{PQ}$ divide la lente en un segmento circular de cada circunferencia, de ángulos centrales $2\beta_1$ y $2\beta_2$, y el área es
+\[ S = R_1^2\beta_1 + R_2^2\beta_2 - R_1R_2\sin\varphi. \]
+\item \Entrada{En coordenadas.} Si la circunferencia $C_i$ (con $i$ igual a $1$ o a $2$) tiene ecuación
+\[ x^2 + y^2 + e_ix + f_iy + g_i = 0, \]
+la recta $\mathrm{PQ}$ es $(e_1 - e_2)\,x + (f_1 - f_2)\,y + g_1 - g_2 = 0$.
+\end{Lista}
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{$\mathrm{O}_1\mathrm{P} = \mathrm{O}_1\mathrm{Q} = R_1$ y $\mathrm{O}_2\mathrm{P} = \mathrm{O}_2\mathrm{Q} = R_2$: ambos centros equidistan de $\mathrm{P}$ y de $\mathrm{Q}$ y están en la mediatriz de $\mathrm{PQ}$. Como $d > 0$, esa mediatriz es la recta $\mathrm{O}_1\mathrm{O}_2$, que corta a $\mathrm{PQ}$ en su punto medio $\mathrm{M}$, con $\mathrm{PM} \perp \mathrm{O}_1\mathrm{O}_2$.}{lugar de los puntos equidistantes de dos puntos}
+\F{$\mathrm{P}$ no está en la recta $\mathrm{O}_1\mathrm{O}_2$: si lo estuviera, sería $d = R_1 + R_2$ o $d = \lvert R_1 - R_2 \rvert$. Así $\triangle\mathrm{O}_1\mathrm{P}\mathrm{O}_2$ no es degenerado, $\varphi \in (0, \pi)$, y la simetría respecto de $\mathrm{O}_1\mathrm{O}_2$ lleva $\mathrm{P}$ en $\mathrm{Q}$: $\angle\mathrm{O}_1\mathrm{Q}\mathrm{O}_2 = \varphi$.}{puntos alineados: las distancias se suman o se restan}
+\F{\M{d^2 = R_1^2 + R_2^2 - 2R_1R_2\cos\varphi}}{ley de cosenos en $\triangle\mathrm{O}_1\mathrm{P}\mathrm{O}_2$ (\VerHerramienta{GEO.TRIANG})}
+\F{Recíprocamente, dados $R_1, R_2$ y $\varphi \in (0, \pi)$, ese triángulo existe y su tercer lado $d > 0$ cumple\newline
+   \M{(R_1 + R_2)^2 - d^2 = 2R_1R_2(1 + \cos\varphi) > 0}}{$\lvert\cos\varphi\rvert < 1$}
+\F{\M{d^2 - (R_1 - R_2)^2 = 2R_1R_2(1 - \cos\varphi) > 0}}{luego $\lvert R_1 - R_2 \rvert < d < R_1 + R_2$}
+\F{Con $\mathrm{PM}$ como altura sobre la base $\mathrm{O}_1\mathrm{O}_2$, el área de $\triangle\mathrm{O}_1\mathrm{P}\mathrm{O}_2$ se escribe de dos modos:\newline
+   \M{\dfrac{1}{2}R_1R_2\sin\varphi = \dfrac{1}{2}\,d\cdot\mathrm{PM}}}{$\frac{1}{2}ab\sin C$ y $\frac{1}{2}\,\mathrm{base} \cdot \mathrm{altura}$}
+\F{\M{\mathrm{PQ} = 2\,\mathrm{PM} = \dfrac{2R_1R_2\sin\varphi}{d}}}{$\mathrm{M}$ es el punto medio de $\mathrm{PQ}$}
+\F{Con origen en $\mathrm{P}$, sean $\vec{u}_1$ y $\vec{u}_2$ los vectores unitarios hacia $\mathrm{O}_1$ y $\mathrm{O}_2$, de modo que $\mathrm{O}_i = R_i\vec{u}_i$. La tangente a $C_i$ es $\vec{x}\cdot\vec{u}_i = 0$ y el disco, $\lvert\vec{x} - R_i\vec{u}_i\rvert \le R_i$, equivale a\newline
+   \M{\lvert\vec{x}\rvert^2 \le 2R_i\,\vec{x}\cdot\vec{u}_i}}{la tangente es perpendicular al radio; se desarrolla el cuadrado}
+\F{Cada disco queda, pues, en el semiplano $\vec{x}\cdot\vec{u}_i \ge 0$, del lado de su centro. La cuña $W = \{\vec{x}\cdot\vec{u}_1 < 0,\ \vec{x}\cdot\vec{u}_2 < 0\}$, limitada por las dos tangentes, queda fuera de ambos discos: es el ángulo exterior.}{$\lvert\vec{x}\rvert^2 \ge 0$}
+\F{Con $\vec{u}_1 = (1, 0)$ y $\vec{u}_2 = (\cos\varphi, \sin\varphi)$, los lados de $W$ son los rayos de direcciones $(0, -1)$ y $(-\sin\varphi, \cos\varphi)$, y su ángulo $\psi \in (0, \pi)$ cumple\newline
+   \M{\cos\psi = (0, -1)\cdot(-\sin\varphi, \cos\varphi) = -\cos\varphi}}{producto escalar de los dos lados}
+\F{\M{\cos\psi = \cos(\pi - \varphi) \Longrightarrow \psi = \pi - \varphi}}{el coseno es inyectivo en $(0, \pi)$}
+\F{La lente está en $\{\vec{x}\cdot\vec{u}_1 \ge 0,\ \vec{x}\cdot\vec{u}_2 \ge 0\}$ y sus arcos son tangentes a los lados de esa cuña, opuesta por el vértice a $W$: también mide $\psi$. Las otras dos cuñas son suplementarias de $W$ y miden $\varphi$.}{ángulos opuestos por el vértice; ángulos suplementarios}
+\F{Con $\mathrm{O}_1 = (0, 0)$, $\mathrm{O}_2 = (d, 0)$ y $\mathrm{P} = (x_P, y_P)$, $y_P > 0$, la definición de $\beta_1$ y $\beta_2$ da (y $\beta_1 + \beta_2 + \varphi = \pi$, suma de ángulos de $\triangle\mathrm{O}_1\mathrm{P}\mathrm{O}_2$)\newline
+   \M{x_P = R_1\cos\beta_1,\quad d - x_P = R_2\cos\beta_2}}{$\mathrm{P} = R_1(\cos\beta_1, \sin\beta_1)$ y $\mathrm{P} = \mathrm{O}_2 + R_2(-\cos\beta_2, \sin\beta_2)$}
+\F{\M{y_P = R_1\sin\beta_1 = R_2\sin\beta_2}}{ordenadas de $\mathrm{P}$ en las dos expresiones}
+\F{Restando $\lvert\mathrm{P} - \mathrm{O}_2\rvert^2 = R_2^2$ de $\lvert\mathrm{P}\rvert^2 = R_1^2$ queda $2d\,x_P - d^2 = R_1^2 - R_2^2$, de donde\newline
+   \M{\cos\beta_1 = \dfrac{x_P}{R_1} = \dfrac{R_1^2 + d^2 - R_2^2}{2R_1d}}}{y análogamente con $\cos\beta_2 = (d - x_P)/R_2$}
+\F{Para $\mathrm{X} = (x, y)$ sean $p_i = \lvert\mathrm{XO}_i\rvert^2 - R_i^2$ (negativa dentro del disco $i$). Entonces\newline
+   \M{p_1 - p_2 = 2d\,(x - x_P)}}{$\lvert\mathrm{X}\rvert^2 - \lvert\mathrm{X} - \mathrm{O}_2\rvert^2 = 2dx - d^2$ y $d^2 + R_1^2 - R_2^2 = 2d\,x_P$}
+\F{Sean $D_1$ y $D_2$ los discos. Si $x \ge x_P$ y $\mathrm{X} \in D_1$, entonces $p_2 \le p_1 \le 0$ y $\mathrm{X} \in D_2$; si $x \le x_P$ y $\mathrm{X} \in D_2$, entonces $\mathrm{X} \in D_1$. Luego la lente es la unión de $D_1 \cap \{x \ge x_P\}$ y $D_2 \cap \{x \le x_P\}$, un segmento circular de cada circunferencia a un lado de $\mathrm{PQ}$.}{$p_2 = p_1 - 2d\,(x - x_P)$ y $d > 0$}
+\F{Un punto de $C_1$ a un ángulo $\theta \in [0, \pi]$ de la dirección $\mathrm{O}_1\mathrm{O}_2$ tiene $x = R_1\cos\theta \ge R_1\cos\beta_1$ si y solo si $\theta \le \beta_1$: el arco del primer segmento tiene ángulo central $2\beta_1$ (aunque $\beta_1 > \frac{\pi}{2}$). Igual en $C_2$ con $2\beta_2$. En un círculo de radio $R$, un segmento de ángulo central $\gamma \in (0, 2\pi)$ mide\newline
+   \M{\dfrac{1}{2}R^2(\gamma - \sin\gamma)}}{sector menos triángulo; si $\gamma > \pi$ el triángulo se suma}
+\F{\Ini[Lente:]{S}{= \dfrac{1}{2}R_1^2(2\beta_1 - \sin 2\beta_1) + \dfrac{1}{2}R_2^2(2\beta_2 - \sin 2\beta_2)}}{suma de los dos segmentos}
+\F{\Sig{= R_1^2\beta_1 + R_2^2\beta_2 - T}}{$\sin 2\beta = 2\sin\beta\cos\beta$; $T$ en el renglón siguiente}
+\F{\Ini{T}{= R_1^2\sin\beta_1\cos\beta_1 + R_2^2\sin\beta_2\cos\beta_2}}{}
+\F{\Sig{= y_P\,x_P + y_P\,(d - x_P)}}{$R_i\sin\beta_i = y_P$, $R_1\cos\beta_1 = x_P$ y $R_2\cos\beta_2 = d - x_P$}
+\F{\Sig{= d\,y_P = \mathrm{PM}\cdot d = R_1R_2\sin\varphi}}{$d\cdot\mathrm{PM}$ es el doble del área de $\triangle\mathrm{O}_1\mathrm{P}\mathrm{O}_2$}
+\F{Restando las ecuaciones de $C_1$ y $C_2$ queda $(e_1 - e_2)\,x + (f_1 - f_2)\,y + g_1 - g_2 = 0$, una recta, pues $(e_1 - e_2, f_1 - f_2) = -2\,(\mathrm{O}_1 - \mathrm{O}_2) \neq (0, 0)$. La cumplen $\mathrm{P}$ y $\mathrm{Q}$, que satisfacen ambas ecuaciones, y por dos puntos pasa una sola recta.\FinDemostracion}{centros $\mathrm{O}_i = (-\frac{e_i}{2}, -\frac{f_i}{2})$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado da el ángulo entre las tangentes de las dos circunferencias en un punto común (o el ángulo entre los radios, o la abertura de la lente) y pide $d$ o un radio. Primero se identifica qué mide el dato: la cuña exterior a ambos discos y la abertura de la lente son $\psi$, y entonces se pasa a $\varphi = \pi - \psi$; el ángulo entre los radios y las otras dos cuñas ya son $\varphi$. Después se aplica la ley de cosenos (\VerHerramienta{GEO.TRIANG}). Este es el planteamiento de \VerProblema{B2014-2}. Con $\varphi$ fijo, $d^2$ es un trinomio cuadrático en cada radio. Comprobación: un $\psi$ pequeño corresponde a circunferencias casi tangentes por fuera ($d$ cerca de $R_1 + R_2$) y un $\psi$ cercano a $\pi$, a circunferencias casi tangentes por dentro ($d$ cerca de $\lvert R_1 - R_2 \rvert$).
+\item Se pide el área de la intersección de dos círculos, o la de su unión, $\pi R_1^2 + \pi R_2^2 - S$. Se obtienen $\beta_1$ y $\beta_2$ con la ley de cosenos y se aplica la fórmula de $S$. Con $R_1 = \sqrt{3}$ y $R_2 = d = 1$, el centro $\mathrm{O}_2$ queda dentro de $C_1$, $\beta_1 = \frac{\pi}{6}$, $\beta_2 = \frac{2\pi}{3}$ es obtuso y la fórmula sigue valiendo: $S = \frac{7\pi}{6} - \frac{\sqrt{3}}{2}$. Comprobación: $0 < S < \pi\min\{R_1, R_2\}^2$, porque la lente está contenida en el disco menor.
+\item Se pide la longitud de la cuerda común, o la recta que contiene a $\mathrm{P}$ y $\mathrm{Q}$, sin hallar estos puntos. Para $x^2 + y^2 = 25$ y $x^2 + y^2 - 12x - 6y + 35 = 0$, la resta da $2x + y = 10$; la cuerda mide $2\sqrt{25 - 20} = 2\sqrt{5}$, con $\sqrt{20}$ la distancia de $\mathrm{O}_1$ a esa recta (\VerHerramienta{GEO.CIRREC}), y coincide con $2R_1R_2\sin\varphi/d$.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Todo lo anterior exige dos puntos comunes. Si $d = 0$ y $R_1 = R_2$, las circunferencias coinciden y la intersección de los discos es el disco entero. Si $d > 0$ y se cumple $d = R_1 + R_2$ o $d = \lvert R_1 - R_2 \rvert$, son tangentes: el punto de contacto está en la recta de los centros, no hay cuerda común ni $\varphi \in (0, \pi)$, y se razona con la tangente común, perpendicular a esa recta (\VerHerramienta{GEO.TANG}). La intersección de los discos es entonces un punto, de área nula, o el disco menor (para $R_1 = 3$ y $R_2 = 5$, $d = 8$ y $d = 2$ dan $0$ y $9\pi$). Si $d > R_1 + R_2$ o $d < \lvert R_1 - R_2 \rvert$ las circunferencias no se cortan, y la intersección de los discos es vacía o el disco menor: la fórmula de $S$ no se aplica. Si una de las curvas es una recta, la cuerda se halla con la distancia del centro a la recta (\VerHerramienta{GEO.CIRREC}).
+\end{CuandoNoSirve}
+\end{Herramienta}

@@ -1,0 +1,41 @@
+% =====================================================================
+%  Herramienta · Binomio de Newton y término general (ALG.BINOM)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2017 · Sección 1 · Pregunta 5). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Sean $n$ un entero no negativo y $a$, $b$ números reales (o expresiones que conmutan). Entonces
+\[ (a + b)^n = \mathop{\sum}_{k=0}^{n} \binom{n}{k}\, a^{n-k} b^k, \qquad \binom{n}{k} = \frac{n!}{(n-k)!\,k!}. \]
+El término de lugar $k + 1$ es $T_{k+1} = \binom{n}{k}\, a^{n-k} b^k$, con $k = 0, 1, \dots, n$: hay $n + 1$ términos y \idea{$k$ es siempre un entero entre $0$ y $n$}. Como $\binom{n}{k} = \binom{n}{n-k}$, da igual a cuál de los dos sumandos se asigne $k$, con tal de mantener la misma asignación en toda la cuenta. Si $a = \alpha x^p$ y $b = \beta x^q$, con $p \neq q$, el término lleva las potencias de $\alpha$ y $\beta$, con su signo, y el exponente de $x$ es lineal en $k$:
+\[ T_{k+1} = \binom{n}{k}\,\alpha^{n-k}\beta^k\,x^{p(n-k) + qk}. \]
+El valor de $k$ resulta de igualar el exponente al pedido. Si no resulta un entero entre $0$ y $n$, esa potencia de $x$ no aparece y su coeficiente es $0$ (con $x \neq 0$ si hay exponentes negativos y $x > 0$ si son fraccionarios). Además, para todo real $r$, $\mathop{\sum}_{k=0}^{n} \binom{n}{k}\,r^k = (1 + r)^n$; en particular, la suma vale $2^n$ con $r = 1$ y $0$ con $r = -1$ si $n \ge 1$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{$(a + b)^n = (a + b)\cdots(a + b)$, con $n$ factores}{potencia de exponente entero}
+\F{Al distribuir, cada término toma $a$ o $b$ de cada factor. Si toma $b$ en exactamente $k$ factores y $a$ en los otros $n - k$, es $a^{n-k} b^k$}{el producto de reales es conmutativo}
+\F{Los $k$ factores que aportan $b$ se eligen de $\binom{n}{k}$ maneras}{combinaciones de $n$ en $k$: $n!/((n-k)!\,k!)$}
+\F{Sumando para $k = 0, 1, \dots, n$ se obtiene la fórmula del Resultado}{cada término tiene un único $k$}
+\F{Intercambiar los papeles de $a$ y $b$ cambia $k$ por $n - k$ y deja la misma suma}{$\binom{n}{k} = \binom{n}{n-k}$}
+\F{Con $a = \alpha x^p$ y $b = \beta x^q$:\newline
+   \M{T_{k+1} = \binom{n}{k}\,\alpha^{n-k}\beta^k\,x^{p(n-k) + qk}}}{$(\alpha x^p)^{n-k} = \alpha^{n-k}x^{p(n-k)}$}
+\F{Con $a = 1$ y $b = r$: \M{\mathop{\sum}_{k=0}^{n} \binom{n}{k}\,r^k = (1 + r)^n}}{$1^{n-k} = 1$}
+\F{Con $r = 1$: \M{\sum_{k=0}^{n} \binom{n}{k} = (1 + 1)^n = 2^n}}{todas las potencias de 1 valen 1}
+\F{Con $r = -1$ y $n \ge 1$: \M{\sum_{k=0}^{n} (-1)^k \binom{n}{k} = (1 - 1)^n = 0}\FinDemostracion}{$0^n = 0$ si $n \ge 1$; para $n = 0$ la suma vale 1}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Se pide el término constante, el coeficiente de $x^m$ o un parámetro en $(\alpha x^p + \beta x^q)^n$ (\VerProblema{B2009-1-2} con coeficientes numéricos, \VerProblema{B2014-1-2} con un parámetro): se iguala el exponente al pedido, se despeja $k$ y no se desarrolla.
+\item Aparece una suma de $\binom{n}{k}$ con $k$ de $0$ a $n$, quizá con potencias $r^k$ o signos alternados (\VerProblema{B2017-1-5}, con $r = 1$): es $(1 + r)^n$, y si falta un extremo se resta ese término.
+\item Se pide la suma de los coeficientes de un polinomio dado como potencia, como $(3 - x)^7$: basta evaluar en $x = 1$; en $x = -1$ se obtiene la suma con signos alternados.
+\item La suma lleva un factor $k$ delante de $\binom{n}{k}$: se deriva $(1 + x)^n$ antes de evaluar en $x = 1$, y resulta $\mathop{\sum}_{k=0}^{n} k\binom{n}{k} = n\,2^{n-1}$.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si el exponente no es entero no negativo, como en $(1 + x)^{-1}$ o $(1 + x)^{1/2}$, hay infinitos términos y se usa la serie de Taylor, válida solo para $\lvert x \rvert < 1$: $(1 + x)^{-1} = 1 - x + x^2 - \cdots$. Tampoco vale para matrices si $AB \neq BA$: $(A + B)^2$ es $A^2 + AB + BA + B^2$ y no $A^2 + 2AB + B^2$. Por último, la sustitución $x = r$ en $(1 + x)^n$ solo da $\mathop{\sum}_{k=0}^{n} \binom{n}{k} r^k$ y no alcanza para una suma de cuadrados: para $\mathop{\sum}_{k=0}^{n} \binom{n}{k}^2 = \binom{2n}{n}$ se compara el coeficiente de $x^n$ en ambos miembros de $(1 + x)^n(1 + x)^n = (1 + x)^{2n}$ y se usa $\binom{n}{k} = \binom{n}{n-k}$.
+\end{CuandoNoSirve}
+\end{Herramienta}

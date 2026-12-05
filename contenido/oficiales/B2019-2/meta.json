@@ -1,0 +1,19 @@
+{
+  "id": "B2019-2",
+  "tipo": "oficial",
+  "estado": "verificado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "CMB.PASCAL",
+    "CMB.PERM"
+  ],
+  "problemas_citados": [
+    "B2016-1-5"
+  ],
+  "nivel_variacion": 3,
+  "nivel_transferencia": 2,
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_combinada": 4
+}

@@ -1,0 +1,66 @@
+% =====================================================================
+%  Cara B · MEXT 2007 · Sección 1 · Pregunta 1 (B2007-1-1)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Los comentarios «% verif» declaran los
+%  valores con los que verificar.py comprueba cada renglón.
+% =====================================================================
+\begin{Estrategia}
+Tres bases, 2, 3 y 5, y en cada ecuación la otra base es una potencia de la primera: $4 = 2^2$, $9 = 3^2$ y $125 = 5^3$. MEXT evalúa que se reconozca esa estructura: con una sola base por ecuación se pueden \idea{igualar los exponentes} y queda un sistema lineal en $x$ e $y$ (\VerHerramienta{EXP.ECEXP}). Lo que se pide, $5^x/125^y = 5^{x - 3y}$, depende solo de $x - 3y$. Resolvemos el sistema y sustituimos.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: x = 3; y = 1
+\begin{Cuenta}
+\F{\Ini{2^x \cdot 4^y}{= 2^x \cdot 2^{2y} = 2^{x + 2y}}}{$4 = 2^2$; $(a^u)^v = a^{uv}$, $a^u a^v = a^{u + v}$}
+\F{\M{2^{x + 2y} = 32 = 2^5 \iff x + 2y = 5}}{$32 = 2^5$; igual base, igual exponente}
+\F{\Ini{\dfrac{3^x}{9^y}}{= \dfrac{3^x}{3^{2y}} = 3^{x - 2y}}}{$9 = 3^2$; $a^u/a^v = a^{u - v}$}
+\F{\M{3^{x - 2y} = 3 = 3^1 \iff x - 2y = 1}}{igual base, igual exponente}
+\F{Sumando las dos ecuaciones: $2x = 6$, de donde $x = 3$; y $y = (5 - 3)/2 = 1$}{sistema lineal}
+\F{\Ini{\dfrac{5^x}{125^y}}{= \dfrac{5^x}{5^{3y}} = 5^{x - 3y}}}{$125 = 5^3$}
+\F{\Sig{= 5^{3 - 3 \cdot 1} = 5^0 = 1}}{sustituir $x = 3$, $y = 1$}
+\F{Comprobación: $2^3 \cdot 4^1 = 8 \cdot 4 = 32$ y $\dfrac{3^3}{9^1} = \dfrac{27}{9} = 3$}{las dos ecuaciones del enunciado}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{1}}
+
+\begin{Discusion}
+\Apartado{Generalización}Con $2^x \cdot 4^y = 2^m$ y $3^x/9^y = 3^n$, el mismo procedimiento da la respuesta en función de $m$ y $n$:
+% verif: limpiar
+% verif: x = (m + n)/2; y = (m - n)/4
+\begin{Cuenta}
+\F{\M{x + 2y = m, \qquad x - 2y = n}}{igualar exponentes en las dos ecuaciones}
+\F{\M{x = \dfrac{m + n}{2}, \qquad y = \dfrac{m - n}{4}}}{suma y resta de las dos ecuaciones}
+\F{\Ini{x - 3y}{= \dfrac{m + n}{2} - \dfrac{3(m - n)}{4}}}{}
+\F{\Sig{= \dfrac{5n - m}{4}}}{}
+\F{Con $m = 5$ y $n = 1$: $x - 3y = \dfrac{5 - 5}{4} = 0$}{la respuesta del problema es $5^0 = 1$}
+\end{Cuenta}
+En general lo pedido vale $5^{(5n - m)/4}$, que es 1 si y solo si $m = 5n$.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif: x = 3; y = 1
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · lo pedido se escribe con un dato y una sola incógnita}
+\begin{Cuenta}
+\F{\Ini{x - 3y}{= (x - 2y) - y = 1 - y}}{$x - 2y = 1$, de la segunda ecuación}
+\F{Restando las dos ecuaciones: $4y = 4$, de donde $y = 1$ y $x - 3y = 0$}{$(x + 2y) - (x - 2y) = 4y$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 1.5 min · resolver el sistema, como en la Solución}
+Las dos vías cuestan casi lo mismo, y el general permite además comprobar las dos ecuaciones: en el examen conviene el general. Escribir $x - 3y = \alpha(x + 2y) + \beta(x - 2y)$ no ahorra tiempo: hallar $\alpha$ y $\beta$ es otro sistema de dos ecuaciones ($\alpha + \beta = 1$ y $2\alpha - 2\beta = -3$, al igualar los coeficientes de $x$ y de $y$).
+
+La reescritura con base común reaparece con una sola incógnita en \VerProblema{B2018-1-2} y \VerProblema{B2012-1-2}, con $8^x$ y $4^x$ escritos mediante $2^x$ en \VerProblema{B2014-3}, y en la base de un logaritmo ($9 = 3^2$) en \VerProblema{B2016-1-1}. Cuando no hay base común, como en $3^x = 2^y = 5$ de \VerProblema{B2013-1-5}, se pasa a logaritmos.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Escribir $4^y = 2^{y + 2}$ y $9^y = 3^{y + 2}$, sumando los exponentes en lugar de multiplicarlos: queda $x + y = 3$ y $x - y = 3$, es decir, $x = 3$ e $y = 0$; con $125^y = 5^{y + 3}$, la casilla da $5^{x - y - 3} = 5^0 = 1$.}
+\DondeError{$(a^u)^v = a^{uv}$, no $a^{u + v}$: $4^y = (2^2)^y = 2^{2y}$. El valor de la casilla coincide con la clave por casualidad, así que la casilla no avisa del error: $x = 3$, $y = 0$ no cumple los datos.}
+\Comprobacion{Sustituir en los datos: $2^3 \cdot 4^0 = 8 \neq 32$. O probar con $y = 1$: $4^1 = 4$, mientras que $2^{1 + 2} = 8$. Y al final, $5^0 = 1$, no 0.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si en cada ecuación las bases son potencias de un mismo número ($4 = 2^2$, $9 = 3^2$, $125 = 5^3$), se reescribe cada una con su base y se igualan los exponentes: $a^u = a^v \iff u = v$, para $a > 0$ y $a \neq 1$.
+\Regla Para $a > 0$ y $u, v \in \mathbb{R}$: $a^u a^v = a^{u + v}$, $a^u/a^v = a^{u - v}$ y $(a^u)^v = a^{uv}$, no $a^{u + v}$. Si lo pedido es $5^{x - 3y}$, basta conocer $x - 3y$, que a veces se escribe con un dato y una sola incógnita: $x - 3y = (x - 2y) - y$.
+\end{LoQueTeLlevas}

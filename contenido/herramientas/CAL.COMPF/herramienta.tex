@@ -1,0 +1,40 @@
+% =====================================================================
+%  Herramienta · Comparación de funciones por sus derivadas (CAL.COMPF)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2019 · Sección 3).
+%  Anatomía obligatoria: Resultado · Demostración · Cuándo sirve en el
+%  examen · Cuándo no sirve.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Desde el mismo punto $(a, F(a))$, una curva con $F^{\prime} > 0$ (azul) queda por encima de $F(a)$ en $x > a$, pero por debajo en $x < a$; con $G^{\prime} < 0$ (tinta) ocurre lo opuesto.]{herramienta}
+\begin{Resultado}
+Sean $f$ y $g$ continuas en un intervalo $I$ y derivables en su interior, y definamos la función diferencia $F(x) = f(x) - g(x)$. Fijemos un punto de referencia $a \in I$. Si $F^{\prime}(x) > 0$ en todo punto interior de $I$ distinto de $a$ (es decir, $f^{\prime}(x) > g^{\prime}(x)$; en $a$ no se exige nada, y puede ser $F^{\prime}(a) = 0$), entonces $F(x) > F(a)$ para $x > a$ y $F(x) < F(a)$ para $x < a$.
+Cada conclusión se apoya solo en el signo de $F^{\prime}$ entre $a$ y $x$: el resultado se aplica lado por lado, aunque $F^{\prime}$ tenga signos distintos a la izquierda y a la derecha de $a$. En particular, cuando $f(a) = g(a)$ (esto es, $F(a) = 0$), tener $f^{\prime} > g^{\prime}$ produce $f(x) > g(x)$ a la derecha de $a$, pero \idea{invierte el orden a $f(x) < g(x)$ a la izquierda de $a$}. Si $F^{\prime}(x) < 0$ en esos puntos, todas las desigualdades se invierten; si el signo de $F^{\prime}$ es no estricto ($\ge 0$ o $\le 0$), las desigualdades resultantes también lo son; si $F^{\prime} = 0$ en el interior de $I$, $F$ es constante.
+
+\Entrada{Variante de segundo orden.}Si además $F^{\prime}$ existe y es continua en $I$, es derivable en su interior, $F^{\prime}(a) = 0$ y $F^{\prime\prime}(x) > 0$ en todo punto interior distinto de $a$, entonces $F(x) > F(a)$ para todo $x \neq a$ de $I$: no hay inversión, porque $F^{\prime}$ cambia de signo en $a$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Caso $x > a$ (con $x \in I$): $F$ es continua en $[a, x]$ y derivable en $(a, x)$, luego existe $c \in (a, x)$ tal que\newline
+   \M{F(x) - F(a) = F^{\prime}(c)\,(x - a)}}{teorema del valor medio (\VerHerramienta{CAL.TVM})}
+\F{Como $F^{\prime}(c) > 0$ y $x - a > 0$, se obtiene $F(x) - F(a) > 0$, es decir, $F(x) > F(a)$}{producto de dos números positivos}
+\F{Caso $x < a$ (con $x \in I$): en el intervalo $[x, a]$ existe $c \in (x, a)$ tal que\newline
+   \M{F(a) - F(x) = F^{\prime}(c)\,(a - x)}}{teorema del valor medio en $[x, a]$}
+\F{Como $F^{\prime}(c) > 0$ y $a - x > 0$, resulta $F(a) - F(x) > 0$, esto es, $F(x) < F(a)$}{$F$ crece y ahora $a$ es el extremo derecho: $F(x)$ queda por debajo de $F(a)$}
+\F{El caso $F^{\prime} < 0$ se sigue aplicando lo anterior a $-F$; si $F^{\prime} = 0$ en el interior, el teorema del valor medio da $F(x) = F(a)$}{cambio de signo; $F^{\prime}(c) = 0$}
+\F{Variante de segundo orden: el resultado aplicado a $F^{\prime}$ (continua en $I$, con $F^{\prime\prime} > 0$ fuera de $a$ y con valor de referencia $F^{\prime}(a) = 0$) da $F^{\prime}(c) < 0$ para $c < a$ y $F^{\prime}(c) > 0$ para $c > a$, con $c$ interior}{el resultado, con $F^{\prime}$ en lugar de $F$}
+\F{Para $x \neq a$, el teorema del valor medio da $c$ entre $a$ y $x$ tal que $F(x) - F(a) = F^{\prime}(c)\,(x - a)$, con $F^{\prime}(c)$ del mismo signo que $c - a$, es decir, que $x - a$; luego $F(x) > F(a)$.\FinDemostracion}{producto de dos números del mismo signo}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado pide ordenar funciones o demostrar una desigualdad $f(x) > g(x)$ en una semirrecta $x > a$ o $x < a$: se estudia la diferencia $F = f - g$ a partir del punto $a$ donde $F(a) = 0$. Es el patrón de \VerProblema{B2019-3}: primero se ordenan las derivadas y después las funciones. Ejemplo: $F(x) = x - \arctan x$ cumple $F(0) = 0$ y $F^{\prime}(x) = x^2/(1 + x^2) > 0$ para $x \neq 0$; luego $\arctan x < x$ si $x > 0$ y $\arctan x > x$ si $x < 0$.
+\item Antes de calcular una integral con valor absoluto $\int_p^q \lvert f(x) - g(x)\rvert\,dx$: conocer el orden entre $f$ y $g$ en $(p, q)$ permite suprimir el valor absoluto con el signo exacto.
+\item Al comparar trascendentes con polinomios (como $e^x$ o $\ln(1 + x)$ frente a sus polinomios de Taylor): derivar dos o más veces simplifica los polinomios y permite remontar el orden desde $x = 0$, vigilando cada inversión cuando $x < 0$. Ejemplo: $F(x) = \cosh x - 1 - \frac{x^2}{2}$ cumple $F(0) = F^{\prime}(0) = 0$ y $F^{\prime\prime}(x) = \cosh x - 1 > 0$ para $x \neq 0$; de ahí $F^{\prime} < 0$ si $x < 0$ y $F^{\prime} > 0$ si $x > 0$, y la variante de segundo orden da $\cosh x > 1 + \frac{x^2}{2}$ para $x \neq 0$ (en $x < 0$ las dos inversiones se compensan).
+\item Para hallar una constante: si una combinación de funciones tiene derivada nula en $I$, es constante y basta evaluarla en un punto cómodo (\VerProblema{B2018-3}, inciso (3)).
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si $F(a)$ tiene signo opuesto al buscado, o si $F^{\prime}$ cambia de signo en un punto interior del tramo que no es el punto de referencia, el signo de $F^{\prime}$ no decide por sí solo: conviene hallar el mínimo o máximo global de $F$ en el intervalo (\VerHerramienta{CAL.EXTR}). Además, la continuidad en todo el tramo entre $a$ y $x$ es imprescindible: la función $H(x) = -1/x$ cumple $H^{\prime}(x) = 1/x^2 > 0$ para todo $x \neq 0$, pero tiene una discontinuidad en $0$ y satisface $H(-1) = 1 > -1 = H(1)$.
+\end{CuandoNoSirve}
+\end{Herramienta}

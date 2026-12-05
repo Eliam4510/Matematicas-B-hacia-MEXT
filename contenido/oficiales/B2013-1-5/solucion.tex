@@ -1,0 +1,59 @@
+% =====================================================================
+%  Cara B · MEXT 2013 · Sección 1 · Pregunta 5 (B2013-1-5)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+Las incógnitas $x$ e $y$ aparecen en los exponentes de bases distintas ($3$ y $2$), pero la expresión pedida involucra sus recíprocos $1/x$ y $1/y$ y debe escribirse en base $5$. MEXT evalúa la relación de reciprocidad del cambio de base: al despejar $x$ e $y$ como logaritmos de $5$ e invertirlos, \idea{el valor común $5$ pasa a ser la base de ambos términos} (\VerHerramienta{LOG.BASE}). Comprobamos primero que $x$ e $y$ no son nulos; luego expresamos $1/x$ y $1/y$ en base $5$ y agrupamos la suma con la propiedad del producto.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: x = log(5, 3); y = log(5, 2)
+\begin{Cuenta}
+\F{$3^0 = 1 \neq 5$ y $2^0 = 1 \neq 5$, luego $x \neq 0$ e $y \neq 0$}{los inversos $\frac{1}{x}$ y $\frac{1}{y}$ están definidos}
+\F{$3^x = 5 \iff x = \log_3 5$,\qquad $2^y = 5 \iff y = \log_2 5$}{definición de logaritmo}
+\F{$\dfrac{1}{x} = \dfrac{1}{\log_3 5} = \log_5 3$,\qquad $\dfrac{1}{y} = \dfrac{1}{\log_2 5} = \log_5 2$}{reciprocidad (\VerHerramienta{LOG.BASE}); $2, 3, 5 \neq 1$}
+\F{\Ini{\dfrac{1}{x} + \dfrac{1}{y}}{= \log_5 3 + \log_5 2}}{sustitución}
+\F{\Sig{= \log_5(3 \cdot 2) = \log_5 6}}{propiedad del producto (\VerHerramienta{LOG.PROP})}
+\F{El argumento del logaritmo en base $5$ es $6$}{comparación con $\log_5 \cnum{1}$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{6}}
+
+\begin{Discusion}
+\Apartado{Generalización}Si $a^x = b^y = k$ con $a, b, k > 0$ y $a, b, k \neq 1$, entonces $x = \log_a k \neq 0$ e $y = \log_b k \neq 0$, de donde
+\[ \frac{1}{x} + \frac{1}{y} = \log_k a + \log_k b = \log_k(ab), \qquad \frac{p}{x} + \frac{q}{y} = \log_k(a^p b^q) \]
+para cualesquiera $p, q \in \mathbb{R}$. Con tres potencias iguales, $a^x = b^y = c^z = k$, el mismo paso da $\frac{1}{x} + \frac{1}{y} + \frac{1}{z} = \log_k(abc)$.
+
+\Apartado{La matemática detrás}Invertir un logaritmo equivale a invertir el exponente: la identidad $\frac{1}{\log_a k} = \log_k a$ es la simetría entre $a^x = k$ y $k^{1/x} = a$, que el método sin logaritmos aprovecha de forma directa. Como $x = \frac{\ln k}{\ln a}$, el recíproco $\frac{1}{x} = \frac{\ln a}{\ln k}$ es proporcional a $\ln a$ con la misma constante $\frac{1}{\ln k}$ para todas las bases; por eso una suma de recíprocos corresponde a un producto de bases: $\frac{1}{x} + \frac{1}{y} = \frac{\ln(ab)}{\ln k}$. El mismo cambio de base, leído al revés, es el de \VerProblema{B2012-1-1} y, en cadena, el de \VerProblema{B2020-1-1}; reunir logaritmos de igual base multiplicando los argumentos es también el paso central de \VerProblema{B2017-1-1}.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método sin logaritmos}{≈ 1 min · despeje directo de potencias}
+\begin{Cuenta}
+\F{$3^x = 5 \implies 3 = 5^{1/x}$,\qquad $2^y = 5 \implies 2 = 5^{1/y}$}{elevar a $1/x$ y a $1/y$ ($x, y \neq 0$)}
+\F{$6 = 3 \cdot 2 = 5^{1/x} \cdot 5^{1/y} = 5^{1/x + 1/y}$}{multiplicar ambas igualdades}
+\F{$\dfrac{1}{x} + \dfrac{1}{y} = \log_5 6$}{definición de logaritmo en base $5$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 1.5 min · tomar $\log_5$ desde el inicio}
+\begin{Cuenta}
+\F{$x\log_5 3 = \log_5 5 = 1 \implies \dfrac{1}{x} = \log_5 3$}{aplicar $\log_5$ a $3^x = 5$}
+\F{$y\log_5 2 = \log_5 5 = 1 \implies \dfrac{1}{y} = \log_5 2$}{aplicar $\log_5$ a $2^y = 5$}
+\F{$\dfrac{1}{x} + \dfrac{1}{y} = \log_5 3 + \log_5 2 = \log_5 6$}{propiedad del producto}
+\end{Cuenta}
+El método de potencias sirve para cualquier combinación $\frac{p}{x} + \frac{q}{y}$, pues da $5^{p/x + q/y} = 3^p \cdot 2^q$, y también para un cociente: elevando $3 = 5^{1/x}$ a $\frac{x}{y}$ se obtiene $3^{x/y} = 5^{1/y}$, es decir, $3^{x/y} = 2$, luego $\frac{x}{y} = \log_3 2$. El método general llega al mismo valor como cociente de logaritmos de igual base, $\frac{x}{y} = \frac{1/\log_5 3}{1/\log_5 2} = \frac{\log_5 2}{\log_5 3} = \log_3 2$; los dos métodos tienen el mismo alcance y el de potencias ahorra la escritura de los logaritmos.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Al llegar a $\frac{1}{x} + \frac{1}{y} = \log_5 3 + \log_5 2$, se suman los argumentos dentro del logaritmo: $\log_5(3 + 2) = \log_5 5$, y se responde $5$.}
+\DondeError{La suma de dos logaritmos de la misma base es el logaritmo del \textit{producto} de los argumentos, no de su suma (\VerHerramienta{LOG.PROP}): $\log_5 3 + \log_5 2 = \log_5(3 \cdot 2) = \log_5 6$. Si valiera $\log_5 5 = 1$, se tendría $5^{1/x + 1/y} = 5$, contra $5^{1/x} \cdot 5^{1/y} = 3 \cdot 2 = 6$.}
+\Comprobacion{Multiplicar las potencias despejadas: $5^{1/x} = 3$ y $5^{1/y} = 2$ dan $5^{1/x + 1/y} = 3 \cdot 2 = 6$, que confirma el argumento $6$. Otro tropiezo frecuente es despejar $x = \log_5 3$ en vez de $x = \log_3 5$ (invertir base y argumento); como $3^1 < 5$, hace falta $x > 1$, y $\log_5 3 < 1$ no lo cumple.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $a^x = k$ ($a, k > 0$, $a, k \neq 1$), entonces $x \neq 0$ y $\frac{1}{x} = \log_k a$: el valor común $k$ pasa a ser la base.
+\Regla Si $a^x = b^y = k$ ($a, b, k > 0$, $a, b, k \neq 1$), una combinación $\frac{p}{x} + \frac{q}{y}$ se obtiene multiplicando las potencias $k^{1/x} = a$ y $k^{1/y} = b$: $k^{p/x + q/y} = a^p b^q$. Un cociente sale igual: $b = k^{1/y} = a^{x/y}$, es decir, $\frac{x}{y} = \log_a b$, el cambio de base leído al revés (\VerProblema{B2012-1-1}).
+\Regla Una suma de logaritmos de igual base $k$ ($k > 0$, $k \neq 1$) se reúne multiplicando los argumentos positivos, nunca sumándolos: $\log_k a + \log_k b = \log_k(ab)$.
+\end{LoQueTeLlevas}

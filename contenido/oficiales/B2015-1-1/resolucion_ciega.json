@@ -1,0 +1,9 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "100",
+    "\\dfrac{1}{100}",
+    "0"
+  ],
+  "notas": "t = log_10 x, alpha = log_10 a, beta = log_10 b. Discriminante (alpha-beta)^2 - 4 >= 0 <=> |log_10(b/a)| >= 2 <=> b/a >= 100 o 1/100 >= b/a > 0."
+}

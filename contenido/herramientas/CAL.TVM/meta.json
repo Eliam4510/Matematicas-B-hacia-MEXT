@@ -1,0 +1,8 @@
+{
+  "codigo": "CAL.TVM",
+  "tipo": "herramienta",
+  "nombre": "Teorema del valor medio",
+  "estado": "terminado",
+  "figuras": ["herramienta"],
+  "notas": ""
+}

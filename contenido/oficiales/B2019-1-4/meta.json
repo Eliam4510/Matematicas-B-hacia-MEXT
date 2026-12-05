@@ -1,0 +1,23 @@
+{
+  "id": "B2019-1-4",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "nivel_intencion": 2,
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "GEO.TANG",
+    "GEO.CIRREC"
+  ],
+  "problemas_citados": [
+    "B2008-1-4",
+    "B2017-1-4"
+  ],
+  "dificultad_propuesta": null,
+  "notas": ""
+}

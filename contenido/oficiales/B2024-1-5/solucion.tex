@@ -1,0 +1,69 @@
+% =====================================================================
+%  Cara B · MEXT 2024 · Sección 1 · Pregunta 5 (B2024-1-5)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Modelo: contenido/oficiales/B2019-1-3/.
+% =====================================================================
+\begin{Estrategia}
+El problema pide el producto de los valores de $a$ para los que un sistema homogéneo $3 \times 3$ admite soluciones distintas de $(0, 0, 0)$. Eso ocurre si y solo si el determinante de la matriz de coeficientes es nulo (\VerHerramienta{ALG.SISH}), de modo que todo se reduce a una ecuación en $a$. MEXT evalúa tres cosas: pasar al lado izquierdo los términos $3x$, $2y$ y $2x + y$, que cambian la matriz; calcular un determinante de orden 3 con parámetro con el menor número de productos posible (aquí, creando ceros en una fila); y \idea{no hallar los valores de $a$}, porque pedir solo el producto invita a usar las relaciones de Vieta.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{Pasamos todo al lado izquierdo:\newline
+   \M{\begin{cases} (a - 3)x + y + z = 0 \\ x + (a - 2)y + 2z = 0 \\ (a - 2)x + (a - 1)y + 4z = 0 \end{cases}}}{restar $3x$, $2y$ y $2x + y$: $ax - 3x = (a - 3)x$, etc.}
+\F{Matriz de coeficientes y condición:\newline
+   \M{A(a) = \begin{pmatrix} a - 3 & 1 & 1 \\ 1 & a - 2 & 2 \\ a - 2 & a - 1 & 4 \end{pmatrix},\quad \det A(a) = 0}}{solución no trivial $\iff$ $\det = 0$}
+\F{Coeficientes de $a$ en cada fila: $(1, 0, 0)$, $(0, 1, 0)$ y $(1, 1, 0)$; los de $F_3$ son la suma de los de $F_1$ y $F_2$}{buscar la combinación que cancela el parámetro en una fila}
+\F{Entradas de $F_3 - F_1 - F_2$:\newline
+   \M{(a - 2) - (a - 3) - 1 = 0,\quad (a - 1) - 1 - (a - 2) = 0}\newline
+   \M{4 - 1 - 2 = 1}}{la fila 3 pasa a ser $(0,\ 0,\ 1)$ y $\det$ no cambia}
+\F{\Ini[Por la fila 3:]{\det A(a)}{= 1 \cdot \bigl[(a - 3)(a - 2) - 1 \cdot 1\bigr]}}{cofactor del $1$, de signo $+$ en la posición $(3, 3)$}
+\F{\Sig{= a^2 - 5a + 5}}{$(a - 3)(a - 2) = a^2 - 5a + 6$}
+\F{\M{a^2 - 5a + 5 = 0,\quad D = (-5)^2 - 4 \cdot 1 \cdot 5 = 5 > 0}}{dos raíces reales distintas: los «dos valores reales»}
+\F{\M{a_1 a_2 = \dfrac{5}{1} = 5}}{producto de raíces: $\gamma/\alpha$ (Vieta)}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 5 puntos a la única casilla.]{\Valor{1}{5}}
+
+\begin{Discusion}
+\Apartado{Generalización}El determinante de orden 3 parece de grado 3 en $a$, y el enunciado habla de \textit{dos} valores. La razón es que $a$ aparece solo en las columnas 1 y 2: cada término del desarrollo toma un elemento de cada columna, así que contiene como mucho dos factores con $a$ y $\det A(a)$ tiene grado $\le 2$. En general, si cada elemento es de grado $\le 1$ en el parámetro y este aparece en $k$ columnas (o en $k$ filas), la ecuación es de grado $\le k$. Con la ecuación a la vista, $a^2 - 5a + 5 = 0$, también la suma de los valores sale sin resolver: $a_1 + a_2 = 5$. Coincide con el producto por casualidad, de modo que aquí confundir $-\beta/\alpha$ con $\gamma/\alpha$ pasaría inadvertido (en la práctica gemela ya no coinciden).
+
+\Apartado{La matemática detrás}Las relaciones de Vieta salen de comparar $\alpha a^2 + \beta a + \gamma$ ($\alpha \neq 0$) con $\alpha (a - a_1)(a - a_2)$, donde $a_1$ y $a_2$ son las raíces: dan la suma $-\beta/\alpha$ y el producto $\gamma/\alpha$, también si las raíces no son reales. La demostración está en la Herramienta. Por eso hay que comprobar el discriminante: con $D < 0$ el producto seguiría siendo $\gamma/\alpha$, pero no habría valores reales de $a$. Aquí, con $a_1 + a_2 = 5$ y $a_1 a_2 = 5$:
+\begin{Cuenta}
+\F{\M{(a_1 - a_2)^2 = (a_1 + a_2)^2 - 4 a_1 a_2 = 25 - 20 = 5 > 0}}{es el discriminante: $a_1 \neq a_2$ y ambos reales}
+\end{Cuenta}
+Para esos dos valores el rango de $A(a)$ es 2, y las soluciones forman la recta
+\[ (x, y, z) = t\,(1,\ 3 - a,\ 0). \]
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1.5 min · la misma reducción leída en las ecuaciones}
+\begin{Cuenta}
+\F{Sin escribir la matriz: la ecuación 3 menos las ecuaciones 1 y 2 da $z = 0$, y queda un sistema $2 \times 2$:\newline
+   \M{(a - 3)x + y = 0,\quad x + (a - 2)y = 0}}{solo importan $x$ e $y$}
+\F{\M{(a - 3)(a - 2) - 1 \cdot 1 = a^2 - 5a + 5 = 0}}{determinante $2 \times 2$ nulo; el producto es $5$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · regla de Sarrus, sin operar filas}
+\begin{Cuenta}
+\F{Diagonales positivas:\newline
+   \M{4(a - 3)(a - 2) + 2(a - 2) + (a - 1) = 4a^2 - 17a + 19}}{diagonal principal y sus paralelas}
+\F{Diagonales negativas:\newline
+   \M{(a - 2)^2 + 2(a - 3)(a - 1) + 4 = 3a^2 - 12a + 14}}{diagonal secundaria y sus paralelas}
+\F{\Ini{\det A(a)}{= (4a^2 - 17a + 19) - (3a^2 - 12a + 14)}}{positivas menos negativas}
+\F{\Sig{= a^2 - 5a + 5}}{sin término en $a^3$: la columna 3 no contiene $a$}
+\end{Cuenta}
+El método directo exige ver que la parte con $a$ de la fila 3 es la suma de las de las dos primeras. Si no se ve en unos 10 segundos, Sarrus (o el desarrollo por cofactores) vale para cualquier determinante de orden 3, aunque cuesta más del doble de tiempo y admite errores de signo.
+\end{Discusion}
+
+\begin{Trampa}
+\Error{Tomar como matriz de coeficientes la que se lee en el lado izquierdo, sin trasladar $3x$, $2y$ y $2x + y$: con las filas $(a, 1, 1)$, $(1, a, 2)$ y $(a, a, 4)$ el determinante es $a^2 + 3a - 4$ y el producto de sus raíces sería $-4$.}
+\DondeError{Un sistema homogéneo debe quedar igualado a cero antes de leer la matriz: los términos de la derecha modifican los coeficientes. Con la matriz errónea saldrían $a = 1$ y $a = -4$, pero con ninguno de los dos el sistema original tiene soluciones no triviales: sus determinantes correctos valen $1$ y $41$.}
+\Comprobacion{Antes de escribir la matriz, verificar que las tres ecuaciones están igualadas a $0$; aquí quedaban $3x$, $2y$ y $2x + y$ en el lado derecho.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Un sistema homogéneo cuadrado $A\vec{x} = \vec{0}$ tiene soluciones no triviales si y solo si $\det A = 0$, con todo pasado al lado izquierdo.
+\Regla En un determinante de orden 3 con parámetro, buscar antes de desarrollar una combinación de filas que anule el parámetro en una fila: aquí $F_3 - F_1 - F_2 = (0, 0, 1)$ deja un menor de $2 \times 2$. Aunque no salgan dos ceros, una fila sin parámetro ya abarata el desarrollo.
+\Regla Si se pide la suma o el producto de los valores del parámetro en $\alpha a^2 + \beta a + \gamma = 0$ ($\alpha \neq 0$), tras comprobar $D > 0$ se leen en los coeficientes: $-\beta/\alpha$ y $\gamma/\alpha$.
+\end{LoQueTeLlevas}

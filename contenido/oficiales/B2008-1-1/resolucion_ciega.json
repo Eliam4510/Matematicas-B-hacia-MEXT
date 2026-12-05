@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "35"
+ ],
+ "notas": "Elevar al cuadrado: 12+2sqrt(36-a)=14, sqrt(36-a)=1, a=35. Comprobado numericamente."
+}

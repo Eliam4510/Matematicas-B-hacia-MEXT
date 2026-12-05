@@ -1,0 +1,44 @@
+% Figura lateral · MEXT 2012 · Sección 2 (B2012-2)
+% Curva C: y = e^{-x}, punto óptimo P(1, e^{-1}), tangente azul y = e^{-1}(2 - x)
+% con cortes (2, 0) y (0, 2/e), y triángulo sombreado en rosa (área 2/e).
+% Ventana: x en [-0.55, 2.75], y en [-0.30, 1.55].
+% Escala: x=10.4mm (3.3 u -> 34.3 mm + flecha/rótulo <= 41.9 mm), y=20mm (1.85 u -> 37 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=10.4mm, y=20mm,
+  xmin=-0.55, xmax=2.75, ymin=-0.30, ymax=1.55,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick={1,2}, ytick={0.735759},
+  xticklabels={$1$,$2$}, yticklabels={$2/e$},
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm},
+  yticklabel style={inner sep=1pt, xshift=-1.5mm}, % «2/e» separado del marcador hueco
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.04)}, anchor=south, inner sep=1pt},
+]
+% triángulo sombreado en rosa entre la tangente y el eje x en [0, 2]
+\addplot[name path=tang, draw=none, domain=0:2, samples=2] {(2 - x)/exp(1)};
+\addplot[name path=ejex, draw=none, domain=0:2, samples=2] {0};
+\addplot[fill=rosa, draw=none] fill between[of=tang and ejex];
+% guías punteadas del punto P(1, e^{-1})
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:1,0.367879) -- (axis cs:1,0)
+  (axis cs:1,0.367879) -- (axis cs:0,0.367879);
+% curva principal y = e^{-x} (trazo tinta 0.7 pt; sale por y = 1.55 en x = -ln(1.55) ≈ -0.438)
+\addplot[line width=.7pt, color=tinta, domain=-0.438:2.65, samples=100, smooth] {exp(-x)};
+% recta tangente en a = 1: y = (2 - x)/e (elemento buscado: azul 0.9 pt)
+\addplot[line width=.9pt, color=azul, domain=-0.35:2.45, samples=2] {(2 - x)/exp(1)}
+  node[pos=.31, sloped, below, inner sep=1.2pt, text=azul, font=\sffamily\fontsize{8}{9}\selectfont] {tangente};
+% cortes con los ejes (huecos) y punto de tangencia P (azul relleno)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:0,0.735759) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:2,0) circle[radius=.6mm];
+\fill[color=azul] (axis cs:1,0.367879) circle[radius=.65mm];
+% rótulos
+\node[anchor=north east, inner sep=1pt] at (axis cs:0,0) {O};
+\node[anchor=west, inner sep=1pt] at (axis cs:0.18,1.28) {$y = e^{-x}$};
+\node[anchor=south west, inner sep=1pt] at (axis cs:1.05,0.44) {$\mathrm{P}(1, e^{-1})$};
+\end{axis}
+\end{tikzpicture}%

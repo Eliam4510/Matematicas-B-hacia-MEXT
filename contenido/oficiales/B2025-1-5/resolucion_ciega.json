@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "\\dfrac{5}{8}",
+  "n+7"
+ ],
+ "notas": "Multiplicando la recurrencia por 2^k, b_k=2^{k+1}a_k cumple b_k=b_{k-1}+1 con b_1=8, luego b_n=n+7."
+}

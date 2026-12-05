@@ -1,0 +1,38 @@
+% Figura de la solución · MEXT 2010 · Problema 3
+% Recta real con tres intervalos: P para a = 4 (necesaria, arriba) = (-2, 6), que contiene
+% a Q = (-2, 5) (solución de x^2 - 3x - 10 < 0, trazo principal, en medio), y P para a = 3
+% (suficiente, abajo) = (-1, 5), que está dentro de Q. Los P son el elemento buscado (azul).
+% Ventana x en [-2.7, 6.9]; escala 4 mm por unidad en x (38.4 mm: cabe en las 4 columnas,
+% 41.9 mm) y 5 mm por unidad en y. Filas: a = 4 en y = 3.1, Q en y = 2.0, a = 3 en y = 0.9.
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont, x=4mm, y=5mm]
+% recta real y marca del centro 2
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (-2.7,0) -- (6.9,0);
+\node[anchor=west, inner sep=1pt] at (6.45,0.55) {$x$};
+\draw[line width=.4pt, color=tinta] (2,-0.12) -- (2,0.12);
+% guías punteadas en -2, -1, 5 y 6
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (-2,0) -- (-2,3.1)
+  (-1,0) -- (-1,2.0)
+  (5,0) -- (5,3.1)
+  (6,0) -- (6,3.1);
+% Q = (-2, 5): trazo principal
+\draw[line width=.7pt, color=tinta] (-2,2.0) -- (5,2.0);
+% P para a = 4 y para a = 3: azul
+\draw[line width=.9pt, color=azul] (-2,3.1) -- (6,3.1);
+\draw[line width=.9pt, color=azul] (-1,0.9) -- (5,0.9);
+% extremos excluidos: círculos huecos
+\draw[line width=.5pt, color=tinta, fill=papel] (-2,2.0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (5,2.0) circle[radius=.6mm];
+\draw[line width=.5pt, color=azul, fill=papel] (-2,3.1) circle[radius=.6mm];
+\draw[line width=.5pt, color=azul, fill=papel] (6,3.1) circle[radius=.6mm];
+\draw[line width=.5pt, color=azul, fill=papel] (-1,0.9) circle[radius=.6mm];
+\draw[line width=.5pt, color=azul, fill=papel] (5,0.9) circle[radius=.6mm];
+% rótulos de las filas, sobre el extremo izquierdo de cada intervalo (con sus extremos)
+\node[anchor=south west, inner sep=1pt] at (-2,3.2) {$a = 4$: $(-2, 6)$};
+\node[anchor=south west, inner sep=1pt] at (-2,2.1) {$Q = (-2, 5)$};
+\node[anchor=south west, inner sep=1pt] at (-1,1.0) {$a = 3$: $(-1, 5)$};
+% rótulos del eje: solo -2, 2 (el centro) y 5; -1 y 6 se leen en los rótulos de las filas
+\node[anchor=north, inner sep=1.4pt] at (-2,0) {$-2$};
+\node[anchor=north, inner sep=1.4pt] at (2,0) {$2$};
+\node[anchor=north, inner sep=1.4pt] at (5,0) {$5$};
+\end{tikzpicture}%

@@ -1,0 +1,16 @@
+{
+  "semana": 9,
+  "titulo": "Simulacros de examen",
+  "lema": "Medir en condiciones de examen y corregir con método es la última parte del estudio.",
+  "presentacion": "Seis simulacros inéditos de 60 minutos, uno por era del examen: 2006–2009, 2010, 2012–2016, 2017–2020, 2021–2023 y 2024–2027. Cada uno reproduce el formato y el nivel de su era con problemas nuevos. El primero se presenta el día 8.7; desde el día 9.1, cada día empieza con el análisis del simulacro anterior y termina con el siguiente. Al dorso se explica cómo presentarlos y cómo analizarlos.",
+  "dias": {
+    "1": "Simulacro 2 · Era 2010",
+    "2": "Simulacro 3 · Era 2012–2016",
+    "3": "Simulacro 4 · Era 2017–2020",
+    "4": "Simulacro 5 · Era 2021–2023",
+    "5": "Simulacro 6 · Era 2024–2027",
+    "6": "Análisis del simulacro 6 y cierre",
+    "7": "Descanso"
+  },
+  "estado": "terminado"
+}

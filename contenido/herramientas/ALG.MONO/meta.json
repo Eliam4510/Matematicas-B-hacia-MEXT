@@ -1,0 +1,10 @@
+{
+  "codigo": "ALG.MONO",
+  "tipo": "herramienta",
+  "nombre": "Máximos y mínimos por monotonía",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

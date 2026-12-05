@@ -1,0 +1,47 @@
+% =====================================================================
+%  Herramienta · Circunferencia circunscrita y ángulo central (GEO.CIRCUNS)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2023 · Sección 1 · Pregunta 2).
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral{herramienta}
+\begin{Resultado}
+Sea $\mathrm{O}$ el centro de la circunferencia circunscrita a $\triangle\mathrm{ABC}$, de radio $R = \mathrm{OA} = \mathrm{OB} = \mathrm{OC}$, y sea $A = \angle\mathrm{BAC} \in (0, \pi)$. El ángulo central interior $\theta = \angle\mathrm{BOC} \in (0, \pi]$, el ángulo convexo en $\mathrm{O}$ del triángulo $\mathrm{BOC}$, cumple:
+\begin{Lista}
+\item \Entrada{Caso agudo ($A < \frac{\pi}{2}$):} $\mathrm{O}$ y $\mathrm{A}$ están del mismo lado de $\mathrm{BC}$, y \idea{$\angle\mathrm{BOC} = 2A$}.
+\item \Entrada{Caso recto ($A = \frac{\pi}{2}$):} $\mathrm{BC}$ es un diámetro con punto medio $\mathrm{O}$, y $\angle\mathrm{BOC} = \pi$.
+\item \Entrada{Caso obtuso ($A > \frac{\pi}{2}$):} $\mathrm{A}$ cae en el arco menor $\widehat{\mathrm{BC}}$, al otro lado de $\mathrm{BC}$ que $\mathrm{O}$, y \idea{$\angle\mathrm{BOC} = 2(\pi - A)$}.
+\end{Lista}
+En todos los casos la cuerda mide $\mathrm{BC} = 2R\sin A$ y, si $A \neq \frac{\pi}{2}$, el área de $\triangle\mathrm{BOC}$ es
+\[ S_{\triangle\mathrm{BOC}} = \frac{1}{2}R^2\sin\angle\mathrm{BOC} = \frac{1}{2}R^2\lvert\sin(2A)\rvert > 0. \]
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Sea $\mathrm{D}$ el punto opuesto a $\mathrm{A}$ (el diámetro $\mathrm{AD}$ pasa por $\mathrm{O}$), $\alpha = \angle\mathrm{OAB}$ y $\beta = \angle\mathrm{OAC}$. Como $\mathrm{OA} = \mathrm{OB} = \mathrm{OC} = R$, los triángulos $\triangle\mathrm{OAB}$ y $\triangle\mathrm{OAC}$ son isósceles y $\alpha, \beta \in [0, \frac{\pi}{2})$ (un ángulo vale $0$ si $\mathrm{AB}$ o $\mathrm{AC}$ es diámetro).}{ángulos de la base de un isósceles}
+\F{Los ángulos exteriores de esos triángulos en $\mathrm{O}$ valen\newline
+   \M{\angle\mathrm{BOD} = 2\alpha,\qquad \angle\mathrm{COD} = 2\beta}}{ángulo exterior $=$ suma de los dos interiores no adyacentes}
+\F{\Entrada{$\mathrm{B}$ y $\mathrm{C}$ del mismo lado de $\mathrm{AD}$ (o uno de ellos sobre $\mathrm{AD}$):} $A = \lvert\alpha - \beta\rvert < \frac{\pi}{2}$ y, con los dos ángulos medidos desde el rayo $\mathrm{OD}$,\newline
+   \M{\angle\mathrm{BOC} = \lvert 2\alpha - 2\beta\rvert = 2A}}{los ángulos se restan}
+\F{\Entrada{$\mathrm{B}$ y $\mathrm{C}$ en lados opuestos de $\mathrm{AD}$ (ninguno sobre ella):} $A = \alpha + \beta$ y los dos ángulos se suman:\newline
+   \M{\angle\mathrm{BOD} + \angle\mathrm{COD} = 2\alpha + 2\beta = 2A}}{el rayo $\mathrm{AD}$ es interior a $\angle\mathrm{BAC}$}
+\F{Si $2A \le \pi$, esa suma es el ángulo convexo: $\angle\mathrm{BOC} = 2A$ (con $A = \frac{\pi}{2}$, $\mathrm{BC}$ es diámetro). Si $2A > \pi$ es un ángulo reflejo y el convexo es su complemento a $2\pi$:\newline
+   \M{\angle\mathrm{BOC} = 2\pi - 2A = 2(\pi - A) \in (0, \pi)}}{ángulo convexo $= 2\pi -$ ángulo reflejo}
+\F{\Entrada{Si $2A < \pi$} (mismo lado, o lados opuestos con $2A < \pi$): el convexo $\angle\mathrm{BOC} = 2A$ no contiene al rayo $\mathrm{OA}$, opuesto a $\mathrm{OD}$. Luego $\mathrm{A}$ no está en el arco menor $\widehat{\mathrm{BC}}$ (interior del convexo, al otro lado de $\mathrm{BC}$ que $\mathrm{O}$), sino en el arco mayor, del mismo lado de $\mathrm{BC}$ que $\mathrm{O}$.}{$2\alpha, 2\beta < \pi$: ningún ángulo alcanza a $\mathrm{OA}$}
+\F{\Entrada{Si $A > \frac{\pi}{2}$} solo cabe el caso de lados opuestos con $2A > \pi$ (el del mismo lado da $A < \frac{\pi}{2}$): el convexo es el complemento del ángulo de $2A$ que contiene a $\mathrm{OD}$, y contiene a $\mathrm{OA}$. Luego $\mathrm{A}$ está en el arco menor $\widehat{\mathrm{BC}}$, al otro lado de $\mathrm{BC}$ que $\mathrm{O}$.}{contiene a $\mathrm{OA}$ porque $2\alpha, 2\beta < \pi$}
+\F{En $\triangle\mathrm{BOC}$ isósceles, la altura desde $\mathrm{O}$ biseca a $\theta = \angle\mathrm{BOC}$: $\mathrm{BC} = 2R\sin\dfrac{\theta}{2}$, con $\dfrac{\theta}{2}$ igual a $A$ o $\pi - A$. En ambos casos\newline
+   \M{\mathrm{BC} = 2R\sin A}}{triángulo rectángulo de hipotenusa $R$ (\VerHerramienta{GEO.TRIANG})}
+\F{Por último, $S_{\triangle\mathrm{BOC}} = \dfrac{1}{2}R^2\sin\theta$. Si $A < \frac{\pi}{2}$, $\sin\theta = \sin(2A) > 0$; si $A > \frac{\pi}{2}$, $\sin\theta = \sin\bigl(2(\pi - A)\bigr) = \sin(2\pi - 2A) = -\sin(2A) > 0$. En ambos casos $S_{\triangle\mathrm{BOC}} = \dfrac{1}{2}R^2\lvert\sin(2A)\rvert$.\FinDemostracion}{$\frac{1}{2}bc\sin\theta$ (\VerHerramienta{GEO.TRIANG})}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Se da el circunradio $R$ (o una distancia $\mathrm{AO}$ al circuncentro $\mathrm{O}$) junto con un ángulo inscrito $A$, y se pide el área o un lado de $\triangle\mathrm{BOC}$.
+\item El ángulo inscrito $A$ es obtuso ($A > \frac{\pi}{2}$): exige distinguir entre el ángulo central interior $2(\pi - A)$ y el ángulo reflejo $2A > \pi$, que abarca el arco mayor. Un ángulo central mayor que $\pi$ o un área negativa delatan que se tomó el ángulo equivocado.
+\item Se pide relacionar la cuerda $\mathrm{BC}$ con el circunradio $R$ mediante $\mathrm{BC} = 2R\sin A$ (\VerHerramienta{GEO.TRIANG}). Como también $\mathrm{BC} = 2R\sin\frac{\theta}{2}$, la comparación sirve para comprobar el ángulo central elegido.
+\item Hay un triángulo con un vértice en el centro de la circunferencia y se pide su área a partir de un ángulo central, como en \VerProblema{B2006-2}; o un punto del arco menor que ve la cuerda bajo el ángulo suplementario del inscrito opuesto, con el circunradio obtenido de un lado y su ángulo opuesto, como en \VerProblema{B2008-2}.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+La relación $\angle\mathrm{BOC} = 2A$ es propia del circuncentro y no se traslada a otros centros. Si el punto del enunciado es el incentro $\mathrm{I}$, vale $\angle\mathrm{BIC} = \frac{\pi}{2} + \frac{A}{2}$; si es el ortocentro $\mathrm{H}$ de un triángulo acutángulo, $\angle\mathrm{BHC} = \pi - A$; ambos valores coinciden con $2A$ solo cuando $A = \frac{\pi}{3}$. El baricentro no da una relación angular simple. Tampoco sirve si la circunferencia dada no pasa por los tres vértices (por ejemplo, la inscrita): se trabaja entonces con la ley de senos y la de cosenos (\VerHerramienta{GEO.TRIANG}).
+\end{CuandoNoSirve}
+\end{Herramienta}

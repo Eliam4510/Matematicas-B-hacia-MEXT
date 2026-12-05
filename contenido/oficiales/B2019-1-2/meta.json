@@ -1,0 +1,20 @@
+{
+  "id": "B2019-1-2",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "GEO.BISEC",
+    "GEO.TRIANG"
+  ],
+  "problemas_citados": [],
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_combinada": 4,
+  "nivel_intencion": 3
+}

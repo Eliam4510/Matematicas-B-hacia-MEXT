@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "-1",
+  "-1"
+ ],
+ "notas": "x^3+1=(x+1)(x^2-x+1), luego x^3 = -1 mod; x^2007=(x^3)^669=-1."
+}

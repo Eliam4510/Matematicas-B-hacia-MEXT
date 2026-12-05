@@ -1,0 +1,8 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "-1",
+    "7"
+  ],
+  "notas": "Dominio: x + 1 > 0 => x > -1. Desigualdad: x + 1 <= 2^3 = 8 => x <= 7. Conjunto solucion: -1 < x <= 7."
+}

@@ -1,0 +1,10 @@
+{
+  "codigo": "VEC.PARAL",
+  "tipo": "herramienta",
+  "nombre": "Vectores paralelos y perpendiculares",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

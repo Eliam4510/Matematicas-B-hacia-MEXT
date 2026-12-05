@@ -1,0 +1,9 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "\\sqrt{r^{2}-r+1}",
+  "\\dfrac{1}{2}",
+  "\\dfrac{7\\pi}{24}-\\dfrac{\\sqrt{3}}{4}"
+ ],
+ "notas": "Angulo de la lente en P = 120 => angulo O1PO2 = 60 => d^2=1+r^2-r; minimo en r=1/2 (d=sqrt3/2, triangulo rectangulo en O2); lente = semidisco de C_r + segmento de C de 60 grados = pi/8 + pi/6 - sqrt3/4. Area verificada por Monte Carlo. Confianza alta en (1),(2); media-alta en (3) (depende de leer 'angulo 120 fuera' como angulo de la lente=120)."
+}

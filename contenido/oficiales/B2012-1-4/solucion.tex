@@ -1,0 +1,59 @@
+% =====================================================================
+%  Cara B · MEXT 2012 · Sección 1 · Pregunta 4 (B2012-1-4)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+Se pide resolver la ecuación trigonométrica $\cos 2x + 3\cos x - 1 = 0$ para $x \in [0, \pi]$. MEXT evalúa elegir la forma adecuada de $\cos 2x$ (\VerHerramienta{TRI.DOBLE}) para unificar toda la ecuación en $\cos x$, factorizar la cuadrática resultante y filtrar sus raíces mediante $\lvert\cos x\rvert \le 1$ y el intervalo $[0, \pi]$. Sustituimos $\cos 2x = 2\cos^2 x - 1$, resolvemos en $\cos x$ y determinamos el único ángulo válido en $[0, \pi]$.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{$\cos 2x = 2\cos^2 x - 1$}{fórmula del ángulo doble (\VerHerramienta{TRI.DOBLE})}
+\F{\Ini{\cos 2x + 3\cos x - 1}{= (2\cos^2 x - 1) + 3\cos x - 1}}{sustituir $\cos 2x$}
+\F{\Sig{= 2\cos^2 x + 3\cos x - 2 = 0}}{ecuación de segundo grado en $\cos x$}
+\F{$(2\cos x - 1)(\cos x + 2) = 0$}{factorización}
+\F{Como $\lvert\cos x\rvert \le 1$ para todo $x \in \mathbb{R}$, se tiene $\cos x + 2 \ge 1 > 0$; luego $\cos x = \dfrac{1}{2}$}{se descarta $\cos x = -2$}
+\F{En $[0, \pi]$, $\cos x$ es estrictamente decreciente de $1$ a $-1$ y $\cos\dfrac{\pi}{3} = \dfrac{1}{2}$, luego $x = \dfrac{\pi}{3}$ es única}{unicidad en $[0, \pi]$}
+\F{Comprobación: $\cos\dfrac{2\pi}{3} + 3\cos\dfrac{\pi}{3} - 1 = -\dfrac{1}{2} + \dfrac{3}{2} - 1 = 0$}{sustituir en la ecuación inicial}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{\pi}{3}$}}
+
+\begin{Discusion}
+\Apartado{Descarte fuera de $[-1, 1]$ e influencia del intervalo}Toda ecuación de la forma $a\cos 2x + b\cos x + c = 0$ ($a \neq 0$) se convierte, con $t = \cos x$, en la cuadrática $2at^2 + bt + (c - a) = 0$. Al volver a $x$, solo producen ángulos reales las raíces con $-1 \le t \le 1$. Además, el número de soluciones depende del intervalo pedido:
+\begin{Cuenta}
+\F{En $[0, \pi]$, $\cos x$ toma cada valor de $[-1, 1]$ exactamente una vez: $\cos x = \dfrac{1}{2}$ da solo $x = \dfrac{\pi}{3}$}{inyectividad en $[0, \pi]$}
+\F{En $[0, 2\pi)$, $\cos x = \dfrac{1}{2}$ tendría dos soluciones: $x = \dfrac{\pi}{3}$ y $x = \dfrac{5\pi}{3}$}{simetría $\cos(2\pi - x) = \cos x$}
+\end{Cuenta}
+En \VerProblema{B2015-1-2} y \VerProblema{B2024-1-3} reaparecen las identidades del ángulo doble junto con el filtrado preciso por cuadrante e intervalo. El descarte de $\cos x = -2$ es el mismo gesto que descartar $u = -1$ cuando $u = 2^x > 0$ (\VerProblema{B2018-1-2}): toda sustitución hereda el rango de la variable nueva, y una cuadrática en la variable acotada $t = \sin x \in [-1, 1]$ volverá en \VerProblema{B2013-1-1}, allí para hallar un mínimo.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo (sustitución mental $t = \cos x$)}{≈ 1.5 min · ecuación cuadrática en $\cos x$}
+\begin{Cuenta}
+\F{$2t^2 + 3t - 2 = (2t - 1)(t + 2) = 0$, con $t = \cos x \in [-1, 1] \implies t = \dfrac{1}{2} \implies x = \dfrac{\pi}{3}$}{en $[0, \pi]$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · fórmula general y solución general de $\cos x = c$}
+% verif: limpiar
+\begin{Cuenta}
+\F{$t = \dfrac{-3 \pm \sqrt{9 + 16}}{4} = \dfrac{-3 \pm 5}{4}$, es decir, $t = \dfrac{1}{2}$ o $t = -2$}{fórmula de la ecuación de segundo grado}
+\F{Con $-1 \le t \le 1$ solo queda $\cos x = \dfrac{1}{2}$, es decir,\newline
+   \M{x = \pm\dfrac{\pi}{3} + 2k\pi, \quad k \in \mathbb{Z}}}{se descarta $t = -2$}
+\F{En $[0, \pi]$ solo cumple $x = \dfrac{\pi}{3}$}{$k = 0$ y signo $+$}
+\end{Cuenta}
+Conviene cuando la cuadrática no es factorizable a la vista o cuando el intervalo abarca más de media vuelta: en $[0, 2\pi)$ las soluciones serían $\frac{\pi}{3}$ y $\frac{5\pi}{3}$. Aquí, con coeficientes pequeños y el intervalo $[0, \pi]$, la factorización directa es más rápida.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Sustituir $\cos 2x = 1 - 2\cos^2 x$, con lo que $(1 - 2\cos^2 x) + 3\cos x - 1 = -2\cos^2 x + 3\cos x = 0$; descartando $\cos x = \frac{3}{2}$, queda $\cos x = 0$ y resulta $x = \frac{\pi}{2}$.}
+\DondeError{La identidad está invertida en signo: $\cos 2x = 2\cos^2 x - 1$, mientras que la forma con signo menos es $1 - 2\sin^2 x$ (lleva $\sin$, no $\cos$).}
+\Comprobacion{Para $x = \frac{\pi}{2}$, se obtiene $\cos\pi + 3\cos\frac{\pi}{2} - 1 = -2 \neq 0$. Ante cualquier duda sobre los signos de $\cos 2x$, basta probar $x = 0$: $\cos(2 \cdot 0) = 1$; la forma correcta da $2\cos^2 0 - 1 = 1$ y la errónea, $1 - 2\cos^2 0 = -1$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si una ecuación mezcla $\cos 2x$ y $\cos x$, sustituir $\cos 2x = 2\cos^2 x - 1$; si mezcla $\cos 2x$ y $\sin x$, usar $1 - 2\sin^2 x$.
+\Regla Al resolver en $t = \cos x$ (o $\sin x$), descartar toda raíz con $\lvert t\rvert > 1$ y contar las soluciones en el intervalo indicado: en $[0, \pi]$, $\cos x = t$ tiene solución única para cada $t \in [-1, 1]$.
+\end{LoQueTeLlevas}

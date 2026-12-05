@@ -1,0 +1,23 @@
+{
+  "id": "B2017-3",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [
+    "solucion",
+    "secciones"
+  ],
+  "herramientas_citadas": [
+    "CAL.VOLSEC"
+  ],
+  "problemas_citados": [
+    "B2017-2",
+    "B2016-2",
+    "B2020-3"
+  ],
+  "nivel_variacion": 2,
+  "nivel_transferencia": 2,
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_combinada": 3
+}

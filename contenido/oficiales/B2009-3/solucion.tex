@@ -1,0 +1,61 @@
+\FiguraLateral{solucion}
+\begin{Estrategia}
+«Inside the triangle» permite sumar las tres áreas parciales. La recta BP corta AC y divide en dos tanto al triángulo grande como al triángulo con vértice P y base AC. MEXT pide convertir esas áreas en una división de segmento y asociar a cada vértice el peso de su triángulo opuesto. Se puede resolver en dos divisiones de segmento o leer los pesos directamente con \VerHerramienta{VEC.AREAS}.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{División del lado AC}
+Sea $[XYZ]$ el área del triángulo XYZ. Como P es interior, Q está entre A y C y P está entre B y Q.
+\begin{Cuenta}
+\F{$[PAB] = [QAB] - [QAP]$}{P divide el lado BQ del triángulo ABQ}
+\F{$[PBC] = [QBC] - [QCP]$}{P divide el mismo lado BQ en el triángulo CBQ}
+\F{$[QAB]/[QBC] = AQ/QC$}{bases AQ y QC, con la altura desde B}
+\F{$[QAP]/[QCP] = AQ/QC$}{las mismas bases, con la altura desde P}
+\F{\M{\dfrac{AQ}{QC} = \dfrac{[PAB]}{[PBC]} = \dfrac{2}{3}}}{al restar las áreas se conserva el cociente común}
+\end{Cuenta}
+
+\Parte{(2)}{Vector de posición}
+\begin{Cuenta}
+\F{$\overrightarrow{OQ} = (3\vec{a} + 2\vec{c})/5$}{Q recorre dos quintas partes de A a C}
+\F{$[ABC] = (2 + 3 + 5)k = 10k$}{cada unidad de la razón representa un área $k > 0$}
+\F{\M{\dfrac{PQ}{BQ} = \dfrac{[PCA]}{[ABC]} = \dfrac{5}{10} = \dfrac{1}{2}}}{con la base AC, las alturas son proporcionales a PQ y BQ}
+\F{$P$ es el punto medio de BQ}{la otra mitad del segmento es BP}
+\F{\M{\overrightarrow{OP} = \dfrac{\vec{b} + \overrightarrow{OQ}}{2}}}{promedio de los vectores de los extremos}
+\F{\M{\overrightarrow{OP} = \dfrac{3\vec{a} + 5\vec{b} + 2\vec{c}}{10}}}{se sustituye el vector de Q y se reúne el denominador}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$2:3$}\Valor{2}{$\dfrac{1}{10}(3\vec{a} + 5\vec{b} + 2\vec{c})$}}
+
+\begin{Discusion}
+\Apartado{Cómo cambian los pesos si cambian las áreas}
+Si las áreas PAB, PBC y PCA están en razón $r:s:t$ con P interior, la primera casilla pasa a ser $r:s$. En la segunda, el peso de B es la fracción de altura de P medida desde AC. Al acercarse P a AC, cae el área PCA y disminuye ese peso. Los pesos de A y C se obtienen por el mismo argumento usando los lados BC y AB como bases.
+\begin{Cuenta}
+\F{\M{\overrightarrow{OP} = \dfrac{s\vec{a} + t\vec{b} + r\vec{c}}{r+s+t}}}{cada área acompaña al vértice que le queda enfrente}
+\end{Cuenta}
+\Apartado{Por qué las áreas son coordenadas}
+En un triángulo no degenerado se puede escribir $\overrightarrow{AP} = u\overrightarrow{AB}+v\overrightarrow{AC}$ de manera única porque los dos vectores de lado son independientes. El área de un triángulo XYZ es la mitad del valor absoluto del determinante de $\overrightarrow{XY}$ y $\overrightarrow{XZ}$. El determinante de $\overrightarrow{AB}$ y $\overrightarrow{AP}$ es $v$ veces el determinante de los lados. En el interior ambos tienen el mismo signo, de modo que el cociente de áreas ordinarias da $v$. Con el lado AC se obtiene $u$.
+\begin{Cuenta}
+\F{$\det(\overrightarrow{AB}, u\overrightarrow{AB} + v\overrightarrow{AC}) = v\det(\overrightarrow{AB}, \overrightarrow{AC})$}{porque $\det(\overrightarrow{AB}, \overrightarrow{AB}) = 0$}
+\F{$v=[PAB]/[ABC]$ y $u=[PCA]/[ABC]$}{cada área es la mitad del valor absoluto del determinante, con el mismo signo en el interior}
+\F{$1-u-v=[PBC]/[ABC]$}{las áreas parciales suman el área total}
+\end{Cuenta}
+Fuera del triángulo se deben conservar los signos de los determinantes, pues la suma de áreas ordinarias deja de representar el área total.
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Razones sobre la ceviana}{aprox. 3 min · punto interior}
+Leer $AQ:QC$ en las dos áreas contiguas a BP y comprobar qué parte de BQ ocupa P con la tercera área. Aquí el punto medio evita una segunda división fraccionaria.
+\end{MetodoDirecto}
+\TituloMetodo{Determinantes}{aprox. 5 min · triángulo no degenerado}
+Plantear $\overrightarrow{AP}$ en la base de los lados, calcular los cocientes orientados de áreas y, para hallar $\mathrm{Q}$, prescindir del peso de $\mathrm{B}$ y dividir los otros dos pesos por su suma. Esto requiere $\mathrm{P}\ne\mathrm{B}$ y que la suma de los pesos de $\mathrm{A}$ y $\mathrm{C}$ sea distinta de cero. Si se anula y $\mathrm{P}\ne\mathrm{B}$, entonces $\mathrm{BP}$ es paralela a $\mathrm{AC}$. Conviene cuando se dan coordenadas o $\mathrm{P}$ queda fuera.
+\end{Discusion}
+
+\begin{Trampa}
+\Error{Copiar las áreas en el orden del enunciado: $\overrightarrow{OP}=(2\vec{a}+3\vec{b}+5\vec{c})/10$.}
+\DondeError{El área tiene que corresponder al lado opuesto al vértice. PCA determina el peso de B, porque ambas alturas se miden sobre AC.}
+\Comprobacion{P es el punto medio de BQ. El coeficiente de $\vec{b}$ tiene que ser $1/2$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $\mathrm{P}$ es interior al triángulo no degenerado $\mathrm{ABC}$, su vector de posición es una suma ponderada de los vectores de los vértices. Los pesos de $\mathrm{A}$, $\mathrm{B}$ y $\mathrm{C}$ son las áreas de $\mathrm{PBC}$, $\mathrm{PCA}$ y $\mathrm{PAB}$, respectivamente, divididas por el área de $\mathrm{ABC}$.
+\Regla Si $\mathrm{P}$ es interior y $\mathrm{BP}$ corta $\mathrm{AC}$ en $\mathrm{Q}$, $AQ:QC=[PAB]:[PBC]$: las áreas de los dos triángulos que tienen BP como lado.
+\end{LoQueTeLlevas}

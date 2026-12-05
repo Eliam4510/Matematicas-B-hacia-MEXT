@@ -1,0 +1,59 @@
+% =====================================================================
+%  Para profundizar · MEXT 2020 · Sección 1 · Pregunta 3 (B2020-1-3)
+%  Opcional: solo si aporta una herramienta de nivel real. Empieza
+%  SIEMPRE con \Puente{…}: la frase que une el problema con el tema.
+% =====================================================================
+\begin{ParaProfundizar}{Posición de las raíces de una cuadrática}
+\Puente{La sustitución $t = x^2$ de este problema deja una cuadrática en $t$ de la que solo cuentan las raíces positivas. Siempre que un problema de examen pide raíces positivas, mayores que un número o dentro de un intervalo, el discriminante solo no basta: la suma, el producto y el signo de la función en el punto de comparación dan la condición sin calcular las raíces.}
+Sean $g(t) = pt^2 + qt + r$ con $p > 0$ (si $p < 0$, se cambia el signo de $g$), $D = q^2 - 4pr$, y $S = -q/p$ y $P = r/p$ la suma y el producto de las raíces. Estas condiciones \idea{se escriben sin resolver la ecuación}.
+
+\begin{Formula}
+\Entrada{Fórmula.}Sea $k$ un número real.
+\begin{Lista}
+\item Las dos raíces son reales y mayores que $k$ si y solo si $D \ge 0$, $-\frac{q}{2p} > k$ y $g(k) > 0$.
+\item Las dos raíces son reales distintas y $k$ queda entre ellas si y solo si $g(k) < 0$.
+\item Las dos raíces son reales y están en $(k_1, k_2)$ si y solo si $D \ge 0$, $k_1 < -\frac{q}{2p} < k_2$, $g(k_1) > 0$ y $g(k_2) > 0$.
+\end{Lista}
+Con $k = 0$: las dos raíces son positivas si y solo si $D \ge 0$, $S > 0$ y $P > 0$; son de signos opuestos si y solo si $P < 0$.
+\end{Formula}
+
+\Subtema{Demostración}
+En forma canónica, $g(t) = p\bigl(t + \frac{q}{2p}\bigr)^2 - \frac{D}{4p}$, con mínimo $-\frac{D}{4p}$ pues $p > 0$.
+\begin{Cuenta}
+\F{Si $g(k) < 0$, el mínimo en el vértice cumple $-\dfrac{D}{4p} \le g(k) < 0$, luego $D > 0$}{$p > 0$: dos raíces reales distintas $t_1 < t_2$}
+\F{Con $D \ge 0$ y raíces reales $t_1 \le t_2$: $g(t) = p(t - t_1)(t - t_2)$}{factorización por las raíces}
+\F{$g(k) < 0 \iff D > 0$ y $(k - t_1)(k - t_2) < 0 \iff t_1 < k < t_2$}{$p > 0$; producto negativo: factores de signos opuestos (segunda condición)}
+\F{Si $k < t_1 \le t_2$: ambos factores $k - t_i$ son negativos, luego $g(k) > 0$; y $k < t_1 \le \dfrac{t_1 + t_2}{2} = -\dfrac{q}{2p}$}{el eje de simetría pasa por el punto medio de las raíces}
+\F{Recíprocamente, $g(k) > 0$ deja a $k$ fuera de $[t_1, t_2]$, y $k < -\dfrac{q}{2p}$ lo deja a la izquierda: $k < t_1$}{si estuviera a la derecha, $k > t_2 \ge -\dfrac{q}{2p}$ (primera condición)}
+\F{Para el intervalo, se aplica lo anterior a $k_1$ y, por simetría, a $k_2$: raíces menores que $k_2$ si $g(k_2) > 0$ y $-\dfrac{q}{2p} < k_2$}{tercera condición}
+\F{Con $k = 0$: $g(0) = r$ y $-\dfrac{q}{2p} = \dfrac{S}{2}$, y $p > 0$ da $r > 0 \iff P > 0$\FinDemostracion}{caso de raíces positivas}
+\end{Cuenta}
+
+\Subtema{Aplicación a $x^4 + ax^2 + b = 0$}
+Con $g(t) = t^2 + at + b$ y $k = 0$, el número de soluciones reales sale de $D$, $S = -a$ y $P = b$:
+\begin{Lista}
+\item Cuatro: dos raíces positivas distintas, es decir, $a < 0$ y $0 < b < \frac{a^2}{4}$.
+\item Tres: raíces $0$ y una positiva, es decir, $b = 0$ y $a < 0$.
+\item Dos: raíces de signos opuestos ($b < 0$), o raíz doble positiva ($b = \frac{a^2}{4}$ y $a < 0$).
+\item Una: $b = 0$ y $a \ge 0$ (solo $x = 0$).
+\item Ninguna: $b > 0$ y ($a \ge 0$ o $b > \frac{a^2}{4}$).
+\end{Lista}
+
+\Subtema{Un ejemplo con comparación con un número}
+¿Para qué valores de $m$ tiene $t^2 - 4t + m = 0$ dos raíces reales mayores que $1$?
+% verif dato: g(t) = t**2 - 4*t + m
+\begin{Cuenta}
+\F{\M{D = 16 - 4m \ge 0 \iff m \le 4}}{primera condición}
+\F{El eje es $-\dfrac{q}{2p} = 2 > 1$}{se cumple para todo $m$}
+\F{\M{g(1) = 1 - 4 + m = m - 3 > 0 \iff m > 3}}{$g(k) > 0$ con $k = 1$}
+\F{Las tres condiciones: $3 < m \le 4$}{intersección}
+\F{Con $m = 3$: $g(t) = (t - 1)(t - 3)$, raíces $1$ y $3$; $1$ no es mayor que $1$}{comprobación del extremo excluido}
+\end{Cuenta}
+
+\Subtema{Dónde ahorra tiempo en el examen}
+\begin{Lista}
+\item \VerProblema{B2013-3}: en el tramo reflejado de $|x^2 - 3x + 2|$, la ecuación de intersección con la recta debe tener dos raíces distintas dentro del intervalo $(1, 2)$: es la tercera condición, con $k_1 = 1$ y $k_2 = 2$, pero con $D > 0$ en lugar de $D \ge 0$, porque una raíz doble daría una solución menos.
+\item \VerProblema{B2018-2}: la circunferencia con centro en el eje $y$ y tangente a la parábola en dos puntos lleva a una ecuación en $t = x^2$ con una raíz doble positiva, como en este problema.
+\end{Lista}
+En los dos, la condición sobre las raíces se escribe con $D$, el eje y el valor de $g$ en los extremos, sin calcular las raíces.
+\end{ParaProfundizar}

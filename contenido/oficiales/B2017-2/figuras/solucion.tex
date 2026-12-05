@@ -1,0 +1,51 @@
+% Figura lateral · MEXT 2017 · Sección 2 (B2017-2)
+% Parábola y = x^2, recta l: y = -x + 3/4 (a = -3/2, b = 1/2: el mínimo de (3)),
+% tangente en (b, b^2): y = x - 1/4, y región entre l y la parábola en rosa.
+% Escala igual en x y en y (10 mm por unidad) para que el ángulo recto se vea recto.
+% Ventana x en [-2, 1.5], y en [-0.85, 3.75]: 35 x 46 mm (lateral <= 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=10mm, y=10mm,
+  xmin=-2, xmax=1.5, ymin=-0.85, ymax=3.75,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-2mm},
+  xtick={-1.5,0.5}, xticklabels={$a$,$b$}, ytick=\empty,
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% Región entre l y la parábola, de a a b
+\addplot[name path=curL, draw=none, domain=-1.5:0.5, samples=2] {-x + 0.75};
+\addplot[name path=curP, draw=none, domain=-1.5:0.5, samples=60] {x^2};
+\addplot[fill=rosa, draw=none] fill between[of=curL and curP];
+
+% guías verticales punteadas hasta el eje x
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:-1.5,2.25) -- (axis cs:-1.5,0)
+  (axis cs:0.5,0.25) -- (axis cs:0.5,0);
+
+% tangente en (b, b^2): referencia discontinua
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-0.5:1.45, samples=2] {x - 0.25}
+  node[pos=.86, sloped, below, inner sep=1.2pt, text=gris60, font=\sffamily\fontsize{8}{9}\selectfont] {tangente};
+% parábola (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=-1.9:1.45, samples=120, smooth] {x^2};
+% recta l (elemento buscado: continua, azul)
+\addplot[line width=.9pt, color=azul, domain=-1.8:1.15, samples=2] {-x + 0.75};
+
+% ángulo recto en (b, b^2), en el cuadrante libre a la derecha
+\draw[line width=.4pt, color=gris60]
+  (axis cs:0.6414,0.1086) -- (axis cs:0.7828,0.25) -- (axis cs:0.6414,0.3914);
+
+% puntos de corte (resultado: azul relleno)
+\fill[color=azul] (axis cs:-1.5,2.25) circle[radius=.65mm];
+\fill[color=azul] (axis cs:0.5,0.25) circle[radius=.65mm];
+
+% rótulos
+\node[anchor=south, inner sep=1pt, text=tinta] at (axis cs:0.25,3.05) {$y = x^2$};
+\node[anchor=north west, inner sep=1pt, text=azul] at (axis cs:1.0,-0.1) {$l$};
+\node[anchor=center, inner sep=.5pt, text=tinta] at (axis cs:-0.7,0.98) {$S$};
+\end{axis}
+\end{tikzpicture}%

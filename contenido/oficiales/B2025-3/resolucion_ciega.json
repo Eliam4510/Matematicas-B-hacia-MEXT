@@ -1,0 +1,12 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "46",
+  "22",
+  "99",
+  "26",
+  "28",
+  "52"
+ ],
+ "notas": "A(m)∩B(n): elementos 6j-2 con 2j-1<=m y 3j-1<=n; suma de los J primeros = 3J^2+J=252 => J=9, luego 26<=n<=28, maximo 52; union por inclusion-exclusion 44+77-22."
+}

@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "1"
+ ],
+ "notas": "x+2y=5, x-2y=1 -> x=3,y=1; 5^(x-3y)=5^0=1."
+}

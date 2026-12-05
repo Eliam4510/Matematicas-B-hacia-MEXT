@@ -1,0 +1,26 @@
+\begin{Herramienta}
+\begin{Resultado}
+Sean dos progresiones aritméticas finitas de términos enteros, con primeros términos $a$ y $c$ y pasos positivos $d$ y $e$, respectivamente. Sea $L$ el mayor de $a$ y $c$, sea $U$ el menor de sus últimos términos y sea $\ell=\operatorname{mcm}(d,e)$. Un entero pertenece a las dos progresiones si y solo si está en $[L,U]$ y satisface el sistema
+\[
+x\equiv a\pmod d,\qquad x\equiv c\pmod e.
+\]
+Si $x_0$ satisface ambas congruencias, todos los términos comunes son los números de la forma $x_0+j\ell$, con $j$ entero, que pertenecen a $[L,U]$. Si el sistema no tiene solución, o si ninguna solución cae en ese intervalo, la intersección es vacía.
+\end{Resultado}
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Un entero es término de la primera progresión exactamente cuando cumple $x\equiv a\pmod d$ y está entre $a$ y su último término. Análogamente, es término de la segunda cuando cumple $x\equiv c\pmod e$ y está entre $c$ y su último término.}{los términos son $a+kd$, con $k$ entero desde $0$ hasta el último índice, y el paso es positivo}
+\F{Dos soluciones simultáneas $x$ y $x_0$ del sistema difieren en un múltiplo de $d$ y en uno de $e$.}{cada par comparte ambos residuos}
+\F{\M{x-x_0=j\ell,\qquad \ell=\operatorname{mcm}(d,e)}}{los múltiplos comunes son los múltiplos del mínimo común múltiplo}
+\F{Recíprocamente, sumar cualquier múltiplo de $\ell$ conserva ambos residuos.}{$d$ y $e$ dividen a $\ell$}
+\F{$L\le x_0+j\ell\le U$ es precisamente la restricción de ambos recorridos.\FinDemostracion}{extremos incluidos: no bajar de ninguno de los dos primeros términos ni pasar de ninguno de los dos últimos equivale a estar en $[L,U]$}
+\end{Cuenta}
+\end{Demostracion}
+\begin{CuandoSirve}
+\item Dos conjuntos vienen escritos como fórmulas lineales en índices enteros. Buscar un primer valor común y conservar los dos extremos.
+\item Si los pasos son pequeños, filtrar los términos de una lista por el residuo que exige la otra. Luego basta una división entera para contar los comunes.
+\item Una suma pedida determina un prefijo de la progresión común si sus términos son positivos. Si la otra progresión contiene ese prefijo no vacío y $t$ es su último término, el último término $T$ de la progresión cuya longitud se busca debe cumplir $T\ge t$. Si $t+\ell$ también pertenece a la otra progresión, se exige $t\le T<t+\ell$. Si esta ya se agotó, basta $T\ge t$.
+\end{CuandoSirve}
+\begin{CuandoNoSirve}
+Si $a-c$ no es divisible por $\operatorname{mcd}(d,e)$, el sistema no tiene solución y no hay términos comunes: una solución $x$ del sistema daría $a-c=(x-c)-(x-a)$, la diferencia de un múltiplo de $e$ y uno de $d$, y esa diferencia sí es divisible por ese divisor. Si los términos comunes pueden tener signos distintos, la suma de prefijos no tiene por qué crecer de manera estricta.
+\end{CuandoNoSirve}
+\end{Herramienta}

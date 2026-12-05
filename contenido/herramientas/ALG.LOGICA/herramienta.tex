@@ -1,0 +1,52 @@
+% =====================================================================
+%  Herramienta · Condición necesaria y condición suficiente (ALG.LOGICA)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2016 · Sección 1 · Pregunta 4). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Incluye la tabla de premisas (§15): cómo se lee cada frase del enunciado.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+%  El intervalo exterior se llama (u, v): la letra a queda para el parámetro
+%  de los problemas (|x - 2| < a en MEXT 2010 · Problema 3).
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[El intervalo $P = (c, d)$ (azul) queda dentro de $Q = (u, v)$ (negro) si y solo si $u \le c$ y $d \le v$. Entonces $p$ es suficiente para $q$, y $q$ es necesaria para $p$.]{herramienta}
+\begin{Resultado}
+Sean $p$ y $q$ dos condiciones sobre $x$, y $P$ y $Q$ los conjuntos de valores de $x$ que las cumplen. Estas frases dicen lo mismo: «$p$ es suficiente para $q$», «$q$ es necesaria para $p$», «si $p$, entonces $q$» y \idea{$P \subseteq Q$}. Equivalen a la contrapositiva, «si no $q$, entonces no $p$», no a la recíproca, «si $q$, entonces $p$» ($Q \subseteq P$). «Necesaria y suficiente» equivale a $P = Q$. Para intervalos abiertos con $c < d$,
+\[ (c, d) \subseteq (u, v) \iff u \le c \ \text{y}\ d \le v, \]
+con $\le$ aunque los intervalos sean abiertos.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{«$p$ es suficiente para $q$»: basta que se cumpla $p$ para que se cumpla $q$. Todo $x$ de $P$ está en $Q$}{definición: $P \subseteq Q$}
+\F{«$q$ es necesaria para $p$»: $p$ no puede cumplirse sin $q$. Otra vez, todo $x$ de $P$ está en $Q$}{definición: la misma inclusión}
+\F{Si además $Q \subseteq P$, entonces $P = Q$}{doble inclusión}
+\F{Un $x$ que cumple $p$ y no $q$ refuta «si $p$, entonces $q$»; y refuta igual «si no $q$, entonces no $p$»}{mismos contraejemplos: contrapositiva equivalente}
+\F{Con $P = \{1\}$ y $Q = \{1, 2\}$ se cumple $P \subseteq Q$ y no $Q \subseteq P$}{la recíproca no es equivalente}
+\F{Si $u \le c$ y $d \le v$, todo $x$ con $c < x < d$ cumple $u \le c < x < d \le v$, luego está en $(u, v)$}{encadenar las desigualdades}
+\F{Si $u > c$, los $x$ con $c < x < \min(u, d)$ están en $(c, d)$ y no en $(u, v)$; si $d > v$, los $x$ con $\max(v, c) < x < d$. Por tanto la inclusión exige $u \le c$ y $d \le v$\FinDemostracion}{hay tales $x$: $c < u$ y $c < d$; $v < d$ y $c < d$}
+\end{Cuenta}
+\end{Demostracion}
+
+\Subtitulo{Tabla de premisas}
+% verif: limpiar
+\begin{Cuenta}
+\F{«Si $p$, entonces $q$», «$p$ solo si $q$», «todo $p$ es $q$»}{$P \subseteq Q$: ningún $p$ sin $q$}
+\F{«Si no $q$, entonces no $p$» (contrapositiva)}{equivale a la anterior}
+\F{«Si $q$, entonces $p$» (recíproca)}{no equivale: es $Q \subseteq P$}
+\F{«Si no $p$, entonces no $q$» (inversa)}{contrapositiva de la recíproca: tampoco equivale}
+\F{«No hay casos con $p$ y con $q$», «ningún $p$ es $q$»}{$P \cap Q = \varnothing$: «si $p$, entonces no $q$»; su negación: «hay un caso con $p$ y con $q$»}
+\F{«Hay algún caso con $p$» (premisa de existencia)}{$P \neq \varnothing$}
+\F{Negación de «para todo $x$, $p$» y de «existe $x$ con $p$»}{«existe $x$ con no $p$» y «para todo $x$, no $p$»}
+\F{«La conclusión $C$ se deduce de las premisas»}{$C$ vale en todo conjunto que las cumple; la refuta uno que las cumpla sin $C$}
+\end{Cuenta}
+
+\begin{CuandoSirve}
+\item Un enunciado con premisas y conclusiones que pregunta cuáles «se deducen», como en \VerProblema{B2016-1-4}. Se deducen la contrapositiva de una premisa y el encadenamiento de dos (de $p \Rightarrow q$ y $q \Rightarrow r$ sale $p \Rightarrow r$). Para decidir en los dos sentidos, se listan las combinaciones de valores y se tachan las que alguna premisa prohíbe. Una conclusión «no hay …» o «si …, entonces …» se deduce si y solo si ninguna combinación restante la contradice; si una la contradice, ella y las que piden las premisas de existencia forman un conjunto que la refuta. Una conclusión «hay …» se deduce si y solo si alguna premisa de existencia, «hay casos con $r$», la obliga: toda combinación restante con $r$ la cumple.
+\item Condiciones sobre $x$ con «necesaria» o «suficiente» y un parámetro $a$, como en \VerProblema{B2010-3}: la condición declarada necesaria es el conjunto que contiene al otro, y la suficiente, el que queda dentro. Fijado eso, cada condición se pasa a intervalo y la comparación de extremos da el rango de $a$.
+\item Como comprobación, con un radio, como en $|x - x_0| < a$: la condición con parámetro da un rango $a \ge \dots$ si es la necesaria y $0 < a \le \dots$ si es la suficiente; al revés, la inclusión está invertida.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+La comparación con $\le$ vale entre dos abiertos (o dos cerrados). Si el de dentro incluye un extremo que el de fuera excluye, la desigualdad en ese extremo es estricta, $[c, d] \subseteq (u, v) \iff u < c$ y $d < v$, y ante la duda se prueba el caso de igualdad. Un intervalo vacío ($c \ge d$) está dentro de cualquiera, y una unión, como $x^2 > 4$ ($x < -2$ o $x > 2$), se compara pieza por pieza. Si \ingles{necessary and sufficient condition} o \ingles{if and only if} no comparan dos condiciones, como en \VerProblema{B2006-1-2} y en \VerProblema{B2019-1-4}, se pide solo el conjunto exacto.
+\end{CuandoNoSirve}
+\end{Herramienta}

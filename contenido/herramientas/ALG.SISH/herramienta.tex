@@ -1,0 +1,36 @@
+% =====================================================================
+%  Herramienta · Sistemas lineales homogéneos y determinante (ALG.SISH)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2024 · Sección 1 · Pregunta 5). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/. Sin figura: el resultado es algebraico.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Sea $A$ una matriz real \idea{cuadrada}, de orden $n$. El sistema homogéneo $A\vec{x} = \vec{0}$ tiene siempre la solución trivial $\vec{x} = \vec{0}$, y tiene alguna solución no trivial si y solo si
+\[ \det A = 0. \]
+Si los coeficientes dependen de un parámetro $a$, los valores buscados son las raíces de $\det A(a) = 0$. Cuando esa ecuación es $\alpha a^2 + \beta a + \gamma = 0$, con $\alpha \neq 0$ y discriminante positivo, hay dos valores reales cuya suma es $-\beta/\alpha$ y cuyo producto es $\gamma/\alpha$, sin necesidad de resolverla.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Si $\det A \neq 0$, existe $A^{-1}$ y\newline
+   \M{\vec{x} = A^{-1}(A\vec{x}) = A^{-1}\vec{0} = \vec{0}}}{solo hay la solución trivial}
+\F{Si $\det A = 0$, $A$ no es invertible y su rango es menor que $n$: las $n$ columnas $c_1, \dots, c_n$ son linealmente dependientes}{hecho conocido: $\det A \neq 0 \iff A$ invertible $\iff$ rango $n$}
+\F{Existen $x_1, \dots, x_n$ no todos nulos con $x_1 c_1 + \cdots + x_n c_n = \vec{0}$}{definición de dependencia lineal}
+\F{\M{A\vec{x} = x_1 c_1 + \cdots + x_n c_n = \vec{0}}, con $\vec{x} \neq \vec{0}$}{producto de una matriz por un vector: combinación de columnas}
+\F{\M{\alpha(a - a_1)(a - a_2) = \alpha a^2 - \alpha(a_1 + a_2)\,a + \alpha a_1 a_2}}{si $a_1$ y $a_2$ son las raíces, es $\alpha a^2 + \beta a + \gamma$}
+\F{\M{a_1 + a_2 = -\dfrac{\beta}{\alpha},\quad a_1 a_2 = \dfrac{\gamma}{\alpha}}\FinDemostracion}{comparar coeficientes}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado dice que un sistema homogéneo con parámetro «tiene soluciones no triviales», o «distintas de $(0, 0, 0)$»: se plantea $\det A(a) = 0$. Si solo se pide la suma o el producto de los valores de $a$, se leen en los coeficientes, sin resolver, con las relaciones de Vieta: las de la cuadrática, como en \VerProblema{B2007-1-5}, y las análogas de la cúbica, como en \VerProblema{B2023-1-4}.
+\item Hay términos con el parámetro o con las incógnitas en los dos lados de las ecuaciones, como $ax + y + z = 3x$: se pasa todo al lado izquierdo para leer la matriz. Con $A\vec{x} = \lambda\vec{x}$ resulta $\det(A - \lambda I) = 0$, la ecuación de los valores propios.
+\item Antes de desarrollar un determinante de orden 3 con parámetro, conviene buscar combinaciones de filas que den ceros. Sumar a una fila un múltiplo de otra no cambia las soluciones, porque se deshace restando el mismo múltiplo, ni cambia $\det A$, porque el determinante es lineal en cada fila y se anula si dos filas son iguales; multiplicar una fila por una expresión en $a$, en cambio, multiplica $\det A$ por ella y puede añadir raíces falsas. Si una combinación deja una fila con dos ceros, el determinante se reduce a un menor de $2 \times 2$; si no aparece en unos segundos, se desarrolla por la fila con más ceros, y el resultado puede ser de grado 3, como ocurre siempre con $\det(A - \lambda I)$ de orden 3.
+\item La misma condición $\det = 0$ aparece con otras palabras: «infinitas soluciones» de un sistema homogéneo cuadrado, tres vectores de $\mathbb{R}^3$ «coplanares» o «linealmente dependientes», dos vectores no nulos del plano «paralelos», como en \VerProblema{B2023-1-6}, y tres rectas «concurrentes», como en \VerProblema{B2013-1-3}: si dos de ellas se cortan, la tercera pasa por ese punto si y solo si el determinante de los coeficientes es nulo, aunque allí cortar dos rectas y sustituir es más rápido.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Con segundo miembro no nulo, $A\vec{x} = \vec{b}$, la condición $\det A = 0$ no asegura soluciones: con $\det A \neq 0$ hay exactamente una, $\vec{x} = A^{-1}\vec{b}$, pero con $\det A = 0$ hay ninguna o infinitas, y se decide eliminando; así, $x + y = 1$ y $2x + 2y = 3$ tienen $\det = 0$ y ninguna solución. Si el sistema es homogéneo pero el número de ecuaciones no es igual al de incógnitas, no hay determinante: con más incógnitas que ecuaciones, como $x + y + z = 0$ y $x - y + z = 0$, siempre hay soluciones no triviales, por ejemplo $(1, 0, -1)$; con más ecuaciones que incógnitas, solo si el rango es menor que el número de incógnitas. Tampoco dice cuántas soluciones independientes hay: $\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$ y $\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$ tienen determinante nulo, pero sus soluciones forman una recta en el primer caso y todo el plano en el segundo; eso lo da el rango.
+\end{CuandoNoSirve}
+\end{Herramienta}

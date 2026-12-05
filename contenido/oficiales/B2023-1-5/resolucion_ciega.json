@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "\\frac{8}{59}"
+ ],
+ "notas": "4-a^3 en [5/8,59/8] (positivo); el minimo de 1/(4-a^3) se da en a=-3/2: 8/59."
+}

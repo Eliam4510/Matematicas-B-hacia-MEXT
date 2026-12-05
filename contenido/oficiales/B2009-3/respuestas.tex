@@ -1,0 +1,67 @@
+\begin{SolucionPractica}{gemela}
+\Pista{Comparar cada par de triángulos con bases sobre AC.}
+\Pista{Usar AC como base para hallar qué parte de BQ es PQ.}
+\Respuesta{\Valor{1}{$4:7$}\Valor{2}{$(7\vec a+2\vec b+4\vec c)/13$}}
+\begin{Cuenta}
+\F{$AQ:QC=[PAB]:[PBC]=4:7$}{misma razón de bases antes y después de restar los triángulos con vértice P}
+\F{$\overrightarrow{OQ}=(7\vec a+4\vec c)/11$}{fracción $4/11$ del recorrido de A a C}
+\F{$[ABC]=(4+7+2)k=13k$}{cada unidad de área es $k$}
+\F{$PQ/BQ=[PCA]/[ABC]=2/13$}{misma base AC, alturas proporcionales a PQ y BQ}
+\F{$BP/BQ=1-2/13=11/13$}{P está entre B y Q}
+\F{\M{\overrightarrow{OP}=\dfrac{2\vec b+11\overrightarrow{OQ}}{13}}}{división de BQ}
+\F{\M{\overrightarrow{OP}=\dfrac{7\vec a+2\vec b+4\vec c}{13}}}{sustitución del vector de Q}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{La posición sobre el triángulo se identifica con los tres pesos.}
+\Pista{El peso de B mide la fracción de altura de P sobre AC.}
+\Respuesta{$8:5:3$ y $13:3$.}
+\begin{Cuenta}
+\F{$5+3+8=16$, con los tres pesos positivos}{una combinación convexa estricta está en el interior}
+\F{$[PAB]/[ABC]=8/16$}{peso del vértice C, opuesto a AB}
+\F{$[PBC]/[ABC]=5/16$}{peso de A, opuesto a BC}
+\F{$[PCA]/[ABC]=3/16$}{peso de B, opuesto a CA}
+\F{$[PAB]:[PBC]:[PCA]=8:5:3$}{se elimina el denominador común}
+\F{$PQ/BQ=3/16$ y $BP/BQ=13/16$}{fracción de altura y su complemento}
+\F{$BP:PQ=13:3$}{se divide por la misma longitud BQ}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Equilibrar los momentos respecto de cada eje.}
+\Pista{Los coeficientes de la combinación de posiciones son las masas divididas entre la masa total.}
+\Respuesta{\Valor{1}{$(3,7)$}}
+\begin{Cuenta}
+\F{$2+3+7=12$ kg}{masa total de los puntos; la placa no aporta masa}
+\F{$2\cdot 0+3\cdot 12+7\cdot 0=36$}{momento respecto del eje vertical}
+\F{$2\cdot 0+3\cdot 0+7\cdot 12=84$}{momento respecto del eje horizontal}
+\F{$(36/12,84/12)=(3,7)$}{se divide cada momento entre la masa total}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Un punto de una recta se escribe con un parámetro: $\overrightarrow{OP}=\vec a+s\,(\overrightarrow{OD}-\vec a)$ sobre AD y $\overrightarrow{OP}=\overrightarrow{OF}+t\,(\overrightarrow{OG}-\overrightarrow{OF})$ sobre FG (\VerHerramienta{VEC.PARAL}). Antes hay que escribir $\overrightarrow{OD}$, $\overrightarrow{OF}$ y $\overrightarrow{OG}$ con $\vec a$, $\vec b$ y $\vec c$.}
+\Pista{Las dos expresiones de $\overrightarrow{OP}$ tienen coeficientes de suma $1$. Como ABC no es degenerado, esos coeficientes son únicos: al igualar los de $\vec b$ y los de $\vec c$ salen $s$ y $t$.}
+\Pista{Con $\overrightarrow{OP}$ ya escrito, cada coeficiente es el área del triángulo opuesto al vértice, dividida entre $[ABC]$ (\VerHerramienta{VEC.AREAS}). Falta ordenar las áreas como pide el enunciado.}
+\Respuesta{$\overrightarrow{OP}=(5\vec a+4\vec b+2\vec c)/11$ y $[PAB]:[PBC]:[PCA]=2:5:4$.}
+Como ABC no es degenerado, $\overrightarrow{AB}$ y $\overrightarrow{AC}$ no son paralelos. Si dos expresiones de un mismo punto tienen coeficientes de suma $1$, su resta es $\mu\,\overrightarrow{AB}+\nu\,\overrightarrow{AC}=\vec 0$, donde $\mu$ y $\nu$ son las diferencias entre los coeficientes de $\vec b$ y de $\vec c$. Esa combinación nula obliga a $\mu=\nu=0$ (\VerHerramienta{VEC.PARAL}), de modo que los coeficientes coinciden. La recta AD aporta una expresión de P y la recta FG, otra. Como FG no pasa por ningún vértice, no basta leer las áreas: hay que cortar las dos rectas y, solo después, pasar de los coeficientes a las áreas.
+\begin{Cuenta}
+\F{\M{\overrightarrow{OD}=\vec b+\dfrac{1}{3}(\vec c-\vec b)=\dfrac{2\vec b+\vec c}{3}}}{BD es un tercio de BC, pues $BD:DC=1:2$}
+\F{\M{\overrightarrow{OF}=\dfrac{\vec a+\vec b}{2}}}{F es el punto medio de AB}
+\F{\M{\overrightarrow{OG}=\vec a+\dfrac{2}{3}(\vec c-\vec a)=\dfrac{\vec a+2\vec c}{3}}}{AG son dos tercios de AC, pues $AG:GC=2:1$}
+\F{\M{\overrightarrow{OP}=(1-s)\,\vec a+s\,\overrightarrow{OD}=(1-s)\,\vec a+\dfrac{2s}{3}\,\vec b+\dfrac{s}{3}\,\vec c}}{P está en AD: $\overrightarrow{OP}=\vec a+s\,(\overrightarrow{OD}-\vec a)$}
+\F{$\overrightarrow{OP}=(1-t)\,\overrightarrow{OF}+t\,\overrightarrow{OG}$}{P está en FG: $\overrightarrow{OP}=\overrightarrow{OF}+t\,(\overrightarrow{OG}-\overrightarrow{OF})$}
+\F{\M{\overrightarrow{OP}=\dfrac{3-t}{6}\,\vec a+\dfrac{1-t}{2}\,\vec b+\dfrac{2t}{3}\,\vec c}}{coeficiente de $\vec a$: $\dfrac{1-t}{2}+\dfrac{t}{3}=\dfrac{3-t}{6}$}
+\F{$\dfrac{2s}{3}=\dfrac{1-t}{2}$ y $\dfrac{s}{3}=\dfrac{2t}{3}$}{coeficientes únicos de $\vec b$ y de $\vec c$ en las dos expresiones}
+\F{$s=2t$}{la segunda igualdad, multiplicada por $3$}
+\F{$\dfrac{4t}{3}=\dfrac{1-t}{2}$, es decir, $8t=3-3t$}{se sustituye $s=2t$ en la primera igualdad}
+\F{\M{t=\dfrac{3}{11}, \qquad s=\dfrac{6}{11}}}{$11t=3$ y $s=2t$}
+\F{$0<t<1$}{AD corta de verdad al segmento FG, como dice el enunciado}
+\F{\M{\overrightarrow{OP}=\dfrac{5\vec a+4\vec b+2\vec c}{11}}}{con $s=6/11$: $1-s=\dfrac{5}{11}$, $\dfrac{2s}{3}=\dfrac{4}{11}$ y $\dfrac{s}{3}=\dfrac{2}{11}$}
+\F{$\dfrac{3-t}{6}=\dfrac{5}{11}$, $\dfrac{1-t}{2}=\dfrac{4}{11}$ y $\dfrac{2t}{3}=\dfrac{2}{11}$}{comprobación en la expresión sobre FG, con $t=3/11$}
+\F{$\dfrac{5}{11}$, $\dfrac{4}{11}$ y $\dfrac{2}{11}$ son positivos y suman $1$}{P es interior al triángulo (\VerHerramienta{VEC.AREAS})}
+\F{$[PBC]:[PCA]:[PAB]=5:4:2$}{cada coeficiente es el área del triángulo opuesto al vértice}
+\F{\M{[PAB]:[PBC]:[PCA]=2:5:4}}{se reordenan las áreas como pide el enunciado}
+\end{Cuenta}
+\end{SolucionPractica}

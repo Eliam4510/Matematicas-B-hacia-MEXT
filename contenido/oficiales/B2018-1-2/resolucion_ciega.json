@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "-2"
+ ],
+ "notas": "t=2^x: 4t^2+3t-1=0, t=1/4 (t=-1 descartado), x=-2."
+}

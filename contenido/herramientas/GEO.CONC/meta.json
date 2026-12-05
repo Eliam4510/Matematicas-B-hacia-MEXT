@@ -1,0 +1,10 @@
+{
+  "codigo": "GEO.CONC",
+  "tipo": "herramienta",
+  "nombre": "Rectas concurrentes y haces de rectas",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

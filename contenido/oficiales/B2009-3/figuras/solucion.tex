@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=6mm,y=6mm,font=\fontsize{8.5}{10}\selectfont]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (1,4);
+  \coordinate (C) at (5,0);
+  \coordinate (Q) at (2,0);
+  \coordinate (P) at (1.5,2);
+  \draw[tinta,line width=.7pt] (A)--(B)--(C)--cycle;
+  \draw[azul,line width=.9pt] (B)--(Q);
+  \draw[gris60,line width=.6pt,dash pattern=on 2.6pt off 1.8pt] (A)--(P)--(C);
+  \foreach \p/\pos in {A/below left,B/above,C/below right,P/right} {
+    \filldraw[fill=papel,draw=tinta] (\p) circle[radius=.6mm] node[\pos,inner sep=2pt] {$\p$};
+  }
+  \fill[azul] (Q) circle[radius=.65mm] node[below,inner sep=2pt] {$Q$};
+\end{tikzpicture}

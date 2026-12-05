@@ -1,0 +1,7 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "6"
+  ],
+  "notas": "t=sin x en [-1,1], -t^2+3t+10 es creciente en [-1,1] => min en t=-1: 6."
+}

@@ -1,0 +1,90 @@
+% =====================================================================
+%  Cara B · MEXT 2017 · Sección 1 · Pregunta 4 (B2017-1-4)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Modelo: contenido/oficiales/B2019-1-3/.
+% =====================================================================
+\FiguraLateral[Para $t = \frac{1}{3}$ la recta corta de nuevo la circunferencia en $\mathrm{Q}\bigl(\frac{4}{5}, \frac{3}{5}\bigr)$. La casilla pide la abscisa $a$ de $\mathrm{Q}$ en función de $t$.]{solucion}
+\begin{Estrategia}
+Se pide la abscisa $a$ del segundo punto $\mathrm{Q}$ en que la recta por $\mathrm{P}(-1, 0)$ y $\mathrm{T}(0, t)$ corta la circunferencia, como función de $t$ y con el denominador $1 + t^2$ ya escrito. MEXT evalúa si se reconoce que $\mathrm{P}$ es un punto de la circunferencia y, por tanto, una solución conocida: al sustituir la recta queda la \idea{ecuación de intersección} (\VerHerramienta{GEO.CIRREC}), de segundo grado, una de cuyas raíces es $-1$; la otra, $a$, sale del producto de las raíces (\VerHerramienta{CUA.VIETA}) sin factorizar ni usar la fórmula cuadrática con $t$ literal. Procedemos con la recta, su sustitución, la raíz conocida, el producto de raíces y la lectura de los coeficientes del numerador.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: a = (1 - t**2)/(1 + t**2); b = 2*t/(1 + t**2)
+\begin{Cuenta}
+\F{La recta por $\mathrm{P}(-1, 0)$ y $\mathrm{T}(0, t)$ tiene pendiente $\dfrac{t - 0}{0 - (-1)} = t$ y ordenada en el origen $t$:\newline
+   \M{y = t(x + 1)}}{recta por dos puntos}
+\F{Sustituir en la circunferencia:\newline
+   \M{x^2 + t^2(x + 1)^2 = 1}}{ecuación de intersección}
+\F{Desarrollando y agrupando,\newline
+   \M{(1 + t^2)\,x^2 + 2t^2\,x + t^2 - 1 = 0}}{segundo grado en $x$, con coeficiente principal $1 + t^2 > 0$}
+\F{$x = -1$ es raíz: $(1 + t^2) - 2t^2 + t^2 - 1 = 0$}{$\mathrm{P}$ está en la recta y en la circunferencia}
+\F{Sea $a$ la otra raíz. El producto de las dos es\newline
+   \M{(-1)\,a = \dfrac{t^2 - 1}{1 + t^2}, \qquad a = \dfrac{1 - t^2}{1 + t^2}}}{producto de raíces $=$ término independiente sobre coeficiente principal}
+\F{Con la suma de raíces: $(-1) + a = -\dfrac{2t^2}{1 + t^2}$, es decir, $a = \dfrac{1 + t^2 - 2t^2}{1 + t^2} = \dfrac{1 - t^2}{1 + t^2}$}{comprobación; suma $=$ menos el coeficiente lineal sobre el principal}
+\F{La otra raíz nunca es $-1$: $a + 1 = \dfrac{2}{1 + t^2} > 0$. Además, la distancia del centro a la recta $tx - y + t = 0$ es $d = \dfrac{\lvert t \rvert}{\sqrt{1 + t^2}} < 1$}{$d < r$: dos puntos distintos para todo $t$}
+\F{Numerador: $1 - t^2 = 1 + 0\cdot t + (-1)\,t^2$}{coeficientes de $\cnum{1} + \cnum{2}\,t + \cnum{3}\,t^2$, válidos para todo $t$}
+\F{Ordenada: $b = t(a + 1) = \dfrac{2t}{1 + t^2}$, y\newline
+   \M{a^2 + b^2 = \dfrac{(1 - t^2)^2 + 4t^2}{(1 + t^2)^2} = \dfrac{(1 + t^2)^2}{(1 + t^2)^2} = 1}}{$\mathrm{Q}$ está en la circunferencia}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{1}\Valor{2}{0}\Valor{3}{$-1$}}
+
+\begin{Discusion}
+\Apartado{Generalización}La recta de pendiente $t$ por $\mathrm{P}$ recorre, al variar $t$, todos los puntos de la circunferencia unidad menos $\mathrm{P}$. Un punto $(a, b)$ con $a \neq -1$ se obtiene con $t = \frac{b}{a + 1}$ y solo con ese valor; el propio $\mathrm{P}$ no corresponde a ningún $t$, porque la recta $x = -1$ es vertical y tangente ($d = 1 = r$). Las coordenadas de $\mathrm{Q}$ en función de $t$ son
+\[ \mathrm{Q}\left(\dfrac{1 - t^2}{1 + t^2},\ \dfrac{2t}{1 + t^2}\right). \]
+Si $t$ es racional, $\mathrm{Q}$ tiene coordenadas racionales, y recíprocamente. Con $t = \frac{n}{k}$ y enteros $n, k$:
+% verif: a = (k**2 - n**2)/(k**2 + n**2); b = 2*n*k/(k**2 + n**2)
+\begin{Cuenta}
+\F{\M{a = \dfrac{k^2 - n^2}{k^2 + n^2}, \qquad b = \dfrac{2nk}{k^2 + n^2}}}{$t = n/k$ en el resultado, multiplicando numerador y denominador por $k^2$}
+\F{$(k^2 - n^2)^2 + (2nk)^2 = (k^2 + n^2)^2$}{$a^2 + b^2 = 1$ con denominador común: terna pitagórica}
+\F{$t = \dfrac{1}{3}$: $\mathrm{Q}\left(\dfrac{4}{5}, \dfrac{3}{5}\right)$; $t = \dfrac{2}{3}$: $\mathrm{Q}\left(\dfrac{5}{13}, \dfrac{12}{13}\right)$}{ternas $(4, 3, 5)$ y $(5, 12, 13)$}
+\end{Cuenta}
+Para una circunferencia de radio $R$ y la recta de pendiente $t$ por $(-R, 0)$ el mismo cálculo da $a = R\,\frac{1 - t^2}{1 + t^2}$.
+
+% verif: limpiar
+\Apartado{La matemática detrás}Es la parametrización racional de la circunferencia, y su significado es angular: si $\mathrm{Q} = (\cos\theta, \sin\theta)$ con $-\pi < \theta < \pi$, entonces $t = \tan(\theta/2)$. El teorema del ángulo inscrito dice que un ángulo inscrito mide la mitad del ángulo central que abarca el mismo arco (\VerHerramienta{GEO.CIRCUNS}); geométricamente, un mismo arco se ve desde el centro con el doble de abertura que desde un punto de la circunferencia. Paso a paso, con $\mathrm{P}'(1, 0)$ el extremo opuesto del diámetro por $\mathrm{P}$ y $\mathrm{O}$ el origen:
+\begin{Cuenta}
+\F{El arco de $\mathrm{P}'$ a $\mathrm{Q}$ tiene ángulo central $\angle\mathrm{P}'\mathrm{O}\mathrm{Q} = \lvert\theta\rvert$}{$\mathrm{Q} = (\cos\theta, \sin\theta)$ y $\mathrm{P}' = (1, 0)$}
+\F{El ángulo inscrito en $\mathrm{P}$ que abarca ese arco es $\angle\mathrm{P}'\mathrm{P}\mathrm{Q} = \lvert\theta\rvert/2$}{ángulo inscrito $=$ mitad del central}
+\F{$\mathrm{PP}'$ es el eje $x$: la recta $\mathrm{PQ}$ tiene inclinación $\theta/2$ y pendiente $t = \tan(\theta/2)$}{la tangente es impar: vale también para $\theta < 0$}
+\F{\M{a = \cos\theta = \dfrac{1 - \tan^2(\theta/2)}{1 + \tan^2(\theta/2)} = \dfrac{1 - t^2}{1 + t^2}}}{fórmula del ángulo mitad, que coincide con el resultado de la Solución}
+\F{\M{b = \sin\theta = \dfrac{2\tan(\theta/2)}{1 + \tan^2(\theta/2)} = \dfrac{2t}{1 + t^2}}}{ídem; con $\theta = \pi/2$ es $t = 1$ y $\mathrm{Q} = (0, 1)$}
+\end{Cuenta}
+Es la sustitución $t = \tan(\theta/2)$ que convierte una expresión racional en $\sin\theta$ y $\cos\theta$ en una racional en $t$. Leída al revés, la pendiente de la bisectriz de un ángulo con vértice en el origen y un lado sobre el eje $x$ es la tangente de su mitad, como en \VerProblema{B2019-1-2}.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · solo porque el enunciado fija la forma de la respuesta}
+\begin{Cuenta}
+\F{$t = 0$: la recta es $y = 0$ y corta de nuevo en $(1, 0)$; $a = 1 = \dfrac{\cnum{1}}{1}$, de donde $\cnum{1} = 1$}{sustituir $t = 0$ en la forma dada}
+\F{$t = 1$: $y = x + 1$ corta en $(0, 1)$; $0 = \dfrac{1 + \cnum{2} + \cnum{3}}{2}$, de donde $\cnum{2} + \cnum{3} = -1$}{sustituir $t = 1$}
+\F{$t = -1$: $y = -x - 1$ corta en $(0, -1)$; $0 = \dfrac{1 - \cnum{2} + \cnum{3}}{2}$, de donde $-\cnum{2} + \cnum{3} = -1$}{sustituir $t = -1$}
+\F{Sumando y restando: $\cnum{3} = -1$ y $\cnum{2} = 0$}{sistema de dos ecuaciones lineales}
+\end{Cuenta}
+\end{MetodoDirecto}
+Este camino no deduce la forma de $a$: parte de la forma que da el enunciado y determina únicamente los tres coeficientes, con tres casos que se resuelven sin álgebra. Sirve para rellenar casillas y como comprobación. No vale si la forma de la respuesta no está dada.
+\TituloMetodo{Método general}{≈ 2–3 min · la ecuación de intersección con el producto de raíces, como en la Solución}
+Vale sin que el enunciado dé la forma de $a$, y da también $b$. La alternativa al producto de raíces es extraer de la ecuación el factor $x + 1$ de la raíz conocida:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{x^2 - 1 + t^2(x + 1)^2}}{ecuación de intersección sin desarrollar: se ahorra la expansión}
+\F{\SigA{= (x + 1)(x - 1) + t^2(x + 1)^2}}{$x^2 - 1 = (x + 1)(x - 1)$}
+\F{\SigA{= (x + 1)\bigl[(1 + t^2)\,x + t^2 - 1\bigr]}}{se extrae el factor de la raíz $-1$}
+\F{\M{(1 + t^2)\,x + t^2 - 1 = 0 \iff x = \dfrac{1 - t^2}{1 + t^2}}}{el otro factor da la otra raíz}
+\end{Cuenta}
+Aquí el factor $x + 1$ aparece al reconocer la diferencia de cuadrados. El producto de raíces solo requiere el coeficiente principal y el término independiente, aunque el factor no resulte visible. Con la forma de la respuesta ya fijada, evaluar los casos del método directo ahorra la expansión. Si la forma es desconocida, el producto de raíces obtiene la expresión completa; el caso $t=0$ sirve de comprobación. En \VerProblema{B2023-1-4} también se aprovechaban puntos comunes ya conocidos: allí daban dos raíces de la ecuación de intersección con una cúbica, y la suma de las tres raíces daba la abscisa restante.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{El producto de las raíces es $\frac{t^2 - 1}{1 + t^2}$ y ese es el valor de $a$: el numerador $-1 + 0\cdot t + 1\cdot t^2$ da \cnum{1} $= -1$, \cnum{2} $= 0$ y \cnum{3} $= 1$.}
+\DondeError{Ese cociente es el producto de las dos raíces, $(-1)\cdot a$, y no la raíz $a$: la raíz $-1$ ya es conocida y entra en el producto. El resultado erróneo es $-a$, con el signo del numerador cambiado.}
+\Comprobacion{Con $t = 0$ la recta es $y = 0$ y corta de nuevo en $(1, 0)$, de modo que $a$ debe valer $1$. La fórmula errónea da $a = -1$, la abscisa del propio $\mathrm{P}$, que el enunciado excluye.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Al sustituir una recta no vertical $y = mx + k$ en una circunferencia queda una ecuación de segundo grado en $x$ de coeficiente principal $1 + m^2$; sus raíces son las abscisas de los puntos comunes, y hay dos, uno o ninguno según $d < r$, $d = r$ o $d > r$, con $d$ la distancia del centro a la recta y $r$ el radio.
+\Regla Si un punto común es conocido, la otra abscisa sale de la suma o del producto de las raíces: $x_2 = \text{suma} - x_1$ o $x_2 = \text{producto}/x_1$ si $x_1\ne 0$. Suma y producto incluyen siempre las dos raíces: el producto no es la raíz buscada.
+\Regla La recta de pendiente $t$ por $(-1, 0)$ corta la circunferencia unidad de nuevo en $\left(\frac{1 - t^2}{1 + t^2},\ \frac{2t}{1 + t^2}\right)$, y $t = \tan(\theta/2)$ para el punto $(\cos\theta, \sin\theta)$ con $-\pi<\theta<\pi$.
+\end{LoQueTeLlevas}

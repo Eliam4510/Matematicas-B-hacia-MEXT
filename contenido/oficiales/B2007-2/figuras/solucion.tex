@@ -1,0 +1,63 @@
+% Figura lateral · MEXT 2007 · Sección 2 (B2007-2)
+% Sección axial genérica (h = 3, r = sqrt(3)): triángulo isósceles ABC de
+% base 2r y altura h, circunferencia inscrita de centro O(0, 1) y radio 1,
+% radio perpendicular OT = 1 a la generatriz AC en T(sqrt(3)/2, 3/2).
+% Escala isométrica 8.6 mm/u: ancho total ~39.5 mm (<= 41.9 mm).
+\begin{tikzpicture}[x=8.6mm, y=8.6mm, font=\fontsize{8.5}{10}\selectfont]
+  % Coordenadas exactas (h = 3, r = sqrt(3) ≈ 1.73205)
+  \coordinate (A) at (0,3);
+  \coordinate (B) at (-1.73205,0);
+  \coordinate (C) at (1.73205,0);
+  \coordinate (M) at (0,0);
+  \coordinate (O) at (0,1);
+  \coordinate (T) at (0.86603,1.5);
+
+  % Guías horizontales para la llave de altura h (izquierda)
+  \draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+    (A) -- (-2.05,3)
+    (B) -- (-2.05,0);
+  \draw[line width=.45pt, color=gris60, decorate, decoration={brace, amplitude=1.1mm}]
+    (-2.05,0.03) -- (-2.05,2.97)
+    node[midway, left=1.4mm, inner sep=.5pt, text=tinta] {$h$};
+
+  % Eje de simetría AM (referencia discontinua en AO)
+  \draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (A) -- (O);
+
+  % Triángulo isósceles ABC y circunferencia inscrita (trazo principal)
+  \draw[line width=.7pt, color=tinta] (B) -- (A) -- (C) -- cycle;
+  \draw[line width=.7pt, color=tinta] (O) circle[radius=1];
+
+  % Radios perpendiculares OM = 1 y OT = 1, y radio de la base MC = r (azul)
+  \draw[line width=.9pt, color=azul] (O) -- (M);
+  \draw[line width=.9pt, color=azul] (O) -- (T);
+  \draw[line width=.9pt, color=azul] (M) -- (C);
+
+  % Ángulos rectos en M y en T (lado 0.19 u)
+  \draw[line width=.45pt, color=azul] (0,0.19) -- (0.19,0.19) -- (0.19,0);
+  % En T: u_TA = (-1/2, sqrt(3)/2), u_TO = (-sqrt(3)/2, -1/2)
+  \draw[line width=.45pt, color=azul]
+    (0.77103,1.66454) -- (0.60648,1.56954) -- (0.70148,1.40500);
+
+  % Llave inferior para base total 2r
+  \draw[line width=.45pt, color=gris60, decorate, decoration={brace, mirror, amplitude=1.1mm}]
+    (-1.70,-0.48) -- (1.70,-0.48)
+    node[midway, below=1.2mm, inner sep=.5pt, text=gris60] {$2r$};
+
+  % Puntos
+  \fill[color=azul] (O) circle[radius=.58mm];
+  \fill[color=azul] (T) circle[radius=.58mm];
+  \draw[line width=.5pt, color=tinta, fill=papel] (M) circle[radius=.55mm];
+
+  % Rótulos
+  \node[anchor=south, inner sep=1.4pt] at (A) {A};
+  \node[anchor=east, inner sep=1.4pt, yshift=-.4mm] at (B) {B};
+  \node[anchor=west, inner sep=1.4pt, yshift=-.4mm] at (C) {C};
+  \node[anchor=north, inner sep=1.6pt] at (M) {M};
+  \node[anchor=east, inner sep=1.6pt] at (O) {O};
+  \node[anchor=south west, inner sep=1.2pt] at (T) {T};
+
+  % Medidas clave sin solapar trazos
+  \node[anchor=east, inner sep=1.4pt, text=azul] at (0,0.48) {$1$};
+  \node[anchor=north west, inner sep=.8pt, text=azul] at (0.48,1.20) {$1$};
+  \node[anchor=north, inner sep=1.5pt, text=azul] at (0.88,0) {$r$};
+\end{tikzpicture}%

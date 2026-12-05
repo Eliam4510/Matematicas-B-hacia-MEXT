@@ -1,0 +1,33 @@
+\begin{Herramienta}
+\FiguraLateral[Con $r=1$ y $R=2$: arriba, tangencia exterior ($d=3=r+R$); abajo, tangencia interior ($d=1=R-r$). El punto azul es el contacto $z$.]{tangencias}
+\begin{Resultado}
+En el plano complejo, $|z-w|$ es la distancia entre $z$ y $w$. Dados dos centros distintos $u,v$ y radios positivos $r,R$, sea $d=|u-v|$. El sistema $|z-u|=r$, $|z-v|=R$ tiene una sola solución cuando $d=r+R$ o $d=|r-R|$. Tiene dos soluciones si $|r-R|<d<r+R$, y ninguna si $d$ queda fuera de ese intervalo cerrado.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Si $z$ cumple ambas igualdades, los puntos $u$, $v$ y $z$ distan entre sí $d$, $r$ y $R$, de modo que $|r-R|\le d\le r+R$. Fuera de ese intervalo no hay solución}{desigualdades triangular y triangular inversa, válidas aunque los tres puntos estén alineados}
+\F{Un giro y una traslación conservan las distancias y llevan $u$ a $0$ y $v$ a $d>0$. Con $z=x+yi$, las igualdades son $x^2+y^2=r^2$ y $(x-d)^2+y^2=R^2$; al restarlas queda\newline
+   \M{x=\dfrac{d^2+r^2-R^2}{2d}}}{$-2dx+d^2=R^2-r^2$, y $d>0$ permite despejar $x$}
+\F{Con $A=(r+R)^2-d^2$ y $B=d^2-(r-R)^2$, la primera ecuación da\newline
+   \M{y^2=r^2-x^2=\dfrac{AB}{4d^2}}}{$4d^2r^2-(d^2+r^2-R^2)^2=AB$: la diferencia de cuadrados $(2dr)^2-(d^2+r^2-R^2)^2$ se factoriza en cuatro factores lineales, que son los de $A$ y $B$}
+\F{\M{A=(r+R-d)(r+R+d)}}{diferencia de cuadrados en $A$}
+\F{\M{B=(d+R-r)(d+r-R)}}{diferencia de cuadrados en $B$}
+\F{$A>0$, $A=0$ o $A<0$ según $d<r+R$, $d=r+R$ o $d>r+R$; $B>0$, $B=0$ o $B<0$ según $d>|r-R|$, $d=|r-R|$ o $d<|r-R|$}{$r+R+d>0$; los factores de $B$ son $d-(r-R)$ y $d-(R-r)$, que suman $2d>0$ y no son negativos a la vez}
+\F{$A$ y $B$ no son negativos a la vez, pues exigirían $d>r+R$ y $d<|r-R|$, y $|r-R|<r+R$. Por tanto, $y^2>0$ si $|r-R|<d<r+R$; $y^2=0$ si $d=r+R$ o $d=|r-R|$; $y^2<0$ si $d$ queda fuera de $[\,|r-R|,\,r+R\,]$}{$y^2$ tiene el signo del producto $AB$, pues $4d^2>0$; $r>0$ y $R>0$}
+\F{$y^2<0$ no tiene solución real: ningún $z$. $y^2=0$ da $y=0$ y un solo $z=x$. $y^2>0$ da $y=\pm\sqrt{y^2}$ y dos $z$, simétricos respecto de la recta de centros}{$x$ e $y$ son reales y cada par $(x,y)$ es un único $z$}
+\F{$d=r+R$: $x=r$ e $y=0$, de modo que el punto común está entre los centros}{al sustituir en $x$; $0<r<d$}
+\F{$d=|r-R|$: $x=-r$ si $R>r$ y $x=r$ si $r>R$, con $y=0$. El centro de la menor queda entre el otro centro y el punto común\FinDemostracion}{al sustituir $d=R-r$ o $d=r-R$ en $x$; $d>0$ excluye $r=R$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Una condición $|z-u|=r$ con $r>0$ fija la circunferencia de centro $u$. Si se dan dos condiciones, empezar por la distancia entre los centros.
+\item «A unique complex number» pide comprobar las dos tangencias. Antes de despejar un parámetro, escribir la suma y la diferencia absoluta de los radios.
+\item Para un candidato obtenido en coordenadas, comparar las tres distancias y comprobar cuántos puntos admite la configuración.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Con centros coincidentes, radios iguales positivos dan toda una circunferencia y radios distintos dan el conjunto vacío. Si un radio es cero, su condición fija un punto, que se sustituye en la otra. Una desigualdad de módulo describe una región y exige comprobar sus fronteras.
+\end{CuandoNoSirve}
+\end{Herramienta}

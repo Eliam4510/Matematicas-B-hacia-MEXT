@@ -1,0 +1,101 @@
+% =====================================================================
+%  Cara B · MEXT 2008 · Sección 3 (B2008-3)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+% verif dato: F(x) = integrate(3*t**3 - x**2*t, (t, 1, x)); A(x) = integrate(3*t**3, (t, 1, x)); B(x) = integrate(t, (t, 1, x))
+\FiguraLateral[Gráfica de $F$ (se desarrolla en la Discusión): mínimo global en $\left(0, -\frac{3}{4}\right)$ y $F(1) = 0$, porque el límite inferior de la integral es $1$.]{solucion}
+\begin{Estrategia}
+Se piden $F'(x)$ y el valor mínimo de $F(x) = \int_1^x (3t^3 - x^2 t)\,dt$. La dificultad es que $x$ figura en el límite superior y también dentro del integrando: la regla $F'(x) = f(x)$ de la herramienta (\VerHerramienta{CAL.TFC}) exige un integrando que dependa solo de $t$, y por eso no basta evaluarlo en $t = x$. MEXT evalúa si se reconoce que \idea{$x^2$ es una constante respecto de $t$}: sacada de la integral, $F = A - x^2 B$, y la derivada sale de la regla del producto con la herramienta aplicada a $A$ y a $B$. En (2), $F'$ se factoriza y su único cero, con cambio de signo, da el mínimo global (\VerHerramienta{CAL.EXTR}); el valor $F(0)$ se calcula con la definición, sin desarrollar $F$.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{La derivada $F'(x)$}
+% verif: variable t
+\begin{Cuenta}
+\F{La integración es en $t$; $x$ aparece en el límite superior y en el integrando, en el término $x^2 t$. Como $x^2$ no depende de $t$, sale de la integral:\newline
+   \M{F(x) = \int_1^x 3t^3\,dt - x^2\int_1^x t\,dt = A(x) - x^2\,B(x)}}{linealidad de la integral; $x^2$ es constante respecto de $t$}
+\F{$A'(x) = 3x^3$ y $B'(x) = x$}{derivada de $\int_1^x f(t)\,dt$ es $f(x)$ (\VerHerramienta{CAL.TFC})}
+\F{$B(x) = \left[\dfrac{t^2}{2}\right]_1^x = \dfrac{x^2 - 1}{2}$}{primitiva de $t$}
+\F{\Ini{F'(x)}{= A'(x) - 2x\,B(x) - x^2\,B'(x)}}{regla del producto en $x^2 B(x)$; el término $-2x\,B(x)$ viene del $x$ del integrando}
+\F{\Sig{= 3x^3 - 2x \cdot \dfrac{x^2 - 1}{2} - x^2 \cdot x}}{se sustituyen $A'$, $B$ y $B'$}
+\F{\Sig{= 3x^3 - (x^3 - x) - x^3}}{}
+\F{\Sig{= x^3 + x}}{}
+\end{Cuenta}
+
+\Parte{(2)}{El valor mínimo de $F$}
+\begin{Cuenta}
+\F{\Ini{F'(x)}{= x^3 + x = x\,(x^2 + 1)}}{factor común $x$}
+\F{$x^2 + 1 > 0$ para todo $x$; luego $F'(x) < 0$ si $x < 0$, $F'(0) = 0$ y $F'(x) > 0$ si $x > 0$}{$F'$ tiene el signo de $x$}
+\F{$F = A - x^2 B$ es derivable en $\mathbb{R}$, y $F'$ solo se anula en $x = 0$, donde pasa de~$-$~a~$+$: $F(0)$ es el mínimo global}{crítico único en $\mathbb{R}$ (\VerHerramienta{CAL.EXTR}); no hay frontera que comparar}
+\F{\Ini{F(0)}{= \int_1^0 \bigl(3t^3 - 0^2\,t\bigr)\,dt = \int_1^0 3t^3\,dt}}{en $x = 0$ desaparece el término $x^2 t$}
+\F{\Sig{= \left[\dfrac{3t^4}{4}\right]_1^0 = 0 - \dfrac{3}{4} = -\dfrac{3}{4}}}{primitiva $\frac{3}{4}t^4$, evaluada en $0$ menos en $1$}
+\F{Comprobación: $F(1) = \int_1^1 (3t^3 - t)\,dt = 0$ (límites iguales) y, como $F'$ es continua, $\int_0^1 F'(x)\,dx = \int_0^1 (x^3 + x)\,dx = \frac{1}{4} + \frac{1}{2} = \frac{3}{4} = F(1) - F(0)$}{regla de Barrow: $0 - \left(-\frac{3}{4}\right)$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$x^3 + x$}\Valor{2}{$-\dfrac{3}{4}$}}
+
+\begin{Discusion}
+\Apartado{Generalización: el integrando que depende de $x$}Sea $F(x) = \int_a^x k(x, t)\,dt$, con $a$ constante y con $k$ y $\partial k/\partial x$ continuas. Entonces (regla de Leibniz, \VerHerramienta{CAL.TFC})
+\[ F'(x) = k(x, x) + \int_a^x \frac{\partial k}{\partial x}(x, t)\,dt. \]
+El primer sumando es lo que da la herramienta al evaluar el integrando en $t = x$: proviene de mover el límite superior. El segundo proviene de que el integrando cambia con $x$ en todo el intervalo $[a, x]$. Para $k(x, t) = 3t^3 - x^2 t$ y $a = 1$:
+% verif dato: k(x, t) = 3*t**3 - x**2*t
+\begin{Cuenta}
+\F{\M{\dfrac{\partial k}{\partial x}(x, t) = -2xt}}{derivada respecto de $x$, con $t$ fija}
+\F{\Ini{k(x, x)}{= 3x^3 - x^2 \cdot x = 2x^3}}{el integrando evaluado en $t = x$}
+\F{\M{\int_1^x (-2xt)\,dt = -2x \cdot \dfrac{x^2 - 1}{2} = -x^3 + x}}{el segundo sumando}
+\F{\Ini{F'(x)}{= 2x^3 + (-x^3 + x) = x^3 + x}}{coincide con la Solución}
+\end{Cuenta}
+La regla del producto de la Solución es esta misma regla: $A'(x) - x^2 B'(x)$ es el primer sumando, $k(x, x)$, y $-2x\,B(x)$ es el segundo, la integral de $\partial k/\partial x$. Los otros dos problemas del sub-tema, \VerProblema{B2013-2} y \VerProblema{B2018-3}, también definen una función con una integral de límite superior $x$, y en ambos enunciados el integrando depende solo de $t$. Este es el único de los tres en que $x$ entra además en el integrando.
+
+\Apartado{La matemática detrás: de dónde sale el segundo sumando}La regla se obtiene de la definición de derivada. En $F(x + h) - F(x)$ cambian a la vez el límite superior y el integrando, que lleva $x + h$ en lugar de $x$; se separa cada cambio:
+% verif: variable t
+% verif dato: r(t) = k(x + h, t) - k(x, t)
+\begin{Cuenta}
+\F{\Ini{F(x + h)}{= \int_1^{x+h} k(x + h, t)\,dt}}{$F$ en $x + h$: el integrando lleva $x + h$}
+\F{\Sig{= \int_1^x k(x + h, t)\,dt + \int_x^{x+h} k(x + h, t)\,dt}}{se parte el intervalo en $x$}
+\F{\Ini{r(t)}{= k(x + h, t) - k(x, t) = -(2xh + h^2)\,t}}{cambio del integrando; $(x + h)^2 - x^2 = 2xh + h^2$}
+\F{Se resta $F(x) = \int_1^x k(x, t)\,dt$ y se reúnen las integrales sobre $[1, x]$:\newline
+   \M{\begin{aligned} F(x + h) - F(x) &= \int_x^{x+h} k(x + h, t)\,dt \\ &\quad + \int_1^x r(t)\,dt \end{aligned}}}{el primer sumando mueve el límite; el segundo, el integrando}
+\F{Primer sumando entre $h$, con $h \to 0$:\newline
+   \M{\lim_{h \to 0}\dfrac{1}{h}\int_x^{x+h} k(x + h, t)\,dt = k(x, x) = 2x^3}}{valor medio del integrando en un intervalo de longitud $h$; $k$ continua}
+\F{Segundo sumando entre $h$:\newline
+   \M{\dfrac{1}{h}\int_1^x r(t)\,dt = -(2x + h)\,\dfrac{x^2 - 1}{2}}}{$\int_1^x t\,dt = \frac{x^2 - 1}{2}$}
+\F{Con $h \to 0$:\newline
+   \M{-(2x + h)\,\dfrac{x^2 - 1}{2} \to -x^3 + x}}{el factor $2x + h$ es continuo en $h = 0$}
+\F{\Ini{F'(x)}{= \lim_{h \to 0}\dfrac{F(x + h) - F(x)}{h}}}{definición de derivada}
+\F{\Sig{= 2x^3 + (-x^3 + x) = x^3 + x}}{suma de los dos límites}
+\end{Cuenta}
+En este problema los dos pasos al límite son exactos porque el integrando es un polinomio; en general, lo que permite pasar el límite dentro de la integral del segundo sumando es la continuidad de $\partial k/\partial x$ (hipótesis de la regla).
+
+Para el inciso (2) hay una alternativa a estudiar el signo de $F'$: como $F''(x) = 3x^2 + 1 > 0$ en $\mathbb{R}$, $F$ es estrictamente convexa, y una función convexa y derivable que cumple $F'(c) = 0$ tiene en $c$ su mínimo global, porque su gráfica queda por encima de la tangente horizontal.
+
+\Apartado{Método directo y método general}Los dos caminos dan el mismo resultado; los tiempos son los del problema completo.
+\begin{MetodoDirecto}{Método directo}{≈ 3 min · solo si el integrando tiene primitiva elemental en $t$}
+\begin{Cuenta}
+\F{\Ini{F(x)}{= \left[\dfrac{3t^4}{4} - \dfrac{x^2 t^2}{2}\right]_1^x}}{primitiva en $t$, con $x$ fija}
+\F{\Sig{= \left(\dfrac{3x^4}{4} - \dfrac{x^4}{2}\right) - \left(\dfrac{3}{4} - \dfrac{x^2}{2}\right)}}{evaluar en $t = x$ y en $t = 1$}
+\F{\Sig{= \dfrac{x^4}{4} + \dfrac{x^2}{2} - \dfrac{3}{4}}}{}
+\F{\M{F'(x) = x^3 + x,\qquad F(0) = -\dfrac{3}{4}}}{polinomio: la derivada y el valor son inmediatos}
+\F{Comprobación: $F(1) = \frac{1}{4} + \frac{1}{2} - \frac{3}{4} = 0$}{límites iguales: $\int_1^1 = 0$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · regla del producto o de Leibniz, sin desarrollar $F$}
+Es el camino de la Solución. Aquí cuesta lo mismo que el directo, porque las primitivas en $t$ son inmediatas; el directo entrega además $F$ completa y la comprobación $F(1) = 0$, y es el que conviene con un integrando polinómico. El general es indispensable cuando el integrando no tiene primitiva elemental en $t$: para $H(x) = \int_0^x x\,e^{-t^2}\,dt$ no se puede desarrollar, pero la regla del producto da
+\[ H'(x) = \int_0^x e^{-t^2}\,dt + x\,e^{-x^2}. \]
+También basta cuando solo se pide $F'$ o el valor de $F$ en un punto que simplifica el integrando, como $F(0)$ en este problema.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Se emplea $F'(x) = f(x)$ sin más: el integrando evaluado en $t = x$ da $F'(x) = 3x^3 - x^2 \cdot x = 2x^3$. Su único cero es $x = 0$ y, como $F(1) = 0$, $F(x) = \frac{1}{2}x^4 - \frac{1}{2}$, de modo que el mínimo sería $F(0) = -\frac{1}{2}$.}
+\DondeError{La herramienta exige un integrando que dependa solo de $t$, y aquí $x$ también lo modifica. Evaluar en $t = x$ recoge únicamente el aporte del límite superior, $2x^3$, y omite el del integrando, $-x^3 + x$. El cero $x = 0$ coincide porque $2x^3$ y $x^3 + x$ tienen el signo de $x$: el error solo se ve en los valores, en $F'(x)$ y en $F(0)$.}
+\Comprobacion{$F(1) = 0$ y $F(0) = -\frac{3}{4}$ salen de la definición (en $x = 0$ desaparece $x^2 t$). Entonces $\int_0^1 F'(x)\,dx$ debe valer $\frac{3}{4}$, y la candidata $2x^3$ da $\frac{1}{2}$: no puede ser la derivada.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $x$ también figura en el integrando de $F(x) = \int_a^x k(x, t)\,dt$ (con $a$ constante, y $k$ y $\partial k/\partial x$ continuas), $F'(x) = k(x, x) + \int_a^x \frac{\partial k}{\partial x}(x, t)\,dt$: evaluar el integrando en $t = x$ da solo el primer sumando. Si $k(x, t) = g(t) + \varphi(x)\,q(t)$, equivale a sacar $\varphi(x)$ de la integral y derivar el producto.
+\Regla Si $F$ es derivable en un intervalo $I$ y $F'$ solo se anula en un punto interior $c$, con cambio de signo, $F(c)$ es el extremo global en $I$; su valor sale de la definición, y $c$ suele simplificar el integrando (aquí, $x = 0$ anula $x^2 t$), sin desarrollar $F$.
+\Regla Para comprobar $F'$: $F(a) = 0$ y, si $F'$ es continua, $\int_c^b F'(x)\,dx = F(b) - F(c)$ en dos puntos donde $F$ se calcule con facilidad.
+\end{LoQueTeLlevas}

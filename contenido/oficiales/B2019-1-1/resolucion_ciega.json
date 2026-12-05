@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "4",
+  "2696"
+ ],
+ "notas": "2019=3*673 (673 primo); numero de divisores 2*2=4; suma (1+3)(1+673)=2696."
+}

@@ -1,0 +1,34 @@
+% Figura lateral · MEXT 2023 · Sección 1 · Pregunta 3 (B2023-1-3)
+% Rectángulo ABCD en sentido antihorario a escala exacta:
+% A(0, 1), B(0, 0), C(sqrt(3), 0), D(sqrt(3), 1), P(sqrt(3) - 1, 0),
+% Q(3*(sqrt(3) - 1)/2, (sqrt(3) - 1)/2) = (1.098076, 0.366025).
+% Escala: x=18mm, y=18mm (ancho sqrt(3)*18 = 31.18 mm; con rótulos <= 41.9 mm).
+\begin{tikzpicture}[x=18mm, y=18mm, font=\fontsize{8.5}{10}\selectfont]
+% ángulo DAC = pi/6 en A(0, 1)
+\draw[line width=.55pt, color=gris60] (0.42,1) arc[start angle=0, end angle=-30, radius=0.42];
+\node[text=gris80, inner sep=1pt] at (0.64,0.82) {$\frac{\pi}{6}$};
+% ángulo AQP = 5pi/12 en Q(1.098076, 0.366025), de 150° a 225°
+\draw[line width=.65pt, color=azul] (1.098076,0.366025) ++(150:0.25) arc[start angle=150, end angle=225, radius=0.25];
+\node[text=azul, inner sep=1pt] at (0.67,0.31) {$\frac{5}{12}\pi$};
+% rectángulo ABCD y diagonal AC (trazo principal)
+\draw[line width=.7pt, color=tinta] (0,1) -- (0,0) -- (1.732051,0) -- (1.732051,1);
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0,1) -- (1.732051,0);
+% segmentos pedidos AD y PD (azul, continuos)
+\draw[line width=.9pt, color=azul] (0,1) -- (1.732051,1);
+\draw[line width=.9pt, color=azul] (0.732051,0) -- (1.732051,1);
+% vértices y puntos P, Q
+\draw[line width=.5pt, color=tinta, fill=papel] (0,1) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0,0) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (1.732051,0) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (1.732051,1) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0.732051,0) circle[radius=.55mm];
+\fill[color=azul] (1.098076,0.366025) circle[radius=.6mm];
+% rótulos
+\node[anchor=south east, inner sep=1.2pt] at (0,1) {$\mathrm{A}$};
+\node[anchor=north east, inner sep=1.2pt] at (0,0) {$\mathrm{B}$};
+\node[anchor=north west, inner sep=1.2pt] at (1.732051,0) {$\mathrm{C}$};
+\node[anchor=south west, inner sep=1.2pt] at (1.732051,1) {$\mathrm{D}$};
+\node[anchor=north, inner sep=1.6pt] at (0.732051,0) {$\mathrm{P}$};
+\node[anchor=south, inner sep=2.2pt] at (1.098076,0.366025) {$\mathrm{Q}$};
+\node[anchor=east, inner sep=1.5pt] at (0,0.5) {$1$};
+\end{tikzpicture}%

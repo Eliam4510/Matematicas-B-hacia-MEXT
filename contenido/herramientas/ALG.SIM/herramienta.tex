@@ -1,0 +1,44 @@
+% =====================================================================
+%  Herramienta · Expresiones simétricas en un número y su inverso (ALG.SIM)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2007 · Sección 1 · Pregunta 2). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Sin figura: el resultado es algebraico.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Sea $a \neq 0$ y sean $s = a + 1/a$ y $d = a - 1/a$. Entonces
+\[ a^2 + \frac{1}{a^2} = s^2 - 2 = d^2 + 2, \qquad a^3 + \frac{1}{a^3} = s^3 - 3s, \qquad a^3 - \frac{1}{a^3} = d^3 + 3d, \]
+y las sumas $p_n = a^n + a^{-n}$ y $q_n = a^n + (-1)^n a^{-n}$, con $p_0 = q_0 = 2$, $p_1 = s$ y $q_1 = d$, siguen para $n \ge 1$ las recurrencias $p_{n+1} = s\,p_n - p_{n-1}$ y $q_{n+1} = d\,q_n + q_{n-1}$. Por tanto, un polinomio en $a$ y $1/a$ que no cambia al sustituir $a$ por $1/a$ se escribe con $s$, y uno que no cambia al sustituir $a$ por $-1/a$, con $d$: \idea{se calcula sin hallar $a$}. Los dos datos se relacionan por $s^2 - d^2 = 4$.
+\end{Resultado}
+
+% verif dato: s = a + 1/a; d = a - 1/a
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Cuadrado de la suma:\newline
+   \M{s^2 = a^2 + 2 \cdot a \cdot \dfrac{1}{a} + \dfrac{1}{a^2} = a^2 + \dfrac{1}{a^2} + 2}}{cuadrado de un binomio; $a \cdot \frac{1}{a} = 1$}
+\F{Cuadrado de la diferencia:\newline
+   \M{d^2 = a^2 - 2 \cdot a \cdot \dfrac{1}{a} + \dfrac{1}{a^2} = a^2 + \dfrac{1}{a^2} - 2}}{el signo del doble producto cambia}
+\F{\M{a^2 + \dfrac{1}{a^2} = s^2 - 2 = d^2 + 2}, de donde $s^2 - d^2 = 4$}{despejar en cada cuadrado}
+\F{Cubo de la suma:\newline
+   \M{s^3 = a^3 + 3a + \dfrac{3}{a} + \dfrac{1}{a^3} = \left(a^3 + \dfrac{1}{a^3}\right) + 3s}}{cubo de un binomio; $3a + \frac{3}{a} = 3s$}
+\F{Cubo de la diferencia:\newline
+   \M{d^3 = a^3 - 3a + \dfrac{3}{a} - \dfrac{1}{a^3} = \left(a^3 - \dfrac{1}{a^3}\right) - 3d}}{$-3a + \frac{3}{a} = -3d$}
+\F{\M{a^3 + \dfrac{1}{a^3} = s^3 - 3s, \qquad a^3 - \dfrac{1}{a^3} = d^3 + 3d}}{despejar en cada cubo}
+\F{\M{s\left(a^n + \dfrac{1}{a^n}\right) = \left(a^{n+1} + \dfrac{1}{a^{n+1}}\right) + \left(a^{n-1} + \dfrac{1}{a^{n-1}}\right)}}{se distribuye; $a^n \cdot \frac{1}{a} = a^{n-1}$}
+\F{\M{d\left(a^n + \dfrac{(-1)^n}{a^n}\right) = a^{n+1} - a^{n-1} + \dfrac{(-1)^n}{a^{n-1}} - \dfrac{(-1)^n}{a^{n+1}}}}{se distribuye}
+\F{\M{d\,q_n = q_{n+1} - q_{n-1}}}{$-(-1)^n = (-1)^{n+1}$ completa $q_{n+1}$; $(-1)^n = -(-1)^{n-1}$ da $-q_{n-1}$}
+\F{Si la expresión no cambia con $a \to 1/a$, cada $a^n$ va con $a^{-n}$ y el mismo coeficiente: es combinación de los $p_n$. Si no cambia con $a \to -1/a$, $a^n$ va con $(-1)^n a^{-n}$: es combinación de los $q_n$\FinDemostracion}{las recurrencias, con $p_0 = q_0 = 2$, $p_1 = s$ y $q_1 = d$, dan por inducción polinomios en $s$ y en $d$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado da el valor de $a + 1/a$ o de $a - 1/a$ y pide otra expresión en potencias de $a$ y $1/a$. Se responde sin hallar $a$, lo que obligaría a elevar al cubo números irracionales. Para potencias altas conviene multiplicar: $p_m\,p_n = p_{m+n} + p_{m-n}$ si $m \ge n$, de donde $a^4 + 1/a^4 = p_2^2 - 2$ y $a^5 + 1/a^5 = p_2\,p_3 - s$.
+\item La señal es la simetría del Resultado, que se comprueba antes de calcular y exige el mismo coeficiente en las dos potencias de cada par $a^n$, $a^{-n}$. Con $s$, cada potencia aparece sumada a su inversa; con $d$, las pares aparecen sumadas ($a^{2k} + a^{-2k}$) y las impares restadas ($a^{2k+1} - a^{-(2k+1)}$). Restar con coeficientes distintos no basta: $a^3 - 2/a^3$ no queda determinada por $d$. Así, $a^3 + a^2 + \frac{1}{a^2} + \frac{1}{a^3}$ no cambia con $a \to 1/a$ y es $(s^3 - 3s) + (s^2 - 2)$; $a^2 - a + \frac{1}{a} + \frac{1}{a^2}$ no cambia con $a \to -1/a$ y es $d^2 - d + 2$.
+\item El par número-inverso puede venir disfrazado: $2^x$ y $2^{-x}$ dan $4^x + 4^{-x} = s^2 - 2$ y $8^x + 8^{-x} = s^3 - 3s$; también son inversos $\sqrt{3} + \sqrt{2}$ y $\sqrt{3} - \sqrt{2}$, o $x + \sqrt{x^2 + 1}$ y $\sqrt{x^2 + 1} - x$. Conviene comprobar si el producto de los dos números vale 1, como en \VerProblema{B2015-1-3} y \VerProblema{B2013-1-4}.
+\item Una ecuación recíproca (de coeficientes simétricos). En $x^4 - 5x^3 + 8x^2 - 5x + 1 = 0$, como $x = 0$ no es raíz, se divide entre $x^2$ y, con $t = x + 1/x$, queda $t^2 - 5t + 6 = 0$, de raíces $t = 2$ y $t = 3$. Cada $t$ da $x^2 - tx + 1 = 0$: $x = 1$ (doble) y $x = (3 \pm \sqrt{5})/2$. Para $x$ real solo sirven los $t$ con $\lvert t \rvert \ge 2$. También lo es la ecuación de \VerProblema{B2024-1-2}, de raíz $\sqrt{3} + \sqrt{2}$ e inversa $\sqrt{3} - \sqrt{2}$.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Una expresión que no es invariante bajo ninguna de las dos sustituciones, como $a^2 + 1/a$, no se escribe solo con $s$ ni solo con $d$: se baja el grado con $a^2 = sa - 1$ y $1/a = s - a$ (con el dato $d$: $a^2 = da + 1$ y $1/a = a - d$) y solo al final se sustituye $a$ (\VerHerramienta{ALG.PMIN}, \VerProblema{B2010-2}). Su valor depende de cuál de las dos raíces sea $a$, que fija el enunciado. Un solo dato tampoco basta si la expresión cambia de signo bajo ambas sustituciones (un caso del anterior), como $a^2 - 1/a^2 = s\,d$, ni si el dato no es el de su simetría: falta el otro, que sale de $s^2 - d^2 = 4$ salvo su signo. Con el dato $d$, lo invariante solo bajo $a \to 1/a$ exige el signo de $s = \pm\sqrt{d^2 + 4}$, que se fija, por ejemplo, con la condición $a > 0$. Con el dato $s$, lo invariante solo bajo $a \to -1/a$, como $a^3 - 1/a^3$, exige el de $d = \pm\sqrt{s^2 - 4}$: para $a > 0$, $d > 0$ si y solo si $a > 1$. Si los dos números no son inversos, el producto deja de valer 1 y se trabaja con la suma y el producto de dos raíces cualesquiera, $\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta$ (\VerHerramienta{CUA.VIETA}).
+\end{CuandoNoSirve}
+\end{Herramienta}

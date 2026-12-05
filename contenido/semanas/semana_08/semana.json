@@ -1,0 +1,15 @@
+{
+  "semana": 8,
+  "titulo": "Probabilidad, estadística y sucesiones",
+  "lema": "Ordenar los casos y reconocer qué cambia de un paso al siguiente simplifica el cálculo.",
+  "presentacion": "Los dos primeros días reúnen experimentos con dados y problemas de media y desviación estándar. Los siguientes estudian progresiones, sumas con parte entera y por bloques, conjuntos descritos por progresiones, recurrencias e iteraciones de funciones. Conviene distinguir cuándo basta contar casos, cuándo se puede cancelar una suma y cuándo hace falta estudiar cómo se transforma cada término. El día 7 es el primero de los seis simulacros de examen: su cuadernillo va después de esta semana, tras una página de advertencia.",
+  "dias": {
+    "1": "Probabilidad con dados",
+    "2": "Dados, media y desviación estándar",
+    "3": "Progresiones y parte entera",
+    "4": "Sumas por bloques",
+    "5": "Conjuntos, progresiones y recurrencias",
+    "6": "Iteración de funciones"
+  },
+  "estado": "terminado"
+}

@@ -1,0 +1,62 @@
+% =====================================================================
+%  Cara B · MEXT 2013 · Sección 1 · Pregunta 2 (B2013-1-2)
+% =====================================================================
+\FiguraLateral[Rectas de la familia para $k = -\frac{1}{2}, 0, 1, 2$: todas pasan por $\mathrm{P}(-1, 1)$. La recta discontinua, $L_1 = 0$, también pasa por $\mathrm{P}$ y no pertenece a la familia.]{solucion}
+\begin{Estrategia}
+La ecuación contiene $x$, $y$ y el parámetro $k$, y debe cumplirse para todo valor de $k$: se pide el punto $(x, y)$ por el que pasan todas las rectas de la familia. Con $x$ e $y$ fijos, el primer miembro es de primer grado en $k$, y un polinomio en $k$ que se anula para todo $k$ tiene nulos todos sus coeficientes. Se agrupa en la forma $k\,L_1 + L_2$ y se anulan $L_1$ y $L_2$ por separado (\VerHerramienta{GEO.CONC}). MEXT evalúa \idea{reconocer «para todo $k$» como una identidad en $k$}, y no como una ecuación en la que $k$ sea la incógnita: el punto buscado es el corte de dos rectas. Se agrupa, se anulan los dos coeficientes y se resuelve el sistema.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif dato: Phi = (2*k + 1)*x - (k - 2)*y + 3*k - 1
+\begin{Cuenta}
+\F{Sea $\Phi$ el primer miembro. Se desarrolla y se agrupa en $k$:\newline
+   \Ini{\Phi}{= 2kx + x - ky + 2y + 3k - 1}}{$-(k - 2)y = -ky + 2y$}
+\F{\Sig{= k\,(2x - y + 3) + (x + 2y - 1)}}{términos con $k$ y términos sin $k$}
+% verif: x = -1; y = 1
+\F{Debe cumplirse con $k = 0$ y con $k = 1$: $x + 2y - 1 = 0$ y $(2x - y + 3) + (x + 2y - 1) = 0$}{particularización de $k$}
+\F{Restando la primera de la segunda: $2x - y + 3 = 0$}{un polinomio de primer grado en $k$ con dos raíces es nulo}
+\F{Los dos paréntesis son nulos y, recíprocamente, si lo son, la ecuación vale para todo $k$}{$k \cdot 0 + 0 = 0$}
+\F{Sistema $2x - y + 3 = 0$, $x + 2y - 1 = 0$. Duplicando la primera y sumando: $(4x - 2y + 6) + (x + 2y - 1) = 5x + 5 = 0$, de donde $x = -1$}{se cancela $y$; $\delta = 2 \cdot 2 - 1 \cdot (-1) = 5 \neq 0$}
+\F{De $2x - y + 3 = 0$: $y = 2x + 3 = 2 \cdot (-1) + 3 = 1$}{se sustituye $x = -1$}
+\F{Comprobación: $k\,(2 \cdot (-1) - 1 + 3) + (-1 + 2 \cdot 1 - 1) = k \cdot 0 + 0 = 0$ para todo $k$}{ambos paréntesis se anulan en $(-1, 1)$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$-1$}\Valor{2}{1}}
+
+\begin{Discusion}
+\Apartado{Generalización}La ecuación describe la familia de rectas $k\,L_1 + L_2 = 0$, con $L_1 = 2x - y + 3$ y $L_2 = x + 2y - 1$, todas con el punto común $\mathrm{P}(-1, 1)$. Dos de sus miembros se leen a simple vista: con $k = 2$ desaparece el término en $y$ y queda la vertical $x = -1$, y con $k = -\frac{1}{2}$ desaparece el término en $x$ y queda la horizontal $y = 1$. En general, para $k \neq 2$ la pendiente es $m = \frac{2k + 1}{k - 2}$, y se puede despejar $k$ en función de $m$:
+% verif: limpiar
+% verif dato: m = (2*k + 1)/(k - 2)
+\begin{Cuenta}
+\F{\M{m\,(k - 2) = 2k + 1 \iff k\,(m - 2) = 2m + 1}}{se pasan a un lado los términos con $k$}
+\F{Si $m \neq 2$: \M{k = \dfrac{2m + 1}{m - 2}}}{cada pendiente distinta de $2$ la da un único $k$}
+\end{Cuenta}
+Solo falta la pendiente $2$, que es la de $L_1 = 0$: la familia contiene todas las rectas por $\mathrm{P}$ salvo $L_1 = 0$, que corresponde a $k \to \infty$ y es la recta discontinua de la figura. Este problema y \VerProblema{B2013-1-3} son las dos caras de una misma idea: allí se pedía el parámetro para que una recta de la familia $a\,x + (3 - y) = 0$ pasara por el corte de otras dos; aquí se pide el punto por el que pasan todas las rectas de una familia. Las dos rectas sin parámetro de aquel problema son los miembros $k = 0$ y $k = -3$ de esta familia, y la tercera, con el valor de $a$ hallado allí, es $L_1 = 0$. Los dos problemas tienen el mismo punto de corte.
+
+\Apartado{La matemática detrás}El resultado que se aplica es la identidad de polinomios: un polinomio en $k$ de grado $\le n$ que se anula para más de $n$ valores de $k$ tiene todos sus coeficientes nulos. Como aquí el grado es $1$, bastan dos valores de $k$, y así se justifica que $L_1 = 0$ y $L_2 = 0$ deban cumplirse a la vez. Geométricamente, $k\,L_1 + L_2 = 0$ es el haz de rectas que pasan por el corte de $L_1 = 0$ y $L_2 = 0$ (\VerHerramienta{GEO.CONC}). La condición de que $L_1$ y $L_2$ no sean paralelas es necesaria: con rectas paralelas distintas no existe ningún punto fijo. Si la pregunta fuera «hallar $k$ para que la recta pase por un punto dado», $k$ sí sería la incógnita, y la ecuación, lineal en $k$.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif: x = -1; y = 1
+\begin{MetodoDirecto}{Método directo}{≈ 40 s · dos valores de $k$ que anulan un coeficiente}
+\begin{Cuenta}
+\F{Con $k = 2$ se anula el coeficiente de $y$: $5x + 5 = 0$, de donde $x = -1$}{$(2k + 1)x = 5x$ y $3k - 1 = 5$ con $k = 2$}
+\F{Con $k = 0$: $x + 2y - 1 = 0$, y con $x = -1$ queda $y = 1$}{$-1 + 2y - 1 = 0$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · agrupar en $k$}
+El método directo da el punto en menos de un minuto. Una vez que satisface las ecuaciones para dos valores distintos de $k$, el lado izquierdo, que es afín en $k$, tiene dos ceros y se anula para todo $k$. La Solución agrupa en $k$ desde el principio. Ese procedimiento sirve aunque ningún valor del parámetro permita despejar una coordenada a simple vista.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Al desarrollar se escribe $-(k - 2)y = -ky - 2y$, de modo que la agrupación queda $k\,(2x - y + 3) + (x - 2y - 1)$. Anulando los dos paréntesis, $2x - y + 3 = 0$ y $x - 2y - 1 = 0$, de donde $x = -\frac{7}{3}$ e $y = -\frac{5}{3}$.}
+\DondeError{El signo: $-(k - 2)y = -ky + 2y$. El error cambia la segunda recta, de $x + 2y - 1 = 0$ a $x - 2y - 1 = 0$, y con ella el punto de corte. El procedimiento es correcto; falla un renglón de álgebra.}
+\Comprobacion{Sustituir en la ecuación original un valor de $k$ que anule un coeficiente: con $k = 2$ queda $5x + 5 = 0$, es decir, $x = -1$, y $x = -\frac{7}{3}$ no lo cumple, pues $5 \cdot \left(-\frac{7}{3}\right) + 5 \neq 0$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si una ecuación con parámetro $k$ se cumple para todo $k$, se agrupa en la forma $k\,L_1 + L_2$ y se anulan $L_1$ y $L_2$: el punto buscado es el corte de las dos rectas, el punto fijo de la familia, siempre que no sean paralelas.
+\Regla Dos valores distintos de $k$ bastan para comprobar que un punto pertenece a todas las rectas de la familia $k\,L_1 + L_2 = 0$. En ese punto, $k\,L_1 + L_2$ es de grado a lo sumo $1$ en $k$: con dos ceros, se anula para todo $k$. La familia $k\,L_1 + L_2 = 0$ contiene todas las rectas por el punto fijo salvo $L_1 = 0$.
+\end{LoQueTeLlevas}

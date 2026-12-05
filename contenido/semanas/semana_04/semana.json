@@ -1,0 +1,15 @@
+{
+  "semana": 4,
+  "titulo": "Cálculo, trigonometría y geometría",
+  "lema": "Transformar el dominio antes de leer extremos o ángulos unifica optimización, trigonometría y triángulos.",
+  "presentacion": "La semana cierra la primera vuelta de cálculo diferencial —optimización geométrica y comparación de funciones por sus derivadas— y desarrolla el bloque central de trigonometría y geometría del triángulo: identidad pitagórica, tangente de la suma, ángulo doble, ángulo entre rectas, ecuaciones e inecuaciones trigonométricas, máximos y mínimos en intervalos acotados, ley de cosenos y circunferencia circunscrita. El día 1 abre directamente con un problema largo en frío aplicando la herramienta de extremos de la semana anterior, y el día 2 continúa con un segundo problema largo antes de entrar en los cortos de Sección 1. El día 7 mezcla las herramientas de la semana bajo reloj.",
+  "dias": {
+    "1": "Optimización geométrica en frío",
+    "2": "Comparación por derivadas y pitagórica",
+    "3": "Tangente de suma y ángulo doble",
+    "4": "Ángulo entre rectas y ecuaciones trig.",
+    "5": "Máximos y mínimos trigonométricos",
+    "6": "Triángulos y circunferencia circunscrita"
+  },
+  "estado": "terminado"
+}

@@ -1,0 +1,59 @@
+% =====================================================================
+%  Cara B · MEXT 2020 · Sección 1 · Pregunta 1 (B2020-1-1)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+El problema pide el mayor número natural estrictamente menor que un producto de más de dos mil logaritmos cuyas bases crecen de uno en uno. MEXT evalúa si se reconoce la estructura encadenada: el argumento de cada factor coincide con la base del siguiente, de modo que al pasar a una base común \idea{el producto se cancela de forma telescópica} (\VerHerramienta{LOG.BASE}). Primero reducimos el producto a un solo logaritmo en base $2$; después encuadramos su argumento entre dos potencias consecutivas de $2$ y aplicamos la condición estricta del enunciado.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: P = log(2020, 2)
+\begin{Cuenta}
+\F{Sea $P = \log_{2} 3 \cdot \log_{3} 4 \cdot \log_{4} 5 \cdots \log_{2019} 2020$}{notación del producto}
+\F{\Ini{P}{= \dfrac{\ln 3}{\ln 2} \cdot \dfrac{\ln 4}{\ln 3} \cdots \dfrac{\ln 2020}{\ln 2019}}}{cambio a base $e$ (\VerHerramienta{LOG.BASE})}
+\F{\Sig{= \dfrac{\ln 2020}{\ln 2} = \log_{2} 2020}}{cancelación telescópica}
+\F{$2^{10} = 1024$ y $2^{11} = 2048$}{potencias consecutivas de $2$}
+\F{\M{2^{10} < 2020 < 2^{11}}}{$1024 < 2020 < 2048$}
+\F{\M{10 < \log_{2} 2020 < 11}}{$\log_2$ es estrictamente creciente ($2 > 1$)}
+\F{El mayor número natural menor que $P$ es $10$}{desigualdad estricta: $10 < P < 11$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{10}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para cualquier entero $N \ge 3$, el producto encadenado
+\[ \log_2 3 \cdot \log_3 4 \cdots \log_{N-1} N = \log_2 N \]
+reduce todos los factores a un solo logaritmo. El mayor entero estrictamente menor que $\log_2 N$ es el único entero $k$ que cumple $2^k < N \le 2^{k+1}$. Si el argumento fuera $2048 = 2^{11}$, se tendría $\log_2 2048 = 11$ y el mayor natural estrictamente menor que $11$ seguiría siendo $10$: \ingles{less than} excluye la igualdad.
+
+\Apartado{La matemática detrás}La solución descansa en tres hechos. Primero, la función $x \mapsto \log_2 x$ es estrictamente creciente en $(0, \infty)$ por ser la base $2 > 1$, lo que garantiza $a < b \iff \log_2 a < \log_2 b$ y permite encuadrar $\log_2 2020$ comparando únicamente enteros ($1024 < 2020 < 2048$). Segundo, para todo real $r$, el mayor entero estrictamente menor que $r$ es $\lceil r \rceil - 1$, que coincide con $\lfloor r \rfloor$ salvo cuando $r$ es entero. Tercero, encuadrar un logaritmo entre dos enteros consecutivos es la operación que da el número de cifras de un entero, que es $\lfloor \log_2 N \rfloor + 1$ en base $2$: $10 < \log_2 2020 < 11$ implica que $2020$ tiene $11$ cifras en base $2$; el mismo encuadre, en base $10$, cuenta las cifras de una potencia en \VerProblema{B2019-1-6}. Para acotar sin calculadora conviene recordar $2^{10} = 1024$, algo más que $10^3$, y $2^{11} = 2048$.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · producto encadenado de logaritmos}
+\begin{Cuenta}
+\F{\M{P = \log_{2} 2020}}{cancelación telescópica (\VerHerramienta{LOG.BASE})}
+\F{\M{2^{10} = 1024 < 2020 < 2048 = 2^{11}}}{luego $10 < P < 11$; mayor natural: $10$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · cambio a una base común $\ln$ o $\log_{10}$}
+La Solución siguió este método: pasar cada factor a $\ln$ y simplificar los cocientes. Su ventaja es que funciona aunque la cadena no encaje a simple vista, como en un producto cuyas bases y argumentos son potencias ($9 = 3^2$, $25 = 5^2$, $8 = 2^3$), la reducción ya usada en \VerProblema{B2016-1-1} y en \VerProblema{B2014-1-4}:
+\begin{Cuenta}
+\F{\Ini{\log_2 9 \cdot \log_3 5 \cdot \log_{25} 8}{= \dfrac{2\ln 3}{\ln 2} \cdot \dfrac{\ln 5}{\ln 3} \cdot \dfrac{3\ln 2}{2\ln 5}}}{cambio a base $e$ y $\ln b^n = n\ln b$}
+\F{\Sig{= 3}}{se cancelan $\ln 2$, $\ln 3$ y $\ln 5$}
+\end{Cuenta}
+El cambio de base reaparece leído al revés en \VerProblema{B2012-1-1} y en forma recíproca en \VerProblema{B2013-1-5}.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $2020$ está muy cerca de $2048 = 2^{11}$, se aproxima $\log_2 2020 \approx 11$ y se concluye que el mayor natural pedido es $11$.}
+\DondeError{El enunciado pide el mayor natural \textit{menor que} $\log_2 2020$, no el entero más cercano. Como $2020 < 2048$, resulta $\log_2 2020 < 11$ (de hecho $\log_2 2020 \approx 10.98$), por lo que $11$ supera al producto y no cumple la condición.}
+\Comprobacion{Antes de encuadrar, confirmar que tras la cancelación sobreviven la primera base ($2$) y el último argumento ($2020$); colapsar mal la cadena da $\log_2 2019$ o $\log_3 2020$. Después, comprobar $2^k < 2020 \le 2^{k+1}$: con $k = 10$, $1024 < 2020 \le 2048$; con $k = 11$, $2048 < 2020$ es falso.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Al cambiar a una base común, el producto encadenado $\log_{a_1} a_2 \cdot \log_{a_2} a_3 \cdots \log_{a_{k-1}} a_k$, con $a_i > 0$ y $a_1, \dots, a_{k-1} \neq 1$, se colapsa en $\log_{a_1} a_k$.
+\Regla Para acotar $\log_b N$ ($b > 1$, $N > 0$) sin calculadora, encuadrar $N$ entre dos potencias consecutivas de $b$: $b^k < N < b^{k+1} \iff k < \log_b N < k + 1$.
+\Regla Ante \ingles{less than} (desigualdad estricta), el mayor entero menor que $\log_b N$ ($b > 1$, $N > 0$) cumple $b^k < N \le b^{k+1}$: si $N = b^{k+1}$, el valor $k + 1$ queda excluido y la respuesta sigue siendo $k$.
+\end{LoQueTeLlevas}

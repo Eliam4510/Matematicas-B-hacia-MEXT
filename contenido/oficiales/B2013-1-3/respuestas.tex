@@ -1,0 +1,87 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2013 · Sección 1 · Pregunta 3 (B2013-1-3)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Las dos primeras rectas están completas: determinan el punto común.}
+\Pista{La tercera recta debe pasar por ese punto; sustituir sus coordenadas en $ax - y + 7 = 0$.}
+\Respuesta{\Valor{1}{$-4$}}
+% verif: delta = -7; x = 2; y = -1; a = -4
+\begin{Cuenta}
+\F{Las dos primeras rectas no son paralelas: $\delta = 3 \cdot (-2) - 1 \cdot 1 = -7 \neq 0$}{con $\delta \neq 0$ se cortan en un único punto $\mathrm{P}$}
+\F{Restando $x - 2y - 4 = 0$, multiplicada por $3$, de $3x + y - 5 = 0$: $(3x + y - 5) - (3x - 6y - 12) = 7y + 7 = 0$, de donde $y = -1$}{se cancela la $x$}
+\F{De $x - 2y - 4 = 0$: $x = 2y + 4 = 2 \cdot (-1) + 4 = 2$}{se sustituye $y = -1$}
+\F{$\mathrm{P}(2, -1)$. Comprobación en la primera recta: $3 \cdot 2 + (-1) - 5 = 0$}{$\mathrm{P}$ pertenece a las dos rectas}
+\F{La tercera recta pasa por $\mathrm{P}$: $a \cdot 2 - (-1) + 7 = 0$, es decir, $2a + 8 = 0$}{se sustituye $\mathrm{P}$ en $ax - y + 7 = 0$}
+\F{Por tanto, $a = -4$, y la tercera recta es $-4x - y + 7 = 0$}{pasa por $\mathrm{P}$: $-4 \cdot 2 + 1 + 7 = 0$}
+\end{Cuenta}
+% verif: limpiar
+\SiSeObtuvo{$a = -3$}{al sustituir $\mathrm{P}(2, -1)$ en la tercera recta se escribió $2a - 1 + 7 = 0$ en lugar de $2a - (-1) + 7 = 0$: se perdió el signo de la ordenada. El mismo valor resulta de igualar la pendiente de la tercera recta, $y = ax + 7$, con la de la primera, $y = -3x + 5$. En los dos casos, con $a = -3$ la tercera sería $3x + y - 7 = 0$, paralela y distinta de la primera: no hay punto común.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{La incógnita figura en dos de las rectas: conviene el determinante de los coeficientes, sin resolver ningún sistema.}
+\Pista{Desarrollar el determinante por la primera fila; queda un polinomio de segundo grado en $m$ que se factoriza.}
+\Pista{El determinante nulo prueba la concurrencia solo si las dos primeras rectas no son paralelas: comprobar $\delta$ para cada valor.}
+\Respuesta{$m = -2$ o $m = 4$.}
+% verif: delta = m + 1
+\begin{Cuenta}
+\F{\Ini{\begin{vmatrix} 1 & -1 & -2 \\ m & 1 & -3 \\ 3 & m & 1 \end{vmatrix}}{= (1 + 3m) + (m + 9) - 2(m^2 - 3)}}{desarrollo por la primera fila}
+\F{\Sig{= -2m^2 + 4m + 16}}{}
+\F{\Ini{-2m^2 + 4m + 16}{= -2(m + 2)(m - 4)}}{raíces $-2$ y $4$}
+\F{\M{-2(m + 2)(m - 4) = 0 \iff m = -2 \text{ o } m = 4}}{determinante nulo}
+\F{\M{\delta = 1 \cdot 1 - m \cdot (-1) = m + 1}}{las dos primeras rectas son paralelas solo si $m = -1$}
+\F{Para $m = -2$, $\delta = -1$; para $m = 4$, $\delta = 5$: ninguno es nulo}{el determinante nulo sí prueba la concurrencia}
+\F{Comprobación con $m = 4$: las dos primeras se cortan en $(1, -1)$ y $3 \cdot 1 + 4 \cdot (-1) + 1 = 0$}{la tercera pasa por el corte}
+\F{Comprobación con $m = -2$: se cortan en $(-5, -7)$ y $3 \cdot (-5) - 2 \cdot (-7) + 1 = 0$}{la tercera pasa por el corte}
+\end{Cuenta}
+% verif: limpiar
+\SiSeObtuvo{$m = -1$}{es el valor que anula $\delta$, no el determinante: con $m = -1$ las dos primeras rectas son paralelas distintas y el determinante vale $-2 - 4 + 16 = 10 \neq 0$, de modo que no hay concurrencia.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Las dos rectas dadas fijan el punto $\mathrm{P}$; la tangente debe pasar por él.}
+\Pista{La tangente a $y = x^2$ en $x = t$ es $y = 2t(x - t) + t^2$; imponer que $\mathrm{P}$ cumpla esa ecuación.}
+\Pista{La condición es una ecuación de segundo grado en $t$ con dos raíces: elegir la que cumple $t > 0$.}
+\Respuesta{$t = 5$.}
+% verif dato: f(x) = x**2
+% verif: delta = -2; x = 2; y = -5
+\begin{Cuenta}
+\F{Las rectas no son paralelas: $\delta = 1 \cdot (-1) - 1 \cdot 1 = -2 \neq 0$}{con $\delta \neq 0$ se cortan en un único punto $\mathrm{P}$}
+\F{Sumando $x + y + 3 = 0$ y $x - y - 7 = 0$: $2x - 4 = 0$, de donde $x = 2$ e $y = -x - 3 = -5$}{se cancela la $y$}
+\F{$\mathrm{P}(2, -5)$. Comprobación en la segunda recta: $2 - (-5) - 7 = 0$}{$\mathrm{P}$ pertenece a las dos rectas}
+\F{Tangente en $x = t$: $y = 2t(x - t) + t^2 = 2tx - t^2$}{$f'(x) = 2x$ y $y = f'(t)(x - t) + f(t)$}
+\F{Pasa por $\mathrm{P}$: $-5 = 2t \cdot 2 - t^2$, es decir, $t^2 - 4t - 5 = 0$}{concurrencia: la tercera recta pasa por el corte de las otras}
+\F{$t^2 - 4t - 5 = (t - 5)(t + 1) = 0$, de donde $t = 5$ o $t = -1$}{raíces de suma $4$ y producto $-5$}
+\F{Como $t > 0$, $t = 5$}{se descarta $t = -1$}
+\F{Comprobación: la tangente $y = 10x - 25$ da, en $x = 2$, $y = 20 - 25 = -5$}{pasa por $\mathrm{P}$}
+\end{Cuenta}
+% verif: limpiar
+\SiSeObtuvo{$t = -1$}{es la otra raíz de $t^2 - 4t - 5 = 0$: la tangente $y = -2x - 1$ también pasa por $\mathrm{P}$, pero toca la parábola en una abscisa negativa y no cumple $t > 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Evaluar cada ecuación en un supuesto punto común. ¿Qué vector no nulo estaría en el núcleo de la matriz?}
+\Pista{Restar la primera fila a la segunda. Cuando las dos primeras rectas coincidan, comprobar si la tercera corta la recta común.}
+\Respuesta{Solo $k=11$. El punto común es $(7,-4)$.}
+\begin{Cuenta}
+\F{Un punto común $(x,y)$ da un vector no nulo $(x,y,1)$ en el núcleo. Así, el determinante debe anularse.}{criterio de compatibilidad de sistemas homogéneos de \VerHerramienta{ALG.SISH}}
+\F{Al restar la primera fila a la segunda, esta se convierte en $(0,k-2,4(k-2))$.}{la operación conserva el determinante}
+\F{Extrayendo $k-2$ y desarrollando el determinante restante, resulta $(k-2)(7k-77)$.}{desarrollo por la segunda fila, con entradas $0,1,4$}
+\F{Si $k=2$, las dos primeras rectas coinciden: ambas son $x+y=3$. La tercera es $2x+2y=69$, es decir, $x+y=\frac{69}{2}$, y no hay punto común.}{la tercera es paralela a las otras dos y distinta de ellas}
+\F{Si $k=11$, restar las dos primeras ecuaciones da $9y+36=0$. Así, $y=-4$ y $x=7$.}{las dos primeras tienen determinante de coeficientes $9$}
+\F{La tercera también se cumple: $11\cdot 7+2(-4)=69$.}{sustitución en la tercera recta}
+\end{Cuenta}
+\SiSeObtuvo{$k=2$ y $k=11$}{se tomaron las dos raíces del determinante sin comprobarlas. El determinante nulo solo es condición necesaria: con $k=2$ las dos primeras rectas coinciden, la tercera es paralela a ellas y no hay ningún punto común.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Obtener la pendiente de la primera recta. El producto de las pendientes de dos rectas no verticales perpendiculares es $-1$.}
+\Pista{La pendiente de la tercera es $a$. Una vez fijada, sustituir el punto común para hallar $b$.}
+\Respuesta{$a=\frac{11}{7}$ y $b=-\frac{170}{7}$.}
+\begin{Cuenta}
+\F{$\mathrm{P}$ cumple $7(11)+11(-7)=0$ y $3(11)+4(-7)=5$.}{sustitución en las dos primeras rectas}
+\F{La primera tiene pendiente $-7/11$. La tercera tiene pendiente $a$, de modo que $(-7/11)a=-1$ y $a=11/7$.}{criterio de perpendicularidad y pendiente no nula de la primera}
+\F{En la tercera recta, $11a+7+b=0$, de donde $b=-170/7$.}{evaluación en $\mathrm{P}$}
+\Fsolo{La perpendicularidad determina un solo $a$, y el paso por $\mathrm{P}$ determina un solo $b$. Las dos primeras rectas tienen pendientes distintas, así que no hay otro punto común.}
+\end{Cuenta}
+\end{SolucionPractica}

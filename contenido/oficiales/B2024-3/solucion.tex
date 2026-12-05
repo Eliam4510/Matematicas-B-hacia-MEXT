@@ -1,0 +1,106 @@
+% =====================================================================
+%  Cara B · MEXT 2024 · Sección 3 (B2024-3)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Configuración que imponen los datos (Discusión, apartado 2): $\mathrm{F_1}$, $\mathrm{F}$ y $\mathrm{F_2}$ alineados con $\mathrm{F}$ en medio, y $E_1$ dentro de $E_2$, tangentes en $\mathrm{P}$. En azul, $\mathrm{Q_1F} = 5$ y $\mathrm{Q_2F} = 13$.]{solucion}
+\begin{Estrategia}
+Los datos de cada elipse son longitudes completas: eje menor $2b$ y distancia entre focos $2c$. Sus mitades dan $b$ y $c$, y con ellas $a = \sqrt{b^2 + c^2}$ (\VerHerramienta{GEO.CONICA}). El extremo del eje menor equidista de los focos, luego dista $a$ de cada uno: de ahí salen (1) y (2). En (3), $\mathrm{P}$ está en las dos elipses y $\mathrm{F}$ es foco de ambas: la \idea{propiedad focal} (suma de distancias a los focos igual a $2a$), escrita para cada una y restada, elimina $\mathrm{FP}$ sin situar $\mathrm{P}$. MEXT evalúa distinguir ejes de semiejes y usar la propiedad focal con dos elipses.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Distancia del extremo del eje menor al foco $\mathrm{F}$}
+% verif: b_1 = 4; c_1 = 3; b_2 = 12; c_2 = 5; a_1 = 5; a_2 = 13
+\begin{Cuenta}
+\F{Los datos son longitudes completas: ejes menores $2b_1 = 8$ y $2b_2 = 24$; distancias focales $2c_1 = \mathrm{F_1F} = 6$ y $2c_2 = \mathrm{F_2F} = 10$}{eje menor $= 2b$; focos a distancia $2c$}
+\F{Por tanto $b_1 = 4$, $c_1 = 3$, $b_2 = 12$ y $c_2 = 5$}{mitades de los datos}
+\F{El centro $\mathrm{O_1}$ de $E_1$ es el punto medio de $\mathrm{F_1F}$, y el eje menor, perpendicular a $\mathrm{F_1F}$ por $\mathrm{O_1}$, tiene extremo $\mathrm{Q_1}$ con $\mathrm{O_1Q_1} = b_1 = 4$ y $\mathrm{O_1F} = c_1 = 3$}{triángulo $\mathrm{Q_1O_1F}$, recto en $\mathrm{O_1}$}
+\F{$\mathrm{Q_1}$ está en la mediatriz de $\mathrm{F_1F}$, luego $\mathrm{Q_1F_1} = \mathrm{Q_1F}$; como $\mathrm{Q_1} \in E_1$, $\mathrm{Q_1F_1} + \mathrm{Q_1F} = 2a_1$, de donde $\mathrm{Q_1F} = a_1$}{simetría y propiedad focal}
+\F{\Ini[Pitágoras:]{a_1}{= \sqrt{b_1^2 + c_1^2} = \sqrt{4^2 + 3^2} = \sqrt{25} = 5}}{$\mathrm{Q_1F}$ es la hipotenusa}
+\F{Análogamente, $\mathrm{Q_2F} = a_2$, con $\mathrm{O_2Q_2} = b_2 = 12$ y $\mathrm{O_2F} = c_2 = 5$:\newline
+   \M{a_2 = \sqrt{b_2^2 + c_2^2} = \sqrt{12^2 + 5^2} = \sqrt{169} = 13}}{terna $5$-$12$-$13$}
+\end{Cuenta}
+
+\Parte{(2)}{Longitud de los ejes mayores}
+\begin{Cuenta}
+\F{El eje mayor mide $2a$: $2a_1 = 2 \cdot 5 = 10$ y $2a_2 = 2 \cdot 13 = 26$}{suma de las distancias de un vértice a los dos focos}
+\end{Cuenta}
+
+\Parte{(3)}{La diferencia $\lvert\mathrm{F_1P} - \mathrm{F_2P}\rvert$}
+\begin{Cuenta}
+\F{$\mathrm{P} \in E_1$, con focos $\mathrm{F_1}$ y $\mathrm{F}$: \M{\mathrm{F_1P} + \mathrm{FP} = 2a_1 = 10}}{propiedad focal de $E_1$}
+\F{$\mathrm{P} \in E_2$, con focos $\mathrm{F_2}$ y $\mathrm{F}$: \M{\mathrm{F_2P} + \mathrm{FP} = 2a_2 = 26}}{propiedad focal de $E_2$}
+\F{Restando miembro a miembro: \M{\mathrm{F_2P} - \mathrm{F_1P} = 26 - 10 = 16}}{$\mathrm{FP}$ se cancela}
+\F{\M{\lvert\mathrm{F_1P} - \mathrm{F_2P}\rvert = \lvert -16\rvert = 16}}{valor absoluto}
+\end{Cuenta}
+El dato «un solo punto común» solo asegura que $\mathrm{P}$ existe y no interviene en el cálculo; la Discusión (apartado 2) muestra que es compatible con los demás datos.
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 5 puntos por casilla (25 en total) y acepta también $\sqrt{169}$ en \cnum{2}.]{\Valor{1}{5}\Valor{2}{13}\Valor{3}{10}\Valor{4}{26}\Valor{5}{16}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para dos elipses $E_1$ y $E_2$ de foco común $\mathrm{F}$, con ejes menores $2b_1$ y $2b_2$, distancias focales $2c_1$ y $2c_2$, y un punto común $\mathrm{P}$:
+% verif: limpiar
+% verif dato: b_1 = 4; c_1 = 3; b_2 = 12; c_2 = 5; a_1 = 5; a_2 = 13
+\begin{Cuenta}
+\F{\M{a_1 = \sqrt{b_1^2 + c_1^2},\qquad a_2 = \sqrt{b_2^2 + c_2^2}}}{$\mathrm{Q_1F} = a_1$ y $\mathrm{Q_2F} = a_2$; ejes mayores $2a_1$ y $2a_2$}
+\F{\M{\lvert\mathrm{F_1P} - \mathrm{F_2P}\rvert = \lvert(2a_1 - \mathrm{FP}) - (2a_2 - \mathrm{FP})\rvert = 2\lvert a_2 - a_1\rvert}}{propiedad focal en cada elipse; $\mathrm{FP}$ se cancela}
+\F{Aquí, $2(a_2 - a_1) = 2(13 - 5) = 16$}{coincide con (3)}
+\end{Cuenta}
+El resultado solo depende de $a_1$ y $a_2$ y vale para cualquier punto común: (3) no necesita que $\mathrm{P}$ sea único. Con \VerProblema{B2025-1-3} solo comparte la herramienta (los parámetros de la ecuación reducida de una cónica fijan sus focos), no el desarrollo.
+
+\Apartado{La matemática detrás: por qué los datos fijan la figura}La \idea{desigualdad triangular} dice que en todo triángulo cada lado es menor o igual que la suma de los otros dos y mayor o igual que su diferencia, con igualdad solo si los tres vértices están alineados (el camino recto es el más corto). Aplicada al triángulo $\mathrm{FF_1P}$ de una elipse de semieje mayor $a$ y semidistancia focal $c$, da el intervalo de la distancia de un punto a un foco:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\lvert\mathrm{FP} - \mathrm{F_1P}\rvert \le \mathrm{F_1F} = 2c}}{desigualdad triangular en $\triangle\mathrm{FF_1P}$}
+\F{Con $\mathrm{F_1P} = 2a - \mathrm{FP}$: \M{\lvert 2\,\mathrm{FP} - 2a\rvert \le 2c}}{propiedad focal}
+\F{\M{a - c \le \mathrm{FP} \le a + c}}{dividir entre $2$; extremos en los vértices del eje mayor}
+\end{Cuenta}
+En este problema, desde $\mathrm{F}$ cada punto de $E_1$ está a distancia $\le a_1 + c_1$ y cada punto de $E_2$, a distancia $\ge a_2 - c_2$. Los pasos siguientes fijan el punto común:
+% verif dato: b_1 = 4; c_1 = 3; b_2 = 12; c_2 = 5; a_1 = 5; a_2 = 13
+\begin{Cuenta}
+\F{$\mathrm{P} \in E_1$: \M{\mathrm{FP} \le a_1 + c_1 = 5 + 3 = 8}}{cota superior en $E_1$}
+\F{$\mathrm{P} \in E_2$: \M{\mathrm{FP} \ge a_2 - c_2 = 13 - 5 = 8}}{cota inferior en $E_2$}
+\F{Un punto común tiene $\mathrm{FP} = 8$ exactamente: es el vértice de $E_1$ más lejano de $\mathrm{F}$ y el de $E_2$ más cercano}{ambas cotas se alcanzan a la vez}
+\F{\M{\mathrm{F_1P} = 2a_1 - 8 = 2,\qquad \mathrm{F_2P} = 2a_2 - 8 = 18}}{propiedad focal}
+\F{$\lvert\mathrm{FP} - \mathrm{F_1P}\rvert = 8 - 2 = 6 = \mathrm{F_1F}$ y $\lvert\mathrm{FP} - \mathrm{F_2P}\rvert = 18 - 8 = 10 = \mathrm{F_2F}$}{igualdad en el triángulo: puntos alineados}
+\F{Sobre una recta, el orden es $\mathrm{P}$, $\mathrm{F_1}$, $\mathrm{F}$, $\mathrm{F_2}$, y $\mathrm{F_1P} + \mathrm{FP} = 2 + 8 = 10$, $\mathrm{F_2P} + \mathrm{FP} = 18 + 8 = 26$}{comprobación: ese punto está en ambas elipses}
+\end{Cuenta}
+Por tanto, $E_1$ queda dentro de $E_2$ y las curvas se tocan solo en $\mathrm{P}$, como muestra la figura. El dato «un solo punto común» equivale aquí a que los focos estén alineados con $\mathrm{F}$ en medio; no es una condición independiente que haya que usar.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 3 min · Pitágoras en cada elipse y dos sumas focales}
+% verif: limpiar
+% verif dato: b_1 = 4; c_1 = 3; b_2 = 12; c_2 = 5; a_1 = 5; a_2 = 13
+\begin{Cuenta}
+\F{\M{a_1 = \sqrt{4^2 + 3^2} = 5,\qquad a_2 = \sqrt{12^2 + 5^2} = 13}}{$\mathrm{Q_1F} = a_1$ y $\mathrm{Q_2F} = a_2$; ejes mayores $10$ y $26$}
+\F{\M{\lvert\mathrm{F_1P} - \mathrm{F_2P}\rvert = 2(a_2 - a_1) = 2(13 - 5) = 16}}{sumas focales restadas, sin situar $\mathrm{P}$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 9 min · coordenadas, ecuaciones reducidas y sistema}
+Con la alineación del apartado anterior, sean $\mathrm{F}(0, 0)$, $\mathrm{F_1}(-6, 0)$, $\mathrm{F_2}(10, 0)$, y centros $\mathrm{O_1}(-3, 0)$ y $\mathrm{O_2}(5, 0)$. Da además $\mathrm{P}$ y prueba que el contacto es único, pero exige conocer la posición de los focos y es el más largo: sirve de comprobación, o si se pide el punto de contacto.
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{E_1\colon\ \dfrac{(x + 3)^2}{25} + \dfrac{y^2}{16} = 1,\qquad E_2\colon\ \dfrac{(x - 5)^2}{169} + \dfrac{y^2}{144} = 1}}{centros, $a_i$ y $b_i$ de la Solución}
+\F{Diferencias de cuadrados: $25 - (x + 3)^2 = (x + 8)(2 - x)$ y $169 - (x - 5)^2 = (x + 8)(18 - x)$}{$u^2 - v^2 = (u - v)(u + v)$}
+\F{En $E_1$: \M{y^2 = 16\left(1 - \dfrac{(x + 3)^2}{25}\right) = \dfrac{16}{25}\,(x + 8)(2 - x)}}{despejar $y^2$}
+\F{En $E_2$: \M{y^2 = 144\left(1 - \dfrac{(x - 5)^2}{169}\right) = \dfrac{144}{169}\,(x + 8)(18 - x)}}{despejar $y^2$}
+\F{Igualando: \M{(x + 8)\left[\dfrac{16}{25}(2 - x) - \dfrac{144}{169}(18 - x)\right] = 0}}{factor común $x + 8$}
+\F{El corchete se anula en $x = \dfrac{464}{7}$, donde $y^2 = \dfrac{16}{25}(x + 8)(2 - x) < 0$: no hay puntos reales}{$2 - x < 0$ y $x + 8 > 0$}
+\F{Queda $x = -8$ y $y^2 = 0$: \M{\mathrm{P} = (-8, 0),\qquad \mathrm{F_1P} = 2,\qquad \mathrm{F_2P} = 18}}{distancias sobre el eje $x$}
+\F{\M{\lvert\mathrm{F_1P} - \mathrm{F_2P}\rvert = \lvert 2 - 18\rvert = 16}}{coincide con el método directo}
+\end{Cuenta}
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Tomar los datos como semiejes y semidistancias: $b_1 = 8$, $c_1 = 6$, $b_2 = 24$, $c_2 = 10$. Entonces $\mathrm{Q_1F} = a_1 = \sqrt{8^2 + 6^2} = 10$, $\mathrm{Q_2F} = a_2 = \sqrt{24^2 + 10^2} = 26$, los ejes mayores miden $20$ y $52$, y $\lvert\mathrm{F_1P} - \mathrm{F_2P}\rvert = 52 - 20 = 32$.}
+\DondeError{«Longitud del eje menor» y $\mathrm{F_1F}$ son longitudes completas ($2b$ y $2c$): faltó dividir entre $2$. Como $a^2 = b^2 + c^2$ es homogénea, todo sale multiplicado por $2$, y las ternas $6$-$8$-$10$ y $10$-$24$-$26$ parecen tan limpias como $3$-$4$-$5$ y $5$-$12$-$13$: que las cifras sean redondas no delata el error.}
+\Comprobacion{El triángulo isósceles $\mathrm{F_1Q_1F}$ tiene base $\mathrm{F_1F} = 6$ y altura $\mathrm{O_1Q_1}$, la mitad del eje menor, es decir, $4$. Con lados $5$, $5$ y $6$ la altura es $\sqrt{25 - 9} = 4$; con los lados $10$, $10$ y $6$ del razonamiento erróneo sería $\sqrt{100 - 9} = \sqrt{91} \neq 4$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En una elipse de semiejes $a \ge b > 0$ y semidistancia focal $c$ se cumple $a^2 = b^2 + c^2$; el eje menor mide $2b$, la distancia entre focos $2c$ y el eje mayor $2a$. Si el enunciado da longitudes completas (ejes o distancia entre focos), dividir entre $2$ antes de aplicar la fórmula. El extremo del eje menor dista $a$ de cada foco.
+\Regla Si $\mathrm{P}$ pertenece a dos elipses con foco común $\mathrm{F}$ y otros focos $\mathrm{F_1}$ y $\mathrm{F_2}$, entonces $\mathrm{F_1P} + \mathrm{FP} = 2a_1$ y $\mathrm{F_2P} + \mathrm{FP} = 2a_2$; restando, $\lvert\mathrm{F_1P} - \mathrm{F_2P}\rvert = 2\lvert a_2 - a_1\rvert$, sin conocer $\mathrm{P}$ (basta que exista).
+\Regla La distancia de un punto de una elipse a un foco está entre $a - c$ y $a + c$ (desigualdad triangular). Si dos elipses con foco común cumplen $a_1 + c_1 = a_2 - c_2$, un punto común solo puede estar a esa distancia de $\mathrm{F}$: es el vértice de contacto y los focos quedan alineados.
+\end{LoQueTeLlevas}

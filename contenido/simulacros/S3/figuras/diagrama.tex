@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=14mm, y=5.6mm]
+  \coordinate (L) at (0,0);
+  \coordinate (A) at (1,1);
+  \coordinate (B) at (1,-1);
+  \coordinate (C) at (2,2);
+  \coordinate (D) at (2,0);
+  \coordinate (E) at (2,-2);
+  \coordinate (F) at (3,2);
+  \coordinate (G) at (3,0);
+  \coordinate (H) at (3,-2);
+  \coordinate (I) at (4,1);
+  \coordinate (J) at (4,-1);
+  \coordinate (R) at (5,0);
+
+  \draw[tinta, line width=.7pt]
+    (L)--(A) (L)--(B)
+    (A)--(C) (A)--(D) (A)--(E) (B)--(D) (B)--(E)
+    (C)--(F) (C)--(G) (D)--(F) (D)--(G) (D)--(H) (E)--(G) (E)--(H)
+    (F)--(I) (G)--(I) (G)--(J) (H)--(I) (H)--(J)
+    (I)--(R) (J)--(R);
+
+  \foreach \vertice in {L,A,B,C,D,E,F,G,H,I,J,R}
+    \fill[tinta] (\vertice) circle (0.65mm);
+  \foreach \abscisa/\ordenada in {1.5/-0.5,2.5/1,2.5/-1,3.5/-0.5}
+    \node[fill=papel, text=tinta, inner sep=0.05mm, font=\footnotesize]
+      at (\abscisa,\ordenada) {$\times$};
+  \node[left] at (L) {$\mathrm{L}$};
+  \node[right] at (R) {$\mathrm{R}$};
+\end{tikzpicture}

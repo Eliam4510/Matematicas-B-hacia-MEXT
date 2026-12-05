@@ -1,0 +1,10 @@
+{
+  "codigo": "CAL.AREA",
+  "tipo": "herramienta",
+  "nombre": "Área entre curvas",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

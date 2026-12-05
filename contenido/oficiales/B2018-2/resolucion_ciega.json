@@ -1,0 +1,10 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "0",
+  "t^2+\\dfrac{1}{2}",
+  "\\sqrt{t^2+\\dfrac{1}{4}}",
+  "\\dfrac{5}{12}-\\dfrac{\\pi}{8}"
+ ],
+ "notas": "Simetria => a=0; centro sobre la normal en (t,t^2): b=t^2+1/2; r=distancia. Con t=1/2: b=3/4, r^2=1/2; S=int_{-1/2}^{1/2}(3/4-sqrt(1/2-x^2)-x^2)dx."
+}

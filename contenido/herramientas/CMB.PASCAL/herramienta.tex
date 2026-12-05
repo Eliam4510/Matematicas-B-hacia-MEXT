@@ -1,0 +1,28 @@
+\begin{Herramienta}
+\begin{Resultado}
+Sea $T(a,b)$ una tabla con índices enteros $a,b\geq 0$ y entradas iguales a uno en ambos bordes, $T(a,0)=T(0,b)=1$. Si cada entrada interior es la suma de las dos vecinas inmediatas $T(a-1,b)$ y $T(a,b-1)$, entonces
+\[
+ T(a,b)=\binom{a+b}{a}.
+\]
+Los índices cuentan pasos a partir del origen de la tabla. Si la tabla está numerada desde 1 (bordes en $m=1$ y en $n=1$), la entrada de índices $(m,n)$ está a $a=m-1$ y $b=n-1$ pasos del origen y vale $\binom{m+n-2}{m-1}$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{$\binom{a}{a}=\binom{b}{0}=1$}{se eligen todos los lugares o ninguno}
+\F{\M{\binom{a+b}{a}=\binom{a+b-1}{a-1}+\binom{a+b-1}{a}}}{identidad de Pascal para $a,b\geq 1$}
+\F{La fórmula da los bordes y satisface la regla interior.}{cada sumando corresponde a una de las dos vecinas}
+\F{Cada diagonal se determina a partir de la anterior, en orden creciente de $a+b$.\FinDemostracion}{unicidad por inducción en la suma de los índices}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Cuando cada término con dos índices se obtiene sumando sus dos vecinos y el borde es constante e igual a uno, se puede calcular una sola entrada sin completar la tabla.
+\item Cuando se cuentan secuencias con $a$ pasos de un tipo y $b$ del otro, el total es $T(a,b)=\binom{a+b}{a}$: el último paso es de uno u otro tipo, y eso separa los dos sumandos de la identidad de Pascal.
+\item Si la pregunta pide pocas entradas próximas al borde, la tabla de sumas permite comprobar el coeficiente binomial sin factoriales.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Con bordes distintos de los indicados o con otra regla de actualización, hay que incorporar esos datos al cálculo. Si solo se busca una entrada, se puede llenar el rectángulo mínimo usando sus bordes reales.
+\end{CuandoNoSirve}
+\end{Herramienta}

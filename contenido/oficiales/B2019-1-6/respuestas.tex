@@ -1,0 +1,117 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2019 · Sección 1 · Pregunta 6 (B2019-1-6)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Factorizar $18 = 2 \cdot 3^2$ para expresar $\log_{10} 18^{50}$ en función de $\log_{10} 2$ y $\log_{10} 3$.}
+\Pista{Separar parte entera $k$ y parte fraccionaria $r$, propagando el error $\pm 0.00005$ de cada dato redondeado.}
+\Pista{Para la primera cifra, calcular $\log_{10} 5 = 1 - \log_{10} 2$ y $\log_{10} 6 = \log_{10} 2 + \log_{10} 3$.}
+\Respuesta{\Valor{1}{63}\Valor{2}{5}}
+% verif: r = log(18**50, 10) - 62
+\begin{Cuenta}
+\F{\M{\log_{10} 18^{50} = 50\log_{10}(2 \cdot 3^2) = 50(\log_{10} 2 + 2\log_{10} 3)}}{propiedades de los logaritmos}
+\F{$0.30095 \le \log_{10} 2 < 0.30105$ y $0.47705 \le \log_{10} 3 < 0.47715$}{datos a cuatro decimales}
+\F{\M{1.25505 \le \log_{10} 18 < 1.25535}}{valor central $0.3010 + 2 \cdot 0.4771 = 1.2552$}
+\F{Multiplicando por $50$: \M{62.7525 \le \log_{10} 18^{50} < 62.7675}}{valor central $50 \cdot 1.2552 = 62.76$}
+\F{Como $62 \le \log_{10} 18^{50} < 63$, el número $18^{50}$ tiene $62 + 1 = 63$ cifras}{$10^{62} \le 18^{50} < 10^{63}$}
+\F{Parte fraccionaria $r = \log_{10} 18^{50} - 62$: $0.7525 \le r < 0.7675$}{restando $62$}
+\F{$\log_{10} 5 = 1 - \log_{10} 2 \le 1 - 0.30095 = 0.69905 < 0.7525$}{$5 = 10/2$; valor central $0.6990$}
+\F{$\log_{10} 6 = \log_{10} 2 + \log_{10} 3$\newline
+   \M{\ge 0.30095 + 0.47705 = 0.7780 > 0.7675}}{valor central $0.7781$}
+\F{$\log_{10} 5 < r < \log_{10} 6$: la primera cifra es $5$}{$5 \cdot 10^{62} < 18^{50} < 6 \cdot 10^{62}$}
+\end{Cuenta}
+\SiSeObtuvo{$62$ cifras o primera cifra $7$}{se tomó la parte entera $k = 62$ sin sumar $1$, o se leyó el primer decimal $7$ de $0.76$ sin comparar con $\log_{10} 5$ y $\log_{10} 6$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Calcular $\log_{10}(6^{-40}) = -40(\log_{10} 2 + \log_{10} 3)$ y recordar que la parte fraccionaria $r$ debe estar en $[0, 1)$.}
+\Pista{Si $-k \le \log_{10} N < -k + 1$ ($k \in \mathbb{N}$), la primera cifra no nula está en el $k$.º lugar decimal y su parte fraccionaria $r$ cumple $\log_{10} N = -k + r$.}
+\Pista{Acotar $\log_{10} 7$ por arriba mediante $7^2 = 49 < 50$, y expresar $\log_{10} 8 = 3\log_{10} 2$.}
+\Respuesta{En el $32$.º lugar decimal; la cifra es $7$.}
+% verif: r = log(Rational(1, 6)**40, 10) + 32
+\begin{Cuenta}
+\F{\M{\log_{10}\left[\left(\dfrac{1}{6}\right)^{40}\right] = -40(\log_{10} 2 + \log_{10} 3)}}{$1/6 = 6^{-1}$}
+\F{Como $0.7780 \le \log_{10} 6 < 0.7782$, al multiplicar por $-40$:\newline
+   \M{-31.128 < \log_{10}\left[\left(\dfrac{1}{6}\right)^{40}\right] \le -31.120}}{valor central $-40 \cdot 0.7781 = -31.124$}
+\F{En particular, $-32 \le \log_{10}(6^{-40}) < -31$, es decir, $10^{-32} \le 6^{-40} < 10^{-31}$}{primera cifra no nula en el $32$.º lugar decimal}
+\F{Sumando $32$, la parte fraccionaria $r = \log_{10}(6^{-40}) + 32$ cumple $0.872 < r \le 0.880$}{valor central $32 - 31.124 = 0.876$}
+\F{Como $7^2 = 49 < 50 = \dfrac{100}{2}$, se tiene $2\log_{10} 7 < 2 - \log_{10} 2$}{$50 = 100/2$}
+\F{\Ini{\log_{10} 7}{< \dfrac{2 - \log_{10} 2}{2}}}{cota superior sin tablas}
+\F{\Sig{\le \dfrac{2 - 0.30095}{2} = 0.849525 < 0.872}}{}
+\F{\M{\log_{10} 8 = 3\log_{10} 2 \ge 3 \cdot 0.30095 = 0.90285 > 0.880}}{valor central $0.9030$}
+\F{$\log_{10} 7 < r < \log_{10} 8$: $7 \cdot 10^{-32} < 6^{-40} < 8 \cdot 10^{-32}$, luego la cifra es $7$}{primera cifra decimal no nula}
+\end{Cuenta}
+\SiSeObtuvo{lugar $31$ o cifra $1$}{se escribió $-31.124 = -31 - 0.124$ y se usó $-0.124$ o $0.124$ como parte fraccionaria; el factor $10^r$ debe estar en $[1, 10)$, lo que exige $r \in [0, 1)$, es decir, $-31.124 = -32 + 0.876$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Tras $n$ ciclos la cantidad es $(3/2)^n$; aplicar $\log_{10}$ a la condición $(3/2)^n > 10^{10}$.}
+\Pista{Calcular $\log_{10}(3/2) = \log_{10} 3 - \log_{10} 2$ con su margen de error $\pm 0.0001$.}
+\Pista{En (2), separar parte entera y parte fraccionaria de $60\log_{10}(3/2)$ y comparar con $\log_{10} 3$ y $\log_{10} 4 = 2\log_{10} 2$.}
+\Respuesta{(1) $n = 57$. (2) Primera cifra $3$.}
+% verif: r = log(Rational(3, 2)**60, 10) - 10
+\begin{Cuenta}
+\F{\Ini[(1)]{\log_{10}\dfrac{3}{2}}{= \log_{10} 3 - \log_{10} 2}}{valor central $0.4771 - 0.3010 = 0.1761$}
+\F{\M{0.1760 < \log_{10}\dfrac{3}{2} < 0.1762}}{restando las cotas de $\log_{10} 3$ y $\log_{10} 2$}
+\F{\M{\left(\dfrac{3}{2}\right)^n > 10^{10} \iff n\log_{10}\dfrac{3}{2} > 10}}{tomando $\log_{10}$}
+\F{\M{n > \dfrac{10}{\log_{10}(3/2)} \approx \dfrac{10}{0.1761} \approx 56.79}\newline
+   ($56.75 < \dfrac{10}{0.1762} < \dfrac{10}{\log_{10}(3/2)} < \dfrac{10}{0.1760} < 56.82$)}{cota del umbral entre $56$ y $57$}
+\F{Con $n = 56$: $56\log_{10}\dfrac{3}{2} < 56 \cdot 0.1762 = 9.8672 < 10$}{no supera $10^{10}$}
+\F{Con $n = 57$: $57\log_{10}\dfrac{3}{2} > 57 \cdot 0.1760 = 10.032 > 10$}{sí supera $10^{10}$; mínimo $n = 57$}
+\F{\Ini[(2)]{\log_{10}\left[\left(\dfrac{3}{2}\right)^{60}\right]}{= 60\log_{10}\dfrac{3}{2}}}{valor central $60 \cdot 0.1761 = 10.566$}
+\F{\M{10.560 < \log_{10}\left[\left(\dfrac{3}{2}\right)^{60}\right] < 10.572}}{$60 \cdot 0.1760 = 10.560$, $60 \cdot 0.1762 = 10.572$}
+\F{Parte entera $10$; parte fraccionaria $r = \log_{10}\bigl[(3/2)^{60}\bigr] - 10$ cumple $0.560 < r < 0.572$}{tiene $11$ cifras enteras}
+\F{$\log_{10} 3 < 0.47715 < 0.560$ y $\log_{10} 4 = 2\log_{10} 2 \ge 2 \cdot 0.30095 = 0.6019 > 0.572$}{cota con $\log_{10} 3$ y $\log_{10} 4$}
+\F{$\log_{10} 3 < r < \log_{10} 4$: la primera cifra es $3$}{$3 \cdot 10^{10} < (3/2)^{60} < 4 \cdot 10^{10}$}
+\end{Cuenta}
+\SiSeObtuvo{$n = 56$ en (1)}{se truncó $10 / 0.1761 \approx 56.79$ hacia abajo en lugar de redondear hacia arriba: $n$ debe ser estrictamente mayor que $56.79$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Los exponentes de $2$ coinciden con el índice del coeficiente y solo aparecen los índices pares. Preguntarse qué resulta de sumar el desarrollo de $(1 + 2)^{100}$ con el de $(1 - 2)^{100}$ (\VerHerramienta{ALG.BINOM}).}
+\Pista{Con $S$ en forma cerrada, queda una potencia de $3$ dividida entre $2$. Pasar a $\log_{10}$ y separar la parte entera de la fraccionaria (\VerHerramienta{LOG.DIG}).}
+\Pista{Para la primera cifra, comparar la parte fraccionaria con $\log_{10} 2$ y $\log_{10} 3$, teniendo en cuenta que el error de $\log_{10} 3$, $0.00005$, se multiplica por $100$ y el de $\log_{10} 2$ entra una sola vez: en total, a lo sumo $101 \cdot 0.00005$.}
+\Respuesta{$S$ tiene $48$ cifras y su primera cifra es $2$.}
+% verif: r = log((3**100 + 1)/2, 10) - 47
+\begin{Cuenta}
+\F{\M{(1 + 2)^{100} = \sum_{k=0}^{100} \binom{100}{k}\, 2^{k}} y \M{(1 - 2)^{100} = \sum_{k=0}^{100} \binom{100}{k}\, (-2)^{k}}}{teorema del binomio (\VerHerramienta{ALG.BINOM})}
+\F{\M{3^{100} + 1 = \sum_{k=0}^{100} \binom{100}{k}\, 2^{k}\bigl(1 + (-1)^{k}\bigr)}}{sumar los dos desarrollos; $(1 - 2)^{100} = (-1)^{100} = 1$}
+\F{\M{\sum_{k=0}^{100} \binom{100}{k}\, 2^{k}\bigl(1 + (-1)^{k}\bigr) = 2\sum_{j=0}^{50} \binom{100}{2j}\, 2^{2j} = 2S}}{$1 + (-1)^k$ vale $2$ si $k$ es par y $0$ si es impar}
+\F{\M{S = \dfrac{3^{100} + 1}{2}}}{dividir entre $2$}
+\F{\M{S = \dfrac{3^{100}}{2}\Bigl(1 + \dfrac{1}{3^{100}}\Bigr)}, con \M{\log_{10}\Bigl(1 + \dfrac{1}{3^{100}}\Bigr) < 10^{-47}}}{$\log_{10}(1 + t) < t$ para $t > 0$ y $3^{100} > 10^{47}$, pues $100\log_{10} 3 \approx 47.7$}
+\F{\Ini{\log_{10} S}{\approx 100\log_{10} 3 - \log_{10} 2}}{la corrección del renglón anterior es $< 10^{-47}$}
+\F{\Sig{\approx 100 \cdot 0.4771 - 0.3010 = 47.409}}{valores centrales}
+\F{$0.30095 \le \log_{10} 2 < 0.30105$ y $0.47705 \le \log_{10} 3 < 0.47715$}{error $\le 0.00005$ por dato}
+\F{Extremos con los datos: $100 \cdot 0.47705 - 0.30105 = 47.40395$ y\newline
+   $100 \cdot 0.47715 - 0.30095 = 47.41405$}{menor y mayor valor de la expresión}
+\F{\M{47.40 < 100\log_{10} 3 - \log_{10} 2 < 47.42}}{los dos extremos caen dentro}
+\F{Así $47 \le \log_{10} S < 48$: $10^{47} \le S < 10^{48}$ y $S$ tiene $47 + 1 = 48$ cifras}{\VerHerramienta{LOG.DIG}}
+\F{La parte fraccionaria $r = \log_{10} S - 47$ cumple \M{0.40 < r < 0.42}}{restando $47$}
+\F{\M{\log_{10} 2 < 0.30105 < 0.40} y \M{0.42 < 0.47705 \le \log_{10} 3}}{cotas de los datos; holguras $0.40 - 0.30105 = 0.09895$ y $0.47705 - 0.42 = 0.05705$}
+\F{$\log_{10} 2 < r < \log_{10} 3 \implies 2 \cdot 10^{47} < S < 3 \cdot 10^{47}$: la primera cifra es $2$}{sumando $47$ y pasando a $10^{(\cdot)}$}
+\end{Cuenta}
+\SiSeObtuvo{primera cifra $5$}{se tomó $S = 3^{100}$, la suma de todos los términos del desarrollo, y se olvidó el factor $\frac{1}{2}$: con $\log_{10} 3^{100} \approx 47.71$ la parte fraccionaria $0.71$ cae entre $\log_{10} 5$ y $\log_{10} 6$. Solo se suman los términos de índice par, que son la mitad.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Un entero positivo $N$ tiene exactamente $30$ cifras si y solo si $10^{29} \le N < 10^{30}$ (\VerHerramienta{LOG.DIG}): pasar esa condición a logaritmos decimales.}
+\Pista{Calcular $\log_{10} 12$ con $12 = 2^2 \cdot 3$ y acotarlo con el error de los datos, $\pm 0.00005$ en cada uno.}
+\Pista{Despejar $n$ entre dos cotas y ver qué enteros caben, sin dar por hecho que quepa alguno. Comprobar después los vecinos del valor hallado.}
+\Respuesta{$n = 27$, el único valor.}
+\begin{Cuenta}
+\F{$12^{n}$ tiene $30$ cifras si y solo si $10^{29} \le 12^{n} < 10^{30}$}{definición del número de cifras (\VerHerramienta{LOG.DIG})}
+\F{\M{10^{29} \le 12^{n} < 10^{30} \iff 29 \le n\log_{10} 12 < 30}}{$\log_{10}$ es creciente y $\log_{10} 12^{n} = n\log_{10} 12$}
+\F{\Ini{\log_{10} 12}{= 2\log_{10} 2 + \log_{10} 3}}{$12 = 2^2 \cdot 3$ (\VerHerramienta{LOG.PROP})}
+\F{\Sig{\approx 2 \cdot 0.3010 + 0.4771 = 1.0791}}{valores centrales}
+\F{$0.30095 \le \log_{10} 2 < 0.30105$ y $0.47705 \le \log_{10} 3 < 0.47715$}{error $\le 0.00005$ por dato}
+\F{Extremos: $2 \cdot 0.30095 + 0.47705 = 1.07895$ y $2 \cdot 0.30105 + 0.47715 = 1.07925$}{menor y mayor valor de $\log_{10} 12$}
+\F{\M{1.0789 < \log_{10} 12 < 1.0793}}{los dos extremos caen dentro}
+\F{\M{26.8 < \dfrac{29}{\log_{10} 12} < 26.9} y \M{27.7 < \dfrac{30}{\log_{10} 12} < 27.9}}{$\frac{29}{1.0793} > 26.8$, $\frac{29}{1.0789} < 26.9$, $\frac{30}{1.0793} > 27.7$ y $\frac{30}{1.0789} < 27.9$}
+\F{La condición es $\dfrac{29}{\log_{10} 12} \le n < \dfrac{30}{\log_{10} 12}$: como $26 < 26.8$ y $27.9 < 28$, el único entero es $n = 27$}{$26.9 < 27 < 27.7$ deja dentro a $27$; $26 < 26.8$ y $27.9 < 28$ dejan fuera a $26$ y a $28$}
+\F{Comprobación con $n = 27$: \M{29.1 < 27\log_{10} 12 < 29.2}, es decir, $12^{27}$ tiene $30$ cifras}{$27 \cdot 1.0789 = 29.1303$ y $27 \cdot 1.0793 = 29.1411$}
+\F{Con $n = 26$: \M{28.0 < 26\log_{10} 12 < 28.1}, $29$ cifras. Con $n = 28$: \M{30.2 < 28\log_{10} 12 < 30.3}, $31$ cifras}{$26 \cdot 1.0793 = 28.0618$ y $28 \cdot 1.0789 = 30.2092$}
+\F{Es el único valor: $n\log_{10} 12$ crece con $n$ y solo $n = 27$ cae en $[29, 30)$}{los vecinos $26$ y $28$ se salen por ambos lados}
+\F{La existencia no estaba garantizada: como $\log_{10} 12 > 1$, al pasar de $n$ a $n + 1$ el valor $n\log_{10} 12$ avanza más de $1$ y puede saltarse por completo un intervalo $[k, k + 1)$}{por eso hay que comprobar que el intervalo de $n$ contiene un entero}
+\F{Ocurre justo antes: \M{25\log_{10} 12 < 25 \cdot 1.0793 = 26.9825 < 27} y \M{26\log_{10} 12 > 26 \cdot 1.0789 = 28.0514 > 28}}{$12^{25}$ tiene $27$ cifras y $12^{26}$, $29$: ninguna potencia de $12$ tiene $28$}
+\end{Cuenta}
+\SiSeObtuvo{$n = 28$}{se redondeó $\frac{30}{1.0791} \approx 27.8$ hacia arriba, pero $n$ debe cumplir $n\log_{10} 12 < 30$ de forma estricta: con $n = 28$ resulta $30.21$ y $12^{28}$ tiene $31$ cifras.}
+\end{SolucionPractica}

@@ -1,0 +1,23 @@
+{
+  "id": "B2007-1-1",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "EXP.ECEXP"
+  ],
+  "problemas_citados": [
+    "B2018-1-2",
+    "B2012-1-2",
+    "B2014-3",
+    "B2016-1-1",
+    "B2013-1-5"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 2,
+  "nivel_combinada": 2,
+  "nivel_inversa": 2,
+  "notas": ""
+}

@@ -1,0 +1,32 @@
+% Figura lateral · MEXT 2023 · Sección 1 · Pregunta 2 (B2023-1-2)
+% Circunferencia de centro O(0, 0) y radio R = 3.
+% B en 255°: (-0.776457, -2.897777); C en 285°: (0.776457, -2.897777);
+% A en el arco menor BC a 270°: (0, -3). Ángulo central BOC = pi/6, ángulo BAC = 11pi/12.
+% Escala: x=5.6mm, y=5.6mm (diámetro 33.6 mm <= 41.9 mm).
+\begin{tikzpicture}[x=5.6mm, y=5.6mm, font=\fontsize{8.5}{10}\selectfont]
+% triángulo BOC sombreado en rosa
+\fill[rosa] (0,0) -- (-0.776457,-2.897777) -- (0.776457,-2.897777) -- cycle;
+% circunferencia principal
+\draw[line width=.7pt, color=tinta] (0,0) circle[radius=3];
+% lados de triángulo BOC en azul y ángulo central pi/6
+\draw[line width=.9pt, color=azul] (0,0) -- (-0.776457,-2.897777) -- (0.776457,-2.897777) -- cycle;
+\draw[line width=.7pt, color=azul] (0,0) ++(255:1.15) arc[start angle=255, end angle=285, radius=1.15];
+\node[text=azul, inner sep=1pt] at (0,-1.78) {$\frac{\pi}{6}$};
+% lados AB y AC de triángulo ABC con A en el arco menor
+\draw[line width=.7pt, color=tinta] (-0.776457,-2.897777) -- (0,-3) -- (0.776457,-2.897777);
+% arco del ángulo obtuso BAC = 11pi/12 en A y señalización externa limpia
+\draw[line width=.6pt, color=gris80] (0,-3) ++(7.5:0.40) arc[start angle=7.5, end angle=172.5, radius=0.40];
+\draw[line width=.4pt, color=gris60] (1.30,-3.95) -- (0.35,-2.80);
+\node[anchor=west, text=gris80, inner sep=1pt] at (1.33,-3.99) {$\frac{11}{12}\pi$};
+% puntos O, A, B, C
+\fill[color=tinta] (0,0) circle[radius=.45mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0,-3) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (-0.776457,-2.897777) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0.776457,-2.897777) circle[radius=.55mm];
+% rótulos
+\node[anchor=south, inner sep=1.6pt] at (0,0) {$\mathrm{O}$};
+\node[anchor=north, inner sep=1.8pt] at (0,-3) {$\mathrm{A}$};
+\node[anchor=north east, inner sep=1.4pt] at (-0.80,-2.93) {$\mathrm{B}$};
+\node[anchor=north west, inner sep=1.4pt] at (0.80,-2.93) {$\mathrm{C}$};
+\node[anchor=east, inner sep=1.6pt, text=azul] at (-0.42,-1.45) {$3$};
+\end{tikzpicture}%

@@ -1,0 +1,13 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "1",
+  "2",
+  "2",
+  "2",
+  "2",
+  "2",
+  "4"
+ ],
+ "notas": "Tangente por el origen: ln t=1, t=e; m: pendiente -e/2 por (e,2); S = int_1^e 2ln x dx + triangulo (base 4/e, altura 2) = 2+4/e."
+}

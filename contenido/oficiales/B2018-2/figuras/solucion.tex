@@ -1,0 +1,43 @@
+% Figura lateral · MEXT 2018 · Sección 2 (B2018-2)
+% Parábola y = x^2 (tinta), circunferencia tangente en P(t, t^2) y Q(-t, t^2) con t = 0.8
+% (azul): centro C(0, b) con b = t^2 + 1/2 = 1.14 y radio r = sqrt(t^2 + 1/4) = sqrt(0.89) = 0.9434.
+% Los radios CP y CQ son normales a la parábola (referencia: discontinuos).
+% Ventana x en [-1.3, 1.3], y en [-0.2, 2.25]. Escala x = y = 15 mm por unidad
+% (ancho 39 mm <= 41.9 mm); el radio en pantalla es 0.9434 * 15 mm = 14.151 mm.
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=15mm, y=15mm,
+  xmin=-1.3, xmax=1.3, ymin=-0.2, ymax=2.25,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick={-0.8,0.8}, ytick=\empty,
+  xticklabels={$-t$,$t$},
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.3mm},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.04)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% Guías verticales punteadas de P y Q al eje x
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt] (axis cs:0.8,0) -- (axis cs:0.8,0.64);
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt] (axis cs:-0.8,0) -- (axis cs:-0.8,0.64);
+% Parábola (curva principal)
+\addplot[line width=.7pt, color=tinta, domain=-1.18:1.18, samples=80, smooth] {x^2};
+% Circunferencia (elemento buscado): centro (0, 1.14), radio 0.9434 * 15 mm
+\draw[line width=.9pt, color=azul] (axis cs:0,1.14) circle[radius=14.151mm];
+% Radios CP y CQ (normales a la parábola)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt]
+  (axis cs:0.8,0.64) -- (axis cs:0,1.14) -- (axis cs:-0.8,0.64);
+% Puntos: P y Q (datos, huecos); centro C (resultado, azul)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:0.8,0.64) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:-0.8,0.64) circle[radius=.6mm];
+\fill[color=azul] (axis cs:0,1.14) circle[radius=.65mm];
+% Rótulos
+\node[anchor=north west, inner sep=1.4pt, xshift=.3mm, yshift=-.3mm] at (axis cs:0.8,0.64) {$\mathrm{P}$};
+\node[anchor=north east, inner sep=1.4pt, xshift=-.3mm, yshift=-.3mm] at (axis cs:-0.8,0.64) {$\mathrm{Q}$};
+\node[anchor=south west, inner sep=1.4pt, xshift=.2mm] at (axis cs:0,1.14) {$\mathrm{C}$};
+\node[anchor=south west, inner sep=.8pt, text=gris60] at (axis cs:0.34,0.86) {$r$};
+\node[anchor=north east, inner sep=1pt] at (axis cs:0,0) {O};
+\end{axis}
+\end{tikzpicture}%

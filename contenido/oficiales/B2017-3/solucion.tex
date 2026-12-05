@@ -1,0 +1,88 @@
+% =====================================================================
+%  Cara B · MEXT 2017 · Sección 3 (B2017-3)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Plano $y = 0$ del sólido, con $r = 1$ y $t = \frac{3}{5}$: la recta $z = t$ corta la circunferencia $x^2 + z^2 = r^2$ en $x = \pm a$, con $a = \sqrt{r^2 - t^2}$. La cuerda azul, de longitud $2a$, atraviesa por el centro el cuadrado que forma la sección y mide lo mismo que su lado.]{solucion}
+\begin{Estrategia}
+El sólido está definido por dos desigualdades. MEXT evalúa si, al fijar la altura $z = t$, se lee en ellas la figura de la sección: \idea{cada desigualdad deja una sola de las variables $x$ e $y$}, de modo que las dos condiciones son independientes y la sección es un rectángulo (aquí, un cuadrado). El volumen es entonces la integral de las áreas de las secciones (\VerHerramienta{CAL.VOLSEC}). Procedemos así: en (1), sustituimos $z = t$ y despejamos el intervalo de $x$ y el de $y$; en (2), integramos el área $S(t)$ de la sección entre los valores extremos de $t$. La Discusión compara el resultado con la esfera inscrita, que sirve de comprobación.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Área de la sección por $z = t$}
+% verif: a = sqrt(r**2 - t**2); S = 4*(r**2 - t**2)
+\begin{Cuenta}
+\F{El sólido es el conjunto de los puntos que cumplen $x^2 + z^2 \le r^2$ e $y^2 + z^2 \le r^2$. Con $z = t$ ($-r \le t \le r$) quedan\newline
+   \M{x^2 \le r^2 - t^2,\qquad y^2 \le r^2 - t^2}}{se sustituye $z = t$; $r^2 - t^2 \ge 0$ porque $\lvert t \rvert \le r$}
+\F{Sea $a = \sqrt{r^2 - t^2}$, con $a \ge 0$. Entonces $x^2 \le a^2 \iff -a \le x \le a$, y lo mismo vale para $y$}{$u^2 \le a^2 \iff \lvert u \rvert \le a$, si $a \ge 0$}
+\F{La sección es $\{(x, y) : -a \le x \le a,\ -a \le y \le a\}$: un cuadrado de lado $2a$}{la condición sobre $x$ no depende de $y$: producto de dos intervalos}
+\F{\M{S(t) = (2a)^2 = 4a^2 = 4(r^2 - t^2)}}{área del cuadrado; $a^2 = r^2 - t^2$, sin raíz}
+\F{Comprobación en los extremos: $S(0) = 4r^2$ y $S(\pm r) = 0$}{en $t = 0$, el cuadrado de lado $2r$ que circunscribe a $x^2 + y^2 = r^2$; en $t = \pm r$, $a = 0$: la sección es un punto}
+\end{Cuenta}
+
+\Parte{(2)}{Volumen de $B$}
+% verif: V = 16*r**3/3
+\begin{Cuenta}
+\F{Para $\lvert t \rvert > r$ no hay puntos, pues $x^2 + z^2 \le r^2$ obliga a $z^2 \le r^2$: $B$ está entre los planos $z = -r$ y $z = r$}{valores extremos de $t$}
+\F{\M{V = \int_{-r}^{r} S(t)\,dt}}{volumen por secciones (\VerHerramienta{CAL.VOLSEC})}
+\F{\Ini{V}{= \int_{-r}^{r} 4(r^2 - t^2)\,dt = 4\left[r^2 t - \dfrac{t^3}{3}\right]_{-r}^{r}}}{primitiva de $r^2 - t^2$ respecto de $t$, con $r$ constante}
+\F{\SigA{= 4\left\{\left(r^3 - \dfrac{r^3}{3}\right) - \left(-r^3 + \dfrac{r^3}{3}\right)\right\}}}{evaluar en $t = r$ y en $t = -r$}
+\F{\SigA{= 4 \cdot \dfrac{4r^3}{3} = \dfrac{16}{3}\,r^3}}{$\dfrac{2r^3}{3} + \dfrac{2r^3}{3} = \dfrac{4r^3}{3}$}
+\F{Comprobación: $V = 8\displaystyle\int_0^r (r^2 - t^2)\,dt = 8\left(r^3 - \dfrac{r^3}{3}\right) = \dfrac{16}{3}\,r^3$}{el integrando es par: $\int_{-r}^{r} = 2\int_0^r$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$4(r^2 - t^2)$}\Valor{2}{$\dfrac{16}{3}\,r^3$}}
+
+\begin{Discusion}
+\Apartado{Generalización}El resultado tiene la forma $V = k\,r^3$: al multiplicar por $r$ las longitudes del sólido, las áreas se multiplican por $r^2$ y los volúmenes por $r^3$. Lo confirma el cambio $t = r\,w$, en que $w$ recorre $[-1, 1]$:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{S = 4(r^2 - t^2) = 4r^2(1 - w^2)}}{$t = r\,w$}
+\F{\Ini{V}{= \int_{-r}^{r} 4(r^2 - t^2)\,dt = \int_{-1}^{1} 4r^2(1 - w^2)\,r\,dw}}{$dt = r\,dw$; $t = \pm r$ corresponde a $w = \pm 1$}
+\F{\Sig{= r^3 \int_{-1}^{1} 4(1 - w^2)\,dw = r^3 \cdot \dfrac{16}{3}}}{la integral es el volumen con $r = 1$}
+\end{Cuenta}
+Si el segundo cilindro se sustituye por el cilindro elíptico $y^2 + 4z^2 \le 4r^2$, la condición sobre $y$ pasa a $\lvert y \rvert \le 2a$ y la sección sigue siendo un rectángulo, de lados $2a$ y $4a$ y área $8(r^2 - t^2)$: el volumen se duplica y vale $\frac{32}{3}\,r^3$. Lo que decide la forma de la sección no es el valor de los radios, sino que cada desigualdad contenga una sola de las variables $x$, $y$.
+
+\Apartado{La matemática detrás}El problema se apoya en el principio de Cavalieri: el volumen depende solo de las áreas de las secciones paralelas, y si dos sólidos tienen, a cada altura entre los mismos planos, áreas que satisfacen $A_1(t) = \lambda A_2(t)$, entonces $V_1 = \lambda V_2$. La esfera $x^2 + y^2 + z^2 \le r^2$ está contenida en $B$, pues $x^2 + z^2 \le x^2 + y^2 + z^2 \le r^2$ y lo mismo vale para $y^2 + z^2$. Su sección por $z = t$ es el disco de radio $a$, inscrito en el cuadrado de lado $2a$ de $B$:
+\Figura[Izquierda, plano $z = t$ con $r = 1$ y $t = \frac{3}{5}$: la sección de $B$ (azul) es un cuadrado de lado $2a = \frac{8}{5}$; en discontinuo, la sección en $t = 0$ (lado $2r$) y la sección de la esfera, el disco inscrito de radio $a$. Derecha: la gráfica de $S(t) = 4(r^2 - t^2)$, con $S(\frac{3}{5}) = \frac{64}{25}$; el área bajo la curva es el volumen $V$.]{secciones}
+Para $\lvert t \rvert < r$, el área del disco es $\pi/4$ de la del cuadrado; en $t = \pm r$, ambas se anulan.
+Hay además una acotación inmediata: $V$ debe quedar entre el volumen de la esfera, $\frac{4}{3}\pi r^3 \approx 4.19\,r^3$, y el del cubo circunscrito, $(2r)^3 = 8r^3$; y $\frac{16}{3} \approx 5.33$ cumple $4.19 < 5.33 < 8$.
+
+La misma técnica, con la sección por un plano, su área en función de $t$ y la integral, sirve en \VerProblema{B2016-2}, también definido por desigualdades. Para una aplicación a un sólido de revolución, véase \VerProblema{B2020-3}.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · solo para (2), si se reconoce la esfera inscrita}
+% verif dato: a = sqrt(r**2 - t**2)
+\begin{Cuenta}
+\F{Esfera con $z = t$: $x^2 + y^2 \le r^2 - t^2 = a^2$, un disco de área $\pi a^2 = \pi(r^2 - t^2)$}{se sustituye $z = t$}
+\F{\M{\dfrac{\pi(r^2 - t^2)}{4(r^2 - t^2)} = \dfrac{\pi}{4}}}{razón constante, para $\lvert t \rvert < r$}
+\F{\M{V_{\text{esfera}} = \int_{-r}^{r} \pi(r^2 - t^2)\,dt = \dfrac{4}{3}\,\pi r^3}}{volumen de la esfera de radio $r$}
+\F{\M{V = \dfrac{4}{\pi}\,V_{\text{esfera}} = \dfrac{4}{\pi} \cdot \dfrac{4}{3}\,\pi r^3 = \dfrac{16}{3}\,r^3}}{Cavalieri: volúmenes en la misma razón}
+\end{Cuenta}
+\end{MetodoDirecto}
+Este camino no da (1), que hay que escribir en cualquier caso, y exige ver que la sección de la esfera es el disco inscrito en el cuadrado, a toda altura. Sirve, sobre todo, como comprobación.
+\TituloMetodo{Método general}{≈ 2 min · integrar las áreas de las secciones, como en la Solución}
+Vale para cualquier sólido cuyas secciones se puedan describir; es el camino que se espera en (1) y (2), y el único que no depende de reconocer una figura conocida. Aquí la integral es de un polinomio de grado 2 y no es más larga que el atajo: este solo compensa cuando la integral es difícil y la razón entre secciones es evidente. También sirve la fórmula de un sexto de \VerProblema{B2017-2}: $r^2-t^2=(t+r)(r-t)$ tiene sus dos ceros en los límites, así que su integral es $(2r)^3/6$. Al multiplicar por $4$ se vuelve a obtener $16r^3/3$.
+\TituloMetodo{Comprobación con la regla de Simpson}{≈ 1 min · solo si $S$ es un polinomio de grado $\le 3$}
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{V = \dfrac{q - p}{6}\Bigl\{S(p) + 4\,S\Bigl(\dfrac{p + q}{2}\Bigr) + S(q)\Bigr\}},\quad con $p = -r$ y $q = r$}{exacta si $S$ es un polinomio de grado $\le 3$}
+\F{\M{V = \dfrac{2r}{6}\,\{0 + 4 \cdot 4r^2 + 0\} = \dfrac{r}{3} \cdot 16r^2 = \dfrac{16}{3}\,r^3}}{$S(\pm r) = 0$ y $S(0) = 4r^2$}
+\end{Cuenta}
+La regla es exacta para polinomios de grado $\le 3$ y falla en grado 4: con $S(t) = t^4$ entre $-1$ y $1$ da $\frac{2}{6}(1 + 0 + 1) = \frac{2}{3}$, mientras que la integral vale $\frac{2}{5}$. Aquí $S$ es de grado 2, de modo que la regla vale.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{La sección de $B$ por $z = t$ es el disco $x^2 + y^2 \le r^2 - t^2$, de área $\pi(r^2 - t^2)$; entonces $V = \int_{-r}^{r} \pi(r^2 - t^2)\,dt = \frac{4}{3}\,\pi r^3$.}
+\DondeError{Las desigualdades $x^2 + z^2 \le r^2$ e $y^2 + z^2 \le r^2$ no contienen la suma $x^2 + y^2$: acotan $x$ e $y$ por separado, y lo que resulta es un cuadrado. El disco es la sección de la esfera $x^2 + y^2 + z^2 \le r^2$, que está dentro de $B$ y es más pequeña.}
+\Comprobacion{Sustituir el punto $(r, r, 0)$ en las dos desigualdades: $r^2 + 0 \le r^2$ en ambas, de modo que pertenece a $B$; pero $r^2 + r^2 > r^2$, así que queda fuera del disco $x^2 + y^2 \le r^2$ de la sección $z = 0$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En un sólido dado por desigualdades, se fija $z = t$ y se lee la sección: si cada desigualdad contiene una sola de las variables $x$, $y$ y define un intervalo de ella, las condiciones son independientes y la sección es un producto de intervalos, es decir, un rectángulo. Una desigualdad que mezcla ambas, como $x^2 + y^2 \le c$, da en cambio un disco.
+\Regla Si el sólido está entre los planos $z = p$ y $z = q$ y $S(t)$ es el área de su sección por $z = t$, continua en $[p, q]$, entonces $V = \int_p^q S(t)\,dt$. Los límites son los valores extremos de $t$ con sección no vacía, y el integrando es un área, no una longitud.
+\Regla Si dos sólidos entre los mismos planos tienen secciones con áreas que cumplen $A_1(t)=\lambda A_2(t)$ a cada altura, entonces $V_1=\lambda V_2$ (Cavalieri): el sólido de este problema ocupa $4/\pi$ veces el volumen de la esfera inscrita.
+\end{LoQueTeLlevas}

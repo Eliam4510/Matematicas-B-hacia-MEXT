@@ -1,0 +1,46 @@
+% =====================================================================
+%  Herramienta · Identidad pitagórica y suma de seno y coseno (TRI.PIT)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2009 · 1-(5)).
+%  Anatomía obligatoria: Resultado · Demostración · Cuándo sirve en el
+%  examen · Cuándo no sirve.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[En la circunferencia unitaria, el triángulo rectángulo que determina el punto $(\cos\theta, \sin\theta)$ tiene catetos $\lvert\cos\theta\rvert$ y $\lvert\sin\theta\rvert$ e hipotenusa $1$, luego $\sin^2\theta + \cos^2\theta = 1$; el cuadrante fija el signo de $\sin\theta$, $\cos\theta$ y $\tan\theta$.]{herramienta}
+\begin{Resultado}
+Para todo ángulo $\theta \in \mathbb{R}$, el punto $(\cos\theta, \sin\theta)$ pertenece a la circunferencia unitaria $x^2 + y^2 = 1$, luego
+\[ \sin^2\theta + \cos^2\theta = 1. \]
+De ella se desprenden tres relaciones:
+\begin{Lista}
+\item Con $\cos\theta \neq 0$, $1 + \tan^2\theta = \frac{1}{\cos^2\theta}$; y con $\sin\theta \neq 0$ y $\cos\theta \neq 0$, $1 + \frac{1}{\tan^2\theta} = \frac{1}{\sin^2\theta}$.
+\item Para enlazar suma, diferencia y producto:
+\[ (\sin\theta \pm \cos\theta)^2 = 1 \pm 2\sin\theta\cos\theta. \]
+\item Su suma, $(\sin\theta + \cos\theta)^2 + (\sin\theta - \cos\theta)^2 = 2$, acota $\lvert\sin\theta \pm \cos\theta\rvert \le \sqrt{2}$ y $\lvert\sin\theta\cos\theta\rvert \le \frac{1}{2}$.
+\end{Lista}
+Al despejar una razón mediante raíz cuadrada, \idea{el cuadrante de $\theta$ determina el signo único}.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{El punto $\mathrm{P}(\cos\theta, \sin\theta)$ está sobre $x^2 + y^2 = 1$, por lo que $\sin^2\theta + \cos^2\theta = 1$}{definición en la circunferencia unitaria}
+\F{Si $\cos\theta \neq 0$, dividimos entre $\cos^2\theta$:\newline
+   \M{\dfrac{\sin^2\theta}{\cos^2\theta} + 1 = \dfrac{1}{\cos^2\theta} \iff \tan^2\theta + 1 = \dfrac{1}{\cos^2\theta}}}{$\tan\theta = \frac{\sin\theta}{\cos\theta}$}
+\F{Si $\sin\theta \neq 0$, dividimos entre $\sin^2\theta$:\newline
+   \M{1 + \dfrac{\cos^2\theta}{\sin^2\theta} = \dfrac{1}{\sin^2\theta}}}{si además $\cos\theta \neq 0$, el segundo sumando es $\frac{1}{\tan^2\theta}$}
+\F{\Ini{(\sin\theta + \cos\theta)^2}{= \sin^2\theta + 2\sin\theta\cos\theta + \cos^2\theta}}{desarrollo del cuadrado}
+\F{\Sig{= 1 + 2\sin\theta\cos\theta}}{usando $\sin^2\theta + \cos^2\theta = 1$}
+\F{\Ini{(\sin\theta - \cos\theta)^2}{= \sin^2\theta - 2\sin\theta\cos\theta + \cos^2\theta}}{mismo desarrollo}
+\F{\Sig{= 1 - 2\sin\theta\cos\theta}}{usando $\sin^2\theta + \cos^2\theta = 1$}
+\F{Sumando las dos igualdades, $(\sin\theta + \cos\theta)^2 + (\sin\theta - \cos\theta)^2 = 2$: cada sumando es no negativo, luego vale a lo sumo $2$, y resulta $\lvert\sin\theta \pm \cos\theta\rvert \le \sqrt{2}$ y $\lvert\sin\theta\cos\theta\rvert \le \dfrac{1}{2}$.\FinDemostracion}{se cancelan los términos $\pm 2\sin\theta\cos\theta$; $1 \pm 2\sin\theta\cos\theta \le 2$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Aparecen fracciones con denominadores conjugados $1 \pm \sin\theta$ o $1 \pm \cos\theta$ y se pide $\tan\theta$ (\VerProblema{B2009-1-5}): sumarlas deja $\cos^2\theta$ (con $1 \pm \sin\theta$) o $\sin^2\theta$ (con $1 \pm \cos\theta$) en el denominador, y la identidad del primer o del segundo caso entrega $\tan^2\theta$ o $\frac{1}{\tan^2\theta}$ sin pasar por $\sin\theta$ y $\cos\theta$ por separado.
+\item El enunciado liga $\sin\theta + \cos\theta$ (o $\sin\theta - \cos\theta$) con $\sin\theta\cos\theta$, por ejemplo como suma y producto de raíces mediante Vieta (\VerProblema{B2014-1-1}): elevar al cuadrado reduce ambas razones a una sola relación algebraica, y $\sin\theta\cos\theta = \frac{(\sin\theta + \cos\theta)^2 - 1}{2} = \frac{1 - (\sin\theta - \cos\theta)^2}{2}$. Como comprobación, ningún resultado puede violar las cotas del Resultado; y una ecuación $x^2 - sx + p = 0$ con $s^2 = 1 + 2p$ tiene por raíces el seno y el coseno de un mismo ángulo si y solo si sus raíces son reales, es decir, $D = 2 - s^2 \ge 0$ (para que ese ángulo esté en $\left[0, \frac{\pi}{2}\right]$ hacen falta además $s > 0$ y $p \ge 0$).
+\item Se conoce una razón y el cuadrante de $\theta$: las identidades cuadráticas dan la magnitud de las demás y el cuadrante fija el signo de cada una (así se pasa de $\cos\beta$ a $\sin\beta$ en \VerProblema{B2006-2}); e inversamente, los signos de $\sin\theta$ y $\cos\theta$ localizan el cuadrante de $\theta$ (\VerProblema{B2015-1-2}).
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Sin cuadrante ni intervalo, la raíz cuadrada deja dos signos y una identidad cuadrática no basta para elegir uno, y elevar al cuadrado pierde el signo de $\sin\theta \pm \cos\theta$, que el cuadrante no siempre recupera: fija el de $\sin\theta$ y el de $\cos\theta$, pero deja libre el de la diferencia en los cuadrantes I y III y el de la suma en el II y el IV, como muestra $\sin\theta\cos\theta = \frac{1}{4}$ con $0 < \theta < \frac{\pi}{2}$, donde $(\sin\theta - \cos\theta)^2 = \frac{1}{2}$ vale para $\theta = \frac{\pi}{12}$ (diferencia negativa) y para $\theta = \frac{5\pi}{12}$ (positiva) y hace falta otro dato. Por la misma razón, el máximo o el mínimo de $\sin x + \cos x$ en un intervalo (\VerProblema{B2019-1-5}) no sale del cuadrado, que da $1 + \sin 2x$ y borra el signo de la suma, y conviene $\sqrt{2}\sin\left(x + \frac{\pi}{4}\right)$ (\VerHerramienta{TRI.MAXMIN}). Con ángulos distintos ($\theta$ y $2\theta$, o $\alpha + \beta$) hacen falta además las fórmulas de suma (\VerHerramienta{TRI.TANSUM}) o de ángulo doble (\VerHerramienta{TRI.DOBLE}), con $(\sin\theta \pm \cos\theta)^2 = 1 \pm \sin 2\theta$ y $\sin\theta\cos\theta = \frac{1}{2}\sin 2\theta$ (\VerProblema{B2024-1-3}).
+\end{CuandoNoSirve}
+\end{Herramienta}

@@ -1,0 +1,36 @@
+% Figura genérica de la Herramienta · TRI.ECTRI (sin números).
+% Circunferencia unitaria X^2 + Y^2 = 1 con recta X = c (dibujada en c = 1/2).
+% Cortes en theta_0 = pi/3 (60°) y 2pi - theta_0 = 5pi/3 (300°), Y = +-sqrt(3)/2.
+% Arco solución (cos theta < c) en azul con extremos huecos.
+% Escala: 13 mm por unidad. Ventana X en [-1.3, 1.55], Y en [-1.35, 1.45]: 37.05 mm de ancho (<= 41.9 mm).
+\begin{tikzpicture}[x=13mm, y=13mm, font=\fontsize{8.5}{10}\selectfont]
+% ejes X, Y
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (-1.3,0) -- (1.4,0);
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (0,-1.3) -- (0,1.4);
+\node[anchor=west, inner sep=1pt] at (1.42,0) {$X$};
+\node[anchor=south, inner sep=1pt] at (0,1.42) {$Y$};
+\node[anchor=north east, inner sep=1.2pt] at (0,0) {O};
+
+% circunferencia unitaria (trazo principal)
+\draw[line width=.7pt, color=tinta] (0,0) circle[radius=1];
+
+% radios auxiliares hacia los cortes (punteados)
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (0,0) -- (60:1)
+  (0,0) -- (300:1);
+
+% recta vertical X = c (referencia, discontinua) en c = 0.5
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0.5,-1.25) -- (0.5,1.25);
+\node[anchor=south, inner sep=1.2pt] at (0.5,1.25) {$X = c$};
+
+% arco solución abierto cos theta < c en azul (60° a 300°)
+\draw[line width=.9pt, color=azul] (60:1) arc[start angle=60, end angle=300, radius=1];
+
+% extremos huecos del arco abierto
+\draw[line width=.5pt, color=azul, fill=papel] (60:1) circle[radius=.6mm];
+\draw[line width=.5pt, color=azul, fill=papel] (300:1) circle[radius=.6mm];
+
+% rótulos de los ángulos fuera del círculo y a la derecha de X = c
+\node[anchor=south west, inner sep=1pt] at (0.56,0.92) {$\theta_0$};
+\node[anchor=north west, inner sep=1pt] at (0.56,-0.92) {$2\pi - \theta_0$};
+\end{tikzpicture}%

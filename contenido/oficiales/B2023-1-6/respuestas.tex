@@ -1,0 +1,120 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2023 · Sección 1 · Pregunta 6 (B2023-1-6)
+%  Van al final de la semana. Cada práctica: pistas graduadas, Respuesta,
+%  solución completa (Cuenta) y, si conviene, «Si se obtuvo…».
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Sumar primero $\vec{b} + \vec{c}$: el paralelismo se impone a $\vec{a}$ y a esa suma.}
+\Pista{El paralelismo es determinante nulo; la ecuación en $x$ resulta un cuadrado perfecto.}
+\Pista{Con el valor de $x$, $\vec{a}$ es un vector concreto: la ortogonalidad es producto escalar nulo (\VerHerramienta{VEC.PARAL}).}
+\Respuesta{\Valor{1}{3}\Valor{2}{6}}
+% verif: x = 3; y = 6
+\begin{Cuenta}
+\F{\M{\vec{b} + \vec{c} = (5 + 4,\ (x - 2) + (-4)) = (9,\ x - 6)}}{suma componente a componente}
+\F{Paralelos: $x\,(x - 6) - (-1) \cdot 9 = 0$}{determinante nulo; ninguno es nulo, porque $-1 \neq 0$ y $9 \neq 0$}
+\F{$x^2 - 6x + 9 = 0$, es decir, $(x - 3)^2 = 0$, de donde $x = 3$}{cuadrado perfecto: raíz doble}
+\F{Con $x = 3$: $\vec{a} = (3, -1)$ y $\vec{b} + \vec{c} = (9, -3) = 3\,\vec{a}$}{comprobación: componentes proporcionales}
+\F{$\vec{d} = (2, y)$ ortogonal a $\vec{a} = (3, -1)$: $2 \cdot 3 + y \cdot (-1) = 0$, es decir, $6 - y = 0$}{producto escalar nulo}
+\F{$y = 6$}{se despeja $y$}
+\end{Cuenta}
+\SiSeObtuvo{$x = -\frac{3}{4}$}{se anuló el producto escalar $\vec{a} \cdot (\vec{b} + \vec{c}) = 9x - (x - 6) = 8x + 6$ en lugar del determinante. Con ese $x$ los vectores son perpendiculares, no paralelos.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{El paralelismo es determinante nulo y la ortogonalidad es producto escalar nulo: dos ecuaciones distintas en $x$.}
+\Pista{Escribir cada ecuación y mirar su grado: una de ellas pierde el término $x^2$.}
+\Pista{La del producto escalar se factoriza con dos enteros de suma $7$ y producto $12$.}
+\Respuesta{(1) $x = -21$. (2) $x = 3$ o $x = 4$. (3) La primera tiene una solución, porque la ecuación es lineal; la segunda tiene dos, porque es de segundo grado con dos raíces reales distintas.}
+% verif: x = -21
+\begin{Cuenta}
+\F{(1) $\vec{a} \parallel \vec{b}$: $x \cdot 4 - 3\,(x - 7) = 0$}{determinante nulo; ninguno es nulo, porque $3 \neq 0$ y $4 \neq 0$}
+\F{$4x - 3x + 21 = x + 21 = 0$, de donde $x = -21$}{sin término $x^2$, porque cada producto lleva una sola $x$: ecuación lineal}
+\F{Comprobación: $\vec{a} = (-21, 3)$ y $\vec{b} = (-28, 4) = \dfrac{4}{3}\,\vec{a}$}{componentes proporcionales}
+% verif: limpiar
+\F{(2) $\vec{a} \perp \vec{b}$: $x\,(x - 7) + 3 \cdot 4 = 0$}{producto escalar nulo}
+\F{$x^2 - 7x + 12 = 0$, es decir, $(x - 3)(x - 4) = 0$}{raíces enteras, de suma $7$ y producto $12$}
+\F{De donde $x = 3$ o $x = 4$}{}
+\F{Comprobación: con $x = 3$, $(3, 3) \cdot (-4, 4) = 0$; con $x = 4$, $(4, 3) \cdot (-3, 4) = 0$}{ambos producto escalar nulo}
+\end{Cuenta}
+El determinante de $\vec{a}$ y $\vec{b}$ es $4x - 3(x - 7)$, lineal en $x$, porque $x$ aparece en la primera componente de cada vector pero la segunda es constante; el producto escalar, $x(x - 7) + 12$, tiene un $x^2$.
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Los coeficientes $(a, b)$ de $ax + by = c$ forman un vector perpendicular a la recta: el vector normal.}
+\Pista{Dos rectas son paralelas o perpendiculares si y solo si lo son sus vectores normales: $(k + 1, 6)$ y $(3, k - 2)$.}
+\Pista{Para las paralelas, comprobar al final que las rectas no coinciden.}
+\Respuesta{\Valor{1}{$-4$}\Valor{2}{5}\Valor{3}{1}}
+\begin{Cuenta}
+\F{Vectores normales: $\vec{n}_1 = (k + 1, 6)$ y $\vec{n}_2 = (3, k - 2)$}{coeficientes de $x$ y de $y$ en cada recta}
+\F{Paralelas: $(k + 1)(k - 2) - 6 \cdot 3 = 0$}{determinante nulo; ningún normal es nulo, porque $6 \neq 0$ y $3 \neq 0$}
+\F{$k^2 - k - 20 = 0$, es decir, $(k - 5)(k + 4) = 0$, de donde $k = 5$ o $k = -4$}{raíces enteras, de suma $1$ y producto $-20$}
+\F{Con $k = 5$: $\ell\colon 6x + 6y = 5$ y $m\colon 3x + 3y = 8$; como $2 \cdot 8 = 16 \neq 5$, no coinciden}{paralelas distintas}
+\F{Con $k = -4$: $\ell\colon -3x + 6y = 5$ y $m\colon 3x - 6y = 8$, es decir, $-3x + 6y = -8$; como $5 \neq -8$, no coinciden}{paralelas distintas}
+\F{Perpendiculares: $\vec{n}_1 \cdot \vec{n}_2 = 3\,(k + 1) + 6\,(k - 2) = 0$}{producto escalar nulo}
+\F{$9k - 9 = 0$, de donde $k = 1$}{}
+\F{Comprobación: con $k = 1$, $\vec{n}_1 = (2, 6)$ y $\vec{n}_2 = (3, -1)$, y $2 \cdot 3 + 6 \cdot (-1) = 0$}{producto escalar nulo}
+\end{Cuenta}
+\SiSeObtuvo{$k = 5$ o $k = -4$ en la parte perpendicular}{se usó el determinante en lugar del producto escalar: esos valores hacen paralelas, no perpendiculares, las rectas.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Sumar primero $\vec{b} + \vec{c}$ y escribir, en función de $x$, el determinante y el producto escalar de $\vec{a}$ y esa suma (\VerHerramienta{VEC.PARAL}).}
+\Pista{La tangente del ángulo entre dos direcciones es el cociente entre el valor absoluto del determinante y el del producto escalar de sus vectores directores (\VerHerramienta{TRI.ANGREC}). Para $45^\circ$ vale $1$.}
+\Pista{En (1), el ángulo entre dos vectores llega hasta $180^\circ$, y $45^\circ$ y $135^\circ$ tienen la misma tangente en valor absoluto: hay que mirar el signo del producto escalar. En (2), el ángulo agudo entre rectas no distingue esos dos casos.}
+\Respuesta{(1) $x = 2$ o $x = 7$. (2) $x = -3$, $x = 0$, $x = 2$ o $x = 7$.}
+\begin{Cuenta}
+\F{\M{\vec{b} + \vec{c} = (5 - 2,\ (x - 1) - 2) = (3,\ x - 3)}}{suma componente a componente}
+\F{Con $\vec{s} = \vec{b} + \vec{c}$: \M{\det(\vec{a}, \vec{s}) = x\,(x - 3) - 1 \cdot 3 = x^2 - 3x - 3}}{determinante (\VerHerramienta{VEC.PARAL})}
+\F{\M{\vec{a} \cdot \vec{s} = x \cdot 3 + 1 \cdot (x - 3) = 4x - 3}}{producto escalar}
+\F{$\vec{a} \neq \vec{0}$ y $\vec{s} \neq \vec{0}$ para todo $x$}{la segunda componente de $\vec{a}$ es $1$ y la primera de $\vec{s}$ es $3$}
+\F{Rectas de direcciones $\vec{u}$ y $\vec{v}$, con pendientes $m_1 = u_2/u_1$ y $m_2 = v_2/v_1$:\newline
+   \M{\tan\theta = \left|\dfrac{m_1 - m_2}{1 + m_1 m_2}\right| = \dfrac{\lvert\det(\vec{u}, \vec{v})\rvert}{\lvert\vec{u} \cdot \vec{v}\rvert}}}{\VerHerramienta{TRI.ANGREC}, con numerador y denominador por $u_1 v_1$}
+\F{(1) Para el ángulo $\varphi$ entre los vectores, con $0^\circ \le \varphi \le 180^\circ$:\newline
+   \M{\varphi = 45^\circ \iff \lvert\det\rvert = \vec{a} \cdot \vec{s} > 0}}{$\tan\varphi = 1$ y $\varphi$ agudo, es decir, $\cos\varphi > 0$}
+\F{Si $\det = \vec{a} \cdot \vec{s}$: \M{x^2 - 3x - 3 = 4x - 3 \iff x\,(x - 7) = 0}}{raíces $0$ y $7$}
+\F{Si $\det = -\vec{a} \cdot \vec{s}$: \M{x^2 - 3x - 3 = -4x + 3 \iff (x + 3)(x - 2) = 0}}{raíces $-3$ y $2$}
+\F{$4x - 3 > 0 \iff x > 3/4$: se conservan $x = 7$ y $x = 2$, y se descartan $x = 0$ y $x = -3$}{el producto escalar es positivo solo en $7$ y en $2$}
+\F{Comprobación: con $x = 7$, $\vec{a} = (7, 1)$ y $\vec{s} = (3, 4)$, y $\det = 25 = \vec{a} \cdot \vec{s}$; con $x = 2$, $\vec{a} = (2, 1)$ y $\vec{s} = (3, -1)$, y $\det = -5$ y $\vec{a} \cdot \vec{s} = 5$}{$\lvert\det\rvert = \vec{a} \cdot \vec{s} > 0$}
+\F{(2) El ángulo agudo $\theta$ entre las rectas es de $45^\circ$ si y solo si $\tan\theta = 1$, es decir, $\lvert\det\rvert = \lvert\vec{a} \cdot \vec{s}\rvert$: valen las cuatro raíces, $x = -3,\ 0,\ 2,\ 7$}{el signo del producto escalar no importa}
+\F{En $x = 0$, $\vec{a} = (0, 1)$ es vertical y $\vec{s} = (3, -3)$ tiene pendiente $-1$: $\tan\theta = 1/\lvert -1 \rvert = 1$}{recta vertical (\VerHerramienta{TRI.ANGREC})}
+\end{Cuenta}
+\SiSeObtuvo{(1) $x = -3$, $0$, $2$ o $7$}{se resolvió $\lvert\det\rvert = \lvert\vec{a} \cdot \vec{s}\rvert$ sin mirar el signo del producto escalar, lo que da el ángulo agudo entre rectas. Con $x = 0$ y con $x = -3$ el producto escalar es negativo ($-3$ y $-15$) y el ángulo entre los vectores es de $135^\circ$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Con $\vec{c} = (p, q)$, la suma $\vec{b} + \vec{c}$ queda en función de $x$, $p$ y $q$, y ser paralelos es determinante nulo (\VerHerramienta{VEC.PARAL}).}
+\Pista{Si la primera componente de la suma se anula, examinar qué raíces quedan al excluir el vector nulo. En los demás casos, el determinante debe tener a $4$ como única raíz real.}
+\Pista{Un polinomio con coeficiente director $1$ y raíz doble $4$ es $(x - 4)^2$: igualar coeficientes. Después, comprobar que el vector $\vec{b} + \vec{c}$ resultante no es nulo.}
+\Respuesta{$p = -2$ y $q = -1$, es decir, $\vec{c} = (-2, -1)$, y es el único vector con esa propiedad.}
+\begin{Cuenta}
+\F{\M{\vec{b} + \vec{c} = (6 + p,\ (x - 7) + q)}}{suma componente a componente}
+\F{El determinante se anula cuando \M{x\,(x - 7 + q) - (-4)(6 + p) = 0.}}{hay paralelismo si, además, $\vec{b}+\vec{c}\ne\vec{0}$}
+\F{Si $p=-6$, el determinante queda $x(x+q-7)$. La raíz $x=7-q$ anula $\vec{b}+\vec{c}$. La única que podría ser admisible es $x=0$, así que se descarta $p=-6$.}{la raíz $4$ no puede ser la única admisible en ese caso}
+\F{\M{x^2 + (q - 7)\,x + 4\,(6 + p) = 0}}{desarrollar: segundo grado, coeficiente director $1$}
+\F{Para $p\ne-6$, la suma nunca es nula. Si $4$ es la única raíz real, es raíz doble.}{un polinomio real de grado dos con una raíz real tiene también real la otra, que puede coincidir}
+\F{\M{x^2 + (q - 7)\,x + 4\,(6 + p) = (x - 4)^2 = x^2 - 8x + 16}}{mismo polinomio, con raíz doble $4$}
+\F{De los coeficientes: $q - 7 = -8$ y $4\,(6 + p) = 16$, de donde $q = -1$ y $p = -2$}{igualar coeficientes de $x$ y términos independientes}
+\F{Comprobación: con $\vec{c} = (-2, -1)$, $\vec{b} + \vec{c} = (4,\ x - 8)$ y \M{\det(\vec{a}, \vec{b} + \vec{c}) = x\,(x - 8) + 16 = (x - 4)^2}}{se anula solo en $x = 4$}
+\F{Con $x = 4$: $\vec{a} = (4, -4)$ y $\vec{b} + \vec{c} = (4, -4)$, iguales; y $\vec{b} + \vec{c}$ no es nulo para ningún $x$}{su primera componente es $4$}
+\F{Otro vector $\vec{c} = (p, q)$ con esa propiedad cumpliría la misma igualdad de polinomios, y esta fija $p$ y $q$: no hay otro}{los coeficientes de un polinomio son únicos}
+\end{Cuenta}
+\SiSeObtuvo{$q = 15$}{con $q - 7 = +8$ se obtiene $(x + 4)^2$, de raíz doble $x = -4$ y no $x = 4$. El coeficiente de $x$ es la suma de las raíces cambiada de signo: $-(4 + 4) = -8$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{Ser paralelos es determinante nulo (\VerHerramienta{VEC.PARAL}): resulta una ecuación de segundo grado en $x$ que depende de $k$.}
+\Pista{Una ecuación de segundo grado tiene una única solución real cuando su discriminante es cero. En (2), escribir la ecuación con $k = 5$ y factorizarla.}
+\Respuesta{(1) $k = 4$, con $x = 2$, y $k = -4$, con $x = -2$. (2) $x = 1$ o $x = 4$: el determinante ya no es un cuadrado perfecto.}
+\begin{Cuenta}
+\F{\M{\det(\vec{a}, \vec{u}) = x\,(x - k) - (-2) \cdot 2 = x^2 - kx + 4}}{determinante; $\vec{a}$ y $\vec{u}$ no son nulos, porque $-2 \neq 0$ y $2 \neq 0$}
+\F{(1) $\vec{a} \parallel \vec{u}$ si y solo si $x^2 - kx + 4 = 0$, que tiene una única solución real si y solo si su discriminante es cero: \M{k^2 - 4 \cdot 4 = 0 \iff k = \pm 4}}{discriminante de $x^2 - kx + 4$}
+\F{Con $k = 4$: $x^2 - 4x + 4 = (x - 2)^2$, de donde $x = 2$}{cuadrado perfecto: raíz doble}
+\F{Con $k = -4$: $x^2 + 4x + 4 = (x + 2)^2$, de donde $x = -2$}{cuadrado perfecto: raíz doble}
+\F{Comprobación: con $k = 4$ y $x = 2$, $\vec{a} = (2, -2) = \vec{u}$; con $k = -4$ y $x = -2$, $\vec{a} = (-2, -2)$ y $\vec{u} = (2, 2) = -\vec{a}$}{paralelos}
+\Fsolo{La propiedad que se aprovecha es la del problema: el determinante es un cuadrado perfecto, $x^2 - kx + 4 = \bigl(x - \frac{k}{2}\bigr)^2$, con discriminante nulo y raíz doble. Eso exige $k^2 = 4 \cdot 4$, como en el problema se tenía $12^2 = 4 \cdot 36$. Con $\lvert k \rvert > 4$ hay dos valores de $x$, y con $\lvert k \rvert < 4$ ninguno.}
+\F{(2) Con $k = 5$: $x^2 - 5x + 4 = (x - 1)(x - 4) = 0$, de donde $x = 1$ o $x = 4$}{raíces enteras, de suma $5$ y producto $4$}
+\F{Comprobación: con $x = 1$, $\vec{a} = (1, -2)$ y $\vec{u} = (2, -4) = 2\,\vec{a}$; con $x = 4$, $\vec{a} = (4, -2)$ y $\vec{u} = (2, -1) = \dfrac{1}{2}\,\vec{a}$}{componentes proporcionales}
+\F{El discriminante es $5^2 - 4 \cdot 4 = 9 > 0$: $x^2 - 5x + 4$ no es un cuadrado perfecto y tiene dos raíces distintas}{con $k = \pm 4$ valía $0$}
+\end{Cuenta}
+\SiSeObtuvo{(1) solo $k = 4$}{se olvidó el signo: $k^2 = 16$ tiene dos soluciones, y con $k = -4$ el determinante $x^2 + 4x + 4 = (x + 2)^2$ también es un cuadrado perfecto, con $x = -2$.}
+\end{SolucionPractica}

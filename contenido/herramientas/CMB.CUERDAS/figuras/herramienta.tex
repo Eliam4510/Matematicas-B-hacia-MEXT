@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=11mm,y=11mm,font=\fontsize{8.5}{10}\selectfont]
+\path[use as bounding box] (-1.15,-1.15) rectangle (1.15,1.15);
+\draw[tinta,line width=.7pt] (0,0) circle[radius=11mm];
+\draw[gris60,line width=.6pt,dash pattern=on 2.6pt off 1.8pt]
+  (-.6,-.8) -- (-.6,.8) (.6,-.8) -- (.6,.8);
+\draw[azul,line width=.9pt] (-1,0) -- (1,0);
+\foreach \P in {(-1,0),(1,0),(-.6,-.8),(-.6,.8),(.6,-.8),(.6,.8)}
+  \draw[tinta,fill=papel,line width=.5pt] \P circle[radius=.6mm];
+\fill[azul] (-.6,0) circle[radius=.65mm] (.6,0) circle[radius=.65mm];
+\end{tikzpicture}

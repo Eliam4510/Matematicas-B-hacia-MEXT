@@ -1,0 +1,23 @@
+{
+  "id": "B2023-1-3",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "nivel_inversa": 3,
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "GEO.TRIANG"
+  ],
+  "problemas_citados": [
+    "B2023-1-2",
+    "B2020-1-5",
+    "B2025-1-4"
+  ],
+  "dificultad_propuesta": null,
+  "notas": ""
+}

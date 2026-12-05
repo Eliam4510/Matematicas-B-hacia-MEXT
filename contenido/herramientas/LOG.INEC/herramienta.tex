@@ -1,0 +1,42 @@
+% =====================================================================
+%  Herramienta · Inecuaciones logarítmicas y dominio (LOG.INEC)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2015 · Sección 1 · Pregunta 4).
+%  Anatomía: Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Gráficas de $y = \log_b x$ en $x > 0$ (aquí $b = 2$ en negro y $b = \frac{1}{2}$ en azul). Ambas pasan por $(1, 0)$ y tienen asíntota $x = 0$: crece si $b > 1$ y decrece si $0 < b < 1$.]{herramienta}
+\begin{Resultado}
+Sea $b > 0$ con $b \neq 1$. La función $\log_b$ es estrictamente creciente en $(0, +\infty)$ si $b > 1$ (el sentido de la desigualdad se conserva) y estrictamente decreciente si $0 < b < 1$ (se invierte). Para $u, v, c \in \mathbb{R}$, con cada desigualdad entre logaritmos entendida como «los logaritmos existen y la desigualdad se cumple»:
+\[ \begin{aligned}
+b > 1\colon\quad & \log_b u < \log_b v \iff 0 < u < v, \\
+                 & \log_b u < c \iff 0 < u < b^c, \\
+                 & \log_b u > c \iff u > b^c; \\
+0 < b < 1\colon\quad & \log_b u < \log_b v \iff u > v > 0, \\
+                     & \log_b u < c \iff u > b^c, \\
+                     & \log_b u > c \iff 0 < u < b^c.
+\end{aligned} \]
+Con $\le$ o $\ge$ entra la igualdad entre los argumentos o con $b^c$, pero \idea{el dominio $u > 0$ permanece estricto}. En las formas con $c$, el dominio solo añade una condición si $u$ queda acotado por arriba; si queda $u > b^c$, ya está contenido, porque $b^c > 0$. Toda solución se interseca con el dominio fijado en la inecuación original.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{En $(0, +\infty)$, $\log_b x = \dfrac{\ln x}{\ln b}$, con derivada $(\log_b x)' = \dfrac{1}{x \ln b}$}{cambio a logaritmo natural; $b > 0$, $b \neq 1$}
+\F{Si $b > 1$, entonces $\ln b > 0$ y $(\log_b x)' > 0$ en $(0, +\infty)$: $\log_b$ es estrictamente creciente}{$x > 0$ y $\ln b > 0$}
+\F{Para $u, v > 0$: \M{\log_b u < \log_b v \iff u < v}}{crecimiento estricto ($b > 1$); el primer miembro exige $u, v > 0$}
+\F{Con $v = b^c > 0$ y $\log_b b^c = c$: \M{\log_b u < c \iff 0 < u < b^c}\newline y también \M{\log_b u > c \iff u > b^c}}{dominio $u > 0$ y crecimiento estricto; $u > b^c$ ya cumple el dominio, pues $b^c > 0$}
+\F{Si $0 < b < 1$, entonces $\ln b < 0$ y $(\log_b x)' < 0$ en $(0, +\infty)$: $\log_b$ es estrictamente decreciente}{$x > 0$ y $\ln b < 0$}
+\F{Para $u, v > 0$: \M{\log_b u < \log_b v \iff u > v}}{decrecimiento estricto ($0 < b < 1$)}
+\F{Con $v = b^c > 0$: \M{\log_b u < c \iff u > b^c}\newline y \M{\log_b u > c \iff 0 < u < b^c}\FinDemostracion}{en el primero, $u > b^c$ ya cumple el dominio porque $b^c > 0$; en el segundo hay que escribirlo}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Una inecuación logarítmica con base fija ($b > 1$ o $0 < b < 1$) y un solo logaritmo, como en \VerProblema{B2008-1-3}: se establece primero el dominio, se quita el logaritmo conservando o invirtiendo el sentido y se interseca el resultado con el dominio.
+\item Logaritmos anidados cuyo dominio se pide, como en \VerProblema{B2015-1-4}: cada logaritmo exige que su argumento sea estrictamente positivo y se desanida capa por capa desde el exterior hacia el interior. En una composición pura de logaritmos con todas las bases mayores que $1$ (el argumento de cada logaritmo es el logaritmo siguiente), cada paso tiene la forma $\log_b X > c$, que equivale a $X > b^c > 0$ y ya garantiza $X > 0$: basta la condición de la capa exterior y no hace falta intersecar las demás una por una. Si el argumento mezcla un logaritmo con otros términos, como en $\log_2(1 - \log_3 x)$, la condición exterior $1 - \log_3 x > 0$ equivale a $\log_3 x < 1$, forma con «$<$» para el logaritmo interior; su despeje solo da la cota $x < 3$ y no implica $x > 0$, de modo que el dominio interior $x > 0$ se escribe aparte y la solución es $0 < x < 3$.
+\item Inecuaciones con $\log_b A + \log_b B$, como en \VerProblema{B2014-1-4}: antes de agrupar en $\log_b(AB)$ se impone $A > 0$ y $B > 0$ por separado, porque $AB > 0$ admite también $A < 0$ y $B < 0$.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si la base depende de la incógnita, como en $\log_x(2x - 1) > 1$, no se sabe de antemano si el sentido se conserva o se invierte: conviene separar los casos $x > 1$ y $0 < x < 1$ (junto con $2x - 1 > 0$) y unir sus soluciones. Si la inecuación mezcla un logaritmo con términos algebraicos externos (como $\log_2 x < 3 - x$), el despeje directo no basta y hace falta estudiar la monotonía de $g(x) = \log_2 x + x - 3$ en $x > 0$: $g$ es estrictamente creciente y $g(2) = 0$, luego la solución es $0 < x < 2$.
+\end{CuandoNoSirve}
+\end{Herramienta}

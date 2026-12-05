@@ -1,0 +1,7 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "243"
+  ],
+  "notas": "k = log_7 9 / log_7 4 = log_4 9 = log_2 3. Por tanto 2^(5k) = (2^k)^5 = 3^5 = 243."
+}

@@ -1,0 +1,38 @@
+% =====================================================================
+%  Herramienta · Cambio de base y productos telescópicos (LOG.BASE)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2020 · Sección 1 · Pregunta 1).
+%  Anatomía: Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Sean $a, b, c > 0$ con $a \neq 1$ y $c \neq 1$, y sean $m, n \in \mathbb{R}$ con $m \neq 0$. Entonces
+\[ \log_a b = \frac{\log_c b}{\log_c a}, \qquad \log_{a^m} b^n = \frac{n}{m}\log_a b. \]
+En particular, $\log_{a^m} b^m = \log_a b$: elevar base y argumento al mismo exponente no cambia el logaritmo (por ejemplo, $\log_9 25 = \log_3 5$). Si además $b \neq 1$, vale la reciprocidad $\log_a b = \dfrac{1}{\log_b a}$ y, para todo $d > 0$, la regla de la cadena $\log_a b \cdot \log_b d = \log_a d$. Iterada, \idea{todo producto encadenado de logaritmos se cancela de forma telescópica}:
+\[ \log_{a_1} a_2 \cdot \log_{a_2} a_3 \cdots \log_{a_{k-1}} a_k = \log_{a_1} a_k \]
+con $a_1, \dots, a_k > 0$ y $a_1, \dots, a_{k-1} \neq 1$. Por ejemplo, $\log_2 3 \cdot \log_3 4 \cdots \log_{n-1} n = \log_2 n$ para todo entero $n \ge 3$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Sea $u = \log_a b$, de modo que $a^u = b$}{definición de logaritmo; $a > 0$, $a \neq 1$, $b > 0$}
+\F{Tomando $\log_c$ a ambos lados: $\log_c(a^u) = \log_c b$, es decir, $u\log_c a = \log_c b$}{propiedad de la potencia (\VerHerramienta{LOG.PROP})}
+\F{Como $a \neq 1$, resulta $\log_c a \neq 0$; dividiendo, $\log_a b = u = \dfrac{\log_c b}{\log_c a}$}{despeje de $u$; $c > 0$, $c \neq 1$}
+\F{Con $c = b$ (exige $b \neq 1$): $\log_a b = \dfrac{\log_b b}{\log_b a} = \dfrac{1}{\log_b a}$}{$\log_b b = 1$}
+\F{$\log_{a^m} b^n = \dfrac{\log_a(b^n)}{\log_a(a^m)} = \dfrac{n\log_a b}{m} = \dfrac{n}{m}\log_a b$}{cambio a base $a$; $a^m > 0$ y $a^m \neq 1$ por $m \neq 0$}
+\F{Para la cadena general, con una base común $c > 0$, $c \neq 1$:\newline
+   \M{\log_{a_1} a_2 \cdot \log_{a_2} a_3 \cdots \log_{a_{k-1}} a_k}}{}
+\F{\SigA{= \dfrac{\log_c a_2}{\log_c a_1} \cdot \dfrac{\log_c a_3}{\log_c a_2} \cdots \dfrac{\log_c a_k}{\log_c a_{k-1}}}}{cambio de base en cada factor}
+\F{\SigA{= \dfrac{\log_c a_k}{\log_c a_1} = \log_{a_1} a_k}\FinDemostracion}{se cancelan $\log_c a_2, \dots, \log_c a_{k-1}$, no nulos porque $a_i \neq 1$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item En un producto de logaritmos donde el argumento de cada factor coincide con la base del siguiente: el cambio a una base común cancela los términos intermedios y deja solo la primera base y el último argumento (\VerProblema{B2020-1-1}).
+\item Cuando aparecen inversos de logaritmos o igualdades de potencias como $a^x = b^y = k$: escribir $\frac{1}{\log_a k} = \log_k a$ traslada el número común $k$ a la base de todos los términos (\VerProblema{B2013-1-5}). La lectura equivalente, sin logaritmos, es $a^x = k \iff a = k^{1/x}$ (con $x \neq 0$): el producto de las bases es $ab = k^{1/x + 1/y}$, de modo que los inversos de los exponentes se suman.
+\item Ante un cociente $\frac{\log_c b}{\log_c a}$ de igual base, o ante bases que son potencias de un mismo número ($4 = 2^2$, $9 = 3^2$, $16 = 2^4$): el cambio de base leído al revés elimina la base auxiliar $c$ y $\log_{a^m} b^n = \frac{n}{m}\log_a b$ simplifica el cálculo sin aproximar (\VerProblema{B2012-1-1}). La misma reducción de bases aparece en \VerProblema{B2006-1-3}, \VerProblema{B2016-1-1} y \VerProblema{B2014-1-4}, y vuelve en \VerProblema{B2025-1-1}.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Una suma de logaritmos cuyas bases no son potencias de exponente entero de un mismo número, como $\log_2 3 + \log_3 5$, no se reúne en un solo logaritmo: el cambio de base deja denominadores distintos ($\log_c 2$ y $\log_c 3$), mientras que $\log_4 x + \log_8 x$ sí se reduce, porque $4 = 2^2$ y $8 = 2^3$; tampoco debe confundirse el cociente $\frac{\log_c b}{\log_c a} = \log_a b$ con la diferencia $\log_c b - \log_c a = \log_c \frac{b}{a}$. La cancelación telescópica exige que la cadena encaje factor a factor ($\log_2 3 \cdot \log_4 5$ no es telescópico) y deja un logaritmo exacto, no un número: si se pide un entero, falta encajonar el argumento entre potencias consecutivas de la base ($2^6 < 100 < 2^7$ da $6 < \log_2 100 < 7$). La reciprocidad exige $b \neq 1$, pues $\log_a 1 = 0$ y $\log_1 a$ no existe.
+\end{CuandoNoSirve}
+\end{Herramienta}

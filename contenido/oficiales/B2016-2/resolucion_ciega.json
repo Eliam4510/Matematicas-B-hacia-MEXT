@@ -1,0 +1,11 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\dfrac{1}{2}(r^{2}-t^{2})",
+    "\\dfrac{2}{3}r^{3}",
+    "r\\theta",
+    "r\\sin\\theta",
+    "2r^{2}"
+  ],
+  "notas": "Seccion x=t: triangulo rectangulo de catetos sqrt(r^2-t^2) (y y z); V=integral; area lateral = integral de b ds = int_0^pi r sin(th) r dth."
+}

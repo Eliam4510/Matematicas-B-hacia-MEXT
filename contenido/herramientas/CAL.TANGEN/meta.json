@@ -1,0 +1,11 @@
+{
+  "codigo": "CAL.TANGEN",
+  "tipo": "herramienta",
+  "nombre": "Tangentes y cuerdas de una parábola",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "origen": "ejemplo de referencia de una Herramienta",
+  "notas": ""
+}

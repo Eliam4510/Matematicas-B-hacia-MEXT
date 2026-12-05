@@ -1,0 +1,75 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2017 · Sección 3 (B2017-3)
+%  Por práctica: 1–3 pistas graduadas, Respuesta, solución completa en
+%  Cuenta y, si conviene, «Si se obtuvo…».
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Con $x = t$ fijo, las dos desigualdades dejan una condición sobre $y$ y otra sobre $z$, por separado.}
+\Pista{La sección es un cuadrado: su lado es la longitud del intervalo permitido para $y$ (o para $z$).}
+\Pista{El volumen es la integral de $S(t)$ entre los valores extremos de $t$; el integrando es par.}
+\Respuesta{\Valor{1}{$4(9 - t^2)$}\Valor{2}{$144$}}
+% verif: a = sqrt(9 - t**2); S = 4*(9 - t**2); V = 144
+\begin{Cuenta}
+\F{Con $x = t$ ($-3 \le t \le 3$): \M{y^2 \le 9 - t^2,\qquad z^2 \le 9 - t^2}}{se sustituye $x = t$; $9 - t^2 \ge 0$}
+\F{Con $a = \sqrt{9 - t^2}$: $-a \le y \le a$ y $-a \le z \le a$, un cuadrado de lado $2a$}{las dos condiciones son independientes}
+\F{\M{S(t) = (2a)^2 = 4(9 - t^2) = 36 - 4t^2}}{área del cuadrado}
+\F{\Ini{V}{= \int_{-3}^{3} 4(9 - t^2)\,dt = 4\left[9t - \dfrac{t^3}{3}\right]_{-3}^{3}}}{volumen por secciones}
+\F{\SigA{= 4\left\{(27 - 9) - (-27 + 9)\right\} = 4 \cdot 36 = 144}}{evaluar en $t = 3$ y en $t = -3$}
+\F{Comprobación: $\dfrac{4}{\pi}\cdot\dfrac{4}{3}\,\pi \cdot 3^3 = 144$}{$4/\pi$ veces el volumen de la esfera de radio 3}
+\end{Cuenta}
+\SiSeObtuvo{$36\pi$}{es el volumen de la esfera de radio $3$: se tomó como sección el disco $y^2 + z^2 \le 9 - t^2$ en lugar del cuadrado. La esfera es una parte de $B$; $B$ debe ser mayor, pues $144 > 36\pi \approx 113.1$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Fijar $z = t$: cada desigualdad deja una sola variable, como en el oficial, pero ahora la cota es $r - \lvert t \rvert$ y no una raíz. La sección vuelve a ser un cuadrado.}
+\Pista{El área depende de $\lvert t \rvert$, no de $t$: para $t < 0$ la sección es la de $-t$. Integrar entre $0$ y $r$ y duplicar.}
+\Pista{Como comprobación, $D$ son dos pirámides de base cuadrada apoyadas en el plano $z = 0$.}
+\Respuesta{Área de la sección: $4(r - \lvert t \rvert)^2$. Volumen: $\dfrac{8}{3}\,r^3$.}
+% verif: b = r - Abs(t); S = 4*(r - Abs(t))**2; V = 8*r**3/3
+\begin{Cuenta}
+\F{Con $z = t$: \M{\lvert x \rvert \le r - \lvert t \rvert,\qquad \lvert y \rvert \le r - \lvert t \rvert}}{se sustituye $z = t$; $r - \lvert t \rvert \ge 0$ porque $\lvert t \rvert \le r$}
+\F{Con $b = r - \lvert t \rvert$: $-b \le x \le b$ y $-b \le y \le b$, un cuadrado de lado $2b$}{las dos condiciones son independientes}
+\F{\M{S(t) = (2b)^2 = 4(r - \lvert t \rvert)^2}}{área del cuadrado}
+\F{\Ini{V}{= \int_{-r}^{r} 4(r - \lvert t \rvert)^2\,dt = 8\int_0^r (r - t)^2\,dt}}{$S$ es par en $t$; para $t \ge 0$, $\lvert t \rvert = t$}
+\F{\SigA{= 8\left[-\dfrac{(r - t)^3}{3}\right]_0^r = 8\left(0 + \dfrac{r^3}{3}\right) = \dfrac{8}{3}\,r^3}}{primitiva de $(r - t)^2$ respecto de $t$}
+\F{Comprobación: $2 \cdot \dfrac{1}{3}\,(2r)^2\, r = \dfrac{8}{3}\,r^3$}{dos pirámides de base cuadrada de lado $2r$ y altura $r$}
+\end{Cuenta}
+\SiSeObtuvo{$\dfrac{4}{3}\,r^3$}{solo se integró entre $0$ y $r$ y se olvidó duplicar: el sólido ocupa también $z < 0$, y es simétrico respecto del plano $z = 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Fijar $z = t$ y leer las condiciones sobre $x$ y sobre $y$; la condición $z \le 4$ solo fija el intervalo de $t$.}
+\Pista{La sección es un cuadrado cuyo lado depende de $t$; el área crece con $t$, no es constante.}
+\Pista{Integrar $S(t)$ desde $t = 0$ hasta $t = 4$.}
+\Respuesta{\Valor{1}{$4t$}\Valor{2}{$32$}}
+% verif: a = sqrt(t); S = 4*t; V = 32
+\begin{Cuenta}
+\F{Con $z = t$ ($0 \le t \le 4$): \M{x^2 \le t,\qquad y^2 \le t}}{se sustituye $z = t$; $t \ge 0$}
+\F{Con $a = \sqrt{t}$: $-a \le x \le a$ y $-a \le y \le a$, un cuadrado de lado $2\sqrt{t}$}{independientes: producto de intervalos}
+\F{\M{S(t) = (2\sqrt{t})^2 = 4t}}{área del cuadrado}
+\F{\Ini{V}{= \int_0^4 4t\,dt = \left[2t^2\right]_0^4}}{$t$ va de $0$ a $4$: $x^2 \le z \le 4$ no deja puntos para $z < 0$ ni para $z > 4$}
+\F{\SigA{= 2 \cdot 16 - 0 = 32}}{evaluar en $t = 4$ y en $t = 0$}
+\F{Comprobación: $S(4) = 16$ y $V = \dfrac{1}{2} \cdot 4 \cdot 16 = 32$}{$S = 4t$ es una recta: la integral es el área de un triángulo de base $4$ y altura $16$}
+\end{Cuenta}
+\SiSeObtuvo{$64$}{es el área de la sección más grande, $S(4) = 16$, por la altura $4$: se trató el sólido como un prisma. La sección crece con $t$ desde $0$, y por eso el volumen es la mitad.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Prolongar las caras del tronco hasta el vértice de la pirámide original.}
+\Pista{Por semejanza, el cociente entre lados homólogos es el cociente entre las distancias de los planos al vértice, como en la demostración del volumen de la pirámide (\VerHerramienta{GEO.G3D}).}
+% verif: H = 6; S = (10 - 5*t/3)*(6 - t); W = 105
+\Respuesta{$S(t) = \left(10 - \dfrac{5t}{3}\right)(6 - t)$, y el volumen del tronco es $105$.}
+\begin{Cuenta}
+\F{(1) Si $H$ es la altura de la pirámide original, el corte está a distancia $H - 3$ del vértice}{}
+\F{\M{\dfrac{H - 3}{H} = \dfrac{5}{10} = \dfrac{1}{2}}, de donde $H = 6$}{semejanza de las secciones}
+\F{A altura $t$, ambos lados se multiplican por $\dfrac{6 - t}{6}$, y miden\newline
+\M{10 \cdot \dfrac{6 - t}{6} = 10 - \dfrac{5t}{3}\quad\text{y}\quad 6 \cdot \dfrac{6 - t}{6} = 6 - t}}{distancia al vértice; los lados de la base son $10$ y $6$}
+\F{Así, el área de la sección es\newline
+\M{S(t) = \left(10 - \dfrac{5t}{3}\right)(6 - t) = 60\left(1 - \dfrac{t}{6}\right)^2}}{área de la sección rectangular: producto de los dos lados}
+\F{(2) \Ini{W}{= 60\int_0^3 \left(1 - \dfrac{t}{6}\right)^2\,dt}}{volumen por secciones}
+\F{\Sig{= -120\left[\left(1 - \dfrac{t}{6}\right)^3\right]_0^3}}{primitiva de $\left(1 - \dfrac{t}{6}\right)^2$: $-2\left(1 - \dfrac{t}{6}\right)^3$, pues la derivada interior es $-\dfrac{1}{6}$ (regla de la cadena); con el factor $60$ queda $-120$}
+\F{\Sig{= -120\left(\dfrac{1}{8} - 1\right) = 105}}{evaluar: en $t = 3$ vale $\left(\dfrac{1}{2}\right)^3 = \dfrac{1}{8}$, en $t = 0$ vale $1$, y $120 \cdot \dfrac{7}{8} = 105$}
+\F{Por diferencia de pirámides, el volumen es\newline
+\M{\dfrac{60 \cdot 6}{3} - \dfrac{15 \cdot 3}{3} = 105}}{área de la base por un tercio de la altura (\VerHerramienta{GEO.G3D})}
+\end{Cuenta}
+\end{SolucionPractica}

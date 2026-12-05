@@ -1,0 +1,59 @@
+% =====================================================================
+%  Cara B · MEXT 2016 · Sección 1 · Pregunta 3 (B2016-1-3)
+% =====================================================================
+% verif dato: f(x, y) = sin(x) + sin(y)
+\FiguraLateral[El arco azul representa $u = x - \frac{\pi}{3} \in [-\frac{\pi}{3}, \frac{\pi}{3}]$. La abscisa $\cos u$ alcanza su máximo $1$ en $u = 0$ y su mínimo $\frac{1}{2}$ en los dos extremos $u = \pm\frac{\pi}{3}$.]{solucion}
+\begin{Estrategia}
+Se piden el máximo y el mínimo de $\sin x + \sin y$ bajo la restricción $x + y = \frac{2\pi}{3}$ con $x \ge 0$ e $y \ge 0$. MEXT evalúa la transformación de suma a producto junto con el traslado de las cotas de ambas variables a la variable de diferencia. La señal: dos senos de igual coeficiente y suma de ángulos constante, que dejan un solo coseno. Aplicamos la identidad de suma a producto (\VerHerramienta{TRI.MAXMIN}), sustituimos $y = \frac{2\pi}{3} - x$ para acotar el argumento y \idea{leemos la abscisa del coseno en el arco simétrico resultante}.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: mx = sqrt(3); mn = sqrt(3)/2
+\begin{Cuenta}
+\F{\Ini{\sin x + \sin y}{= 2\sin\dfrac{x + y}{2}\cos\dfrac{x - y}{2}}}{identidad suma a producto}
+\F{Como $x + y = \dfrac{2\pi}{3}$, se tiene $\dfrac{x + y}{2} = \dfrac{\pi}{3}$ y $2\sin\dfrac{\pi}{3} = 2 \cdot \dfrac{\sqrt{3}}{2} = \sqrt{3}$}{valor conocido $\sin\frac{\pi}{3} = \frac{\sqrt{3}}{2}$}
+\F{Además, $y = \dfrac{2\pi}{3} - x$, luego $\dfrac{x - y}{2} = \dfrac{2x - \frac{2\pi}{3}}{2} = x - \dfrac{\pi}{3}$}{sustitución de $y$}
+\F{Así, $\sin x + \sin y = \sqrt{3}\cos\left(x - \dfrac{\pi}{3}\right)$}{expresión en una variable}
+\F{Las condiciones $x \ge 0$ e $y = \dfrac{2\pi}{3} - x \ge 0$ dan $0 \le x \le \dfrac{2\pi}{3}$}{dominio exacto de $x$}
+\F{Con $u = x - \dfrac{\pi}{3}$, el argumento recorre $-\dfrac{\pi}{3} \le u \le \dfrac{\pi}{3}$}{traslación del intervalo}
+\F{En $\left[-\dfrac{\pi}{3}, \dfrac{\pi}{3}\right]$, $\cos u$ alcanza su máximo $1$ en $u = 0$ ($x = y = \dfrac{\pi}{3}$) y su mínimo $\cos\left(\pm\dfrac{\pi}{3}\right) = \dfrac{1}{2}$ en $u = \pm\dfrac{\pi}{3}$}{extremos de $\cos u$ en el arco}
+\F{Máximo: $\sqrt{3} \cdot 1 = \sqrt{3}$; mínimo: $\sqrt{3} \cdot \dfrac{1}{2} = \dfrac{\sqrt{3}}{2}$}{multiplicamos por $\sqrt{3}$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\sqrt{3}$}\Valor{2}{$\dfrac{\sqrt{3}}{2}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Si $x + y = S$ con $0 < S < 2\pi$ y $x, y \ge 0$, entonces $\sin x + \sin y$ se reduce a $2\sin\frac{S}{2}\cos\left(x - \frac{S}{2}\right)$ para $x - \frac{S}{2} \in \left[-\frac{S}{2}, \frac{S}{2}\right]$. Como $0 < \frac{S}{2} < \pi$, se cumple $\sin\frac{S}{2} > 0$: el máximo ocurre siempre en el punto medio $x = y = \frac{S}{2}$ (vale $2\sin\frac{S}{2}$) y el mínimo en los bordes $x = 0$ o $y = 0$ (vale $2\sin\frac{S}{2}\cos\frac{S}{2} = \sin S$). Como en \VerProblema{B2016-1-2}, donde $\alpha + \beta = \frac{\pi}{4}$ fija la tangente de la suma, una suma de ángulos constante es la señal para recurrir a una identidad de suma.
+
+\Apartado{La matemática detrás}La función $\sin t$ tiene segunda derivada $(\sin t)'' = -\sin t \le 0$ en $[0, \pi]$, de modo que es cóncava hacia abajo. Con suma fija $x + y = \frac{2\pi}{3}$ dentro de $[0, \pi]$, la función $g(x) = \sin x + \sin\left(\frac{2\pi}{3} - x\right)$ es cóncava en $[0, \frac{2\pi}{3}]$ (suma de cóncavas) y simétrica respecto de $x = \frac{\pi}{3}$: la concavidad da el máximo en el punto medio $x = y$, y una función cóncava en un intervalo cerrado alcanza su mínimo en un extremo. Este argumento vale para $S \le \pi$; para $\pi < S < 2\pi$, la conclusión se mantiene porque $\cos u$ decrece en $\left[0, \frac{S}{2}\right] \subset [0, \pi)$. El desarrollo completo de las identidades suma a producto y esta lectura geométrica mediante la desigualdad de Jensen se estudian en \VerProfundizar{B2016-1-3}.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1.5 min · suma a producto}
+\begin{Cuenta}
+\F{\M{\sin x + \sin y = \sqrt{3}\cos\left(x - \dfrac{\pi}{3}\right)},\quad $u = x - \dfrac{\pi}{3} \in \left[-\dfrac{\pi}{3}, \dfrac{\pi}{3}\right]$}{Herramienta}
+\F{Máximo en $u = 0$: $\sqrt{3}$; mínimo en $u = \pm\dfrac{\pi}{3}$: $\dfrac{\sqrt{3}}{2}$}{}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2.5 min · eliminación de $y$ y síntesis armónica}
+% verif dato: g(x) = sin(x) + sin(2*pi/3 - x)
+\begin{Cuenta}
+\F{\Ini{g(x)}{= \sin x + \sin\left(\dfrac{2\pi}{3} - x\right) = \dfrac{3}{2}\sin x + \dfrac{\sqrt{3}}{2}\cos x}}{desarrollo de $\sin(\frac{2\pi}{3} - x)$}
+\F{\Sig{= \sqrt{3}\sin\left(x + \dfrac{\pi}{6}\right)}}{síntesis armónica: $r = \sqrt{\frac{9}{4} + \frac{3}{4}} = \sqrt{3}$}
+\F{De $0 \le x \le \dfrac{2\pi}{3}$ resulta $\dfrac{\pi}{6} \le x + \dfrac{\pi}{6} \le \dfrac{5\pi}{6}$, arco que contiene $\dfrac{\pi}{2}$ y cuyos bordes dan $\sin = \dfrac{1}{2}$}{traslación del intervalo}
+\F{Máximo $\sqrt{3}$ en $x = \dfrac{\pi}{3}$; mínimo $\sqrt{3} \cdot \dfrac{1}{2} = \dfrac{\sqrt{3}}{2}$ en $x = 0$ y en $x = \dfrac{2\pi}{3}$}{polo norte dentro; bordes iguales}
+\end{Cuenta}
+La identidad suma a producto evita desarrollar $\sin(\frac{2\pi}{3} - x)$ y exhibe la simetría en torno a $x = y$ de forma inmediata. Si los coeficientes de $\sin x$ y $\sin y$ fueran distintos, la suma a producto deja de ser aplicable: se elimina $y$ y se sintetiza $A\sin x + B\cos x$ (\VerHerramienta{TRI.MAXMIN}); derivar (\VerHerramienta{CAL.EXTR}) queda como comprobación.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $\sin x + \sin y = \sqrt{3}\cos\frac{x - y}{2}$ y el coseno toma valores entre $-1$ y $1$, el máximo es $\sqrt{3}$ y el mínimo es $-\sqrt{3}$.}
+\DondeError{Se ignoraron las condiciones $x \ge 0$ e $y \ge 0$, que restringen $x$ e $y$ a $[0, \frac{2\pi}{3}]$ y acotan la semidiferencia a $[-\frac{\pi}{3}, \frac{\pi}{3}]$. Alcanzar $\cos\frac{x - y}{2} = -1$ exigiría $\lvert x - y \rvert \ge 2\pi$, imposible porque $\lvert x - y \rvert \le \frac{2\pi}{3}$. Es la misma trampa de \VerProblema{B2019-1-5} y de \VerProblema{B2018-1-4}: leer el recorrido completo $[-1, 1]$ sin trasladar antes el intervalo al argumento.}
+\Comprobacion{Con $x, y \in [0, \frac{2\pi}{3}]$, tanto $\sin x \ge 0$ como $\sin y \ge 0$, lo que descarta cualquier mínimo negativo. Evaluando el extremo $x = 0, y = \frac{2\pi}{3}$ se obtiene $0 + \frac{\sqrt{3}}{2} = \frac{\sqrt{3}}{2}$. El mismo control de signo delata la variante $-\frac{\sqrt{3}}{2}$, que aparece al tomar $\frac{x - y}{2} \in \left[-\frac{2\pi}{3}, \frac{2\pi}{3}\right]$ en lugar de $\left[-\frac{\pi}{3}, \frac{\pi}{3}\right]$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Ante $\sin x + \sin y$ con $x + y = S$ fijo, usar $\sin x + \sin y = 2\sin\frac{S}{2}\cos\frac{x - y}{2}$ y trasladar las cotas sobre $x, y$ a la semidiferencia $\frac{x - y}{2}$.
+\Regla Si además $x, y \ge 0$ con $0 < S < 2\pi$, el máximo se alcanza en el punto medio $x = y = \frac{S}{2}$ y el mínimo en los extremos $x = 0$ o $y = 0$.
+\end{LoQueTeLlevas}

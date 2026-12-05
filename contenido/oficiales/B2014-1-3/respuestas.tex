@@ -1,0 +1,108 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2014 · Sección 1 · Pregunta 3 (B2014-1-3)
+%  Van al final de la semana. El rótulo de cada entrada («15 a · Práctica
+%  gemela (p. N)») lo pone la clase. Cada práctica: 1–3 pistas
+%  graduadas, Respuesta, Solución completa (Cuenta) y, si conviene,
+%  «Si se obtuvo…» con el error típico.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{La relación $f(g(x)) = x$ dice que $g$ es la inversa de $f$.}
+\Pista{Despejar $x$ en $y = f(x)$ y comparar la fracción obtenida con $g$.}
+\Pista{Atajo: en $x = 1$, $f(g(1)) = 1$ fija el valor de $g(1)$, porque $f$ toma el valor $1$ en un solo punto.}
+\Respuesta{\Valor{1}{$-3$}}
+% verif dato: f(x) = (2*x + 1)/(x + 3); g(x) = (p*x + 1)/(x - 2)
+% verif: p = -3
+\begin{Cuenta}
+\F{\M{y = \dfrac{2x + 1}{x + 3} \iff y\,(x + 3) = 2x + 1}}{quitar el denominador}
+\F{\M{y\,(x + 3) = 2x + 1 \iff x\,(y - 2) = 1 - 3y}}{agrupar los términos en $x$}
+\F{\M{x = \dfrac{1 - 3y}{y - 2}}, de donde $f^{-1}(x) = \dfrac{1 - 3x}{x - 2}$}{$y \neq 2$; renombrar $y$ como $x$}
+\F{\M{\dfrac{px + 1}{x - 2} = \dfrac{1 - 3x}{x - 2}}}{$g = f^{-1}$, con el mismo denominador}
+\F{\M{px + 1 = 1 - 3x}, de donde $p = -3$}{iguales los numeradores}
+\F{Comprobación en $x = 1$: $g(1) = \dfrac{-3 + 1}{1 - 2} = 2$ y $f(2) = \dfrac{5}{5} = 1$}{$f(g(1)) = 1$}
+\end{Cuenta}
+% verif: limpiar
+\SiSeObtuvo{$p = 3$}{se perdió el signo menos al igualar los numeradores: de $px + 1 = 1 - 3x$ sale $p = -3$. La comprobación lo detecta: con $p = 3$, $g(1) = -4$ y $f(-4) = 7 \neq 1$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{$f(f(x)) = x$ significa que $f$ es su propia inversa: $f = f^{-1}$.}
+\Pista{Hallar $f^{-1}$ en función de $p$ (intercambiar $a$ y $d$; cambiar el signo de $b$ y $c$) e igualarla con $f$.}
+\Pista{Las dos fracciones tienen el mismo término independiente en el numerador (1) y el mismo coeficiente de $x$ en el denominador (2): el factor de proporcionalidad es 1 y basta igualar los dos coeficientes restantes.}
+\Respuesta{$p = 3$.}
+% verif dato: f(x) = (p*x + 1)/(2*x - 3)
+% verif: p = 3
+\begin{Cuenta}
+\F{\M{y = \dfrac{px + 1}{2x - 3} \iff y\,(2x - 3) = px + 1}}{quitar el denominador}
+\F{\M{y\,(2x - 3) = px + 1 \iff x\,(2y - p) = 3y + 1}}{agrupar los términos en $x$}
+\F{\M{x = \dfrac{3y + 1}{2y - p}}, de donde $f^{-1}(x) = \dfrac{3x + 1}{2x - p}$}{renombrar $y$ como $x$}
+\F{$f(f(x)) = x \iff f = f^{-1}$: \M{\dfrac{px + 1}{2x - 3} = \dfrac{3x + 1}{2x - p}}}{$f$ es inyectiva si $-3p - 2 \neq 0$}
+\F{Mismo término independiente en los numeradores ($1$) y mismo coeficiente de $x$ en los denominadores ($2$): el factor de proporcionalidad es $1$, y las fracciones son iguales si y solo si $px + 1 = 3x + 1$ y $2x - 3 = 2x - p$}{coeficientes proporcionales con factor 1}
+\F{\M{p = 3}}{las dos condiciones dan el mismo valor}
+\F{Comprobación: $f(x) = \dfrac{3x + 1}{2x - 3}$ y\newline
+   \M{f(f(x)) = \dfrac{3(3x + 1) + (2x - 3)}{2(3x + 1) - 3(2x - 3)} = \dfrac{11x}{11} = x}}{multiplicar arriba y abajo por $2x - 3$}
+\end{Cuenta}
+Con $p = -\frac{2}{3}$ sería $-3p - 2 = 0$ y $f$ sería constante, igual a $-\frac{1}{3}$: no puede cumplir $f(f(x)) = x$.
+% verif: limpiar
+\SiSeObtuvo{$p = -3$}{se igualó $p$ con el coeficiente $-3$ del denominador sin cambiarle el signo. Con $p = -3$, $f(0) = -\frac{1}{3}$ y $f\left(-\frac{1}{3}\right) = -\frac{6}{11} \neq 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Despejar $x$ en $y = \sqrt{2x + 1}$; como $y$ es una raíz cuadrada, $y \ge 0$, y eso fija el dominio de $f^{-1}$.}
+\Pista{Para el inciso (2): $f$ es creciente, así que las gráficas de $f$ y de $f^{-1}$ se cortan sobre la recta $y = x$.}
+\Pista{Con $f(x) = x$, resolver $\sqrt{2x + 1} = x$ con $x \ge 0$ y descartar la raíz negativa.}
+\Respuesta{(1) $f^{-1}(x) = \frac{x^2 - 1}{2}$, con $x \ge 0$. (2) $x = 1 + \sqrt{2}$.}
+% verif dato: f(x) = sqrt(2*x + 1)
+\begin{Cuenta}
+\F{\Ini[(1)]{y}{= \sqrt{2x + 1} \iff y^2 = 2x + 1 \quad (y \ge 0)}}{elevar al cuadrado es reversible si $y \ge 0$}
+\F{\M{y^2 = 2x + 1 \iff x = \dfrac{y^2 - 1}{2}}}{despejar $x$}
+\F{$f^{-1}(x) = \dfrac{x^2 - 1}{2}$, con $x \ge 0$}{renombrar; el dominio de $f^{-1}$ es el recorrido de $f$, $[0, \infty)$}
+\F{(2) Para que exista $f^{-1}(x)$ hace falta $x \ge 0$, y $f$ es estrictamente creciente: si $f(x) > x$, al aplicar $f$ a $f^{-1}(x) = f(x) > x$ queda $x > f(x)$, contradicción}{$f\bigl(f^{-1}(x)\bigr) = x$; $u > v \implies f(u) > f(v)$}
+\F{Análogamente, $f(x) < x$ da $x = f\bigl(f^{-1}(x)\bigr) < f(x)$, imposible; luego $f(x) = f^{-1}(x) \iff f(x) = x$}{con $f(x) = x$ y $x \ge 0$, aplicar $f^{-1}$ da $x = f^{-1}(x)$}
+\F{\M{\sqrt{2x + 1} = x \iff x^2 = 2x + 1 \quad (x \ge 0)}}{elevar al cuadrado con $x \ge 0$}
+\F{\M{x^2 - 2x - 1 = 0 \iff x = 1 \pm \sqrt{2}}}{$\frac{D}{4} = 1 + 1 = 2$}
+\F{Con $x \ge 0$: $x = 1 + \sqrt{2}$}{$1 - \sqrt{2} < 0$ se descarta}
+\F{Comprobación: $f(1 + \sqrt{2}) = \sqrt{3 + 2\sqrt{2}} = 1 + \sqrt{2}$ y $f^{-1}(1 + \sqrt{2}) = \dfrac{(1 + \sqrt{2})^2 - 1}{2} = 1 + \sqrt{2}$}{$(1 + \sqrt{2})^2 = 3 + 2\sqrt{2}$}
+\end{Cuenta}
+El argumento supone que $f$ es estrictamente creciente en un intervalo. Con una función decreciente en cada intervalo de su dominio falla: la $f$ de la variación con $p = 3$ cumple $f = f^{-1}$ en todo su dominio, pero $f(x) = x$ solo en dos puntos.
+% verif: limpiar
+\SiSeObtuvo{$x = 1 - \sqrt{2}$}{es la otra raíz de $x^2 - 2x - 1 = 0$, pero queda fuera del dominio de $f^{-1}$ ($x \ge 0$): $f(1 - \sqrt{2}) = \sqrt{2} - 1 \neq 1 - \sqrt{2}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{$f(g(x))$ solo tiene sentido donde $g(x)$ es un valor admisible de $f$, es decir, $g(x) > -\frac{1}{2}$. Hay que saber qué valores toma $g$ en $[0, 3]$ (completar el cuadrado, \VerHerramienta{CUA.VERT}).}
+\Pista{Para (1), escribir $f(x) = \frac{3}{2} - \frac{1}{2\,(2x + 1)}$ y fijar el sentido eslabón por eslabón, o estudiar el signo de $f(t) - f(s)$ (\VerHerramienta{ALG.MONO}).}
+\Pista{Si $f$ crece, el máximo de $f(g(x))$ está donde $g$ es máximo y el mínimo donde $g$ es mínimo: no hace falta componer las dos fracciones.}
+\Respuesta{(1) $f$ es creciente en $x > -\frac{1}{2}$. (2) El máximo es $\frac{13}{9}$, en $x = 2$; el mínimo es $1$, en $x = 0$.}
+% verif dato: f(x) = (3*x + 1)/(2*x + 1); g(x) = 4*x - x**2
+\begin{Cuenta}
+\F{(1) \M{f(x) = \dfrac{3x + 1}{2x + 1} = \dfrac{3}{2} - \dfrac{1}{2\,(2x + 1)}}}{$3x + 1 = \frac{3}{2}\,(2x + 1) - \frac{1}{2}$}
+\F{Si $-\frac{1}{2} < s < t$: \M{f(t) - f(s) = \dfrac{t - s}{(2t + 1)(2s + 1)}}}{común denominador; el numerador se reduce a $t - s$}
+\F{$t - s > 0$, $2t + 1 > 0$ y $2s + 1 > 0$, de donde $f(t) - f(s) > 0$: $f$ crece}{cociente de positivos (\VerHerramienta{ALG.MONO})}
+\F{(2) \M{g(x) = 4x - x^2 = 4 - (x - 2)^2}}{completar el cuadrado: vértice $(2, 4)$}
+\F{En $[0, 3]$: $0 \le g(x) \le 4$, con $g(0) = 0$ y $g(2) = 4$}{$g(x) = x\,(4 - x) \ge 0$ en $[0, 3]$, y $g(x) \le 4$ por el vértice}
+\F{$g(x) \ge 0 > -\dfrac{1}{2}$: $f(g(x))$ está definida en todo $[0, 3]$}{$g(x)$ es un valor admisible de $f$}
+\F{Como $f$ crece y $0 \le g(x) \le 4$: \M{f(0) \le f(g(x)) \le f(4)}}{composición con una función creciente}
+\F{\M{f(0) = 1}, en $x = 0$, y \M{f(4) = \dfrac{13}{9}}, en $x = 2$}{$g(0) = 0$ y $g(2) = 4$}
+\F{Comprobación en otro punto: \M{f(g(1)) = f(3) = \dfrac{10}{7}}, y $1 < \dfrac{10}{7} < \dfrac{13}{9}$}{$g(1) = 3$; $\frac{10}{7} = \frac{90}{63}$ y $\frac{13}{9} = \frac{91}{63}$}
+\end{Cuenta}
+Los dos extremos se alcanzan en un solo punto: $f$ es estrictamente creciente, y $g(x) = 4$ solo para $x = 2$, y $g(x) = 0$ solo para $x = 0$ dentro de $[0, 3]$.
+\SiSeObtuvo{máximo $\frac{10}{7}$, en $x = 3$}{se evaluó $f(g(x))$ en los extremos del intervalo de $x$, que dan $1$ y $\frac{10}{7}$. Pero $g$ no es monótona en $[0, 3]$: sube hasta $x = 2$ y baja después, y el máximo de $g$ está en el interior. En $x = 2$ resulta $\frac{13}{9} > \frac{10}{7}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{La relación $f(g(x)) = x$ no necesita la fórmula de $g$: si $g(x)$ vale $2$, entonces $f(g(x))$ es $f(2)$.}
+\Pista{Para ver que el valor de $x$ hallado cumple de verdad $g(x) = 2$ se usa que $f$ es inyectiva (\VerHerramienta{ALG.COMP}).}
+\Pista{En (2), llamar $t = g(3)$: la relación en $x = 3$ dice $f(t) = 3$, una ecuación en $t$.}
+\Respuesta{(1) $x = \frac{7}{5}$, el único. (2) $g(3) = -\frac{2}{3}$.}
+% verif dato: f(x) = (3*x + 1)/(2*x + 1)
+\begin{Cuenta}
+\F{(1) Si $g(x) = 2$, entonces $x = f(g(x)) = f(2)$}{la relación $f(g(x)) = x$, sin la fórmula de $g$}
+\F{\M{f(2) = \dfrac{3 \cdot 2 + 1}{2 \cdot 2 + 1} = \dfrac{7}{5}}}{se sustituye en $f$}
+\F{Recíprocamente, $f\bigl(g(\frac{7}{5})\bigr) = \frac{7}{5} = f(2)$, y como $f$ es inyectiva, $g\bigl(\frac{7}{5}\bigr) = 2$}{$\frac{7}{5} \neq -\frac{1}{2}, \frac{3}{2}$; para $s, t \neq -\frac{1}{2}$, $f(t) - f(s) = \frac{t - s}{(2t + 1)(2s + 1)}$}
+\F{(2) Sea $t = g(3)$: \M{f(t) = 3 \iff \dfrac{3t + 1}{2t + 1} = 3}}{la relación en $x = 3$, con $3 \neq -\frac{1}{2}, \frac{3}{2}$}
+\F{\M{3t + 1 = 6t + 3}, de donde $t = -\dfrac{2}{3}$}{quitar el denominador, $2t + 1 \neq 0$}
+\F{Comprobación: \M{f\left(-\dfrac{2}{3}\right) = \dfrac{-2 + 1}{-\frac{4}{3} + 1} = \dfrac{-1}{-\frac{1}{3}} = 3}}{$f(g(3)) = 3$}
+\end{Cuenta}
+Cada respuesta es única porque $f$ es inyectiva: en (1), $x = f(2)$ no deja otra posibilidad, y en (2), $3t + 1 = 6t + 3$ tiene una sola raíz. Sin conocer $g$, la relación $f(g(x)) = x$ basta para evaluarla en cualquier punto del dominio.
+\SiSeObtuvo{$x = -1$}{se resolvió $f(x) = 2$ en lugar de calcular $f(2)$: de $3x + 1 = 4x + 2$ sale $x = -1$. Pero $g(-1)$ es el valor $t$ con $f(t) = -1$, es decir, $t = -\frac{2}{5}$, no $2$.}
+\end{SolucionPractica}

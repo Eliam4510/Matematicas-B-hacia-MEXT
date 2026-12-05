@@ -1,0 +1,24 @@
+\begin{Practica}
+\Gemela
+\begin{VozExamen}
+Let $a_1=\frac35$ and $5a_k-a_{k-1}=\frac{3}{5^k}$ for $k\ge2$. Then $a_3=\casilla{1}$ and $a_n=\dfrac{\casilla{2}}{5^{n+1}}$.
+\end{VozExamen}
+\Variacion
+Sea $u_1=1$ y $3u_k-u_{k-1}=\frac{k}{3^k}$ para $k\ge2$. Hallar $u_n$ en función de $n$.
+\Transferencia
+\begin{VozExamen}
+Immediately after minute $1$, a container holds $70$ grams of a substance. At each whole minute $k\ge2$, half of the current mass is removed, and then $\frac{14}{2^{k-1}}$ grams are added. How many grams are in the container immediately after minute $8$? \casilla{1}
+\end{VozExamen}
+
+\Combinada
+Sea $a_1=\frac23$ y $3a_k-a_{k-1}=\dfrac{2}{3^k}$ para $k\ge2$. Usando únicamente $\log_{10}2\approx0.3010$ y $\log_{10}3\approx0.4771$, y sin calcular potencias de $3$ de exponente mayor que $5$, hallar $a_n$ en función de $n$ y el menor índice positivo $N$ para el que $a_N<10^{-6}$.
+
+\Intencion
+Sean $u_1=v_1=\frac54$ y, para $n\ge2$,
+\[
+u_n=\tfrac12u_{n-1}+\frac{3}{2^n},
+\qquad
+v_n=\tfrac12v_{n-1}+\frac{3}{3^n}.
+\]
+Hallar las dos fórmulas en función de $n$. Justificar qué relación entre las razones de la recurrencia convierte la sucesión normalizada en una progresión aritmética y cómo cambia la suma de los incrementos en el otro caso.
+\end{Practica}

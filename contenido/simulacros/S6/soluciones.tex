@@ -1,0 +1,360 @@
+\SolSim{1 (1)}{Media y desviación estándar}
+\IdeaSim{Cada valor pesa lo que indica su frecuencia relativa; la casilla bajo la raíz
+recibe la varianza, no la desviación estándar.}
+
+Los porcentajes suman $15+20+5+35+25=100$, de modo que cada uno, dividido
+entre $100$, es el peso de su valor. Para trabajar con números pequeños se
+resta el valor central de la tabla: $u=x-6$ toma los valores
+$-4,\,-1,\,0,\,3,\,7$. Con esos códigos,
+\[
+\sum_i p_i u_i=\frac{15(-4)+20(-1)+5\cdot0+35\cdot3+25\cdot7}{100}
+=\frac{-60-20+0+105+175}{100}=2,
+\]
+\[
+\begin{aligned}
+\sum_i p_i u_i^{2}&=\frac{15\cdot16+20\cdot1+5\cdot0+35\cdot9+25\cdot49}{100}\\
+&=\frac{240+20+0+315+1225}{100}=18.
+\end{aligned}
+\]
+La media de los códigos es $2$, de modo que la media de los datos es
+$6+2=8$. La varianza no cambia al trasladar los valores, y vale el segundo
+momento menos el cuadrado de la media:
+\[
+\sigma^{2}=18-2^{2}=14.
+\]
+Comprobación con las desviaciones respecto de $8$, que son
+$-6,\,-3,\,-2,\,1,\,5$:
+\[
+\frac{15\cdot36+20\cdot9+5\cdot4+35\cdot1+25\cdot25}{100}
+=\frac{540+180+20+35+625}{100}=14.
+\]
+La desviación estándar poblacional es $\sqrt{14}$. La casilla~1 contiene $8$
+y la casilla~2, el radicando $14$. La tabla es realizable: con $20$
+observaciones, las frecuencias absolutas son $3,\,4,\,1,\,7,\,5$.
+
+\TrampaSim{Promediar los cinco valores sin pesos da $7$, y tomar el valor central
+da $6$. Las frecuencias son desiguales y la media queda en $8$, a la derecha
+del valor central, porque los dos valores mayores reúnen $60$ de cada $100$
+observaciones.}
+\RepasoSim{\VerHerramienta{EST.MEDIA} y \VerProblema{B2024-1-6}.}
+
+\SolSim{1 (2)}{Propiedades de logaritmos}
+\IdeaSim{La identidad $5^{\log_5 u}=u$ solo vale para $u>0$; esa condición descarta una de
+las dos soluciones de la ecuación cuadrática.}
+
+El logaritmo exige $t^{2}-4t-37>0$. En ese dominio, la potencia y el
+logaritmo de base $5$ son operaciones inversas, de modo que
+$5^{\log_5(t^{2}-4t-37)}=t^{2}-4t-37$. La ecuación pasa a ser
+\[
+t-1=t^{2}-4t-37
+\iff t^{2}-5t-36=0
+\iff (t-9)(t+4)=0.
+\]
+Los candidatos son $9$ y $-4$, y cada uno se comprueba en el dominio.
+En $t=9$ el argumento vale $81-36-37=8>0$ y coincide con $t-1=8$.
+En $t=-4$ el argumento vale $16+16-37=-5<0$, así que el logaritmo no existe;
+además, $t-1=-5$ no puede ser una potencia de $5$, que siempre es positiva.
+Por tanto, $t=9$.
+
+\TrampaSim{Resolver la cuadrática y dar $-4$ como segunda solución, o elegir entre
+las dos raíces sin sustituir en el logaritmo. Solo se usa la identidad
+$5^{\log_5 u}=u$ cuando $u>0$.}
+\RepasoSim{\VerHerramienta{LOG.PROP} y \VerProblema{B2015-1-3}; para el dominio del logaritmo, \VerProblema{B2014-1-4}.}
+
+\SolSim{1 (3)}{Sistemas lineales homogéneos}
+\IdeaSim{Un sistema homogéneo cuadrado tiene soluciones no triviales si y solo si su
+determinante es nulo, con todos los términos pasados al lado izquierdo; la suma
+de cuadrados de las raíces sale de las relaciones de Vieta.}
+
+Al pasar al lado izquierdo $3x$, $2x+z$ y $4z$, el sistema queda
+\[
+\begin{cases}
+(a-3)x+2y+3z=0\\
+(a-2)x+2y+(a-1)z=0\\
+x+y+(a-4)z=0
+\end{cases}
+\qquad
+A(a)=\begin{pmatrix}
+a-3 & 2 & 3\\
+a-2 & 2 & a-1\\
+1 & 1 & a-4
+\end{pmatrix}.
+\]
+Hay soluciones no triviales si y solo si $\det A(a)=0$. La fila 2 menos las
+filas 1 y 3 es $(0,\,-1,\,0)$, y restar a una fila otras dos no cambia el
+determinante. Al desarrollar por esa fila solo queda el menor formado por las
+filas 1 y 3 y las columnas 1 y 3:
+\[
+\det A(a)=-1\cdot\det\begin{pmatrix}a-3 & 3\\ 1 & a-4\end{pmatrix}
+=-\bigl[(a-3)(a-4)-3\bigr]=-(a^{2}-7a+9).
+\]
+La condición es $a^{2}-7a+9=0$. Su discriminante es $49-36=13>0$: hay dos
+valores reales distintos $a_1$ y $a_2$, como indica el enunciado. Por las
+relaciones de Vieta, $a_1+a_2=7$ y $a_1a_2=9$, de donde
+\[
+a_1^{2}+a_2^{2}=(a_1+a_2)^{2}-2a_1a_2=49-18=31.
+\]
+
+\TrampaSim{Leer la matriz con los coeficientes del lado izquierdo, sin trasladar los
+términos de la derecha. Con las filas $(a,2,3)$, $(a,2,a)$ y $(1,1,a)$ el
+determinante es $-(a-2)(a-3)$, con raíces $2$ y $3$ y suma de cuadrados $13$.
+Las raíces enteras parecen una confirmación, pero no corresponden al sistema
+dado.}
+\RepasoSim{\VerHerramienta{ALG.SISH} y \VerProblema{B2024-1-5}; para la suma de cuadrados,
+\VerHerramienta{CUA.VIETA}.}
+
+\SolSim{1 (4)}{Tangente de la suma}
+\IdeaSim{Los ángulos de un triángulo suman $\pi$, así que $\gamma+\alpha=\pi-\alpha$: el
+coseno de esa suma fija $\alpha$, y $\gamma=\pi-2\alpha$.}
+
+Como $\overline{\mathrm{CA}}=\overline{\mathrm{CB}}$ por ser radios de la circunferencia de centro $\mathrm{C}$, los ángulos opuestos a esos
+lados son iguales: $\angle\mathrm{B}=\angle\mathrm{A}=\alpha$. La suma de los
+ángulos del triángulo da $\gamma+2\alpha=\pi$, es decir, $\gamma=\pi-2\alpha$ y
+$\gamma+\alpha=\pi-\alpha$. Entonces
+\[
+\cos(\gamma+\alpha)=\cos(\pi-\alpha)=-\cos\alpha=-\frac13
+\quad\Longrightarrow\quad \cos\alpha=\frac13.
+\]
+Los dos ángulos iguales de un triángulo son agudos (dos ángulos de al menos
+$\pi/2$ ya sumarían $\pi$), de modo que $\sin\alpha>0$:
+\[
+\sin\alpha=\sqrt{1-\frac19}=\frac{2\sqrt2}{3},
+\qquad
+\tan\alpha=2\sqrt2.
+\]
+Como $\gamma=\pi-2\alpha$, se tiene $\tan\gamma=-\tan2\alpha$, y
+\[
+\tan\gamma=-\frac{2\tan\alpha}{1-\tan^{2}\alpha}
+=-\frac{4\sqrt2}{1-8}=\frac{4\sqrt2}{7}.
+\]
+Comprobación: $\cos\gamma=-\cos2\alpha=-\bigl(2\cdot\frac19-1\bigr)=\frac79$ y
+$\sin\gamma=\sin2\alpha=2\cdot\frac{2\sqrt2}{3}\cdot\frac13=\frac{4\sqrt2}{9}$,
+cuyo cociente es $\frac{4\sqrt2}{7}$.
+
+\TrampaSim{Tomar $\gamma=2\alpha$ o dejar $\tan2\alpha$ como respuesta da
+$-\frac{4\sqrt2}{7}$. El ángulo $\gamma$ es suplementario de $2\alpha$, y su
+coseno $\frac79$ es positivo: $\gamma$ es agudo y su tangente es positiva.}
+\RepasoSim{\VerHerramienta{TRI.TANSUM} y \VerProblema{B2025-1-4}.}
+
+\SolSim{1 (5)}{Ángulo doble}
+\IdeaSim{El cuadrante fija los signos de $\sin\theta$ y $\cos\theta$; con $\cos\theta$, la
+identidad $\cos^{2}\frac{\theta}{2}=\frac{1+\cos\theta}{2}$ da la segunda casilla.}
+
+De $1+\tan^{2}\theta=\dfrac{1}{\cos^{2}\theta}$ resulta $\cos^{2}\theta=\dfrac1{16}$.
+En el intervalo $\pi<\theta<\frac{3\pi}{2}$ el seno y el coseno son negativos,
+de modo que $\cos\theta=-\frac14$ y
+\[
+\sin\theta=\tan\theta\cdot\cos\theta=\sqrt{15}\cdot\left(-\frac14\right)=-\frac{\sqrt{15}}{4}.
+\]
+La identidad del ángulo doble aplicada a $\theta/2$ da
+\[
+\cos^{2}\frac{\theta}{2}=\frac{1+\cos\theta}{2}=\frac{1-\frac14}{2}=\frac38.
+\]
+Se pide el cuadrado, así que no hace falta decidir el signo de $\cos\frac\theta2$.
+Comprobación: $\frac\theta2$ está en el segundo cuadrante, con
+$\sin^{2}\frac\theta2=\frac58$, y
+$2\sin\frac\theta2\cos\frac\theta2=-2\sqrt{\frac58\cdot\frac38}=-\frac{\sqrt{15}}{4}$,
+que coincide con $\sin\theta$.
+
+\TrampaSim{Tomar $\cos\theta=+\frac14$, porque la tangente positiva sugiere el primer
+cuadrante. El intervalo del enunciado es el que decide: con el signo
+equivocado resultarían $\sin\theta=+\frac{\sqrt{15}}{4}$ y
+$\cos^{2}\frac\theta2=\frac58$, y las dos casillas serían erróneas.}
+\RepasoSim{\VerHerramienta{TRI.DOBLE} y \VerProblema{B2015-1-2}.}
+
+\SolSim{1 (6)}{Dados}
+\IdeaSim{Los dados son equilibrados e independientes, así que las parejas y las ternas
+ordenadas son equiprobables; las sumas, los productos y las ternas sin ordenar no lo son.
+Se cuentan los casos favorables ordenados y se divide entre $36$ o $216$.}
+
+\textbf{Primera casilla.} Hay $36$ parejas ordenadas equiprobables. La suma está
+entre $2$ y $12$, así que es múltiplo de $5$ solo si vale $5$ o $10$. La suma
+$5$ se obtiene con $(1,4),(2,3),(3,2),(4,1)$, es decir, de $4$ formas, y la
+suma $10$ con $(4,6),(5,5),(6,4)$, de $3$ formas. La probabilidad es
+$\frac{4+3}{36}=\frac{7}{36}$.
+
+\textbf{Segunda casilla.} Hay $6^{3}=216$ ternas ordenadas equiprobables. Como
+$24=2^{3}\cdot3$, ningún dado puede mostrar $5$. Las ternas sin ordenar, con
+repeticiones, formadas por números de $\{1,2,3,4,6\}$ con producto $24$ son
+$1,4,6$; $2,2,6$ y $2,3,4$. La primera y la tercera, con tres valores distintos, se
+ordenan de $3!=6$ formas; la segunda, con el $2$ repetido, solo de $3$ formas, pues
+intercambiar los dos $2$ no produce otra terna ordenada:
+\[
+6+3+6=15\ \text{ternas},\qquad P=\frac{15}{216}=\frac{5}{72}.
+\]
+Segunda cuenta, según el valor del primer dado, con las parejas que completan el
+producto $24$: el primer dado $1$ admite $(4,6),(6,4)$, es decir, $2$ parejas;
+el $2$ admite $4$; el $3$, $2$; el $4$, $4$; el $5$, ninguna; y el $6$ admite
+$(1,4),(2,2),(4,1)$, es decir, $3$. El total es $2+4+2+4+0+3=15$.
+
+\TrampaSim{Dividir entre el número de sumas posibles, $\frac{2}{11}$, o entre el número de
+ternas sin ordenar: las sumas y las ternas sin ordenar no son equiprobables. Contar cada
+terna sin ordenar como un solo caso, sin sus ordenaciones, da $3$ casos y no $15$. Otro
+error es dar $6$ ordenaciones a la terna con repetición $2,2,6$: sus ordenaciones son
+$3$, no $6$.}
+\RepasoSim{\VerHerramienta{PRO.DADOS} y \VerProblema{B2023-3}.}
+
+\SolSim{2}{Recta tangente}
+\IdeaSim{En estas dos curvas, las derivadas $3e^{-x}$ y $-x$ son inyectivas, así que cada
+pendiente admitida corresponde a un único punto de tangencia en cada una. La tangente
+queda entonces fijada por su pendiente $m$: se calcula la ordenada en el origen de la
+tangente a cada curva, y la tangente común exige que coincidan.}
+
+\textbf{(1) La tangente y el área.}
+Sea $f(x)=4-3e^{-x}$. Entonces $f'(x)=3e^{-x}$, con $f(0)=1$ y $f'(0)=3$, de modo que
+\[
+l\colon\ y=3(x-0)+1=3x+1.
+\]
+Las casillas~1 y 2 son $3$ y $1$. Con $a=-\frac32$, la curva $C_2$ es
+$y=-\frac{x^{2}}{2}-\frac32$ y
+\[
+C_2-l=-\frac{x^{2}}{2}-\frac32-3x-1=-\frac{x^{2}+6x+5}{2}=-\frac{(x+1)(x+5)}{2}.
+\]
+Los cortes están en $x=-5$ y $x=-1$. En $x=-3$ la diferencia vale $2>0$, así que
+$C_2$ queda arriba entre los cortes. El coeficiente de $x^{2}$ de la diferencia es
+$-\frac12$, y el área es
+\[
+A=\frac{\lvert -\frac12\rvert}{6}\,\bigl(-1-(-5)\bigr)^{3}=\frac{1}{12}\cdot64=\frac{16}{3}.
+\]
+Comprobación con la integral: con $u=x+5$, el intervalo $[-5,-1]$ pasa a $[0,4]$ y
+\[
+\int_{-5}^{-1}\left(-\frac{(x+1)(x+5)}{2}\right)dx
+=\frac12\int_0^4 u(4-u)\,du=\frac12\left(32-\frac{64}{3}\right)=\frac{16}{3}.
+\]
+La casilla~3 es $\frac{16}{3}$.
+
+\textbf{(2) La tangente común.}
+Sea $m$ la pendiente de una tangente común. Como la pendiente $f'(t)=3e^{-t}$ de
+cualquier tangente a $C_1$ es positiva, se tiene $m>0$. La función $t\mapsto3e^{-t}$ es
+estrictamente decreciente, de modo que hay un único punto de $C_1$ con pendiente $m$:
+la tangente a $C_1$ de pendiente $m$ toca en $t=-\ln\frac m3$, donde $f(t)=4-m$.
+Su ordenada en el origen es
+\[
+u_1(m)=f(t)-t\,f'(t)=4-m+m\ln\frac m3.
+\]
+Para $C_2$, con $g(x)=-\frac{x^{2}}{2}+a$, la pendiente $g'(s)=-s$ es estrictamente
+decreciente y vale $m$ solo en $s=-m$, de modo que también aquí el punto de tangencia
+es único. La ordenada en el origen es
+\[
+u_2(m)=g(s)-s\,g'(s)=a+\frac{s^{2}}{2}=a+\frac{m^{2}}{2}.
+\]
+Hay una tangente común de pendiente $m>0$ si y solo si $u_1(m)=u_2(m)$. Con
+$a=4-\frac{9e^{2}}{2}$, esa igualdad equivale a $h(m)=0$, donde
+\[
+h(m)=-m+m\ln\frac m3-\frac{m^{2}}{2}+\frac{9e^{2}}{2}.
+\]
+La constante $\frac{9e^{2}}{2}=\frac{(3e)^{2}}{2}$ sugiere ensayar $m=3e$: con ese valor
+queda $\ln\frac m3=1$, los términos lineales $-m+m\ln\frac m3$ se cancelan y
+$\frac{m^{2}}{2}$ compensa la constante:
+\[
+h(3e)=-3e+3e-\frac{9e^{2}}{2}+\frac{9e^{2}}{2}=0.
+\]
+Es la única raíz. En efecto, $h'(m)=\ln\frac m3-m$, y la derivada de esta última
+expresión es $\frac1m-1$: positiva para $m<1$ y negativa para $m>1$. El máximo de
+$h'$ está en $m=1$ y vale $\ln\frac13-1<0$, de modo que $h'(m)<0$ para todo $m>0$.
+Así, $h$ es estrictamente decreciente y no puede anularse dos veces. Como cada
+pendiente $m>0$ fija una única tangente a cada curva, la tangente común es única.
+
+La recta tiene pendiente $3e$ y ordenada en el origen $u_1(3e)=4-3e+3e\ln e=4$:
+\[
+y=3e\,x+4.
+\]
+La casilla~4 es $3e$ y la casilla~5, $4$. Comprobación: la recta toca a $C_1$ en
+$x=-\ln e=-1$, donde $f(-1)=4-3e$ y la recta vale $-3e+4$; y toca a $C_2$ en $s=-3e$,
+con ordenada en el origen $a+\frac{9e^{2}}{2}=4$.
+
+\TrampaSim{En el área, usar en la fórmula de $\frac16$ el parámetro $a=-\frac32$ en lugar del
+coeficiente $-\frac12$ de $x^{2}$ da $16$ en lugar de $\frac{16}{3}$. En (2), tomar
+como ordenada en el origen de la tangente a $C_1$ el valor $f(t)=4-m$, sin restar
+$t\,f'(t)$, no da una recta que pase por el punto de contacto.}
+\RepasoSim{\VerHerramienta{CAL.TANGEN} y \VerProblema{B2025-2}; para el área,
+\VerHerramienta{CAL.AREA}.}
+
+\SolSim{3}{Conjuntos y progresiones}
+\IdeaSim{Los elementos de $A(m)$ están entre su último término $a_m$ (el menor) y $a_1$
+(el mayor), y los de $B(n)$ entre $6$ y su último término $4n+2$ (el mayor). Los enteros
+comunes forman otra progresión aritmética y se cuentan dentro de ese tramo; la suma fija
+cuántos entran a partir del primero admitido, y el último de ellos fija el corte de $n$.}
+
+De $a_1=160$ y $a_{k+1}=a_k-6$ resulta $a_k=166-6k$, de modo que $A(m)$ es la
+progresión decreciente $160,\,154,\,148,\,\dots,\,166-6m$. Un entero $x$ pertenece a
+$A(m)$ si y solo si
+\[
+x\equiv4\pmod 6\quad\text{y}\quad166-6m\le x\le160,
+\]
+y pertenece a $B(n)=\{6,\,10,\,14,\,\dots,\,4n+2\}$ si y solo si
+\[
+x\equiv2\pmod 4\quad\text{y}\quad6\le x\le4n+2.
+\]
+En $A(m)$ el último término es el menor, y el mayor, $160$, no depende de $m$.
+
+Un entero común es par, pues $x\equiv4\pmod6$. Con $x=2y$, las dos congruencias dicen
+que $y\equiv2\pmod3$ y que $y$ es impar, es decir, $y\equiv5\pmod6$ y
+$x\equiv10\pmod{12}$. Los enteros que cumplen las dos congruencias son
+\[
+10,\ 22,\ 34,\ \dots,\qquad c_j=12j-2\quad(j=1,2,3,\dots).
+\]
+Un $c_j$ está en $A(m)\cap B(n)$ si y solo si cae entre los extremos de ambos
+conjuntos: $\max\{166-6m,\,6\}\le c_j\le\min\{160,\,4n+2\}$.
+
+\textbf{(1) El menor común.}
+Aquí $a_{19}=166-114=52$ y $4\cdot30+2=122$, de modo que se buscan los $c_j$ entre
+$52$ y $122$. El primero de la lista que no queda por debajo de $52$ es $c_5=58$,
+porque $c_4=46<52$. Comprobación: $58=a_{18}=4\cdot14+2$, con $18\le19$ y $14\le30$.
+El menor entero de $A(19)\cap B(30)$ es $58$, que es la casilla~1; el menor elemento de
+$A(19)$, que es $52$, no está en $B(30)$ porque $52\not\equiv2\pmod4$.
+
+\textbf{(2) Intersección y unión.}
+Ahora $a_{24}=22$ y $4\cdot34+2=138$. Los comunes cumplen
+\[
+22\le12j-2\le138\iff2\le j\le\frac{35}{3},
+\]
+es decir, $j=2,3,\dots,11$. Son $10$ enteros, desde $c_2=22=a_{24}$ (extremo incluido)
+hasta $c_{11}=130$; el siguiente, $c_{12}=142$, supera $138$. La casilla~2 es $10$. Como
+$A(24)$ tiene $24$ elementos y $B(34)$ tiene $34$,
+\[
+\lvert A(24)\cup B(34)\rvert=24+34-10=48,
+\]
+que es la casilla~3.
+
+\textbf{(3) El corte a partir de la suma.}
+Aquí $a_{17}=64$ es el menor elemento de $A(17)$ y $6$ es el menor elemento de $B(n)$ para
+todo $n$, de modo que el extremo inferior de la intersección es $64$.
+Como $c_5=58<64\le70=c_6$, el primer común admitido es $c_6=70$. El mayor de $A$ es
+$160$ y $c_{13}=154\le160<166=c_{14}$, así que $A(17)\cap B(n)$ está formada, para cada
+$n$, por los primeros comunes a partir de $c_6$, que son
+$c_6,\,c_7,\,\dots,\,c_{5+J}$ con $J$ términos. Su suma es
+\[
+S_J=\sum_{i=0}^{J-1}(70+12i)=70J+6J(J-1)=6J^{2}+64J.
+\]
+La condición $S_J=600$ equivale a
+\[
+3J^{2}+32J-300=0\iff(J-6)(3J+50)=0.
+\]
+Solo $J=6$ es positivo y, como $S_J$ crece con $J$, es el único valor. Los seis
+términos son $70,\,82,\,94,\,106,\,118,\,130$, cuya suma es $600$, y el último es
+$c_{11}=130$, que es la casilla~6.
+
+El siguiente común es $c_{12}=142$. Pertenece a $A(17)$, porque $142\le160$ y
+$142=a_{4}$ con $4\le17$, de modo que el corte tiene cota superior. Se necesita que
+$130$ entre en $B(n)$ y que $142$ no entre:
+\[
+130\le4n+2\iff n\ge32,
+\qquad
+142>4n+2\iff n<35.
+\]
+Así, $32\le n\le34$: las casillas~4 y 5 son $32$ y $34$.
+
+\TrampaSim{Tratar $A(m)$ como una progresión creciente, es decir, tomar $a_m$ como el mayor
+elemento: el menor elemento de $A(m)$ es $a_m$ y el mayor es $160$ para todo $m$. En (1)
+ese error da como menor común el primero de las dos progresiones, $10$, que queda por
+debajo de $a_{19}=52$ y no está en $A(19)$: la casilla~1 sale $10$ en lugar de $58$. El desliz de índice
+más probable es escribir $a_k=160-6k$ en lugar de $a_k=166-6k$, porque $a_1=160$ resta $6$ solo
+$k-1$ veces: entonces $a_{19}=46$ en lugar de $52$, y la casilla~1 sale $46$ en lugar de $58$.
+Las casillas~2 y 3 no cambian, pero en (3) resulta $a_{17}=58$, la ecuación
+$3J^{2}+26J-300=0$ tiene discriminante $4276$, que no es un cuadrado, y no sale un valor
+entero de $J$. Otro error es sumar desde el primer común, $10$, en lugar del primero que
+alcanza $A(17)$, que es $70$: resulta $3J^{2}+2J-300=0$, cuyo discriminante $3604$ no es un
+cuadrado y no da un valor entero de $J$. Un último error es quedarse solo con $n=32$:
+los valores $33$ y $34$ todavía no alcanzan a $142$.}
+\RepasoSim{\VerHerramienta{SUC.CONJ} y \VerProblema{B2025-3}.}

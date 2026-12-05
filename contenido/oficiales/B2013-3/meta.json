@@ -1,0 +1,23 @@
+{
+  "id": "B2013-3",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "CUA.DISC",
+    "CUA.VIETA"
+  ],
+  "problemas_citados": [
+    "B2007-1-5",
+    "B2019-1-4",
+    "B2020-1-3"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 4,
+  "nivel_transferencia": 4,
+  "nivel_combinada": 4,
+  "notas": ""
+}

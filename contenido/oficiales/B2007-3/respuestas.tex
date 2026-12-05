@@ -1,0 +1,53 @@
+\begin{SolucionPractica}{gemela}
+\Pista{Dividir el numerador entre $n+7$ y sacar el cociente entero de la parte entera.}
+\Pista{El residuo fraccionario es positivo y menor que $2$. Localizar cuándo es al menos $1$.}
+\Respuesta{\Valor{1}{356}}
+\begin{Cuenta}
+\F{\M{n^2+9n+29=(n+7)(n+2)+15}}{división polinomial}
+\F{$a_n=n+2+\left\lfloor\dfrac{15}{n+7}\right\rfloor$}{$n+2$ es entero}
+\F{\M{0<\dfrac{15}{n+7}\le\dfrac{15}{8}<2}}{se toma el menor denominador}
+\F{\M{\dfrac{15}{n+7}\ge1\iff n\le8}}{denominador positivo}
+\F{$a_n=n+3$ para $1\le n\le8$; $a_n=n+2$ para $9\le n\le24$}{corrección de una unidad en los primeros ocho índices}
+\F{\M{\dfrac{24\cdot25}{2}+2\cdot24+8=356}}{suma de $n+2$ y aporte del primer tramo}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Tras dividir, el residuo fraccionario es negativo y se acerca a cero.}
+\Pista{Comparar con $-1$. Un valor estrictamente entre $-2$ y $-1$ tiene parte entera $-2$.}
+\Respuesta{$202$.}
+\begin{Cuenta}
+\F{\M{n^2+8n+4=(n+5)(n+3)-11}}{división polinomial}
+\F{\M{-2<-\dfrac{11}{n+5}<0}}{el denominador es al menos $6$}
+\F{\M{-\dfrac{11}{n+5}\ge-1\iff n\ge6}}{se multiplica por $n+5>0$}
+\F{La parte entera del residuo es $-2$ para $1\le n\le5$ y $-1$ para $6\le n\le18$}{la igualdad cae en el segundo tramo}
+\F{\M{\dfrac{18\cdot19}{2}+3\cdot18-2\cdot5-13=202}}{se suma $n+3$ y se descuentan las correcciones}
+\end{Cuenta}
+\SiSeObtuvo{$219$}{se truncaron hacia cero todos los residuos negativos antes de sumar. Para obtener la parte entera, se redondea al entero inferior.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Contar cuántos grupos completos caben en la cantidad de artículos de un día.}
+\Pista{Escribir $3n+71=3(n+15)+26$ y determinar cuándo el sobrante permite un cuarto grupo.}
+\Respuesta{\Valor{1}{92}}
+\begin{Cuenta}
+\F{Salen $\left\lfloor\dfrac{3n+71}{n+15}\right\rfloor$ cajas el día $n$}{el sobrante se retira}
+\F{$\left\lfloor\dfrac{3n+71}{n+15}\right\rfloor=3+\left\lfloor\dfrac{26}{n+15}\right\rfloor$}{dividir y sacar el cociente $3$}
+\F{\M{0<\dfrac{26}{n+15}\le\dfrac{26}{16}<2}}{el menor denominador es $16$}
+\F{\M{\dfrac{26}{n+15}\ge1\iff n\le11}}{hay un grupo adicional hasta el día $11$ inclusive}
+\F{\M{27\cdot3+11=92}}{tres cajas diarias, con una más en los primeros once días}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Buscar dónde cambia la parte entera. Entre dos potencias consecutivas de diez se mantiene constante.}
+\Pista{El límite inferior de cada tramo se incluye y el superior se excluye. Contar el último tramo solo hasta $200$.}
+\Respuesta{$292$.}
+\begin{Cuenta}
+\F{$\left\lfloor\log_{10} n\right\rfloor=k$ si y solo si $10^k\le n<10^{k+1}$}{se aplica la potencia de base diez a $k\le\log_{10} n<k+1$}
+\F{Entre $1$ y $9$ hay nueve sumandos iguales a cero}{el primer tramo termina antes de $10$}
+\F{Entre $10$ y $99$ hay $90$ sumandos iguales a uno}{se incluye $10$ y se excluye $100$}
+\F{Entre $100$ y $200$ hay $101$ sumandos iguales a dos}{ambos extremos se incluyen en la suma}
+\F{\M{9\cdot0+90\cdot1+101\cdot2=292}}{cada valor se multiplica por la longitud de su tramo}
+\end{Cuenta}
+\end{SolucionPractica}

@@ -1,0 +1,158 @@
+% Soluciones del simulacro 1 (era 2006-2009). Una sección por pregunta, en el orden de meta.json.
+\SolSim{1 (1)}{Álgebra · Binomio de Newton}
+\IdeaSim{El exponente de $x$ en el término general es lineal en $k$; el término constante corresponde al único valor de $k$ que lo anula.}
+\begin{Cuenta}
+\F{Término general del desarrollo, con $k = 0, 1, \ldots, 9$:\newline
+   \M{T_k = \binom{9}{k}(2x)^k\left(-\dfrac{1}{x^2}\right)^{9-k}}}{teorema del binomio}
+\F{\Ini{T_k}{= \binom{9}{k}\,2^k\,(-1)^{9-k}\,x^{k}\,x^{-2(9-k)}}}{se separan el coeficiente y la potencia de $x$}
+\F{\Sig{= \binom{9}{k}\,2^k\,(-1)^{9-k}\,x^{3k-18}}}{$k - 2(9 - k) = 3k - 18$}
+\F{Término constante: $3k - 18 = 0$, es decir, $k = 6$}{es el único valor de $k$ con exponente nulo}
+\F{\Ini{T_6}{= \binom{9}{6}\,2^6\,(-1)^3}}{$9 - k = 3$}
+\F{\Sig{= 84 \cdot 64 \cdot (-1) = -5376}}{$\binom{9}{6} = \binom{9}{3} = \dfrac{9 \cdot 8 \cdot 7}{3 \cdot 2 \cdot 1} = 84$}
+\end{Cuenta}
+\TrampaSim{Olvidar que el coeficiente $2$ también se eleva a la sexta potencia (resultaría $-84$), o perder el signo de $\left(-\frac{1}{x^2}\right)^3$.}
+\RepasoSim{término general del binomio y exponente nulo: \VerHerramienta{ALG.BINOM}; problema de origen: \VerProblema{B2009-1-2}.}
+
+\SolSim{1 (2)}{Cuadráticas · Relaciones de Vieta}
+\IdeaSim{Al intercambiar las raíces, los dos cuadrados del enunciado intercambian su lugar. Al desarrollarlos aparecen $\alpha\beta$ y $\alpha^2+\beta^2$, que se obtienen de la suma y el producto de las raíces.}
+\begin{Cuenta}
+\F{El discriminante es $(-4)^2 - 4 \cdot 4 \cdot 5 = -64 < 0$}{las raíces son complejas}
+\F{La factorización $4(x-\alpha)(x-\beta)$ vale en $\mathbb{C}$}{se comparan coeficientes para aplicar Vieta}
+\F{\M{\alpha+\beta=1,\qquad \alpha\beta=\dfrac54}}{suma $=-b/a$ y producto $=c/a$}
+\F{Sea $E=(\alpha+2\beta)^2+(2\alpha+\beta)^2$}{expresión pedida}
+\F{\Ini{E}{=\alpha^2+4\alpha\beta+4\beta^2+4\alpha^2+4\alpha\beta+\beta^2}}{se desarrollan los cuadrados}
+\F{\Sig{=5(\alpha^2+\beta^2)+8\alpha\beta}}{se agrupan términos semejantes}
+\F{\Sig{=5\bigl[(\alpha+\beta)^2-2\alpha\beta\bigr]+8\alpha\beta}}{se usa el cuadrado de la suma}
+\F{\Sig{=5(\alpha+\beta)^2-2\alpha\beta}}{se reúnen los productos}
+\F{\Sig{=5\cdot1^2-2\cdot\dfrac54=\dfrac52}}{se sustituyen la suma y el producto}
+\end{Cuenta}
+\TrampaSim{El discriminante negativo excluye raíces reales, aunque la factorización sigue siendo válida en $\mathbb C$. También puede confundirse $\alpha^2+\beta^2$ con $(\alpha+\beta)^2$: se perdería el término $-2\alpha\beta$ de esa identidad y el resultado sería $15$.}
+\RepasoSim{relaciones de Vieta y expresiones simétricas: \VerHerramienta{CUA.VIETA}; problema de origen: \VerProblema{B2007-1-5}.}
+
+\SolSim{1 (3)}{Logaritmos · Cambio de base y mínimo de una cuadrática}
+\IdeaSim{La base $1/125$ es una potencia negativa de $5$. Conviene expresar ambos logaritmos con la base del término cuadrático y buscar el vértice en esa variable.}
+\begin{Cuenta}
+\F{Sea $t=\log_5 x$. Si $x$ recorre $(0,\infty)$, $t$ recorre todo $\mathbb R$}{cada $t$ corresponde a $x=5^t$}
+\F{\Ini{\log_5(1/125)}{=\log_5(5^{-3})=-3}}{se escribe la base como potencia}
+\F{\Ini{\log_{1/125}x}{=\dfrac{\log_5 x}{\log_5(1/125)}=-\dfrac{t}{3}}}{cambio de base}
+\F{\Ini{f(x)}{=(t-1)^2-\dfrac73t-1}}{se sustituyen los dos logaritmos}
+\F{\Sig{=t^2-\dfrac{13}{3}t}}{se desarrolla $(t-1)^2$}
+\F{\Sig{=\left(t-\dfrac{13}{6}\right)^2-\dfrac{169}{36}}}{se completa el cuadrado}
+\F{El mínimo es $-\dfrac{169}{36}$ y se alcanza solo cuando $t=\dfrac{13}{6}$}{el cuadrado se anula en un único valor}
+\F{Le corresponde $x=5^{13/6}>0$}{el valor pertenece al dominio}
+\end{Cuenta}
+\TrampaSim{Tomar $\log_5(1/125)=3$ cambia el signo solo en el término que viene del segundo logaritmo. Tras desarrollar el cuadrado, resultaría $t^2+\frac13t$ y un mínimo incorrecto de $-\frac1{36}$.}
+\RepasoSim{cambio de base y sustitución $t = \log_b x$: \VerHerramienta{LOG.PROP}; problema de origen: \VerProblema{B2006-1-3}.}
+
+\SolSim{1 (4)}{Geometría analítica · Longitud de la tangente}
+\IdeaSim{No hace falta hallar los puntos de contacto: el radio $\mathrm{OA}$ es perpendicular a la tangente $\mathrm{PA}$, de modo que $\mathrm{PAO}$ es un triángulo rectángulo en $\mathrm{A}$ y $\mathrm{AP}^2 = \mathrm{PO}^2 - r^2$.}
+\begin{Cuenta}
+\F{Se completan cuadrados:\newline
+   \M{(x - 2)^2 + (y + 3)^2 = -4 + 4 + 9 = 9}}{se suman $4$ y $9$ a los dos lados}
+\F{Centro $\mathrm{O}(2, -3)$ y radio $r = 3$}{forma $(x - h)^2 + (y - k)^2 = r^2$}
+\F{\Ini{\mathrm{PO}^2}{= (2 + 3)^2 + (-3 - 1)^2 = 25 + 16 = 41}}{distancia entre $\mathrm{P}(-3, 1)$ y $\mathrm{O}$}
+\F{$\mathrm{PO}^2 = 41 > 9 = r^2$: $\mathrm{P}$ es exterior y existen dos tangentes}{un punto exterior tiene dos tangentes}
+\F{\Ini{\mathrm{AP}^2}{= \mathrm{PO}^2 - r^2 = 41 - 9 = 32}}{Pitágoras en $\triangle\mathrm{PAO}$, recto en $\mathrm{A}$}
+\F{Los triángulos rectángulos $\mathrm{PAO}$ y $\mathrm{PBO}$ son congruentes, y $\mathrm{AP} = \mathrm{BP} = \sqrt{32} = 4\sqrt{2}$}{misma hipotenusa $\mathrm{PO}$ y catetos $\mathrm{OA} = \mathrm{OB} = r$}
+\F{La diagonal $\mathrm{PO}$ divide el cuadrilátero $\mathrm{PAOB}$ en esos dos triángulos}{$\mathrm{A}$ y $\mathrm{B}$ quedan en lados opuestos de $\mathrm{PO}$}
+\F{\Ini[Área:]{S}{= 2 \cdot \dfrac{1}{2}\,\mathrm{AP} \cdot r = 4\sqrt{2} \cdot 3 = 12\sqrt{2}}}{área de un triángulo rectángulo: mitad del producto de los catetos}
+\end{Cuenta}
+\TrampaSim{Resolver el sistema para hallar las coordenadas de $\mathrm{A}$ y $\mathrm{B}$, que es largo e innecesario. También, leer mal el término independiente: de $x^2 + y^2 - 4x + 6y + 4 = 0$ resulta $r^2 = 4 + 9 - 4 = 9$, no $17$. Y olvidar que el cuadrilátero contiene dos triángulos, lo que daría $6\sqrt{2}$.}
+\RepasoSim{longitud de la tangente por el triángulo rectángulo: \VerHerramienta{GEO.TANG}; problema de origen: \VerProblema{B2008-1-4}.}
+
+\SolSim{1 (5)}{Cálculo · Integral definida con valor absoluto}
+\IdeaSim{Las barras del integrando obligan a localizar dónde cambia de signo el polinomio. Se parte el intervalo en la raíz interior y, en el tramo negativo, se integra el opuesto.}
+\begin{Cuenta}
+\F{\Ini{x^2 - 2x - 3}{= (x + 1)(x - 3)}}{raíces $-1$ y $3$}
+\F{En $[0, 4]$ solo $x = 3$ es interior: $x = -1$ queda fuera}{$-1 < 0$}
+\F{El polinomio es $\le 0$ en $[0, 3]$ y $\ge 0$ en $[3, 4]$}{parábola abierta hacia arriba: negativa entre las raíces}
+\F{Se parte el intervalo:\newline
+   \M{I = \int_0^3 -(x^2 - 2x - 3)\,dx + \int_3^4 (x^2 - 2x - 3)\,dx}}{$|u| = -u$ si $u \le 0$ y $|u| = u$ si $u \ge 0$}
+\F{Primitiva: $F(x) = \dfrac{x^3}{3} - x^2 - 3x$}{se integra término a término}
+\F{\Ini{\int_0^3 (x^2 - 2x - 3)\,dx}{= F(3) - F(0)}}{regla de Barrow}
+\F{\Sig{= (9 - 9 - 9) - 0 = -9}}{se evalúa la primitiva}
+\F{\Ini{\int_3^4 (x^2 - 2x - 3)\,dx}{= F(4) - F(3)}}{regla de Barrow}
+\F{\Sig{= \left(\dfrac{64}{3} - 16 - 12\right) + 9}}{se evalúa la primitiva}
+\F{\Sig{= -\dfrac{20}{3} + 9 = \dfrac{7}{3}}}{}
+\F{\Ini{I}{= 9 + \dfrac{7}{3} = \dfrac{34}{3}}}{el primer tramo cambia de signo}
+\end{Cuenta}
+\TrampaSim{Integrar sin el valor absoluto da $-9 + \frac{7}{3} = -\frac{20}{3}$, un número negativo para una integral de una función no negativa. Otro error es partir también en $x = -1$, que no pertenece al intervalo.}
+\RepasoSim{integral de un valor absoluto, partiendo el intervalo en las raíces: \VerHerramienta{CAL.INTABS}; problema de origen: \VerProblema{B2009-1-4}.}
+
+\SolSim{2}{Geometría · Triángulo y extremo en una circunferencia}
+\IdeaSim{Con los lados que flanquean el ángulo en $\mathrm B$ se calcula la cuerda $\mathrm{AC}$. En el otro arco, $\mathrm D$ ve esa cuerda bajo un ángulo fijo, y la ley de cosenos en $\triangle\mathrm{ACD}$ liga $x=\mathrm{AD}$, $y=\mathrm{DC}$ y $\mathrm{AC}$. Como $x^2+y^2\ge2xy$, queda acotado el producto $xy$.}
+\Parte{(1)}{La longitud de $\mathrm{AC}$}
+\begin{Cuenta}
+\F{\Ini{\mathrm{AC}^2}{=\mathrm{AB}^2+\mathrm{BC}^2-2\cdot\mathrm{AB}\cdot\mathrm{BC}\cos 135^\circ}}{ley de cosenos en $\triangle\mathrm{ABC}$}
+\F{\Sig{=16+50-2\cdot4\cdot5\sqrt{2}\left(-\dfrac{\sqrt2}{2}\right)}}{$\cos 135^\circ=-\frac{\sqrt2}{2}$}
+\F{\Sig{=16+50+40=106}}{}
+\F{Por tanto, $\mathrm{AC}=\sqrt{106}$}{la longitud es positiva}
+\end{Cuenta}
+\Parte{(2)}{El radio de la circunferencia circunscrita}
+\begin{Cuenta}
+\F{\Ini{2R}{=\dfrac{\mathrm{AC}}{\sin 135^\circ}}}{ley de senos ampliada al diámetro}
+\F{\Sig{=\dfrac{\sqrt{106}}{\sqrt2/2}=2\sqrt{53}}}{$\sin 135^\circ=\frac{\sqrt2}{2}$}
+\F{El radio es $R=\sqrt{53}$}{}
+\end{Cuenta}
+\Parte{(3)}{El máximo de $\mathrm{AD}\cdot\mathrm{DC}$}
+\begin{Cuenta}
+\F{$\mathrm B$ y $\mathrm D$ están en lados opuestos de la cuerda $\mathrm{AC}$}{pertenecen a arcos distintos}
+\F{\Ini{\angle\mathrm{ADC}}{=180^\circ-135^\circ=45^\circ}}{ángulos opuestos de un cuadrilátero inscrito}
+\F{Sean $x=\mathrm{AD}$ e $y=\mathrm{DC}$. Ambos son positivos}{se excluyen los extremos del arco}
+\F{\Ini{\mathrm{AC}^2}{=x^2+y^2-2xy\cos45^\circ=x^2+y^2-\sqrt2\,xy}}{ley de cosenos en $\triangle\mathrm{ACD}$}
+\F{\Sig{\ge2xy-\sqrt2\,xy=(2-\sqrt2)\,xy}}{$x^2+y^2\ge2xy$, pues $(x-y)^2\ge0$}
+\F{\Ini{xy}{\le\dfrac{\mathrm{AC}^2}{2-\sqrt2}=\dfrac{106}{2-\sqrt2}}}{se divide entre $2-\sqrt2>0$}
+\F{\Sig{=\dfrac{106(2+\sqrt2)}{(2-\sqrt2)(2+\sqrt2)}=106+53\sqrt2}}{se racionaliza: $(2-\sqrt2)(2+\sqrt2)=2$}
+\F{La igualdad exige $x=y$, que ocurre en el punto medio $\mathrm M$ del arco, interior al arco admisible}{arcos iguales determinan cuerdas iguales}
+\F{En $\mathrm M$, $106=(2-\sqrt2)\,\mathrm{AM}^2$. Por tanto, el máximo de $\mathrm{AD}\cdot\mathrm{DC}$ es $\mathrm{AM}\cdot\mathrm{MC}=\mathrm{AM}^2=106+53\sqrt2$}{con $x=y$ la desigualdad es una igualdad}
+\end{Cuenta}
+\TrampaSim{Usar $135^\circ$ como ángulo en $\mathrm D$ cambia el signo del término con $xy$: queda $106=x^2+y^2+\sqrt2\,xy\ge(2+\sqrt2)\,xy$ y la cota $106-53\sqrt2$, menor que el producto que alcanza el punto medio del arco. El ángulo de $135^\circ$ es el de $\mathrm B$; $\mathrm D$ está en el arco opuesto y ve $\mathrm{AC}$ bajo el suplemento. Tampoco intervienen $\mathrm{AB}$ ni $\mathrm{BC}$: el producto solo depende de $\mathrm{AC}$ y del ángulo en $\mathrm D$.}
+\PautaSim{Inciso (1), 5 puntos. Ley de cosenos con el ángulo dado (3) y longitud (2).
+Inciso (2), 5 puntos. Relación correcta entre la cuerda y el radio por ley de senos (3) y radio (2).
+Inciso (3), 15 puntos. Ángulo suplementario en $\mathrm D$ (3), ley de cosenos en $\triangle\mathrm{ACD}$ (3), cota de $xy$ (4), igualdad en el punto medio, interior al arco (3) y valor máximo (2). Se acepta una cota equivalente por ley de senos si se justifica la igualdad. Se acepta también $53(2+\sqrt2)$, pero no $106/(2-\sqrt2)$, sin racionalizar.}
+\RepasoSim{leyes de cosenos y senos: \VerHerramienta{GEO.TRIANG}; cuadrilátero inscrito: \VerHerramienta{GEO.CICLICO}; cota de $xy$ con $x^2+y^2\ge2xy$: \VerHerramienta{ALG.AMGM}; problema de origen: \VerProblema{B2008-2}.}
+
+\SolSim{3}{Cálculo · Otra tangente desde un punto de una cúbica y ángulo entre tangentes}
+\IdeaSim{Las dos rectas pasan por $\mathrm P$. La recta tangente en una abscisa variable $t$ debe pasar por $\mathrm P$. Al medir $t$ y $p$ desde $2$ se simplifica la cúbica, y la tangente conocida aporta un factor doble. Las pendientes permiten calcular el ángulo y su extremo.}
+\Parte{(1)}{La pendiente de $\ell_2$}
+\begin{Cuenta}
+\F{Sean $s=p-2<0$ y $v=t-2$, donde $t$ es una posible abscisa de contacto}{el término cúbico se escribe en la coordenada desplazada}
+\F{\M{f'(t)=3(t-2)^2-\dfrac34=3v^2-\dfrac34}}{se deriva el polinomio}
+\F{La tangente en $t$ es $y=f(t)+f'(t)(x-t)$}{punto y pendiente}
+\F{Pasa por $\mathrm P$ si $f(p)-f(t)-f'(t)(p-t)=0$}{se evalúa la recta en $x=p$}
+\F{Al sustituir, los términos lineales se cancelan}{aparece $-\frac34(s-v)$ en ambos lados de $f(p)-f(t)=f'(t)(p-t)$}
+\F{\Ini{f(p)-f(t)-f'(t)(p-t)}{=s^3-v^3-3v^2(s-v)}}{se usa $p-t=s-v$}
+\F{\Sig{=(s-v)(s^2+sv-2v^2)}}{se factoriza la diferencia de cubos}
+\F{\Sig{=(s-v)^2(s+2v)}}{el segundo factor cuadrático da otra copia de $s-v$}
+\F{Los únicos contactos posibles satisfacen $v=s$ o $v=-s/2$}{se anula alguno de los factores}
+\F{$v=s$ da la tangente en $\mathrm P$. La candidata distinta tiene $v=-s/2$}{las dos abscisas difieren porque $s<0$}
+\F{\Ini{m_2}{=\dfrac{3s^2}{4}-\dfrac34=\dfrac{3((p-2)^2-1)}{4}}}{se evalúa la derivada en $v=-s/2$}
+\F{En $\mathrm P$ la pendiente es $3s^2-\frac34$, mayor que $m_2$}{como $s^2>0$, la candidata es una recta distinta y es la única}
+\end{Cuenta}
+\Parte{(2)}{La tangente del ángulo}
+\begin{Cuenta}
+\F{Sea $u=s^2=(p-2)^2>0$}{variable que aparece en las pendientes}
+\F{\M{m_1=\dfrac{3(4u-1)}{4},\qquad m_2=\dfrac{3(u-1)}{4}}}{las dos pendientes en función de $u$}
+\F{\Ini{m_1-m_2}{=\dfrac{9u}{4}>0}}{}
+\F{\Ini{1+m_1m_2}{=1+\dfrac{9(4u-1)(u-1)}{16}}}{se multiplican las pendientes}
+\F{\Sig{=\dfrac{36u^2-45u+25}{16}}}{se lleva a denominador común}
+\F{\M{36u^2-45u+25=(6u-5)^2+15u>0}}{el cuadrado es no negativo y $u>0$}
+\F{La tangente del ángulo menor es $\left|(m_1-m_2)/(1+m_1m_2)\right|$}{fórmula de la tangente de una diferencia de ángulos}
+\F{El denominador positivo excluye la perpendicularidad y el numerador positivo excluye que las rectas sean paralelas}{por tanto, el ángulo menor es agudo}
+\F{\Ini{\tan\theta}{=\dfrac{36u}{36u^2-45u+25}}}{el cociente dentro del valor absoluto es positivo}
+\F{\Sig{=\dfrac{36(p-2)^2}{36(p-2)^4-45(p-2)^2+25}}}{se sustituye $u$}
+\end{Cuenta}
+\Parte{(3)}{El máximo de $\tan\theta$}
+\begin{Cuenta}
+\F{\Ini{\tan\theta}{=\dfrac{36u}{(6u-5)^2+15u}}}{se recupera la identidad para el denominador}
+\F{\Sig{=\dfrac{36}{15+(6u-5)^2/u}\le\dfrac{36}{15}=\dfrac{12}{5}}}{se divide entre $u>0$ y se usa el cuadrado}
+\F{Hay igualdad si $6u-5=0$, es decir, $u=\dfrac56$}{el cuadrado se anula una vez}
+\F{Como $p<2$, la igualdad corresponde solo a $p=2-\dfrac{\sqrt{30}}{6}$}{se elige el signo permitido al despejar $p$}
+\F{El valor máximo es $\dfrac{12}{5}$}{la igualdad ocurre dentro del dominio}
+\end{Cuenta}
+\TrampaSim{Elegir $v=s$ para $\ell_2$ vuelve a dar $\ell_1$. Tampoco se puede suponer que las dos pendientes sean positivas: según $u$, pueden tener signos distintos. El signo de $1+m_1m_2$ determina si se puede quitar el valor absoluto. Su carácter no nulo excluye un ángulo recto. Al despejar $p$ para el máximo, se conserva el valor a la izquierda de $2$.}
+\PautaSim{Inciso (1), 7 puntos. Condición de incidencia (2), factorización que muestra la raíz doble (3) y contacto distinto con su pendiente (2). Se acepta cualquier expresión equivalente en $p$, simplificada, como $3(p-1)(p-3)/4$.
+Inciso (2), 8 puntos. Primera pendiente (2), fórmula y carácter agudo del ángulo (3) y expresión final (3). Se acepta cualquier expresión equivalente en $p$, simplificada, ya sea en potencias de $p-2$ o desarrollada.
+Inciso (3), 10 puntos. Planteamiento de la optimización (3), cota o demostración de máximo global (4), punto de igualdad admisible (2) y máximo (1). Los 3 puntos iniciales se obtienen al reescribir el cociente con un denominador acotable o al derivar el cociente correctamente, en $u$ o en $p$, y hallar su punto crítico; la admisibilidad de ese punto puntúa solo en los 2 puntos del punto de igualdad. Por derivación, los 4 siguientes requieren justificar el cambio de signo o comparar los posibles extremos.
+Si se elige el contacto conocido, se pierden los 2 puntos de contacto y pendiente; la factorización se califica aparte.}
+\RepasoSim{tangente por un punto: \VerHerramienta{CAL.TANGEN}; ángulo entre rectas: \VerHerramienta{TRI.ANGREC}; cúbica en su inflexión: \VerHerramienta{CAL.INFLEX}; problema de origen: \VerProblema{B2006-3}.}

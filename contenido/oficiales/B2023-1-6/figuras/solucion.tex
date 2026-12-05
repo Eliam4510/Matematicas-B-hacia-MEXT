@@ -1,0 +1,27 @@
+% Figura de la Solución · MEXT 2023 · Sección 1 · Pregunta 6.
+% Con x = 6: a = (6, -4) (tinta), b + c = (9, -6) = (3/2) a (referencia discontinua, gris60, misma recta que a)
+% y d = (3, 9/2) (elemento buscado, azul), perpendicular a a. Escala igual en los dos ejes (3.4 mm por unidad):
+% ventana x en [-0.8, 9.8], y en [-7.4, 5.4] (36 mm de ancho, dentro de las 4 columnas, 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=3.4mm, y=3.4mm,
+  xmin=-0.8, xmax=9.8, ymin=-7.4, ymax=5.4,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+]
+% b + c = (9, -6): referencia, discontinua
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, -{Stealth[length=1.8mm, width=1.3mm]}] (axis cs:0,0) -- (axis cs:9,-6);
+% a = (6, -4): trazo principal
+\draw[line width=.7pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (axis cs:0,0) -- (axis cs:6,-4);
+% d = (3, 9/2): elemento buscado, azul, perpendicular a a
+\draw[line width=.9pt, color=azul, -{Stealth[length=1.8mm, width=1.3mm]}] (axis cs:0,0) -- (axis cs:3,4.5);
+% marca de ángulo recto entre a y d (lados de 0.6 u)
+\draw[line width=.4pt, color=tinta] (axis cs:0.499,-0.333) -- (axis cs:0.832,0.166) -- (axis cs:0.333,0.499);
+% rótulos
+\node[anchor=south west, inner sep=1.2pt] at (axis cs:5.9,-3.7) {$\vec{a}$};
+\node[anchor=north east, inner sep=1.2pt, text=gris60] at (axis cs:9.4,-6.25) {$\vec{b} + \vec{c}$};
+\node[anchor=south east, inner sep=1.2pt, text=azul] at (axis cs:3,4.5) {$\vec{d}$};
+\end{axis}
+\end{tikzpicture}%

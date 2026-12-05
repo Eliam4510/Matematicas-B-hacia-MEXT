@@ -1,0 +1,30 @@
+% Figura lateral de la Herramienta VEC.AREAS.
+% Triángulo ABC con A(0, 0), B(4.8, 0), C(1.2, 3). El punto P = (3 A + 4 B + 5 C)/12 = (2.1, 1.25) tiene
+% alpha = [PBC], beta = [PCA], gamma = [PAB] en razón 3 : 4 : 5 (vértice A pesa alpha, etc.).
+% Q = (3 A + 5 C)/8 = (0.75, 1.875) es el corte de BP con AC: AQ : QC = 5 : 3 y BP : PQ = 2 : 1.
+% Escala: 7.2 mm por unidad (ancho 4.8 * 7.2 = 34.6 mm; con rótulos <= 41.9 mm).
+\begin{tikzpicture}[x=7.2mm, y=7.2mm, font=\fontsize{8.5}{10}\selectfont]
+% referencias: PA y PC (discontinuas)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (2.1,1.25) -- (0,0);
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (2.1,1.25) -- (1.2,3);
+% lados del triángulo (trazo principal)
+\draw[line width=.7pt, color=tinta] (0,0) -- (4.8,0) -- (1.2,3) -- cycle;
+% la recta BP hasta Q (elemento buscado, azul)
+\draw[line width=.9pt, color=azul] (4.8,0) -- (0.75,1.875);
+% vértices y Q (círculos huecos); P (resultado) relleno azul
+\draw[line width=.5pt, color=tinta, fill=papel] (0,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (4.8,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (1.2,3) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0.75,1.875) circle[radius=.6mm];
+\fill[color=azul] (2.1,1.25) circle[radius=.65mm];
+% rótulos de vértices y puntos
+\node[anchor=north east, inner sep=1.4pt] at (0,0) {$\mathrm{A}$};
+\node[anchor=north west, inner sep=1.4pt] at (4.8,0) {$\mathrm{B}$};
+\node[anchor=south, inner sep=1.6pt] at (1.2,3) {$\mathrm{C}$};
+\node[anchor=east, inner sep=1.6pt] at (0.75,1.875) {$\mathrm{Q}$};
+\node[anchor=south west, inner sep=.8pt, text=azul] at (2.1,1.25) {$\mathrm{P}$};
+% áreas de los tres triángulos que forma P con los lados
+\node[inner sep=0pt] at (2.85,1.3) {$\alpha$};
+\node[inner sep=0pt] at (0.95,1.0) {$\beta$};
+\node[inner sep=0pt] at (2.13,0.59) {$\gamma$};
+\end{tikzpicture}%

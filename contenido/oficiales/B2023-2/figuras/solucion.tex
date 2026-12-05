@@ -1,0 +1,43 @@
+% Figura lateral · MEXT 2023 · Sección 2 (B2023-2)
+% Gráfica de f(x) = (1/3)x^3 - 2x^2 + 3x - 4/3 = (1/3)(x - 1)^2(x - 4).
+% Raíz doble y máximo local (1, 0), mínimo local (3, -4/3), corte simple (4, 0).
+% Ventana: x en [-0.50, 4.90], y en [-2.15, 1.85].
+% Escala: x=6.3mm (5.4 u -> 34.0 mm + flecha/rótulo <= 41.9 mm), y=8.4mm (4.0 u -> 33.6 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont,
+  declare function={f(\x)=(\x*\x*\x)/3-2*\x*\x+3*\x-4/3;}]
+\begin{axis}[
+  x=6.3mm, y=8.4mm,
+  xmin=-0.50, xmax=4.90, ymin=-2.15, ymax=1.85,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick={1,3}, ytick={-1.333333},
+  xticklabels={$1$,$3$}, yticklabels={$-\frac{4}{3}$},
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm},
+  yticklabel style={inner sep=1pt, xshift=-.2mm},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.04)}, anchor=south, inner sep=1pt},
+]
+% guías punteadas desde el mínimo local (3, -4/3) hacia ambos ejes
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:3,-1.333333) -- (axis cs:3,0)
+  (axis cs:3,-1.333333) -- (axis cs:0,-1.333333);
+% tangente horizontal de referencia en el mínimo local (3, -4/3)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt]
+  (axis cs:2.25,-1.333333) -- (axis cs:3.75,-1.333333);
+% curva principal y = f(x) (tinta 0.7 pt)
+\addplot[line width=.7pt, color=tinta, domain=-0.22:4.45, samples=120, smooth] {f(x)};
+% puntos destacados: raíz doble / máximo local (1, 0) y mínimo local (3, -4/3) en azul; corte simple (4, 0) hueco
+\fill[color=azul] (axis cs:1,0) circle[radius=.65mm];
+\fill[color=azul] (axis cs:3,-1.333333) circle[radius=.65mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:4,0) circle[radius=.6mm];
+% rótulos
+\node[anchor=north east, inner sep=1pt] at (axis cs:0,0) {O};
+\node[anchor=north west, inner sep=1.2pt] at (axis cs:4.06,-0.04) {$4$};
+\node[anchor=south, inner sep=1.2pt, yshift=.8mm] at (axis cs:1,0) {$(1, 0)$};
+\node[anchor=north, inner sep=1.2pt, yshift=-1mm] at (axis cs:3,-1.333333) {$\bigl(3, -\frac{4}{3}\bigr)$};
+\node[anchor=east, inner sep=1pt] at (axis cs:4.20,1.42) {$y = f(x)$};
+\end{axis}
+\end{tikzpicture}%

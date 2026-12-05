@@ -1,0 +1,93 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2007 · Sección 1 · Pregunta 5 (B2007-1-5)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{El producto es simétrico en $\alpha$ y $\beta$: desarrollarlo y escribirlo con $\alpha\beta$ y $\alpha^2 + \beta^2$.}
+\Pista{Vieta da $\alpha + \beta$ y $\alpha\beta$; después, $\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta$.}
+\Respuesta{\Valor{1}{28}}
+% verif: alpha = -1 + sqrt(6)/2*I; beta = -1 - sqrt(6)/2*I
+\begin{Cuenta}
+\F{\M{\alpha + \beta = -\dfrac{4}{2} = -2, \qquad \alpha\beta = \dfrac{5}{2}}}{Vieta con los coeficientes $2$, $4$ y $5$}
+\F{Discriminante: $4^2 - 4 \cdot 2 \cdot 5 = -24 < 0$}{raíces complejas; Vieta vale igual}
+\F{\Ini{(3\alpha - \beta)(3\beta - \alpha)}{= 9\alpha\beta - 3\alpha^2 - 3\beta^2 + \alpha\beta}}{desarrollo}
+\F{\Sig{= 10\alpha\beta - 3(\alpha^2 + \beta^2)}}{agrupar}
+\F{\M{\alpha^2 + \beta^2 = (-2)^2 - 2 \cdot \dfrac{5}{2} = -1}}{$(\alpha + \beta)^2 - 2\alpha\beta$}
+\F{\Ini{10\alpha\beta - 3(\alpha^2 + \beta^2)}{= 10 \cdot \dfrac{5}{2} - 3 \cdot (-1) = 25 + 3 = 28}}{sustituir}
+\F{Comprobación: \M{16\alpha\beta - 3(\alpha + \beta)^2 = 16 \cdot \dfrac{5}{2} - 3 \cdot 4 = 40 - 12 = 28}}{forma directa}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{51}{2}$}{se olvidó el término $+\alpha\beta$ del desarrollo y quedó $9\alpha\beta - 3(\alpha^2 + \beta^2) = \frac{45}{2} + 3$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Con las raíces escritas como $\alpha$ y $2\alpha$, la suma de las raíces ya no depende de $c$.}
+\Pista{La suma $-\frac{b}{a}$ fija $\alpha$; después, el producto $\frac{c}{a}$ fija $c$.}
+\Respuesta{$c = 9$; las soluciones son $\frac{3}{2}$ y $3$.}
+% verif: alpha = Rational(3, 2); c = 9
+\begin{Cuenta}
+\F{\M{\alpha + 2\alpha = -\dfrac{-9}{2} = \dfrac{9}{2}}}{Vieta: suma de las raíces}
+\F{\M{3\alpha = \dfrac{9}{2}, \quad \alpha = \dfrac{3}{2}, \quad 2\alpha = 3}}{despejar $\alpha$}
+\F{\M{\alpha \cdot 2\alpha = \dfrac{c}{2}, \quad \dfrac{3}{2} \cdot 3 = \dfrac{9}{2} = \dfrac{c}{2}, \quad c = 9}}{Vieta: producto de las raíces}
+\F{Comprobación: \M{2x^2 - 9x + 9 = (2x - 3)(x - 3)}}{raíces $\dfrac{3}{2}$ y $3$}
+\end{Cuenta}
+\SiSeObtuvo{$c = 36$}{se tomó $\alpha + \beta = 9$ sin dividir entre $a = 2$: con raíces $\alpha$ y $2\alpha$ sale $\alpha = 3$ y $c = 2 \cdot 18$, pero las raíces de $2x^2 - 9x + 36$ suman $\frac{9}{2}$, no 9.}
+\SiSeObtuvo{$c = 18$}{no se dividió entre $a = 2$ ni en la suma ni en el producto: $\alpha + 2\alpha = 9$ da $\alpha = 3$ y $c = \alpha \cdot 2\alpha = 18$; pero $2x^2 - 9x + 18$ tiene discriminante negativo y sus raíces no son $3$ y $6$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{$\frac{\alpha}{\beta} + \frac{\beta}{\alpha}$ es simétrica: poner común denominador.}
+\Pista{Para (2) hacen falta la suma $S$ y el producto $P$ de las nuevas raíces; la ecuación es $x^2 - Sx + P = 0$.}
+\Respuesta{(1) $\frac{19}{3}$. (2) $3x^2 - 19x + 3 = 0$.}
+% verif: alpha = (5 + sqrt(13))/2; beta = (5 - sqrt(13))/2; S = Rational(19, 3); P = 1
+\begin{Cuenta}
+\F{\M{\alpha + \beta = 5, \qquad \alpha\beta = 3}}{Vieta con los coeficientes $1$, $-5$ y $3$}
+\F{(1) \M{\dfrac{\alpha}{\beta} + \dfrac{\beta}{\alpha} = \dfrac{\alpha^2 + \beta^2}{\alpha\beta}}}{común denominador}
+\F{\M{\alpha^2 + \beta^2 = 5^2 - 2 \cdot 3 = 19}}{$(\alpha + \beta)^2 - 2\alpha\beta$}
+\F{\M{\dfrac{\alpha}{\beta} + \dfrac{\beta}{\alpha} = \dfrac{19}{3}}}{sustituir; $\alpha\beta = 3 \ne 0$}
+\F{(2) Suma $S = \dfrac{19}{3}$ y producto $P = \dfrac{\alpha}{\beta} \cdot \dfrac{\beta}{\alpha} = 1$}{recíproco de Vieta}
+\F{\M{x^2 - \dfrac{19}{3}\,x + 1 = 0 \iff 3x^2 - 19x + 3 = 0}}{multiplicar por 3 para tener coeficientes enteros}
+\F{Comprobación: \M{-\dfrac{-19}{3} = \dfrac{19}{3} = S, \quad \dfrac{3}{3} = 1 = P}}{Vieta en la ecuación obtenida}
+\end{Cuenta}
+\SiSeObtuvo{$3x^2 + 19x + 3 = 0$}{se escribió $x^2 + Sx + P$; el signo de la suma va cambiado: $x^2 - Sx + P$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{El producto de las raíces es $\frac{c}{a}$ (\VerHerramienta{CUA.VIETA}): si vale 1, cada raíz es la inversa de la otra.}
+\Pista{Entonces $\alpha + \frac{1}{\alpha} = \alpha + \beta$, que se lee en los coeficientes. Las potencias se escriben con $t = \alpha + \frac{1}{\alpha}$ (\VerHerramienta{ALG.SIM}).}
+\Pista{Desarrollar $t^2$ y $t^3$ da $\alpha^2 + \frac{1}{\alpha^2} = t^2 - 2$ y $\alpha^3 + \frac{1}{\alpha^3} = t^3 - 3t$; la cuarta potencia se obtiene de la segunda.}
+\Respuesta{(1) $\alpha\beta = 1$, luego $\beta = \frac{1}{\alpha}$. (2) $\alpha^2 + \frac{1}{\alpha^2} = 47$, $\alpha^3 + \frac{1}{\alpha^3} = 322$ y $\alpha^4 + \frac{1}{\alpha^4} = 2207$.}
+\begin{Cuenta}
+\F{(1) \M{\alpha + \beta = 7, \qquad \alpha\beta = \dfrac{1}{1} = 1}}{Vieta con los coeficientes $1$, $-7$ y $1$}
+\F{\M{\alpha\beta = 1 \iff \beta = \dfrac{1}{\alpha}}}{$\alpha \ne 0$, pues 0 no es solución}
+\F{Discriminante: $(-7)^2 - 4 \cdot 1 \cdot 1 = 45 > 0$: soluciones reales, y positivas}{suma y producto positivos}
+\F{(2) \M{t = \alpha + \dfrac{1}{\alpha} = \alpha + \beta = 7}}{$\beta = \frac{1}{\alpha}$}
+\F{\M{t^2 = \alpha^2 + 2 + \dfrac{1}{\alpha^2}}, de donde \M{\alpha^2 + \dfrac{1}{\alpha^2} = t^2 - 2 = 49 - 2 = 47}}{cuadrado del binomio}
+\F{\M{t^3 = \alpha^3 + 3\alpha + \dfrac{3}{\alpha} + \dfrac{1}{\alpha^3}}, de donde \M{\alpha^3 + \dfrac{1}{\alpha^3} = t^3 - 3t = 343 - 21 = 322}}{cubo del binomio; $3\alpha + \frac{3}{\alpha} = 3t$}
+\F{\M{\left(\alpha^2 + \dfrac{1}{\alpha^2}\right)^2 = \alpha^4 + 2 + \dfrac{1}{\alpha^4}}, de donde \M{\alpha^4 + \dfrac{1}{\alpha^4} = 47^2 - 2 = 2207}}{cuadrado del binomio; $47^2 = 2209$}
+\F{Comprobación: $s_n = \alpha^n + \dfrac{1}{\alpha^n}$ cumple $s_n = 7s_{n-1} - s_{n-2}$, y $7 \cdot 47 - 7 = 322$, $7 \cdot 322 - 47 = 2207$}{cada raíz cumple $\alpha^2 = 7\alpha - 1$}
+\end{Cuenta}
+\SiSeObtuvo{336}{en $\alpha^3 + \frac{1}{\alpha^3}$ se escribió $t^3 - t$; en el cubo del binomio, $3\alpha + \frac{3}{\alpha} = 3t$.}
+\SiSeObtuvo{2209}{en $\alpha^4 + \frac{1}{\alpha^4}$ se elevó al cuadrado el 47 sin restar el término central, 2.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{El producto es el del problema: se reduce a $9\alpha\beta - 2(\alpha + \beta)^2$ (\VerHerramienta{CUA.VIETA}). Aquí $\alpha\beta$ no cambia, pero $\alpha + \beta$ depende de $k$.}
+\Pista{Con $\alpha\beta = \frac{7}{3}$ y $\alpha + \beta = -\frac{k}{3}$, igualar a 19: queda una ecuación en $k^2$.}
+\Pista{Para (2), el discriminante de $3x^2 + kx + 7$ con los valores de $k$ hallados.}
+\Respuesta{(1) $k = 3$ o $k = -3$: hay dos valores. (2) $D = -75 < 0$ en los dos casos.}
+% verif: limpiar
+\begin{Cuenta}
+\F{(1) \M{\alpha + \beta = -\dfrac{k}{3}, \qquad \alpha\beta = \dfrac{7}{3}}}{Vieta con los coeficientes $3$, $k$ y $7$}
+\F{\M{(2\alpha - \beta)(2\beta - \alpha) = 9\alpha\beta - 2(\alpha + \beta)^2}}{mismo desarrollo que en el problema}
+\F{\Ini{9\alpha\beta - 2(\alpha + \beta)^2}{= 9 \cdot \dfrac{7}{3} - 2\left(-\dfrac{k}{3}\right)^2}}{sustituir}
+\F{\SigA{= 21 - \dfrac{2k^2}{9}}}{$9 \cdot \frac{7}{3} = 21$}
+\F{\M{21 - \dfrac{2k^2}{9} = 19 \iff k^2 = 9 \iff k = 3 \text{ o } k = -3}}{despejar: $2k^2 = 18$}
+\F{Hay dos valores: la expresión solo depende de $k^2$, y su valor máximo es 21, para $k = 0$}{19 es menor que 21; con 21 solo hay $k = 0$, y con más de 21, ninguno}
+\F{(2) Discriminante: $D = k^2 - 4 \cdot 3 \cdot 7 = 9 - 84 = -75 < 0$}{con $k = 3$ y con $k = -3$}
+\F{Comprobación con $k = 3$: \M{\alpha, \beta = \dfrac{-3 \pm 5\sqrt{3}\,i}{6}}}{fórmula de las raíces; $\sqrt{-75} = 5\sqrt{3}\,i$}
+\F{\M{2\alpha - \beta = \dfrac{-3 + 15\sqrt{3}\,i}{6}, \qquad 2\beta - \alpha = \dfrac{-3 - 15\sqrt{3}\,i}{6}}}{son conjugados}
+\F{\M{(2\alpha - \beta)(2\beta - \alpha) = \dfrac{(-3)^2 + 15^2 \cdot 3}{36} = \dfrac{684}{36} = 19}}{producto de conjugados: parte real al cuadrado más parte imaginaria al cuadrado}
+\end{Cuenta}
+\SiSeObtuvo{$k = 3$ solamente}{se tomó $\sqrt{9} = 3$ sin el signo. Con $k = -3$ las soluciones son las opuestas de las de $k = 3$ y el producto no cambia.}
+\end{SolucionPractica}

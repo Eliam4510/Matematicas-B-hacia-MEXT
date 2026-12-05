@@ -1,0 +1,49 @@
+% Figura lateral · MEXT 2006 · Sección 3 (B2006-3)
+% Curva C: y = 2x^3 con p = 1/2. P(1/2, 1/4); l1 (tangente en P): y = (3/2)x - 1/2;
+% l2 (tangente en Q(-1/4, -1/32) que pasa por P): y = (3/8)x + 1/16.
+% Ángulos de inclinación: atan(3/8) = 20.556 grados y atan(3/2) = 56.310 grados.
+% Escala isométrica 19 mm por unidad (los ángulos se ven sin deformar):
+% ancho de la ventana x en [-0.85, 1.0] = 35.2 mm (+ flecha y rótulos <= 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=19mm, y=19mm,
+  xmin=-0.85, xmax=1.0, ymin=-0.8, ymax=1.0,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick={0.5}, ytick={0.25},
+  xticklabels={$\frac{1}{2}$}, yticklabels={$\frac{1}{4}$},
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm},
+  yticklabel style={inner sep=1pt, xshift=-.2mm},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.04)}, anchor=south, inner sep=1pt},
+]
+\coordinate (P) at (axis cs:0.5,0.25);
+\coordinate (Q) at (axis cs:-0.25,-0.03125);
+% guías punteadas de P hacia los ejes
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:0.5,0.25) -- (axis cs:0.5,0)
+  (axis cs:0.5,0.25) -- (axis cs:0,0.25);
+% l1: tangente en P, dato (referencia discontinua)
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-0.15:0.98, samples=2] {1.5*x - 0.5};
+% cúbica y = 2x^3 (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=-0.73:0.79, samples=120, smooth] {2*x^3};
+% l2: otra tangente por P (elemento buscado: continua, azul)
+\addplot[line width=.9pt, color=azul, domain=-0.85:1.0, samples=2] {0.375*x + 0.0625};
+% ángulo theta en P entre l2 (20.556 grados) y l1 (56.310 grados)
+\draw[line width=.45pt, color=azul] (P) ++(20.556:8mm) arc[start angle=20.556, end angle=56.310, radius=8mm];
+\node[anchor=center, inner sep=0pt, text=azul] at ($(P)+(38.4:11.2mm)$) {$\theta$};
+% puntos: P es dato (hueco); Q es resultado (azul relleno)
+\draw[line width=.5pt, color=tinta, fill=papel] (P) circle[radius=.6mm];
+\fill[color=azul] (Q) circle[radius=.65mm];
+% rótulos
+\node[anchor=north west, inner sep=1pt] at (axis cs:0.02,-0.02) {O};
+\node[anchor=north west, inner sep=1.2pt] at (P) {$\mathrm{P}$};
+\node[anchor=north, inner sep=1.4pt] at (axis cs:-0.25,-0.05) {$\mathrm{Q}$};
+\node[anchor=west, inner sep=1pt] at (axis cs:-0.84,0.58) {$y = 2x^3$};
+\node[anchor=west, inner sep=1pt, text=gris60, font=\sffamily\fontsize{8}{9}\selectfont] at (axis cs:0.98,0.98) {$l_1$};
+\node[anchor=west, inner sep=1pt, text=azul, font=\sffamily\fontsize{8}{9}\selectfont] at (axis cs:1.0,0.4375) {$l_2$};
+\end{axis}
+\end{tikzpicture}%

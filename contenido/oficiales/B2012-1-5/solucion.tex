@@ -1,0 +1,80 @@
+% =====================================================================
+%  Solución · MEXT 2012 · Sección 1 · Pregunta 5 (B2012-1-5)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+El problema pide el valor del primo, no el de $n$. El trinomio se factoriza en $\mathbb{Z}$: como $77 = 7 \cdot 11$ y $7 + 11 = 18$, $p = (n - 7)(n - 11)$. Si la factorización no es inmediata, el discriminante reducido, $81 - 77 = 4$, es un cuadrado perfecto y la garantiza. MEXT evalúa dos reconocimientos: factorizar el trinomio y traducir «$p$ es primo» como \idea{uno de los dos factores vale $1$ o $-1$}, porque los únicos divisores enteros de un primo $p$ son $\pm 1$ y $\pm p$ (\VerHerramienta{ALG.DIV}). Planteamos las cuatro ecuaciones $n - 7 = \pm 1$ y $n - 11 = \pm 1$ y descartamos las que dan $p \le 0$.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif dato: p = n**2 - 18*n + 77
+\begin{Cuenta}
+\F{\Ini{p}{= n^2 - 18n + 77 = (n - 9)^2 - 4}}{completar el cuadrado: $9^2 = 81$ y $81 - 77 = 4$}
+\F{\Sig{= \bigl[(n - 9) - 2\bigr]\bigl[(n - 9) + 2\bigr] = (n - 7)(n - 11)}}{diferencia de cuadrados: $A^2 - 2^2$}
+\F{Los dos factores son enteros y su producto es el primo $p$: uno de ellos vale $1$ o $-1$}{divisores de un primo: $\pm 1$ y $\pm p$}
+% verif: n = 8
+% verif dato: p = n**2 - 18*n + 77
+\F{$n - 7 = 1$: $n = 8$ y $p = 1 \cdot (-3) = -3$}{$p$ negativo: se descarta}
+% verif: n = 6
+% verif dato: p = n**2 - 18*n + 77
+\F{$n - 7 = -1$: $n = 6$ y $p = (-1)(-5) = 5$}{ambos factores negativos: $p$ positivo}
+% verif: n = 12
+% verif dato: p = n**2 - 18*n + 77
+\F{$n - 11 = 1$: $n = 12$ y $p = 5 \cdot 1 = 5$}{ambos factores positivos: $p$ positivo}
+% verif: n = 10
+% verif dato: p = n**2 - 18*n + 77
+\F{$n - 11 = -1$: $n = 10$ y $p = 3 \cdot (-1) = -3$}{$p$ negativo: se descarta}
+% verif: n = 6
+% verif dato: p = n**2 - 18*n + 77
+\F{Comprobación: $6^2 - 18 \cdot 6 + 77 = 36 - 108 + 77 = 5$}{$n = 6$}
+% verif: n = 12
+% verif dato: p = n**2 - 18*n + 77
+\F{\Ini{12^2 - 18 \cdot 12 + 77}{= 144 - 216 + 77 = 5}}{$n = 12$}
+\end{Cuenta}
+En los dos casos $p = 5$, que es primo. Cualquier otro $n$ deja los dos factores con valor absoluto mayor que $1$ o hace $p \le 0$: la respuesta es única.
+\end{Solucion}
+
+\Respuesta{\Valor{1}{5}}
+
+\begin{Discusion}
+\Apartado{Generalización: el único primo posible}Sea $p = (n - r)(n - s)$ con $r < s$ enteros, y sea $d = s - r$, la raíz cuadrada del discriminante $b^2 - 4c$ del trinomio $n^2 + bn + c$. Los factores difieren siempre en $d$: con $u = n - s$, $p = u(u + d)$, y un primo positivo exige que $u$ o $u + d$ valga $\pm 1$:
+% verif dato: d = s - r; u = n - s; p = (n - s)*(n - r)
+\begin{Cuenta}
+\F{Con $u = n - s$, el otro factor es $u + d$: \M{p = u(u + d)}}{los factores difieren en $d = s - r$}
+% verif: n = s + 1
+% verif dato: u = n - s; p = (n - s)*(n - r)
+\F{$u = 1$, es decir, $n = s + 1$: $p = 1 \cdot (1 + d) = 1 + d$}{válido si $1 + d$ es primo}
+% verif: n = r - 1
+% verif dato: u = n - s; p = (n - s)*(n - r)
+\F{$u + d = -1$, es decir, $n = r - 1$: $p = (-1 - d)(-1) = 1 + d$}{válido si $1 + d$ es primo}
+\end{Cuenta}
+Los otros dos casos, $u = -1$ y $u + d = 1$, dan $p = 1 - d \le 0$. El único primo posible es $p = 1 + d$, en $n = r - 1$ y $n = s + 1$; aquí, $d = 4$, $n = 6$ y $n = 12$, y $p = 5$. La regla tiene dos condiciones. Primera, $1 + d$ debe ser primo: $n^2 - 14n + 33 = (n - 3)(n - 11)$ tiene $d = 8$, $1 + d = 9$ no es primo y ningún $n$ da un primo. Segunda, con $n$ natural solo cuentan los valores $r - 1$ y $s + 1$ naturales: $n^2 + 10n + 21 = (n + 3)(n + 7)$ da $1 + d = 5$ solo en $n = -8$ y $n = -2$, y para $n \ge 1$ ambos factores valen al menos 4.
+
+\Apartado{La matemática detrás: polinomios que se factorizan}Si un polinomio con coeficientes enteros es el producto $g \cdot h$ de dos polinomios no constantes con coeficientes enteros, solo toma un valor primo donde $g(n) = \pm 1$ o $h(n) = \pm 1$: pocos $n$, que se hallan con ecuaciones sencillas. Por eso MEXT elige un trinomio con raíces enteras. Sin factorización no hay atajo: $n^2 + n + 41$ es primo para $n = 0, 1, \dots, 39$ y vale $41^2$ en $n = 40$; que un polinomio irreducible de grado al menos 2, con coeficiente principal positivo y valores sin un divisor común mayor que 1, tome infinitos valores primos es la conjetura de Bunyakovsky, abierta incluso para $n^2 + 1$. \VerProblema{B2019-1-1} y \VerProblema{B2014-1-5} usan la factorización en primos para contar y sumar divisores; los divisores con ambos signos vuelven en \VerProblema{B2025-1-6}.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · usar $p > 0$ antes de plantear casos}
+\begin{Cuenta}
+\F{$p > 0$: factores del mismo signo, $n > 11$ o $n < 7$}{producto positivo}
+\F{El de menor valor absoluto, $\pm 1$: $n - 11 = 1$ o $n - 7 = -1$}{el otro es $\pm p$, mismo signo}
+\F{El otro difiere en 4: vale $5$ o $-5$; en ambos casos, $p = 5$}{$(n - 7) - (n - 11) = 4$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · cuatro ecuaciones, o tanteo con tabla}
+Las cuatro ecuaciones de la Solución no exigen razonar antes con los signos: se resuelven todas y se descartan después las que dan $p \le 0$, como el $-3$ de la Trampa, valor que el método directo no llega a producir. El tanteo parte de $p = (n - 9)^2 - 4$: para $n = 5, 6, \dots, 13$ da $p = 12, 5, 0, -3, -4, -3, 0, 5, 12$, simétrico respecto del vértice $n = 9$. Localiza $p = 5$, pero no prueba que no haya más; lo cierra el argumento de factores: si $n \ge 13$, $n - 11 \ge 2$ y $n - 7 \ge 6$, y el producto es compuesto; si $n \le 5$, los dos factores valen $-2$ o menos.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Si $p$ es primo, un factor vale $\pm 1$: $n - 7 = 1$ da $n = 8$; $n - 7 = -1$, $n = 6$; $n - 11 = 1$, $n = 12$; $n - 11 = -1$, $n = 10$. Los valores son $-3$, $5$, $5$ y $-3$; «como $3$ también es primo, $p$ puede ser $3$ o $5$».}
+\DondeError{La hipótesis $p > 0$ descarta $n = 8$ y $n = 10$, donde $p = -3$; el valor absoluto $\lvert -3 \rvert = 3$ no es el valor de $p$. Quedan $n = 6$ y $n = 12$, con $p = 5$. Dos respuestas distintas para una sola casilla indican un error.}
+\Comprobacion{Sustituir cada $n$ en el trinomio y exigir $p > 0$: $8^2 - 18 \cdot 8 + 77 = -3$ viola la hipótesis, mientras que $6$ y $12$ dan $5$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Un trinomio con discriminante cuadrado perfecto se factoriza en $\mathbb{Z}$; si su valor es un primo $p > 0$, uno de los factores vale $\pm 1$, porque los divisores de $p$ son $\pm 1$ y $\pm p$. Hay que probar los dos signos y descartar los casos con $p \le 0$.
+\Regla Si $p = (n - r)(n - s)$ con $r < s$ enteros y $d = s - r > 0$, el único primo positivo posible es $p = 1 + d$ (cuando $1 + d$ es primo), alcanzado en $n = r - 1$ y $n = s + 1$; si $n$ debe ser natural, solo cuentan los de esos dos valores que lo sean, y si ninguno lo es, no hay primo.
+\end{LoQueTeLlevas}

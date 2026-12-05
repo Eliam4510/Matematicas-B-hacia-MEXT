@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "1"
+ ],
+ "notas": "Se parte en [0,1] (x-x^2, 1/6) y [1,2] (x^2-x, 5/6); suma 1."
+}

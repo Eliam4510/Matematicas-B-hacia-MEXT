@@ -1,0 +1,75 @@
+\begin{SolucionPractica}{gemela}
+\Pista{Cada arista permite avanzar como máximo una columna.}
+\Pista{Contar solo llegadas desde la columna anterior.}
+\Respuesta{\Valor{1}{14}}
+\begin{Cuenta}
+\F{$n_{\mathrm A}=n_{\mathrm B}=1$}{una arista desde L a cada vértice}
+\F{$n_{\mathrm C}=n_{\mathrm D}=1+1=2$}{desde A y desde B}
+\F{$n_{\mathrm E}=2$ y $n_{\mathrm F}=2+2=4$}{E recibe desde C; F, desde C y D}
+\F{$n_{\mathrm G}=4$ y $n_{\mathrm H}=2+4=6$}{G recibe desde F; H, desde E y F}
+\F{$n_{\mathrm I}=4+6=10$ y $n_{\mathrm J}=4$}{I recibe desde G y H; J, desde G}
+\F{$n_{\mathrm R}=10+4=14$}{se suman las llegadas por I y por J}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Medir en columnas el avance neto de los siete pasos.}
+\Pista{Para cada arista nueva y cada sentido, contar llegadas a su partida y continuaciones desde su destino.}
+\Respuesta{23 recorridos.}
+En la red rotulada, sea $n_V$ el número de llegadas a V desde L por avances y $s_V$ el de salidas de V hacia R por avances. Cada arista original cambia la columna en $+1$ o $-1$. Las dos nuevas conservan la columna.
+\begin{Cuenta}
+\F{En siete pasos, un retroceso dejaría a lo sumo $6-1=5$ columnas de avance}{entre L y R hacen falta seis}
+\F{Seis avances y un solo paso por una arista nueva}{es la única forma de sumar seis sin retrocesos}
+\F{$n_{\mathrm C}=n_{\mathrm D}=2$ y $n_{\mathrm F}=2$, $n_{\mathrm G}=3$}{llegadas en la red original}
+\F{$s_{\mathrm C}=s_{\mathrm G}=2$}{desde C se pasa por G e I, y desde I se elige K o M}
+\F{$s_{\mathrm D}=s_{\mathrm F}=3$}{desde D se pasa por F; desde F hay una salida por H y dos por J}
+\F{Por CD, $2\cdot3=6$; por DC, $2\cdot2=4$}{para cada sentido se multiplican las llegadas y las salidas}
+\F{Por FG, $2\cdot2=4$; por GF, $3\cdot3=9$}{se cuentan ambos sentidos de la segunda arista}
+\F{$6+4+4+9=23$}{cada recorrido pertenece a un solo caso}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Cada recorrido es un orden de pasos a la derecha y hacia arriba.}
+\Pista{Restar los recorridos que pasan por la casilla prohibida, separándolos allí en dos tramos.}
+\Respuesta{\Valor{1}{17}}
+\begin{Cuenta}
+\F{\M{\binom73=35}}{elegir los tres pasos hacia arriba entre los siete}
+\F{\M{\binom31=3}}{hasta $(2,1)$ se elige un paso hacia arriba entre tres}
+\F{\M{\binom42=6}}{desde $(2,1)$ faltan dos pasos hacia arriba y dos a la derecha}
+\F{$3\cdot6=18$ recorridos prohibidos}{cada tramo de llegada se puede unir a cada tramo de salida}
+\F{$35-18=17$ recorridos permitidos}{se resta el grupo que visita el punto prohibido}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Dos vértices opuestos difieren en las tres coordenadas. Cada arista cambia solo una de ellas.}
+\Pista{La longitud en centímetros y el número máximo de aristas limitan los posibles recuentos por dirección. Examinar cómo se reparten los pasos alrededor del único desplazamiento en una de las direcciones.}
+\Respuesta{$(3,1,3,2,3)$, $(3,2,3,1,3)$, $(1,2,1,3,2,1,2)$ y $(2,1,2,3,1,2,1)$.}
+\begin{Cuenta}
+\F{Se recorren $2a+1$, $2b+1$ y $2c+1$ aristas de longitudes $1$, $2$ y $3$, respectivamente}{cada coordenada cambia un número impar de veces; $a,b,c$ son enteros no negativos}
+\F{$a+b+c\leq 2$}{hay ocho vértices y sin repeticiones se usan como máximo siete aristas}
+\F{$a+2b+3c=3$}{la longitud mínima es $1+2+3=6$ y cada par adicional aporta el doble de su arista}
+\F{$(a,b,c)=(0,0,1)$ o $(1,1,0)$}{si $c=1$ no queda longitud adicional; si $c=0$, $b=0$ exigiría $a=3$}
+\F{Con cinco aristas, las tres de longitud $3$ se alternan con las otras dos. Hay dos órdenes}{dos pasos consecutivos en la misma dirección volverían al vértice anterior}
+\F{Con siete aristas, el paso de longitud $3$ separa dos tramos de tres pasos}{cada tramo visita los cuatro vértices de una de las caras opuestas}
+\F{En cada cara se alternan los pasos de longitudes $1$ y $2$. Una cara requiere dos pasos de longitud $1$ y la otra dos de longitud $2$}{deben usarse tres de cada longitud en total}
+\F{Se elige qué longitud se usa dos veces en la primera cara.}{la longitud restante debe aparecer dos veces en la segunda cara}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Al eliminar un vértice se pierden exactamente las rutas que pasan por él.}
+\Pista{Contar las llegadas desde L y las salidas hacia R por separado. El producto da las rutas que se pierden.}
+\Respuesta{C y J.}
+En seis pasos hay que avanzar en cada arista, pues cada una cambia una columna y entre L y R hay seis columnas de diferencia. Si hay $n_V$ llegadas a V y $s_V$ salidas de V, cualquier pareja se concatena en una ruta y ninguna ruta pasa dos veces por V.
+\begin{Cuenta}
+\F{$12-8=4$ rutas deben perderse}{se restan las que quedan del total de la red original}
+\F{$n_Vs_V=4$}{criterio para el vértice buscado}
+\F{Vértices A, B: $1\cdot5=5$ y $1\cdot7=7$}{primera columna intermedia}
+\F{Vértices C, D, E: $2\cdot2=4$, $2\cdot3=6$ y $1\cdot2=2$}{segunda columna intermedia}
+\F{Vértices F, G: $2\cdot3=6$ y $3\cdot2=6$}{tercera columna intermedia}
+\F{Vértices H, I, J: $2\cdot1=2$, $3\cdot2=6$ y $2\cdot2=4$}{cuarta columna intermedia}
+\F{Vértices K, M: $7\cdot1=7$ y $5\cdot1=5$}{quinta columna intermedia}
+\end{Cuenta}
+\end{SolucionPractica}

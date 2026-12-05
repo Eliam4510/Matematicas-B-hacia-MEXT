@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "24",
+  "1860"
+ ],
+ "notas": "600=2^3*3*5^2; tau=4*2*3=24; sigma=15*4*31=1860."
+}

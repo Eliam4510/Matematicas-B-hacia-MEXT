@@ -1,0 +1,122 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2014 · Sección 1 · Pregunta 4 (B2014-1-4)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Fijar el dominio original antes de agrupar: $x > 0$ y $x - 8 > 0$.}
+\Pista{Simplificar $3\log_{27} 9$ escribiendo $27 = 3^3$ y $9 = 3^2$.}
+\Pista{Como $\log_3$ es creciente ($3 > 1$), resolver $x(x - 8) < 9$ e intersecar con el dominio.}
+\Respuesta{\Valor{1}{8}\Valor{2}{9}}
+\begin{Cuenta}
+\F{Dominio original: $x > 0$ y $x - 8 > 0$, es decir, $x > 8$}{ambos argumentos positivos}
+\F{Lado derecho: \M{3\log_{27} 9 = 3\log_{3^3} 3^2 = 3 \cdot \dfrac{2}{3} = 2 = \log_3 9}}{$27 = 3^3$, $9 = 3^2$}
+\F{En $x > 8$: \M{\log_3\bigl(x(x - 8)\bigr) < \log_3 9 \iff x(x - 8) < 9}}{$\log_3$ creciente ($3 > 1$)}
+\F{\M{\iff x^2 - 8x - 9 < 0 \iff (x - 9)(x + 1) < 0}}{factorización}
+\F{\M{\iff -1 < x < 9}}{la parábola abre hacia arriba}
+\F{Intersección con $x > 8$: \M{8 < x < 9}}{descarta $(-1, 8]$}
+\F{Comprobación con $x = \frac{17}{2} \in (8, 9)$: $\frac{17}{2} \cdot \frac{1}{2} = \frac{17}{4} < 9$}{se cumple}
+\end{Cuenta}
+\SiSeObtuvo{$-1 < x < 9$}{se olvidó intersecar con el dominio original $x > 8$; en $x = 0$ ninguno de los dos logaritmos existe.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Imponer el dominio original: $x - 1 > 0$ y $x - 5 > 0$.}
+\Pista{Calcular $-2\log_4 32$ en base $2$ y expresarlo como $\log_{1/2}$ de una potencia de $2$.}
+\Pista{Como $0 < \frac{1}{2} < 1$, $\log_{1/2}$ es estrictamente decreciente e invierte $\ge$ en $\le$.}
+\Respuesta{$5 < x \le 9$.}
+\begin{Cuenta}
+\F{Dominio original: $x - 1 > 0$ y $x - 5 > 0$, es decir, $x > 5$}{ambos argumentos positivos}
+\F{Lado derecho: \M{-2\log_4 32 = -2\log_{2^2} 2^5 = -2 \cdot \dfrac{5}{2} = -5 = \log_{1/2} 32}}{$(1/2)^{-5} = 2^5 = 32$}
+\F{En $x > 5$: \M{\log_{1/2}\bigl((x - 1)(x - 5)\bigr) \ge \log_{1/2} 32}}{suma de logaritmos}
+\F{\M{\iff (x - 1)(x - 5) \le 32}}{$\log_{1/2}$ decreciente ($0 < 1/2 < 1$): invierte $\ge$}
+\F{\M{\iff x^2 - 6x + 5 \le 32 \iff x^2 - 6x - 27 \le 0}}{desarrollo}
+\F{\M{\iff (x - 9)(x + 3) \le 0 \iff -3 \le x \le 9}}{factorización}
+\F{Intersección con $x > 5$: \M{5 < x \le 9}}{$5$ abierto por el dominio; $9$ cerrado por $\le$}
+\F{Comprobación en $x = 9$: $\log_{1/2} 8 + \log_{1/2} 4 = -3 - 2 = -5$}{alcanza la igualdad}
+\end{Cuenta}
+\SiSeObtuvo{$x \ge 9$}{no se invirtió el sentido de la desigualdad al quitar $\log_{1/2}$. Para $x = 13 > 9$, $(13 - 1)(13 - 5) = 96 > 32$, luego $\log_{1/2} 96 < -5$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{La raíz en el denominador exige que el radicando sea estrictamente positivo: $\log_3(x + 3) + \log_3(x - 3) < 3$.}
+\Pista{Fijar el dominio de ambos logaritmos antes de agrupar en un producto.}
+\Pista{Como $\log_3$ es creciente ($3 > 1$) y $3 = \log_3 27$, resolver $(x + 3)(x - 3) < 27$ e intersecar con el dominio.}
+\Respuesta{$3 < x < 6$.}
+\begin{Cuenta}
+\F{Dominio de los logaritmos: $x + 3 > 0$ y $x - 3 > 0$, es decir, $x > 3$}{ambos argumentos positivos}
+\F{Radicando en el denominador: \M{3 - \log_3(x + 3) - \log_3(x - 3) > 0}}{estricto ($> 0$) para no dividir entre $0$}
+\F{\M{\iff \log_3\bigl((x + 3)(x - 3)\bigr) < 3 = \log_3 27}}{en $x > 3$; $3^3 = 27$}
+\F{\M{\iff x^2 - 9 < 27 \iff x^2 < 36 \iff -6 < x < 6}}{$\log_3$ creciente ($3 > 1$)}
+\F{Intersección con $x > 3$: \M{3 < x < 6}}{$-6 < x < 6$ y $x > 3$}
+\F{Comprobación con $x = 4 \in (3, 6)$: $\log_3 7 + \log_3 1 = \log_3 7 < \log_3 27 = 3$}{radicando positivo}
+\end{Cuenta}
+\SiSeObtuvo{$-6 < x < 6$ (o $(-6, -3) \cup (3, 6)$)}{se agrupó en $\log_3(x^2 - 9)$ sin imponer primero $x > 3$; para $x = -4$, $(x + 3)(x - 3) = 7 > 0$, pero $\log_3(-1)$ y $\log_3(-7)$ no existen.}
+\end{SolucionPractica}
+\begin{SolucionPractica}{combinada}
+\Pista{Cada logaritmo exige su argumento positivo: $x > 0$ y $12 - x > 0$. Después, agrupar en un solo logaritmo (\VerHerramienta{LOG.PROP}).}
+\Pista{Como $\log_3$ es creciente, $f$ es máxima donde lo es el producto $x(12 - x)$: el vértice de una parábola (\VerHerramienta{CUA.VERT}).}
+\Pista{En (3), escribir $3 = \log_3 27$ y resolver $x(12 - x) \ge 27$ como desigualdad cuadrática.}
+\Respuesta{(1) $0 < x < 12$. (2) Máximo $\log_3 36 = 2 + 2\log_3 2$, en $x = 6$. (3) $3 \le x \le 9$.}
+\begin{Cuenta}
+\F{(1) Dominio: $x > 0$ y $12 - x > 0$, es decir, $0 < x < 12$}{ambos argumentos positivos}
+\F{(2) En $0 < x < 12$: \M{f(x) = \log_3\bigl(x(12 - x)\bigr)}}{suma de logaritmos}
+\F{\M{x(12 - x) = -(x - 6)^2 + 36}}{completar el cuadrado}
+\F{El vértice $(6, 36)$ es el máximo de la parábola, y $6$ está en el dominio: $x(12 - x) \le 36$}{coeficiente principal negativo}
+\F{$\log_3$ es estrictamente creciente ($3 > 1$): $f(x) \le \log_3 36$, con igualdad solo en $x = 6$}{monotonía de $\log_3$}
+\F{Valor máximo: \M{f(6) = \log_3 36 = 2\log_3 6 = 2 + 2\log_3 2}}{$\log_3 6 = 1 + \log_3 2$}
+\F{(3) \M{f(x) \ge 3 = \log_3 27 \iff x(12 - x) \ge 27}}{$\log_3$ creciente; $3^3 = 27$}
+\F{\M{\iff x^2 - 12x + 27 \le 0 \iff (x - 3)(x - 9) \le 0}}{multiplicar por $-1$ invierte la desigualdad; suma $12$ y producto $27$}
+\F{\M{\iff 3 \le x \le 9}}{la parábola abre hacia arriba; $[3, 9]$ está dentro de $(0, 12)$}
+\F{Comprobación: $f(3) = \log_3 3 + \log_3 9 = 1 + 2 = 3$, $f(9) = \log_3 9 + \log_3 3 = 3$ y $f(6) = \log_3 36 > 3$}{extremos y vértice}
+\end{Cuenta}
+\SiSeObtuvo{(3) $x \le 3$ o $x \ge 9$}{se tomó el signo contrario de la parábola, $x^2 - 12x + 27 \ge 0$. Con $x = 6$, $f(6) = \log_3 36 > 3$ cumple la desigualdad y queda fuera de esas dos semirrectas.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Fijar el dominio $x > 2$. Con $16 = 2^4$, el lado derecho $4\log_{16} b$ es un logaritmo en base $2$.}
+\Pista{Agrupar el lado izquierdo y resolver $x(x - 2) < b$ completando el cuadrado: el extremo derecho depende de $b$.}
+\Pista{Para (1), igualar ese extremo a $8$. Para (2), comprobar cuándo supera a $2$, que es el extremo que pone el dominio.}
+\Respuesta{(1) $b = 48$. (2) El conjunto solución es $2 < x < 1 + \sqrt{b + 1}$, y no es vacío para ningún $b > 0$.}
+\begin{Cuenta}
+\F{(1) Dominio: $x > 0$ y $x - 2 > 0$, es decir, $x > 2$}{ambos argumentos positivos}
+\F{Lado derecho: \M{4\log_{16} b = 4\log_{2^4} b = \dfrac{4}{4}\log_2 b = \log_2 b}}{$\log_{2^4} u = \frac{1}{4}\log_2 u$}
+\F{En $x > 2$: \M{\log_2\bigl(x(x - 2)\bigr) < \log_2 b \iff x(x - 2) < b}}{suma de logaritmos; $\log_2$ creciente ($2 > 1$)}
+\F{\M{x(x - 2) < b \iff (x - 1)^2 < b + 1}}{completar el cuadrado}
+\F{\M{\iff 1 - \sqrt{b + 1} < x < 1 + \sqrt{b + 1}}}{$|x - 1| < \sqrt{b + 1}$}
+\F{Con $b > 0$: $\sqrt{b + 1} > 1$, de modo que $1 - \sqrt{b + 1} < 0 < 2$ y el dominio deja \M{2 < x < 1 + \sqrt{b + 1}}}{el extremo izquierdo lo pone el dominio}
+\F{Extremo derecho igual a $8$: \M{1 + \sqrt{b + 1} = 8 \iff \sqrt{b + 1} = 7 \iff b = 48}}{elevar al cuadrado}
+\F{Comprobación con $b = 48$: \M{x(x - 2) < 48 \iff (x - 8)(x + 6) < 0}}{factorización de $x^2 - 2x - 48$}
+\F{\M{\iff -6 < x < 8}, y con $x > 2$ queda $2 < x < 8$}{$8 \cdot 6 = 48$}
+\F{(2) \M{1 + \sqrt{b + 1} > 2 \iff \sqrt{b + 1} > 1 \iff b > 0}}{el conjunto $2 < x < 1 + \sqrt{b + 1}$ es no vacío si y solo si su extremo derecho supera a $2$}
+\end{Cuenta}
+El valor $b = 48$ es único, porque $b \mapsto 1 + \sqrt{b + 1}$ es estrictamente creciente. Y como el extremo derecho supera a $2$ para todo $b > 0$, no existe ningún $b$ que deje vacío el conjunto solución: la frontera $x = 2$ del dominio siempre queda a la izquierda de la raíz positiva de $x(x - 2) = b$.
+\SiSeObtuvo{(1) $b = 8$}{se tomó el extremo derecho como valor de $b$, en lugar de resolver $x(x - 2) = b$ en $x = 8$. Con $b = 8$ el extremo derecho es $1 + \sqrt{9} = 4$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{Fijar el dominio $x > 2$ y agrupar: la inecuación equivale a $x(x - 2) < N$. La cuadrática es $(x - 1)^2 - (N + 1)$.}
+\Pista{Comparar los casos $N = 3, 15, 24$ con $N = 10$: en los primeros, $N + 1$ es un cuadrado perfecto y la cuadrática se factoriza con enteros; en el último, no.}
+\Pista{Para (3), partir del conjunto solución de la práctica inversa, (2), con $b = N$. La raíz cuadrada de un entero positivo es entera o irracional. Contar los enteros $m$ con $N = m^2 - 1$ entre $1$ y $100$.}
+\Respuesta{(1) $N = 3$: $2 < x < 3$; $N = 15$: $2 < x < 5$; $N = 24$: $2 < x < 6$. (2) $N = 10$: $2 < x < 1 + \sqrt{11}$. (3) El extremo $1 + \sqrt{N + 1}$ es entero si y solo si $N + 1$ es un cuadrado perfecto: son $9$ valores de $N$.}
+\begin{Cuenta}
+\F{Dominio: $x > 0$ y $x - 2 > 0$, es decir, $x > 2$}{ambos argumentos positivos}
+\F{\M{\log_2 x + \log_2(x - 2) < \log_2 N \iff x(x - 2) < N}}{suma de logaritmos; $\log_2$ creciente}
+\F{\M{x(x - 2) < N \iff x^2 - 2x - N < 0}}{pasar $N$ al primer miembro}
+\F{(1) $N = 3$: \M{x^2 - 2x - 3 = (x - 3)(x + 1) < 0 \iff -1 < x < 3}}{$N + 1 = 4 = 2^2$: raíces $1 \pm 2$}
+\F{Con $x > 2$: $2 < x < 3$}{el dominio recorta el tramo $(-1, 2]$}
+\F{$N = 15$: \M{x^2 - 2x - 15 = (x - 5)(x + 3) < 0 \iff -3 < x < 5}; con $x > 2$: $2 < x < 5$}{$N + 1 = 16 = 4^2$: raíces $1 \pm 4$}
+\F{$N = 24$: \M{x^2 - 2x - 24 = (x - 6)(x + 4) < 0 \iff -4 < x < 6}; con $x > 2$: $2 < x < 6$}{$N + 1 = 25 = 5^2$: raíces $1 \pm 5$}
+\F{(2) $N = 10$: \M{x^2 - 2x - 10 < 0}}{$N + 1 = 11$ no es un cuadrado perfecto}
+\F{No hay dos enteros de suma $2$ y producto $-10$: las raíces son $1 \pm \sqrt{11}$, irracionales}{discriminante reducido $1 + 10 = 11$}
+\F{\M{x^2 - 2x - 10 < 0 \iff (x - 1)^2 < 11}}{completar el cuadrado}
+\F{\M{\iff 1 - \sqrt{11} < x < 1 + \sqrt{11}}}{$|x - 1| < \sqrt{11}$}
+\F{Con $x > 2$: \M{2 < x < 1 + \sqrt{11}}, con $1 + \sqrt{11} \approx 4.32$}{$1 - \sqrt{11} < 0$}
+\F{(3) Con $b = N$, el inciso (2) de la práctica inversa da la solución \M{2 < x < 1 + \sqrt{N + 1}}}{$\log_2 N = 4\log_{16} N$; allí se completó el cuadrado, $(x - 1)^2 < N + 1$, y el dominio fijó el extremo izquierdo}
+\F{$1 + \sqrt{N + 1}$ es entero si y solo si $\sqrt{N + 1}$ es entero, es decir, si y solo si $N + 1$ es un cuadrado perfecto}{la raíz cuadrada de un entero positivo es entera o irracional}
+\F{$N + 1 = m^2$ con $m \ge 2$, porque $N \ge 1$; entonces $N = m^2 - 1$}{$m = 1$ daría $N = 0$}
+\F{Para $N \le 100$: $m^2 \le 101$, es decir, $m = 2, 3, \dots, 10$}{$10^2 \le 101 < 11^2$}
+\F{Son $9$ valores: $N = 3, 8, 15, 24, 35, 48, 63, 80, 99$}{$m^2 - 1$ para $m = 2, \dots, 10$; $N = 48$ es el $b$ de la inversa, (1)}
+\F{El extremo derecho es $1 + m$ y la cuadrática se factoriza: $x^2 - 2x - N = (x - 1)^2 - m^2 = (x - 1 - m)(x - 1 + m)$}{diferencia de cuadrados}
+\end{Cuenta}
+La propiedad es que $N + 1$ sea un cuadrado perfecto: entonces la cuadrática se factoriza por inspección y el extremo derecho sale entero, como en el problema ($N = 8$, $m = 3$, extremo $4$). Sin ella, el planteamiento es el mismo, pero hay que completar el cuadrado y el extremo queda con un radical.
+\SiSeObtuvo{(3) $10$ valores}{se incluyó $m = 1$, que da $N = 0$. Pero $N$ debe ser positivo, porque $\log_2 0$ no existe.}
+\end{SolucionPractica}

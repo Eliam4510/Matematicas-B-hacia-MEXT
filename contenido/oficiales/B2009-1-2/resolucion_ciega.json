@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "280"
+ ],
+ "notas": "Termino general C(7,k)2^(7-k)x^(28-7k); constante en k=4: 35*8."
+}

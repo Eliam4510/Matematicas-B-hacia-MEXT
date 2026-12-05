@@ -1,0 +1,86 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2025 · Sección 1 · Pregunta 3 (B2025-1-3)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Llevar $8y = x^2$ a la forma $x^2 = 4py$ y leer $p$.}
+\Pista{El foco de la parábola sin trasladar es $(0, p)$; después, trasladarlo con el vector dado.}
+\Respuesta{\Valor{1}{$(3, -2)$}}
+% verif: p = 2
+\begin{Cuenta}
+\F{$8y = x^2 \iff x^2 = 4 \cdot 2 \cdot y$, de donde $p = 2$}{forma canónica $x^2 = 4py$}
+\F{Foco sin trasladar: $(0, p) = (0, 2)$}{vértice $(0, 0)$, eje $y$}
+\F{\M{(0 + 3,\ 2 + (-4)) = (3, -2)}}{traslación $(h, k) = (3, -4)$}
+\F{Comprobación: $(x - 3)^2 = 8(y + 4)$ tiene vértice $(3, -4)$ y $p = 2$}{imagen de $x^2 = 8y$}
+\F{Foco $(3, -4 + 2) = (3, -2)$}{foco $(h, k + p)$: coincide}
+\end{Cuenta}
+\SiSeObtuvo{$(3, 4)$}{se tomó el coeficiente $8$ como $p$ en lugar de $4p$, de modo que el foco sin trasladar salió $(0, 8)$. La comprobación lo delata: $(4, 2)$ está en la parábola ($8 \cdot 2 = 4^2$) y dista $\sqrt{4^2 + (2 - 8)^2} = \sqrt{52}$ de $(0, 8)$, pero $2 - (-8) = 10$ de la directriz $y = -8$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{El vértice está en el eje, a igual distancia del foco que de la directriz.}
+\Pista{El foco está bajo la directriz: la parábola abre hacia abajo y $p$ es negativo.}
+\Pista{Escribir $(x - h)^2 = 4p\,(y - k)$ con el vértice $(h, k)$ y despejar $y$.}
+\Respuesta{Vértice $(2, 3)$; $y = -\frac{1}{8}x^2 + \frac{1}{2}x + \frac{5}{2}$.}
+% verif: h = 2; k = 3; p = -2
+\begin{Cuenta}
+\F{El eje es la vertical por el foco: $x = 2$}{el eje contiene al foco y es perpendicular a la directriz}
+\F{\M{k = \dfrac{1 + 5}{2} = 3,\quad h = 2}: vértice $(2, 3)$}{el vértice equidista del foco y de la directriz}
+\F{\M{p = 1 - 3 = -2}}{foco $(h, k + p)$; $p < 0$: abre hacia abajo}
+\F{Directriz: $y = k - p = 3 + 2 = 5$}{coincide con el dato}
+\F{$(x - 2)^2 = 4 \cdot (-2)\,(y - 3) = -8\,(y - 3)$}{forma $(x - h)^2 = 4p\,(y - k)$}
+% verif dato: y = -x**2/8 + x/2 + Rational(5, 2)
+\F{\Ini{y}{= 3 - \dfrac{(x - 2)^2}{8}}}{despejar $y$}
+\F{\Sig{= -\dfrac{1}{8}x^2 + \dfrac{1}{2}x + \dfrac{5}{2}}}{$\dfrac{(x - 2)^2}{8} = \dfrac{x^2}{8} - \dfrac{x}{2} + \dfrac{1}{2}$}
+\F{Comprobación: $(6, 1)$ cumple $3 - \dfrac{(6 - 2)^2}{8} = 1$; su distancia al foco es $\sqrt{(6 - 2)^2 + (1 - 1)^2} = 4$ y a la directriz, $5 - 1 = 4$}{un punto de la parábola equidista del foco y de la directriz}
+\end{Cuenta}
+\SiSeObtuvo{$y = \frac{1}{8}(x - 2)^2 + 3$}{se tomó $p = +2$ y la parábola abre hacia arriba, con foco $(2, 5)$ y directriz $y = 1$, justo al revés de los datos. Con el foco bajo la directriz, $p < 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Agrupar los términos en $x$ y en $y$ y completar cuadrados hasta obtener $\frac{(x - h)^2}{a^2} + \frac{(y - k)^2}{b^2} = 1$.}
+\Pista{Los focos están sobre el eje mayor, a distancia $c = \sqrt{a^2 - b^2}$ del centro.}
+\Pista{Para el apartado (2), la suma de las distancias de $\mathrm{P}$ a los dos focos es constante.}
+\Respuesta{(1) Focos $(-3, -2)$ y $(5, -2)$. (2) $7$.}
+% verif: a = 5; b = 3; c = 4
+\begin{Cuenta}
+\F{\Ini[(1)]{9x^2 - 18x + 25y^2 + 100y}{= 116}}{pasar el término independiente}
+\F{$x^2 - 2x = (x - 1)^2 - 1$ y $y^2 + 4y = (y + 2)^2 - 4$}{completar cuadrados}
+\F{\M{9(x - 1)^2 + 25(y + 2)^2 = 116 + 9 + 100 = 225}}{se suman $9 \cdot 1$ y $25 \cdot 4$ a ambos miembros}
+\F{\M{\dfrac{(x - 1)^2}{25} + \dfrac{(y + 2)^2}{9} = 1}}{dividir entre $225$}
+\F{Centro $(1, -2)$; $a^2 = 25 > b^2 = 9$, de modo que el eje mayor es horizontal, con $a = 5$ y $b = 3$}{el semieje mayor es el del denominador mayor}
+\F{\M{c = \sqrt{a^2 - b^2} = \sqrt{25 - 9} = 4}}{distancia del centro a cada foco}
+\F{Focos: $(1 - 4, -2) = (-3, -2)$ y $(1 + 4, -2) = (5, -2)$}{sobre el eje mayor, a ambos lados del centro}
+\F{\Ini[(2)]{\mathrm{PF}_1 + \mathrm{PF}_2}{= 2a = 10}}{suma constante de distancias a los focos}
+\F{\Sig{\mathrm{PF}_2 = 10 - 3 = 7}}{si $\mathrm{PF}_1 = 3$}
+\F{Comprobación: $a - c = 1 \le 3 \le a + c = 9$}{la distancia de un punto de la elipse a un foco está entre $a - c$ y $a + c$}
+\end{Cuenta}
+\SiSeObtuvo{focos $(1 \pm \sqrt{34}, -2)$}{se usó $c^2 = a^2 + b^2$, que es la relación de la hipérbola. En la elipse $c < a$, y $\sqrt{34} \approx 5.8$ supera a $a = 5$: el foco quedaría fuera de la elipse.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Multiplicar la ecuación por $10$ y reunir los términos que dependen de $x$.}
+\Pista{Completar el cuadrado y comparar el resultado con $(x - h)^2 = 4p(y - k)$.}
+\Respuesta{$(x + 3)^2 = 10(y + 4)$; foco $\left(-3, -\frac{3}{2}\right)$ y directriz $y = -\frac{13}{2}$.}
+\begin{Cuenta}
+\F{\M{10y + 31 = x^2 + 6x}}{multiplicar por $10$ y transponer}
+\F{\M{x^2 + 6x + 9 = (x + 3)^2}, de modo que
+   \M{(x + 3)^2 = 10(y + 4)}}{completar el cuadrado como en \VerHerramienta{CUA.VERT}}
+\F{El vértice es $\mathrm{V}(-3, -4)$ y
+   \M{4p = 10 \iff p = \dfrac{5}{2}}}{comparar con la forma canónica de eje vertical}
+\F{Foco $\left(-3, -4 + \dfrac{5}{2}\right) = \left(-3, -\dfrac{3}{2}\right)$ y directriz
+   \M{y = -4 - \dfrac{5}{2} = -\dfrac{13}{2}}}{el foco y la directriz están a distancia $|p|$ del vértice, en lados opuestos}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{El vértice de la parábola original es el origen. Trasladar ese punto permite hallar el nuevo vértice antes de buscar $p$.}
+\Pista{En la imagen, la ordenada del foco es la del vértice más $p$. Usar el signo de esa diferencia al escribir la ecuación.}
+\Respuesta{$p = -\frac{5}{2}$ y $(x + 3)^2 = -10(y - 5)$.}
+\begin{Cuenta}
+\F{El origen se traslada al vértice $\mathrm{V}(-3, 5)$. El foco de la imagen es $\mathrm{F}(-3, 5 + p)$}{el foco de la parábola original es $(0, p)$}
+\F{\M{5 + p = \dfrac{5}{2} \iff p = -\dfrac{5}{2}}}{la ecuación lineal fija un único parámetro admisible}
+\F{\M{(x + 3)^2 = -10(y - 5)}}{forma canónica con el vértice de la imagen y $4p = -10$}
+\F{La parábola abre hacia abajo y su foco es $\left(-3, 5 - \dfrac{5}{2}\right) = \left(-3, \dfrac{5}{2}\right)$}{comprobación con el signo de $p$ y el dato del enunciado}
+\end{Cuenta}
+\end{SolucionPractica}

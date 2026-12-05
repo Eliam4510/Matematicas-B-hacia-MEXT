@@ -1,0 +1,25 @@
+% Figura de la Herramienta: P(x) = (x + 1)(x - 1)^2, raíz simple en -1 y doble en c = 1.
+% Ventana x en [-1.6, 2.1], y en [-3.4, 3.6]. Escala: 8 mm por unidad en x,
+% 3.2 mm en y (cabe en las 4 columnas exteriores, 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont,
+  declare function={f(\x)=(\x+1)*(\x-1)*(\x-1);}]
+\begin{axis}[
+  x=8mm, y=3.2mm,
+  xmin=-1.6, xmax=2.1, ymin=-3.4, ymax=3.6,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% curva
+\addplot[line width=.7pt, color=tinta, domain=-1.5:2.05, samples=100, smooth] {f(x)};
+% raíz simple (dato, hueca) y raíz doble (resultado, azul)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:-1,0) circle[radius=.6mm];
+\fill[color=azul] (axis cs:1,0) circle[radius=.65mm];
+% rótulo bajo la raíz doble
+\node[anchor=north, inner sep=1.4pt, yshift=-.6mm] at (axis cs:1,0) {$c$};
+\end{axis}
+\end{tikzpicture}%

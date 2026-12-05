@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "\\dfrac{5-\\sqrt{5}}{2}"
+ ],
+ "notas": "Centro en la normal en (2,2) por debajo de la parabola: (2+2u,2-u), radio u*sqrt5=2-u => r=(5-sqrt5)/2; la otra rama sale de D. Verificado numericamente. Confianza alta."
+}

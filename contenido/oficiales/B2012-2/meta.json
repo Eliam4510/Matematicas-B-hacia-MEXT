@@ -1,0 +1,23 @@
+{
+  "id": "B2012-2",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "CAL.TANGEN"
+  ],
+  "problemas_citados": [
+    "B2006-3",
+    "B2010-7",
+    "B2017-2",
+    "B2025-2"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 4,
+  "notas": ""
+}

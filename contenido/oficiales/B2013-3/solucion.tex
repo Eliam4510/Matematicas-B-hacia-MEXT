@@ -1,0 +1,98 @@
+% =====================================================================
+%  Cara B · MEXT 2013 · Sección 3 (B2013-3)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Los comentarios «% verif» declaran los
+%  valores con los que verificar.py comprueba cada renglón.
+% =====================================================================
+% verif dato: f(x) = x**2 - 3*x + 2
+\FiguraLateral[La recta azul, de pendiente $\frac{1}{10}$, corta la gráfica en cuatro puntos; la discontinua, de pendiente $3 - 2\sqrt{2}$, toca el tramo reflejado en $x = \sqrt{2}$: caso límite.]{solucion}
+\begin{Estrategia}
+La ecuación enfrenta la parábola con su tramo central reflejado, $y = |x^2 - 3x + 2|$, y una recta por el origen. Al crecer $m$, la recta gira en torno al origen y pierde los cuatro cortes al tocar el tramo reflejado: esa tangencia es un discriminante nulo. MEXT evalúa contar soluciones con valor absoluto según un parámetro (1), una expresión simétrica de las cuatro soluciones sin hallarlas (2) y el rango de una función creciente de $m$ (3). La clave de (1) es \idea{que, con $m > 0$, toda solución es positiva}: así $|f| = mx$ equivale a $f = \pm mx$ con $x > 0$, y basta contar raíces positivas de dos cuadráticas con el discriminante (\VerHerramienta{CUA.DISC}), leyendo el signo en la suma y el producto. Para (2) sirven las relaciones entre raíces y coeficientes (\VerHerramienta{CUA.VIETA}).
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Cuántas soluciones tiene la ecuación}
+\begin{Cuenta}
+\F{Sea $f(x) = x^2 - 3x + 2$. Toda solución cumple $mx = |f(x)| \ge 0$, y $x = 0$ no lo es, pues $|f(0)| = 2 \ne 0$}{un valor absoluto no es negativo}
+\F{Si $m \le 0$ hay a lo sumo dos soluciones: con $m = 0$, $|f(x)| = 0$ da $x = 1$ y $x = 2$; con $m < 0$, $x < 0$ y allí $f(x) > 0$, de modo que queda una sola cuadrática, $f(x) = mx$}{$f(x) = (x - 1)(x - 2) > 0$ para $x < 0$}
+\F{Hace falta $m > 0$: las soluciones son positivas y $|f(x)| = mx \iff f(x) = \pm mx$. Son las raíces positivas de\newline
+   (I) $x^2 - (3 + m)x + 2 = 0$, de $f(x) = mx$\newline
+   (II) $x^2 - (3 - m)x + 2 = 0$, de $f(x) = -mx$}{$|A| = B \iff A = \pm B$, con $B > 0$}
+\F{(I) y (II) no comparten raíces: una común cumpliría $2mx = 0$, es decir, $x = 0$}{restar (II) de (I)}
+\F{(I): $D_{\,\mathrm{I}} = (3 + m)^2 - 8 > 0$, pues $3 + m > 3$. Suma $3 + m > 0$ y producto $2 > 0$: dos raíces positivas distintas}{signo de las raíces por suma y producto}
+\F{(II): producto $2 > 0$, mismo signo. Positivas y distintas $\iff$ suma $3 - m > 0$ y $D_{\,\mathrm{II}} = (3 - m)^2 - 8 > 0$}{producto $> 0$: mismo signo, el de la suma}
+\F{$3 - m > 0$ y $(3 - m)^2 > 8 \iff 3 - m > 2\sqrt{2} \iff m < 3 - 2\sqrt{2}$}{$3 - m > 0$ permite extraer raíz cuadrada}
+\F{Hay 4 soluciones distintas $\iff$ $0 < m < 3 - 2\sqrt{2}$}{comprobación: $D_{\,\mathrm{II}} = 0.41 > 0$ con $m = \frac{1}{10}$ y $-0.16 < 0$ con $m = \frac{1}{5}$}
+\end{Cuenta}
+\Parte{(2)}{La suma de los inversos de los cuadrados}
+% verif: s(m) = (m**2 + 5)/2
+\begin{Cuenta}
+\F{Sean $\alpha$ y $\beta$ las raíces de (I), y $\gamma$ y $\delta$ las de (II). Para dos raíces de $x^2 - Sx + P = 0$:\newline
+   \M{\dfrac{1}{r_1^2} + \dfrac{1}{r_2^2} = \dfrac{r_1^2 + r_2^2}{(r_1 r_2)^2} = \dfrac{S^2 - 2P}{P^2}}}{$r_1^2 + r_2^2 = (r_1 + r_2)^2 - 2r_1 r_2$ (\VerHerramienta{CUA.VIETA})}
+\F{\Ini[Suma:]{s(m)}{= \dfrac{(3 + m)^2 - 4}{4} + \dfrac{(3 - m)^2 - 4}{4}}}{(I): $S = 3 + m$; (II): $S = 3 - m$; $P = 2$ en ambas}
+\F{\Sig{= \dfrac{18 + 2m^2 - 8}{4} = \dfrac{m^2 + 5}{2}}}{los productos cruzados se cancelan}
+\end{Cuenta}
+\Parte{(3)}{El rango de $s(m)$}
+\begin{Cuenta}
+\F{$s(m) = \frac{m^2 + 5}{2}$ es continua y estrictamente creciente en $m > 0$}{$m \mapsto m^2$ crece en $m > 0$}
+\F{$m$ recorre $\left(0,\ 3 - 2\sqrt{2}\right)$ sin alcanzar los extremos: $s$ toma todos los valores entre $s(0)$ y $s(3 - 2\sqrt{2})$, sin alcanzarlos}{los extremos no cumplen (1)}
+\F{$s(0) = \frac{5}{2}$ y $s(3 - 2\sqrt{2}) = \frac{17 - 12\sqrt{2} + 5}{2} = 11 - 6\sqrt{2}$}{con $(3 - 2\sqrt{2})^2 = 17 - 12\sqrt{2}$}
+\F{$\dfrac{5}{2} < s(m) < 11 - 6\sqrt{2}$}{$11 - 6\sqrt{2} \approx 2.515 > 2.5$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 10 puntos a cada casilla.]{\Valor{1}{$0 < m < 3 - 2\sqrt{2}$}\Valor{2}{$\dfrac{1}{2}(m^2 + 5)$}\Valor{3}{$\dfrac{5}{2} < s(m) < 11 - 6\sqrt{2}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para $|(x - a)(x - b)| = mx$ con $0 < a < b$, las dos ecuaciones son $x^2 - (a + b \pm m)x + ab = 0$, de producto $ab > 0$, y el razonamiento de (1) y (2) da:
+% verif: limpiar
+% verif: s(m) = 2*(a**2 + b**2 + m**2)/(a**2*b**2)
+\begin{Cuenta}
+\F{(I), con $+m$: dos raíces positivas siempre, pues $D = (a + b + m)^2 - 4ab > (a - b)^2 > 0$}{$(a + b)^2 - 4ab = (a - b)^2$}
+\F{(II), con $-m$: dos raíces positivas distintas $\iff$ $a + b - m > 2\sqrt{ab}$, es decir, $m < a + b - 2\sqrt{ab} = (\sqrt{b} - \sqrt{a})^2$. En el límite, (II) tiene la raíz doble $\frac{a + b - m}{2} = \sqrt{ab}$}{con $a = 1$ y $b = 2$: $(\sqrt{2} - 1)^2 = 3 - 2\sqrt{2}$; la recta toca el tramo reflejado en la media geométrica}
+\F{$s(m) = \frac{(a + b + m)^2 + (a + b - m)^2 - 4ab}{(ab)^2} = \frac{2(a^2 + b^2 + m^2)}{(ab)^2}$}{$\frac{S^2 - 2P}{P^2}$ por pareja; con $a = 1$ y $b = 2$: $\frac{m^2 + 5}{2}$}
+\end{Cuenta}
+
+\Apartado{La matemática detrás}Elevar al cuadrado pierde el signo: $|f| = mx$ implica $f^2 = m^2x^2$, pero no al revés. La cuártica $f(x)^2 - m^2x^2 = \bigl(f(x) - mx\bigr)\bigl(f(x) + mx\bigr)$ reúne (I) y (II); para $0 < m < 3 - 2\sqrt{2}$ sus cuatro raíces son justo las soluciones, pero con $m > 3 + 2\sqrt{2}$ las de (II) son negativas y $mx \ge 0$ las excluye. La cuártica da además una comprobación independiente de (2) con las relaciones de Vieta de grado 4: si $x^4 + c_3x^3 + c_2x^2 + c_1x + c_0$ tiene raíces $r_1, \dots, r_4$ y $e_k$ es la suma de sus productos de $k$ en $k$, entonces $e_2 = c_2$, $e_3 = -c_1$ y $e_4 = c_0$.
+% verif: limpiar
+% verif dato: f(x) = x**2 - 3*x + 2
+\begin{Cuenta}
+\F{\Ini{f(x)^2 - m^2x^2}{= x^4 - 6x^3 + (13 - m^2)x^2 - 12x + 4}}{$(x^2 - 3x + 2)^2$ desarrollado, menos $m^2x^2$}
+\F{$e_2 = 13 - m^2$, $e_3 = 12$, $e_4 = 4$}{$e_2 = c_2$, $e_3 = -c_1$, $e_4 = c_0$}
+\F{\M{s(m) = \Bigl(\dfrac{e_3}{e_4}\Bigr)^2 - \dfrac{2e_2}{e_4} = 3^2 - \dfrac{13 - m^2}{2} = \dfrac{m^2 + 5}{2}}}{$\sum \frac{1}{r_i} = \frac{e_3}{e_4}$ y $\sum_{i < j} \frac{1}{r_i r_j} = \frac{e_2}{e_4}$}
+\end{Cuenta}
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 6 min · (1) y (2) con $t = x + \frac{2}{x}$}
+\begin{Cuenta}
+\F{Con $m > 0$ las soluciones son positivas ($m \le 0$ da a lo sumo dos), y al dividir entre $x$:\newline
+   \M{\left|x + \dfrac{2}{x} - 3\right| = m}}{$|f(x)|/x = |f(x)/x|$ si $x > 0$}
+\F{$t = x + 2/x \ge 2\sqrt{2}$, con igualdad solo en $x = \sqrt{2}$; cada $t > 2\sqrt{2}$ da dos $x > 0$ distintas, las raíces de $x^2 - tx + 2 = 0$}{media aritmética y geométrica; $D = t^2 - 8 > 0$}
+\F{$|t - 3| = m \iff t = 3 + m$ o $t = 3 - m$, y $3 + m > 3 > 2\sqrt{2}$}{valores de $t$ distintos dan $x$ distintas}
+\F{Cuatro soluciones $\iff$ $3 - m > 2\sqrt{2}$ $\iff$ $m < 3 - 2\sqrt{2}$. En el límite, $t = 2\sqrt{2}$: tangencia en $x = \sqrt{2}$}{dos valores de $t$, dos $x$ por cada uno}
+\F{Cada pareja aporta $\frac{t^2 - 4}{4}$:\newline
+   \M{s(m) = \dfrac{(3 + m)^2 - 4 + (3 - m)^2 - 4}{4} = \dfrac{m^2 + 5}{2}}}{$\frac{S^2 - 2P}{P^2}$ con $S = t$ y $P = 2$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general para (1)}{≈ 8 min · tramos según el signo de $f$}
+\begin{Cuenta}
+\F{Con $m > 0$ (por (1), $m \le 0$ da a lo sumo dos soluciones), sean $g$ y $h$ los primeros miembros de (I) y (II). En $f \ge 0$ ($x \le 1$ o $x \ge 2$), vale (I): $g(0) = 2 > 0$, $g(1) = -m < 0$ y $g(2) = -2m < 0$, luego hay una raíz en $(0, 1)$ y otra en $(2, \infty)$}{cambio de signo y $g(x) \to +\infty$: las dos raíces caen en $f \ge 0$}
+\F{En $f < 0$ ($1 < x < 2$), vale (II): $h(1) = m > 0$ y $h(2) = 2m > 0$; tiene dos raíces distintas en $(1, 2)$ $\iff$ $D_{\,\mathrm{II}} > 0$ y $1 < \frac{3 - m}{2} < 2$}{$h(1), h(2) > 0$: 1 y 2 quedan fuera de $[r_1, r_2]$, que contiene al eje}
+\F{$D_{\,\mathrm{II}} > 0$ da $m < 3 - 2\sqrt{2}$ o $m > 3 + 2\sqrt{2}$; el eje $1 < \frac{3 - m}{2} < 2$ equivale a $-1 < m < 1$ y descarta $m > 3 + 2\sqrt{2}$, dejando $0 < m < 3 - 2\sqrt{2}$}{$3 + 2\sqrt{2} > 1$; intersección con $m > 0$}
+\end{Cuenta}
+Los incisos (2) y (3) siguen como en la Solución. Las mismas ideas reaparecen en otros oficiales: una expresión simétrica de las raíces, en \VerProblema{B2007-1-5}; un recuento de soluciones que decide el signo de las raíces, en \VerProblema{B2020-1-3}; y una recta que gira en torno a un punto fijo, con la tangencia como caso límite, en \VerProblema{B2019-1-4}.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Las cuatro soluciones salen de (I) y de (II), cada una con dos raíces reales distintas. Para (II), $(3 - m)^2 - 8 > 0$ da $m < 3 - 2\sqrt{2}$ o $m > 3 + 2\sqrt{2}$, y el rango es la unión de ambos.}
+\DondeError{Falta el signo de las raíces. Con $m = 6$, (II) es $x^2 + 3x + 2 = 0$, de raíces $-1$ y $-2$, y $|f(-1)| = 6$ mientras que $m \cdot (-1) = -6$: no son soluciones. Tampoco vale $m \le 0$: con $m = 0$ solo quedan $x = 1$ y $x = 2$, y con $m = -1$ haría falta $x < 0$ y $x^2 - 2x + 2 = 0$, que no tiene raíces reales.}
+\Comprobacion{Toda solución cumple $mx = |f(x)| \ge 0$ con $x \neq 0$: con $m > 0$ las soluciones son positivas, así que en (II) la suma $3 - m$ debe ser positiva; con $m \le 0$ no hay cuatro.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Con $m > 0$, las soluciones de $|f(x)| = mx$ son las raíces positivas de $f(x) = mx$ y de $f(x) = -mx$: se cuentan con el discriminante y el signo de suma y producto.
+\Regla Si $r_1$ y $r_2$ son raíces de $x^2 - Sx + P = 0$, entonces $\frac{1}{r_1^2} + \frac{1}{r_2^2} = \frac{S^2 - 2P}{P^2}$.
+\Regla El rango de una función monótona en un intervalo abierto se lee en los extremos, sin alcanzarlos.
+\end{LoQueTeLlevas}

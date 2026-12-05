@@ -1,0 +1,59 @@
+% =====================================================================
+%  Cara B · MEXT 2023 · Sección 1 · Pregunta 2 (B2023-1-2)
+% =====================================================================
+% verif dato: R = 3; A = 11*pi/12
+\FiguraLateral[Circunferencia de centro $\mathrm{O}$ y radio $3$; $\triangle\mathrm{BOC}$ (sombreado) tiene ángulo central $\frac{\pi}{6}$ y $\mathrm{A}$ cae en el arco menor.]{solucion}
+\begin{Estrategia}
+Como $\mathrm{O}$ es el circuncentro de $\triangle\mathrm{ABC}$, se tiene $\mathrm{OB} = \mathrm{OC} = \mathrm{AO} = 3$. Para aplicar la fórmula del área $\frac{1}{2}R^2\sin\angle\mathrm{BOC}$ (\VerHerramienta{GEO.TRIANG}) basta determinar el ángulo central interior $\angle\mathrm{BOC}$. MEXT evalúa aquí detectar que $\angle\mathrm{BAC} = \frac{11}{12}\pi > \frac{\pi}{2}$ es obtuso: \idea{$\mathrm{A}$ cae en el arco menor $\widehat{\mathrm{BC}}$}, al otro lado de $\mathrm{BC}$ que $\mathrm{O}$, de modo que el ángulo central interior es $2(\pi - A)$ y no $2A$ (\VerHerramienta{GEO.CIRCUNS}).
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: theta = pi/6; S = Rational(9, 4)
+\begin{Cuenta}
+\F{$\mathrm{O}$ es el circuncentro de $\triangle\mathrm{ABC}$, luego $\mathrm{OB} = \mathrm{OC} = \mathrm{AO} = R = 3$.}{radios de la circunferencia circunscrita}
+\F{Como $A = \dfrac{11}{12}\pi > \dfrac{\pi}{2}$, el vértice $\mathrm{A}$ cae en el arco menor $\widehat{\mathrm{BC}}$, al otro lado de $\mathrm{BC}$ que $\mathrm{O}$.}{\VerHerramienta{GEO.CIRCUNS}}
+\F{\Ini[Ángulo central interior:]{\theta}{= \angle\mathrm{BOC} = 2(\pi - A)}}{caso obtuso de \VerHerramienta{GEO.CIRCUNS}}
+\F{\Sig{= 2\left(\pi - \dfrac{11}{12}\pi\right) = 2 \cdot \dfrac{\pi}{12} = \dfrac{\pi}{6}}}{$0 < \dfrac{\pi}{6} < \pi$}
+\F{\Ini[Área de $\triangle\mathrm{BOC}$:]{S}{= \dfrac{1}{2}R^2\sin\theta}}{fórmula $\frac{1}{2}bc\sin\theta$ (\VerHerramienta{GEO.TRIANG})}
+\F{\Sig{= \dfrac{1}{2} \cdot 3^2 \sin\dfrac{\pi}{6} = \dfrac{9}{2} \cdot \dfrac{1}{2} = \dfrac{9}{4}}}{$\sin\dfrac{\pi}{6} = \dfrac{1}{2}$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 4 puntos y acepta también $2.25$.]{\Valor{1}{$\dfrac{9}{4}$}}
+
+% verif: limpiar
+\begin{Discusion}
+\Apartado{Generalización}Para cualquier triángulo $\triangle\mathrm{ABC}$ de circunradio $R$ y ángulo $A = \angle\mathrm{BAC} \in (0, \pi)$:
+\begin{Cuenta}
+\F{\M{\angle\mathrm{BOC} = \begin{cases} 2A & \text{si } 0 < A < \dfrac{\pi}{2}, \\[4pt] 2(\pi - A) & \text{si } \dfrac{\pi}{2} < A < \pi \end{cases}}}{$\angle\mathrm{BOC} \in (0, \pi)$ en ambos casos}
+\F{\M{S_{\triangle\mathrm{BOC}} = \dfrac{1}{2}R^2\sin\angle\mathrm{BOC} = \dfrac{1}{2}R^2\lvert\sin(2A)\rvert}}{si $A = \frac{\pi}{2}$, $\mathrm{BC}$ es diámetro y $S_{\triangle\mathrm{BOC}} = 0$}
+\end{Cuenta}
+
+\Apartado{La matemática detrás}El teorema del ángulo inscrito afirma que el ángulo central que subtiende el arco $\widehat{\mathrm{BC}}$ \emph{opuesto al vértice $\mathrm{A}$} mide $2A$. Cuando $A > \frac{\pi}{2}$, ese arco es el arco mayor, por lo que $2A > \pi$ es un ángulo central reflejo (cóncavo), mientras que el ángulo interior de $\triangle\mathrm{BOC}$ es su complemento a $2\pi$, es decir, $2\pi - 2A = 2(\pi - A)$. En la fórmula del área, el valor absoluto $\lvert\sin(2A)\rvert$ compensa automáticamente el signo negativo de $\sin(2A)$ cuando $A \in (\frac{\pi}{2}, \pi)$. El mismo hecho reaparece en \VerProblema{B2008-2}, donde un punto del arco menor ve la cuerda bajo el suplemento del inscrito opuesto; el área $\frac{1}{2}R^2\sin\theta$ interviene en \VerProblema{B2006-2} y, con el sector circular, en \VerProblema{B2014-2}.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · ángulo central interior}
+\begin{Cuenta}
+\F{\M{\theta = 2\left(\pi - \dfrac{11}{12}\pi\right) = \dfrac{\pi}{6},\qquad S = \dfrac{1}{2} \cdot 3^2 \sin\dfrac{\pi}{6} = \dfrac{9}{4}}}{sin calcular $\mathrm{BC}$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método alternativo}{≈ 3 min · ley de senos para $\mathrm{BC}$ y altura desde $\mathrm{O}$}
+Por la ley de senos (\VerHerramienta{GEO.TRIANG}), $\mathrm{BC} = 2R\sin A = 6\sin\frac{\pi}{12}$, y la altura desde $\mathrm{O}$ sobre la cuerda $\mathrm{BC}$ en el triángulo isósceles $\triangle\mathrm{BOC}$ vale $h = R\lvert\cos A\rvert = 3\cos\frac{\pi}{12}$ (Pitágoras en $\triangle\mathrm{OMB}$, $\mathrm{M}$ punto medio de $\mathrm{BC}$: $h^2 = R^2 - R^2\sin^2 A = R^2\cos^2 A$ para todo $A$). Así:
+\begin{Cuenta}
+\F{\Ini{S}{= \dfrac{1}{2}\,\mathrm{BC}\cdot h = \dfrac{1}{2}\left(6\sin\dfrac{\pi}{12}\right)\left(3\cos\dfrac{\pi}{12}\right)}}{sustituyendo $\mathrm{BC}$ y $h$}
+\F{\Sig{= \dfrac{9}{2}\sin\dfrac{\pi}{6} = \dfrac{9}{4}}}{identidad $\sin(2x) = 2\sin x\cos x$}
+\end{Cuenta}
+Este camino evita distinguir agudo de obtuso, pero introduce $\frac{\pi}{12}$ y exige el ángulo doble.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Aplicar $\angle\mathrm{BOC} = 2A$ sin comprobar si $A$ es obtuso: $\angle\mathrm{BOC} = 2 \cdot \frac{11}{12}\pi = \frac{11}{6}\pi$, y sustituir en la fórmula del área $S = \frac{1}{2} \cdot 3^2 \sin\frac{11}{6}\pi = \frac{9}{2}\left(-\frac{1}{2}\right) = -\frac{9}{4}$.}
+\DondeError{Ningún triángulo tiene un ángulo interior de $\frac{11}{6}\pi > \pi$ ni un área negativa. El ángulo $2A = \frac{11}{6}\pi$ es el ángulo central reflejo del arco mayor; el ángulo interior de $\triangle\mathrm{BOC}$ es $2\pi - \frac{11}{6}\pi = \frac{\pi}{6}$. Cambiar el signo del resultado salva esta casilla, pero no un problema que pida el ángulo.}
+\Comprobacion{Verificar que el ángulo central pertenece a $(0, \pi)$, que el área es positiva y que $2R\sin\frac{\theta}{2}$ coincide con $\mathrm{BC} = 2R\sin A$: esto último descarta también $\theta = \pi - A = \frac{\pi}{12}$, que da un área positiva pero errónea.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $\mathrm{O}$ es el circuncentro de $\triangle\mathrm{ABC}$, el ángulo central interior $\angle\mathrm{BOC} \in (0, \pi)$ vale $2A$ si $A < \frac{\pi}{2}$ y $2(\pi - A)$ si $A > \frac{\pi}{2}$.
+\Regla Un resultado negativo en $\frac{1}{2}R^2\sin(2A)$ delata haber usado el ángulo reflejo $2A > \pi$; el área de $\triangle\mathrm{BOC}$ es siempre $\frac{1}{2}R^2\lvert\sin(2A)\rvert > 0$ (cuando $A \neq \frac{\pi}{2}$).
+\end{LoQueTeLlevas}

@@ -1,0 +1,58 @@
+% =====================================================================
+%  Cara B · MEXT 2009 · Sección 1 · Pregunta 5 (B2009-1-5)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+Se pide hallar $\tan\theta$ para un ángulo agudo $\theta \in (0, \frac{\pi}{2})$ a partir de una suma de dos fracciones con denominadores conjugados $1 - \sin\theta$ y $1 + \sin\theta$. MEXT evalúa reconocer que su producto $(1 - \sin\theta)(1 + \sin\theta) = 1 - \sin^2\theta$ se reduce a $\cos^2\theta$ por la identidad pitagórica (\VerHerramienta{TRI.PIT}), \idea{enlazar directamente $1/\cos^2\theta$ con $1 + \tan^2\theta$} sin pasar por $\sin\theta$ ni $\cos\theta$, y elegir el signo de $\tan\theta$ con el cuadrante dado. En $(0, \frac{\pi}{2})$ los denominadores son automáticamente positivos, y la casilla pide $\tan\theta$, no $\tan^2\theta$.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{Como $0 < \theta < \dfrac{\pi}{2}$, se tiene $0 < \sin\theta < 1$ y $0 < \cos\theta < 1$, por lo que $\sin\theta \neq \pm 1$ ($1 \pm \sin\theta > 0$) y $\cos\theta \neq 0$}{denominadores bien definidos y distintos de cero}
+\F{Sumamos las dos fracciones con denominador común $(1 - \sin\theta)(1 + \sin\theta)$:\newline
+   \Ini{\dfrac{1}{1 - \sin\theta} + \dfrac{1}{1 + \sin\theta}}{= \dfrac{(1 + \sin\theta) + (1 - \sin\theta)}{(1 - \sin\theta)(1 + \sin\theta)}}}{producto de conjugados: $(1 - s)(1 + s) = 1 - s^2$}
+\F{\Sig{= \dfrac{2}{1 - \sin^2\theta} = \dfrac{2}{\cos^2\theta}}}{identidad pitagórica: $1 - \sin^2\theta = \cos^2\theta$}
+\F{Con $\cos\theta \neq 0$, la ecuación equivale a\newline
+   \M{\dfrac{2}{\cos^2\theta} = 6 \iff \dfrac{1}{\cos^2\theta} = 3}}{dividimos entre $2$}
+\F{Aplicamos $1 + \tan^2\theta = \dfrac{1}{\cos^2\theta}$ (\VerHerramienta{TRI.PIT}):\newline
+   \M{1 + \tan^2\theta = 3 \iff \tan^2\theta = 2}}{en el dominio $\cos\theta \neq 0$}
+\F{Como $0 < \theta < \dfrac{\pi}{2}$ (primer cuadrante), $\tan\theta > 0$, de donde $\tan\theta = \sqrt{2}$}{se descarta $-\sqrt{2}$}
+\F{Comprobación: $\cos^2\theta = \dfrac{1}{1 + (\sqrt{2})^2} = \dfrac{1}{3}$, luego $\sin^2\theta = \dfrac{2}{3}$ y $\dfrac{2}{1 - 2/3} = 6$}{satisface la ecuación original}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\sqrt{2}$}}
+
+\begin{Discusion}
+\Apartado{Generalización y condición de existencia}
+Para la ecuación $\frac{1}{1 - \sin\theta} + \frac{1}{1 + \sin\theta} = k$ con $0 < \theta < \frac{\pi}{2}$, el mismo paso da $\frac{2}{\cos^2\theta} = k$, es decir, $1 + \tan^2\theta = \frac{k}{2}$ y $\tan^2\theta = \frac{k - 2}{2}$. Como en $(0, \frac{\pi}{2})$ la tangente recorre todos los reales positivos ($\tan\theta > 0$), existe solución en $(0, \frac{\pi}{2})$ si y solo si $k > 2$, y en ese caso es única:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\tan\theta = \sqrt{\dfrac{k - 2}{2}}}\qquad ($k > 2$)}{con $k = 6$ resulta $\sqrt{\frac{6 - 2}{2}} = \sqrt{2}$}
+\end{Cuenta}
+Si $k = 2$, la ecuación exige $\cos^2\theta = 1$ ($\theta = n\pi$), sin solución en $(0, \frac{\pi}{2})$; si $k < 2$, no hay solución real porque $\frac{2}{\cos^2\theta} \ge 2$ siempre que $\cos\theta \neq 0$.
+
+\Apartado{La matemática detrás}
+Ambos pasos son maniobras de uso repetido. El producto de conjugados, $(1 - \sin\theta)(1 + \sin\theta) = 1 - \sin^2\theta$, es la diferencia de cuadrados que aparece al elevar al cuadrado una suma de radicales conjugados (\VerProblema{B2008-1-1}). La relación hermana, $(\sin\theta \pm \cos\theta)^2 = 1 \pm 2\sin\theta\cos\theta$, es la clave de \VerProblema{B2014-1-1}, y la idea de que una identidad cuadrática pierde información (el signo, o la rama del ángulo) y de que el cuadrante la recupera reaparece en \VerProblema{B2015-1-2}, donde elevar al cuadrado deja abiertas las ramas de $2\theta$ y los signos de $\sin\theta$ y $\cos\theta$ fijan el cuadrante de $\theta$.
+
+\Apartado{Método directo frente a despejar $\sin^2\theta$ y $\cos^2\theta$}
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · identidad $1 + \tan^2\theta = 1/\cos^2\theta$}
+De $\frac{2}{\cos^2\theta} = 6$ se despeja $\frac{1}{\cos^2\theta} = 3$, que se sustituye directamente en $1 + \tan^2\theta = 3$, de donde $\tan^2\theta = 2$ y $\tan\theta = \sqrt{2}$, sin calcular $\sin\theta$ ni $\cos\theta$.
+\end{MetodoDirecto}
+\TituloMetodo{Método alternativo}{≈ 2 min · despejar $\cos^2\theta$ y $\sin^2\theta$}
+De $\cos^2\theta = \frac{1}{3}$ y $\sin^2\theta = \frac{2}{3}$ resulta $\tan^2\theta = \frac{\sin^2\theta}{\cos^2\theta} = 2$, con una sola raíz al final; las raíces de $\sin\theta$ y de $\cos\theta$ solo hacen falta si el enunciado las pide. El método directo ahorra ese despeje y conviene si se recuerda $1 + \tan^2\theta = \frac{1}{\cos^2\theta}$.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{De $\frac{2}{\cos^2\theta} = 6$ se obtiene $\frac{1}{\cos^2\theta} = 3$. Como $\frac{1}{\cos^2\theta} = \tan^2\theta$, queda $\tan^2\theta = 3$, luego $\tan\theta = \sqrt{3}$.}
+\DondeError{Se omitió el término $1$ en la identidad $1 + \tan^2\theta = \frac{1}{\cos^2\theta}$ (confundiendo $\frac{1}{\cos^2\theta}$ con $\frac{\sin^2\theta}{\cos^2\theta}$). Al restar $1$ resulta $\tan^2\theta = 3 - 1 = 2$, no $3$.}
+\Comprobacion{Con $\tan\theta = \sqrt{3}$ en $(0, \frac{\pi}{2})$ se tiene $\theta = \frac{\pi}{3}$ y $\sin\theta = \frac{\sqrt{3}}{2}$, lo que da $\frac{2}{1 - 3/4} = 8 \neq 6$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla La suma de fracciones con denominadores conjugados $\frac{1}{1 - \sin\theta} + \frac{1}{1 + \sin\theta}$ colapsa en $\frac{2}{\cos^2\theta}$ siempre que $\sin\theta \neq \pm 1$ (y su análoga con $\cos\theta$, en $\frac{2}{\sin^2\theta}$).
+\Regla Cuando una ecuación entrega $\frac{1}{\cos^2\theta}$ y se pide $\tan\theta$, la identidad $1 + \tan^2\theta = \frac{1}{\cos^2\theta}$ evita calcular $\sin\theta$ y $\cos\theta$ por separado.
+\Regla Al extraer una raíz cuadrada de $\tan^2\theta$, $\sin^2\theta$ o $\cos^2\theta$, comprobar siempre el cuadrante de $\theta$ para fijar el signo único.
+\end{LoQueTeLlevas}

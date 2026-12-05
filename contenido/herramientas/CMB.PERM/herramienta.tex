@@ -1,0 +1,33 @@
+\begin{Herramienta}
+\begin{Resultado}
+Para contar operaciones con cifras prescritas, convertir una resta en suma y procesar las columnas desde las unidades. En base diez, si los sumandos aportan las cifras $x_j,y_j$ y entra el acarreo $c_j$, la columna determina la cifra de salida $m_j$ y el acarreo $c_{j+1}$. Dos columnas son equivalentes si en ambas $y_j$ es la misma cifra conocida, entra el mismo acarreo y sale el mismo acarreo: la relación entre $x_j$ y $m_j$ es entonces la misma, y un par $(x_j,m_j)$ válido en una lo es en la otra. Si $k$ pares distintos y disjuntos llenan $k$ columnas equivalentes y ningún orden deja un cero inicial, esos pares se reparten entre las columnas de $k!$ maneras.
+
+Si se ordenan libremente $n$ objetos de $k$ tipos, con $n_1+\cdots+n_k=n$ y objetos indistinguibles dentro de cada tipo, el número de órdenes es
+\[
+ \frac{n!}{n_1!\cdots n_k!}.
+\]
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{$c_0=0$}{ninguna columna precede a las unidades}
+\F{$x_j+y_j+c_j=m_j+10c_{j+1}$}{división con resto entre diez}
+\F{$0\le m_j\le 9$ y $c_{j+1}\in\{0,1\}$}{la suma de dos cifras y el acarreo entrante es a lo sumo $19$}
+\F{$k(k-1)\cdots 1=k!$}{estos factores cuentan los pares todavía disponibles en cada posición}
+\end{Cuenta}
+La historia de cifras y acarreos reconstruye la operación y cada operación determina una sola historia. Eso permite separar casos sin contar una misma operación dos veces.
+
+Para contar órdenes con repetición, se etiqueta cada objeto. Hay $n!$ órdenes etiquetados. Al borrar las etiquetas, cada orden corresponde a $n_1!\cdots n_k!$ de ellos, pues se pueden reasignar las etiquetas entre las posiciones de cada tipo. El cociente da el número de órdenes buscado.\FinDemostracion
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item «All been used» con tantas posiciones como cifras distintas obliga a usar cada cifra exactamente una vez.
+\item Una diferencia prescrita se suma al sustraendo. Sus cifras fijas hacen que cada elección del sustraendo determine la salida y el acarreo.
+\item Si no hay acarreos y las columnas tienen la misma cifra fija, comprobar si se pueden permutar los pares completos de cifras.
+\item Si se conoce cuántas veces aparece cada tipo de objeto en una secuencia y todas las posiciones se pueden permutar, contar los órdenes con repetición.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si las columnas tienen acarreos distintos o alguna puede dejar un cero inicial, una permutación arbitraria de los pares puede ser inválida. En ese caso, contar por columnas y conservar las cifras usadas y el acarreo como datos de cada caso. El factor $k!$ cuenta solo los órdenes de una colección de pares ya fijada. Si los pares no están forzados (por ejemplo, cuando sobra una cifra), se cuentan antes las colecciones posibles: cada una que llene columnas equivalentes aporta sus $k!$ órdenes. Si se cuentan solo cifras sin restricción por columnas, conviene usar directamente el principio multiplicativo.
+\end{CuandoNoSirve}
+\end{Herramienta}

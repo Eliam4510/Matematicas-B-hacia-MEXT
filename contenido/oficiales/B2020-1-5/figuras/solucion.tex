@@ -1,0 +1,30 @@
+% Figura de B2020-1-5 · rectas y = (2 - sqrt(3))x e y = (sqrt(3) - 2)x simétricas respecto del eje x.
+% Pendientes +- (2 - sqrt(3)) ≈ +-0.26795 (ángulos +-15° = +-pi/12), ángulo agudo entre ellas pi/6 (30°).
+% Escala: x=9mm, y=9mm. Ventana x en [-0.9, 2.8], y en [-1.05, 1.05]: ~35 mm de ancho (<= 41.9 mm).
+\begin{tikzpicture}[x=9mm, y=9mm, font=\fontsize{8.5}{10}\selectfont]
+% ejes
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (-0.9,0) -- (2.75,0);
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (0,-1.0) -- (0,1.05);
+\node[anchor=west, inner sep=1pt] at (2.77,0) {$x$};
+\node[anchor=south, inner sep=1pt] at (0,1.07) {$y$};
+\node[anchor=north east, inner sep=1.2pt] at (0,0) {O};
+
+% rectas y = (2 - sqrt(3))x  y  y = (sqrt(3) - 2)x  (slope ±0.26795)
+\draw[line width=.7pt, color=tinta] (-0.85,-0.22776) -- (2.55,0.68327);
+\draw[line width=.7pt, color=tinta] (-0.85,0.22776) -- (2.55,-0.68327);
+
+% arcos de ángulo: ±pi/12 (referencia gris60) y ángulo agudo total pi/6 (azul)
+\draw[line width=.9pt, color=azul] (0,0) ++(-15:0.85) arc[start angle=-15, end angle=15, radius=0.85];
+\draw[line width=.6pt, color=gris60] (0,0) ++(0:1.75) arc[start angle=0, end angle=15, radius=1.75];
+\draw[line width=.6pt, color=gris60] (0,0) ++(0:1.75) arc[start angle=0, end angle=-15, radius=1.75];
+
+% puntero sutil desde el rótulo pi/6 al arco azul
+\draw[line width=.4pt, color=azul] (0.58,0.44) -- (0.78,0.14);
+
+% rótulos sin montar sobre trazos
+\node[anchor=south, inner sep=1pt, text=azul] at (0.52,0.44) {$\frac{\pi}{6}$};
+\node[anchor=south, inner sep=1pt] at (1.80,0.84) {$y = (2 - \sqrt{3})x$};
+\node[anchor=north, inner sep=1pt] at (1.80,-0.84) {$y = (\sqrt{3} - 2)x$};
+\node[anchor=west, inner sep=1pt, text=gris60] at (1.90,0.25) {$\frac{\pi}{12}$};
+\node[anchor=west, inner sep=1pt, text=gris60] at (1.90,-0.25) {$-\frac{\pi}{12}$};
+\end{tikzpicture}%

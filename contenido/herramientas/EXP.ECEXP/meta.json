@@ -1,0 +1,10 @@
+{
+  "codigo": "EXP.ECEXP",
+  "tipo": "herramienta",
+  "nombre": "Ecuaciones exponenciales",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

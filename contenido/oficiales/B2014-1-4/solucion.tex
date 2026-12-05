@@ -1,0 +1,60 @@
+% =====================================================================
+%  Cara B · MEXT 2014 · Sección 1 · Pregunta 4 (B2014-1-4)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+Se pide resolver una inecuación logarítmica con suma de dos logaritmos en base $2$ y una constante en base $16$. MEXT evalúa dos piezas clave: \idea{fijar el dominio en la suma original antes de agrupar} y conservar el sentido de la desigualdad al eliminar $\log_2$ por ser $2 > 1$ (\VerHerramienta{LOG.INEC}). Con $16 = 2^4$ y $8 = 2^3$, el lado derecho se reduce y queda una cuadrática elemental que se interseca con el dominio. El formato de respuesta, un único intervalo $\cnum{1} < x < \cnum{2}$, anticipa que un extremo proviene del dominio.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{Dominio original: $x > 0$ y $x - 2 > 0$, es decir, $x > 2$}{ambos logaritmos deben existir por separado}
+\F{Lado derecho: \M{4\log_{16} 8 = 4\log_{2^4} 2^3 = 4 \cdot \dfrac{3}{4} = 3 = \log_2 8}}{$16 = 2^4$, $8 = 2^3$ y $\log_{b^k} b^r = r/k$}
+\F{En $x > 2$: \M{\log_2 x + \log_2(x - 2) = \log_2\bigl(x(x - 2)\bigr) < \log_2 8}}{suma de logaritmos (\VerHerramienta{LOG.PROP})}
+\F{\M{\iff x(x - 2) < 8}}{$\log_2$ es estrictamente creciente ($2 > 1$): conserva $<$}
+\F{\M{\iff x^2 - 2x - 8 < 0 \iff (x - 4)(x + 2) < 0}}{factorización}
+\F{\M{\iff -2 < x < 4}}{la parábola abre hacia arriba}
+\F{Intersección con el dominio $x > 2$: \M{2 < x < 4}}{$-2 < x < 4$ y $x > 2$}
+\F{Comprobación con $x = 3 \in (2, 4)$: $\log_2 3 + \log_2 1 = \log_2 3 < \log_2 8 = 3$}{en $x = 4$ hay igualdad ($\log_2 4 + \log_2 2 = 3$) y se excluye; en $x = 2$, $\log_2 0$ no existe}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{2}\Valor{2}{4}}
+
+\begin{Discusion}
+\Apartado{Por qué $\log_2 x + \log_2(x - 2)$ exige $x > 2$ y no solo $x(x - 2) > 0$}La desigualdad $x(x - 2) > 0$ se cumple si ambos factores tienen el mismo signo: $x > 2$ (ambos positivos) o $x < 0$ (ambos negativos). Pero en la inecuación original cada logaritmo existe por separado solo si $x > 0$ y $x - 2 > 0$, lo que deja únicamente $x > 2$.
+
+\Apartado{Generalización: $\log_b x + \log_b(x - a) < c$ con $b > 1$ y $a > 0$}El dominio es $x > a$ y la inecuación se reduce a $x^2 - ax - b^c < 0$:
+% verif: limpiar
+\begin{Cuenta}
+\F{En $x = a$, el polinomio $P(x) = x^2 - ax - b^c$ vale $P(a) = -b^c < 0$}{$b^c > 0$}
+\F{Sus raíces son $x_{\pm} = \dfrac{a \pm \sqrt{a^2 + 4b^c}}{2}$, con $x_- < 0 < a < x_+$}{$\sqrt{a^2 + 4b^c} > a$}
+\F{La intersección de $(x_-, x_+)$ con $x > a$ es siempre $a < x < x_+$}{el dominio recorta exactamente el tramo $(x_-, a]$}
+\end{Cuenta}
+Con $b = 2$, $a = 2$ y $c = 3$, queda $x_- = -2$, $x_+ = 4$ y la solución $2 < x < 4$. La unificación de bases ($16 = 2^4$; $9 = 3^2$) reaparece en \VerProblema{B2016-1-1}, y la restricción previa que recorta las soluciones de una cuadrática, en \VerProblema{B2017-1-3}.
+
+\Apartado{Método directo frente a método general}
+\begin{MetodoDirecto}{Solo la raíz positiva}{≈ 1 min · base $b > 1$ y desigualdad estricta $<$}
+El extremo izquierdo es la frontera del dominio, $2$; solo falta el derecho, la raíz positiva de $x(x - 2) = 8$, que es $x = 4$. La solución es $2 < x < 4$.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 1.5 min · cualquier base y cualquier desigualdad}
+Dominio, agrupación, signo de la cuadrática e intersección, como en la Solución. Completar el cuadrado evita la factorización cuando la cuadrática no tiene raíces enteras:
+\begin{Cuenta}
+\F{\M{x^2 - 2x < 8 \iff (x - 1)^2 < 9 \iff -3 < x - 1 < 3}}{completar el cuadrado}
+\end{Cuenta}
+Si la base cumple $0 < b < 1$, el sentido se invierte: $\log_b\bigl(x(x - a)\bigr) < c$ da $x > x_+$, y $\ge c$ da $a < x \le x_+$. Con $\le$ se cierra solo el extremo que proviene de la cuadrática, nunca el del dominio.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{De $\log_2\bigl(x(x - 2)\bigr) < 3$ se obtiene $x(x - 2) < 8$, es decir, $(x - 4)(x + 2) < 0$, y se responde $-2 < x < 4$ (o bien $-2 < x < 0$ junto con $2 < x < 4$).}
+\DondeError{Se omitió el dominio original $x > 2$ antes de reunir los logaritmos. Aunque $x(x - 2) > 0$ en $(-2, 0)$ (por ejemplo, en $x = -1$, $(-1)(-3) = 3 > 0$), ni $\log_2(-1)$ ni $\log_2(-3)$ existen en $\mathbb{R}$.}
+\Comprobacion{Sustituir en la inecuación \textit{original}, no en la agrupada: con $x = -1$ la forma agrupada da $\log_2 3 < 3$, pero en la original $\log_2(-1)$ no existe. Además, el formato $\cnum{1} < x < \cnum{2}$ no admite una unión como $(-2, 0) \cup (2, 4)$, y un extremo izquierdo menor que $2$ contradice el dominio ($x > 2$).}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Ante $\log_b A(x) + \log_b B(x)$ con $b > 0$ y $b \neq 1$, imponer $A(x) > 0$ y $B(x) > 0$ por separado antes de agrupar en $\log_b(AB)$, pues $AB > 0$ admite el caso en que ambos factores son negativos.
+\Regla Para $b > 0$, $b \neq 1$ y $p \neq 0$, las constantes del tipo $\log_{b^p} b^q$ se evalúan expresando base y argumento en la base común $b$ y aplicando $\log_{b^p} b^q = q/p$.
+\Regla Con $b > 1$ y desigualdad estricta, la solución de $\log_b x + \log_b(x - a) < c$ (con $a > 0$) es $a < x < x_+$: un extremo lo pone el dominio y el otro, la raíz positiva de la cuadrática; con $\le$ solo se cierra este último. \VerProblema{B2008-1-3}, sin cuadrática, comparte solo ese reparto de extremos.
+\end{LoQueTeLlevas}

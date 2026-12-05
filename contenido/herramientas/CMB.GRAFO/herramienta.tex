@@ -1,0 +1,25 @@
+\begin{Herramienta}
+\begin{Resultado}
+En una red con a lo sumo una arista permitida en cada dirección entre dos vértices, el número de recorridos de $j+1$ pasos desde un vértice de partida fijo hasta $v$ se obtiene sumando los recuentos de $j$ pasos de los vértices desde los que se permite el último paso hacia $v$. Este cálculo asigna una capa por número de pasos y permite repetir vértices. Si las aristas solo unen columnas consecutivas y el número pedido de pasos coincide con la distancia en columnas de la partida a la meta, todo recorrido válido avanza una columna hacia la meta en cada paso.
+\end{Resultado}
+
+\begin{Demostracion}
+Sea $N_j(v)$ el número de recorridos de $j$ pasos que empiezan en $s$ y terminan en $v$.
+\begin{Cuenta}
+\F{$N_0(s)=1$ y $N_0(v)=0$ para $v\ne s$}{un recorrido vacío está en el punto de partida}
+\F{\M{N_{j+1}(v)=\sum_{u\to v}N_j(u)}}{el último vértice anterior a $v$ separa los recorridos en clases disjuntas}
+\F{Si se necesitan tantas columnas como pasos, cada paso tiene que avanzar}{cada paso aporta como máximo una columna hacia la meta y el avance neto alcanza esa cota}
+\end{Cuenta}
+En ese caso cada vértice aparece como mucho una vez en un recorrido, pues cada paso acerca el recorrido una columna a la meta.\FinDemostracion
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item «Through $n$ edges» fija la longitud del recorrido. Compararla con la distancia entre las columnas extremas antes de contar.
+\item «Crossing points are not vertices» prohíbe cambiar de arista en un cruce. Solo se suman llegadas por aristas que terminan en el vértice.
+\item Como comprobación, repetir el recuento desde el extremo final hacia el inicial usando las aristas en el sentido inverso.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si la longitud elegida admite retrocesos o hay saltos de columna, mantener las capas por número de pasos y usar todas las aristas permitidas. Si además se prohíbe repetir vértices, registrar cuáles se visitaron: dos recorridos con igual extremo pueden admitir continuaciones distintas.
+\end{CuandoNoSirve}
+\end{Herramienta}

@@ -1,0 +1,105 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2023 · Sección 1 · Pregunta 3 (B2023-1-3)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Ahora se da $\mathrm{AD}$: en el triángulo rectángulo $\triangle\mathrm{ACD}$, $\tan\angle\mathrm{DAC} = \dfrac{\mathrm{CD}}{\mathrm{AD}}$, y $\mathrm{AB} = \mathrm{CD}$.}
+\Pista{Usar el ángulo exterior $\angle\mathrm{AQP} = \angle\mathrm{QAD} + \angle\mathrm{QDA}$ en $\triangle\mathrm{AQD}$ para hallar $\angle\mathrm{ADP}$.}
+\Respuesta{\Valor{1}{$2\sqrt{3}$}\Valor{2}{$2\sqrt{6}$}}
+% verif dato: AD = 6; alpha = pi/6; theta = 5*pi/12
+% verif: AB = 2*sqrt(3); beta = pi/4; PC = 2*sqrt(3); PD = 2*sqrt(6)
+\begin{Cuenta}
+\F{\Ini[En $\triangle\mathrm{ACD}$ ($\angle\mathrm{ADC} = \dfrac{\pi}{2}$):]{\mathrm{AB}}{= \mathrm{CD} = \mathrm{AD}\tan\dfrac{\pi}{6} = 6 \cdot \dfrac{1}{\sqrt{3}} = 2\sqrt{3}}}{$\mathrm{AB} = \mathrm{CD}$; la tangente es cateto opuesto sobre adyacente}
+\F{En $\triangle\mathrm{AQD}$: $\angle\mathrm{QDA} = \angle\mathrm{AQP} - \angle\mathrm{QAD} = \dfrac{5}{12}\pi - \dfrac{\pi}{6} = \dfrac{\pi}{4}$.}{ángulo exterior en $\mathrm{Q}$}
+\F{\M{\angle\mathrm{PDC} = \dfrac{\pi}{2} - \dfrac{\pi}{4} = \dfrac{\pi}{4}}}{$\angle\mathrm{ADC} = \frac{\pi}{2}$}
+\F{\M{\mathrm{PC} = \mathrm{CD}\tan\dfrac{\pi}{4} = 2\sqrt{3} < 6 = \mathrm{BC}}}{$\mathrm{P}$ está entre $\mathrm{B}$ y $\mathrm{C}$}
+\F{\M{\mathrm{PD} = \sqrt{(2\sqrt{3})^2 + (2\sqrt{3})^2} = \sqrt{24} = 2\sqrt{6}}}{Pitágoras en $\triangle\mathrm{PCD}$}
+\end{Cuenta}
+\SiSeObtuvo{$\mathrm{AB} = 6\sqrt{3}$}{se invirtió la tangente, $\mathrm{CD} = \dfrac{\mathrm{AD}}{\tan(\pi/6)}$; entonces $\mathrm{PC} = 6\sqrt{3} > 6 = \mathrm{BC}$ y $\mathrm{P}$ quedaría fuera del segmento $\mathrm{BC}$, en contra del enunciado.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Hallar primero $\angle\mathrm{DAC}$ en $\triangle\mathrm{ACD}$ y $\angle\mathrm{PDC}$ en $\triangle\mathrm{PCD}$ con las longitudes dadas.}
+\Pista{Restar $\angle\mathrm{PDC}$ de $\frac{\pi}{2}$ para obtener $\angle\mathrm{QDA}$ y aplicar el teorema del ángulo exterior en $\triangle\mathrm{AQD}$.}
+\Pista{Para la razón $\mathrm{AQ} : \mathrm{QC}$, comparar los triángulos semejantes $\triangle\mathrm{AQD}$ y $\triangle\mathrm{CQP}$.}
+\Respuesta{$\angle\mathrm{AQP} = \dfrac{\pi}{2}$; $\mathrm{AQ} : \mathrm{QC} = 3 : 1$.}
+% verif dato: AB = 2; BC = 2*sqrt(3); PD = 4*sqrt(3)/3
+% verif: alpha = pi/6; gamma = pi/6; PC = 2*sqrt(3)/3; beta = pi/3; theta = pi/2
+\begin{Cuenta}
+\F{\M{\tan\angle\mathrm{DAC} = \dfrac{\mathrm{CD}}{\mathrm{AD}} = \dfrac{2}{2\sqrt{3}} = \dfrac{1}{\sqrt{3}}}, luego $\angle\mathrm{DAC} = \dfrac{\pi}{6}$}{$\mathrm{CD} = \mathrm{AB} = 2$, $\mathrm{AD} = \mathrm{BC} = 2\sqrt{3}$}
+\F{\M{\cos\angle\mathrm{PDC} = \dfrac{\mathrm{CD}}{\mathrm{PD}} = \dfrac{2}{4\sqrt{3}/3} = \dfrac{\sqrt{3}}{2}}, luego $\angle\mathrm{PDC} = \dfrac{\pi}{6}$}{en $\triangle\mathrm{PCD}$ rectángulo en $\mathrm{C}$}
+\F{\M{\mathrm{PC} = 2\tan\dfrac{\pi}{6} = \dfrac{2\sqrt{3}}{3} < 2\sqrt{3} = \mathrm{BC}}}{confirma que $\mathrm{P}$ cae entre $\mathrm{B}$ y $\mathrm{C}$}
+\F{\M{\angle\mathrm{QDA} = \dfrac{\pi}{2} - \angle\mathrm{PDC} = \dfrac{\pi}{2} - \dfrac{\pi}{6} = \dfrac{\pi}{3}}}{$\angle\mathrm{ADC} = \frac{\pi}{2}$}
+\F{\M{\angle\mathrm{AQP} = \angle\mathrm{QAD} + \angle\mathrm{QDA} = \dfrac{\pi}{6} + \dfrac{\pi}{3} = \dfrac{\pi}{2}}}{ángulo exterior de $\triangle\mathrm{AQD}$}
+\F{\M{\dfrac{\mathrm{AQ}}{\mathrm{QC}} = \dfrac{\mathrm{AD}}{\mathrm{PC}} = \dfrac{2\sqrt{3}}{2\sqrt{3}/3} = 3}, es decir, $\mathrm{AQ} : \mathrm{QC} = 3 : 1$}{semejanza $\triangle\mathrm{AQD} \sim \triangle\mathrm{CQP}$}
+\end{Cuenta}
+\SiSeObtuvo{$\mathrm{AQ} : \mathrm{QC} = 3 : 2$}{se tomó $\mathrm{AQ} : \mathrm{QC} = \mathrm{AD} : \mathrm{BP}$ en lugar de $\mathrm{AD} : \mathrm{PC}$; la razón de semejanza en $\triangle\mathrm{AQD} \sim \triangle\mathrm{CQP}$ relaciona las bases paralelas $\mathrm{AD}$ y $\mathrm{PC}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Como $\mathrm{AD} \parallel \mathrm{BC}$, $\angle\mathrm{ACB} = \angle\mathrm{DAC} = \frac{\pi}{6}$: hallar primero $\mathrm{BC}$ en el triángulo rectángulo $\triangle\mathrm{ABC}$.}
+\Pista{Usar el ángulo exterior en $\triangle\mathrm{AQD}$ para hallar $\angle\mathrm{QDA}$ y comprobar que $\mathrm{DP} \perp \mathrm{BC}$.}
+\Pista{Trazar la altura desde $\mathrm{D}$ sobre $\mathrm{BC}$ (coincide con $\mathrm{DP}$) y usar $\angle\mathrm{BCD} = \frac{\pi}{3}$.}
+\Respuesta{$\mathrm{AD} = 4$; $\mathrm{PD} = 2\sqrt{3}$.}
+% verif dato: AB = 2*sqrt(3); angleADC = 2*pi/3; alpha = pi/6; theta = 2*pi/3
+% verif: beta = pi/2; PD = 2*sqrt(3); PC = 2; BC = 6; AD = 4
+\begin{Cuenta}
+\F{En $\triangle\mathrm{AQD}$: $\angle\mathrm{QDA} = \angle\mathrm{AQP} - \angle\mathrm{QAD} = \dfrac{2}{3}\pi - \dfrac{\pi}{6} = \dfrac{\pi}{2}$.}{ángulo exterior en $\mathrm{Q}$}
+\F{Como $\mathrm{DP} \perp \mathrm{AD}$ y $\mathrm{AD} \parallel \mathrm{BC}$, $\mathrm{DP}$ es altura del trapecio: $\mathrm{PD} = \mathrm{AB} = 2\sqrt{3}$.}{distancia entre paralelas}
+\F{En $\triangle\mathrm{PCD}$ ($\angle\mathrm{CPD} = \dfrac{\pi}{2}$): $\angle\mathrm{PDC} = \dfrac{2}{3}\pi - \dfrac{\pi}{2} = \dfrac{\pi}{6}$.}{$\angle\mathrm{ADC} = \frac{2}{3}\pi$}
+\F{\M{\mathrm{PC} = \mathrm{PD}\tan\dfrac{\pi}{6} = 2\sqrt{3} \cdot \dfrac{1}{\sqrt{3}} = 2}}{en $\triangle\mathrm{PCD}$}
+\F{Como $\mathrm{AD} \parallel \mathrm{BC}$, $\angle\mathrm{ACB} = \angle\mathrm{DAC} = \dfrac{\pi}{6}$; en $\triangle\mathrm{ABC}$ ($\angle\mathrm{ABC} = \dfrac{\pi}{2}$):\newline
+   \M{\mathrm{BC} = \dfrac{\mathrm{AB}}{\tan(\pi/6)} = \dfrac{2\sqrt{3}}{1/\sqrt{3}} = 6}}{alternos internos}
+\F{Como $\mathrm{PC} = 2 < 6 = \mathrm{BC}$, $\mathrm{P}$ cae entre $\mathrm{B}$ y $\mathrm{C}$, y $\mathrm{AD} = \mathrm{BP} = \mathrm{BC} - \mathrm{PC} = 6 - 2 = 4$.}{$\mathrm{ABPD}$ es rectángulo}
+\end{Cuenta}
+\SiSeObtuvo{$\mathrm{AD} = 6$}{se confundió la base menor $\mathrm{AD}$ con la base mayor $\mathrm{BC}$ al resolver $\triangle\mathrm{ABC}$; la proyección $\mathrm{PC} = 2$ se resta a $\mathrm{BC}$ porque $\angle\mathrm{BCD} = \frac{\pi}{3}$ es agudo.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Los tres ángulos $\angle\mathrm{APB}$, $\angle\mathrm{APD}$ y $\angle\mathrm{DPC}$ tienen vértice en $\mathrm{P}$ y forman un ángulo llano sobre la recta $\mathrm{BC}$: suman $\pi$.}
+\Pista{$\angle\mathrm{APB}$ y $\angle\mathrm{DPC}$ son ángulos de triángulos rectángulos con los dos catetos conocidos: sus tangentes son cocientes de lados.}
+\Pista{$\tan\angle\mathrm{APD} = -\tan(\angle\mathrm{APB} + \angle\mathrm{DPC})$: aplicar la tangente de la suma (\VerHerramienta{TRI.TANSUM}).}
+\Respuesta{$\tan\angle\mathrm{APD} = 3$.}
+\begin{Cuenta}
+\F{$\mathrm{CD} = \mathrm{AB} = 2$, $\mathrm{BC} = \mathrm{AD} = 3$ y\newline
+   \M{\mathrm{PC} = \mathrm{BC} - \mathrm{BP} = 3 - 1 = 2}}{rectángulo; $\mathrm{P}$ entre $\mathrm{B}$ y $\mathrm{C}$}
+\F{Sean $\alpha = \angle\mathrm{APB}$ y $\beta = \angle\mathrm{DPC}$:\newline
+   \M{\angle\mathrm{APD} = \pi - \alpha - \beta}}{$\mathrm{B}$, $\mathrm{P}$ y $\mathrm{C}$ alineados: ángulo llano en $\mathrm{P}$}
+\F{En $\triangle\mathrm{ABP}$ ($\angle\mathrm{ABP} = \dfrac{\pi}{2}$): \M{\tan\alpha = \dfrac{\mathrm{AB}}{\mathrm{BP}} = \dfrac{2}{1} = 2}}{cateto opuesto sobre adyacente}
+\F{En $\triangle\mathrm{DCP}$ ($\angle\mathrm{DCP} = \dfrac{\pi}{2}$): \M{\tan\beta = \dfrac{\mathrm{CD}}{\mathrm{PC}} = \dfrac{2}{2} = 1}}{cateto opuesto sobre adyacente}
+\F{\Ini{\tan(\alpha + \beta)}{= \dfrac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta}}}{tangente de la suma (\VerHerramienta{TRI.TANSUM})}
+\F{\Sig{= \dfrac{2 + 1}{1 - 2 \cdot 1} = -3}}{$1 - 2 \neq 0$}
+\F{\Ini{\tan\angle\mathrm{APD}}{= \tan\bigl(\pi - (\alpha + \beta)\bigr) = -\tan(\alpha + \beta) = 3}}{$\tan(\pi - \theta) = -\tan\theta$}
+\F{Comprobación con la ley de cosenos en $\triangle\mathrm{APD}$: $\mathrm{PA} = \sqrt{1^2 + 2^2} = \sqrt{5}$ y $\mathrm{PD} = \sqrt{2^2 + 2^2} = 2\sqrt{2}$.}{Pitágoras en $\triangle\mathrm{ABP}$ y en $\triangle\mathrm{DCP}$}
+\F{\M{\cos\angle\mathrm{APD} = \dfrac{\mathrm{PA}^2 + \mathrm{PD}^2 - \mathrm{AD}^2}{2\,\mathrm{PA}\cdot\mathrm{PD}} = \dfrac{5 + 8 - 9}{2\sqrt{5} \cdot 2\sqrt{2}} = \dfrac{1}{\sqrt{10}}}}{ley de cosenos (\VerHerramienta{GEO.TRIANG})}
+\F{\M{\tan\angle\mathrm{APD} = \dfrac{\sin\angle\mathrm{APD}}{\cos\angle\mathrm{APD}} = \dfrac{\sqrt{1 - \frac{1}{10}}}{\frac{1}{\sqrt{10}}} = \dfrac{3/\sqrt{10}}{1/\sqrt{10}} = 3}}{$\sin\angle\mathrm{APD} > 0$; coincide con el resultado anterior}
+\end{Cuenta}
+\SiSeObtuvo{$\tan\angle\mathrm{APD} = -3$}{se tomó $\tan(\alpha + \beta) = -3$ como la tangente pedida. $\angle\mathrm{APD}$ es el suplementario de $\alpha + \beta$, y su tangente es la opuesta; además $\angle\mathrm{APD}$ es agudo, pues $\cos\angle\mathrm{APD} = \frac{1}{\sqrt{10}} > 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{$\angle\mathrm{AQP} = \frac{\pi}{2}$ significa que $\mathrm{DP}$ es perpendicular a $\mathrm{AC}$. Con el ángulo exterior en $\triangle\mathrm{AQD}$, expresar $\angle\mathrm{ADP}$ y después $\angle\mathrm{PDC}$ en función de $\alpha = \angle\mathrm{DAC}$.}
+\Pista{Con $\angle\mathrm{PDC}$ conocido, $\mathrm{PC}$ sale del triángulo rectángulo $\triangle\mathrm{PCD}$. Que $\mathrm{P}$ esté entre $\mathrm{B}$ y $\mathrm{C}$ equivale a $0 < \mathrm{PC} < \mathrm{BC}$, con $\mathrm{BC} = \mathrm{AD}$.}
+\Pista{En (2), $\mathrm{AD} = \mathrm{BC} = \mathrm{BP} + \mathrm{PC}$ con $\mathrm{PC}$ expresado por (1) da una ecuación cuadrática en $\mathrm{AD}$.}
+\Respuesta{(1) Existe $\mathrm{P}$ si y solo si $\mathrm{AD} > \mathrm{AB}$, y entonces $\mathrm{PC} = \dfrac{\mathrm{AB}^2}{\mathrm{AD}}$. (2) $\mathrm{AD} = 8$ y $\mathrm{PD} = 2\sqrt{5}$.}
+\begin{Cuenta}
+\F{Sea $\alpha = \angle\mathrm{DAC}$. En $\triangle\mathrm{ACD}$ ($\angle\mathrm{ADC} = \dfrac{\pi}{2}$):\newline
+   \M{\tan\alpha = \dfrac{\mathrm{CD}}{\mathrm{AD}} = \dfrac{\mathrm{AB}}{\mathrm{AD}}}}{$\mathrm{CD} = \mathrm{AB}$}
+\F{(1) En $\triangle\mathrm{AQD}$:\newline
+   \M{\angle\mathrm{QDA} = \angle\mathrm{AQP} - \angle\mathrm{QAD} = \dfrac{\pi}{2} - \alpha}}{ángulo exterior en $\mathrm{Q}$}
+\F{\M{\angle\mathrm{PDC} = \dfrac{\pi}{2} - \angle\mathrm{ADP} = \dfrac{\pi}{2} - \left(\dfrac{\pi}{2} - \alpha\right) = \alpha}}{$\mathrm{Q}$ está en $\mathrm{DP}$; $\angle\mathrm{ADC} = \frac{\pi}{2}$}
+\F{En $\triangle\mathrm{PCD}$ ($\angle\mathrm{PCD} = \dfrac{\pi}{2}$):\newline
+   \M{\mathrm{PC} = \mathrm{CD}\tan\alpha = \mathrm{AB} \cdot \dfrac{\mathrm{AB}}{\mathrm{AD}} = \dfrac{\mathrm{AB}^2}{\mathrm{AD}}}}{cateto adyacente por la tangente}
+\F{$\mathrm{P}$ está entre $\mathrm{B}$ y $\mathrm{C}$ si y solo si $0 < \mathrm{PC} < \mathrm{BC} = \mathrm{AD}$:\newline
+   \M{\dfrac{\mathrm{AB}^2}{\mathrm{AD}} < \mathrm{AD} \iff \mathrm{AB}^2 < \mathrm{AD}^2 \iff \mathrm{AB} < \mathrm{AD}}}{$\mathrm{PC} > 0$ siempre; longitudes positivas}
+\F{Recíprocamente, si $\mathrm{AB} < \mathrm{AD}$, el punto de $\mathrm{BC}$ con $\mathrm{PC} = \dfrac{\mathrm{AB}^2}{\mathrm{AD}}$ cumple $\tan\angle\mathrm{PDC} = \dfrac{\mathrm{PC}}{\mathrm{CD}} = \tan\alpha$, y los pasos anteriores, al revés, dan $\angle\mathrm{AQP} = \dfrac{\pi}{2}$.}{la condición es suficiente; con $\mathrm{AB} \ge \mathrm{AD}$ sería $\mathrm{PC} \ge \mathrm{BC}$}
+\F{(2) Con $\mathrm{AB} = 4$ y $w = \mathrm{AD}$:\newline
+   \M{\mathrm{PC} = \dfrac{4^2}{w} = \dfrac{16}{w}}}{resultado de (1)}
+\F{\M{w = \mathrm{BC} = \mathrm{BP} + \mathrm{PC} = 6 + \dfrac{16}{w} \iff w^2 - 6w - 16 = 0}}{multiplicar por $w > 0$}
+\F{\M{w^2 - 6w - 16 = (w - 8)(w + 2) = 0}}{$8 \cdot (-2) = -16$ y $8 + (-2) = 6$}
+\F{Como $w > 0$, $\mathrm{AD} = 8$, y $\mathrm{AB} = 4 < 8$ cumple la condición de (1).}{la raíz $-2$ no es una longitud: la solución es única}
+\F{\M{\mathrm{PC} = \dfrac{16}{8} = 2}, y $\mathrm{BP} + \mathrm{PC} = 6 + 2 = 8 = \mathrm{AD}$.}{$\mathrm{P}$ cae entre $\mathrm{B}$ y $\mathrm{C}$}
+\F{\Ini[Pitágoras en $\triangle\mathrm{PCD}$:]{\mathrm{PD}}{= \sqrt{\mathrm{PC}^2 + \mathrm{CD}^2} = \sqrt{2^2 + 4^2} = \sqrt{20} = 2\sqrt{5}}}{$\mathrm{CD} = \mathrm{AB} = 4$}
+\F{Comprobación con $\mathrm{A}(0, 4)$, $\mathrm{B}(0, 0)$, $\mathrm{C}(8, 0)$, $\mathrm{D}(8, 4)$ y $\mathrm{P}(6, 0)$: $\mathrm{AC}$ tiene pendiente $-\dfrac{1}{2}$ y $\mathrm{DP}$, pendiente $2$, y $-\dfrac{1}{2} \cdot 2 = -1$.}{rectas perpendiculares}
+\end{Cuenta}
+\SiSeObtuvo{(1) $\mathrm{AD} < \mathrm{AB}$}{se tomó la tangente al revés, $\mathrm{PC} = \dfrac{\mathrm{AD}^2}{\mathrm{AB}}$, y $\mathrm{PC} < \mathrm{BC}$ da $\mathrm{AD} < \mathrm{AB}$. Con $\mathrm{AB} = 4$ y $\mathrm{AD} = 8$ saldría $\mathrm{PC} = 16 > 8 = \mathrm{BC}$, mientras que el valor correcto es $\mathrm{PC} = 2$.}
+\end{SolucionPractica}

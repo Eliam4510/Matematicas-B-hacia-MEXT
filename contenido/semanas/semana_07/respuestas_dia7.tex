@@ -1,0 +1,60 @@
+% =====================================================================
+%  Pistas y respuestas del mixto · Día 7 · Semana 7
+%  Igual que respuestas.tex de un oficial: 1–3 pistas (la primera dice
+%  QUÉ herramienta de la semana reconocer y por qué), Respuesta y
+%  solución completa en Cuenta. Cada SolucionIntercalado empieza con el
+%  contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionIntercalado}{1}
+\Pista{Para hallar la pendiente hay que derivar las dos coordenadas respecto del mismo parámetro (\VerHerramienta{CAL.PARAM}). Para hallar el volumen importa la forma de cada sección (\VerHerramienta{CAL.VOLSEC}).}
+\Pista{En la base, el lado del cuadrado mide la distancia vertical del eje a la curva. Al integrar el área del cuadrado, expresar también $dx$ en términos de $t$.}
+\Respuesta{(a) $-\dfrac{2}{3}$. (b) $\dfrac{512}{5}$.}
+\begin{Cuenta}
+\F{(a) En $x=3$ se tiene $t=1$. Como $dx/dt=3$ y $dy/dt=-2t$, la pendiente es $-2/3$.}{cociente de derivadas}
+\F{(b) La curva está sobre el eje $x$ entre sus cortes en $t=-2$ y $t=2$. El lado del cuadrado mide $4-t^2$ y su área es $(4-t^2)^2$.}{longitud vertical de la base}
+\F{\Ini{V}{=\int_{-2}^2 (4-t^2)^2\cdot 3\,dt}}{sustitución $dx=3\,dt$}
+\F{\Sig{=6\left[16t-\dfrac{8t^3}{3}+\dfrac{t^5}{5}\right]_0^2}}{integrando par}
+\F{\Sig{=\dfrac{512}{5}}}{}
+\end{Cuenta}
+\SiSeObtuvo{$512/15$ en (b)}{se integró el área respecto de $t$ sin convertir el espesor de la sección. Un incremento $\Delta t$ corresponde a $\Delta x=3\Delta t$.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{2}
+\Pista{Cada área proporciona el peso del vértice opuesto (\VerHerramienta{VEC.AREAS}). Para medir la distancia entre los dos puntos hallados se puede usar el módulo (\VerHerramienta{CPX.MOD}).}
+\Pista{Agrupar los términos de $\mathrm{B}$ y $\mathrm{C}$ en un promedio ponderado. Ese punto está en el lado $\mathrm{BC}$ y el complejo de $\mathrm{P}$ queda como un promedio de solo dos puntos.}
+\Respuesta{(a) $z_{\mathrm P}=4+2i$ y $z_{\mathrm Q}=\dfrac{11+5i}{2}$. (b) $\mathrm{AP}:\mathrm{PQ}=2:1$ y $\mathrm{PQ}=\dfrac{\sqrt{10}}{2}$.}
+\begin{Cuenta}
+\F{(a) La razón de áreas da \M{z_{\mathrm P}=\dfrac{2z_{\mathrm A}+3z_{\mathrm B}+z_{\mathrm C}}{6}=4+2i.}}{pesos normalizados}
+\F{Sea $\mathrm{R}$ el punto de complejo \M{z_{\mathrm R}=\dfrac{3z_{\mathrm B}+z_{\mathrm C}}{4}=\dfrac{11+5i}{2}.} Los pesos positivos suman uno, así que $\mathrm R$ está en $\mathrm{BC}$.}{división interior del lado}
+\F{Al agrupar, \M{z_{\mathrm P}=\dfrac{1}{3}z_{\mathrm A}+\dfrac{2}{3}z_{\mathrm R}.} Por tanto, $\mathrm P$ está a dos tercios del trayecto de $\mathrm A$ a $\mathrm R$. Como $\mathrm R$ está también en $\mathrm{BC}$, $\mathrm{Q}=\mathrm{R}$.}{colinealidad}
+\F{(b) Queda un tercio del trayecto de $\mathrm A$ a $\mathrm Q$ después de $\mathrm P$, por lo que $\mathrm{AP}:\mathrm{PQ}=2:1$.}{segmentos de una misma recta}
+\F{\Ini{\mathrm{PQ}}{=\lvert z_{\mathrm Q}-z_{\mathrm P}\rvert}}{módulo de la diferencia}
+\F{\Sig{=\left\lvert\dfrac{3+i}{2}\right\rvert=\dfrac{\sqrt{10}}{2}}}{}
+\end{Cuenta}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{3}
+\Pista{Fijar los ocho pasos al este y mirar los lugares donde se pueden insertar pasos al norte (\VerHerramienta{CMB.PASCAL}).}
+\Pista{La condición limita a uno el número de pasos al norte por posición disponible. Para (b), fijar la posición que debe ocuparse.}
+\Respuesta{(a) $126$. (b) $56$.}
+\begin{Cuenta}
+\F{(a) Los ocho pasos al este determinan nueve posiciones: siete entre dos pasos al este, una antes del primero y otra después del último.}{cada posición corresponde a una abscisa distinta}
+\F{Dos pasos al norte en la misma posición serían consecutivos. Se eligen cuatro posiciones distintas y se inserta un paso al norte en cada una.}{cada elección determina un único camino}
+\F{El total es $\binom{9}{4}=126$.}{selección de cuatro posiciones}
+\F{(b) Para terminar con un paso al norte se ocupa la última posición. Las otras tres se eligen entre las ocho anteriores, así que hay $\binom{8}{3}=56$ caminos.}{se ha fijado una de las cuatro posiciones}
+\end{Cuenta}
+\SiSeObtuvo{$70$ en (b)}{se calcularon los caminos que emplean cuatro de las ocho primeras posiciones. Esos caminos dejan libre la última posición y terminan con un paso al este.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{4}
+\Pista{Una cuerda nueva abre una región por cada tramo entre sus cortes interiores (\VerHerramienta{CMB.CUERDAS}). Se puede contar con todas las cuerdas y dejar la omitida para el final.}
+\Pista{Cada grupo de cuatro extremos aporta un par de cuerdas que se cruzan. Para contar los cortes de $\mathrm{P}_1\mathrm{P}_4$, elegir un extremo en cada uno de los dos arcos que separa esa cuerda.}
+\Respuesta{$50$.}
+\begin{Cuenta}
+\F{Con todas las cuerdas hay $\binom{7}{2}=21$ segmentos. Cada grupo de cuatro extremos da un cruce, el de las dos cuerdas con extremos alternados. Así hay $\binom{7}{4}=35$ cruces distintos.}{sin concurrencias triples}
+\F{Cada cuerda añade una región más el número de cortes con las ya trazadas. Cada cruce se cuenta cuando se añade la segunda cuerda que lo forma. El total con todas las cuerdas sería $1+21+35=57$.}{una región inicial}
+\F{La cuerda $\mathrm{P}_1\mathrm{P}_4$ separa dos puntos en un arco abierto y tres en el otro. Solo la cortan las cuerdas que unen un punto de cada arco, así que tiene $2\cdot 3=6$ cortes interiores distintos.}{alternancia de extremos}
+\F{Si se dibujara al final, añadiría $6+1=7$ regiones. Al omitirla quedan $57-7=50$.}{incremento de la última cuerda}
+\end{Cuenta}
+\SiSeObtuvo{$51$}{se descontaron los seis cruces. Esos cortes dividen la última cuerda en siete tramos y cada tramo añade una región.}
+\end{SolucionIntercalado}

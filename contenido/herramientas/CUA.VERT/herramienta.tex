@@ -1,0 +1,40 @@
+% =====================================================================
+%  Herramienta · Forma canónica de la cuadrática y traslaciones (CUA.VERT)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2010 · Problema 1). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral{herramienta}
+\begin{Resultado}
+Sea $f(x) = ax^2 + bx + c$, con $a$, $b$, $c$ reales y $a \neq 0$. Para todo $x$ real,
+\[ f(x) = a(x - p)^2 + q, \]
+\[ p = -\frac{b}{2a}, \qquad q = c - \frac{b^2}{4a} = f(p). \]
+La gráfica es la de $y = ax^2$ trasladada $p$ unidades en horizontal y $q$ en vertical: tiene \idea{vértice $(p, q)$} y eje de simetría $x = p$, de modo que $f(p + t) = f(p - t)$. Si $a > 0$, $q$ es el valor mínimo y se alcanza solo en $x = p$; si $a < 0$, es el máximo. Recíprocamente, toda cuadrática de vértice $(p, q)$ es $a(x - p)^2 + q$, y solo falta hallar $a$.
+\end{Resultado}
+
+% verif dato: f(x) = a*x**2 + b*x + c
+\begin{Demostracion}
+\begin{Cuenta}
+\F{\Ini{ax^2 + bx + c}{= a\left(x^2 + \dfrac{b}{a}\,x\right) + c}}{factor común $a$}
+\F{\Sig{= a\left[\left(x + \dfrac{b}{2a}\right)^2 - \dfrac{b^2}{4a^2}\right] + c}}{$x^2 + 2sx = (x + s)^2 - s^2$, con $s = b/(2a)$}
+\F{\Sig{= a\left(x + \dfrac{b}{2a}\right)^2 + c - \dfrac{b^2}{4a}}}{$a \cdot b^2/(4a^2) = b^2/(4a)$}
+\F{De donde $f(x) = a(x - p)^2 + q$, con $p = -b/(2a)$ y $q = c - b^2/(4a)$}{identificar los términos}
+\F{$f(p + t) = at^2 + q = f(p - t)$}{el cuadrado no distingue el signo de $t$}
+\F{Si $a > 0$, $f(x) - q = a(x - p)^2 \ge 0$, con igualdad solo si $x = p$; si $a < 0$, $f(x) - q \le 0$, con la misma igualdad}{un cuadrado es no negativo; el signo de $a$ decide}
+\F{Recíproco: toda cuadrática es $a(x - p')^2 + q'$, con un único extremo, $(p', q')$; si su vértice es $(p, q)$, entonces $p' = p$ y $q' = q$}{el extremo es único}
+\F{El punto $(u, au^2)$ de $y = ax^2$ pasa a $(u + p, au^2 + q)$, que está en la gráfica de $f$\FinDemostracion}{$f(u + p) = au^2 + q$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado da el eje o la abscisa del extremo («alcanza su mínimo en $x = 2$»): $p$ es dato y con $a(x - p)^2 + q$ quedan dos incógnitas, $a$ y $q$, con ecuaciones lineales, en lugar de las tres de $ax^2 + bx + c$. Si da el vértice completo, solo queda $a$; si da solo el valor extremo, $q$ es dato y quedan $a$ y $p$. Al terminar se comprueba el signo de $a$: «mínimo» exige $a > 0$ y «máximo», $a < 0$.
+\item Dos puntos de la parábola con la misma ordenada, $f(x_1) = f(x_2)$ con $x_1 \neq x_2$, dan el eje: $p = (x_1 + x_2)/2$. En particular, con raíces $\alpha$ y $\beta$, $p = (\alpha + \beta)/2$.
+\item Condiciones en el vértice: como $q = -(b^2 - 4ac)/(4a)$, la parábola es tangente al eje $x$ si y solo si $q = 0$, es decir, si el discriminante es nulo, como en \VerProblema{B2006-1-2}. Del mismo modo, el extremo de una expresión cuadrática en una variable auxiliar ($t = \log_2 x$ o un parámetro $r$) sale de completar el cuadrado, tras fijar el dominio de esa variable, como en \VerProblema{B2006-1-3}, \VerProblema{B2020-1-3} y \VerProblema{B2014-2}.
+\item Traslaciones: trasladar la gráfica $h$ unidades a la derecha y $k$ hacia arriba es sustituir $x$ por $x - h$ e $y$ por $y - k$; el vértice pasa a $(p + h, q + k)$ y el foco, que para $y = a(x - p)^2 + q$ es $\bigl(p, q + \frac{1}{4a}\bigr)$, se traslada igual, como en \VerProblema{B2025-1-3}. En sentido inverso, sustituir $x$ por $x + \alpha$ e $y$ por $y + f(\alpha)$ lleva el punto $(\alpha, f(\alpha))$ de la gráfica al origen, como en \VerProblema{B2010-6}.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si los datos son tres puntos de la parábola, sin dos a la misma altura, $ax^2 + bx + c$ lleva a un sistema lineal, mientras que $a(x - p)^2 + q$ lleva a ecuaciones no lineales en $p$: por $(0, 1)$, $(1, 0)$ y $(2, 3)$ pasa $y = 2x^2 - 3x + 1$, y su vértice, $\bigl(\frac{3}{4}, -\frac{1}{8}\bigr)$, se halla después con la Herramienta. Si la variable no recorre todo $\mathbb{R}$ (un intervalo, o una sustitución como $t = \sin x \in [-1, 1]$ o $X = 2^x > 0$), $q$ es el extremo solo cuando $p$ pertenece al dominio; si $p$ queda fuera, $f$ es monótona en el dominio y el extremo, si existe, está en un borde, como en \VerProblema{B2013-1-1}. En un intervalo cerrado, el extremo que el vértice no da (el máximo si $a > 0$) está siempre en el borde más alejado de $p$.
+\end{CuandoNoSirve}
+\end{Herramienta}

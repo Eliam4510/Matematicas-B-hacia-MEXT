@@ -1,0 +1,74 @@
+% =====================================================================
+%  Cara B · MEXT 2012 · Sección 1 · Pregunta 2 (B2012-1-2)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+Con $t = 2^x$ (siempre $t > 0$) es $2^{-x} = 1/t$, y la ecuación exponencial se vuelve racional en $t$ (\VerHerramienta{EXP.ECEXP}). MEXT evalúa ese cambio de variable, \idea{la condición $t > 0$} y deshacer el cambio al final, porque la incógnita es $x$ y no $t$. La señal propia de este problema es un cociente en que solo aparecen $2^x$ y $2^{-x}$: multiplicando numerador y denominador por $2^x$ queda una ecuación de primer grado en $4^x$, sin raíces que descartar (método directo de la Discusión, el más rápido). La Solución desarrolla la sustitución general, la de \VerProblema{B2018-1-2}, que sirve aunque no haya cociente.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: x = 1/2; t = sqrt(2)
+\begin{Cuenta}
+\F{Sea $t = 2^x$. Entonces $t > 0$ y $2^{-x} = \dfrac{1}{t}$}{$2^x > 0$ para todo $x$ real}
+\F{\Ini{\dfrac{2^x - 2^{-x}}{2^x + 2^{-x}}}{= \dfrac{t - 1/t}{t + 1/t}}}{sustitución}
+\F{\Sig{= \dfrac{t^2 - 1}{t^2 + 1}}}{multiplicar numerador y denominador por $t \neq 0$}
+\F{\M{\dfrac{t^2 - 1}{t^2 + 1} = \dfrac{1}{3}}}{ecuación racional en $t$}
+\F{\M{3\,(t^2 - 1) = t^2 + 1}}{producto cruzado; $t^2 + 1 > 0$}
+\F{\M{2t^2 = 4, \quad t^2 = 2}}{pasar $t^2$ y $-3$ al otro lado}
+\F{$t = \sqrt{2}$, porque $t > 0$}{la raíz $-\sqrt{2}$ es negativa}
+\F{$2^x = \sqrt{2} = 2^{1/2}$, de donde $x = \dfrac{1}{2}$}{$2^x$ inyectiva: igual exponente}
+\F{\Ini[Comprobación:]{\dfrac{2^{1/2} - 2^{-1/2}}{2^{1/2} + 2^{-1/2}}}{= \dfrac{\sqrt{2}/2}{3\sqrt{2}/2} = \dfrac{1}{3}}}{$2^{1/2} = \sqrt{2}$ y $2^{-1/2} = \sqrt{2}/2$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna los 10 puntos a la única casilla.]{\Valor{1}{$\frac{1}{2}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Si el cociente vale $r$ en lugar de $1/3$, multiplicar numerador y denominador por $2^x$ da una ecuación de primer grado en $u = 4^x$:
+% verif dato: r = 1/3
+% verif: u = 2; x = 1/2
+\begin{Cuenta}
+\F{\M{\dfrac{u - 1}{u + 1} = r}}{numerador y denominador por $2^x$; $u = 4^x$}
+\F{\M{u\,(1 - r) = 1 + r, \quad u = \dfrac{1 + r}{1 - r}}}{de $u - 1 = r\,(u + 1)$; $r \neq 1$}
+\F{Con $r = 1/3$: $u = (4/3)/(2/3) = 2$}{el problema: $4^x = 2$}
+\F{Hay solución si y solo si $-1 < r < 1$}{$u = 4^x > 0$ exige $\dfrac{1 + r}{1 - r} > 0$}
+\end{Cuenta}
+Así, $x = \frac{1}{2}\log_2 \frac{1 + r}{1 - r}$; con $r = 3/2$ la cuenta formal da $u = -5$, sin solución.
+
+\Apartado{La matemática detrás}Con $y = x \ln 2$, el cociente es $\tanh y$, y $r = 1/3$ corresponde a $\operatorname{artanh}\frac{1}{3} = \frac{1}{2}\ln 2$. La fórmula $x = \frac{1}{2}\log_2 \frac{1 + r}{1 - r}$ de la Generalización, obtenida por equivalencias, ya muestra que cada $r \in (-1, 1)$ da exactamente una solución. La función del primer miembro lo hace visible: es estrictamente creciente y su recorrido es $(-1, 1)$.
+% verif: limpiar
+% verif dato: g(x) = (4**x - 1)/(4**x + 1)
+\begin{Cuenta}
+\F{\M{g(x) = \dfrac{4^x - 1}{4^x + 1} = 1 - \dfrac{2}{4^x + 1}}}{$\dfrac{u - 1}{u + 1} = 1 - \dfrac{2}{u + 1}$}
+\F{\M{g'(x) = \dfrac{2 \cdot 4^x \ln 4}{(4^x + 1)^2} > 0}}{derivada de $-2\,(4^x + 1)^{-1}$; $4^x > 0$}
+\F{$g(x) \to -1$ si $x \to -\infty$ y $g(x) \to 1$ si $x \to +\infty$}{$4^x \to 0$ y $4^x \to +\infty$}
+\F{Control: $g(0) = 0 < 1/3 < 3/5 = g(1)$, luego $0 < x < 1$}{$g$ estrictamente creciente}
+\end{Cuenta}
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif dato: r = 1/3
+% verif: u = 2; x = 1/2
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · cociente de $a^x - a^{-x}$ entre $a^x + a^{-x}$}
+\begin{Cuenta}
+\F{\M{\dfrac{4^x - 1}{4^x + 1} = \dfrac{1}{3}}}{numerador y denominador por $2^x$}
+\F{\M{4^x = \dfrac{1 + 1/3}{1 - 1/3} = 2, \quad 2x = 1, \quad x = \dfrac{1}{2}}}{$u = \dfrac{1 + r}{1 - r}$; $4^x = 2^{2x}$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · sustitución $t = 2^x$, para cualquier ecuación en $2^x$}
+La sustitución sirve para toda ecuación en $2^x$, $4^x$ y $2^{-x}$, como en \VerProblema{B2018-1-2}; la pareja $2^y$, $2^{-y}$ reaparece en \VerProblema{B2015-1-3}, y $X = 2^x$ con $8^x$ y $4^x$, en \VerProblema{B2014-3}. En el examen conviene empezar por el método directo y pasar al general si la ecuación no es un cociente.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Llegar a $t^2 = 2$, tomar $t = \sqrt{2}$ y responder $x = \sqrt{2}$.}
+\DondeError{$t = 2^x$ no es la incógnita: $t = \sqrt{2}$ significa $2^x = \sqrt{2}$, de donde $x = \frac{1}{2}$. Con $x = \sqrt{2}$ el cociente vale $\frac{2^{\sqrt{2}} - 2^{-\sqrt{2}}}{2^{\sqrt{2}} + 2^{-\sqrt{2}}} \approx 0.75$, no $\frac{1}{3}$.}
+\Comprobacion{Sustituir en $2^x$: $2^{\sqrt{2}} > 2 > \sqrt{2}$, y el cambio exigía $2^x = \sqrt{2}$. Si la respuesta coincide con $t$, falta deshacer el cambio. Con el método directo, el error análogo es pasar de $4^x = 2$ a $x = 2$: $4^2 = 16 \neq 2$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para $a > 0$ con $a \neq 1$, en $\frac{a^x - a^{-x}}{a^x + a^{-x}} = r$, multiplicar numerador y denominador por $a^x$ da $\frac{u - 1}{u + 1} = r$ con $u = a^{2x}$, y de ahí $u = \frac{1 + r}{1 - r}$; solo hay solución si $-1 < r < 1$.
+\Regla Con $a > 0$, $a \neq 1$ y $t = a^x$, siempre es $t > 0$: hay que descartar las raíces no positivas y, al final, deshacer el cambio igualando exponentes.
+\end{LoQueTeLlevas}

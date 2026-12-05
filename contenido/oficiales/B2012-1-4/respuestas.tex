@@ -1,0 +1,114 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2012 · Sección 1 · Pregunta 4 (B2012-1-4)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Sustituir $\cos 2x = 2\cos^2 x - 1$ para obtener una cuadrática en $\cos x$.}
+\Pista{Factorizar y recordar que $\lvert\cos x\rvert \le 1$, antes de buscar el ángulo en $[0, \pi]$.}
+\Respuesta{\Valor{1}{$\dfrac{2\pi}{3}$}}
+\begin{Cuenta}
+\F{\Ini{\cos 2x - 5\cos x - 2}{= (2\cos^2 x - 1) - 5\cos x - 2}}{$\cos 2x = 2\cos^2 x - 1$}
+\F{\Sig{= 2\cos^2 x - 5\cos x - 3 = 0}}{cuadrática en $\cos x$}
+\F{$(2\cos x + 1)(\cos x - 3) = 0$}{factorización}
+\F{Como $\lvert\cos x\rvert \le 1$, $\cos x - 3 \le -2 < 0$; luego $\cos x = -\dfrac{1}{2}$}{se descarta $\cos x = 3$}
+\F{En $[0, \pi]$, $\cos x$ es decreciente y $\cos\dfrac{2\pi}{3} = -\dfrac{1}{2}$, luego $x = \dfrac{2\pi}{3}$}{unicidad en $[0, \pi]$}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{\pi}{3}$}{error de signo en el factor $2\cos x + 1$: da $\cos x = -\frac{1}{2}$, no $+\frac{1}{2}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Como aparece $\sin x$, conviene sustituir $\cos 2x = 1 - 2\sin^2 x$ y resolver la cuadrática en $\sin x$.}
+\Pista{Comprobar cuáles raíces de la cuadrática están en $[-1, 1]$ y contar las soluciones de cada una en $[0, 2\pi)$.}
+\Respuesta{$x = \dfrac{\pi}{2},\ \dfrac{7\pi}{6},\ \dfrac{11\pi}{6}$.}
+\begin{Cuenta}
+\F{\Ini{\cos 2x + \sin x}{= (1 - 2\sin^2 x) + \sin x}}{$\cos 2x = 1 - 2\sin^2 x$}
+\F{\Sig{= -2\sin^2 x + \sin x + 1 = 0}}{cuadrática en $\sin x$}
+\F{$2\sin^2 x - \sin x - 1 = (2\sin x + 1)(\sin x - 1) = 0$}{multiplicar por $-1$ y factorizar}
+\F{Ambas raíces están en $[-1, 1]$: $\sin x = 1$ o $\sin x = -\dfrac{1}{2}$}{no se descarta ninguna}
+\F{En $[0, 2\pi)$, $\sin x = 1$ da solo $x = \dfrac{\pi}{2}$, y $\sin x = -\dfrac{1}{2}$ da $x = \dfrac{7\pi}{6}$ y $x = \dfrac{11\pi}{6}$}{tercer y cuarto cuadrantes}
+\end{Cuenta}
+\SiSeObtuvo{solo $x = \frac{7\pi}{6},\ \frac{11\pi}{6}$}{se descartó $\sin x = 1$ por estar en el borde del rango; $1 \in [-1, 1]$ y da la solución $x = \frac{\pi}{2}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{La sección es un trapecio isósceles: escribir sus bases y su altura en función de $\theta$ y derivar el área.}
+\Pista{En la derivada aparecen $\cos 2\theta$ y $\cos\theta$: pasar a una cuadrática en $t = \cos\theta$, con $0 < t < 1$.}
+\Respuesta{$\dfrac{3\sqrt{3}}{4}$.}
+\begin{Cuenta}
+\F{Bases: $1$ y $1 + 2\cos\theta$;\qquad altura: $\sin\theta$}{cada ala avanza $\cos\theta$ y sube $\sin\theta$}
+\F{\Ini{S(\theta)}{= \dfrac{1 + (1 + 2\cos\theta)}{2}\,\sin\theta = (1 + \cos\theta)\sin\theta}}{área del trapecio}
+\F{\Ini{S'(\theta)}{= -\sin^2\theta + (1 + \cos\theta)\cos\theta = \cos\theta + \cos 2\theta}}{derivada del producto; $\cos^2\theta - \sin^2\theta = \cos 2\theta$}
+\F{\Sig{= 2\cos^2\theta + \cos\theta - 1 = (2\cos\theta - 1)(\cos\theta + 1)}}{\VerHerramienta{TRI.DOBLE}: $\cos 2\theta = 2\cos^2\theta - 1$}
+\F{Con $0 < \cos\theta < 1$, el factor $\cos\theta + 1$ es positivo: $S'(\theta) = 0$ solo si $\cos\theta = \dfrac{1}{2}$, es decir, $\theta = \dfrac{\pi}{3}$}{se descarta $\cos\theta = -1$}
+\F{$S' > 0$ en $\left(0, \dfrac{\pi}{3}\right)$ y $S' < 0$ en $\left(\dfrac{\pi}{3}, \dfrac{\pi}{2}\right)$: máximo en $\theta = \dfrac{\pi}{3}$}{signo de $2\cos\theta - 1$}
+\F{$S\left(\dfrac{\pi}{3}\right) = \left(1 + \dfrac{1}{2}\right)\dfrac{\sqrt{3}}{2} = \dfrac{3\sqrt{3}}{4}$}{}
+\end{Cuenta}
+\SiSeObtuvo{que no hay máximo en $\left(0, \frac{\pi}{2}\right)$}{se usó $\cos 2\theta = 1 - 2\cos^2\theta$, con el signo invertido: la cuadrática $2\cos^2\theta - \cos\theta - 1 = 0$ da $\cos\theta = 1$ o $-\frac{1}{2}$, ninguno en $(0, 1)$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Por el ángulo doble (\VerHerramienta{TRI.DOBLE}), $f(\cos x) = \cos 2x$: aplicar $f$ equivale a duplicar el ángulo, y aplicarla dos veces, a cuadruplicarlo.}
+\Pista{Para (2), llamar $c = f(t)$: la ecuación $f(f(t)) = f(t)$ es $f(c) = c$ (\VerHerramienta{ALG.COMP}). Resolverla en $c$ y despejar después $t$ de $f(t) = c$.}
+\Pista{Para (3), con $t = \cos x$ y el resultado de (1), la ecuación $\cos 4x = \cos 2x$ es la de (2).}
+\Respuesta{(2) $t = -1,\ -\dfrac{1}{2},\ \dfrac{1}{2},\ 1$. (3) $x = 0,\ \dfrac{\pi}{3},\ \dfrac{2\pi}{3},\ \pi$.}
+\begin{Cuenta}
+\F{(1) \M{f(\cos x) = 2\cos^2 x - 1 = \cos 2x}}{ángulo doble (\VerHerramienta{TRI.DOBLE})}
+\F{\M{f(f(\cos x)) = f(\cos 2x) = 2\cos^2 2x - 1 = \cos 4x}}{composición (\VerHerramienta{ALG.COMP}); el mismo resultado con $2x$ en lugar de $x$}
+\F{(2) Con $c = f(t)$, la ecuación $f(f(t)) = f(t)$ es \M{f(c) = c \iff 2c^2 - 1 = c \iff 2c^2 - c - 1 = 0}}{$f(c) = 2c^2 - 1$}
+\F{\M{2c^2 - c - 1 = (2c + 1)(c - 1) = 0}, de donde $c = -\frac{1}{2}$ o $c = 1$}{factorización}
+\F{$f(t) = 1 \iff 2t^2 = 2 \iff t = \pm 1$}{despejar $t$}
+\F{$f(t) = -\dfrac{1}{2} \iff 2t^2 = \dfrac{1}{2} \iff t = \pm\dfrac{1}{2}$}{despejar $t$}
+\F{Los cuatro valores, $-1$, $-\dfrac{1}{2}$, $\dfrac{1}{2}$ y $1$, están en $[-1, 1]$}{no se descarta ninguno}
+\F{(3) En $[0, \pi]$, $t = \cos x$ toma cada valor de $[-1, 1]$ exactamente una vez}{$\cos$ decreciente de 1 a $-1$}
+\F{Por (1), $\cos 4x = \cos 2x \iff f(f(t)) = f(t)$, con $t = \cos x$}{$\cos 4x = f(f(\cos x))$ y $\cos 2x = f(\cos x)$}
+\F{\M{\cos x = 1,\ \tfrac{1}{2},\ -\tfrac{1}{2},\ -1 \iff x = 0,\ \dfrac{\pi}{3},\ \dfrac{2\pi}{3},\ \pi}}{los cuatro valores de $t$ de (2), en $[0, \pi]$}
+\F{Comprobación con $x = \dfrac{2\pi}{3}$: $\cos\dfrac{8\pi}{3} = -\dfrac{1}{2} = \cos\dfrac{4\pi}{3}$}{$\frac{8\pi}{3} = 2\pi + \frac{2\pi}{3}$}
+\end{Cuenta}
+\SiSeObtuvo{(3) solo $x = \frac{\pi}{3}$ y $x = \frac{2\pi}{3}$}{se descartaron $t = \pm 1$ por ser los extremos del rango del coseno. Pertenecen a $[-1, 1]$ y dan $x = 0$ y $x = \pi$, que están en el intervalo cerrado $[0, \pi]$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Sustituir $x = \frac{3\pi}{4}$ en la ecuación: queda una ecuación de primer grado en $a$.}
+\Pista{Con el valor de $a$, usar $\cos 2x = 2\cos^2 x - 1$ (\VerHerramienta{TRI.DOBLE}) para llegar a una cuadrática en $\cos x$ y comprobar cuáles de sus raíces están en $[-1, 1]$.}
+\Respuesta{(1) $a = -\sqrt{2}$, y es el único valor. (2) Solo $x = \dfrac{3\pi}{4}$.}
+\begin{Cuenta}
+\F{(1) \M{\cos\dfrac{3\pi}{2} + a\cos\dfrac{3\pi}{4} - 1 = 0}}{sustituir $x = \frac{3\pi}{4}$}
+\F{\M{0 + a \cdot \left(-\dfrac{\sqrt{2}}{2}\right) - 1 = 0 \iff a = -\dfrac{2}{\sqrt{2}} = -\sqrt{2}}}{$\cos\frac{3\pi}{2} = 0$ y $\cos\frac{3\pi}{4} = -\frac{\sqrt{2}}{2}$}
+\F{Es el único valor: $a$ solo aparece en el término $a\cos x$ y $\cos\dfrac{3\pi}{4} \neq 0$}{ecuación de primer grado en $a$, con coeficiente distinto de 0}
+\F{(2) Con $a = -\sqrt{2}$ y $c = \cos x$: \M{2c^2 - 1 - \sqrt{2}\,c - 1 = 0 \iff 2c^2 - \sqrt{2}\,c - 2 = 0}}{$\cos 2x = 2\cos^2 x - 1$ (\VerHerramienta{TRI.DOBLE})}
+\F{$D = (-\sqrt{2})^2 - 4 \cdot 2 \cdot (-2) = 2 + 16 = 18$, de donde \M{c = \dfrac{\sqrt{2} \pm 3\sqrt{2}}{4}}}{fórmula general; $\sqrt{18} = 3\sqrt{2}$}
+\F{\M{c = \sqrt{2} \quad \text{o} \quad c = -\dfrac{\sqrt{2}}{2}}}{$\frac{4\sqrt{2}}{4}$ y $\frac{-2\sqrt{2}}{4}$}
+\F{Como $\lvert\cos x\rvert \le 1$ y $\sqrt{2} > 1$, se descarta $c = \sqrt{2}$}{fuera de $[-1, 1]$}
+\F{En $[0, \pi]$, $\cos x = -\dfrac{\sqrt{2}}{2}$ solo para $x = \dfrac{3\pi}{4}$}{$\cos$ decreciente en $[0, \pi]$}
+\F{Comprobación: el producto de las raíces es $\dfrac{-2}{2} = -1$ y $\sqrt{2} \cdot \left(-\dfrac{\sqrt{2}}{2}\right) = -1$}{Vieta}
+\end{Cuenta}
+\SiSeObtuvo{$x = \frac{\pi}{4}$ y $x = \frac{3\pi}{4}$}{se supuso que la otra raíz era $c = \frac{\sqrt{2}}{2}$, simétrica de la primera. Por Vieta el producto de las raíces es $-1$, luego la otra raíz es $\sqrt{2}$, que queda fuera de $[-1, 1]$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{Con $c = \cos x$ y $\cos 2x = 2c^2 - 1$ (\VerHerramienta{TRI.DOBLE}) la ecuación es $2c^2 + ac - 2 = 0$. Calcular su discriminante en función de $a$.}
+\Pista{Si $a^2 + 16 = k^2$, entonces $(k - \lvert a\rvert)(k + \lvert a\rvert) = 16$: los dos factores son enteros positivos de producto 16 y de la misma paridad.}
+\Pista{Para cada $a$, factorizar la cuadrática, quedarse con las raíces de $[-1, 1]$ y hallar los ángulos de $[0, \pi]$ con ese coseno. Con $a = 1$ no hay factorización con coeficientes enteros: usar la fórmula general.}
+\Respuesta{(1) $a = -3$, $a = 0$ y $a = 3$. (2) $a = 3$: $x = \dfrac{\pi}{3}$; $a = -3$: $x = \dfrac{2\pi}{3}$; $a = 0$: $x = 0$ y $x = \pi$. Con $a = 1$ sigue habiendo una solución, pero su coseno, $\dfrac{\sqrt{17} - 1}{4}$, es irracional y $x \approx 38.7^\circ$ no es un ángulo notable.}
+\begin{Cuenta}
+\F{(1) \M{\cos 2x + a\cos x - 1 = 2c^2 + ac - 2}, con $c = \cos x$}{$\cos 2x = 2c^2 - 1$ (\VerHerramienta{TRI.DOBLE})}
+\F{Discriminante: \M{D = a^2 - 4 \cdot 2 \cdot (-2) = a^2 + 16}}{$b^2 - 4ac$ con coeficientes $2$, $a$ y $-2$}
+\F{$D = k^2$ con $k \ge 0$ entero: \M{k^2 - a^2 = 16 \iff (k - \lvert a\rvert)(k + \lvert a\rvert) = 16}}{diferencia de cuadrados}
+\F{Los factores son enteros positivos de producto 16 y de la misma paridad}{su suma es $2k$, par}
+\F{Parejas posibles: $2 \cdot 8$ y $4 \cdot 4$; $1 \cdot 16$ tiene distinta paridad}{divisores de 16}
+\F{$k - \lvert a\rvert = 2$ y $k + \lvert a\rvert = 8$, de donde $k = 5$ y $\lvert a\rvert = 3$}{sumar y restar}
+\F{$k - \lvert a\rvert = 4$ y $k + \lvert a\rvert = 4$, de donde $k = 4$ y $a = 0$}{sumar y restar}
+\F{Los enteros buscados son $a = -3$, $a = 0$ y $a = 3$, con $D = 25$, $16$ y $25$}{$(-3)^2 + 16 = 25$ y $0^2 + 16 = 16$}
+\F{(2) $a = 3$: \M{2c^2 + 3c - 2 = (2c - 1)(c + 2) = 0}, de donde $c = \frac{1}{2}$ o $c = -2$}{se descarta $c = -2$, fuera de $[-1, 1]$}
+\F{$\cos x = \dfrac{1}{2}$ con $0 \le x \le \pi$: $x = \dfrac{\pi}{3}$}{$\cos$ decreciente en $[0, \pi]$: un solo $x$ por cada valor}
+\F{$a = -3$: \M{2c^2 - 3c - 2 = (2c + 1)(c - 2) = 0}, de donde $c = -\frac{1}{2}$ o $c = 2$}{se descarta $c = 2$, fuera de $[-1, 1]$}
+\F{$\cos x = -\dfrac{1}{2}$ con $0 \le x \le \pi$: $x = \dfrac{2\pi}{3}$}{$\cos\frac{2\pi}{3} = -\frac{1}{2}$}
+\F{$a = 0$: \M{2c^2 - 2 = 0 \iff c = 1 \text{ o } c = -1}}{las dos raíces están en $[-1, 1]$}
+\F{$\cos x = 1$ da $x = 0$ y $\cos x = -1$ da $x = \pi$: dos soluciones}{extremos del intervalo}
+\F{$a = 1$: $D = 1 + 16 = 17$, que no es un cuadrado perfecto, y \M{c = \dfrac{-1 \pm \sqrt{17}}{4}}}{fórmula general}
+\F{Solo $\dfrac{\sqrt{17} - 1}{4} \approx 0.781$ está en $[-1, 1]$; la otra raíz vale $\dfrac{-1 - \sqrt{17}}{4} \approx -1.281$}{se descarta la raíz menor que $-1$}
+\F{Una solución, $x = \arccos\dfrac{\sqrt{17} - 1}{4} \approx 0.675 \approx 38.7^\circ$, cuyo coseno es irracional}{no es un ángulo notable}
+\F{El producto de las raíces es $\dfrac{-2}{2} = -1$ para todo $a$: si una raíz está en $(-1, 1)$, la otra tiene valor absoluto mayor que 1}{Vieta; por eso, con $a \neq 0$, solo una raíz sirve}
+\end{Cuenta}
+La propiedad que se aprovecha es que el discriminante $a^2 + 16$ sea un cuadrado perfecto: las raíces en $c$ son racionales, la ecuación se factoriza como en el problema oficial ($9 + 16 = 25$) y las soluciones son ángulos notables. El número de soluciones no depende de ella, porque lo fija el producto de las raíces, $-1$; lo que se pierde sin la propiedad es el valor exacto: con $a = 1$, $\cos x$ es irracional y la solución solo puede escribirse con $\arccos$.
+\SiSeObtuvo{$a = 3$ y $a = -3$ solamente}{no se probó $a = 0$: $D = 16 = 4^2$ también es un cuadrado perfecto ($k = 4$ y $\lvert a\rvert = 0$) y da dos soluciones.}
+\end{SolucionPractica}

@@ -1,0 +1,57 @@
+% =====================================================================
+%  Cara B · MEXT 2018 · Sección 1 · Pregunta 4 (B2018-1-4)
+% =====================================================================
+% verif dato: f(x) = sin(3*x)
+\FiguraLateral[El arco azul corresponde a $u = 3x \in [\frac{5\pi}{6}, 2\pi]$. El polo norte $(0, 1)$ queda fuera, luego el máximo es $\frac{1}{2}$ en $u = \frac{5\pi}{6}$, mientras que $(0, -1)$ está dentro (mínimo $-1$ en $u = \frac{3\pi}{2}$).]{solucion}
+\begin{Estrategia}
+Se piden el máximo y el mínimo de $\sin 3x$ para $\frac{5}{18}\pi \le x \le \frac{2}{3}\pi$. MEXT evalúa la lectura correcta de los extremos cuando el argumento está escalado por una frecuencia distinta de $1$. La señal es el argumento $3x$ con extremos de denominador $18$: el arco resultante cae en ángulos notables. Hacemos la sustitución $u = 3x$ (\VerHerramienta{TRI.MAXMIN}), multiplicamos la desigualdad por $3$ para obtener el arco exacto de $u$ y \idea{leemos la ordenada en ese arco} sobre la circunferencia unitaria.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: mx = Rational(1, 2); mn = -1
+\begin{Cuenta}
+\F{Sea $u = 3x$; al multiplicar $\dfrac{5}{18}\pi \le x \le \dfrac{2}{3}\pi$ por $3 > 0$:\newline
+   \M{\dfrac{5}{6}\pi \le u \le 2\pi}}{transformación del dominio}
+\F{El arco $\left[\dfrac{5\pi}{6}, 2\pi\right]$ no contiene a $\dfrac{\pi}{2}$ ni a $\dfrac{5\pi}{2}$, luego $\sin u$ no alcanza $1$}{polo norte fuera del arco}
+\F{En $\left[\dfrac{5\pi}{6}, \pi\right]$, $\sin u$ decrece de $\sin\dfrac{5\pi}{6} = \dfrac{1}{2}$ a $0$; en $[\pi, 2\pi]$, $\sin u \le 0$}{recorrido del segundo al cuarto cuadrante}
+\F{Por tanto, el máximo es $\dfrac{1}{2}$, alcanzado en $u = \dfrac{5\pi}{6}$~($x = \tfrac{5\pi}{18}$)}{extremo izquierdo del arco}
+\F{Como $\dfrac{5\pi}{6} < \dfrac{3\pi}{2} < 2\pi$, el mínimo de $\sin u$ es $\sin\dfrac{3\pi}{2} = -1$, en~$x = \dfrac{\pi}{2}$}{polo sur dentro del arco}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{1}{2}$}\Valor{2}{$-1$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para $\sin(\omega x)$ en $[x_1, x_2]$ con $\omega > 0$, sea $L = \omega(x_2 - x_1)$ la longitud del arco recorrido en la circunferencia unitaria. Si $L \ge 2\pi$, se alcanzan $1$ y $-1$ sin más comprobación; si $\pi \le L < 2\pi$, se alcanza al menos uno de los dos y hay que localizar cuál; si $L < \pi$, puede no alcanzarse ninguno. En todos los casos decide la posición de los polos $\frac{\pi}{2} + m\pi$ respecto de $[\omega x_1, \omega x_2]$: aquí $L = 2\pi - \frac{5\pi}{6} = \frac{7\pi}{6}$, del segundo régimen.
+
+\Apartado{La matemática detrás}El factor $3$ en $\sin 3x$ comprime el periodo de $2\pi$ a $\frac{2\pi}{3}$: un intervalo de longitud $\frac{7\pi}{18}$ en $x$ (menos de un cuarto de vuelta en la escala original) se triplica a $\frac{7\pi}{6}$ radianes para $u = 3x$. Todo arco de longitud al menos $\pi$ contiene algún polo, de modo que aquí se alcanza $1$ o $-1$; cuál de los dos lo decide la posición: el arco va de $\frac{5\pi}{6}$ a $2\pi$, contiene el polo sur $u = \frac{3\pi}{2}$ (donde $\sin u = -1$), empieza pasado el polo norte $u = \frac{\pi}{2}$ y termina en $2\pi$, antes de $\frac{5\pi}{2}$.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · cambio de variable $u = 3x$}
+\begin{Cuenta}
+\F{\M{u = 3x \in \left[\dfrac{5\pi}{6}, 2\pi\right]}}{Herramienta}
+\F{Máximo en $u = \dfrac{5\pi}{6}$: $\dfrac{1}{2}$; mínimo en $u = \dfrac{3\pi}{2}$: $-1$}{$\frac{\pi}{2}$ fuera: se comparan los bordes, $\frac{1}{2} > \sin 2\pi = 0$; $\frac{3\pi}{2}$ dentro}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2.5 min · puntos críticos con la derivada}
+% verif dato: f(x) = sin(3*x)
+\begin{Cuenta}
+\F{$f'(x) = 3\cos 3x = 0$ en $\left[\dfrac{5\pi}{18}, \dfrac{2\pi}{3}\right]$ solo ocurre cuando $3x = \dfrac{3\pi}{2}$, es decir, $x = \dfrac{\pi}{2}$}{única raíz de $\cos u = 0$ en $[\frac{5\pi}{6}, 2\pi]$}
+\F{$f\left(\dfrac{5\pi}{18}\right) = \dfrac{1}{2}$, $f\left(\dfrac{\pi}{2}\right) = -1$, $f\left(\dfrac{2\pi}{3}\right) = 0$}{comparación de candidato y extremos}
+\end{Cuenta}
+La sustitución $u = 3x$ permite hallar los extremos en dos renglones; la derivada (\VerHerramienta{CAL.EXTR}) sirve igualmente para cualquier función trigonométrica derivable en un cerrado.
+
+El mismo guion, trasladar el intervalo al argumento y examinar qué polos contiene, es el de \VerProblema{B2019-1-5}, tras la síntesis armónica, y el de \VerProblema{B2016-1-3}, tras pasar de suma a producto; aplicada a una ecuación, la misma traslación aparece en \VerProblema{B2024-1-3} ($u = 2x$).
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como el seno alcanza como máximo $1$ y como mínimo $-1$, el máximo de $\sin 3x$ es $1$ y el mínimo es $-1$.}
+\DondeError{Se usó el rango global $[-1, 1]$ sin transformar el intervalo $\frac{5\pi}{18} \le x \le \frac{2\pi}{3}$ a $u = 3x \in \left[\frac{5\pi}{6}, 2\pi\right]$. Para obtener $\sin 3x = 1$ haría falta $3x = \frac{\pi}{2}$ ($x = \frac{\pi}{6}$) o $3x = \frac{5\pi}{2}$ ($x = \frac{5\pi}{6}$), ambos fuera del dominio.}
+\Comprobacion{Reducir a denominador común $18$: $\frac{5\pi}{18} \le x \le \frac{12\pi}{18}$. Los ángulos donde $\sin 3x = 1$ son $x = \frac{3\pi}{18}, \frac{15\pi}{18}, \ldots$, ninguno dentro del rango; en cambio, $x = \frac{9\pi}{18} = \frac{\pi}{2}$ sí está dentro y da $-1$. El error simétrico es evaluar solo los bordes, $\sin\frac{5\pi}{6} = \frac{1}{2}$ y $\sin 2\pi = 0$, y dar $0$ como mínimo: cada extremo se decide por separado, y aquí el polo sur sí cae dentro.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Ante $\sin(\omega x + \theta)$ o $\cos(\omega x + \theta)$ con $\omega > 0$ y $x \in [x_1, x_2]$, pasar primero al intervalo del argumento, $u \in [\omega x_1 + \theta, \omega x_2 + \theta]$, y solo entonces buscar los extremos.
+\Regla Se alcanza $1$ (o $-1$) solo si un polo norte $\frac{\pi}{2} + 2k\pi$ (o sur $-\frac{\pi}{2} + 2k\pi$) del seno cae dentro del arco transformado; si no, ese extremo está en un borde y se decide comparando los dos bordes. Para el coseno, los polos son $2k\pi$ (máximo) y $\pi + 2k\pi$ (mínimo).
+\end{LoQueTeLlevas}

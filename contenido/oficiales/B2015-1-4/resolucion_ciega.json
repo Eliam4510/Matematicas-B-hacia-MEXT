@@ -1,0 +1,7 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "512"
+  ],
+  "notas": "Desenrollando los 5 logaritmos de fuera hacia dentro: log_3(log_2(log_3(log_2 x))) > 0 <=> log_2(log_3(log_2 x)) > 1 <=> log_3(log_2 x) > 2 <=> log_2 x > 9 <=> x > 2^9 = 512."
+}

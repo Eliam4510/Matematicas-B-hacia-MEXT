@@ -1,0 +1,43 @@
+% =====================================================================
+%  Herramienta · Vectores paralelos y perpendiculares (VEC.PARAL)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2006 · Sección 1 · Pregunta 4). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[El vector $(-b, a)$ es $(a, b)$ girado $90^\circ$, y por eso perpendicular a él; la recta discontinua contiene a los paralelos a $(a, b)$.]{herramienta}
+\begin{Resultado}
+Sean $\vec{u}$ y $\vec{v}$ vectores no nulos del plano o del espacio.
+\begin{Lista}
+\item \Entrada{Paralelos:} $\vec{u} \parallel \vec{v}$ si y solo si $\vec{u} = t\,\vec{v}$ para algún $t \in \mathbb{R}$ (con $t > 0$ si tienen el mismo sentido). En el plano, con $\vec{u} = (u_1, u_2)$ y $\vec{v} = (v_1, v_2)$, equivale a \idea{$u_1 v_2 - u_2 v_1 = 0$}, sin cocientes.
+\item \Entrada{Perpendiculares:} $\vec{u} \perp \vec{v}$ si y solo si $\vec{u} \cdot \vec{v} = 0$, es decir, $u_1 v_1 + u_2 v_2 = 0$ (más $u_3 v_3$ en el espacio). En el plano, los perpendiculares a $(a, b) \neq (0, 0)$ son los múltiplos no nulos de $(-b, a)$.
+\item \Entrada{Puntos alineados:} si $\mathrm{A} \neq \mathrm{B}$, el punto $\mathrm{C}$ está en la recta $\mathrm{AB}$ si y solo si $\overrightarrow{\mathrm{AC}} = t\,\overrightarrow{\mathrm{AB}}$ para algún $t$, es decir, $\mathrm{C} = \mathrm{A} + t\,(\mathrm{B} - \mathrm{A})$.
+\end{Lista}
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Si $\vec{u} = t\,\vec{v}$:\newline
+   \M{u_1 v_2 - u_2 v_1 = t v_1 v_2 - t v_2 v_1 = 0}}{sustituir $u_1 = t v_1$ y $u_2 = t v_2$}
+\F{Recíproco: sea $u_1 v_2 = u_2 v_1$ y, por ejemplo, $v_1 \neq 0$. Con $t = \dfrac{u_1}{v_1}$:\newline
+   \M{u_1 = t v_1, \qquad u_2 = \dfrac{u_1 v_2}{v_1} = t v_2}}{se despeja $u_2$ de la condición; si $v_1 = 0$, entonces $v_2 \neq 0$ y se usa $t = u_2 / v_2$}
+\F{Con $\vec{u}, \vec{v} \neq \vec{0}$ y $\theta$ el ángulo entre ellos:\newline
+   \M{\vec{u} \cdot \vec{v} = \lvert\vec{u}\rvert\,\lvert\vec{v}\rvert \cos\theta = 0 \iff \cos\theta = 0}}{los módulos no se anulan; $\theta = 90^\circ$}
+\F{Con $\vec{w} = (-b, a)$:\newline
+   \M{u_1 a - u_2 (-b) = u_1 a + u_2 b = \vec{u} \cdot (a, b)}}{el determinante de $\vec{u}$ y $\vec{w}$ es el producto escalar de $\vec{u}$ y $(a, b)$}
+\F{Por tanto, $\vec{u} \perp (a, b) \iff \vec{u} \parallel (-b, a)$}{criterios de paralelismo y de perpendicularidad}
+\F{La recta por $\mathrm{A}$ de dirección no nula $\mathrm{B}-\mathrm{A}$ se parametriza como $\mathrm{A}+t\,(\mathrm{B}-\mathrm{A})$, con $t\in\mathbb R$.\FinDemostracion}{$t=0$ da $\mathrm{A}$ y $t=1$ da $\mathrm{B}$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item En el plano, el enunciado dice «paralelos» o «alineados» y los vectores o los puntos traen una incógnita: se anula el determinante. Si la incógnita aparece en una componente de cada vector, la ecuación puede ser de segundo grado, como en \VerProblema{B2023-1-6}.
+\item Tres puntos del espacio, uno de ellos con coordenadas desconocidas y alguna ya dada: el parámetro $t$ de $\mathrm{C} = \mathrm{A} + t\,(\mathrm{B} - \mathrm{A})$ se despeja de la coordenada conocida y da las demás, como en \VerProblema{B2006-1-4}.
+\item El enunciado dice «perpendicular», «ortogonal» o «ángulo recto»: producto escalar nulo. En el plano, un vector perpendicular a $(a, b)$ se escribe sin resolver nada: $k\,(-b, a)$.
+\item Con rectas no verticales de pendientes $m_1$ y $m_2$, sus direcciones son $(1, m_1)$ y $(1, m_2)$: el determinante da $m_2 - m_1 = 0$ y el producto escalar, $1 + m_1 m_2 = 0$, es decir, igual pendiente, como en \VerProblema{B2019-1-3}, o producto $-1$, como en \VerProblema{B2017-2}.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si algún vector es nulo, ambas condiciones se cumplen sin decir nada ($\vec{0} \cdot \vec{v} = 0$ y el determinante vale $0$): hay que comprobar a mano que la solución no lo anule. En el espacio, $\vec{u} \cdot \vec{v} = 0$ determina un plano cuyos vectores no nulos son perpendiculares a $\vec{u}$, por ejemplo $(2, -1, 0)$ y $(3, 0, -1)$ para $\vec{u} = (1, 2, 3)$, de modo que hace falta otra condición, y no hay allí un giro único $(a, b) \to (-b, a)$ ni un determinante $2 \times 2$ que decida el paralelismo; los cocientes $u_1/v_1 = u_2/v_2 = u_3/v_3$ tampoco valen si alguna componente de $\vec{v}$ es nula, como en $(3, 0, 4)$. Allí se plantea $\vec{u} = t\,\vec{v}$ componente a componente: $t$ sale de una componente no nula de $\vec{v}$ y se comprueba en las otras dos. Además, que dos direcciones sean perpendiculares no asegura que las rectas se corten: el eje $x$, de dirección $(1, 0, 0)$, y la recta que pasa por $(0, 0, 1)$ con dirección $(0, 1, 0)$ son perpendiculares en dirección y no tienen ningún punto común.
+\end{CuandoNoSirve}
+\end{Herramienta}

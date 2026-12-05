@@ -1,0 +1,7 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\sqrt{3}"
+  ],
+  "notas": "Pendiente secante 1/2, f'(c) = 3c^2 - 1/2 = 1/2 => c = 1/sqrt(3) > 0. Casilla = denominador sqrt(3)."
+}

@@ -1,0 +1,48 @@
+% =====================================================================
+%  Para profundizar · MEXT 2014 · Sección 1 · Pregunta 3 (B2014-1-3)
+%  Opcional: solo si aporta una herramienta de nivel real. Empieza
+%  SIEMPRE con \Puente{…}: la frase que une el problema con el tema.
+% =====================================================================
+\begin{ParaProfundizar}{Funciones homográficas y matrices: la composición como producto}
+\Puente{La configuración del problema, dos funciones homográficas ligadas por $f(g(x)) = x$, reaparece cada vez que un enunciado compone o invierte cocientes de funciones lineales. Escribir los coeficientes como una matriz convierte la composición en un producto de matrices y evita las fracciones anidadas.}
+A cada función $f(x) = \frac{ax + b}{cx + d}$ con $ad - bc \neq 0$ se le asocia la matriz de sus coeficientes, $M_f$. La asociación respeta la composición y \idea{no distingue entre matrices proporcionales}.
+
+\begin{Formula}
+\Entrada{Fórmula.}Si $f$ y $g$ son homográficas, $f(g(x))$ es la homográfica de matriz $M_f M_g$:
+\[ \begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} p & q \\ r & s \end{pmatrix} = \begin{pmatrix} ap + br & aq + bs \\ cp + dr & cq + ds \end{pmatrix}. \]
+Dos matrices proporcionales dan la misma función. De ahí se leen dos hechos. Primero, $f(g(x)) = x$ si y solo si $M_g$ es proporcional a $\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$, la matriz de $f^{-1}$. Segundo, si $c \neq 0$, $f(f(x)) = x$ si y solo si $a + d = 0$.
+\end{Formula}
+
+\Subtema{Demostración}
+% verif dato: f(x) = (a*x + b)/(c*x + d); g(x) = (p*x + q)/(r*x + s)
+\begin{Cuenta}
+\F{\Ini{f(g(x))}{= \dfrac{a\,\dfrac{px + q}{rx + s} + b}{c\,\dfrac{px + q}{rx + s} + d}}}{sustituir $g(x)$ en $f$}
+\F{\Sig{= \dfrac{a(px + q) + b(rx + s)}{c(px + q) + d(rx + s)}}}{multiplicar arriba y abajo por $rx + s$}
+\F{\Sig{= \dfrac{(ap + br)\,x + (aq + bs)}{(cp + dr)\,x + (cq + ds)}}}{agrupar: son los coeficientes de $M_f M_g$}
+\F{Si $f(g(x)) = x$, quitando el denominador:\newline
+   \M{(ap + br)\,x + aq + bs = (cp + dr)\,x^2 + (cq + ds)\,x}}{vale para infinitos $x$: identidad de polinomios}
+\F{$cp + dr = 0$, $aq + bs = 0$ y $ap + br = cq + ds$, es decir, $M_f M_g = \lambda I$ con $\lambda \neq 0$}{coeficientes de $x^2$, de $x^0$ y de $x$; el denominador no es nulo}
+\F{Recíprocamente, la matriz $\lambda I$ ($\lambda \neq 0$) da $\dfrac{\lambda x + 0}{0 \cdot x + \lambda} = x$}{$M_f M_g = \lambda I$ implica $f(g(x)) = x$}
+\F{\M{\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix} = (ad - bc)\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}}}{producto fila por columna}
+\F{\M{(ad - bc)\,M_g = \lambda \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}}}{de $M_f M_g = \lambda I$, multiplicando a la izquierda por la matriz de la fila anterior}
+\F{Recíprocamente, si $M_g = \mu \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$ con $\mu \neq 0$, $M_f M_g = \mu\,(ad - bc)\,I$}{el producto de arriba por $\mu$: es $\lambda I$}
+\F{\M{M_f^2 = \begin{pmatrix} a^2 + bc & b(a + d) \\ c(a + d) & d^2 + bc \end{pmatrix}}}{producto de $M_f$ por sí misma}
+\F{Si $a + d = 0$: $M_f^2 = (a^2 + bc)\,I$, con $a^2 + bc = -(ad - bc) \neq 0$, y $f(f(x)) = x$}{$d = -a$, de donde $d^2 = a^2$}
+\F{Si $f(f(x)) = x$, $M_f^2 = \lambda I$; con $c \neq 0$, $c\,(a + d) = 0$ da $a + d = 0$\FinDemostracion}{caso $g = f$; fuera de la diagonal, ceros}
+\end{Cuenta}
+
+\Subtema{Aplicación a la configuración del problema}
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\begin{pmatrix} 3 & 1 \\ 2 & 1 \end{pmatrix}\begin{pmatrix} p & 1 \\ 2 & -3 \end{pmatrix} = \begin{pmatrix} 3p + 2 & 0 \\ 2p + 2 & -1 \end{pmatrix}}}{producto $M_f M_g$, fila por columna}
+\F{\M{\begin{pmatrix} 3p + 2 & 0 \\ 2p + 2 & -1 \end{pmatrix} = \lambda \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \quad \lambda = -1}}{la entrada $(2, 2)$ da $\lambda$}
+\F{\M{2p + 2 = 0 \quad\text{y}\quad 3p + 2 = -1}: las dos dan $p = -1$}{las entradas $(2, 1)$ y $(1, 1)$}
+\end{Cuenta}
+
+\Subtema{Dónde ahorra tiempo en el examen}
+\begin{Lista}
+\item \VerProblema{B2014-1-3}, este mismo problema: la relación $f(g(x)) = x$ con dos funciones homográficas se reduce a que el producto de sus matrices sea un múltiplo de la identidad; da el parámetro sin fracciones anidadas.
+\item \VerProblema{B2016-3}: la iteración $f^n$ de $f(x) = ax + b$ corresponde a la potencia $n$-ésima de la matriz $\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}$.
+\item \VerProblema{B2020-1-2}: ecuación con $f(f(x))$ y $f$ homográfica, donde el cuadrado de $M_f$ evita componer fracciones de dos pisos.
+\end{Lista}
+\end{ParaProfundizar}

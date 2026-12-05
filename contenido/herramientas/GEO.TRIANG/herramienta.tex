@@ -1,0 +1,44 @@
+% =====================================================================
+%  Herramienta · Triángulos: lados, ángulos y áreas (GEO.TRIANG)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2007 · Sección 1 · Pregunta 4).
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Altura $h = b\sin A$ trazada desde $\mathrm{C}$ sobre la recta $\mathrm{AB}$.]{herramienta}
+\begin{Resultado}
+En todo triángulo $\mathrm{ABC}$ de lados $a = \mathrm{BC}$, $b = \mathrm{CA}$, $c = \mathrm{AB}$, ángulos $A, B, C \in (0, \pi)$, área $S$ y circunradio $R$:
+\begin{Lista}
+\item \Entrada{Suma de ángulos:} $A + B + C = \pi$; el ángulo exterior en un vértice es la suma de los dos interiores no adyacentes.
+\item \Entrada{Ley de cosenos:} $a^2 = b^2 + c^2 - 2bc\cos A$ (y análogamente para $b^2$ y $c^2$); despejada, $\cos A = \frac{b^2 + c^2 - a^2}{2bc}$, donde se resta el cuadrado del lado opuesto a $A$.
+\item \Entrada{Ley de senos:} $\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R$.
+\item \Entrada{Área:} \idea{$S = \frac{1}{2}bc\sin A$} $= \frac{1}{2}ca\sin B = \frac{1}{2}ab\sin C$.
+\end{Lista}
+\end{Resultado}
+
+% verif dato: h = b*sin(A)
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Altura desde $\mathrm{C}$ sobre la recta $\mathrm{AB}$: $h = b\sin A$.\newline
+   \Ini[Área:]{S}{= \dfrac{1}{2}ch = \dfrac{1}{2}bc\sin A}}{$A \in (0, \pi)$: $\sin(\pi - A) = \sin A$; análogamente $\frac{1}{2}ca\sin B$ y $\frac{1}{2}ab\sin C$}
+\F{Proyección dirigida sobre $\mathrm{AB}$: $\mathrm{AH} = b\cos A$}{$\mathrm{BH} = \lvert c - b\cos A\rvert$ en todo caso}
+\F{Por Pitágoras en $\triangle\mathrm{CHB}$:\newline
+   \Ini{a^2}{= h^2 + (c - b\cos A)^2}}{si $B = \frac{\pi}{2}$, $\mathrm{H} = \mathrm{B}$ y queda $a = h$}
+\F{\Sig{= b^2\sin^2 A + c^2 - 2bc\cos A + b^2\cos^2 A}}{$h = b\sin A$}
+\F{\Sig{= b^2 + c^2 - 2bc\cos A}}{$\sin^2 A + \cos^2 A = 1$}
+\F{Igualando áreas y dividiendo por $\dfrac{1}{2}abc > 0$:\newline
+   \M{\dfrac{\sin A}{a} = \dfrac{\sin B}{b} = \dfrac{\sin C}{c}}}{$a, b, c > 0$}
+\F{Si $A = \dfrac{\pi}{2}$, $\mathrm{BC}$ es un diámetro de la circunferencia circunscrita y $a = 2R = 2R\sin A$.}{ángulo inscrito en una semicircunferencia}
+\F{Si $A \neq \dfrac{\pi}{2}$, sea $\mathrm{BD}$ el diámetro por $\mathrm{B}$: $\angle\mathrm{BCD} = \dfrac{\pi}{2}$, y $\angle\mathrm{BDC}$ vale $A$ o $\pi - A$ según $\mathrm{D}$ y $\mathrm{A}$ estén del mismo lado de $\mathrm{BC}$ o de lados opuestos. En ambos casos $\sin\angle\mathrm{BDC} = \sin A$, y en el triángulo rectángulo $\mathrm{BCD}$ queda $a = \mathrm{BD}\sin\angle\mathrm{BDC} = 2R\sin A$.\FinDemostracion}{los inscritos en la cuerda $\mathrm{BC}$ miden $\frac{1}{2}\angle\mathrm{BOC}$ o $\pi - \frac{1}{2}\angle\mathrm{BOC}$, consecuencia del ángulo central (\VerHerramienta{GEO.CIRCUNS})}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Se dan los tres lados y se pide un ángulo o su coseno: ley de cosenos despejada, con el lado opuesto al ángulo pedido como el que se resta. Con $\cos A$ conocido, la cadena continúa: $\sin A = \sqrt{1 - \cos^2 A} > 0$ y, con él, $S = \frac{1}{2}bc\sin A$ y $R = \frac{a}{2\sin A}$.
+\item Se conocen dos lados y el ángulo comprendido y se busca el tercer lado o el área $S = \frac{1}{2}bc\sin A$. Así, con dos lados y el ángulo comprendido de $60^\circ$, la ley de cosenos da el tercer lado y después la ley de senos, el circunradio (\VerProblema{B2008-2}); la ley de cosenos también da una distancia entre centros (\VerProblema{B2014-2}), y el área $\frac{1}{2}ab\sin C$ sirve con dos radios y su ángulo central (\VerProblema{B2006-2}).
+\item Se conocen un lado y dos ángulos y se pide otro lado: completar el tercer ángulo con $A + B + C = \pi$ y aplicar $\frac{a}{\sin A} = \frac{b}{\sin B}$. Se conocen un lado y su ángulo opuesto y se pide el circunradio, o al revés: $R = \frac{a}{2\sin A}$.
+\item En cuadriláteros, rectángulos o polígonos, trazar una diagonal para descomponerlos en triángulos y, antes de aplicar las leyes, determinar los ángulos que se puedan (suma $\pi$, suplementarios, opuestos por el vértice, alternos internos entre paralelas, ángulo exterior). Si aparece un triángulo rectángulo con un ángulo notable, bastan las razones trigonométricas o las proporciones $1 : \sqrt{3} : 2$ y $1 : 1 : \sqrt{2}$, más rápidas que las leyes generales, como en \VerProblema{B2023-1-3}.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si solo se conocen los tres ángulos, el triángulo queda determinado salvo semejanza y no pueden hallarse lados ni área, solo las razones $a : b : c$, que coinciden con $\sin A : \sin B : \sin C$. Con dos lados y el ángulo opuesto a uno de ellos la ley de senos puede dar dos triángulos (caso ambiguo), porque el seno no distingue $A$ de $\pi - A$; en cambio, la ley de cosenos, planteada como ecuación cuadrática en el lado desconocido, da un triángulo por cada raíz positiva, pues el coseno es inyectivo en $(0, \pi)$ y su signo separa el agudo del obtuso, de modo que no hay que probar $B$ y $\pi - B$; o bien se observa que, si el ángulo dado se opone al lado mayor, el otro ángulo es agudo y la solución es única. Cuando intervienen ángulos inscritos o un centro $\mathrm{O}$ equidistante de los vértices, hay que combinar estas leyes con el ángulo central (\VerHerramienta{GEO.CIRCUNS}).
+\end{CuandoNoSirve}
+\end{Herramienta}

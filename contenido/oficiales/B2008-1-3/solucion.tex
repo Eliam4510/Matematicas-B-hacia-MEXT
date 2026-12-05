@@ -1,0 +1,59 @@
+% =====================================================================
+%  Cara B · MEXT 2008 · Sección 1 · Pregunta 3 (B2008-1-3)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+Se pide resolver una inecuación logarítmica con un solo logaritmo de base $2 > 1$ y una desigualdad no estricta ($\le$). MEXT evalúa la lectura del dominio estricto ($u > 0$) y la conservación del sentido por ser $\log_2$ estrictamente creciente (\VerHerramienta{LOG.INEC}). La plantilla $\{\,\cnum{1} < x \le \cnum{2}\,\}$ ya trae los símbolos: el $<$ estricto de la izquierda indica que esa casilla es el borde del dominio ($x + 1 = 0$) y el $\le$ de la derecha, que sale de la inecuación ($x + 1 = 2^3$). El punto clave es \idea{reconocer que cada casilla tiene un origen distinto}: dominio a la izquierda, desigualdad a la derecha.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{Dominio: $x + 1 > 0$, es decir, $x > -1$}{estricto ($> 0$): $\log_2 0$ no existe}
+\F{En $x > -1$: \M{\log_2(x + 1) \le 3 = \log_2 8}}{$3 = \log_2 2^3 = \log_2 8$}
+\F{\M{\iff x + 1 \le 8 \iff x \le 7}}{$\log_2$ es estrictamente creciente ($2 > 1$): conserva $\le$}
+\F{Intersección con el dominio $x > -1$: \M{-1 < x \le 7}}{extremo izquierdo abierto ($<$) y derecho cerrado ($\le$)}
+\F{Comprobación: en $x = 7$, $\log_2 8 = 3 \le 3$; en $x = -1$, $\log_2 0$ no existe; en $x = 0$, $\log_2 1 = 0 \le 3$}{extremos y punto interior}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$-1$}\Valor{2}{7}}
+
+\begin{Discusion}
+\Apartado{Cuatro casos: cuándo el dominio añade una cota}Tras quitar el logaritmo, el dominio $u > 0$ solo añade información si $u$ queda acotado por arriba; si queda $u \ge b^c$, ya está contenido, porque $b^c > 0$:
+% verif: limpiar
+\begin{Cuenta}
+\F{$b > 1$ y $\log_b u \le c$: \M{0 < u \le b^c}}{conserva el sentido; el dominio añade la cota inferior}
+\F{$b > 1$ y $\log_b u \ge c$: \M{u \ge b^c}}{conserva el sentido; el dominio ya se cumple}
+\F{$0 < b < 1$ y $\log_b u \le c$: \M{u \ge b^c}}{invierte el sentido; el dominio ya se cumple}
+\F{$0 < b < 1$ y $\log_b u \ge c$: \M{0 < u \le b^c}}{invierte el sentido; el dominio añade la cota inferior}
+\end{Cuenta}
+El extremo que viene del dominio es siempre abierto. Este problema es el primer caso.
+
+\Apartado{Generalización: argumento decreciente}Si el argumento es $ax + d$ con $a < 0$, como $1 - 2x$, al despejar $x$ el extremo abierto del dominio pasa a la derecha y el cerrado, a la izquierda:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\log_2(1 - 2x) \le 3 \iff 0 < 1 - 2x \le 8}}{quitar el logaritmo ($2 > 1$)}
+\F{\M{\iff -\dfrac{7}{2} \le x < \dfrac{1}{2}}}{restar $1$ y dividir entre $-2$ invierte los lados}
+\end{Cuenta}
+
+\Apartado{Despeje algebraico frente a lectura gráfica}
+\begin{MetodoDirecto}{Despeje con dominio explícito}{≈ 45 s · directo en examen}
+Escribir de una vez $0 < x + 1 \le 2^3$ y restar $1$ en los tres miembros: $-1 < x \le 7$. Es la Solución condensada en un renglón.
+\end{MetodoDirecto}
+\TituloMetodo{Lectura gráfica de $y = \log_2(x + 1)$}{≈ 1.5 min · útil como comprobación visual}
+La gráfica de $y = \log_2(x + 1)$ resulta de trasladar $y = \log_2 x$ una unidad a la izquierda: su asíntota vertical está en $x = -1$ (valor excluido) y corta la recta horizontal $y = 3$ en $x = 7$ (valor incluido por $\le$). Como la curva crece, queda en o por debajo de $y = 3$ exactamente en $(-1, 7]$.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Del despeje $x + 1 \le 2^3 = 8$ resulta $x \le 7$; sin cota inferior que escribir, se rellena la primera casilla con $0$, por pensar que el logaritmo exige $x > 0$ en lugar de $x + 1 > 0$ (o se escribe $8$ en la segunda casilla por no restar $1$).}
+\DondeError{El dominio se impone al argumento completo: $x + 1 > 0$, no $x > 0$. Con $0 < x \le 7$ se pierden soluciones como $x = -\frac{1}{2}$, donde $\log_2 \frac{1}{2} = -1 \le 3$. Escribir $8$ en la segunda casilla confunde $x + 1 \le 8$ con $x \le 8$: en $x = 8$, $\log_2 9 > 3$ y la desigualdad no se cumple. Y el despeje $x + 1 \le 8$ por sí solo deja pasar valores como $x = -3$, donde el logaritmo no existe.}
+\Comprobacion{Evaluar los dos extremos, un punto entre $-1$ y $0$ y el entero siguiente al extremo derecho: en $x = 7$, $\log_2 8 = 3 \le 3$ se cumple; en $x = -1$, $\log_2 0$ no existe; en $x = -\frac{1}{2}$, $\log_2 \frac{1}{2} = -1 \le 3$ se cumple, de modo que la primera casilla no puede ser $0$; en $x = 8$, $\log_2 9 > 3$ no se cumple, de modo que la segunda no puede ser $8$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Tras quitar el logaritmo, el dominio $u > 0$ añade una cota solo si $u$ queda acotado por arriba: $b > 1$ con $\le$ y $0 < b < 1$ con $\ge$ dan $0 < u \le b^c$; los otros dos casos dan $u \ge b^c$.
+\Regla Comprobar ambos extremos en la expresión original distingue de inmediato un borde excluido por el dominio de un borde incluido por $\le$.
+\Regla Cuando el dominio añade una cota, ese extremo es la frontera del dominio, siempre abierto, y no una solución de la desigualdad despejada: el izquierdo, aquí y en \VerProblema{B2014-1-4}. Si no la añade, la respuesta ya está dentro del dominio, como en \VerProblema{B2015-1-4}.
+\end{LoQueTeLlevas}

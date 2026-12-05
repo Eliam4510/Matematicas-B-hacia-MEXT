@@ -1,0 +1,93 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2013 · Sección 1 · Pregunta 1 (B2013-1-1)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Sustituir $t = \cos x \in [-1, 1]$.}
+\Pista{Completar el cuadrado de $-t^2 + t + 20$ y notar el signo del coeficiente principal.}
+\Pista{El mínimo de una parábola cóncava hacia abajo en $[-1, 1]$ cae en el extremo más lejano del vértice.}
+\Respuesta{\Valor{1}{18}}
+% verif dato: f(x) = (4 + cos(x))*(5 - cos(x)); g(t) = -t**2 + t + 20
+% verif: mn = 18
+\begin{Cuenta}
+\F{Con $t = \cos x$, para $x \in \mathbb{R}$ se tiene $t \in [-1, 1]$}{recorrido de $\cos x$}
+\F{\Ini{g(t)}{= (4 + t)(5 - t) = -t^2 + t + 20}}{desarrollo}
+\F{\Sig{= -\left(t - \dfrac{1}{2}\right)^2 + \dfrac{81}{4}}}{completar el cuadrado}
+\F{La parábola abre hacia abajo y su vértice $t = \dfrac{1}{2}$ está en $[-1, 1]$: allí alcanza su máximo $\dfrac{81}{4}$}{concavidad hacia abajo}
+\F{El mínimo en $[-1, 1]$ cae en el extremo más alejado de $\dfrac{1}{2}$, que es $t = -1$: $g(-1) = (4 - 1)(5 + 1) = 18$}{$|{-1} - \frac{1}{2}| = \frac{3}{2} > \frac{1}{2} = |1 - \frac{1}{2}|$}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{81}{4}$}{ese valor es el máximo de $g(t)$ en el vértice $t = \frac{1}{2}$, no el mínimo.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Usar $\cos 2x = 1 - 2\sin^2 x$ para expresar $f(x)$ solo en términos de $\sin x$.}
+\Pista{Para $0 \le x \le \pi$, determinar el intervalo exacto que recorre $t = \sin x$.}
+\Respuesta{Máximo $4$ (en $x = \frac{\pi}{2}$); mínimo $2$ (en $x = 0$ y $x = \pi$).}
+% verif dato: f(x) = cos(2*x) + 4*sin(x) + 1; g(t) = -2*t**2 + 4*t + 2
+% verif: mx = 4; mn = 2
+\begin{Cuenta}
+\F{\Ini{f(x)}{= (1 - 2\sin^2 x) + 4\sin x + 1}}{$\cos 2x = 1 - 2\sin^2 x$}
+\F{\Sig{= -2\sin^2 x + 4\sin x + 2}}{}
+\F{Sea $t = \sin x$; para $0 \le x \le \pi$, $t$ recorre $[0, 1]$}{no $[-1, 1]$: $\sin x \ge 0$ en $[0, \pi]$}
+\F{\Ini{g(t)}{= -2t^2 + 4t + 2 = -2(t - 1)^2 + 4}}{completar el cuadrado}
+\F{En $[0, 1]$, $g$ es estrictamente creciente hasta el vértice $t = 1$}{rama izquierda del vértice}
+\F{Mínimo en $t = 0$ ($x = 0, \pi$): $g(0) = 2$; máximo en $t = 1$ ($x = \frac{\pi}{2}$): $g(1) = 4$}{evaluación en los extremos}
+\end{Cuenta}
+\SiSeObtuvo{$-4$ como mínimo}{se tomó $t = -1$, valor imposible cuando $0 \le x \le \pi$ porque $\sin x \ge 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Poner $t = \sin x + \cos x$ y elevar al cuadrado para escribir $\sin x\cos x$ en términos de $t$.}
+\Pista{Hallar el intervalo que recorre $t$ cuando $x$ es real (síntesis armónica).}
+\Pista{Completar el cuadrado en $t$ y situar el vértice respecto de ese intervalo: el extremo del lado opuesto al vértice cae en el borde más alejado.}
+\Respuesta{Máximo $1 + \sqrt{2}$ (en $x = \frac{\pi}{4}$) y mínimo $-\frac{5}{4}$.}
+% verif dato: f(x) = 2*sin(x)*cos(x) + sin(x) + cos(x); g(t) = t**2 + t - 1
+% verif: mx = 1 + sqrt(2); mn = -Rational(5, 4)
+\begin{Cuenta}
+\F{\Ini{t^2}{= (\sin x + \cos x)^2 = 1 + 2\sin x\cos x}}{$\sin^2 x + \cos^2 x = 1$}
+\F{\Ini{f(x)}{= (t^2 - 1) + t = t^2 + t - 1}}{$2\sin x\cos x = t^2 - 1$}
+\F{\Sig{= \left(t + \dfrac{1}{2}\right)^2 - \dfrac{5}{4}}}{completar el cuadrado}
+\F{$t = \sin x + \cos x = \sqrt{2}\sin\left(x + \dfrac{\pi}{4}\right)$ recorre $\left[-\sqrt{2}, \sqrt{2}\right]$ cuando $x$ es real}{síntesis armónica}
+\F{El vértice $t = -\dfrac{1}{2}$ pertenece a $\left[-\sqrt{2}, \sqrt{2}\right]$ y la parábola abre hacia arriba: el mínimo es $-\dfrac{5}{4}$}{$-\sqrt{2} < -\frac{1}{2} < \sqrt{2}$}
+\F{El máximo cae en el extremo más alejado del vértice, $t = \sqrt{2}$ ($x = \dfrac{\pi}{4}$): $g\left(\sqrt{2}\right) = 2 + \sqrt{2} - 1 = 1 + \sqrt{2}$}{$\left\lvert \sqrt{2} + \frac{1}{2} \right\rvert > \left\lvert -\sqrt{2} + \frac{1}{2} \right\rvert$}
+\end{Cuenta}
+\SiSeObtuvo{$1$ como máximo}{se tomó $t \in [-1, 1]$ como si fuera un seno o un coseno aislado; pero $t = \sin x + \cos x$ llega hasta $\sqrt{2}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Las dos funciones son de la forma $s + \frac{4}{s}$ con $s > 0$: la desigualdad entre las medias da una cota y un caso de igualdad (\VerHerramienta{ALG.AMGM}).}
+\Pista{En cada inciso hallar el recorrido de $s$ ($\tan x$ o $\sin x$) y comprobar si el valor que exige la igualdad pertenece a él.}
+\Pista{Si la igualdad no se alcanza, la cota no es el mínimo. Comparar $s + \frac{4}{s}$ con su valor en el extremo del recorrido, restando ese valor y factorizando.}
+\Respuesta{(1) Mínimo $4$, en $\tan x = 2$ ($x = \arctan 2$). (2) Mínimo $5$, en $x = \dfrac{\pi}{2}$.}
+\begin{Cuenta}
+\F{(1) Sea $t = \tan x$; para $0 < x < \frac{\pi}{2}$, $t$ recorre todos los reales positivos, $(0, +\infty)$}{la tangente crece de $0$ a $+\infty$ en ese intervalo}
+\F{\M{t + \dfrac{4}{t} \ge 2\sqrt{t \cdot \dfrac{4}{t}} = 2\sqrt{4} = 4}}{medias con $a = t$ y $b = \frac{4}{t}$, positivos: el producto es constante}
+\F{La igualdad vale si y solo si $t = \dfrac{4}{t}$, es decir, $t^2 = 4$ y $t = 2$}{$t > 0$}
+\F{Como $2 \in (0, +\infty)$, la igualdad se alcanza: el mínimo de $f$ es $4$, en $\tan x = 2$, es decir, $x = \arctan 2 \approx 1.11$}{$\frac{\pi}{2} \approx 1.57$: el punto está en el intervalo}
+\F{(2) Sea $s = \sin x$; para $0 < x < \pi$, $s$ recorre $(0, 1]$}{$\sin x > 0$ en $(0, \pi)$ y su máximo es $1$, en $x = \frac{\pi}{2}$}
+\F{La misma cota da $s + \dfrac{4}{s} \ge 4$, con igualdad solo si $s = 2$}{medias; $s^2 = 4$}
+\F{Pero $2 \notin (0, 1]$: la cota $4$ no se alcanza y no es el mínimo}{$\sin x \le 1$}
+\F{\M{s + \dfrac{4}{s} - 5 = \dfrac{s^2 - 5s + 4}{s} = \dfrac{(s - 1)(s - 4)}{s} \ge 0}}{con $0 < s \le 1$: $s - 1 \le 0$, $s - 4 < 0$ y $s > 0$}
+\F{La diferencia se anula solo si $s = 1$: el mínimo de $g$ es $1 + 4 = 5$, en $\sin x = 1$, es decir, $x = \frac{\pi}{2}$}{$g(x) - 5 = \frac{(s - 1)(s - 4)}{s}$}
+\end{Cuenta}
+\SiSeObtuvo{(2) $4$}{se aplicó la cota de las medias sin comprobar el recorrido de $\sin x$: la igualdad exigiría $\sin x = 2$, imposible.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Con $t = \sin x \in [-1, 1]$, $f$ es la parábola $g(t) = (a + t)(5 - t)$, de coeficiente principal $-1$: cóncava hacia abajo.}
+\Pista{Una parábola cóncava hacia abajo alcanza su mínimo en un extremo del intervalo: comparar $g(-1)$ y $g(1)$ en función de $a$.}
+\Pista{Igualar cada extremo a $12$ y comprobar que el valor hallado hace de ese extremo el menor de los dos.}
+\Respuesta{(1) $a = 3$, único valor. (2) El máximo es $16$, en $\sin x = 1$.}
+\begin{Cuenta}
+\F{(1) Con $t = \sin x \in [-1, 1]$, $f(x) = g(t) = (a + t)(5 - t)$, una parábola de coeficiente principal $-1$}{cóncava hacia abajo}
+\F{El mínimo de $g$ en $[-1, 1]$ es el menor de $g(-1) = 6(a - 1)$ y $g(1) = 4(a + 1)$}{en una parábola cóncava el mínimo cae en un extremo}
+\F{\M{6(a - 1) \le 4(a + 1) \iff 2a \le 10 \iff a \le 5}}{decide qué extremo es el menor}
+\F{Si $a \le 5$, el mínimo es $6(a - 1) = 12$, de donde $a = 3$, que cumple $a \le 5$. En efecto, $g(-1) = 2 \cdot 6 = 12$ y $g(1) = 4 \cdot 4 = 16$}{valor admisible; el mínimo es $12 < 16$}
+\F{Si $a > 5$, el mínimo es $4(a + 1) = 12$, de donde $a = 2$, que no cumple $a > 5$: con $a = 2$, $g(1) = 3 \cdot 4 = 12$, pero $g(-1) = 1 \cdot 6 = 6$ es menor}{valor descartado; el mínimo sería $6$}
+% verif: a = 3
+\F{(2) Con $a = 3$: $g(t) = (3 + t)(5 - t) = -t^2 + 2t + 15 = -(t - 1)^2 + 16$}{completar el cuadrado}
+\F{El vértice $t = 1$ es el extremo derecho de $[-1, 1]$: el máximo es $g(1) = 16$, en $\sin x = 1$}{parábola cóncava hacia abajo}
+\F{Comprobación con las medias: los factores $3 + t$ y $5 - t$ son positivos, suman $8$ y valen $4$ y $4$ en $t = 1$, luego $g \le 4^2 = 16$}{medias (\VerHerramienta{ALG.AMGM}); la igualdad se alcanza}
+\end{Cuenta}
+La respuesta de (1) es única: $a = 3$ es el único valor admisible, porque $a = 2$ no cumple la condición del caso $a > 5$.
+\SiSeObtuvo{(1) $a = 2$}{se igualó a $12$ el extremo $g(1) = 4(a + 1)$, que no es el menor. Con $a = 2$ el otro extremo, $g(-1) = 6$, es menor y el mínimo vale $6$.}
+\end{SolucionPractica}

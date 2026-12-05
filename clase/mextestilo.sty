@@ -1,0 +1,904 @@
+% =====================================================================
+%  mextestilo.sty · Estilo visual del libro (página, retícula, fuentes,
+%  color y piezas), con estos ajustes para el flujo automático de la
+%  clase (mextlibro.cls):
+%   1. \ProvidesPackage{mextestilo}.
+%   2. El marco de página llama a \mx@antesDelFondo antes de dibujar:
+%      la clase fija ahí, desde las marcas, el día y el rótulo de
+%      continuación de CADA página (no son macros fijadas a mano).
+%   3. El rótulo de continuación se imprime si la clase lo deja definido
+%      para la página (no depende de \est@contdesde).
+%   4. Se retiran \PaginaSemana, \PaginaProfundizar, \PaginaPistas… y
+%      \est@nuevapagina: ningún folio se fija a mano.
+%  Todo lo demás (página, retícula, fuentes, color, piezas, Cuenta)
+%  es el diseño base. Las piezas del API se definen en mextlibro.cls, que
+%  además redefine los cambios de aspecto 5–8 (casillas □, ficha y título
+%  del día en bandera, marco en recta, pestaña de la portadilla).
+% ---------------------------------------------------------------------
+%  Diseño base
+%  Marco de página por shipout, tamaños de matemática propios, espacios de
+%  operador que no se estiran, casillas y figura con las coordenadas del
+%  diseño. La columna de notas es aquí la columna de justificaciones
+%  (8 + 4 columnas, dentro de la caja, alineada por renglón).
+%  Gramática: チャート式 (Estrategia → Solución con ◀ → Discusión).
+%  Compilar con LuaLaTeX:  latexmk -lualatex, a través de mextlibro.cls
+%  Opciones:  pareja1 (por omisión) | pareja2 | pareja3 ; papelblanco
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mextestilo}[2026/11/26 Estilo visual del libro (clase del libro)]
+
+\newcommand\est@pareja{1}
+\newif\ifest@blanco
+\DeclareOption{pareja1}{\renewcommand\est@pareja{1}}
+\DeclareOption{pareja2}{\renewcommand\est@pareja{2}}
+\DeclareOption{pareja3}{\renewcommand\est@pareja{3}}
+\DeclareOption{papelblanco}{\est@blancotrue}
+\ProcessOptions\relax
+
+% ---------------------------------------------------------------------
+% 1. Página: 7 x 10 in (177.8 x 254 mm), a dos caras
+%    Lomo 20 mm · canto 24 mm (pestaña: 9 mm exteriores) · cabeza 24 mm
+%    (franja de 9 mm + 15 mm de aire) · pie 18 mm.
+%    Caja 133.8 x 212 mm = 44 renglones de 13.5 pt.
+%    Retícula: 12 columnas de 7.48 mm, medianil 4 mm.
+% ---------------------------------------------------------------------
+\RequirePackage[paperwidth=177.8mm, paperheight=254mm,
+  inner=20mm, outer=24mm, top=24mm, bottom=18mm,
+  headheight=0pt, headsep=0pt, footskip=0pt, twoside]{geometry}
+\pagestyle{empty}
+\raggedbottom
+\setlength\parindent{0pt}
+\setlength\parskip{0pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\relpenalty=10000 \binoppenalty=10000 % las fórmulas en línea no se parten
+% Ningún párrafo acaba con una sílaba partida sola («exigen- / te.»)
+\finalhyphendemerits=100000000 \doublehyphendemerits=200000
+\newlength\colUna    \setlength\colUna{7.48mm}
+\newlength\medianil  \setlength\medianil{4mm}
+\newcommand\columnas[1]{\dimexpr #1\colUna+#1\medianil-\medianil\relax}
+\newlength\colCuenta \setlength\colCuenta{87.9mm}  % 8 columnas
+\newlength\colNotas  \setlength\colNotas{41.9mm}   % 4 columnas
+\newlength\sangria   \setlength\sangria{6mm}       % sangría de las cuentas
+
+% ---------------------------------------------------------------------
+% 2. Idioma
+% ---------------------------------------------------------------------
+\RequirePackage[english,spanish,es-noshorthands,es-nodecimaldot]{babel}
+% «lim», «max», «sin» sin tilde
+\AddToHook{begindocument/end}{\unaccentedoperators}
+
+% ---------------------------------------------------------------------
+% 3. Fuentes (tres parejas; la 1 es la recomendada)
+% ---------------------------------------------------------------------
+\RequirePackage{fontspec}
+\tracinglostchars=2
+\RequirePackage[mathrm=sym]{unicode-math}
+\ifcase\est@pareja\or
+  \setmainfont{XCharter}[Extension=.otf, UprightFont=*-Roman,
+    BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic, Numbers=Lining]
+  \setsansfont{SourceSans3}[Extension=.otf, UprightFont=*-Regular,
+    ItalicFont=*-RegularIt, BoldFont=*-Semibold, BoldItalicFont=*-SemiboldIt]
+  \newfontfamily\fLigera{SourceSans3}[Extension=.otf, UprightFont=*-Light, BoldFont=*-Regular]
+  \newfontfamily\fTab{SourceSans3}[Extension=.otf, UprightFont=*-Regular,
+    BoldFont=*-Semibold, Numbers={Lining,Monospaced}]
+  \setmathfont{XCharter-Math.otf}
+  \newcommand\NombreCorto{Pareja 1 (recomendada) · XCharter + XCharter Math · Source Sans 3 · enunciados en New Computer Modern}
+  \newcommand\NombrePareja{Pareja 1 · XCharter + XCharter Math (texto y matemática) · Source Sans 3 (títulos y rótulos) · New Computer Modern (enunciados)}
+\or
+  \setmainfont{STIXTwoText}[Extension=.otf, UprightFont=*-Regular,
+    BoldFont=*-SemiBold, ItalicFont=*-Italic, BoldItalicFont=*-SemiBoldItalic, Numbers=Lining]
+  \setsansfont{IBMPlexSans}[Extension=.otf, UprightFont=*-Regular,
+    ItalicFont=*-Italic, BoldFont=*-SemiBold, BoldItalicFont=*-SemiBoldItalic]
+  \newfontfamily\fLigera{IBMPlexSans}[Extension=.otf, UprightFont=*-Light, BoldFont=*-Regular]
+  \newfontfamily\fTab{IBMPlexSans}[Extension=.otf, UprightFont=*-Regular,
+    BoldFont=*-SemiBold, Numbers={Lining,Monospaced}]
+  \setmathfont{STIXTwoMath-Regular.otf}
+  \newcommand\NombreCorto{Pareja 2 · STIX Two Text + STIX Two Math · IBM Plex Sans · enunciados en New Computer Modern}
+  \newcommand\NombrePareja{Pareja 2 · STIX Two Text + STIX Two Math (texto y matemática) · IBM Plex Sans (títulos y rótulos) · New Computer Modern (enunciados)}
+\or
+  \setmainfont{Erewhon}[Extension=.otf, UprightFont=*-Regular,
+    BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic, Numbers=Lining]
+  \setsansfont{Inter}[Extension=.otf, UprightFont=*-Regular,
+    ItalicFont=*-Italic, BoldFont=*-SemiBold, BoldItalicFont=*-SemiBoldItalic]
+  \newfontfamily\fLigera{Inter}[Extension=.otf, UprightFont=*-Light, BoldFont=*-Regular]
+  \newfontfamily\fTab{Inter}[Extension=.otf, UprightFont=*-Regular,
+    BoldFont=*-SemiBold, Numbers={Lining,Monospaced}]
+  \setmathfont{Erewhon-Math.otf}
+  \newcommand\NombreCorto{Pareja 3 · Erewhon + Erewhon Math · Inter · enunciados en New Computer Modern}
+  \newcommand\NombrePareja{Pareja 3 · Erewhon + Erewhon Math (texto y matemática) · Inter (títulos y rótulos) · New Computer Modern (enunciados)}
+\fi
+% Voz del examen (enunciado original y práctica gemela en inglés)
+\newfontfamily\fExamen{NewCM10}[Extension=.otf, UprightFont=*-Book,
+  ItalicFont=*-BookItalic, BoldFont=*-Bold, BoldItalicFont=*-BoldItalic]
+\setmathfont{NewCMMath-Book.otf}[version=examen]
+
+% Escala (pt). Ningún texto baja de 8 pt; la matemática no baja de 6 pt.
+\renewcommand\normalsize{\@setfontsize\normalsize{10}{13.5}%
+  \abovedisplayskip 4pt plus 2pt minus 1pt
+  \belowdisplayskip 4pt plus 2pt minus 1pt
+  \abovedisplayshortskip 2pt plus 1pt
+  \belowdisplayshortskip 3pt plus 1pt}
+\renewcommand\small{\@setfontsize\small{9}{12}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{8.5}{11}}
+\DeclareMathSizes{10}{10}{7.4}{6}
+\DeclareMathSizes{10.5}{10.5}{7.7}{6.2}
+\DeclareMathSizes{11}{11}{8}{6.4}
+\DeclareMathSizes{9}{9}{6.8}{6}
+\DeclareMathSizes{8.5}{8.5}{6.5}{6}
+\DeclareMathSizes{8}{8}{6.2}{6}
+\lineskiplimit=0pt \lineskip=1.6pt
+\normalsize
+% Espacios de las fórmulas: sin estiramiento (en bandera y en columnas
+% estrechas «f′(x) = 2x» se abría). Los de + y − pueden encoger un poco.
+\AddToHook{begindocument/end}{\thickmuskip=5mu \medmuskip=4mu minus 1mu \thinmuskip=3mu}
+
+% Rótulos y datos (sans)
+\newcommand\fDatos{\sffamily\mdseries\fontsize{8.5}{10.5}\selectfont}
+\newcommand\fRotulo{\sffamily\bfseries\fontsize{8.5}{10.5}\selectfont}
+\newcommand\fEspaciado{\sffamily\bfseries\fontsize{8}{10}\selectfont\addfontfeature{LetterSpace=8}}
+\newcommand\fJust{\rmfamily\mdseries\fontsize{8.5}{11}\selectfont}
+\newcommand\fPie{\rmfamily\itshape\fontsize{8.5}{11}\selectfont\color{gris60}}
+\newcommand\fNum{\sffamily\bfseries\fontsize{8}{8}\selectfont}
+
+% ---------------------------------------------------------------------
+% 4. Color: dos tintas sobre crema
+% ---------------------------------------------------------------------
+\RequirePackage{xcolor}
+\definecolor{papel}{HTML}{FBF9F4}
+\definecolor{blanco}{HTML}{FFFFFF}
+\definecolor{tinta}{HTML}{1C1B19}
+\definecolor{azul}{HTML}{213A6B}
+\definecolor{rojo}{HTML}{BF2A2A}
+\definecolor{gris80}{HTML}{3F3E3B}
+\definecolor{gris60}{HTML}{6B6964}
+\definecolor{gris35}{HTML}{A8A59E}
+\definecolor{gris15}{HTML}{D9D6CF}
+\definecolor{gris08}{HTML}{EDEBE5}
+\definecolor{tinteAzul}{HTML}{E9EDF4}
+\definecolor{lavanda}{HTML}{DAD6EC}
+\definecolor{lavandaTinte}{HTML}{EFEDF7}
+\definecolor{lavandaOscuro}{HTML}{4E4785}
+\definecolor{rosa}{HTML}{F4DEDA}
+% Colores de tema: solo como identificador de 2.2–2.5 mm
+\definecolor{calculo}{HTML}{1A63D8}
+\definecolor{logaritmos}{HTML}{E26B0A}
+\definecolor{algebra}{HTML}{18965A}
+\definecolor{trigonometria}{HTML}{D2346F}
+\definecolor{geometria}{HTML}{6A45C2}
+\definecolor{sucesiones}{HTML}{0B8F96}
+\definecolor{probabilidad}{HTML}{9A6B12}
+\definecolor{repaso}{HTML}{A3A8B2}
+
+% ---------------------------------------------------------------------
+% 5. Paquetes de composición
+% ---------------------------------------------------------------------
+\RequirePackage{tikz}
+\usetikzlibrary{calc, decorations.pathreplacing, arrows.meta}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{luacolor}
+\RequirePackage{lua-ul}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{multicol}
+\RequirePackage{colortbl}
+\RequirePackage{microtype}
+\RequirePackage{fontawesome6}
+\RequirePackage[hidelinks, pdfusetitle, plainpages=false, pdfpagelabels,
+  bookmarks=true, bookmarksopen=true, bookmarksnumbered=false]{hyperref}
+\AtBeginDocument{\color{tinta}}
+
+% Bandera verdadera (columnas, pies, celdas): el margen derecho absorbe
+% todo el estiramiento, así que ni las palabras ni las fórmulas se abren.
+\newcommand\bandera{\rightskip=0pt plus 1fil\relax\spaceskip=0pt\xspaceskip=0pt
+  \parfillskip=0pt plus 1fil\relax\hyphenpenalty=600 }
+
+% ---------------------------------------------------------------------
+% 6. Piezas tipográficas pequeñas
+% ---------------------------------------------------------------------
+% ◀ rojo de las justificaciones (TikZ: tamaño y color controlados)
+\newlength\anchoMarca \setlength\anchoMarca{2.4mm}
+\newcommand\marca{\makebox[\anchoMarca][l]{\tikz[baseline=0pt]\fill[rojo]
+  (0,.52ex)--(.9ex,1.02ex)--(.9ex,.02ex)--cycle;}}
+% ◀ en la prosa, sin el hueco de la columna («precedida de ◀:»); con su
+% propia caja, aunque vaya dentro de un dibujo recortado
+\newcommand\marcaenlinea{\makebox[.9ex][l]{\tikz[baseline=0pt, trim left=0pt, trim right=.9ex]\fill[rojo]
+  (0,.52ex)--(.9ex,1.02ex)--(.9ex,.02ex)--cycle;}}
+% ← en tinta (Respuestas, a la manera del libro de soluciones)
+\newcommand\flecha{\makebox[\anchoMarca][l]{$\leftarrow$}}
+\newlength\anchoFlecha \setlength\anchoFlecha{4mm}
+\let\est@marcaactual\marca
+% ▸ remisión
+\newcommand\remite{\tikz[baseline=0pt]\fill[azul](0,.1ex)--(0,1.15ex)--(.8ex,.625ex)--cycle;}
+% Número en círculo (mismo tamaño en todo el libro: 3.4 mm, cifra de 8 pt)
+\newcommand\cnum[1]{\mbox{\tikz[baseline=(c.base)]\node[circle, draw=tinta,
+  line width=.4pt, inner sep=0pt, minimum size=3.4mm, font=\fNum, text=tinta](c){#1};}}
+% Casilla del examen: rectángulo con su número en círculo
+\newcommand\casilla[1]{\mbox{\tikz[baseline={(0,1.9mm)}]{%
+  \draw[line width=.45pt, tinta] (0,0) rectangle (12mm,6.2mm);
+  \node[circle, draw=tinta, line width=.4pt, inner sep=0pt, minimum size=3.4mm,
+    font=\fNum, text=tinta] at (2.35mm,3.95mm) {#1};}}}
+% Casilla de palomeo (3 mm, sin redondeo)
+\newcommand\cuadro{\mbox{\tikz[baseline=-.2mm]\draw[line width=.5pt, tinta]
+  (0,0) rectangle (3mm,3mm);}}
+% Raya para escribir a mano
+\newcommand\raya[1][25mm]{\mbox{\tikz[baseline=0]\draw[line width=.4pt,
+  gris60] (0,-.8mm) -- (#1,-.8mm);}}
+% Marca de tema (identificador; máximo dos por página). Es una barra
+% vertical corta, no un cuadrado: así no se confunde, en gris, con los
+% cuadrados de estructura (subtítulo, nivel, día en curso).
+\newcommand\cuadtema[2][2.5mm]{\mbox{\tikz[baseline=0pt]\fill[#2] (0,-.25mm) rectangle (1.1mm,{#1+.35mm});}}
+% Nivel: cinco cuadros; acompaña a «Nivel n de 5», nunca lo sustituye
+\newcommand\nivelmarcas[2][2.3mm]{\mbox{\tikz[baseline=0pt]{\foreach \i in {1,...,5}{%
+  \ifnum\i>#2\relax\draw[gris35, line width=.5pt] ({(\i-1)*(#1+.8mm)+.25pt},.25pt)
+     rectangle ++({#1-.5pt},{#1-.5pt});
+  \else\fill[azul] ({(\i-1)*(#1+.8mm)},0) rectangle ++(#1,#1);\fi}}}}
+\newcommand\nivelmarcasgris[2][2.1mm]{\mbox{\tikz[baseline=0pt]{\foreach \i in {1,...,5}{%
+  \ifnum\i>#2\relax\draw[gris35, line width=.5pt] ({(\i-1)*(#1+.7mm)+.25pt},.25pt)
+     rectangle ++({#1-.5pt},{#1-.5pt});
+  \else\fill[gris60] ({(\i-1)*(#1+.7mm)},0) rectangle ++(#1,#1);\fi}}}}
+% Viñeta y subtítulo con ■ azul de 2 mm
+\newcommand\cuadazul{\mbox{\tikz[baseline=0pt]\fill[azul] (0,.15mm) rectangle (2mm,2.15mm);}}
+% Subrayado ondulado rojo (uno por página como máximo)
+\newunderlinetype\est@ondulado{\cleaders\hbox to 1.4mm{\tikz[baseline=0pt]
+  \draw[rojo, line width=.5pt] (0,-.62ex) sin (.35mm,-.44ex) cos (.7mm,-.62ex)
+  sin (1.05mm,-.8ex) cos (1.4mm,-.62ex);}}
+\newcommand\idea[1]{{\est@ondulado{#1}}}
+% Tachado rojo fino que deja leer (Trampa)
+\newunderlinetype\est@tachado{\leaders\hbox{\color{rojo}\vrule height .63ex depth -.53ex width .3pt}}
+\newcommand\Tachado[1]{{\est@tachado{#1}}}
+% Cita breve «2019 · 1-(3)»
+\newcommand\pmedio{\thinspace·\thinspace}
+% Remisión a página: hipervínculo si la página está en este PDF
+\newcommand\PaginaExiste[1]{\expandafter\gdef\csname est@existe@#1\endcsname{}}
+\newcommand\pag[2][p.~]{%
+  \ifcsname est@existe@#2\endcsname
+    \hyperlink{page.#2}{\textcolor{azul}{#1#2}}%
+  \else\textcolor{azul}{#1#2}\fi}
+\newcommand\enlace[2]{% página, texto
+  \ifcsname est@existe@#1\endcsname\hyperlink{page.#1}{\textcolor{azul}{#2}}%
+  \else\textcolor{azul}{#2}\fi}
+\newcommand\ingles[1]{\textit{#1}}
+
+% ---------------------------------------------------------------------
+% 7. Chips: 4.4 mm, esquinas rectas, Source Sans Semibold 8.5 pt.
+%    Cuatro estilos: maciza azul · contorno azul · gris · lavanda.
+% ---------------------------------------------------------------------
+\tikzset{est/chip/.style={inner xsep=1.6mm, inner ysep=0pt, text height=2.3mm,
+  text depth=.75mm, minimum height=4.4mm, font=\fRotulo, anchor=base}}
+\newcommand\chip[2][maciza]{\mbox{\tikz[baseline=(c.base)]{%
+  \csname est@chip@#1\endcsname{#2}}}}
+\def\est@chip@maciza#1{\node[est/chip, fill=azul, text=white](c){#1};}
+\def\est@chip@contorno#1{\node[est/chip, draw=azul, line width=.6pt, text=azul,
+  minimum height=4.4mm-.6pt](c){#1};}
+\def\est@chip@gris#1{\node[est/chip, fill=gris80, text=white](c){#1};}
+\def\est@chip@lavanda#1{\node[est/chip, fill=lavandaOscuro, text=white](c){#1};}
+
+% Filete horizontal a todo el ancho, sin interlínea (espacio antes y después exactos)
+\newcommand\FileteH[4][azul]{\par\nointerlineskip\vspace{#3}\noindent{\color{#1}\rule{\linewidth}{#2}}\par
+  \nointerlineskip\vspace{#4}}
+% Filete a todo lo que queda de renglón
+\newcommand\filete[2][azul]{{\color{#1}\leaders\hrule height \dimexpr.6ex+#2/2\relax depth -\dimexpr.6ex-#2/2\relax\hfill}}
+
+% Subtítulo dentro de bloques: ■ + Semibold 10 pt
+\newcommand\Subtitulo[1]{\par\addvspace{6pt}\noindent\cuadazul\hspace{1.8mm}%
+  {\sffamily\bfseries\fontsize{10}{12}\selectfont #1}\par\nopagebreak\vspace{2pt}}
+% Apartado en línea (Discusión): «■ 1 · Generalización.»
+\newcommand\Apartado[2]{\par\addvspace{3.5pt}\noindent\cuadazul\hspace{1.6mm}%
+  {\sffamily\bfseries\fontsize{10}{12}\selectfont\color{azul}#1\hspace{.25em}·\hspace{.25em}\color{tinta}#2}\hspace{.5em}\ignorespaces}
+% Entrada en negrita (serif) en línea: «Resultado.»
+\newcommand\Entrada[1]{\textbf{#1}\hspace{.4em}\ignorespaces}
+% Rótulo sans pequeño sobre un bloque («Enunciado original»)
+\newcommand\Rotulo[1]{\par\addvspace{5pt}\noindent{\fRotulo\color{tinta}#1}\par\nopagebreak\vspace{1.6pt}}
+
+% ---------------------------------------------------------------------
+% 8. Columna de justificaciones (la firma del diseño base)
+%    Izquierda: la cuenta, en bandera, sangría de 6 mm para las fórmulas
+%    solas, «=» en columna. Derecha: 4 columnas tras un filete gris35 de
+%    0.4 pt centrado en el medianil; cada nota empieza con ◀ y su primera
+%    línea de base coincide con la del renglón que justifica.
+% ---------------------------------------------------------------------
+\newlength\est@anchoI
+\newlength\est@anchoD
+\newcommand\est@celdaI{\bandera\normalsize\color{tinta}}
+\newcommand\est@celdaD{\bandera\fJust\hangindent=\anchoMarca\hangafter=1\relax}
+% Cada renglón es su propia tabla, apilada sin interlínea: los filetes
+% verticales se unen y la página puede cortarse entre renglones (la cuenta
+% fluye de una página a la siguiente sin dejar espacio muerto). Nunca se
+% corta antes de un renglón que continúa una cadena (\Sig, \SigA) ni entre
+% el párrafo que presenta la cuenta y su primer renglón.
+\newenvironment{Cuenta}[1][\colCuenta]{\par
+  \ifest@cortelibre\penalty0 \else\nopagebreak\fi\addvspace{1pt}%
+  \setlength\est@anchoI{#1}%
+  \setlength\est@anchoD{\dimexpr\linewidth-#1-4mm-.4pt\relax}%
+  \let\F\est@Ffila\let\Fsolo\est@Fsolo
+  \ifest@cortelibre\global\est@primerafilafalse\else\global\est@primerafilatrue\fi
+  \global\est@cortelibrefalse}
+ {\par\addvspace{1pt}}
+\newif\ifest@primerafila
+% \CorteLibre: la Cuenta siguiente puede empezar en la página siguiente
+% aunque vaya tras un bloque (p. ej., la figura junto a la Respuesta)
+\newif\ifest@cortelibre
+\newcommand\CorteLibre{\global\est@cortelibretrue}
+\def\est@primertok#1#2\@nil{\def\est@pt{#1}}
+\def\est@tokSig{\Sig}\def\est@tokSigA{\SigA}
+\newcommand\est@antesfila[1]{%
+  \est@primertok#1\@nil
+  \ifest@primerafila\nopagebreak\else
+    \ifx\est@pt\est@tokSig\nopagebreak\else\ifx\est@pt\est@tokSigA\nopagebreak\else\penalty0 \fi\fi\fi
+  \global\est@primerafilafalse}
+% \F{cuenta}{justificación}: un renglón; la justificación puede ir vacía
+% (cada celda termina con el puntal de la tabla y 3 pt de aire: así una
+%  fracción en display nunca toca el renglón siguiente)
+% (el \kern final de array.sty se anula con su propio puntal; por eso se
+%  añade una caja vacía y se compensa la profundidad del puntal)
+\newlength\sepFila \setlength\sepFila{3pt}
+\newcommand\est@finfila{\@finalstrut\@arstrutbox\par\nointerlineskip\hbox{}%
+  \kern\dimexpr\sepFila-\dp\@arstrutbox\relax}
+\newcommand\est@Ffila[2]{\par\est@antesfila{#1}\nointerlineskip\noindent
+  {\setlength\tabcolsep{0pt}\renewcommand\arraystretch{1}%
+  \begin{tabular}{@{}>{\est@celdaI}p{\est@anchoI}%
+     @{\hspace{2mm}{\color{gris35}\vrule width .4pt}\hspace{2mm}}%
+     >{\est@celdaD}p{\est@anchoD}@{}}%
+  #1\est@finfila&\if\relax\detokenize{#2}\relax\else\est@marcaactual#2\est@finfila\fi\\
+  \end{tabular}}\par\nointerlineskip}
+\let\F\est@Ffila
+% Cuenta de una sola columna (sin notas; p. ej., junto a una figura)
+\newenvironment{CuentaSola}{\par\nopagebreak\addvspace{1pt}%
+  \def\F##1{\par\nointerlineskip\noindent{\setlength\tabcolsep{0pt}\renewcommand\arraystretch{1}%
+    \begin{tabular}{@{}>{\est@celdaI}p{\linewidth}@{}}##1\est@finfila\\\end{tabular}}\par\nointerlineskip}}
+ {\par\addvspace{1pt}}
+% Fórmula sola con la sangría de las cuentas
+\newcommand\M[1]{\hspace*{\sangria}$\displaystyle #1$}
+% Cadena de igualdades con los «=» en columna:
+%   \Ini[prosa]{lado izquierdo}{= resto}  ·  \Sig{= resto}
+\newlength\est@izq
+\newcommand\Ini[3][]{%
+  \if\relax\detokenize{#1}\relax
+    \settowidth\est@izq{\hspace*{\sangria}$\displaystyle #2\mathrel{}$}\global\est@izq=\est@izq
+    \hspace*{\sangria}$\displaystyle #2 #3$%
+  \else
+    \settowidth\est@izq{#1\ $\displaystyle #2\mathrel{}$}\global\est@izq=\est@izq
+    #1\ $\displaystyle #2 #3$%
+  \fi}
+\newcommand\Sig[1]{\hspace*{\est@izq}$\displaystyle #1$}
+% Continuación con sangría fija (cuando el lado izquierdo es largo)
+\newcommand\SigA[1]{\hspace*{\dimexpr\sangria+6mm\relax}$\displaystyle #1$}
+% Paso o nota a todo el ancho, sin filete (dentro de una Cuenta)
+\newcommand\est@Fsolo[1]{\par\est@antesfila{#1}\nointerlineskip\noindent
+  {\setlength\tabcolsep{0pt}\renewcommand\arraystretch{1}%
+  \begin{tabular}{@{}>{\est@celdaI}p{\linewidth}@{}}#1\est@finfila\\\end{tabular}}\par\nointerlineskip}
+\let\Fsolo\est@Fsolo
+% Medio renglón entre dos cadenas independientes de una misma cuenta
+\newcommand\Separa{\par\addvspace{5pt}}
+
+% ---------------------------------------------------------------------
+% 9. Bloques del método (Chart): Estrategia · Solución · Discusión
+% ---------------------------------------------------------------------
+\tcbset{est/base/.style={enhanced, breakable=false, boxsep=0pt, sharp corners,
+  before skip=0pt, after skip=0pt, fontupper=\normalsize\color{tinta}}}
+% Estrategia: banda de tinte azul, filete azul de 0.6 pt bajo el bloque
+\newtcolorbox{Estrategia}{est/base, colback=tinteAzul, frame hidden,
+  left=3mm, right=3mm, top=2.6mm, bottom=2.3mm, before skip=6pt, after skip=2pt,
+  overlay={\draw[azul, line width=.6pt] (frame.south west) -- (frame.south east);},
+  before upper={\chip{Estrategia}\hspace{2mm}\ignorespaces}}
+% Solución: chip propio y filete punteado azul colgado 3 mm en el margen
+\newcounter{est@sol}
+\newenvironment{Solucion}[1][Solución]{\par\addvspace{7pt}\stepcounter{est@sol}%
+  \noindent\tikz[remember picture, overlay]\coordinate (sol-a-\theest@sol) at (0,4.6mm);%
+  \chip{#1}\par\nopagebreak\vspace{2pt}}
+ {\par\vspace{-1pt}\noindent\tikz[remember picture, overlay]{%
+   \draw[azul, line width=.55pt, line cap=round, dash pattern=on 0pt off 1.2mm]
+     ([xshift=-3mm]sol-a-\theest@sol) -- ([xshift=-3mm]sol-a-\theest@sol |- 0,0);}%
+  \par}
+% Discusión: chip, subtítulo opcional y filete azul de 0.4 pt hasta el borde
+\newcommand\Discusion[1][]{\par\addvspace{7pt}\noindent\chip{Discusión}%
+  \if\relax\detokenize{#1}\relax\else\hspace{2mm}{\sffamily\bfseries\fontsize{10}{12}\selectfont#1}\fi
+  \hspace{2mm}\filete{.4pt}\par\nopagebreak\vspace{1pt}}
+% Discusión, «Método directo»: recuadro de filete continuo fino (el único
+% recuadro continuo del libro, para el camino rápido)
+\newcommand\TituloMetodo[2]{\par\addvspace{3pt}\noindent{\sffamily\bfseries\fontsize{9.5}{11}\selectfont #1}%
+  {\fDatos\color{gris60}\hspace{1.4mm}·\hspace{1.4mm}#2}\par\nopagebreak\vspace{.5pt}}
+\newtcolorbox{MetodoDirecto}[2]{est/base, colback=white, opacityback=0, frame hidden,
+  left=2.8mm, right=2.8mm, top=1.5mm, bottom=1mm, before skip=2pt, after skip=1pt,
+  borderline={.4pt}{0pt}{azul},
+  before upper={\noindent{\sffamily\bfseries\fontsize{9.5}{11}\selectfont #1}%
+  {\fDatos\color{gris60}\hspace{1.4mm}·\hspace{1.4mm}#2}\par\vspace{.5pt}}}
+% Respuesta del problema
+\newcommand\RespuestaSol[2]{\par\addvspace{4pt}\noindent\textbf{Respuesta.}\hspace{.5em}#1%
+  \if\relax\detokenize{#2}\relax\else\hspace{.5em}{\small\color{gris60}#2}\fi\par}
+
+% ---------------------------------------------------------------------
+% 10. Trampa · Lo que te llevas · Práctica
+% ---------------------------------------------------------------------
+% Trampa: único marco discontinuo del libro (rojo, 0.6 pt)
+\newtcolorbox{Trampa}{est/base, colback=white, opacityback=0, frame hidden,
+  left=2.8mm, right=2.8mm, top=2mm, bottom=2mm, before skip=6pt, after skip=2pt,
+  borderline={.6pt}{0pt}{rojo, dash pattern=on 2.2pt off 1.6pt},
+  before upper={{\color{rojo}\fontsize{9}{10}\selectfont\faIcon{triangle-exclamation}%
+    \hspace{1.6mm}\sffamily\bfseries\fontsize{10}{12}\selectfont Trampa}\par\vspace{2pt}}}
+% Lo que te llevas: filete grueso arriba, fino abajo, sin fondo
+% (todo el bloque en una caja: no se parte entre páginas)
+\newenvironment{LoQueTeLlevas}{\par\addvspace{7pt}\noindent\begin{minipage}{\linewidth}%
+  \FileteH{.8pt}{0pt}{1.8mm}\noindent{\sffamily\bfseries\fontsize{10}{12}\selectfont\color{azul}Lo que te llevas}\par
+  \vspace{2pt}\setcounter{est@regla}{0}\lineskiplimit=1pt \lineskip=2.4pt\relax}
+ {\FileteH{.4pt}{2mm}{0pt}\end{minipage}\par}
+\newcounter{est@regla}
+\newcommand\Regla{\par\addvspace{2pt}\stepcounter{est@regla}\noindent\hangindent=5mm\hangafter=1
+  \makebox[5mm][l]{\sffamily\bfseries\color{azul}\arabic{est@regla}}\ignorespaces}
+% Práctica
+\newcommand\Practica{\par\addvspace{7pt}\noindent\chip[gris]{Práctica}\par\nopagebreak\vspace{3pt}}
+% Entrada de práctica: número heredado «54 a», tipo, datos (tiempo
+% objetivo…) y, a la derecha, «Nivel n de 5» con sus cinco marcas, como en
+% la cabecera del problema. [segunda línea de datos], opcional.
+\newcommand\EntradaPractica[5][]{\par\addvspace{4pt}\noindent
+  {\sffamily\bfseries\fontsize{12}{13}\selectfont\color{tinta}#2}\hspace{2.4mm}%
+  {\sffamily\bfseries\fontsize{10}{12}\selectfont #3}%
+  \if\relax\detokenize{#4}\relax\else{\fDatos\color{gris60}\hspace{1.2mm}·\hspace{1.2mm}#4}\fi
+  \hfill{\fDatos\color{gris60}Nivel #5 de 5}\hspace{1.4mm}\nivelmarcas[1.8mm]{#5}%
+  \if\relax\detokenize{#1}\relax\else\par\nopagebreak\noindent{\fDatos\color{gris60}#1}\fi
+  \par\nopagebreak\vspace{1.5pt}}
+% Remisión al final de un bloque: «▸ Para profundizar · …, p. 209»
+\newcommand\Remision[1]{\par\addvspace{2pt}\noindent{\fDatos\color{azul}\remite\hspace{1.2mm}#1}\par}
+
+% ---------------------------------------------------------------------
+% 11. Enunciado (voz del examen)
+% ---------------------------------------------------------------------
+\newenvironment{VozExamen}[1][10.5]{\par\begin{otherlanguage}{english}%
+  \fExamen\mathversion{examen}\fontsize{#1}{\dimexpr #1pt*16/10\relax}\selectfont\color{tinta}%
+  \bandera\hyphenpenalty=10000\relax % en bandera: sin espacios abiertos ni particiones
+  \lineskiplimit=1.4pt \lineskip=1.6pt\relax}
+ {\par\end{otherlanguage}}
+% Recuadro de filete doble (exclusivo del enunciado oficial; también su
+% reimpresión en la Solución, sin relleno, para no confundirse con el tinte)
+\newtcolorbox{FileteDoble}[1][3.5mm]{est/base, colback=white, opacityback=0, frame hidden,
+  left=#1+1.1mm, right=#1+1.1mm, top=#1+.6mm, bottom=#1+.6mm,
+  borderline={.4pt}{0pt}{azul}, borderline={.4pt}{.7mm+.4pt}{azul}}
+% Paréntesis con aire alrededor de las casillas: «( ③ , ④ )»
+\newcommand\parcasillas[2]{\bigl(\mkern3mu#1,\ #2\mkern3mu\bigr)}
+\newcommand\Inciso[1]{\par\vspace{1.2mm}\noindent\hangindent=7mm\hangafter=1
+  \makebox[7mm][l]{#1}\ignorespaces}
+% Banda gris del enunciado reimpreso
+\newtcolorbox{BandaEnunciado}{est/base, colback=gris08, frame hidden,
+  left=2.5mm, right=2.5mm, top=2.3mm, bottom=2.3mm, before skip=3pt, after skip=0pt}
+
+% ---------------------------------------------------------------------
+% 12. Cabeceras: día, problema, resolución, Herramienta, Para profundizar
+% ---------------------------------------------------------------------
+% Cabecera del día
+\newcommand\CabeceraDia[5]{% semana, día, título, color de tema, nombre del tema
+  \par\noindent\begin{tabular}{@{}l@{\hspace{3.4mm}}l@{}}
+    \raisebox{-.3mm}{\fLigera\fontsize{34}{34}\selectfont\color{azul}#2} &
+    \begin{minipage}[b]{\dimexpr\linewidth-12mm\relax}
+      {\fEspaciado\color{azul}SEMANA #1 · DÍA}\hfill\est@registro\par\vspace{.4mm}
+      {\sffamily\bfseries\fontsize{18}{21}\selectfont\color{tinta}#3}\par
+      \vspace{1mm}{\fDatos\cuadtema{#4}\hspace{1.4mm}#5}\end{minipage}
+  \end{tabular}\par}
+\newcommand\est@registro{{\fDatos\color{gris60}%
+  Fecha\hspace{1.2mm}\raya[25mm]%
+  \hspace{2.2mm}·\hspace{2.2mm}Tiempo empleado\hspace{1.2mm}\raya[15mm]\hspace{1.2mm}min}}
+\newcommand\LineaRegistro{\FileteH{.8pt}{1.8mm}{0pt}}
+% Cabecera de problema y de su solución
+\newcommand\est@numero[2]{\enlace{#2}{\sffamily\bfseries\fontsize{19}{20}\selectfont\color{azul}#1}}
+\newcommand\CabeceraProblema[6][]{% [tras el título] chip, número, título, nivel, página del plan
+  \par\noindent\if\relax\detokenize{#2}\relax\else\chip{#2}\hspace{2.4mm}\fi
+  \est@numero{#3}{#6}\hspace{2.6mm}%
+  {\sffamily\bfseries\fontsize{13}{15}\selectfont\color{tinta}#4}%
+  \if\relax\detokenize{#1}\relax\else\hspace{2mm}{\fDatos #1}\fi\hfill
+  {\fDatos\color{gris60}Nivel #5 de 5}\hspace{1.6mm}\nivelmarcas{#5}\par
+  \FileteH{.8pt}{1.3mm}{1.6mm}}
+\newcommand\FichaTecnica[2]{\par\noindent{\fDatos\color{tinta}#1}\par\vspace{.6mm}%
+  \noindent{\fDatos\color{gris60}\bandera #2\par}}
+% Herramienta (基本事項): chip de contorno, título 14 pt, filete
+\newcommand\Herramienta[1]{\par\addvspace{4pt}\noindent\chip[contorno]{Herramienta}\hspace{2.4mm}%
+  {\sffamily\bfseries\fontsize{14}{16}\selectfont #1}\hspace{2.4mm}\filete{.6pt}\par
+  \nopagebreak\vspace{2pt}}
+\newtcolorbox{BandaFormula}[1][tinteAzul]{est/base, colback=#1, frame hidden,
+  left=3mm, right=3mm, top=1.9mm, bottom=1.9mm, before skip=3pt, after skip=3pt,
+  before upper={\abovedisplayskip=2pt\belowdisplayskip=2pt\abovedisplayshortskip=1pt\belowdisplayshortskip=2pt}}
+% Para profundizar (参考事項)
+\newcommand\ParaProfundizar[1]{\par\noindent\chip[lavanda]{Para profundizar}\par\vspace{2.2mm}
+  \noindent{\sffamily\bfseries\fontsize{15}{18}\selectfont\color{tinta}#1}\par\vspace{1.6mm}
+  \FileteH[lavandaOscuro]{.6pt}{1.6mm}{2.2mm}}
+\newcommand\SubtituloLav[1]{\par\addvspace{3pt}\noindent
+  \mbox{\tikz[baseline=0pt]\fill[lavandaOscuro] (0,.15mm) rectangle (2mm,2.15mm);}\hspace{1.8mm}%
+  {\sffamily\bfseries\fontsize{10}{12}\selectfont #1}\par\nopagebreak\vspace{1pt}}
+% Nota de 8 pt sin columna
+\newcommand\NotaHermana[2]{\par\addvspace{3pt}\noindent{\fontsize{8}{10.5}\selectfont
+  \DeclareMathSizes{8}{8}{6.2}{6}\color{tinta}%
+  \mbox{\tikz[baseline=0pt]\fill[lavandaOscuro] (0,.1mm) rectangle (1.6mm,1.7mm);}\hspace{1.4mm}{\sffamily\bfseries #1.}\hspace{.4em}#2}\par}
+\newcommand\PieFigura[1]{\par\vspace{1.2mm}{\fPie\bandera #1\par}}
+
+% ---------------------------------------------------------------------
+% 13. Plan del día y plan de la semana (tablas)
+% ---------------------------------------------------------------------
+\newcommand\est@guia{{\color{gris35}\leaders\hbox to 1.4mm{\hss.\hss}\hfill}}
+\newcounter{est@tarea}
+\newenvironment{PlanDia}{\par\vspace{.3mm}\setcounter{est@tarea}{0}\noindent
+  \fDatos\renewcommand\arraystretch{1}\setlength\tabcolsep{0pt}%
+  \arrayrulecolor{gris15}\setlength\arrayrulewidth{.4pt}%
+  \tabularx{\linewidth}{@{}p{3.8mm}p{4.4mm}>{\bandera\parfillskip=0pt\fontsize{8.5}{11}\selectfont}X@{\hspace{1.4mm}}>{\raggedleft\arraybackslash\fTab}p{11.6mm}@{\hspace{1.4mm}}>{\raggedleft\arraybackslash\fTab}p{5.6mm}@{}}
+  \multicolumn{3}{@{}l}{\fontsize{8}{10}\selectfont\color{gris60}N.º\hspace{4.4mm}{\color{tinta}\cuadazul\hspace{1.6mm}\sffamily\bfseries\fontsize{10}{12}\selectfont Plan del día}} &
+  {\fontsize{8}{10}\selectfont\color{gris60}Pág.} & {\fontsize{8}{10}\selectfont\color{gris60}Min}\\[1mm]
+  \noalign{{\color{azul}\hrule height .6pt}}}
+ {\endtabularx\par}
+\newcommand\Tarea[3]{% actividad, página, minutos
+  \stepcounter{est@tarea}%
+  \rule{0pt}{3.1mm}{\sffamily\bfseries\color{azul}\arabic{est@tarea}} & \cuadro &
+  #1\hspace{1mm}\est@guia\hspace{.4mm} & #2 & #3\\[.15mm]\hline}
+\newcommand\TareaTotal[2]{%
+  \noalign{\vspace{-.4pt}{\color{tinta}\hrule height .4pt}}
+  \rule{0pt}{3.6mm}& & {\sffamily\bfseries #1}\hfill & & {\bfseries #2}\\[.6mm]}
+\newcommand\TareaOpcional[3]{%
+  \rule{0pt}{3.4mm}& & {\color{gris60}#1}\hspace{1.4mm}\est@guia\hspace{.6mm} &
+  {\color{gris60}#2} & {\color{gris60}#3}\\[.4mm]}
+
+% Portadilla de semana: banda azul de 64 mm a sangre (único color grande)
+% y tira de temas
+% proporcional a los días, con su leyenda.
+\newcommand\Portadilla[4]{% número, título, lema, lista clave/días/nombre
+  \est@lados
+  \begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm, shift={(current page.north west)}]
+    \fill[azul] (0,0) rectangle (177.8,-64);
+    \node[anchor=base east, inner sep=0pt, text=white, font=\fLigera\fontsize{110}{110}\selectfont]
+      (num) at (\est@ext+1.5,-55) {#1};
+    \node[anchor=base east, inner sep=0pt, text=white!75!azul, font=\fEspaciado\fontsize{9}{10}\selectfont]
+      at (\est@ext,-23.5) {SEMANA};
+    \node[anchor=base west, inner sep=0pt, text=white, align=left,
+      font=\sffamily\bfseries\fontsize{24}{28}\selectfont] at (\est@int,-36) {#2};
+    \node[anchor=base west, inner sep=0pt, text=white!85!azul,
+      font=\rmfamily\itshape\fontsize{11}{13}\selectfont] at (\est@int,-55) {#3};
+    % tira de temas, a sangre, proporcional a los días (7 días = 177.8 mm)
+    \def\est@x{0}%
+    \foreach \clave/\dias/\nombre in {#4}{%
+      \pgfmathsetmacro\est@w{\dias*177.8/7}%
+      \fill[\clave] (\est@x,-64) rectangle ++(\est@w,-2.5);
+      \pgfmathsetmacro\est@lx{max(\est@x,\est@int)}%
+      \node[anchor=base west, inner sep=0pt, text=gris60, font=\sffamily\fontsize{8}{9}\selectfont]
+        at (\est@lx,-71) {\nombre};
+      \pgfmathsetmacro\est@nx{\est@x+\est@w}\global\let\est@x\est@nx}
+  \end{tikzpicture}%
+  \vspace*{51mm}}
+% Plan de la semana
+% Problema del plan de la semana: casilla, número (clave de navegación) y fuente
+\newcommand\Prob[2]{\mbox{\cuadro\hspace{1.4mm}\textbf{#1}\pmedio #2}\hspace{3mm}\allowbreak}
+\newenvironment{PlanSemana}{\par\vspace{1mm}\noindent\fDatos
+  \renewcommand\arraystretch{1}\setlength\tabcolsep{0pt}%
+  \arrayrulecolor{gris15}\setlength\arrayrulewidth{.4pt}%
+  \tabularx{\linewidth}{@{}p{8mm}>{\bandera\sffamily\bfseries}p{40mm}@{\hspace{3mm}}>{\bandera\fontsize{8.5}{12}\selectfont}X@{\hspace{2mm}}>{\raggedleft\arraybackslash\fTab}p{8mm}@{\hspace{3mm}}>{\raggedleft\arraybackslash\fTab}p{8mm}@{}}
+  {\fontsize{8}{10}\selectfont\color{gris60}Día} & {\fontsize{8}{10}\selectfont\mdseries\color{gris60}Tema} &
+  {\fontsize{8}{10}\selectfont\color{gris60}Problemas oficiales} & {\fontsize{8}{10}\selectfont\color{gris60}Min} &
+  {\fontsize{8}{10}\selectfont\color{gris60}Pág.}\\[1mm]
+  \noalign{{\color{azul}\hrule height .6pt}}}
+ {\endtabularx\par}
+\newcommand\DiaSemana[6][]{% [hoy] día, tema, problemas, minutos, página
+  \if\relax\detokenize{#1}\relax
+    \rule{0pt}{5.6mm}\raisebox{-.4mm}{\fLigera\fontsize{15}{15}\selectfont\color{azul}#2}%
+  \else
+    \rule{0pt}{5.6mm}\raisebox{-.4mm}{\mbox{\tikz[baseline=0pt]\node[fill=azul, text=white, inner sep=0pt,
+      minimum width=5.4mm, minimum height=5.4mm, anchor=base, text height=3.8mm, text depth=0pt,
+      font=\fLigera\fontsize{15}{15}\selectfont]{#2};}}%
+  \fi
+  & #3 & #4 & #5 & \pag[]{#6}\\[1.6mm]\hline}
+
+% Lista con raya azul de 1.8 mm (texto justificado, sangría colgante).
+% La viñeta no es un cuadrado: el ■ queda para los subtítulos.
+\newenvironment{Lista}{\par\vspace{.5pt}\begin{list}{\mbox{\tikz[baseline=0pt]\fill[azul] (0,{.5ex-.22pt}) rectangle (1.8mm,{.5ex+.22pt});}}{%
+  \setlength\leftmargin{4mm}\setlength\labelwidth{2.8mm}\setlength\labelsep{1.2mm}%
+  \setlength\itemsep{1.2pt}\setlength\parsep{0pt}\setlength\topsep{0pt}%
+  \setlength\partopsep{0pt}\setlength\itemindent{0pt}}}
+ {\end{list}\par}
+% Vocabulario: 6 + 6 columnas, inglés en cursiva, filetes gris15
+\newenvironment{Vocabulario}{\par\vspace{.5pt}\noindent\fontsize{9}{12}\selectfont
+  \arrayrulecolor{gris15}\setlength\arrayrulewidth{.4pt}\setlength\tabcolsep{0pt}%
+  \begin{tabular}{@{}>{\itshape}p{\columnas{6}}@{\hspace{\medianil}}p{\columnas{6}}@{}}\hline}
+ {\end{tabular}\par}
+\newcommand\Vocab[2]{\rule{0pt}{3.9mm}#1 & #2\\[1.2mm]\hline}
+
+% ---------------------------------------------------------------------
+% 14. Zona de trabajo (cuadrícula de puntos de 5 mm hasta el pie)
+% ---------------------------------------------------------------------
+\newcommand\Desarrollo{\par\vspace{2pt}%
+  \noindent\tikz[remember picture, overlay]\coordinate (est-ini);\par
+  \vfill
+  \noindent\begin{tikzpicture}[remember picture, overlay]
+    \pgfpointanchor{est-ini}{center}\pgfgetlastxy{\est@xi}{\est@yi}%
+    \pgfmathsetmacro\est@n{max(1,floor((\est@yi-2mm)/5mm))}%
+    \pgfmathsetmacro\est@m{floor(\linewidth/5mm)}%
+    \pgfmathsetmacro\est@dx{(\linewidth-\est@m*5mm)/2}%
+    \begin{scope}[shift={(\est@dx pt,\est@yi-2.5mm-\est@n*5mm)}, x=5mm, y=5mm]
+      \foreach \i in {0,...,\est@m}{\foreach \j in {0,...,\est@n}{%
+        \fill[gris35] (\i,\j) circle[radius=.3pt];}}
+    \end{scope}
+  \end{tikzpicture}\par}
+
+% ---------------------------------------------------------------------
+% 15. Marco de página: papel, franja, cuadros de día, pestaña, folio
+% ---------------------------------------------------------------------
+\def\est@tipo{ninguno}
+\def\est@semana{3}
+\def\est@semanatit{}
+\def\est@dia{0}
+\def\est@diatit{}
+\def\est@tema{calculo}
+\def\est@pestanatexto{}
+\newcommand\Semana[2]{\def\est@semana{#1}\def\est@semanatit{#2}}
+\newcommand\Dia[3]{\def\est@dia{#1}\def\est@diatit{#2}\def\est@tema{#3}}
+\newcommand\est@lados{%
+  \ifodd\value{page}\def\est@ext{153.8}\def\est@int{20}\def\est@lado{1}%
+  \else\def\est@ext{24}\def\est@int{157.8}\def\est@lado{0}\fi}
+\newcommand\est@ffolio{\sffamily\bfseries\fontsize{9}{10}\selectfont}
+\newcommand\est@fcornisa{\sffamily\mdseries\fontsize{8.5}{10}\selectfont}
+\newcommand\est@cuadrosdia[1]{% x del borde de la caja en el lomo
+  \foreach \d in {1,...,7}{%
+    \ifnum\est@lado=0 \pgfmathsetmacro\est@xx{#1-21.4+(\d-1)*3.2}%
+    \else\pgfmathsetmacro\est@xx{#1+(\d-1)*3.2}\fi
+    \ifnum\d=\est@dia\relax \fill[azul] (\est@xx,-6) rectangle ++(2.2,2.2);
+    \else \draw[azul, line width=.4pt] (\est@xx+.07,-5.93) rectangle ++(2.06,2.06);\fi}}
+\newcommand\est@pestana[3]{% ranura, color, contenido (nodo)
+  \pgfmathsetmacro\est@ty{32+(#1-1)*20}%
+  \ifnum\est@lado=1 \def\est@tx{168.8}\else\def\est@tx{0}\fi
+  \ifnum#1=10 \def\est@th{30}\else\def\est@th{18}\fi
+  \fill[#2] (\est@tx,-\est@ty) rectangle ++(9,-\est@th);
+  \node[text=white, inner sep=0pt] at (\est@tx+4.5,-\est@ty-\est@th/2) {#3};}
+\providecommand\mx@antesDelFondo{}
+\newcommand\est@fondo{%
+  \mx@antesDelFondo
+  \est@lados
+  \begin{tikzpicture}[overlay, x=1mm, y=1mm]
+  % --- papel
+  \ifest@blanco\else
+    \ifx\est@tipo\est@t@respuestas\else\fill[papel] (0,0) rectangle (177.8,-254);\fi
+  \fi
+  % --- Para profundizar: marco lavanda (todo lo que queda fuera de la caja + 5 mm)
+  \ifx\est@tipo\est@t@profundizar
+    \fill[lavanda] (0,0) rectangle (177.8,-254);
+    \ifnum\est@lado=1 \def\est@cx{15}\else\def\est@cx{19}\fi
+    \ifest@blanco\def\est@pp{white}\else\def\est@pp{papel}\fi
+    \fill[\est@pp] (\est@cx,-19) rectangle ++(143.8,-222);
+    \ifnum\est@lado=1
+      \node[anchor=base east, inner sep=0pt, font=\est@ffolio, text=azul] (f) at (153.8,-12.5) {\thepage};
+      \node[anchor=base east, inner sep=0pt, font=\est@fcornisa, text=azul] at ([xshift=-3mm]f.base west)
+        {\textbf{Para profundizar}\enspace·\enspace Semana \est@semana};
+    \else
+      \node[anchor=base west, inner sep=0pt, font=\est@ffolio, text=azul] (f) at (24,-12.5) {\thepage};
+      \node[anchor=base west, inner sep=0pt, font=\est@fcornisa, text=azul] at ([xshift=3mm]f.base east)
+        {\textbf{Para profundizar}\enspace·\enspace Semana \est@semana};
+    \fi
+    \est@pestana{\est@semana}{azul}{\est@ffolio\fontsize{13}{13}\selectfont\est@semana}
+  \fi
+  % --- franja superior (páginas de semana)
+  \ifx\est@tipo\est@t@semana
+    \fill[tinteAzul] (0,0) rectangle (177.8,-9);
+    \draw[azul, line width=.6pt] (0,-9) -- (177.8,-9);
+    \ifnum\est@lado=0
+      \node[anchor=base west, inner sep=0pt, font=\est@ffolio, text=azul] (f) at (24,-6) {\thepage};
+      \node[anchor=base west, inner sep=0pt, font=\est@fcornisa, text=azul] at ([xshift=3mm]f.base east)
+        {\textbf{Semana \est@semana}\enspace·\enspace\est@semanatit};
+      \est@cuadrosdia{157.8}
+    \else
+      \node[anchor=base east, inner sep=0pt, font=\est@ffolio, text=azul] (f) at (153.8,-6) {\thepage};
+      \node[anchor=base east, inner sep=0pt, font=\est@fcornisa, text=azul] (c) at ([xshift=-3mm]f.base west)
+        {\textbf{Día \est@dia}\enspace·\enspace\est@diatit};
+      \fill[\est@tema] ([xshift=-1.8mm, yshift=-.25mm]c.base west) rectangle ++(-1.1,2.7);
+      \est@cuadrosdia{20}
+    \fi
+    \est@pestana{\est@semana}{azul}{\est@ffolio\fontsize{13}{13}\selectfont\est@semana}
+    % Cornisa vertical del día: bajo la pestaña de la semana (semanas 1-3) o, si la
+    % pestaña ya ocupa esa zona (semanas >= 4), por encima de ella, sin pisarla.
+    \ifnum\est@semana>3
+      \pgfmathsetmacro\est@yv{32+(\est@semana-1)*20-3}%
+      \ifnum\est@lado=1
+        \node[rotate=-90, anchor=east, inner sep=0pt, font=\sffamily\fontsize{8}{9}\selectfont,
+          text=gris60] at (173.3,-\est@yv) {Día \est@dia\ · \est@diatit};
+      \else
+        \node[rotate=90, anchor=west, inner sep=0pt, font=\sffamily\fontsize{8}{9}\selectfont,
+          text=gris60] at (4.5,-\est@yv) {Día \est@dia\ · \est@diatit};
+      \fi
+    \else
+      \ifnum\est@lado=1
+        \node[rotate=-90, anchor=west, inner sep=0pt, font=\sffamily\fontsize{8}{9}\selectfont,
+          text=gris60] at (173.3,-93) {Día \est@dia\ · \est@diatit};
+      \else
+        \node[rotate=90, anchor=east, inner sep=0pt, font=\sffamily\fontsize{8}{9}\selectfont,
+          text=gris60] at (4.5,-93) {Día \est@dia\ · \est@diatit};
+      \fi
+    \fi
+  \fi
+  % --- portadilla de semana: solo la pestaña (la banda la dibuja la página)
+  \ifx\est@tipo\est@t@portadilla
+    \est@pestana{\est@semana}{azul}{\est@ffolio\fontsize{13}{13}\selectfont\est@semana}
+  \fi
+  % --- Pistas y respuestas: franja gris, pestaña gris en la ranura 10.
+  %     Pistas en papel crema; respuestas, al dorso, en papel blanco.
+  \def\est@pr{0}%
+  \ifx\est@tipo\est@t@respuestas\def\est@pr{1}\fi
+  \ifx\est@tipo\est@t@pistas\def\est@pr{1}\fi
+  \ifnum\est@pr=1
+    \fill[gris08] (0,0) rectangle (177.8,-9);
+    \draw[gris60, line width=.6pt] (0,-9) -- (177.8,-9);
+    \ifnum\est@lado=0
+      \node[anchor=base west, inner sep=0pt, font=\est@ffolio, text=gris80] (f) at (24,-6) {\thepage};
+      \node[anchor=base west, inner sep=0pt, font=\est@fcornisa, text=gris80] at ([xshift=3mm]f.base east)
+        {\textbf{Pistas y respuestas}\enspace·\enspace Semana \est@semana};
+    \else
+      \node[anchor=base east, inner sep=0pt, font=\est@ffolio, text=gris80] (f) at (153.8,-6) {\thepage};
+      \node[anchor=base east, inner sep=0pt, font=\est@fcornisa, text=gris80] at ([xshift=-3mm]f.base west)
+        {\textbf{Pistas y respuestas}\enspace·\enspace Semana \est@semana};
+    \fi
+    \est@pestana{10}{gris80}{\rotatebox{\ifnum\est@lado=1 -90\else 90\fi}{\sffamily\bfseries\fontsize{8}{9}\selectfont Pistas y respuestas}}
+  \fi
+  % --- Parte 0: solo folio
+  \ifx\est@tipo\est@t@leyenda
+    \ifnum\est@lado=0
+      \node[anchor=base west, inner sep=0pt, font=\est@ffolio, text=azul] at (24,-14) {\thepage};
+    \else
+      \node[anchor=base east, inner sep=0pt, font=\est@ffolio, text=azul] at (153.8,-14) {\thepage};
+    \fi
+  \fi
+  % --- rótulo de continuación (en el aire entre la franja y la caja): solo
+  %     en las páginas que siguen a la de \Continuacion
+  \ifx\est@cont\@empty\else
+    \node[anchor=base west, inner sep=0pt, font=\est@fcornisa, text=gris60]
+      at (\ifnum\est@lado=1 20\else 24\fi,-18.6) {\est@cont};
+  \fi
+  % --- pie de página (margen inferior), fijado por folio con \PieEn
+  \ifcsname est@pie@\thepage\endcsname
+    \ifnum\est@lado=1
+      \node[anchor=base east, inner sep=0pt, font=\est@fcornisa, text=gris60]
+        at (153.8,-245) {\csname est@pie@\thepage\endcsname};
+    \else
+      \node[anchor=base west, inner sep=0pt, font=\est@fcornisa, text=gris60]
+        at (24,-245) {\csname est@pie@\thepage\endcsname};
+    \fi
+  \fi
+  \end{tikzpicture}}
+\def\est@cont{}
+\def\est@contdesde{0}
+\def\est@t@semana{semana}
+\def\est@t@portadilla{portadilla}
+\def\est@t@profundizar{profundizar}
+\def\est@t@respuestas{respuestas}
+\def\est@t@pistas{pistas}
+\def\est@t@leyenda{leyenda}
+\AddToHook{shipout/background}{\put(0,0){\est@fondo}}
+
+% ---- Tipos de página ------------------------------------------------
+% (Cambio 4) Ninguna pieza fija el folio de su primera página con
+% \PaginaSemana{n}, \PaginaProfundizar{n}… Aquí no existen: el folio es
+% siempre el contador de página, y la clase fija solo el TIPO de página
+% (\est@tipo: semana, portadilla, pistas, respuestas) tras un \clearpage.
+
+% Rótulo de continuación: se declara al empezar una pieza que puede fluir a
+% las páginas siguientes y se imprime en todas ellas, no en la primera
+% (va en el aire de cabeza, entre la franja y la caja: no ocupa renglones)
+\newcommand\Continuacion[2]{\xdef\est@contdesde{\the\value{page}}%
+  \if\relax\detokenize{#2}\relax
+    \gdef\est@cont{\textbf{#1}\hspace{1.4mm}·\hspace{1.4mm}continuación}%
+  \else
+    \gdef\est@cont{\textbf{#1}\hspace{1.6mm}#2\hspace{1.4mm}·\hspace{1.4mm}continuación}%
+  \fi}
+% Pie de página (8.5 pt gris, en el margen inferior), fijado por folio:
+% \PieEn{204}{texto}. Se declara al principio de la página, así que se
+% imprime aunque la página se despache antes de terminar su contenido.
+\newcommand\PieEn[2]{\expandafter\gdef\csname est@pie@#1\endcsname{#2}}
+\newcommand\PieDePagina[1]{\PieEn{\the\value{page}}{#1}}
+% Barrera: aviso al pie, a la derecha (por donde se pasa la hoja)
+\newcommand\AlDorso[1]{\par\vspace{1.6mm}\noindent\hfill{\fDatos\color{azul}#1\hspace{1.2mm}\remite}\par}
+
+% ---------------------------------------------------------------------
+% 16. Pistas y respuestas (libro de soluciones del Chart)
+% ---------------------------------------------------------------------
+\newcommand\EntradaRespuesta[4][]{% [nivel] número, título, remisión
+  \par\addvspace{9pt}\FileteH[gris80]{.4pt}{0pt}{2.4mm}
+  \noindent\makebox[14mm][l]{\sffamily\bfseries\fontsize{15}{15}\selectfont\color{tinta}#2}%
+  {\sffamily\bfseries\fontsize{10.5}{12}\selectfont #3}%
+  \if\relax\detokenize{#4}\relax\else\hspace{1.6mm}{\fDatos\color{gris60}#4}\fi
+  \if\relax\detokenize{#1}\relax\else\hfill{\fDatos\color{gris60}Nivel #1 de 5}\hspace{1.4mm}\nivelmarcasgris[1.8mm]{#1}\fi
+  \par\nopagebreak\vspace{2.2mm}}
+% Enunciado de la práctica reimpreso en una banda gris de 9 pt, como en el
+% libro de soluciones del Chart
+\newtcolorbox{BandaPractica}{est/base, colback=gris08, frame hidden,
+  left=2.5mm, right=2.5mm, top=1.9mm, bottom=1.9mm, before skip=0pt, after skip=2.2mm,
+  fontupper=\fontsize{9}{12}\selectfont\color{tinta}\bandera}
+\newcommand\Pista[2]{\par\vspace{1.2pt}\noindent\hangindent=14mm\hangafter=1
+  \makebox[14mm][l]{\fRotulo\color{azul}Pista #1}\ignorespaces #2\par}
+\newcommand\FileteRespuesta{\FileteH[gris35]{.4pt}{2mm}{2mm}}
+\newenvironment{CuentaR}{\setlength\anchoMarca{\anchoFlecha}\let\est@marcaactual\flecha
+  \def\est@celdaI{\bandera\fontsize{10}{12.5}\selectfont\color{tinta}}\begin{Cuenta}}{\end{Cuenta}}
+\newcommand\SiSeObtuvo[2]{\par\addvspace{3pt}\noindent{\small\textbf{Si se obtuvo #1:} #2}\par}
+
+% ---------------------------------------------------------------------
+% 17. «Cómo está organizado este libro»: pasos, miniaturas reales y
+%     llamadas punteadas rojas
+% ---------------------------------------------------------------------
+\newcommand\Paso[2]{\par\addvspace{1.6pt}\noindent\hangindent=5mm\hangafter=1
+  \makebox[5mm][l]{\sffamily\bfseries\color{azul}#1}\textbf{#2}\hspace{.4em}\ignorespaces}
+% Texto de llamada: título en sans seminegra y texto de 8.5/11 pt
+\newcommand\fLlamada{\rmfamily\fontsize{8.5}{11}\selectfont\color{tinta}}
+\newcommand\TitLlamada[1]{{\sffamily\bfseries #1}\hspace{.35em}}
+\tikzset{
+  est/llamada/.style={rojo, line width=.85pt, line cap=round, dash pattern=on 0pt off 1.35mm},
+  est/texto/.style={anchor=north west, inner sep=0pt, text width=#1, align=justify,
+    font=\fLlamada},
+}
+% Punto de llegada: 0.8 mm, siempre en el aire o en el borde del bloque
+% señalado, nunca sobre sus letras
+\newcommand\PuntoLlamada[1]{\fill[rojo] (#1) circle[radius=.4mm];}
+% Miniatura real (PNG de baja resolución: no se lee ninguna cuenta)
+% \Mini{nombre}{folio}{x}{y}{ancho en mm}: esquina superior izquierda en (x, y)
+\newcommand\Mini[5]{%
+  \IfFileExists{miniaturas/p#2.png}
+    {\node[anchor=north west, inner sep=0pt] (#1) at (#3,#4)
+       {\includegraphics[width=#5mm]{miniaturas/p#2.png}};}
+    {\node[anchor=north west, inner sep=0pt, minimum width=#5mm, minimum height=#5mm*254/177.8,
+       fill=gris08] (#1) at (#3,#4) {};}
+  \draw[gris35, line width=.4pt] (#1.north west) rectangle (#1.south east);}
+% Llamada a una pieza de una miniatura. La pieza se da como
+% «x del borde de llegada / y superior / y inferior» (mm de su página; lo
+% escribe miniaturas.py). La llamada sale del primer renglón del texto,
+% corre por el blanco entre el texto y la miniatura y termina con un punto
+% de 0.8 mm en el margen de la página miniada, junto al borde del bloque:
+% recta si el renglón cae a la altura de la pieza; si no, con un codo en
+% el blanco. Nunca cruza una miniatura ni toca una letra.
+%   \Llamada[I]{texto}{miniatura}{ancho}{\extX}   texto a la izquierda
+%   \Llamada[D]{texto}{miniatura}{ancho}{\extX}   texto a la derecha
+\def\est@xyz#1/#2/#3\relax{\def\est@px{#1}\def\est@py{#2}\def\est@pz{#3}}
+\newcommand\Llamada[5][I]{%
+  \expandafter\est@xyz#5\relax
+  \pgfmathsetmacro\est@esc{#4/177.8}%
+  \if#1I%
+    \draw[est/llamada] let \p1 = ($(#2.north east)+(1.4mm,-1.8mm)$), \p2 = (#3.north west),
+      \n1 = {\y2 - \est@esc*\est@py*1mm - 1mm}, \n2 = {\y2 - \est@esc*\est@pz*1mm + 1mm},
+      \n3 = {min(max(\y1,\n2),\n1)}, \n4 = {\x2 + \est@esc*\est@px*1mm}, \n5 = {\x2 - 1.8mm}
+      in (\p1) -- (\n5,\y1) -- (\n5,\n3) -- (\n4,\n3) coordinate (est-llegada);
+  \else
+    \draw[est/llamada] let \p1 = ($(#2.north west)+(-1.4mm,-1.8mm)$), \p2 = (#3.north west), \p3 = (#3.north east),
+      \n1 = {\y2 - \est@esc*\est@py*1mm - 1mm}, \n2 = {\y2 - \est@esc*\est@pz*1mm + 1mm},
+      \n3 = {min(max(\y1,\n2),\n1)}, \n4 = {\x2 + \est@esc*\est@px*1mm}, \n5 = {\x3 + 1.8mm}
+      in (\p1) -- (\n5,\y1) -- (\n5,\n3) -- (\n4,\n3) coordinate (est-llegada);
+  \fi
+  \PuntoLlamada{est-llegada}}
+% Llamada al borde inferior de una miniatura (una página entera, como Para
+% profundizar): corre bajo la miniatura vecina y sube hasta el borde.
+\newcommand\LlamadaAbajo[3]{% texto, miniatura, desplazamiento x (mm) desde su centro
+  \draw[est/llamada] ($(#1.north east)+(1.4mm,-1.8mm)$) -| ($(#2.south)+(#3,-.2)$) coordinate (est-llegada);
+  \PuntoLlamada{est-llegada}}
+\tikzset{est/textoB/.style={anchor=north west, inner sep=0pt, text width=#1, align=left,
+    font=\fLlamada}}
+% Leyenda de símbolos y notación (pp. 10-11): cada fila, la marca real a tamaño
+% de texto y, a su lado, el nombre en seminegra y su significado.
+% Las filas fluyen en dos columnas (multicols) de la p. 10 a la 11: cada
+% fila va unida a su filete y la columna solo se corta entre filas.
+\newcommand\est@finley{\par\nopagebreak\vspace{1mm}\nopagebreak
+  {\color{gris15}\hrule height .4pt}\penalty0\vspace{1.3mm}}
+\newcommand\LeyFila[3]{\par\noindent
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{21mm}@{\hspace{2mm}}>{\fLlamada\bandera}p{\dimexpr\linewidth-23mm\relax}@{}}
+  #1 & \TitLlamada{#2}#3\\\end{tabular}\est@finley}
+% Fila cuya marca ocupa todo el ancho (los chips): marca arriba, texto debajo
+\newcommand\LeyFilaAncha[3]{\par\noindent#1\par\nopagebreak\vspace{.8mm}\nopagebreak
+  \noindent{\fLlamada\bandera\TitLlamada{#2}#3\par}\est@finley}
+\newcommand\LmDias{\mbox{\tikz[baseline=0pt]{\foreach \d in {1,...,7}{\ifnum\d=4
+  \fill[azul] ({(\d-1)*2.75mm},0) rectangle ++(1.95mm,1.95mm);\else
+  \draw[azul, line width=.4pt] ({(\d-1)*2.75mm+.2pt},.2pt) rectangle ++({1.95mm-.4pt},{1.95mm-.4pt});\fi}}}}
+\newcommand\LmPestana{\mbox{\tikz[baseline=0pt]{\fill[azul] (0,-1.2mm) rectangle (3.6mm,3.6mm);
+  \node[text=white, font=\sffamily\bfseries\fontsize{8}{8}\selectfont, inner sep=0pt] at (1.8mm,1.2mm) {3};
+  \fill[gris80] (5mm,-1.2mm) rectangle (8.6mm,3.6mm);}}}
+\newcommand\LmFileteDoble{\mbox{\tikz[baseline=0pt]{\draw[azul, line width=.4pt] (0,-1.2mm) rectangle (13mm,3.6mm);
+  \draw[azul, line width=.4pt] (.75mm,-.45mm) rectangle (12.25mm,2.85mm);}}}
+\newcommand\LmTrampa{\mbox{\tikz[baseline=0pt]{\draw[rojo, line width=.6pt, dash pattern=on 2.2pt off 1.6pt] (0,-1.2mm) rectangle (17mm,3.6mm);
+  \node[anchor=base west, inner sep=0pt, text=rojo, font=\fontsize{8}{8}\selectfont] at (1.2mm,0) {\faIcon{triangle-exclamation}};
+  \node[anchor=base west, inner sep=0pt, text=rojo, font=\sffamily\bfseries\fontsize{8}{8}\selectfont] at (5mm,0) {Trampa};}}}
+\newcommand\LmLavanda{\mbox{\tikz[baseline=0pt]{\fill[lavanda] (0,-1.2mm) rectangle (13mm,3.6mm);
+  \fill[papel] (1.6mm,-.4mm) rectangle (11.4mm,2.8mm);}}}
+\newcommand\LmPapel{\mbox{\tikz[baseline=0pt]{\draw[gris35, line width=.4pt, fill=white] (0,-1.2mm) rectangle (9mm,3.6mm);}}}
+% Punto de una miniatura: \PuntoMini{nombre-coord}{miniatura}{ancho}{x/y en mm de la página}
+\newcommand\PuntoMini[4]{\pgfmathsetmacro\est@esc{#3/177.8}%
+  \expandafter\est@xy#4\relax
+  \coordinate (#1) at ($(#2.north west)+(\est@esc*\est@px mm,-\est@esc*\est@py mm)$);}
+\def\est@xy#1/#2\relax{\def\est@px{#1}\def\est@py{#2}}
+
+\endinput

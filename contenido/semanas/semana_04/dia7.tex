@@ -1,0 +1,35 @@
+% =====================================================================
+%  Día 7 · Semana 4 (repaso, 80 min, sin oficiales nuevos)
+%  La cabecera del día, el plan, los dos oficiales en frío
+%  (MEXT 2015 · Sección 1 · Pregunta 2 y MEXT 2020 · Sección 1 · Pregunta 2),
+%  la corrección, los reintentos, la hoja de fórmulas de memoria y
+%  «Registro de trampas» los pone la clase. Aquí solo van:
+%    · Lo esencial de la semana: 10 reglas cubriendo las 9 herramientas
+%      de la semana más el dominio geométrico en optimización;
+%    · el mixto: 4 problemas de intercalado que obligan a elegir entre
+%      las Herramientas de la semana:
+%        1. comparación de funciones por derivadas sucesivas + integral con |·|;
+%        2. ángulo entre rectas + identidad pitagórica y ángulo doble;
+%        3. síntesis armónica + inecuación y extremos trigonométricos en dominio;
+%        4. ley de cosenos, área, circunradio y ángulo central.
+%  Soluciones en respuestas_dia7.tex; verificación en verificar.py.
+% =====================================================================
+\begin{LoEsencial}
+\Esencial{Si $F$ es continua en un intervalo $I$ y derivable en su interior, $a \in I$ y $F^{\prime} > 0$ en todo punto interior distinto de $a$, entonces $F(x) > F(a)$ para $x > a$, pero $F(x) < F(a)$ para $x < a$ ($x \in I$): a la izquierda de $a$ el orden se invierte. Si en lugar de eso $F^{\prime}$ es continua, $F^{\prime}(a) = 0$ y $F^{\prime\prime} > 0$ en todo punto interior distinto de $a$, entonces $F(x) > F(a)$ para todo $x \neq a$, sin inversión.}
+\Esencial{En optimización geométrica, fijar el dominio real de la variable (como $h > 2R$) antes de derivar. Si $V$ es derivable en ese intervalo y $V^{\prime}(x) \neq 0$ para todo $x \neq c$, con $c$ interior, un cambio de signo de $V^{\prime}$ de $-$ a $+$ en $c$ hace de $V(c)$ el mínimo global sin evaluar fronteras (de $+$ a $-$, el máximo). También puede acotarse con MA–MG si la suma es de términos positivos.}
+\Esencial{Para todo $\theta$ se cumplen $\sin^2\theta + \cos^2\theta = 1$ y $(\sin\theta \pm \cos\theta)^2 = 1 \pm 2\sin\theta\cos\theta$; si $\cos\theta \neq 0$, también $1 + \tan^2\theta = \frac{1}{\cos^2\theta}$. El cuadrante fija el signo de cada razón.}
+\Esencial{Si $\cos\alpha$, $\cos\beta$ y $\cos(\alpha \pm \beta)$ no se anulan, la tangente de la suma es $\tan(\alpha \pm \beta) = \frac{\tan\alpha \pm \tan\beta}{1 \mp \tan\alpha\tan\beta}$; si $\alpha + \beta = \frac{\pi}{4}$, $(1 + \tan\alpha)(1 + \tan\beta) = 2$; además $\tan(\pi - \beta) = -\tan\beta$.}
+\Esencial{Ángulo doble: $\sin 2\theta = 2\sin\theta\cos\theta$; para $\cos 2\theta$ valen $\cos^2\theta - \sin^2\theta$, $2\cos^2\theta - 1$ y $1 - 2\sin^2\theta$; además $\tan 2\theta = \frac{2\tan\theta}{1 - \tan^2\theta}$ ($\cos\theta, \cos 2\theta \neq 0$).}
+\Esencial{El ángulo agudo (o nulo) $\theta \in [0, \frac{\pi}{2})$ entre rectas no verticales de pendientes $m_1, m_2$ ($m_1 m_2 \neq -1$) cumple $\tan\theta = \left\lvert \frac{m_1 - m_2}{1 + m_1 m_2} \right\rvert$; si $m_1 m_2 = -1$ son perpendiculares ($\theta = \frac{\pi}{2}$).}
+\Esencial{En ecuaciones e inecuaciones trigonométricas, transformar primero el intervalo del argumento ($u = 2x$, $u = 3x$, $u = x + \phi$) y, para seno y coseno, leer arcos en la circunferencia unitaria cuidando extremos abiertos y cerrados; las desigualdades de la tangente se leen por su monotonía en $\bigl(-\frac{\pi}{2}, \frac{\pi}{2}\bigr)$.}
+\Esencial{Para extremos trigonométricos, con el dominio transformado al argumento nuevo: síntesis $a\sin x + b\cos x = \sqrt{a^2 + b^2}\sin(x + \phi)$ ($(a, b) \neq (0, 0)$, $\cos\phi = \frac{a}{\sqrt{a^2 + b^2}}$, $\sin\phi = \frac{b}{\sqrt{a^2 + b^2}}$); sustitución $t = \sin x$ o $t = \cos x$, con $t$ en el intervalo que recorre (contenido en $[-1, 1]$); o suma a producto. El extremo puede caer en una frontera del arco.}
+\Esencial{En $\triangle\mathrm{ABC}$ de lados $a = \mathrm{BC}$, $b = \mathrm{CA}$, $c = \mathrm{AB}$ y circunradio $R$: $a^2 = b^2 + c^2 - 2bc\cos A$, ley de senos $\frac{a}{\sin A} = 2R$ (y análogas en $B, C$) y área $S = \frac{1}{2}bc\sin A$.}
+\Esencial{Con circuncentro $\mathrm{O}$ de $\triangle\mathrm{ABC}$, el ángulo central interior $\angle\mathrm{BOC} \in (0, \pi]$ es el convexo del triángulo $\mathrm{BOC}$: si $A < \frac{\pi}{2}$, $\angle\mathrm{BOC} = 2A$; si $A = \frac{\pi}{2}$, $\mathrm{BC}$ es un diámetro y $\angle\mathrm{BOC} = \pi$; si $A > \frac{\pi}{2}$, $\mathrm{A}$ queda en el arco menor y $\angle\mathrm{BOC} = 2(\pi - A)$.}
+\end{LoEsencial}
+
+\begin{Mixto}
+\Intercalado{Sea $f(x) = e^{-x} - 1 + x - \frac{1}{2}x^2$ para $x \ge 0$. (a) Demostrar con sus derivadas sucesivas que $f(x) < 0$ para todo $x > 0$. (b) Calcular $\int_0^2 \bigl\lvert e^{-x} - (1 - x + \frac{1}{2}x^2)\bigr\rvert\,dx$.}
+\Intercalado{(a) Hallar el ángulo agudo $\theta$ entre las rectas $y = 3x$ y $y = \frac{1}{2}x$. (b) Si $\alpha \in (0, \frac{\pi}{2})$ satisface $\sin\alpha - \cos\alpha = \frac{1}{3}$, hallar $\sin 2\alpha$ y $\sin^3\alpha - \cos^3\alpha$.}
+\Intercalado{Sea $g(x) = \sqrt{3}\sin x - \cos x$ en el intervalo $0 \le x \le \pi$. (a) Resolver la inecuación $g(x) > 1$ en $[0, \pi]$. (b) Hallar el máximo y el mínimo globales de $g(x)$ en $[0, \pi]$ y los valores de $x$ en que se alcanzan.}
+\Intercalado{En el triángulo $\mathrm{ABC}$ de lados $\mathrm{AB} = 5$, $\mathrm{AC} = 7$ y $\mathrm{BC} = 8$, sea $\mathrm{O}$ el centro de su circunferencia circunscrita. (a) Hallar $\cos A$, el área de $\triangle\mathrm{ABC}$ y el circunradio $R$. (b) Hallar el área de $\triangle\mathrm{OBC}$.}
+\end{Mixto}

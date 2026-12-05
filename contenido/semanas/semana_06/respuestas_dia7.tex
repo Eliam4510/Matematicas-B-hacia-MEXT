@@ -1,0 +1,85 @@
+% =====================================================================
+%  Pistas y respuestas · Día 7 · Semana 6 (Mixto cronometrado)
+%  Soluciones de los cuatro problemas intercalados de dia7.tex.
+% =====================================================================
+\begin{SolucionIntercalado}{1}
+\Pista{Con $s>0$ como abscisa del contacto derecho, escribir su tangente y hallar dónde cruza el eje $y$ (\VerHerramienta{CAL.TANGEN}).}
+\Pista{Por simetría, basta calcular el área de la mitad derecha y duplicarla. La parábola y la tangente de la derecha coinciden en $x=s$ (\VerHerramienta{CAL.AREA}).}
+\Pista{Para clasificar $\angle\mathrm{APB}$, comprobar el signo de $\overrightarrow{\mathrm{PA}}\cdot\overrightarrow{\mathrm{PB}}$. Una vez fijado el ángulo, se pueden usar las pendientes de las rectas (\VerHerramienta{TRI.ANGREC}).}
+\Respuesta{(a) $\mathrm{P}(0,-9)$. (b) $y = -6x - 9$ e $y = 6x - 9$. (c) Ángulo agudo, con $\tan\theta = \dfrac{12}{35}$.}
+\begin{Cuenta}
+\F{(a) La tangente en $\mathrm{B}(s,s^2)$ es \M{y = 2s\,x-s^2}, por lo que $\mathrm{P}(0,-s^2)$}{$y = f'(s)(x-s) + f(s)$}
+\F{Por simetría, $\mathrm{A}(-s,s^2)$ es el otro contacto. Las tangentes tienen la misma ordenada en el origen; a la derecha la más alta es la de pendiente $2s$}{la tangente izquierda tiene pendiente $-2s$}
+\F{La mitad derecha queda entre $y=x^2$ y $y=2s\,x-s^2$, con $0\le x\le s$:\newline
+   \M{S = 2\int_0^s (x-s)^2\,dx = \dfrac{2s^3}{3}}}{$x^2-(2s\,x-s^2)=(x-s)^2$; se duplica por simetría}
+\F{\M{\dfrac{2s^3}{3} = 18 \iff s^3=27 \iff s=3}, por lo que $\mathrm{P}(0,-9)$}{la función $s\mapsto s^3$ es estrictamente creciente}
+\F{(b) Las rectas son \M{y=-6x-9,\qquad y=6x-9}}{sustituir en $y=\pm 2s\,x-s^2$}
+\F{(c) Los rayos tienen vectores directores $(-3,18)$ y $(3,18)$. Su producto escalar es $-9+324=315>0$, luego $\theta$ es agudo}{los vectores apuntan de $\mathrm P$ a los dos contactos}
+\F{\M{\tan\theta = \left\lvert \dfrac{6-(-6)}{1+6(-6)} \right\rvert = \dfrac{12}{35}}}{fórmula para el ángulo agudo entre rectas}
+\end{Cuenta}
+\SiSeObtuvo{$\mathrm{P}(0,-3)$}{el $3$ sale de la ecuación para la abscisa de contacto $s$. La ordenada de $\mathrm{P}$ sale al evaluar la recta tangente en $x=0$: da $-s^2=-9$. Con $\mathrm{P}(0,-3)$ los contactos quedarían en $x=\pm\sqrt{3}$ y el área sería $2\sqrt{3}$.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{2}
+\Pista{Los límites de la integral dependen de $x$ y $e^{-t}$ es continua: la derivada es el integrando evaluado en cada límite, multiplicado por la derivada de ese límite (\VerHerramienta{CAL.TFC}).}
+\Pista{Para el máximo, factorizar $\varphi^{\prime}(x)$ con el factor $e^{-x}$ y estudiar su signo; un único punto crítico con cambio de signo es el extremo global (\VerHerramienta{CAL.EXTR}).}
+\Pista{Como $e^{-t}$ tiene primitiva, también puede calcularse $\varphi(x)$ y completar el cuadrado en $u = e^{-x}$ (\VerHerramienta{CUA.VERT}).}
+\Respuesta{(a) $\varphi^{\prime}(x) = 2e^{-2x} - e^{-x}$. (b) Máximo $\dfrac{1}{4}$, en $x = \ln 2$.}
+\begin{Cuenta}
+\F{(a) $f(t) = e^{-t}$ es continua en $\mathbb{R}$ y los límites $x$ y $2x$ son derivables}{hipótesis de la regla: \VerHerramienta{CAL.TFC}}
+\F{\Ini{\varphi^{\prime}(x)}{= f(2x)\cdot 2 - f(x)\cdot 1}}{$v(x) = 2x$, $v^{\prime} = 2$; $u(x) = x$, $u^{\prime} = 1$}
+\F{\Sig{= 2e^{-2x} - e^{-x}}}{$f(2x) = e^{-2x}$}
+\F{(b) \M{\varphi^{\prime}(x) = e^{-x}\left(2e^{-x} - 1\right)}, con $e^{-x} > 0$}{factor común $e^{-x}$}
+\F{\M{\varphi^{\prime}(x) = 0 \iff e^{-x} = \dfrac{1}{2} \iff x = \ln 2}}{único punto crítico}
+\F{Si $x < \ln 2$, $e^{-x} > \dfrac{1}{2}$ y $\varphi^{\prime}(x) > 0$; si $x > \ln 2$, $e^{-x} < \dfrac{1}{2}$ y $\varphi^{\prime}(x) < 0$}{$e^{-x}$ es decreciente}
+\F{$\varphi$ crece en $(-\infty, \ln 2]$ y decrece en $[\ln 2, \infty)$: el máximo global está en $x = \ln 2$}{de $+$ a $-$ en el único crítico}
+\F{\Ini{\varphi(\ln 2)}{= \int_{\ln 2}^{2\ln 2} e^{-t}\,dt = \left[-e^{-t}\right]_{\ln 2}^{2\ln 2}}}{primitiva de $e^{-t}$}
+\F{\Sig{= e^{-\ln 2} - e^{-2\ln 2} = \dfrac{1}{2} - \dfrac{1}{4} = \dfrac{1}{4}}}{$e^{-\ln 2} = \frac{1}{2}$}
+\F{Comprobación directa: \M{\varphi(x) = \left[-e^{-t}\right]_x^{2x} = e^{-x} - e^{-2x} = \dfrac{1}{4} - \left(e^{-x} - \dfrac{1}{2}\right)^2}, que es máxima cuando $e^{-x} = \dfrac{1}{2}$}{forma canónica de $u - u^2$ con $u = e^{-x}$}
+\end{Cuenta}
+\SiSeObtuvo{$x = 0$}{se omitió el factor $v^{\prime}(x) = 2$ de la regla de la cadena: $e^{-2x} - e^{-x}$ se anula en $x = 0$, pero $\varphi(0) = 0 < \frac{1}{4} = \varphi(\ln 2)$.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{3}
+\Pista{Una primitiva de $(x - 1)e^x$ se obtiene por partes, con $u = x - 1$ y $v^{\prime} = e^x$ (\VerHerramienta{CAL.INTDEF}).}
+\Pista{El signo de $f(x) = (x - 1)e^x$ cambia en $x = 1$: el área es $\int_0^2 \lvert f(x) \rvert\,dx$, y se parte la integral en ese cero (\VerHerramienta{CAL.AREA} y \VerHerramienta{CAL.INTABS}).}
+\Pista{La integral de (a) es el área neta: el área de (b) nunca es menor que su valor absoluto, y sirve de comprobación.}
+\Respuesta{(a) $2$. (b) $2e - 2$.}
+\begin{Cuenta}
+\F{(a) Para integrar por partes, tomar $u=x-1$ y $v^{\prime}=e^x$.}{así $u^{\prime}=1$ y se puede elegir $v=e^x$}
+\F{\M{\int (x - 1)e^x\,dx = (x - 1)e^x - \int e^x\,dx}}{$\int u\,v^{\prime} = u\,v - \int u^{\prime}\,v$}
+\F{Una primitiva de $f$ es \M{F(x) = (x - 1)e^x - e^x = (x - 2)e^x}}{se omite la constante de integración}
+\F{\Ini{\int_0^2 f(x)\,dx}{= \bigl[(x - 2)e^x\bigr]_0^2}}{evaluar la primitiva en los extremos}
+\F{\Sig{= 0\cdot e^2 - (-2)\cdot 1 = 2}}{}
+\F{(b) $f(x) = 0 \iff x = 1$; $f < 0$ en $[0, 1)$ y $f > 0$ en $(1, 2]$}{$e^x > 0$: el signo es el de $x - 1$}
+\F{\Ini{S}{= \int_0^2 \lvert f(x) \rvert\,dx = -\int_0^1 f(x)\,dx + \int_1^2 f(x)\,dx}}{partir en el cero; $\lvert f \rvert = -f$ donde $f < 0$}
+\F{\Sig{= -\bigl[(x - 2)e^x\bigr]_0^1 + \bigl[(x - 2)e^x\bigr]_1^2}}{primitiva de (a)}
+\F{\Sig{= -(-e + 2) + (0 + e) = 2e - 2}}{$(1 - 2)e = -e$ y $(0 - 2)\cdot 1 = -2$}
+\F{Comprobación: $2e - 2 \approx 3.44 \ge 2 = \left\lvert \int_0^2 f(x)\,dx \right\rvert$}{$\int \lvert f \rvert \ge \left\lvert \int f \right\rvert$}
+\end{Cuenta}
+\SiSeObtuvo{$2$ en (b)}{se tomó la integral de (a) como si fuera el área; como $f$ cambia de signo en $x = 1$, la parte negativa, $\int_0^1 f\,dx = 2 - e$, resta en lugar de sumar.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{4}
+\Pista{Las sumas de potencias de las raíces salen de $\alpha + \beta$ y $\alpha\beta$ (\VerHerramienta{CUA.VIETA}); cada raíz cumple $x^2 = 6x - 4$, que permite reducir toda potencia a grado $1$ (\VerHerramienta{ALG.PMIN}).}
+\Pista{Con $s_n = \alpha^n + \beta^n$, multiplicar $x^2 = 6x - 4$ por $x^n$ y sumar para las dos raíces da una recurrencia para $s_n$.}
+\Pista{En (b), separar el efecto de mover el extremo del efecto de cambiar el integrando en todo el intervalo. Véase la \VerHerramienta{CAL.TFC}.}
+\Respuesta{(a) $3936$. (b) $\frac{70\sqrt{5}}{3}$.}
+\begin{Cuenta}
+\F{(a) Por las relaciones entre raíces y coeficientes, $\alpha + \beta = 6$ y $\alpha\beta = 4$}{$-\frac{b}{a}$ y $\frac{c}{a}$}
+\F{Como $\alpha^2 = 6\alpha - 4$ y $\beta^2 = 6\beta - 4$, al multiplicar por $\alpha^n$ y por $\beta^n$ y sumar, con $s_n = \alpha^n + \beta^n$:\newline
+   \M{s_{n+2} = 6\,s_{n+1} - 4\,s_n}}{cada raíz anula $x^2 - 6x + 4$}
+\F{$s_0 = 2$ y $s_1 = 6$}{$s_0 = 1 + 1$ y $s_1 = \alpha + \beta$}
+\F{$s_2 = 6\cdot 6 - 4\cdot 2 = 28$ y $s_3 = 6\cdot 28 - 4\cdot 6 = 144$}{recurrencia}
+\F{$s_4 = 6\cdot 144 - 4\cdot 28 = 752$ y $s_5 = 6\cdot 752 - 4\cdot 144 = 3936$}{recurrencia}
+\F{Comprobación por reducción de grado: $x^5 \equiv 880x - 672$, de donde $s_5 = 880\cdot 6 - 672\cdot 2 = 3936$}{resto de dividir $x^5$ entre $x^2 - 6x + 4$}
+\F{(b) Tanto $(x-t)(1+t^2)$ como su derivada parcial respecto de $x$ son continuas. Así, al derivar la integral se obtiene\newline
+   \M{\Phi'(x) = (x-x)(1+x^2)+\int_\beta^x (1+t^2)\,dt}}{el primer término viene del extremo móvil y el segundo, del integrando, como en la \VerHerramienta{CAL.TFC}}
+\F{$\Phi'(\alpha)=(\alpha-\beta)+\frac{\alpha^3-\beta^3}{3}$}{integrar $1+t^2$ entre $\beta$ y $\alpha$}
+\F{$\alpha^3-\beta^3=(\alpha-\beta)\bigl((\alpha+\beta)^2-\alpha\beta\bigr)$}{factorizar la diferencia de cubos}
+\F{El factor entre paréntesis vale $36-4=32$.}{por Vieta, la suma de raíces es $6$ y el producto es $4$, como en (a)}
+\F{$\alpha-\beta=\sqrt{(\alpha+\beta)^2-4\alpha\beta}=2\sqrt{5}$}{$\alpha>\beta$ fija el signo}
+\F{\M{\Phi'(\alpha)=(1+\frac{32}{3})(2\sqrt{5})=\frac{70\sqrt{5}}{3}}}{}
+\end{Cuenta}
+\SiSeObtuvo{$0$}{se evaluó el integrando en el extremo móvil, donde $x-t$ se anula. Aunque mover el extremo no aporta a la derivada, variar $x$ cambia el integrando en todo el intervalo.}
+\end{SolucionIntercalado}

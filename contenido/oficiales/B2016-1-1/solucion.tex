@@ -1,0 +1,50 @@
+% =====================================================================
+%  Cara B · MEXT 2016 · Sección 1 · Pregunta 1 (B2016-1-1)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+La pareja de bases $3$ y $9 = 3^2$ es la señal: MEXT evalúa la unificación de bases (\VerHerramienta{LOG.ECLOG}). El dominio, $x > 0$, no descarta nada aquí, pero se anota (con argumentos como $x + 1$ sí filtra; véase la práctica con variación). Se procede a \idea{pasar todo a base $9$}: $\log_3 6 = \log_9 36$ y $\frac{1}{2} = \log_9 3$ reducen la ecuación a una igualdad entre argumentos.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: x = 12
+\begin{Cuenta}
+\F{Dominio: $x > 0$}{el argumento de $\log_9 x$ debe ser positivo}
+\F{$\log_3 6 = \log_{3^2} 6^2 = \log_9 36$}{$\log_b u = \log_{b^k} u^k$ con $k = 2$}
+\F{$\dfrac{1}{2} = \log_9 9^{1/2} = \log_9 3$}{$c = \log_b b^c$ y $\sqrt{9} = 3$}
+\F{\M{\log_9 36 - \log_9 x = \log_9 3 \iff \log_9\dfrac{36}{x} = \log_9 3}}{diferencia de logaritmos (\VerHerramienta{LOG.PROP})}
+\F{\M{\dfrac{36}{x} = 3 \iff x = \dfrac{36}{3} = 12}}{$\log_9$ es inyectiva; $12 > 0$ cumple el dominio}
+\F{Comprobación: $\log_3 6 - \log_9 12 = \log_3 6 - \log_3\sqrt{12} = \log_3\sqrt{3} = \dfrac{1}{2}$}{independiente, en base $3$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{12}}
+
+\begin{Discusion}
+\Apartado{Generalización: ecuaciones con bases $b$ y $b^k$}Para $b > 0$ con $b \neq 1$, $a > 0$, $k \neq 0$ y $c \in \mathbb{R}$, la ecuación $\log_b a - \log_{b^k} x = c$ (con $x > 0$) pasa a $\log_{b^k}(a^k/x) = \log_{b^k} b^{kc}$, de donde $x = a^k/b^{kc}$; aquí, $36/3 = 12$. La identidad $\log_b u = \log_{b^k} u^k$, leída de derecha a izquierda, pasa un logaritmo de base $b^k$ a base $b$ en \VerProblema{B2012-1-1}. La forma $\log_{b^k} u = \frac{1}{k}\log_b u$ reaparece en \VerProblema{B2006-1-3} y en \VerProblema{B2014-1-4}, y el despeje directo con una base potencia, en \VerProblema{B2023-1-1}.
+
+\Apartado{Método directo (base $9$) frente a método general (base $3$)}Ambos llegan a $36/x = 3$ en el mismo tiempo. El directo aprovecha que $9^{1/2} = 3$ es exacto; el general, bajar a la base menor, es el que conviene dominar, porque sirve también con bases como $4 = 2^2$ y $8 = 2^3$.
+% verif: x = 12
+\begin{MetodoDirecto}{Método directo: base común $9$}{≈ 1 min · dos conversiones; cómodo si $9^c$ es exacto}
+Elevar base y argumento al cuadrado en el primer término ($\log_3 6 = \log_9 36$), escribir $\frac{1}{2} = \log_9 3$ e igualar $36/x = 3$, como en la Solución.
+\end{MetodoDirecto}
+\TituloMetodo{Método general: base común $3$}{≈ 1 min · una sola conversión; vale con bases como $4$ y $8$}
+\begin{Cuenta}
+\F{\M{\log_3 6 - \dfrac{1}{2}\log_3 x = \dfrac{1}{2}}}{$\log_{3^2} x = \frac{1}{2}\log_3 x$}
+\F{\M{2\log_3 6 - \log_3 x = 1 \iff \log_3\dfrac{36}{x} = \log_3 3}}{multiplicar por $2$; $1 = \log_3 3$}
+\F{\M{\dfrac{36}{x} = 3}, de donde $x = 12$}{$12 > 0$ cumple el dominio}
+\end{Cuenta}
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $9 = 3^2$, se reemplaza $\log_9 x$ por $2\log_3 x$: $\log_3 6 - 2\log_3 x = \frac{1}{2}$, de donde $\log_3(6/x^2) = \frac{1}{2}$ y $x^2 = 6/\sqrt{3} = 2\sqrt{3}$.}
+\DondeError{El exponente de la base sale dividiendo: $\log_9 x = \frac{1}{2}\log_3 x$, porque $9^t = x \iff 3^{2t} = x$. El error simétrico, en la vía de la base $9$, es \Tachado{$\log_3 6 = \log_9 6$}: al elevar la base al cuadrado se eleva también el argumento, $\log_9 36$.}
+\Comprobacion{Con $x = 9$: $\log_9 9 = 1 = \frac{1}{2}\log_3 9$, no $2\log_3 9 = 4$. Y $\log_3 6 > 1 > \log_9 6$, porque $3 < 6 < 9$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En una ecuación con bases $b$ y $b^k$ ($b > 0$, $b \neq 1$, $k \neq 0$), fijar primero el dominio ($u > 0$) y unificar las bases mediante $\log_{b^k} u = \frac{1}{k}\log_b u$ o $\log_b u = \log_{b^k} u^k$: el exponente de la base sale dividiendo.
+\Regla Subir a la base mayor $b^k$ conviene cuando, en la ecuación $\log_b a - \log_{b^k} x = c$, la potencia $b^{kc}$ es conocida (aquí $c = \frac{1}{2}$ y $9^{1/2} = 3$); bajar a la base $b$ sirve siempre y es la vía natural con potencias distintas de un mismo primo (como $4$ y $8$).
+\end{LoQueTeLlevas}

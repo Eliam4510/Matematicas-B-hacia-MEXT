@@ -1,0 +1,8 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "-1",
+    "1"
+  ],
+  "notas": "Agrupar en k: k(2x-y+3)+(x+2y-1)=0 para todo k; ambos parentesis nulos: x=-1, y=1."
+}

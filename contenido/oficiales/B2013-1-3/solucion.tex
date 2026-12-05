@@ -1,0 +1,57 @@
+% =====================================================================
+%  Cara B · MEXT 2013 · Sección 1 · Pregunta 3 (B2013-1-3)
+% =====================================================================
+\FiguraLateral[Las tres rectas, con $a = 2$ en la tercera, pasan por $\mathrm{P}(-1, 1)$.]{solucion}
+\begin{Estrategia}
+Que tres rectas «se corten en un punto» significa que son concurrentes: un mismo punto pertenece a las tres. Las dos primeras están completas y determinan ese punto; la tercera debe pasar por él, y esa exigencia es una ecuación lineal en $a$ (\VerHerramienta{GEO.CONC}). MEXT evalúa \idea{traducir «concurrentes» en «la tercera recta pasa por el corte de las otras dos»} y resolver con soltura un sistema de dos ecuaciones. Se procede en tres pasos: comprobar que las dos primeras no son paralelas, hallar su punto de corte y sustituirlo en la tercera.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: delta = -3; x = -1; y = 1; a = 2
+\begin{Cuenta}
+\F{Las dos primeras rectas no son paralelas: $\delta = 1 \cdot (-1) - 1 \cdot 2 = -3 \neq 0$}{con $\delta \neq 0$ se cortan en un único punto $\mathrm{P}$}
+\F{Restando las ecuaciones: $(x + 2y - 1) - (x - y + 2) = 3y - 3 = 0$, de donde $y = 1$}{la $x$ se cancela}
+\F{De $x - y + 2 = 0$: $x = y - 2 = 1 - 2 = -1$}{se sustituye $y = 1$}
+\F{$\mathrm{P}(-1, 1)$. Comprobación en la primera recta: $-1 + 2 \cdot 1 - 1 = 0$}{$\mathrm{P}$ pertenece a las dos rectas}
+\F{La tercera recta pasa por $\mathrm{P}$: $a \cdot (-1) - 1 + 3 = 0$, es decir, $-a + 2 = 0$}{se sustituye $\mathrm{P}$ en $ax - y + 3 = 0$: ecuación lineal en $a$}
+\F{Por tanto, $a = 2$, y la tercera recta es $2x - y + 3 = 0$}{pasa por $\mathrm{P}$: $2 \cdot (-1) - 1 + 3 = 0$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{2}}
+
+\begin{Discusion}
+\Apartado{Generalización}Con $\mathrm{P}(-1, 1)$ fijo, una recta $px + qy + r = 0$ pasa por $\mathrm{P}$ si y solo si $-p + q + r = 0$: la concurrencia se reduce a una ecuación lineal en los coeficientes de la tercera recta. En este problema $p = a$, $q = -1$ y $r = 3$.
+
+Hay una segunda lectura. La tercera recta es $y = ax + 3$: para cada $a$ es la recta de pendiente $a$ que pasa por $(0, 3)$, es decir, un haz de centro $(0, 3)$. Solo una recta del haz pasa por $\mathrm{P}$, pues por dos puntos distintos pasa una única recta, y esa unicidad se lee en $-a + 2 = 0$: el coeficiente de $a$ es la abscisa de $\mathrm{P}$, que no es nula. Si $\mathrm{P}$ estuviera en el eje $y$, la condición no dependería de $a$ y no habría un único valor: valdrían todos o ninguno. La familia de rectas con parámetro, en la que se pide el punto común a todas, vuelve en \VerProblema{B2013-1-2}.
+
+\Apartado{La matemática detrás}Las tres rectas tienen un punto común si y solo si el sistema de tres ecuaciones con dos incógnitas es compatible (teorema de Rouché–Frobenius). Como $\delta \neq 0$, la matriz de los coeficientes tiene rango 2, y la matriz ampliada, de orden 3, tiene también rango 2 exactamente cuando su determinante es nulo (\VerHerramienta{GEO.CONC}). MEXT evalúa así la idea básica de la geometría analítica: un punto pertenece a una recta si y solo si sus coordenadas satisfacen la ecuación, y la concurrencia es compatibilidad de un sistema.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · tercera recta como haz de centro $(0, 3)$}
+\begin{Cuenta}
+\F{La tercera recta, $y = ax + 3$, pasa por $(0, 3)$ y por $\mathrm{P}(-1, 1)$}{despejando $y$ en $ax - y + 3 = 0$}
+\F{\M{a = \dfrac{1 - 3}{-1 - 0} = 2}}{pendiente de la recta que une $(0, 3)$ con $\mathrm{P}$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · determinante, sin hallar el punto}
+El determinante de los coeficientes de las tres rectas se anula si y solo si hay concurrencia, siempre que $\delta \neq 0$:
+\begin{Cuenta}
+\F{\Ini{\begin{vmatrix} 1 & 2 & -1 \\ 1 & -1 & 2 \\ a & -1 & 3 \end{vmatrix}}{= 1 \cdot (-1) - 2 \cdot (3 - 2a) - (a - 1)}}{desarrollo por la primera fila}
+\F{\Sig{= 3a - 6}}{}
+\F{\M{3a - 6 = 0 \iff a = 2}}{determinante nulo}
+\end{Cuenta}
+El método directo exige hallar antes $\mathrm{P}$ y solo sirve cuando la incógnita es la pendiente de la recta que pasa por un punto fijo; si dos rectas se cortan, el determinante permite imponer que la tercera pase por el cruce y es preferible cuando la incógnita figura en dos de las rectas (la Práctica con variación), porque evita resolver un sistema con parámetro. A cambio, no da el punto de corte y obliga a comprobar $\delta \neq 0$: con $L_1$ y $L_2$ paralelas, un determinante nulo no prueba la concurrencia.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Dos rectas de pendientes distintas se cortan. Como las dos primeras tienen pendientes $-\frac12$ y $1$, se contesta que sirve cualquier $a$ distinto de esos dos valores: así la tercera corta a ambas.}
+\DondeError{La condición garantiza dos cruces por separado. El enunciado exige que sean el mismo punto.}
+\Comprobacion{Probar $a=0$, admitido por esa respuesta: la tercera recta es $y=3$. Corta a la primera en $(-5,3)$ y a la segunda en $(1,3)$. Para que las tres concurran, la tercera debe pasar por $(-1,1)$, el cruce de las otras dos.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Tres rectas son concurrentes cuando la tercera pasa por el punto de corte de las otras dos, siempre que estas no sean paralelas: se halla ese punto y se impone que cumpla la tercera ecuación, que es lineal en un coeficiente desconocido.
+\Regla «Concurrentes» no es «paralelas»: la igualdad de pendientes descarta el corte. El determinante de los coeficientes se anula si hay concurrencia, pero solo prueba que la hay si dos de las rectas no son paralelas.
+\end{LoQueTeLlevas}

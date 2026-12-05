@@ -1,0 +1,75 @@
+% =====================================================================
+%  Cara B · MEXT 2020 · Sección 1 · Pregunta 3 (B2020-1-3)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Exactamente dos soluciones: el arco $b = a^2/4$, $a < 0$. La recta azul lo toca en $(-1, 1/4)$, donde $a + 2b$ es mínimo.]{solucion}
+\begin{Estrategia}
+La sustitución $t = x^2$ da $t^2 + at + b = 0$, pero se cuentan soluciones en $x$: cada raíz $t > 0$ da dos, $t = 0$ una y $t < 0$ ninguna. MEXT evalúa que «exactamente dos soluciones» se traduzca a una condición sobre $a$ y $b$ sin olvidar casos ($b = 0$ con $a < 0$ da tres) y que se optimice sobre la curva resultante. El discriminante (\VerHerramienta{CUA.DISC}) entra por $D = 0$, y \idea{la raíz doble debe ser positiva}. El techo sale del intervalo de $a - b$.
+\end{Estrategia}
+
+\begin{Solucion}
+Sea $g(t) = t^2 + at + b$, con $D = a^2 - 4b$.
+% verif: D = a**2 - 4*b
+\begin{Cuenta}
+\F{Sea $t = x^2 \ge 0$:\newline
+   \M{x^4 + ax^2 + b = 0 \iff t^2 + at + b = 0}}{sustitución}
+\F{Cada raíz $t > 0$ da dos soluciones, $x = \pm\sqrt{t}$; $t = 0$ da una, $x = 0$; $t < 0$ no da ninguna}{$x^2 = t$}
+\F{Si $D < 0$, no hay raíces: ninguna solución}{Herramienta}
+\F{Si $b = 0$, las raíces son $t = 0$ y $t = -a$: con $a < 0$ hay tres soluciones, $0$ y $\pm\sqrt{-a}$; con $a \ge 0$, solo $x = 0$}{nunca dos}
+\F{Si $b > 0$ y $D > 0$, las raíces son distintas y del mismo signo: cuatro soluciones si $a < 0$, ninguna si $a > 0$}{$t_1 t_2 = b > 0$ y $t_1 + t_2 = -a$}
+\F{Si $b > 0$ y $D = 0$, la raíz doble es $t = -a/2$, y da dos soluciones si y solo si $-a/2 > 0$}{raíz doble positiva}
+\F{Exactamente dos soluciones si y solo si $b = a^2/4$ y $a < 0$}{el único caso que sobrevive}
+\end{Cuenta}
+Primera casilla, con $b = a^2/4$ y $a < 0$:
+% verif: a_min = -1; b_min = 1/4
+\begin{Cuenta}
+\F{$a + 2b = a + \frac{a^2}{2} = \frac{1}{2}(a + 1)^2 - \frac{1}{2}$}{$b = a^2/4$}
+\F{El mínimo es $-\frac{1}{2}$, en $a = -1 < 0$, con $b = \frac{1}{4}$}{vértice en $a < 0$}
+\F{Comprobación: $x^4 - x^2 + \frac{1}{4} = \left(x^2 - \frac{1}{2}\right)^2$: $x = \pm 1/\sqrt{2}$}{exactamente dos}
+\end{Cuenta}
+Segunda casilla:
+\begin{Cuenta}
+\F{$a - b = a - \frac{a^2}{4} = 1 - \frac{1}{4}(a - 2)^2$}{completar el cuadrado}
+\F{Con $a < 0$: $(a - 2)^2 > 4$, de donde $a - b < 0$ y $\lceil a - b \rceil \le 0$}{$a - 2 < -2$}
+\F{Si $a \to 0^-$, $a - b \to 0$ sin llegar: supremo $0$ no alcanzado}{$a = 0$ no está permitido}
+\F{Por ejemplo, $a = -\frac{1}{2}$ y $b = \frac{1}{16}$: $a - b = -\frac{9}{16}$ y $\lceil -\frac{9}{16} \rceil = 0$}{valor alcanzado}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 5 puntos a cada casilla.]{\Valor{1}{$-\dfrac{1}{2}$}\Valor{2}{0}}
+
+\begin{Discusion}
+\Apartado{Generalización: qué cambia sin $b \ge 0$}Con $b < 0$, $g(0) = b < 0$ obliga a una raíz negativa y otra positiva: siempre hay exactamente dos soluciones y $a + 2b$ no tiene mínimo ($a = 0$, $b = -N$ da $-2N$). Cuadro completo: \VerProfundizar{B2020-1-3}. El dominio de la variable sustituida importa en \VerProblema{B2018-1-2} ($u = 2^x > 0$) y en \VerProblema{B2014-3} ($X = 2^x \in [1, 7]$ en el inciso (3)); si recorre todos los reales, como $u = \log_{10} x$ en \VerProblema{B2015-1-1}, basta $D \ge 0$.
+
+\Apartado{La matemática detrás: supremo no alcanzado y techo}En la segunda casilla, $a - b$ crece hacia su supremo, $0$, sin alcanzarlo: no tiene máximo, pero $\lceil a - b \rceil$ sí. En general, el máximo de $\lceil f \rceil$ es $\lceil M \rceil$, con $M$ el supremo, se alcance o no. Si el vértice de $a - b$ ($a = 2$) queda fuera del dominio, el extremo está en el borde, como en \VerProblema{B2013-1-1}.
+
+\Apartado{Método directo y método alternativo}
+\begin{MetodoDirecto}{Método directo}{≈ 3 min · con la regla «raíz doble positiva»}
+% verif: limpiar
+\begin{Cuenta}
+\F{Con $b = a^2/4$ y $a < 0$: $a + 2b = \frac{1}{2}(a + 1)^2 - \frac{1}{2}$ y $a - b = 1 - \frac{1}{4}(a - 2)^2 < 0$}{mínimo $-\frac{1}{2}$ en $a = -1$; supremo $0$ y techo $0$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método alternativo}{≈ 4 min · rectas de nivel; el método general es la tabla de la Solución}
+% verif: k = -1/2
+\begin{Cuenta}
+\F{$a + 2b = k$ corta el arco si $a^2 + 2a - 2k = 0$ tiene raíz $a < 0$: $\frac{D}{4} = 1 + 2k \ge 0 \iff k \ge -\frac{1}{2}$, y con $k = -\frac{1}{2}$ la raíz doble es $a = -1 < 0$}{$b = a^2/4$, por 2; la recta es tangente en el arco}
+% verif: limpiar
+\F{$a - b = k$ corta el arco si $a^2 - 4a + 4k = 0$ tiene raíz $a < 0$: con suma $4 > 0$, la hay si y solo si $4k < 0$, y $a - b$ recorre $(-\infty, 0)$}{tangencia ($k = 1$, $a = 2$) fuera del arco: el contacto debe estar en el dominio}
+\end{Cuenta}
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Dos soluciones equivale a $D = 0$, es decir, $b = a^2/4$; así $a - b = 1 - (a - 2)^2/4 \le 1$, con máximo en $a = 2$, y el techo vale $\lceil 1 \rceil = 1$.}
+\DondeError{Falta exigir que la raíz doble $t = -a/2$ sea positiva, es decir, $a < 0$. Con $a = 2$ y $b = 1$, $x^4 + 2x^2 + 1 = (x^2 + 1)^2 = 0$ no tiene soluciones reales.}
+\Comprobacion{Sustituir $a = 2$, $b = 1$: $(x^2 + 1)^2 \ge 1$ no se anula.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Con $t = x^2$, cada raíz $t > 0$ da dos soluciones en $x$, $t = 0$ una y $t < 0$ ninguna.
+\Regla Con $b > 0$ y $D \ge 0$, las raíces tienen el mismo signo; con $b = 0$, hay tres soluciones si $a < 0$ y una si $a \ge 0$. Así, con $b \ge 0$, hay exactamente dos si y solo si la raíz doble es positiva: $b = a^2/4$ y $a < 0$; con $b < 0$, siempre dos.
+\Regla Supremo no alcanzado: el techo sí tiene máximo, $\lceil a - b \rceil = 0$ si $a - b \in (-1, 0)$.
+\end{LoQueTeLlevas}

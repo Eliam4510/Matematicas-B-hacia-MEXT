@@ -1,0 +1,25 @@
+\begin{Practica}
+\Gemela
+\begin{VozExamen}
+Let $J(m,n)$ be a function of positive integers such that $J(m,1)=J(1,n)=1$ and $J(m+1,n+1)=J(m+1,n)+J(m,n+1)$ for all $m,n\geq 1$.
+
+\Inciso{(1)}Express $J(4,n)$ and $J(5,n)$ in terms of $n$. $J(4,n)=\casilla{1}$ \quad $J(5,n)=\casilla{2}$
+
+\Inciso{(2)}Find the value of $J(6,5)$. $J(6,5)=\casilla{3}$
+\end{VozExamen}
+
+\Variacion
+Para enteros positivos $m,n$, sea $A(m,1)=m$, $A(1,n)=1$ y sea $A(m+1,n+1)$ la suma de $A(m+1,n)$ y $A(m,n+1)$. Hallar $A(7,5)$.
+
+\Transferencia
+\begin{VozExamen}
+A display has eleven positions in a row. Four positions must show a black tile and the other seven must show a white tile. Tiles of the same colour are indistinguishable. The number of different displays is \casilla{1}.
+\end{VozExamen}
+
+\Combinada
+Se va de $(0,0)$ a $(7,9)$ con pasos unitarios al este o al norte. El primer paso al este debe salir de $(0,1)$ o de $(0,3)$. La ruta debe pasar por $(4,5)$ y no puede visitar $(2,2)$.
+
+\Inciso{(1)}Usar la regla de Pascal para hallar cuántos tramos llegan desde el origen hasta el punto obligatorio.
+
+\Inciso{(2)}Después del punto obligatorio se marcan exactamente dos pasos al este. Las dos marcas son iguales. Dos rutas se consideran distintas si difieren en algún paso o si se marcan pasos distintos. Contar las rutas completas con sus marcas.
+\end{Practica}

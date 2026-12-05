@@ -1,0 +1,10 @@
+{
+  "codigo": "GEO.CIRREC",
+  "tipo": "herramienta",
+  "nombre": "Intersección de una circunferencia y una recta",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

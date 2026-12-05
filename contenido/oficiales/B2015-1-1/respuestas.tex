@@ -1,0 +1,108 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2015 · Sección 1 · Pregunta 1 (B2015-1-1)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Aplicar el cambio $u = \log_2 x \in \mathbb{R}$, junto con $p = \log_2 a$ y $q = \log_2 b$.}
+\Pista{Imponer $D \ge 0$ en la cuadrática en $u$ o, con $w = \log_2(ax)$ y $c = \log_2(b/a)$, en $w^2 + cw + 4 = 0$.}
+\Pista{Al despejar $\lvert \log_2(b/a) \rvert \ge 4$, recordar que $b/a > 0$ por ser $a, b > 0$.}
+\Respuesta{\Valor{1}{16}\Valor{2}{$\dfrac{1}{16}$}\Valor{3}{0}}
+% verif: D = (q - p)**2 - 16
+\begin{Cuenta}
+\F{Sean $u = \log_2 x \in \mathbb{R}$, $p = \log_2 a$ y $q = \log_2 b$}{biyección $x > 0 \leftrightarrow u \in \mathbb{R}$}
+\F{\M{(u + p)(u + q) + 4 = 0}\newline
+   \M{\iff u^2 + (p + q)u + (pq + 4) = 0}}{cuadrática en $u$}
+\F{\M{D = (p + q)^2 - 4(pq + 4) = (q - p)^2 - 16 \ge 0}}{existencia de raíz real $u$}
+\F{\M{(q - p)^2 \ge 16 \iff \lvert q - p \rvert \ge 4 \iff \left\lvert \log_2\dfrac{b}{a} \right\rvert \ge 4}}{$q - p = \log_2(b/a)$}
+\F{$\log_2\dfrac{b}{a} \ge 4 \iff \dfrac{b}{a} \ge 2^4 = 16$}{base $2 > 1$}
+\F{$\log_2\dfrac{b}{a} \le -4 \iff 0 < \dfrac{b}{a} \le 2^{-4} = \dfrac{1}{16}$, es decir, $\dfrac{1}{16} \ge \dfrac{b}{a} > 0$}{dominio $b/a > 0$}
+\F{Comprobación: con $a = 1$, $b = 16$, $(u + 2)^2 = 0$ da $u = -2$, $x = \dfrac{1}{4} > 0$}{$(-2)(2) + 4 = 0$}
+\end{Cuenta}
+\SiSeObtuvo{$\dfrac{b}{a} \ge 4$ o $\dfrac{1}{4} \ge \dfrac{b}{a} > 0$}{se olvidó el factor $4$ del discriminante $4(pq + 4) = 4pq + 16$ y se resolvió $\lvert q - p \rvert \ge 2$ en vez de $\lvert q - p \rvert \ge 4$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Con $u = \log_2 x$, traducir la condición $x > 1$ a una condición de signo sobre $u$.}
+\Pista{Escribir la ecuación como una cuadrática en $u$: $u^2 - 4u + (k + 3) = 0$.}
+\Pista{Una cuadrática tiene dos raíces reales distintas y positivas si y solo si $D > 0$, suma $> 0$ y producto $> 0$.}
+\Respuesta{$-3 < k < 1$.}
+% verif: D4 = 1 - k
+\begin{Cuenta}
+\F{Sea $u = \log_2 x$; como la base es $2 > 1$, se tiene $x > 1 \iff u > 0$}{dominio restringido a $x > 1$}
+\F{$\log_2(x/8) = u - 3$ y $\log_2(x/2) = u - 1$}{$\log_2 8 = 3$, $\log_2 2 = 1$}
+\F{\M{(u - 3)(u - 1) + k = 0 \iff u^2 - 4u + (k + 3) = 0}}{cuadrática en $u$}
+\F{Dos raíces reales distintas: \M{\dfrac{D}{4} = (-2)^2 - (k + 3) = 1 - k > 0 \iff k < 1}}{discriminante estricto}
+\F{Suma de raíces: $u_1 + u_2 = 4 > 0$}{se cumple para todo $k$ (Vieta)}
+\F{Producto de raíces: $u_1 u_2 = k + 3 > 0 \iff k > -3$}{ambas raíces del mismo signo}
+\F{Intersecando $k < 1$ y $k > -3$: $-3 < k < 1$}{condición necesaria y suficiente}
+\F{Comprobación en bordes: $k = 1$ da raíz doble $u = 2$ ($x = 4$); $k = -3$ da $u = 0, 4$ ($x = 1, 16$)}{$x = 1$ no cumple $x > 1$}
+\end{Cuenta}
+\SiSeObtuvo{$k < 1$}{se impuso solo $D > 0$, que garantiza dos soluciones $x > 0$ pero no $x > 1$: para $k = -5$, las raíces son $u = 2 \pm \sqrt{6}$, una de ellas negativa ($0 < x < 1$).}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{En (1), con $w = \log_2(ax)$ y $c = \log_2(b/a)$ se tiene $\log_2(bx) = w + c$, de modo que $f = w^2 + cw + 9$ con $w \in \mathbb{R}$.}
+\Pista{El mínimo de un trinomio en $w \in \mathbb{R}$ se obtiene completando el cuadrado.}
+\Pista{En (2), $u = 2^x$ no es libre: solo toma valores positivos. Usar la suma y el producto de las raíces de $u^2 - mu + 1 = 0$.}
+\Respuesta{(1) Valor mínimo $9 - \frac{1}{4}(\log_2 r)^2$ (en $x = 1/\sqrt{ab}$). (2) $m \ge 2$.}
+\begin{Cuenta}
+\F{\Ini[(1)]{w}{= \log_2(ax),\quad c = \log_2 r}, con $r = b/a$; entonces $\log_2(bx) = w + c$}{logaritmo de un producto: $bx = ax \cdot \frac{b}{a}$}
+\F{$w$ recorre todo $\mathbb{R}$ cuando $x > 0$}{biyección $x > 0 \leftrightarrow w \in \mathbb{R}$}
+\F{\Ini{f(x)}{= w(w + c) + 9 = w^2 + cw + 9}}{producto de logaritmos}
+\F{\Sig{= \Bigl(w + \dfrac{c}{2}\Bigr)^2 + 9 - \dfrac{c^2}{4}}}{completar el cuadrado}
+\F{El mínimo es $9 - \dfrac{c^2}{4} = 9 - \dfrac{1}{4}(\log_2 r)^2$, en $w = -\dfrac{c}{2}$}{cuadrado $\ge 0$; $x = 1/\sqrt{ab} > 0$}
+\F{\Ini[(2)]{u}{= 2^x > 0}, y $4^x = u^2$: la ecuación es $u^2 - mu + 1 = 0$}{$u$ solo toma valores positivos}
+\F{El producto de las raíces es $1 > 0$: son del mismo signo, y positivas si y solo si su suma $m > 0$}{fórmulas de Vieta}
+\F{\M{D = m^2 - 4 \ge 0 \iff m \le -2 \ \text{o} \ m \ge 2}}{existencia de raíz real}
+\F{Con $m > 0$ queda $m \ge 2$}{raíces reales y positivas}
+\F{Comprobación: $m = 2$ da $(u - 1)^2 = 0$, $u = 1$, $x = 0$; $m = -2$ da $u = -1 < 0$, sin solución real}{$u = 2^x > 0$}
+\end{Cuenta}
+\SiSeObtuvo{$m \le -2$ o $m \ge 2$}{se exigió solo $D \ge 0$, como si $u$ fuera libre; pero $u = 2^x > 0$ obliga a $m > 0$. Con $m = -3$ las raíces $u = \frac{-3 \pm \sqrt{5}}{2}$ son negativas y no hay $x$ real.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Primero, la ecuación: con $w = \log_3(ax)$ y $c = \log_3 r$ queda una cuadrática en $w$, y su discriminante dice para qué valores de $r$ hay solución (\VerHerramienta{LOG.ECLOG}).}
+\Pista{Con $0 < a < b$ se tiene $r > 1$, de modo que solo una de las dos ramas del valor absoluto es posible. Cada condición es un conjunto de valores de $r$: «suficiente» es estar contenido en el conjunto de la ecuación y «necesaria», contenerlo (\VerHerramienta{ALG.LOGICA}).}
+\Pista{Una desigualdad estricta y una no estricta difieren en el extremo: comprobar qué ocurre con $r = 9$.}
+\Respuesta{(1) $p_1$ es necesaria pero no suficiente; $p_2$ es necesaria y suficiente; $p_3$ es suficiente pero no necesaria; $p_4$ no es ni necesaria ni suficiente. (2) «$r > k$» es suficiente si y solo si $k \ge 9$ y necesaria si y solo si $k < 9$; nunca es las dos a la vez.}
+\begin{Cuenta}
+\F{Sean $w = \log_3(ax)$ y $c = \log_3 r$; entonces $\log_3(bx) = w + c$, y $w$ recorre todo $\mathbb{R}$ cuando $x > 0$}{$bx = ax \cdot r$; biyección $x > 0 \leftrightarrow w \in \mathbb{R}$}
+\F{\M{w(w + c) + 1 = 0 \iff w^2 + cw + 1 = 0}}{cuadrática en $w$}
+\F{Hay solución si y solo si \M{D = c^2 - 4 \ge 0 \iff \lvert c \rvert \ge 2}}{discriminante (\VerHerramienta{CUA.DISC})}
+\F{Con $0 < a < b$ resulta $r > 1$ y $c > 0$, de modo que queda \M{c \ge 2 \iff r \ge 3^2 = 9}}{$\log_3$ creciente; la rama $c \le -2$ daría $r \le \frac{1}{9} < 1$}
+\F{Conjunto de la ecuación: $E = \{ r \colon r \ge 9 \} = [9, +\infty)$}{se nombra $E$ para compararlo con cada condición}
+\F{Comprobación en el borde: $a = 1$, $b = 9$ ($r = 9$) y $x = \dfrac{1}{3}$ dan $\log_3\dfrac{1}{3} \cdot \log_3 3 + 1 = (-1)(1) + 1 = 0$}{$bx = 3$; en $r = 9$ hay solución}
+\F{(1) $p_1\colon r > 8$. Todo $r \ge 9$ cumple $r > 8$, pero $r = \dfrac{17}{2}$ cumple $p_1$ y no está en $E$}{$E \subseteq (8, +\infty)$ y $(8, +\infty) \not\subseteq E$: necesaria, no suficiente}
+\F{$p_2\colon r \ge 9$ es exactamente $E$}{mismo conjunto: necesaria y suficiente}
+\F{$p_3\colon r > 9$. Todo $r > 9$ está en $E$, pero $r = 9$ está en $E$ y no cumple $p_3$}{$(9, +\infty) \subseteq E$ y $E \not\subseteq (9, +\infty)$: suficiente, no necesaria}
+\F{$p_4\colon r < 12$, con $r > 1$. El valor $r = 5$ cumple $p_4$ y no está en $E$; el valor $r = 12$ está en $E$ y no cumple $p_4$}{ninguna inclusión: ni suficiente ni necesaria}
+\F{(2) Con $r > 1$, la condición «$r > k$» deja los $r > m$, donde $m = \max(k, 1)$}{si $k \le 1$ no restringe nada}
+\F{Suficiente: $(m, +\infty) \subseteq [9, +\infty) \iff m \ge 9 \iff k \ge 9$}{inclusión de intervalos; con $m = 9$ el extremo excluido no importa (\VerHerramienta{ALG.LOGICA})}
+\F{Necesaria: $[9, +\infty) \subseteq (m, +\infty) \iff m < 9 \iff k < 9$}{el $9$ debe quedar dentro: con $m = 9$ quedaría fuera}
+\F{Ningún $k$ cumple a la vez $k \ge 9$ y $k < 9$}{un intervalo abierto no es igual a uno cerrado}
+\end{Cuenta}
+\SiSeObtuvo{$p_3$ necesaria y suficiente}{se tomó el 9 como umbral sin estudiar el extremo: con $r = 9$ la ecuación $w^2 + 2w + 1 = 0$ tiene la raíz doble $w = -1$, es decir, $x = \frac{1}{3a}$, de modo que $r = 9$ sí tiene solución y la desigualdad estricta lo deja fuera.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Con $w = \log_2(ax)$ y $c = \log_2\frac{b}{a}$ la ecuación es $w^2 + cw + k = 0$, y $w$ recorre todo $\mathbb{R}$.}
+\Pista{Hay solución si y solo si $c^2 \ge 4k$. Escribir la condición del enunciado como una desigualdad sobre $\lvert c \rvert$ y compararla con esta.}
+\Pista{Considerar por separado $k \le 0$ y $k > 0$: en uno de los dos casos la condición del enunciado es imposible.}
+\Respuesta{(1) $k = \dfrac{25}{4}$, y es el único valor. (2) $x = \dfrac{\sqrt{2}}{8}$, raíz doble.}
+\begin{Cuenta}
+\F{(1) Sean $w = \log_2(ax)$ y $c = \log_2\dfrac{b}{a}$; entonces $\log_2(bx) = w + c$, y $w$ recorre todo $\mathbb{R}$}{$bx = ax \cdot \frac{b}{a}$; biyección $x > 0 \leftrightarrow w \in \mathbb{R}$}
+\F{\M{w(w + c) + k = 0 \iff w^2 + cw + k = 0}}{cuadrática en $w$}
+\F{Hay solución si y solo si \M{D = c^2 - 4k \ge 0 \iff c^2 \ge 4k}}{discriminante}
+\F{La condición del enunciado es $\dfrac{b}{a} \ge 2^5$ o $\dfrac{b}{a} \le 2^{-5}$, es decir, \M{c \ge 5 \text{ o } c \le -5 \iff \lvert c \rvert \ge 5}}{$\log_2$ creciente; $32 = 2^5$}
+\F{Si $k \le 0$, $c^2 \ge 4k$ vale para todo $c$; en particular para $c = 0$ ($b = a$), que la condición del enunciado excluye}{con $k \le 0$ siempre hay solución: no es el caso}
+\F{Si $k > 0$: \M{c^2 \ge 4k \iff \lvert c \rvert \ge 2\sqrt{k}}}{raíz cuadrada de ambos lados}
+\F{Los conjuntos $\lvert c \rvert \ge 2\sqrt{k}$ y $\lvert c \rvert \ge 5$ coinciden si y solo si $2\sqrt{k} = 5$}{el menor $\lvert c \rvert$ admitido es $2\sqrt{k}$ en uno y $5$ en el otro}
+\F{\M{2\sqrt{k} = 5 \iff \sqrt{k} = \dfrac{5}{2} \iff k = \dfrac{25}{4}}}{elevar al cuadrado, con $\sqrt{k} > 0$}
+\F{Comprobación: con $k = \dfrac{25}{4}$, $D = c^2 - 25 \ge 0 \iff \lvert c \rvert \ge 5$}{$4k = 25$}
+\F{(2) Con $a = 1$ y $b = 32$: $c = \log_2 32 = 5$ y $w = \log_2 x$; la ecuación es \M{w^2 + 5w + \dfrac{25}{4} = 0}}{$k = \frac{25}{4}$}
+\F{\M{w^2 + 5w + \dfrac{25}{4} = \left(w + \dfrac{5}{2}\right)^2 = 0 \iff w = -\dfrac{5}{2}}}{$D = 25 - 25 = 0$: raíz doble}
+\F{\M{\log_2 x = -\dfrac{5}{2} \iff x = 2^{-5/2} = \dfrac{1}{4\sqrt{2}} = \dfrac{\sqrt{2}}{8}}}{$2^{5/2} = 4\sqrt{2}$; racionalizar}
+\F{Comprobación: $\log_2 x \cdot \log_2(32x) + \dfrac{25}{4} = \left(-\dfrac{5}{2}\right)\left(\dfrac{5}{2}\right) + \dfrac{25}{4} = 0$}{$\log_2(32x) = 5 - \frac{5}{2} = \frac{5}{2}$}
+\end{Cuenta}
+El valor de $k$ es único: con $k \le 0$ hay solución para todo $\frac{b}{a} > 0$, y con $k > 0$ el menor $\lvert c \rvert$ admitido, $2\sqrt{k}$, crece estrictamente con $k$ y vale $5$ una sola vez.
+\SiSeObtuvo{$k = 25$}{se escribió $D = c^2 - k$ en lugar de $c^2 - 4k$, olvidando el $4$ del discriminante. Con $k = 25$ la condición sería $\lvert c \rvert \ge 10$, es decir, $\frac{b}{a} \ge 2^{10} = 1024$ o $\frac{b}{a} \le \frac{1}{1024}$.}
+\end{SolucionPractica}

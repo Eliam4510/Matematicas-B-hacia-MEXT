@@ -1,0 +1,16 @@
+{
+  "id": "B2010-4",
+  "tipo": "oficial",
+  "estado": "verificado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "SUC.PA"
+  ],
+  "problemas_citados": [],
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_combinada": 3,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 2
+}

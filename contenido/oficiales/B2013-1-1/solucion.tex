@@ -1,0 +1,60 @@
+% =====================================================================
+%  Cara B · MEXT 2013 · Sección 1 · Pregunta 1 (B2013-1-1)
+% =====================================================================
+% verif dato: f(x) = (2 + sin(x))*(5 - sin(x))
+\FiguraLateral[La parábola $g(t) = -t^2 + 3t + 10$ sobre $t \in [-1, 1]$ (tramo azul). El vértice $(\frac{3}{2}, \frac{49}{4})$ cae fuera del dominio; sobre $[-1, 1]$, $g$ es creciente y su mínimo ocurre en $(-1, 6)$.]{solucion}
+\begin{Estrategia}
+El problema pide el mínimo de la función $f(x) = (2 + \sin x)(5 - \sin x)$ para $x \in \mathbb{R}$. MEXT evalúa la reducción a una función cuadrática mediante cambio de variable y la lectura correcta del recorrido cuando el vértice cae fuera del intervalo permitido. La señal: $x$ solo aparece en $\sin x$ y no se acota, y el término en $t^2$ es negativo, de modo que el mínimo cae en un borde y no en el vértice. Ponemos $t = \sin x \in [-1, 1]$ (\VerHerramienta{TRI.MAXMIN}), completamos el cuadrado (\VerHerramienta{CUA.VERT}) y \idea{comprobamos la posición del vértice respecto de $[-1, 1]$}.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif dato: g(t) = -t**2 + 3*t + 10
+% verif: mn = 6
+\begin{Cuenta}
+\F{Sea $t = \sin x$; como $x \in \mathbb{R}$, el parámetro $t$ recorre todo el intervalo $[-1, 1]$}{recorrido de $\sin x$}
+\F{\Ini{g(t)}{= (2 + t)(5 - t) = -t^2 + 3t + 10}}{desarrollo del producto}
+\F{\Sig{= -\left(t - \dfrac{3}{2}\right)^2 + \dfrac{49}{4}}}{completar el cuadrado}
+\F{El vértice está en $t = \dfrac{3}{2} > 1$, fuera del intervalo $[-1, 1]$}{vértice fuera del dominio}
+\F{Como la parábola abre hacia abajo y $t \le 1 < \dfrac{3}{2}$, $g(t)$ es estrictamente creciente en $[-1, 1]$}{rama izquierda del vértice}
+\F{El mínimo se alcanza en el extremo izquierdo $t = -1$ ($\sin x = -1$) y vale\newline
+   \M{g(-1) = (2 - 1)(5 + 1) = 1 \cdot 6 = 6}}{valor en $t = -1$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{6}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para cualquier parábola cóncava hacia abajo $g(t) = -k(t - p)^2 + q$ ($k > 0$) restringida a $t \in [-1, 1]$, el mínimo nunca está en el vértice sino siempre en el extremo más lejano de $p$: en $t = -1$ si $p \ge 0$, y en $t = 1$ si $p \le 0$. El vértice solo aporta el máximo cuando $p \in [-1, 1]$; si cae fuera, tanto el máximo como el mínimo ocurren en los bordes del intervalo.
+
+\Apartado{La matemática detrás}La función $f(x) = g(\sin x)$ compone la función seno ($\mathbb{R} \to [-1, 1]$) con la cuadrática $g$. Así, el mínimo es $\min_{t \in [-1, 1]} g(t) = 6$ y el máximo es $g(1) = 12$. Además, la suma de los factores $(2 + t) + (5 - t) = 7$ es constante: cuanto más cercanos son los factores, mayor es su producto (máximo en $2 + t = 5 - t$, esto es $t = \frac{3}{2}$); al no poder alcanzar $\frac{3}{2}$, el producto decrece conforme $t$ se aleja hacia $-1$.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 30 s · parábola cóncava: el mínimo está en un extremo}
+\begin{Cuenta}
+\F{El coeficiente de $t^2$ en $(2 + t)(5 - t)$ es $-1 < 0$: sobre $[-1, 1]$ el mínimo de $g$ está en uno de los dos extremos}{parábola cóncava hacia abajo}
+\F{$g(-1) = 1 \cdot 6 = 6$ y $g(1) = 3 \cdot 4 = 12$; el mínimo es $6$}{comparación de los dos extremos}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2.5 min · derivada respecto de $x$}
+% verif dato: f(x) = (2 + sin(x))*(5 - sin(x))
+\begin{Cuenta}
+\F{\M{f'(x) = \cos x\,(3 - 2\sin x)}}{regla de la cadena}
+\F{Como $-1 \le \sin x \le 1$, se tiene $3 - 2\sin x \ge 1 > 0$, luego $f'(x) = 0$ equivale a $\cos x = 0$}{el segundo factor no se anula}
+\F{Con $\cos x = 0$, $\sin x = 1$ da $f(x) = 12$ y $\sin x = -1$ da $f(x) = 6$}{comparación de candidatos}
+\end{Cuenta}
+La sustitución cuadrática es más rápida y visual; derivar (\VerHerramienta{CAL.EXTR}) sirve para expresiones no cuadráticas o como comprobación. Localizar el vértice solo hace falta para el extremo de su lado: el máximo exige saber si $\frac{3}{2}$ pertenece a $[-1, 1]$, y se lee sin desarrollar como punto medio de las raíces $-2$ y $5$; como no pertenece, el máximo cae en el extremo más próximo, $g(1) = 12$.
+
+El esquema «sustituir, fijar el recorrido de la variable nueva y estudiar la función resultante» aparece también en \VerProblema{B2006-1-3}, con $t = \log_2 x$ recorriendo todo $\mathbb{R}$ y una cuadrática (allí sí decide el vértice), y en \VerProblema{B2014-3}, con $X = 2^x$ restringido a $[1, 7]$ y una cúbica (se comparan puntos críticos y extremos); en \VerProblema{B2012-1-4}, la cota $\lvert\cos x\rvert \le 1$ descarta una raíz. Decidir por monotonía en un cerrado es la idea de \VerProblema{B2023-1-5}, y vigilar el arco realmente recorrido, la de \VerProblema{B2019-1-5} y \VerProblema{B2018-1-4}. Cuando la variable auxiliar es $t = \sin x + \cos x$, el producto $\sin x\cos x = \frac{t^2 - 1}{2}$ conecta con \VerProblema{B2014-1-1}, y el recorrido de $t$ sale de la síntesis armónica.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Al completar el cuadrado, $g(t) = -\left(t - \frac{3}{2}\right)^2 + \frac{49}{4}$, luego el extremo buscado es $\frac{49}{4}$ en $t = \frac{3}{2}$.}
+\DondeError{Se cometieron dos fallos simultáneos: el parámetro $t = \sin x$ no puede tomar el valor $\frac{3}{2} > 1$, y al tener coeficiente principal $-1 < 0$, el vértice $(\frac{3}{2}, \frac{49}{4})$ representa el máximo libre de la parábola, no un mínimo.}
+\Comprobacion{Evaluar $f(x)$ en $\sin x = -1$ y $\sin x = 1$: se obtienen $6$ y $12$. Ambos son menores que $\frac{49}{4} = 12.25$, luego $\frac{49}{4}$ no es mínimo; y como $g$ es creciente en $[-1, 1]$, el recorrido de $f$ es $[6, 12]$, que no contiene $\frac{49}{4}$. Si, advertido el vértice fuera, se elige por inercia el borde más próximo a él ($t = 1$), se obtiene $12$, que es el máximo: conviene evaluar siempre ambos bordes y comparar.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Al sustituir $t = \sin x$ o $t = \cos x$, fijar el dominio $t \in [-1, 1]$ (o su subintervalo) antes de estudiar la parábola.
+\Regla En una cuadrática de coeficiente principal negativo, el vértice nunca da un mínimo: en un intervalo cerrado el mínimo cae en el extremo más alejado del vértice, y basta comparar los dos bordes. Con coeficiente principal positivo ocurre lo mismo con el máximo.
+\end{LoQueTeLlevas}

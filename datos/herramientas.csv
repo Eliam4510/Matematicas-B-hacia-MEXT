@@ -1,0 +1,73 @@
+﻿codigo,nombre,nombre_fuente,subtema,tema,unidad,semana,dia,orden_global,primer_oficial,oficiales,n_oficiales,anios,min_esencial,estado
+ALG.VABS,Desigualdades con valor absoluto,meta.json,Valor absoluto,Álgebra,U01,1,1,1,B2006-1-1,B2006-1-1,1,2006,8,terminado
+ALG.RAD,Ecuaciones con radicales y raíces extrañas,meta.json,Radicales,Álgebra,U01,1,1,3,B2017-1-3,B2017-1-3 B2008-1-1,2,2008 2017,8,terminado
+ALG.RACI,Racionalización y conjugados,meta.json,Racionalización,Álgebra,U01,1,2,6,B2013-1-4,B2013-1-4,1,2013,8,terminado
+ALG.SIM,Expresiones simétricas en un número y su inverso,meta.json,Expresiones simétricas,Álgebra,U01,1,2,8,B2007-1-2,B2007-1-2,1,2007,8,terminado
+ALG.AMGM,Desigualdad entre las medias aritmética y geométrica,meta.json,AM-GM,Álgebra,U01,1,2,10,B2018-1-1,B2018-1-1,1,2018,8,terminado
+ALG.MONO,Máximos y mínimos por monotonía,meta.json,Máx/mín por monotonía,Álgebra,U01,1,3,12,B2023-1-5,B2023-1-5,1,2023,8,terminado
+ALG.LOGICA,Condición necesaria y condición suficiente,meta.json,Condición necesaria/suficiente,Álgebra,U01,1,3,14,B2016-1-4,B2016-1-4 B2010-3,2,2010 2016,10,terminado
+CUA.VERT,Forma canónica de la cuadrática y traslaciones,meta.json,Forma vértice / traslación,Cuadráticas,U02,1,4,17,B2010-1,B2010-1,1,2010,8,terminado
+CUA.DISC,Discriminante y número de raíces reales,meta.json,Discriminante,Cuadráticas,U02,1,4,19,B2006-1-2,B2006-1-2 B2020-1-3 B2013-3,3,2006 2013 2020,8,terminado
+CUA.VIETA,Relaciones entre raíces y coeficientes,meta.json,Vieta,Cuadráticas,U02,1,4,21,B2007-1-5,B2007-1-5,1,2007,8,terminado
+CUA.DESIG,Desigualdades cuadráticas,meta.json,Desigualdades cuadráticas,Cuadráticas,U02,1,4,23,B2009-1-3,B2009-1-3,1,2009,8,terminado
+ALG.COMP,Composición e inversa de funciones,meta.json,Composición de funciones,Álgebra,U02,1,5,25,B2012-1-3,B2012-1-3 B2014-1-3 B2020-1-2,3,2012 2014 2020,8,terminado
+ALG.RESTO,Teorema del resto y raíces dobles,meta.json,Raíz doble / teorema del resto,Álgebra,U03,2,1,31,B2018-1-3,B2018-1-3 B2020-1-4 B2008-1-2 B2024-2,4,2008 2018 2020 2024,8,terminado
+ALG.PMIN,Reducción de potencias con el polinomio mínimo,meta.json,Reducción con polinomio mínimo,Álgebra,U03,2,2,36,B2024-1-2,B2024-1-2 B2010-2,2,2010 2024,8,terminado
+ALG.VIETA3,Intersección de una cúbica y una recta,meta.json,Intersección cúbica–recta (Vieta),Álgebra,U03,2,3,39,B2023-1-4,B2023-1-4,1,2023,8,terminado
+ALG.SISH,Sistemas lineales homogéneos y determinante,meta.json,Sistemas lineales homogéneos,Álgebra,U03,2,3,41,B2024-1-5,B2024-1-5,1,2024,8,terminado
+ALG.BINOM,Binomio de Newton y término general,meta.json,Binomio de Newton,Álgebra,U03,2,3,43,B2017-1-5,B2017-1-5 B2014-1-2 B2009-1-2,3,2009 2014 2017,8,terminado
+ALG.DIV,"Divisores, primos y factorización",meta.json,Divisores / primos,Álgebra,U04,2,4,47,B2019-1-1,B2019-1-1 B2014-1-5 B2012-1-5,3,2012 2014 2019,8,terminado
+ALG.ENT,Ecuaciones en números enteros,meta.json,Ecuaciones en enteros,Álgebra,U04,2,4,51,B2017-1-6,B2017-1-6 B2008-1-5 B2025-1-6,3,2008 2017 2025,8,terminado
+EXP.ECEXP,Ecuaciones exponenciales,meta.json,Ecuación exponencial,Exponentes,U05,2,5,55,B2007-1-1,B2007-1-1 B2018-1-2 B2012-1-2,3,2007 2012 2018,8,terminado
+LOG.PROP,Propiedades de los logaritmos,meta.json,Propiedades de logaritmos,Logaritmos,U05,2,6,59,B2017-1-1,B2017-1-1 B2015-1-3 B2007-1-3 B2006-1-3,4,2006 2007 2015 2017,8,terminado
+LOG.ECLOG,Ecuaciones logarítmicas,meta.json,Ecuación logarítmica,Logaritmos,U05,3,1,64,B2016-1-1,B2016-1-1 B2023-1-1 B2015-1-1,3,2015 2016 2023,8,terminado
+LOG.INEC,Inecuaciones logarítmicas y dominio,meta.json,Inecuación logarítmica,Logaritmos,U05,3,1,67,B2015-1-4,B2015-1-4 B2014-1-4 B2008-1-3,3,2008 2014 2015,8,terminado
+LOG.BASE,Cambio de base y productos telescópicos,meta.json,Cambio de base / telescópico,Logaritmos,U05,3,2,71,B2020-1-1,B2020-1-1 B2013-1-5 B2012-1-1,3,2012 2013 2020,8,terminado
+LOG.DIG,Número de cifras y primera cifra,meta.json,Número de dígitos,Logaritmos,U05,3,2,75,B2019-1-6,B2019-1-6,1,2019,8,terminado
+LOG.COMPAR,"Comparación de radicales, logaritmos y senos",meta.json,"Comparación de valores (radicales, logaritmo, seno)",Álgebra,U05,3,3,78,B2025-1-1,B2025-1-1,1,2025,8,terminado
+CAL.LIM,Límites e indeterminaciones,meta.json,Límites,Cálculo,U12,3,4,80,B2024-1-1,B2024-1-1,1,2024,8,terminado
+CAL.TANGEN,Tangentes y cuerdas de una parábola,meta.json,Recta tangente,Cálculo,U12,3,4,82,B2019-1-3,B2019-1-3 B2012-2 B2006-3 B2025-2,4,2006 2012 2019 2025,8,terminado
+CAL.TVM,Teorema del valor medio,meta.json,Teorema del valor medio,Cálculo,U12,3,5,85,B2025-1-2,B2025-1-2,1,2025,8,terminado
+CAL.CUBICA,Estudio de una cúbica: signo y crecimiento,meta.json,"Estudio de una cúbica (signo, crecimiento)",Cálculo,U13,3,5,87,B2023-2,B2023-2,1,2023,8,terminado
+CAL.EXTR,Extremos y optimización con la derivada,meta.json,Extremos/optimización,Cálculo,U13,3,6,89,B2014-3,B2014-3 B2007-2 B2010-5,3,2007 2010 2014,8,terminado
+CAL.INFLEX,Cúbica trasladada a su punto de inflexión,meta.json,Cúbica trasladada al punto de inflexión,Cálculo,U13,3,6,91,B2010-6,B2010-6,1,2010,8,terminado
+CAL.COMPF,Comparación de funciones por sus derivadas,meta.json,Comparación de funciones,Cálculo,U13,4,2,94,B2019-3,B2019-3,1,2019,8,terminado
+TRI.PIT,Identidad pitagórica y suma de seno y coseno,meta.json,Identidad pitagórica / sin±cos,Trigonometría,U06,4,2,96,B2009-1-5,B2009-1-5 B2014-1-1,2,2009 2014,8,terminado
+TRI.TANSUM,Tangente de la suma de dos ángulos,meta.json,Tangente de la suma,Trigonometría,U06,4,3,99,B2016-1-2,B2016-1-2 B2025-1-4,2,2016 2025,8,terminado
+TRI.DOBLE,Fórmulas del ángulo doble,meta.json,Ángulo doble,Trigonometría,U06,4,3,101,B2012-1-4,B2012-1-4 B2015-1-2 B2024-1-3,3,2012 2015 2024,8,terminado
+TRI.ANGREC,Ángulo entre dos rectas,meta.json,Ángulo entre rectas,Trigonometría,U06,4,4,105,B2020-1-5,B2020-1-5,1,2020,8,terminado
+TRI.ECTRI,Ecuaciones e inecuaciones trigonométricas,meta.json,Ecuación/inecuación trigonométrica,Trigonometría,U06,4,4,107,B2017-1-2,B2017-1-2,1,2017,8,terminado
+TRI.MAXMIN,Máximos y mínimos trigonométricos,meta.json,Máx/mín trigonométrico,Trigonometría,U06,4,5,110,B2019-1-5,B2019-1-5 B2018-1-4 B2013-1-1 B2016-1-3,4,2013 2016 2018 2019,8,terminado
+GEO.TRIANG,"Triángulos: lados, ángulos y áreas",meta.json,Triángulo (lados/área),Geometría,U07,4,6,115,B2007-1-4,B2007-1-4 B2023-1-3,2,2007 2023,8,terminado
+GEO.CIRCUNS,Circunferencia circunscrita y ángulo central,meta.json,Circunferencia circunscrita,Geometría,U07,4,6,118,B2023-1-2,B2023-1-2,1,2023,8,terminado
+GEO.CICLICO,Cuadriláteros inscritos en una circunferencia,meta.json,Cuadrilátero cíclico,Geometría,U07,5,1,120,B2008-2,B2008-2,1,2008,8,terminado
+GEO.POLINS,Áreas de polígonos inscritos,meta.json,Polígono inscrito (áreas),Geometría,U07,5,2,122,B2006-2,B2006-2,1,2006,8,terminado
+GEO.G3D,Poliedros y volúmenes en el espacio,meta.json,Geometría 3D,Geometría,U07,5,2,124,B2018-1-6,B2018-1-6,1,2018,8,terminado
+GEO.CONC,Rectas concurrentes y haces de rectas,meta.json,Rectas concurrentes,Geometría,U08,5,3,126,B2013-1-3,B2013-1-3 B2013-1-2,2,2013,8,terminado
+GEO.BISEC,Bisectriz de un ángulo,meta.json,Bisectriz,Geometría,U08,5,3,129,B2019-1-2,B2019-1-2,1,2019,8,terminado
+GEO.CIRREC,Intersección de una circunferencia y una recta,meta.json,Circunferencia y recta,Geometría,U08,5,3,131,B2017-1-4,B2017-1-4,1,2017,8,terminado
+GEO.TANG,Rectas tangentes a una circunferencia,meta.json,Tangencia,Geometría,U08,5,4,133,B2008-1-4,B2008-1-4 B2019-1-4 B2009-2,3,2008 2009 2019,8,terminado
+GEO.SECANT,Circunferencias secantes,meta.json,Circunferencias secantes,Geometría,U08,5,5,137,B2014-2,B2014-2,1,2014,8,terminado
+GEO.CONICA,Focos de la parábola y de la elipse,meta.json,Cónicas (parábola: foco),Geometría,U08,5,5,139,B2025-1-3,B2025-1-3 B2024-3,2,2024 2025,8,terminado
+CAL.INTDEF,Integral definida e integración por partes,meta.json,Integral definida,Cálculo,U14,5,6,142,B2006-1-5,B2006-1-5,1,2006,8,terminado
+CAL.INTABS,Integrales con valor absoluto,meta.json,Integral con valor absoluto,Cálculo,U14,5,6,144,B2009-1-4,B2009-1-4,1,2009,8,terminado
+CAL.AREA,Área entre curvas,meta.json,Área entre curvas,Cálculo,U14,6,1,146,B2017-2,B2017-2 B2015-3 B2010-7 B2018-2,4,2010 2015 2017 2018,8,terminado
+CAL.TFC,Funciones definidas por una integral,meta.json,Función integral (TFC),Cálculo,U14,6,2,149,B2013-2,B2013-2 B2008-3 B2018-3,3,2008 2013 2018,8,terminado
+CAL.VOLSEC,Volúmenes por secciones,meta.json,Volumen por secciones,Cálculo,U15,7,1,158,B2017-3,B2017-3 B2016-2,2,2016 2017,8,terminado
+CAL.PARAM,Curvas paramétricas: área y volumen,meta.json,Curva paramétrica,Cálculo,U15,7,2,161,B2020-3,B2020-3,1,2020,8,terminado
+VEC.PARAL,Vectores paralelos y perpendiculares,meta.json,Colinealidad / paralelismo,Vectores,U09,7,3,163,B2006-1-4,B2006-1-4 B2023-1-6,2,2006 2023,8,terminado
+CPX.OPER,Raíces de la unidad y potencias de complejos,meta.json,Operaciones con complejos,Complejos,U09,7,3,166,B2018-1-5,B2018-1-5 B2009-1-1,2,2009 2018,8,terminado
+VEC.AREAS,Vectores de posición y razones de áreas,meta.json,Razón de áreas,Vectores,U09,7,4,169,B2009-3,B2009-3,1,2009,8,verificado
+CPX.MOD,Módulo de un número complejo,meta.json,Módulo,Complejos,U09,7,4,171,B2024-1-4,B2024-1-4,1,2024,8,verificado
+CMB.PERM,Permutaciones de cifras,meta.json,Permutaciones,Combinatoria,U10,7,5,173,B2015-1-5,B2015-1-5,1,2015,8,verificado
+CMB.GRAFO,Conteo de caminos en una red,meta.json,Caminos en grafo,Combinatoria,U10,7,5,174,B2016-1-5,B2016-1-5,1,2016,8,verificado
+CMB.PASCAL,Recurrencias tipo Pascal y combinaciones,meta.json,Recurrencia tipo Pascal,Combinatoria,U10,7,5,176,B2019-2,B2019-2,1,2019,8,verificado
+CMB.CUERDAS,Regiones determinadas por cuerdas,meta.json,Regiones por cuerdas,Combinatoria,U10,7,6,179,B2015-2,B2015-2,1,2015,8,verificado
+PRO.DADOS,Probabilidad con dados,meta.json,Dados,Probabilidad,U10,8,1,181,B2023-3,B2023-3 B2020-2,2,2020 2023,8,verificado
+EST.MEDIA,"Media, varianza y desviación estándar",meta.json,Media y desviación estándar,Estadística,U10,8,2,184,B2024-1-6,B2024-1-6,1,2024,8,verificado
+SUC.PA,Progresiones aritméticas,meta.json,Progresión aritmética,Sucesiones,U11,8,3,186,B2010-4,B2010-4,1,2010,8,verificado
+SUC.ENTERA,Sumas con parte entera,meta.json,Suma con parte entera,Sucesiones,U11,8,3,188,B2007-3,B2007-3,1,2007,8,verificado
+SUC.BLOQ,Sucesiones agrupadas en bloques,meta.json,Agrupación en bloques,Sucesiones,U11,8,4,190,B2012-3,B2012-3,1,2012,8,verificado
+SUC.CONJ,Conjuntos definidos por progresiones,meta.json,Conjuntos y progresiones,Sucesiones,U11,8,5,192,B2025-3,B2025-3,1,2025,8,verificado
+SUC.REC1,Recurrencias lineales de primer orden,meta.json,Recurrencia telescópica,Sucesiones,U11,8,5,194,B2025-1-5,B2025-1-5,1,2025,8,verificado
+SUC.ITER,Iteración de funciones lineales,meta.json,Iteración de funciones,Sucesiones,U11,8,6,196,B2016-3,B2016-3,1,2016,8,verificado

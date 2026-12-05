@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "5"
+ ],
+ "notas": "Sistema homogeneo (A-lambda)v=0; det=a^2-5a+5=0 con discriminante 5>0; producto de raices = 5."
+}

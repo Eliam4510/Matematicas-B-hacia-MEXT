@@ -1,0 +1,133 @@
+% =====================================================================
+%  Cara B · MEXT 2025 · Sección 2 (B2025-2)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+% verif dato: f(x) = log(2*x) + Rational(5, 2)
+\FiguraLateral[Con $a = 3$, la tangente $l$ a $C_1$ en $x = \frac{1}{2}$ corta a $C_2$ en $x = -\frac{3}{2}$ y en $x = \frac{1}{2}$ (puntos azules); en rosa, la región de área $\frac{8}{3}$.]{solucion}
+\begin{Estrategia}
+El problema trabaja con una curva logarítmica, $C_1\colon y = \ln(2x) + \frac{5}{2}$ (el enunciado llama «log» al logaritmo natural; aquí se emplea $\ln$), y una parábola de eje vertical, $C_2\colon y = -2x^2 + a$. El inciso (1) pide la recta tangente a $C_1$ en un punto dado y el área que esa recta encierra con $C_2$ cuando $a = 3$; el (2), la recta tangente a las dos curvas a la vez. MEXT evalúa tres destrezas: escribir la tangente con la derivada del logaritmo; identificar la región acotada entre la parábola y la recta y calcular su área (\VerHerramienta{CAL.AREA}); y plantear la \idea{tangente común con un punto de contacto en cada curva}, con igual pendiente e igual ordenada en el origen (\VerHerramienta{CAL.TANGEN}). Ese sistema deja una ecuación en el contacto $t$ de $C_1$ que mezcla un logaritmo con una potencia y no se despeja con álgebra ordinaria: el valor de $a$ permite reconocer un candidato. El enunciado asegura la unicidad, así que basta comprobar que el candidato satisface la ecuación. La monotonía da una prueba independiente de esa unicidad.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{La tangente $l$ y el área que encierra con $C_2$}
+\begin{Cuenta}
+\F{Sea $f(x) = \ln(2x) + \frac{5}{2}$, definida para $x > 0$. Como $\ln(2x) = \ln 2 + \ln x$, \M{f'(x) = \dfrac{1}{x}}}{la constante $\ln 2$ no interviene en la derivada}
+\F{En $x = \frac{1}{2}$: $f'\bigl(\frac{1}{2}\bigr) = 2$ y $f\bigl(\frac{1}{2}\bigr) = \ln 1 + \dfrac{5}{2} = \dfrac{5}{2}$}{pendiente y punto de contacto}
+\F{\M{l\colon\ y = 2\left(x - \dfrac{1}{2}\right) + \dfrac{5}{2} = 2x + \dfrac{3}{2}}}{$y = f'(t)(x - t) + f(t)$}
+\end{Cuenta}
+Con $a = 3$ el área pedida es la de la región entre $C_2\colon g(x) = -2x^2 + 3$ y la recta $l$. Se hallan los cortes, se decide cuál curva queda arriba y se aplica la fórmula de $\frac{1}{6}$, con $p < q$ en lugar de $a$ y $b$ para no confundir con el parámetro $a$.
+% verif: limpiar
+% verif dato: f(x) = log(2*x) + Rational(5, 2); g(x) = -2*x**2 + 3; l(x) = 2*x + Rational(3, 2); F(x) = -2*x**3/3 - x**2 + 3*x/2
+\begin{Cuenta}
+\F{\M{g(x) - l(x) = -2x^2 + 3 - 2x - \dfrac{3}{2} = -2x^2 - 2x + \dfrac{3}{2}}}{diferencia entre las dos curvas}
+\F{Cortes de $C_2$ con $l$: \M{-2x^2 - 2x + \dfrac{3}{2} = 0 \iff 4x^2 + 4x - 3 = 0}}{se multiplica por $-2$}
+\F{$(2x - 1)(2x + 3) = 0$, de donde $p = -\dfrac{3}{2}$ y $q = \dfrac{1}{2}$}{factorización}
+\F{$g\bigl(\frac{1}{2}\bigr) = -\dfrac{1}{2} + 3 = \dfrac{5}{2} = f\bigl(\frac{1}{2}\bigr)$}{con $a = 3$, $C_2$ pasa por el punto de contacto de $l$ con $C_1$: $q = \frac{1}{2}$ era previsible}
+\F{$g(0) - l(0) = 3 - \dfrac{3}{2} = \dfrac{3}{2} > 0$}{en un punto intermedio, $C_2$ queda por encima de $l$}
+\F{$g(x) - l(x) = -2(x - p)(x - q)$, con $k = -2$ y $q - p = 2$}{$k$ es el coeficiente de $x^2$}
+\F{\M{A = \dfrac{\lvert k \rvert}{6}(q - p)^3 = \dfrac{2}{6}\cdot 2^3 = \dfrac{8}{3}}}{fórmula de $\frac{1}{6}$ (\VerHerramienta{CAL.AREA})}
+\F{Comprobación con la primitiva: \M{F(x) = -\dfrac{2x^3}{3} - x^2 + \dfrac{3x}{2}}}{$F'(x) = g(x) - l(x)$}
+\F{\M{F\bigl(\tfrac{1}{2}\bigr) - F\bigl(-\tfrac{3}{2}\bigr) = \dfrac{5}{12} + \dfrac{9}{4} = \dfrac{8}{3}}}{misma área que con la fórmula de $\frac{1}{6}$}
+\end{Cuenta}
+
+\Parte{(2)}{La tangente común de $C_1$ y $C_2$}
+\Figura[Con $a = 2 - \frac{1}{2e}$, la recta azul toca a $C_1$ en $\mathrm{P}$ y a $C_2$ en $\mathrm{Q}$; las dos curvas quedan bajo ella.]{comun}
+Sean $f$ y $g(x) = -2x^2 + a$ las funciones de $C_1$ y $C_2$, $t > 0$ la abscisa del contacto con $C_1$ y $s$ la del contacto con $C_2$. Hay que escribir la tangente a cada curva, igualarlas y reducir el sistema a una ecuación en $t$.
+% verif: limpiar
+% verif dato: f(x) = log(2*x) + Rational(5, 2); g(x) = -2*x**2 + a
+\begin{Cuenta}
+\F{Tangente a $C_1$ en $t$: $f'(t) = \dfrac{1}{t}$, y\newline
+   \M{y = \dfrac{1}{t}(x - t) + \ln(2t) + \dfrac{5}{2} = \dfrac{x}{t} + \ln(2t) + \dfrac{3}{2}}}{$y = f'(t)(x - t) + f(t)$; $t\cdot\frac{1}{t} = 1$}
+\F{Tangente a $C_2$ en $s$: $g'(s) = -4s$, y\newline
+   \M{y = -4s\,(x - s) - 2s^2 + a = -4s\,x + 2s^2 + a}}{$y = g'(s)(x - s) + g(s)$; $4s^2 - 2s^2 = 2s^2$}
+\F{Es la misma recta si coinciden la pendiente y la ordenada en el origen:\newline
+   \M{\dfrac{1}{t} = -4s, \qquad \ln(2t) + \dfrac{3}{2} = 2s^2 + a}}{sistema de la tangente común, \VerHerramienta{CAL.TANGEN}}
+\F{De la primera ecuación, $s = -\dfrac{1}{4t}$, y entonces $2s^2 = \dfrac{1}{8t^2}$}{se elimina $s$; la pendiente $\frac{1}{t}$ es positiva, luego $s < 0$}
+\F{Queda una ecuación en $t > 0$:\newline
+   \M{\ln(2t) + \dfrac{3}{2} - \dfrac{1}{8t^2} = a}}{ordenadas en el origen iguales}
+\end{Cuenta}
+Con $a = 2 - \frac{1}{2e}$ la ecuación mezcla $\ln(2t)$ con $\frac{1}{8t^2}$ y se propone un candidato haciendo coincidir los términos recíprocos, se lo sustituye en la ecuación completa y se prueba la unicidad.
+\begin{Cuenta}
+\F{Con $a = 2 - \dfrac{1}{2e}$: \M{\ln(2t) - \dfrac{1}{8t^2} = \dfrac{1}{2} - \dfrac{1}{2e}}}{$a - \frac{3}{2} = \frac{1}{2} - \frac{1}{2e}$}
+\F{Probar $\dfrac{1}{8t^2} = \dfrac{1}{2e}$ da el candidato $t_0 = \dfrac{\sqrt{e}}{2}$}{$t^2 = \frac{e}{4}$ y $t > 0$}
+\F{Con $t_0$: $\ln(2t_0) = \ln\sqrt{e} = \dfrac{1}{2}$, de modo que \M{\ln(2t_0) - \dfrac{1}{8t_0^2} = \dfrac{1}{2} - \dfrac{1}{2e}}}{la ecuación se cumple: $t_0$ es raíz}
+\F{Sea $\varphi(t) = \ln(2t) + \dfrac{3}{2} - \dfrac{1}{8t^2} - a$; entonces\newline
+   \M{\varphi'(t) = \dfrac{1}{t} + \dfrac{1}{4t^3} > 0 \quad\text{para todo } t > 0}}{$\varphi$ es estrictamente creciente: a lo sumo una raíz}
+\F{$t_0 = \dfrac{\sqrt{e}}{2}$ es la única raíz de $\varphi$: la tangente común es única}{unicidad que afirma el enunciado}
+\F{Pendiente $\dfrac{1}{t_0} = \dfrac{2}{\sqrt{e}}$; ordenada en el origen $\ln(2t_0) + \dfrac{3}{2} = \dfrac{1}{2} + \dfrac{3}{2} = 2$}{$y = \dfrac{2}{\sqrt{e}}\,x + 2$}
+\F{Comprobación en $C_2$: $s = -\dfrac{1}{4t_0} = -\dfrac{1}{2\sqrt{e}}$; pendiente $-4s = \dfrac{2}{\sqrt{e}}$ y ordenada $2s^2 + a = \dfrac{1}{2e} + 2 - \dfrac{1}{2e} = 2$}{coinciden con las de $C_1$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 5 puntos a cada casilla y acepta $1.5$ por $\frac{3}{2}$ en \cnum{2} y $2.666\ldots$ por $\frac{8}{3}$ en \cnum{3}.]{\Valor{1}{2}\Valor{2}{$\dfrac{3}{2}$}\Valor{3}{$\dfrac{8}{3}$}\Valor{4}{$\sqrt{e}$}\Valor{5}{2}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para $a$ cualquiera, la tangente común se obtiene de la misma ecuación $\varphi_a(t) = \ln(2t) + \frac{3}{2} - \frac{1}{8t^2} - a = 0$, con $t > 0$. Su derivada no depende de $a$ y tiene signo fijo, y los límites en los extremos del dominio son $-\infty$ y $+\infty$:
+% verif: limpiar
+% verif dato: phi(t) = log(2*t) + Rational(3, 2) - 1/(8*t**2) - a
+\begin{Cuenta}
+\F{\M{\varphi_a'(t) = \dfrac{1}{t} + \dfrac{1}{4t^3} > 0 \quad\text{para todo } t > 0}}{$\varphi_a$ es estrictamente creciente}
+\F{\M{\lim_{t \to 0^+}\varphi_a(t) = -\infty}}{$\ln(2t) \to -\infty$ y $-\frac{1}{8t^2} \to -\infty$}
+\F{\M{\lim_{t \to +\infty}\varphi_a(t) = +\infty}}{$\ln(2t) \to +\infty$ y $\frac{1}{8t^2} \to 0$}
+\F{Existe exactamente un $t_a > 0$ con $\varphi_a(t_a) = 0$}{valor intermedio y monotonía estricta}
+\end{Cuenta}
+El teorema del valor intermedio dice que una función continua en un intervalo toma todos los valores comprendidos entre dos que ya toma. Aquí $\varphi_a$ es continua en $(0, \infty)$ y toma valores tan negativos (cerca de $0$) y tan positivos (para $t$ grande) como se quiera, de modo que toma el valor $0$; la monotonía estricta impide que lo tome dos veces. Por tanto, para todo $a \in \mathbb{R}$ hay una única tangente común: la unicidad no depende del valor concreto de $a$, que solo hace explícita la raíz. Puede construirse al revés: se elige el contacto $t_a$ y se define $a = \ln(2t_a) + \frac{3}{2} - \frac{1}{8t_a^2}$; con $t_a = \frac{\sqrt{e}}{2}$ resulta $a = 2 - \frac{1}{2e}$.
+
+El inciso (1) admite la misma generalización. Con $a$ cualquiera, $l$ y $C_2$ se cortan en dos puntos si y solo si el discriminante de la diferencia es positivo:
+% verif: limpiar
+% verif dato: g(x) = -2*x**2 + a; l(x) = 2*x + Rational(3, 2)
+\begin{Cuenta}
+\F{\M{g(x) - l(x) = -2x^2 - 2x + a - \dfrac{3}{2}}}{$g(x) = -2x^2 + a$ y $l(x) = 2x + \frac{3}{2}$}
+\F{\M{\Delta = 4 + 8\left(a - \dfrac{3}{2}\right) = 8(a - 1)}}{$\Delta = B^2 - 4AC$ con $A = -2$, $B = -2$, $C = a - \frac{3}{2}$}
+\F{Si $a > 1$, los cortes distan $q - p = \dfrac{\sqrt{\Delta}}{2} = \sqrt{2(a - 1)}$}{$\sqrt{\Delta}/\lvert A\rvert$, con $\lvert A\rvert = 2$}
+\F{\Ini{A(a)}{= \dfrac{2}{6}\bigl(2(a - 1)\bigr)^{3/2}}}{fórmula de $\frac{1}{6}$ con $k = -2$}
+\F{\Sig{= \dfrac{2\sqrt{2}}{3}\,(a - 1)^{3/2}}}{$2^{3/2} = 2\sqrt{2}$}
+\F{Con $a = 3$: $A(3) = \dfrac{2\sqrt{2}}{3}\cdot 2\sqrt{2} = \dfrac{8}{3}$}{la respuesta de (1)}
+\end{Cuenta}
+Para $a = 1$ resulta $g(x) - l(x) = -2\bigl(x + \frac{1}{2}\bigr)^2$: $l$ es tangente a $C_2$ y no hay región; para $a < 1$, $l$ queda por encima de $C_2$ y tampoco hay región.
+
+\Apartado{La matemática detrás}Una recta no vertical $y = mx + u$ queda fijada por su pendiente $m$ y su ordenada en el origen $u$. Sea $f$ cóncava y derivable en un intervalo abierto. Si $f'(t)=m$ en un punto $t$ del intervalo, la concavidad da $f(x)\le f(t)+m(x-t)$ para todo $x$ del dominio. Así, la tangente es la recta \idea{más baja de pendiente $m$ que deja la curva por debajo}, con ordenada $u(m)=\max_x\bigl(f(x)-mx\bigr)=f(t)-mt$. Recíprocamente, en un máximo alcanzado en el intervalo la derivada de $f(x)-mx$ se anula. Las dos curvas del problema son cóncavas ($f''(x) = -\frac{1}{x^2} < 0$ y $g''(x) = -4 < 0$), de modo que cada una queda bajo todas sus tangentes.
+% verif: limpiar
+% verif dato: f(x) = log(2*x) + Rational(5, 2); g(x) = -2*x**2 + a
+\begin{Cuenta}
+\F{$C_1$, con $m > 0$: el máximo de $\ln(2x) + \dfrac{5}{2} - mx$ está en $x = \dfrac{1}{m}$, de donde\newline
+   \M{u_1(m) = \ln\dfrac{2}{m} + \dfrac{3}{2}}}{derivada $\frac{1}{x} - m = 0$}
+\F{$C_2$: el máximo de $-2x^2 + a - mx$ está en $x = -\dfrac{m}{4}$, de donde\newline
+   \M{u_2(m) = a + \dfrac{m^2}{8}}}{derivada $-4x - m = 0$; equivale a discriminante nulo en $2x^2 + mx + (u - a) = 0$ (\VerHerramienta{CUA.DISC})}
+\F{Tangente común de pendiente $m$ $\iff$ $u_1(m) = u_2(m)$}{misma pendiente y misma ordenada en el origen}
+\end{Cuenta}
+Se buscan pendientes en las que ambas curvas tienen contacto. En esas pendientes, igualar $u_1(m)$ y $u_2(m)$ equivale a que la tangente sea común. Aquí las pendientes admisibles son $m>0$: $C_1$ solo tiene pendientes positivas y $C_2$ tiene todas las pendientes reales. La ecuación $u_1(m) = u_2(m)$ es la de la Solución con $m = \frac{1}{t}$, y tiene la ventaja de que una sola incógnita basta.
+
+El contacto como incógnita, con la condición del enunciado traducida a una ecuación en él, reaparece en \VerProblema{B2012-2} (tangente a una exponencial en un punto de abscisa variable, con una magnitud geométrica en función de ese parámetro), en \VerProblema{B2006-3} (otra tangente a una cúbica que pasa por un punto de la propia curva) y en \VerProblema{B2010-7} (tangente a un logaritmo trazada desde un punto dado). El área entre una parábola y una recta secante, con cortes cualesquiera, es lo que pide \VerProblema{B2017-2}.
+
+\Apartado{Método directo y método general}En \cnum{3}, la fórmula de $\frac{1}{6}$ (1 min aproximadamente) es el método directo: solo vale si la diferencia de las curvas es cuadrática con dos raíces; la primitiva (3 min aproximadamente) sirve para una diferencia continua y de signo fijo cuando se conoce una primitiva. En (2), conviene trabajar en función de la pendiente porque ambas ordenadas se obtienen de forma explícita.
+% verif: limpiar
+% verif dato: f(x) = log(2*x) + Rational(5, 2); g(x) = -2*x**2 + a
+\begin{MetodoDirecto}{Método directo en (2)}{≈ 2 min · ordenadas explícitas en función de la pendiente}
+% verif dato: a = 2 - exp(-1)/2
+\begin{Cuenta}
+\F{\M{\ln\dfrac{2}{m} + \dfrac{3}{2} = 2 - \dfrac{1}{2e} + \dfrac{m^2}{8}}}{$u_1(m) = u_2(m)$ con $a = 2 - \frac{1}{2e}$}
+\F{Probar $\dfrac{m^2}{8} = \dfrac{1}{2e}$ da el candidato $m = \dfrac{2}{\sqrt{e}}$}{con $m > 0$}
+\F{Con ese $m$: $u_1(m) = \dfrac{1}{2} + \dfrac{3}{2} = 2$ y $u_2(m) = 2 - \dfrac{1}{2e} + \dfrac{1}{2e} = 2$}{ambos miembros valen $2$: $m$ es raíz}
+\F{$h(m) = u_1(m) - u_2(m)$ cumple $h'(m) = -\dfrac{1}{m} - \dfrac{m}{4} < 0$ en $m > 0$}{$u_1$ decrece y $u_2$ crece: $h$ estrictamente decreciente, única raíz}
+\F{Recta: $y = \dfrac{2}{\sqrt{e}}\,x + 2$}{pendiente $m$ y ordenada $u_1(m) = 2$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · cualquier par de curvas derivables}
+Es el sistema de la Solución, con un contacto en cada curva ($t$ y $s$). Permite plantear la condición de tangencia aunque las pendientes no se puedan invertir de forma explícita. Aquí $s=-\frac{1}{4t}$ sale de la igualdad de pendientes; para la parábola también se puede obtener la ordenada de la tangente mediante el discriminante nulo.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{El área entre una parábola y una recta es $\frac{\lvert a \rvert}{6}(q - p)^3$; con $a = 3$ y cortes $p = -\frac{3}{2}$ y $q = \frac{1}{2}$ resulta $\frac{3}{6}\cdot 2^3 = 4$.}
+\DondeError{En la fórmula, la letra es el coeficiente de $x^2$ de la diferencia de las curvas, aquí $-2$, no el parámetro $a$ del enunciado, que es la ordenada del vértice de $C_2$ ($a = 3$). Con $\lvert -2 \rvert = 2$ resulta $\frac{2}{6}\cdot 8 = \frac{8}{3}$. Otro descuido, en (2): tomar como ordenada en el origen de la tangente a $C_1$ el valor $\ln(2t) + \frac{5}{2}$, que es la ordenada del contacto, y olvidar restar $t\,f'(t) = 1$.}
+\Comprobacion{La diferencia $g(x) - l(x) = -2\bigl(x + \frac{1}{2}\bigr)^2 + 2$ vale como máximo $2$, y la base mide $2$. Al integrar entre $p$ y $q$, se obtiene un área estrictamente menor que $2\cdot 2=4$, pues la diferencia es menor que $2$ salvo en el vértice. En el otro descuido, la recta no pasa por el punto de contacto: en $x = t$ da $\ln(2t) + \frac{7}{2} \neq f(t)$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Una recta tangente a $y = f(x)$ en $t$ y a $y = g(x)$ en $s$, con $f$ y $g$ derivables, cumple $f'(t) = g'(s)$ y $f(t) - t f'(t) = g(s) - s g'(s)$: misma pendiente y misma ordenada en el origen. Si una curva es una parábola de eje vertical, la recta $y = mx + u$ es tangente cuando la ecuación de intersección tiene discriminante nulo, lo que fija $u$ en función de $m$. Basta usar $m$ como incógnita si también se puede expresar así la ordenada de la tangente a la otra curva; en otro caso se conserva la abscisa de contacto como incógnita.
+\Regla Si $f - g = k(x - p)(x - q)$ con $k \neq 0$ y $p < q$, la región limitada por las dos curvas entre $p$ y $q$ tiene área $\frac{\lvert k \rvert}{6}(q - p)^3$; $k$ es el coeficiente de $x^2$ de la diferencia, no un parámetro del enunciado.
+\Regla En una ecuación de la forma $\ln(ct)-d/t^2=b$, con $c,d>0$ y $t>0$, una constante con $e$ puede sugerir un candidato. Se lo comprueba en la ecuación completa. Como el miembro izquierdo es estrictamente creciente en $(0,\infty)$, hay a lo sumo una raíz.
+\end{LoQueTeLlevas}

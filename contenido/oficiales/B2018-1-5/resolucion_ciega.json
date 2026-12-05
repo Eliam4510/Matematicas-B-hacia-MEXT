@@ -1,0 +1,7 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "-1"
+  ],
+  "notas": "z=e^{i pi/3} cumple z^6=1, z!=1, asi 1+z+...+z^5=0 y la suma pedida vale -1."
+}

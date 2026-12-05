@@ -1,0 +1,112 @@
+% =====================================================================
+%  Cara B · MEXT 2024 · Sección 2 (B2024-2)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Los comentarios «% verif» declaran los
+%  valores con los que verificar.py comprueba cada renglón.
+% =====================================================================
+% verif dato: f_a(x) = x**3 + 2*a*x**2 + 2*a*x + 1
+\begin{Estrategia}
+Los coeficientes se leen igual en ambos sentidos ($1$, $2a$, $2a$, $1$): $x = -1$ anula a la vez $x^3 + 1$ y la parte que multiplica a $a$, y eso da una raíz común a toda la familia, con la que la cúbica se reduce a una cuadrática. MEXT evalúa tres destrezas: factorizar una cúbica con parámetro a partir de esa raíz (1); contar soluciones \emph{distintas} según el parámetro, donde \idea{una raíz doble cuenta una sola vez y puede coincidir con la raíz fija} (2); y ver que una cúbica que se anula en $\alpha$ y en $\beta$ es divisible por $(x - \alpha)(x - \beta)$ (3). Se aplican el teorema del factor y el criterio de raíz múltiple (\VerHerramienta{ALG.RESTO}), el discriminante (\VerHerramienta{CUA.DISC}) y las relaciones de Vieta (\VerHerramienta{CUA.VIETA}).
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Una raíz entera común a toda la familia}
+% verif: g_a(x) = x**2 + (2*a - 1)*x + 1
+\begin{Cuenta}
+\F{Agrupamos por potencias de $a$:\newline
+   \M{f_a(x) = (x^3 + 1) + 2a\,x(x + 1)}}{$2ax^2 + 2ax = 2a\,x(x + 1)$}
+\F{Si $f_a(x) = 0$ para todo $a$, se anulan $x^3 + 1$ y $x(x + 1)$}{$a = 0$ da $x^3 + 1 = 0$; restando, $f_1(x) - f_0(x) = 2x(x + 1)$}
+\F{$x(x + 1) = 0$ da $x = 0$ o $x = -1$. Con $x = 0$, $x^3 + 1 = 1 \neq 0$; con $x = -1$, $x^3 + 1 = 0$}{se descarta $x = 0$}
+\F{Comprobación: $f_a(-1) = -1 + 2a - 2a + 1 = 0$ para todo $a$}{los términos en $a$ se cancelan}
+\F{$x^3 + 1 = (x + 1)(x^2 - x + 1)$ y $2a\,x(x + 1)$ tienen el factor común $x + 1$}{suma de cubos}
+\F{Con $g_a(x) = x^2 + (2a - 1)x + 1$:\newline
+   \M{f_a(x) = (x + 1)\,g_a(x)}}{$g_a = (x^2 - x + 1) + 2ax$}
+\end{Cuenta}
+\Parte{(2)}{Número de soluciones según $a$}
+\begin{Cuenta}
+\F{Las soluciones de $f_a(x) = 0$ son $x = -1$ y las raíces de $g_a$. Se cuentan las distintas}{producto nulo}
+\F{$g_a(-1) = 1 - (2a - 1) + 1 = 3 - 2a$}{$-1$ es raíz de $g_a$ solo si $a = \frac{3}{2}$}
+\F{\Ini[Discriminante:]{D}{= (2a - 1)^2 - 4}}{discriminante de $g_a$}
+\F{\Sig{= (2a - 3)(2a + 1)}}{$u^2 - 4 = (u - 2)(u + 2)$, con $u = 2a - 1$}
+\F{Si $a \neq \frac{3}{2}$ y $a \neq -\frac{1}{2}$: $D \neq 0$, $g_a$ tiene dos raíces distintas (reales o complejas) y ninguna es $-1$: \emph{tres} soluciones}{$g_a(-1) = 3 - 2a \neq 0$}
+\F{$a = -\frac{1}{2}$: $g_a(x) = x^2 - 2x + 1 = (x - 1)^2$, de modo que $f_a(x) = (x + 1)(x - 1)^2$. Soluciones: $-1$ y $1$, es decir, \emph{dos}}{raíz doble $1 \neq -1$}
+\F{$a = \frac{3}{2}$: $g_a(x) = x^2 + 2x + 1 = (x + 1)^2$, de modo que $f_a(x) = (x + 1)^3$. Solución: solo $-1$, es decir, \emph{una}}{la raíz doble de $g_a$ es $-1$: raíz triple}
+\end{Cuenta}
+\Parte{(3)}{La cúbica de coeficientes racionales}
+% verif: limpiar
+% verif dato: f_a(x) = x**3 + 2*a*x**2 + 2*a*x + 1
+\begin{Cuenta}
+\F{Con $a = -1$: $g_{-1}(x) = x^2 - 3x + 1$ y $f_{-1}(x) = (x + 1)(x^2 - 3x + 1)$}{$2a - 1 = -3$}
+\F{$D = 9 - 4 = 5$: las raíces de $x^2 - 3x + 1$ son $\frac{3 \pm \sqrt{5}}{2}$, irracionales. Son $\alpha$ y $\beta$; la solución entera, $-1$, queda fuera}{$\sqrt{5}$ es irracional}
+\F{$bx^3 - cx + 1$ se anula en $\alpha$ y en $\beta$, de modo que es divisible por $(x - \alpha)(x - \beta) = x^2 - 3x + 1$. El cociente tiene grado 1: $bx^3 - cx + 1 = (x^2 - 3x + 1)(bx + d)$. Con $x = 0$: $1 = d$}{teorema del factor con dos raíces distintas; $x = 0$ da $d$}
+\F{Desarrollo: $(x^2 - 3x + 1)(bx + 1) = bx^3 + (1 - 3b)x^2 + (b - 3)x + 1$}{agrupar por potencias de $x$}
+\F{Comparamos con $bx^3 + 0\cdot x^2 - cx + 1$: $1 - 3b = 0$ y $b - 3 = -c$, de donde $b = \frac{1}{3}$ y $c = 3 - b = \frac{8}{3}$}{igualdad de polinomios: coeficientes iguales}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 5 puntos a cada casilla.]{\Valor{1}{$-1$}\Valor{2}{$\dfrac{3}{2}$}\Valor{3}{$-\dfrac{1}{2}$}\Valor{4}{$\dfrac{1}{3}$}\Valor{5}{$\dfrac{8}{3}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Los coeficientes $1,\ p,\ p,\ 1$ de $x^3 + px^2 + px + 1$ son simétricos: es una cúbica \emph{recíproca}, y todas se tratan como $f_a$, con $p = 2a$:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{x^3 + px^2 + px + 1 = (x + 1)\bigl(x^2 + (p - 1)x + 1\bigr)}}{$x^3 + 1 = (x + 1)(x^2 - x + 1)$ y $px(x + 1)$}
+\F{Las raíces de $x^2 + (p - 1)x + 1$ son $r$ y $1/r$}{Vieta: producto $1$}
+\F{Raíz doble: $r = 1/r$, es decir, $r = 1$ o $r = -1$; los únicos factores con raíz doble son $(x - 1)^2$ y $(x + 1)^2$}{dos soluciones o raíz triple}
+\F{$D = (p - 1)^2 - 4 = (p - 3)(p + 1)$: raíz triple si $p = 3$, raíz doble $1$ si $p = -1$}{con $p = 2a$: $a = \frac{3}{2}$ y $a = -\frac{1}{2}$}
+\end{Cuenta}
+En (3), con $x^2 - sx + 1$ en lugar de $x^2 - 3x + 1$, donde $s \neq 0$ y $s \neq \pm 2$ (dos raíces distintas, reales o no), el mismo cálculo da $b = 1/s$ y $c = s - 1/s$.
+
+\Apartado{La matemática detrás}Una solución es múltiple si y solo si anula a $f$ y a $f'$ (\VerHerramienta{ALG.RESTO}). El discriminante $\Delta$ de la cúbica resume ese criterio: se anula exactamente cuando hay una raíz múltiple y, si no se anula, su signo da el tipo de soluciones ($\Delta > 0$: tres reales distintas; $\Delta < 0$: una real y dos complejas conjugadas). Para $f_a = (x + 1)\,g_a$:
+% verif dato: f_a(x) = x**3 + 2*a*x**2 + 2*a*x + 1
+\begin{Cuenta}
+\F{\Ini{\Delta(f_a)}{= D \cdot g_a(-1)^2}}{$\Delta = \prod (r_i - r_j)^2$: los pares con la raíz $-1$ aportan $g_a(-1)^2$}
+\F{\Sig{= (2a - 3)^3(2a + 1)}}{$D = (2a - 3)(2a + 1)$ y $g_a(-1)^2 = (2a - 3)^2$}
+\F{$\Delta = 0 \iff a = \frac{3}{2}$ o $a = -\frac{1}{2}$. $\Delta < 0$ si $-\frac{1}{2} < a < \frac{3}{2}$; $\Delta > 0$ fuera}{signo de $(2a - 3)^3(2a + 1)$}
+\end{Cuenta}
+Como el enunciado de (3) da las dos raíces, la Solución prescinde de que $b$ y $c$ sean racionales. La hipótesis es imprescindible si solo se da $\alpha$: si $q$ es racional y $q(\alpha) = 0$, con $m(x) = x^2 - 3x + 1$, entonces $m$ divide a $q$, y $\beta$ también es raíz. Paso a paso:
+% verif: limpiar
+\begin{Cuenta}
+\F{Dividimos: $q = m\,k + (ux + v)$, con $k$, $u$ y $v$ racionales}{división con resto entre polinomios racionales}
+\F{$q(\alpha) = 0$ y $m(\alpha) = 0$ dan $u\alpha + v = 0$}{evaluar en $\alpha$}
+\F{Si $u \neq 0$, $\alpha = -\frac{v}{u}$ sería racional, y $\alpha = \frac{3 + \sqrt{5}}{2}$ no lo es. Luego $u = 0$ y $v = 0$}{$\sqrt{5}$ es irracional}
+\F{El resto es nulo: $m \mid q$, y como $m(\beta) = 0$, también $q(\beta) = 0$}{$\beta$ es la otra raíz de $m$}
+\end{Cuenta}
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 3 min · sin discriminante ni división}
+\begin{Cuenta}
+\F{(2): una sola solución es una raíz triple, $f_a(x) = (x + 1)^3$. Igualando coeficientes con $x^3 + 3x^2 + 3x + 1$ queda $2a = 3$}{los coeficientes de $x^2$ y de $x$ dan la misma condición}
+\F{(2): dos soluciones, $f_a(x) = (x + 1)(x - r)^2$ con $r \neq -1$. Término independiente: $r^2 = 1$, luego $r = 1$}{si la doble fuera $-1$, el mismo término daría $(x + 1)^3$}
+\F{\M{(x + 1)(x - 1)^2 = x^3 - x^2 - x + 1 \implies 2a = -1}}{coeficiente de $x^2$; el de $x$ da lo mismo}
+% verif: alpha = (3 + sqrt(5))/2; beta = (3 - sqrt(5))/2; gamma = -3; b = 1/3; c = 8/3
+\F{(3): $\alpha + \beta = 3$ y $\alpha\beta = 1$. Como $bx^3 - cx + 1$ no tiene término en $x^2$, la suma de sus tres raíces es $0$: $\alpha + \beta + \gamma = 0$, de donde $\gamma = -3$}{Vieta de $x^2 - 3x + 1$ y de grado 3}
+\F{\M{\alpha\beta\gamma = 1 \cdot (-3) = -\frac{1}{b} \implies b = \frac{1}{3}}}{producto de raíces $= -1/b$}
+\F{\M{\alpha\beta + \gamma(\alpha + \beta) = 1 - 9 = -8 = \frac{-c}{b} \implies c = 8b = \frac{8}{3}}}{suma de productos de pares $= -c/b$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 6 min · reducción de potencias con el polinomio mínimo}
+% verif: limpiar
+% verif: alpha = (3 + sqrt(5))/2; b = 1/3; c = 8/3
+\begin{Cuenta}
+\F{(3): de $\alpha^2 = 3\alpha - 1$ se obtiene $\alpha^3 = 3\alpha^2 - \alpha = 8\alpha - 3$}{$\alpha$ anula $x^2 - 3x + 1$}
+\F{\M{b\alpha^3 - c\alpha + 1 = (8b - c)\,\alpha + (1 - 3b) = 0}}{sustituir $\alpha^3 = 8\alpha - 3$}
+\F{Como $\alpha$ es irracional, $8b - c = 0$ y $1 - 3b = 0$: $b = \frac{1}{3}$, $c = \frac{8}{3}$}{$u\alpha + v = 0$ con $u$, $v$ racionales: $u = v = 0$}
+\end{Cuenta}
+Para (2), el método general, sin ver la raíz fija, es buscar una raíz común de $f_a$ y $f_a^{\prime}$ (criterio de raíz múltiple); es más largo y solo conviene si no se reconoce la raíz $-1$. El método directo de (3) exige que falte el término en $x^2$; la reducción de potencias vale siempre y es la técnica de la Herramienta que sigue (\VerHerramienta{ALG.PMIN}). La misma reducción aparece en \VerProblema{B2010-2}; el polinomio de coeficientes enteros de un irracional, en \VerProblema{B2024-1-2}; la tercera raíz por la suma de las tres, en \VerProblema{B2023-1-4}; y el factor $x^3 + 1 = (x + 1)(x^2 - x + 1)$, en \VerProblema{B2008-1-2}.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{La cúbica tiene la raíz $-1$ y el factor $g_a$. Para que solo haya una solución, $g_a$ debe tener raíz doble: $D = (2a - 3)(2a + 1) = 0$. Así, hay una única solución si $a = \frac{3}{2}$ o $a = -\frac{1}{2}$.}
+\DondeError{La raíz doble de $g_a$ se suma a la raíz $-1$ de $f_a$, no la sustituye. Con $a = -\frac{1}{2}$, $f_a(x) = (x + 1)(x - 1)^2$ tiene las soluciones $-1$ y $1$: dos, no una. La solución es única solo si la raíz doble de $g_a$ es el propio $-1$, y eso exige $g_a(-1) = 3 - 2a = 0$. Tampoco sirve $D < 0$: se admiten las soluciones complejas, y entonces hay tres distintas; solo la multiplicidad reduce el número.}
+\Comprobacion{Con cada valor hallado, escribir $f_a$ factorizada y enumerar sus soluciones: $-1$ y $1$ son dos números distintos.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $f_a(x) = P(x) + a\,Q(x)$ y se pide una raíz independiente de $a$, deben anularse $P$ y $Q$ a la vez; en $x^3 + px^2 + px + 1$ esa raíz es $-1$.
+\Regla Al contar soluciones distintas de un producto de factores, una raíz doble de un factor cuenta una vez, y la solución es única solo si coincide con la raíz del otro factor.
+\Regla Un polinomio que se anula en dos raíces distintas $\alpha$ y $\beta$ es divisible por $(x - \alpha)(x - \beta)$; con coeficientes racionales basta una raíz irracional $\alpha$, porque lo divide el polinomio mínimo de $\alpha$. Después se igualan coeficientes, o se usa Vieta si falta el término en $x^2$.
+\end{LoQueTeLlevas}

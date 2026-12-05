@@ -1,0 +1,22 @@
+% Figura lateral · MEXT 2007 · Sección 1 · Pregunta 4 (B2007-1-4)
+% Triángulo ABC a escala exacta: A(0, 0), B(6, 0), C(15/4, 5*sqrt(7)/4) = (3.75, 3.307189).
+% Escala: x=5.6mm, y=5.6mm (ancho AB = 33.6 mm; con rótulos <= 41.9 mm).
+\begin{tikzpicture}[x=5.6mm, y=5.6mm, font=\fontsize{8.5}{10}\selectfont]
+% ángulo A en azul: arccos(3/4) = 41.4096°
+\draw[line width=.9pt, color=azul] (1.15,0) arc[start angle=0, end angle=41.4096, radius=1.15];
+\node[text=azul, inner sep=1pt] at (20.7:1.52) {$A$};
+% triángulo ABC (trazo principal)
+\draw[line width=.7pt, color=tinta] (0,0) -- (6,0) -- (3.75,3.307189) -- cycle;
+% vértices (datos: círculos huecos rellenos de papel)
+\draw[line width=.5pt, color=tinta, fill=papel] (0,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (6,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (3.75,3.307189) circle[radius=.6mm];
+% rótulos de vértices
+\node[anchor=north east, inner sep=1.4pt] at (0,0) {$\mathrm{A}$};
+\node[anchor=north west, inner sep=1.4pt] at (6,0) {$\mathrm{B}$};
+\node[anchor=south, inner sep=1.6pt] at (3.75,3.307189) {$\mathrm{C}$};
+% longitudes de los lados
+\node[anchor=north, inner sep=1.8pt] at (3,0) {$6$};
+\node[anchor=south east, inner sep=1.2pt] at (1.875,1.6536) {$5$};
+\node[anchor=south west, inner sep=1.2pt] at (4.875,1.6536) {$4$};
+\end{tikzpicture}%

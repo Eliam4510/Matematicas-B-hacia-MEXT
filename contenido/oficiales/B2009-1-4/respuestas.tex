@@ -1,0 +1,105 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2009 · Sección 1 · Pregunta 4 (B2009-1-4)
+%  Van al final de la semana. El rótulo de cada entrada («93 a · Práctica
+%  gemela (p. N)») lo pone la clase. Cada práctica: pistas graduadas,
+%  Respuesta, Solución completa (Cuenta) y, si conviene, «Si se obtuvo…».
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{El integrando cambia de signo: hallar dónde se anula $x(x - 3)$ y su signo en cada tramo de $[0, 6]$.}
+\Pista{Partir en $x = 3$: en $(0, 3)$ el integrando es $3x - x^2$ y en $(3, 6)$ es $x^2 - 3x$.}
+\Pista{Cada parte da una fracción con denominador 2; la integral sin valor absoluto, $\int_0^6 x(x - 3)\,dx$, sirve de comprobación.}
+\Respuesta{\Valor{1}{27}}
+% verif dato: f(x) = x*(x - 3)
+% verif: I_1 = 9/2; I_2 = 45/2; I = 27
+\begin{Cuenta}
+\F{Ceros de $x(x - 3)$: $x = 0$ y $x = 3$; solo $x = 3$ cae dentro de $(0, 6)$}{raíces de los factores}
+\F{En $(0, 3)$: $x(x - 3) < 0$, de modo que $\lvert f \rvert = 3x - x^2$}{$x > 0$ y $x - 3 < 0$}
+\F{En $(3, 6)$: $x(x - 3) > 0$, de modo que $\lvert f \rvert = x^2 - 3x$}{$x > 0$ y $x - 3 > 0$}
+\F{\Ini{I_1}{= \int_0^3 (3x - x^2)\,dx = \left[\dfrac{3x^2}{2} - \dfrac{x^3}{3}\right]_0^3}}{primitiva de cada potencia}
+\F{\Sig{= \dfrac{27}{2} - 9 = \dfrac{9}{2}}}{regla de Barrow}
+\F{\Ini{I_2}{= \int_3^6 (x^2 - 3x)\,dx = \left[\dfrac{x^3}{3} - \dfrac{3x^2}{2}\right]_3^6}}{}
+\F{\Sig{= (72 - 54) - \left(9 - \dfrac{27}{2}\right) = 18 + \dfrac{9}{2} = \dfrac{45}{2}}}{regla de Barrow}
+\F{\M{I = I_1 + I_2 = \dfrac{9}{2} + \dfrac{45}{2} = 27}}{}
+\F{Comprobación: sin valor absoluto, \M{\int_0^6 x(x - 3)\,dx = \left[\dfrac{x^3}{3} - \dfrac{3x^2}{2}\right]_0^6 = 18}}{integral con signo}
+\F{\M{I = 18 + 2 \cdot \dfrac{9}{2} = 27}}{atajo: se suma $2\,\lvert I_1 \rvert$ a la integral con signo}
+\end{Cuenta}
+\SiSeObtuvo{18}{es la integral sin valor absoluto: el tramo $(0, 3)$ restó $\frac{9}{2}$ en lugar de sumarlo. Se confundió $\int \lvert f \rvert$ con $\bigl\lvert \int f \bigr\rvert$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{El integrando es no negativo, de modo que la integral crece con $a$: calcular su valor en $a = 2$, donde $x^2 - 4$ cambia de signo, y comparar con $\frac{32}{3}$.}
+\Pista{Para $a > 2$, partir en $x = 2$: $\int_0^a \lvert x^2 - 4 \rvert\,dx = \int_0^2 (4 - x^2)\,dx + \int_2^a (x^2 - 4)\,dx$.}
+\Pista{La ecuación resultante es una cúbica en $a$ sin término constante tras simplificar: factorizar $a$.}
+\Respuesta{$a = 2\sqrt{3}$.}
+% verif dato: f(x) = x**2 - 4
+% verif: I_0 = 16/3; a = 2*sqrt(3)
+\begin{Cuenta}
+\F{\M{x^2 - 4 = (x - 2)(x + 2)}: el único cero con $x > 0$ es $x = 2$}{raíces}
+\F{\M{I_0 = \int_0^2 (4 - x^2)\,dx = \left[4x - \dfrac{x^3}{3}\right]_0^2 = 8 - \dfrac{8}{3} = \dfrac{16}{3}}}{en $(0, 2)$: $x^2 - 4 < 0$, de modo que $\lvert f \rvert = 4 - x^2$}
+\F{\M{I_0 = \dfrac{16}{3} < \dfrac{32}{3}}}{la integral crece con $a$ (integrando $\ge 0$): $a$ no puede ser $\le 2$, de modo que $a > 2$}
+\F{\M{\int_2^a (x^2 - 4)\,dx = \left[\dfrac{x^3}{3} - 4x\right]_2^a = \dfrac{a^3}{3} - 4a + \dfrac{16}{3}}}{en $(2, a)$: $x^2 - 4 > 0$; $-\left(\frac{8}{3} - 8\right) = \frac{16}{3}$}
+\F{\M{\int_0^a \lvert x^2 - 4 \rvert\,dx = \dfrac{16}{3} + \dfrac{a^3}{3} - 4a + \dfrac{16}{3} = \dfrac{a^3}{3} - 4a + \dfrac{32}{3}}}{$I_0$ más el segundo tramo}
+\F{\M{\dfrac{a^3}{3} - 4a + \dfrac{32}{3} = \dfrac{32}{3} \iff a(a^2 - 12) = 0}}{se multiplica por 3 y se simplifica $\frac{32}{3}$}
+\F{\M{a = 2\sqrt{3} \approx 3.46 > 2}}{se descartan las raíces $0$ y $-2\sqrt{3}$, que no cumplen $a > 2$}
+\F{Comprobación: $\dfrac{(2\sqrt{3})^3}{3} - 4 \cdot 2\sqrt{3} + \dfrac{32}{3} = 8\sqrt{3} - 8\sqrt{3} + \dfrac{32}{3} = \dfrac{32}{3}$}{$(2\sqrt{3})^3 = 24\sqrt{3}$}
+\end{Cuenta}
+\SiSeObtuvo{la ecuación $a^3 - 12a - 32 = 0$}{no se partió en $x = 2$: se integró $x^2 - 4$ sin valor absoluto, $\int_0^a (x^2 - 4)\,dx = \frac{a^3}{3} - 4a$. Esa cúbica no tiene raíces racionales y la respuesta no sale limpia.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{El desplazamiento es $\int v\,dt$; la distancia recorrida es $\int \lvert v \rvert\,dt$.}
+\Pista{Factorizar $v(t)$ para ver cuándo la partícula cambia de sentido, y partir el intervalo en esos instantes.}
+\Pista{La primitiva $x(t) = \int_0^t v$ es la posición: la distancia es la suma de los valores absolutos de sus variaciones entre instantes de cambio de sentido.}
+\Respuesta{(1) Desplazamiento de $20$ m. (2) Distancia total de $28$ m.}
+% verif dato: v(t) = 3*t**2 - 12*t + 9
+% verif: x(t) = t**3 - 6*t**2 + 9*t; D = 20; L = 28
+\begin{Cuenta}
+\F{\M{v(t) = 3t^2 - 12t + 9 = 3(t - 1)(t - 3)}}{factorización}
+\F{\M{x(t) = \int_0^t v(s)\,ds = t^3 - 6t^2 + 9t}}{posición, con $x(0) = 0$}
+\F{\Ini[(1)]{D}{= x(5) - x(0)}}{desplazamiento: $\int_0^5 v\,dt$}
+\F{\Sig{= 125 - 150 + 45 = 20}}{}
+\F{$v > 0$ en $(0, 1)$ y en $(3, 5)$; $v < 0$ en $(1, 3)$}{signo de $3(t - 1)(t - 3)$}
+\F{\M{x(1) = 1 - 6 + 9 = 4,\qquad x(3) = 27 - 54 + 27 = 0}}{la partícula avanza hasta $x = 4$ y retrocede hasta $x = 0$}
+\F{\Ini[(2)]{L}{= \lvert x(1) - x(0) \rvert + \lvert x(3) - x(1) \rvert + \lvert x(5) - x(3) \rvert}}{$\int \lvert v \rvert = \sum \lvert \int v \rvert$ tramo a tramo}
+\F{\Sig{= 4 + 4 + 20 = 28}}{$x(5) = 20$}
+\end{Cuenta}
+\SiSeObtuvo{20 en (2)}{se confundió la distancia con el desplazamiento: el tramo $(1, 3)$, en el que la partícula retrocede $4$ m, restó en lugar de sumar. Para (2) el valor absoluto va en cada tramo, antes de sumar.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{En este intervalo, el factor $x$ no cambia de signo. Averiguar dónde cambia de signo el coseno.}
+\Pista{Evaluar en cada tramo con una primitiva de $x\cos x$. Para obtenerla, aplicar integración por partes.}
+\Respuesta{$\displaystyle\pi - \frac{\pi\sqrt{3}}{3} - \frac{1}{2}$.}
+% verif: F(x) = x*sin(x) + cos(x)
+\begin{Cuenta}
+\F{El integrando $x\cos x$ es positivo para $0 < x < \pi/2$ y negativo para $\pi/2 < x \le 2\pi/3$}{signo del coseno para $x > 0$}
+\F{\M{\int x\cos x\,dx = x\sin x + \cos x + C}}{por partes, con $u=x$ y $dv=\cos x\,dx$ (\VerHerramienta{CAL.INTDEF})}
+\F{Sea $F(x)=x\sin x+\cos x$. El primer tramo da
+   \M{F(\pi/2) - F(0) = \dfrac{\pi}{2} - 1}}{el valor absoluto conserva el signo en el primer tramo}
+\F{El segundo tramo da \M{F(\pi/2) - F(2\pi/3)}. Se tiene
+   \M{F(2\pi/3) = \dfrac{\pi\sqrt{3}}{3} - \dfrac{1}{2}}}{se cambia el signo de la integral del segundo tramo}
+\F{La suma es \M{\pi - \dfrac{\pi\sqrt{3}}{3} - \dfrac{1}{2}}}{los dos tramos se suman como contribuciones positivas}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Separar los casos $a \ge 2$ y $a < 2$. En el primero, comparar la integral con la del intervalo completo $[2,3]$.}
+\Pista{En el segundo, partir en $2$. Usar $F(x)=x^3/3-x^2$ como primitiva del polinomio sin valor absoluto.}
+\Pista{Tras quitar los denominadores se obtiene una cúbica. Buscar un candidato con el teorema de la raíz racional. Para la unicidad, usar que al aumentar el extremo inferior se quita un tramo de área positiva.}
+\Respuesta{El único valor es $a = \frac{2}{3}$.}
+% verif: F(x) = x**3/3 - x**2
+\begin{Cuenta}
+\F{El polinomio $x(x-2)$ es negativo en $(0,2)$ y positivo en $(2,3]$. Se toma
+   $F(x)=x^3/3-x^2$, con $F(2)=-4/3$ y $F(3)=0$}{signo de los factores y primitiva}
+\F{Si $2\le a\le 3$, la integral es a lo más
+   \M{F(3)-F(2) = \dfrac{4}{3} < \dfrac{188}{81}}}{se integra sobre un subintervalo con integrando no negativo}
+\F{Si $0\le a<2$, la integral es
+   \M{F(a)-F(2) + F(3)-F(2) = \dfrac{a^3}{3} - a^2 + \dfrac{8}{3}}}{primero se integra $-x(x-2)$ y luego $x(x-2)$}
+\F{Igualar al valor pedido da
+   \M{27a^3-81a^2+28=0}}{restar $188/81$ y multiplicar por $81$}
+\F{\M{27a^3-81a^2+28 = (3a-2)(9a^2-21a-14)}}{dividir el polinomio tras comprobar que $2/3$ es raíz}
+\F{En $[0,2)$, el segundo factor es $3a(3a-7)-14 < 0$. Solo queda
+   \M{3a-2=0 \iff a=\dfrac{2}{3}}}{en ese intervalo $3a\ge 0$ y $3a-7<0$; el candidato es admisible}
+\end{Cuenta}
+\SiSeObtuvo{también $a = \frac{7 + \sqrt{105}}{6} \approx 2.87$}{es la raíz positiva del factor $9a^2 - 21a - 14$ y cae en $[2, 3]$, pero la cúbica solo vale para $a < 2$. Para $a \ge 2$ la integral es $F(3) - F(a) \le \frac{4}{3} < \frac{188}{81}$: se aplicó la fórmula del caso $a < 2$ fuera de su tramo.}
+\end{SolucionPractica}

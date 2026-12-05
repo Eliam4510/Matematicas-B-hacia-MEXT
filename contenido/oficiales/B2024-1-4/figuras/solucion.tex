@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1.7mm,y=1.7mm,font=\fontsize{8.5}{10}\selectfont]
+  \begin{scope}[yshift=18.9mm]
+    \coordinate (O) at (0,0);
+    \coordinate (Beta) at (6,0);
+    \coordinate (T) at (1,0);
+    \draw[tinta,line width=.7pt] (O) circle[radius=1.7mm];
+    \draw[tinta,line width=.7pt] (Beta) circle[radius=8.5mm];
+    \draw[gris60,line width=.6pt,dash pattern=on 2.6pt off 1.8pt] (O)--(Beta);
+    \filldraw[fill=papel,draw=tinta] (O) circle[radius=.6mm];
+    \filldraw[fill=papel,draw=tinta] (Beta) circle[radius=.6mm];
+    \fill[azul] (T) circle[radius=.65mm];
+    \node[above=1.1mm] at (O) {$0$};
+    \node[above=1.1mm] at (Beta) {$\beta$};
+  \end{scope}
+  \coordinate (O) at (0,0);
+  \coordinate (Beta) at (4,0);
+  \coordinate (T) at (-1,0);
+  \draw[tinta,line width=.7pt] (O) circle[radius=1.7mm];
+  \draw[tinta,line width=.7pt] (Beta) circle[radius=8.5mm];
+  \draw[gris60,line width=.6pt,dash pattern=on 2.6pt off 1.8pt] (T)--(Beta);
+  \filldraw[fill=papel,draw=tinta] (O) circle[radius=.6mm];
+  \filldraw[fill=papel,draw=tinta] (Beta) circle[radius=.6mm];
+  \fill[azul] (T) circle[radius=.65mm];
+  \node[above=1.1mm] at (O) {$0$};
+  \node[above=1.1mm] at (Beta) {$\beta$};
+\end{tikzpicture}

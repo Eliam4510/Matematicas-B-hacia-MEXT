@@ -1,0 +1,26 @@
+{
+  "id": "B2025-2",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [
+    "solucion",
+    "comun"
+  ],
+  "herramientas_citadas": [
+    "CAL.TANGEN",
+    "CAL.AREA",
+    "CUA.DISC"
+  ],
+  "problemas_citados": [
+    "B2012-2",
+    "B2006-3",
+    "B2010-7",
+    "B2017-2"
+  ],
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "dificultad_propuesta": null,
+  "notas": ""
+}

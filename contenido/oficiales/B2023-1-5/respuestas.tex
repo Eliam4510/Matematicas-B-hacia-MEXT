@@ -1,0 +1,107 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2023 · Sección 1 · Pregunta 5 (B2023-1-5)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Es la misma cadena de piezas: $a^3$, cambio de signo e inverso. Antes de invertir, comprobar el signo de $5 - a^3$ en $[-2, 1]$.}
+\Pista{El denominador $5 - a^3$ es decreciente y el inverso invierte el orden: la función es creciente, así que el mínimo está en el extremo izquierdo.}
+\Respuesta{\Valor{1}{$\dfrac{1}{13}$}}
+% verif dato: f(a) = 1/(5 - a**3)
+\begin{Cuenta}
+\F{$5 - a^3$ es decreciente en $[-2, 1]$}{$a^3$ es creciente; cambiar de signo invierte el orden}
+\F{\M{5 - (-2)^3 = 5 + 8 = 13,\quad 5 - 1^3 = 4}}{valores del denominador en los extremos}
+\F{\M{4 \le 5 - a^3 \le 13}: positivo en todo el intervalo}{$\sqrt[3]{5} \approx 1.71 > 1$: el denominador no se anula}
+\F{\M{\dfrac{1}{13} \le \dfrac{1}{5 - a^3} \le \dfrac{1}{4}}}{el inverso invierte el orden entre números positivos}
+\F{Mínimo: \M{f(-2) = \dfrac{1}{13}}}{$f$ es creciente: el menor valor está en el extremo izquierdo}
+\F{Comprobación: $f(0) = \dfrac{1}{5} = 0.2$, y $\dfrac{1}{13} \approx 0.077 < 0.2 < 0.25 = \dfrac{1}{4}$}{un punto interior queda entre los dos extremos}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{1}{4}$}{es el valor en $a = 1$, el máximo de $f$: el denominador menor da la fracción mayor.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{En el inciso (1), el denominador $a^3 - 4$ es creciente y negativo en todo el intervalo, y el inverso también invierte el orden entre números negativos: $1/(a^3 - 4)$ es decreciente y el máximo está en el extremo izquierdo.}
+\Pista{En el inciso (2), $a^2$ no es monótona en $\left[-\frac{3}{2}, 1\right]$, pues el intervalo contiene el $0$: estudiar por separado $\left[-\frac{3}{2}, 0\right]$ y $[0, 1]$.}
+\Respuesta{(1) Máximo $-\frac{8}{59}$, en $a = -\frac{3}{2}$. Mínimo $-\frac{8}{5}$, en $a = \frac{3}{2}$. (2) Máximo $\frac{4}{7}$, en $a = -\frac{3}{2}$. Mínimo $\frac{1}{4}$, en $a = 0$.}
+% verif dato: g(a) = 1/(a**3 - 4)
+\begin{Cuenta}
+\F{Inciso (1): \M{-\dfrac{27}{8} - 4 = -\dfrac{59}{8},\quad \dfrac{27}{8} - 4 = -\dfrac{5}{8}}}{valores de $a^3 - 4$ en los dos extremos, $a = -\frac{3}{2}$ y $a = \frac{3}{2}$}
+\F{\M{-\dfrac{59}{8} \le a^3 - 4 \le -\dfrac{5}{8}}: negativo en todo el intervalo}{$a^3 - 4$ es creciente}
+\F{\M{\dfrac{1}{-5/8} = -\dfrac{8}{5} \le \dfrac{1}{a^3 - 4} \le \dfrac{1}{-59/8} = -\dfrac{8}{59}}}{si $s < t < 0$, entonces $\frac{1}{s} > \frac{1}{t}$}
+\F{Máximo: $-\dfrac{8}{59} \approx -0.136$, en $a = -\dfrac{3}{2}$. Mínimo: $-\dfrac{8}{5} = -1.6$, en $a = \dfrac{3}{2}$}{$g$ es decreciente}
+\F{Comprobación: \M{\dfrac{1}{a^3 - 4} = -\dfrac{1}{4 - a^3}}}{es la función opuesta a la del problema: máximo y mínimo se intercambian}
+% verif dato: h(a) = 1/(4 - a**2)
+\F{Inciso (2): \M{4 - \Bigl(-\dfrac{3}{2}\Bigr)^2 = \dfrac{7}{4},\quad 4 - 0^2 = 4,\quad 4 - 1^2 = 3}}{valores de $4 - a^2$ en los extremos y en $a = 0$}
+\F{\M{\dfrac{7}{4} \le 4 - a^2 \le 4}: positivo en todo el intervalo}{$a^2$ decrece hasta $a = 0$ y crece después: $4 - a^2$ no es monótona y se parte en $a = 0$}
+\F{\M{\dfrac{1}{4} \le \dfrac{1}{4 - a^2} \le \dfrac{4}{7}}}{con denominador positivo, el inverso invierte el orden}
+\F{Máximo: $h\!\left(-\dfrac{3}{2}\right) = \dfrac{4}{7}$. Mínimo: $h(0) = \dfrac{1}{4}$}{el mínimo está en el interior, donde $4 - a^2$ es máximo}
+\F{Comprobación: $h(1) = \dfrac{1}{3}$, y $\dfrac{1}{4} < \dfrac{1}{3} < \dfrac{4}{7}$}{el otro extremo queda entre los dos valores}
+\end{Cuenta}
+\SiSeObtuvo{máximo $-\frac{8}{5}$}{se ordenaron los negativos por su valor absoluto. $-\frac{8}{5} = -1.6$ está a la izquierda de $-\frac{8}{59} \approx -0.136$ en la recta: es el menor.}
+\SiSeObtuvo{mínimo $\frac{1}{3}$ en el inciso (2)}{se evaluó solo en los dos extremos. $a^2$ no es monótona: el mínimo, $\frac{1}{4}$, está en el interior, en $a = 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Dos piezas: $1/(1 + \sqrt[3]{x})$ y $-x$. Estudiar el sentido de cada una por separado.}
+\Pista{La raíz cúbica es creciente y $1 + \sqrt[3]{x} > 0$, así que el inverso vuelve decreciente a $1/(1 + \sqrt[3]{x})$; el cambio de signo vuelve decreciente a $-x$, y la suma de dos decrecientes es decreciente.}
+\Respuesta{Máximo $-\frac{1}{2}$, en $x = 1$. Mínimo $-\frac{23}{3}$, en $x = 8$.}
+% verif dato: h(x) = 1/(1 + x**Rational(1, 3)) - x
+\begin{Cuenta}
+\F{$\sqrt[3]{x}$ es creciente y $1 + \sqrt[3]{x} \ge 2 > 0$ en $[1, 8]$}{$\sqrt[3]{1} = 1$; el denominador no se anula}
+\F{$\dfrac{1}{1 + \sqrt[3]{x}}$ es decreciente}{inverso de una función creciente y positiva}
+\F{$-x$ es decreciente}{cambiar de signo invierte el orden}
+\F{$h$ es decreciente en $[1, 8]$}{la suma de dos decrecientes es decreciente}
+\F{\M{h(1) = \dfrac{1}{1 + 1} - 1 = -\dfrac{1}{2}}}{máximo, en el extremo izquierdo; $\sqrt[3]{1} = 1$}
+\F{\M{h(8) = \dfrac{1}{1 + 2} - 8 = -\dfrac{23}{3}}}{mínimo, en el extremo derecho; $\sqrt[3]{8} = 2$}
+\F{Comprobación: $h(4) = \dfrac{1}{1 + \sqrt[3]{4}} - 4 \approx -3.61$, y $-7.67 < -3.61 < -0.5$}{un punto interior queda entre los dos extremos}
+\end{Cuenta}
+\SiSeObtuvo{máximo $-\frac{23}{3}$}{se tomó el extremo derecho por ser el mayor $x$, pero $h$ decrece: allí está el mínimo.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Antes de buscar extremos hay que saber dónde está definida $f$: la raíz cuadrada exige radicando no negativo y devuelve un valor no negativo (\VerHerramienta{ALG.RAD}). Escribir el conjunto de los $a \ge -1$ con $8 - a^3 \ge 0$ como un intervalo.}
+\Pista{Seguir la cadena de piezas $a^3$, $8 - a^3$, la raíz, la suma con $5$ y el inverso, anotando tras cada una si crece o decrece. Los dos cambios de sentido se compensan.}
+\Pista{Con $f$ monótona y continua en un intervalo cerrado, los extremos están en los extremos del intervalo. En el inciso (2), pasar de $f(a) \ge \frac{1}{6}$ a una desigualdad para $\sqrt{8 - a^3}$ y, al elevarla al cuadrado, conservar la condición $8 - a^3 \ge 0$.}
+\Respuesta{(1) Mínimo $\frac{1}{8}$, en $a = -1$. Máximo $\frac{1}{5}$, en $a = 2$. (2) $\sqrt[3]{7} \le a \le 2$.}
+% verif dato: f(a) = 1/(5 + sqrt(8 - a**3))
+\begin{Cuenta}
+\F{(1) La raíz exige \M{8 - a^3 \ge 0 \iff a^3 \le 8 \iff a \le 2}}{radicando no negativo; $a^3$ es creciente y $2^3 = 8$}
+\F{Con $a \ge -1$, el conjunto de definición es el intervalo $[-1, 2]$}{intersección de $a \ge -1$ con $a \le 2$}
+\F{$u(a) = 8 - a^3$ es decreciente en $[-1, 2]$, y \M{u(-1) = 8 + 1 = 9,\quad u(2) = 8 - 8 = 0}}{$a^3$ es creciente; $(-1)^3 = -1$ y $2^3 = 8$}
+\F{\M{0 \le 8 - a^3 \le 9}, de donde \M{0 \le \sqrt{8 - a^3} \le 3}}{la raíz es creciente: conserva el orden entre números no negativos}
+\F{\M{5 \le 5 + \sqrt{8 - a^3} \le 8}: positivo en todo el intervalo}{sumar $5$ conserva el orden; el denominador no se anula}
+\F{\M{\dfrac{1}{8} \le f(a) \le \dfrac{1}{5}}}{el inverso invierte el orden si el denominador es positivo}
+\F{$f$ es creciente en $[-1, 2]$: $8 - a^3$ decrece, la raíz y la suma con $5$ conservan el sentido y el inverso lo invierte}{dos cambios de sentido se compensan}
+\F{Mínimo: \M{f(-1) = \dfrac{1}{5 + \sqrt{9}} = \dfrac{1}{8}}. Máximo: \M{f(2) = \dfrac{1}{5 + \sqrt{0}} = \dfrac{1}{5}}}{$f$ creciente: mínimo en el extremo izquierdo y máximo en el derecho; en $a = 2$ el radicando se anula y $f$ sigue definida}
+\F{Comprobación: $f(0) = \dfrac{1}{5 + \sqrt{8}} \approx 0.128$, y $0.125 < 0.128 < 0.2$}{un punto interior queda entre los dos extremos}
+\F{(2) $f$ está definida si y solo si $a \le 2$, y allí su denominador es positivo: \M{f(a) \ge \dfrac{1}{6} \iff 5 + \sqrt{8 - a^3} \le 6 \iff \sqrt{8 - a^3} \le 1}}{entre números positivos, el inverso invierte el orden; restar $5$}
+\F{\M{\sqrt{8 - a^3} \le 1 \iff 0 \le 8 - a^3 \le 1}}{$\sqrt{A} \le B \iff A \ge 0$, $B \ge 0$ y $A \le B^2$: en una desigualdad, la condición $A \ge 0$ no es gratuita (\VerHerramienta{ALG.RAD})}
+\F{\M{8 - a^3 \le 1 \iff a^3 \ge 7 \iff a \ge \sqrt[3]{7}}, y \M{8 - a^3 \ge 0 \iff a \le 2}}{restar $8$ y cambiar de signo; $a^3$ es creciente}
+\F{Solución: \M{\sqrt[3]{7} \le a \le 2}, con $\sqrt[3]{7} \approx 1.913$}{las dos condiciones a la vez}
+\F{Comprobación: \M{f\bigl(\sqrt[3]{7}\bigr) = \dfrac{1}{5 + \sqrt{8 - 7}} = \dfrac{1}{6}}; $f(1.95) \approx 0.173 > \frac{1}{6}$ y $f(1) = \dfrac{1}{5 + \sqrt{7}} \approx 0.131 < \frac{1}{6}$}{$1 < \sqrt[3]{7} < 1.95 < 2$; $f$ es creciente en todo su dominio}
+\end{Cuenta}
+\SiSeObtuvo{mínimo $\frac{1}{5}$ y máximo $\frac{1}{8}$}{se contó un solo cambio de sentido, el del inverso, y se tomó $f$ decreciente. Pero $8 - a^3$ también decrece, y los dos cambios se compensan: $f$ crece, y el mínimo está en $a = -1$.}
+\SiSeObtuvo{$a \ge \sqrt[3]{7}$ en el inciso (2)}{se elevó al cuadrado $\sqrt{8 - a^3} \le 1$ sin conservar la condición $8 - a^3 \ge 0$. Los $a > 2$ que se añaden dejan el radicando negativo, y en ellos $f$ no está definida: son soluciones extrañas, como las raíces extrañas que aparecen al elevar al cuadrado una ecuación con radical.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{El denominador $4 - a^3$ se anula en $a = \sqrt[3]{4} \approx 1.59$. Mientras el intervalo no llegue a ese valor, $f$ es positiva y creciente, como en el problema, y el máximo está en el extremo derecho, $a = b$.}
+\Pista{Plantear $f(b) = \frac{1}{2}$ y despejar $b^3$. Después comprobar que $b$ queda en el tramo donde $f$ es creciente, $-\frac{3}{2} < b < \sqrt[3]{4}$.}
+\Pista{En el inciso (2), con $b < \sqrt[3]{4}$ el denominador es positivo y $f(b) > 1$ equivale a una desigualdad para $4 - b^3$. Si $b \ge \sqrt[3]{4}$, el intervalo llega al cero del denominador y $f$ no tiene máximo.}
+\Respuesta{(1) $b = \sqrt[3]{2}$. (2) $\sqrt[3]{3} < b < \sqrt[3]{4}$.}
+% verif dato: f(a) = 1/(4 - a**3)
+\begin{Cuenta}
+\F{\M{4 - a^3 = 0 \iff a = \sqrt[3]{4} \approx 1.587}}{cero del denominador; $a^3$ es creciente}
+\F{Si $-\frac{3}{2} \le a \le b < \sqrt[3]{4}$, entonces $4 - a^3 > 0$ y decrece, luego $f$ es creciente y su máximo es $f(b)$}{al invertir un denominador positivo se invierte el orden}
+\F{Si $b = \sqrt[3]{4}$, $f$ no está definida en $a = b$ y crece sin cota al acercarse a $b$ por la izquierda; si $b > \sqrt[3]{4}$, el intervalo contiene además el cero del denominador. En los dos casos $f$ no tiene máximo}{$f$ crece sin cota al acercarse a $\sqrt[3]{4}$ por la izquierda, pues $4 - a^3 \to 0$ con valores positivos}
+\F{(1) \M{f(b) = \dfrac{1}{4 - b^3} = \dfrac{1}{2} \iff 4 - b^3 = 2 \iff b^3 = 2}}{los inversos son iguales si y solo si los números lo son}
+\F{\M{b = \sqrt[3]{2} \approx 1.26}}{raíz cúbica real, única porque $b^3$ es creciente}
+\F{Comprobación: $-\frac{3}{2} < \sqrt[3]{2} < \sqrt[3]{4}$, pues $2 < 4$; y \M{f\bigl(\sqrt[3]{2}\bigr) = \dfrac{1}{4 - 2} = \dfrac{1}{2}}}{$b$ está en el tramo donde $f$ es creciente, y el máximo vale lo dado}
+\F{La respuesta es única: $f$ es estrictamente creciente en el tramo $-\frac{3}{2} \le a < \sqrt[3]{4}$ y toma el valor $\frac{1}{2}$ una sola vez}{con $b \ge \sqrt[3]{4}$ no hay máximo, y no hay otra posibilidad}
+\F{(2) Hay máximo si y solo si $b < \sqrt[3]{4}$; entonces es $f(b)$, y \M{\dfrac{1}{4 - b^3} > 1 \iff 0 < 4 - b^3 < 1}}{denominador positivo; $\frac{1}{s} > 1 \iff 0 < s < 1$}
+\F{\M{3 < b^3 < 4}, es decir, \M{\sqrt[3]{3} < b < \sqrt[3]{4}}}{restar $4$ y cambiar de signo; $b^3$ es creciente}
+\F{Comprobación: $f(1.4) = \dfrac{1}{4 - 2.744} \approx 0.80 < 1$, y $f(1.55) = \dfrac{1}{4 - 3.723875} \approx 3.62 > 1$}{$1.4 < \sqrt[3]{3} < 1.55 < \sqrt[3]{4}$}
+\end{Cuenta}
+\SiSeObtuvo{$b = 2$ en el inciso (1)}{se resolvió $4 - b^3 = 2$ como si fuera $4 - b = 2$. Con $b = 2$ el intervalo contiene a $\sqrt[3]{4}$ y $f$ ni siquiera tiene máximo.}
+\SiSeObtuvo{$b > \sqrt[3]{3}$ en el inciso (2)}{se olvidó la cota superior. Para $b \ge \sqrt[3]{4}$ el intervalo llega al cero del denominador: $f$ no está acotada y no tiene máximo.}
+\end{SolucionPractica}

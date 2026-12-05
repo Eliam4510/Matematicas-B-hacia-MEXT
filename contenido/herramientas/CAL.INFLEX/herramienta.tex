@@ -1,0 +1,39 @@
+% =====================================================================
+%  Herramienta · Cúbica trasladada a su punto de inflexión (CAL.INFLEX)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2010 · Problema 6).
+%  Anatomía: Resultado · Demostración · Cuándo sirve en el examen ·
+%  Cuándo no sirve. Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Trasladar el punto de inflexión $(\alpha, f(\alpha))$ al origen convierte cualquier cúbica $y = f(x)$ en una función impar $Y = aX^3 + pX$.]{herramienta}
+\begin{Resultado}
+Sea $f(x) = ax^3 + bx^2 + cx + d$ ($a \neq 0$). Al trasladar $(\alpha, f(\alpha))$ al origen, la curva pasa a
+\[ Y = aX^3 + \frac{f''(\alpha)}{2}\,X^2 + f'(\alpha)\,X \]
+(coeficiente de $X^k$: $f^{(k)}(\alpha)/k!$, $k = 1, 2, 3$). En el \idea{punto de inflexión}, $\alpha = -\frac{b}{3a}$, queda la cúbica impar $Y = aX^3 + pX$, con $p = f'(\alpha) = c - \frac{b^2}{3a}$: toda cúbica es simétrica respecto de su punto de inflexión.
+\end{Resultado}
+
+% verif dato: f(x) = a*x**3 + b*x**2 + c*x + d
+\begin{Demostracion}
+\begin{Cuenta}
+\F{$f'(x) = 3ax^2 + 2bx + c$ y $f''(x) = 6ax + 2b$}{derivadas primera y segunda}
+\F{Al mover $(\alpha, f(\alpha))$ al origen, las nuevas coordenadas cumplen $X = x - \alpha$ y $Y = y - f(\alpha)$, luego $x = X + \alpha$, $y = Y + f(\alpha)$ y $Y = f(X + \alpha) - f(\alpha)$}{traslación de vector $(-\alpha, -f(\alpha))$}
+\F{\Ini{Y}{= a(X + \alpha)^3 + b(X + \alpha)^2 + c(X + \alpha) + d - f(\alpha)}}{desarrollo en $X$}
+\F{\Sig{= aX^3 + (3a\alpha + b)\,X^2 + (3a\alpha^2 + 2b\alpha + c)\,X}}{se cancela $a\alpha^3 + b\alpha^2 + c\alpha + d = f(\alpha)$}
+\F{\Sig{= aX^3 + \dfrac{f''(\alpha)}{2}\,X^2 + f'(\alpha)\,X}}{$3a\alpha + b = \dfrac{6a\alpha + 2b}{2} = \dfrac{f''(\alpha)}{2}$}
+\F{Como $f'''(x) = 6a$, el coeficiente de $X^3$ es $a = \dfrac{f'''(\alpha)}{3!}$; los de $X^2$ y $X$ son $\dfrac{f''(\alpha)}{2!}$ y $\dfrac{f'(\alpha)}{1!}$}{coeficiente de $X^k$: $\dfrac{f^{(k)}(\alpha)}{k!}$}
+\F{El coeficiente de $X^2$ se anula si y solo si $6a\alpha + 2b = 0 \iff \alpha = -\dfrac{b}{3a}$; entonces $f''(x) = 6a(x - \alpha)$ cambia de signo en $\alpha$ ($a \neq 0$) y $p = f'\!\left(-\dfrac{b}{3a}\right) = c - \dfrac{b^2}{3a}$}{punto de inflexión y pendiente $p$}
+\F{Así resulta $Y = aX^3 + pX$, es decir, $f(x) = a(x - \alpha)^3 + p\,(x - \alpha) + f(\alpha)$, que cumple $Y(-X) = -Y(X)$ y, por tanto, $f(\alpha - X) + f(\alpha + X) = 2f(\alpha)$.\FinDemostracion}{función impar; simetría central en $(\alpha, f(\alpha))$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Cuando el enunciado pide trasladar una cúbica para eliminar el término en $x^2$ (basta $f^{\prime\prime}(\alpha) = 0$) o para reducirla a $y = ax^3$ (hace falta además $f^{\prime}(\alpha) = 0$, es decir, que $\alpha$ sea raíz doble de $f'$, lo que equivale a $b^2 = 3ac$), como en \VerProblema{B2010-6}, cuya cúbica es mónica, $x^3 + ax^2 + bx + c$: allí $a$ y $b$ son los coeficientes de $x^2$ y de $x$, y las fórmulas se leen $\alpha = -a/3$ y $p = b - a^2/3$. Leer el coeficiente de $X^k$ como $f^{(k)}(\alpha)/k!$ evita desarrollar $(x + \alpha)^3$. El mismo desarrollo de Taylor en un punto $r$, con sus dos primeros coeficientes $f(r)$ y $f'(r)$, da en un polinomio de cualquier grado el resto $f(r) + f'(r)(x - r)$ entre $(x - r)^2$ y, con él, el criterio de raíz doble $f(r) = f'(r) = 0$ (\VerHerramienta{ALG.RESTO}).
+\item Para situar el centro de simetría sin resolver $f^{\prime}(x) = 0$: $\alpha = -b/(3a)$ es el punto medio de las raíces de $f'$ (por Vieta suman $-2b/(3a)$) y, si existen dos extremos locales, $f(\alpha)$ es la media aritmética del máximo y del mínimo locales. Sirve de comprobación en \VerProblema{B2014-3} y \VerProblema{B2023-2}.
+\item Cuando una recta no vertical corta la cúbica en tres puntos (contando multiplicidad), las abscisas suman $3\alpha = -b/a$, porque restar la recta no altera los coeficientes de $x^3$ ni de $x^2$. Si el punto medio de dos puntos de la cúbica es el punto de inflexión, la recta que los une pasa por él y este es la tercera intersección (\VerProblema{B2023-1-4}); si la tangente en $x = q$ pasa por otro punto de la cúbica, de abscisa $u \neq q$, entonces $2q + u = 3\alpha$ (\VerProblema{B2006-3}).
+\item Para sumas de valores en abscisas equidistantes de $\alpha$: $f(\alpha - t) + f(\alpha + t) = 2f(\alpha)$, de modo que los términos se agrupan por parejas de suma $2f(\alpha)$.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Anular el término en $X^2$ no anula el de $X$: la cúbica se reduce a $Y = aX^3$ solo si $p = 0$, es decir, $b^2 = 3ac$; si $p \neq 0$, ninguna traslación la reduce a $Y = aX^3$. La simetría da el punto medio de los extremos y la media de sus valores, no los extremos ni las raíces: para los extremos hay que resolver $f^{\prime}(x) = 0$, y para las raíces, $f(x) = 0$; si $ap \ge 0$ no hay extremos locales y esa media no existe. En grado 4 o superior, anular el término de grado $n - 1$ centra el polinomio, pero en general no produce un centro de simetría.
+\end{CuandoNoSirve}
+\end{Herramienta}

@@ -1,0 +1,8 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "2",
+    "4"
+  ],
+  "notas": "Dominio: x > 0 y x - 2 > 0 => x > 2. RHS: 4 log_16 8 = 4*(3/4) = 3 = log_2 8. Asi x(x-2) < 8 => (x-4)(x+2) < 0 => -2 < x < 4. Intersectando con x > 2: 2 < x < 4."
+}

@@ -1,0 +1,68 @@
+% =====================================================================
+%  Cara B · MEXT 2009 · Sección 1 · Pregunta 2 (B2009-1-2)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Los comentarios «% verif» declaran los
+%  valores con los que verificar.py comprueba cada renglón.
+% =====================================================================
+\begin{Estrategia}
+Se pide el término constante de un binomio cuyos dos sumandos tienen potencias de $x$ de signo opuesto. MEXT evalúa tres cosas: escribir el término general (\VerHerramienta{ALG.BINOM}), llevar los exponentes con su signo y \idea{elevar el coeficiente 2 al número de factores $2x^4$}, no solo $x^4$. Con $k$ contando los factores $1/x^3$, como en la Herramienta, el exponente de $x$ es lineal en $k$: se anula para un único valor, que debe ser entero de 0 a 7, y se evalúa el coeficiente.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{Para $k = 0, 1, \dots, 7$, el término con $k$ factores $1/x^3$ y $7 - k$ factores $2x^4$ es\newline
+   \M{T_{k+1} = \binom{7}{k}\,(2x^4)^{7-k} \left(\dfrac{1}{x^3}\right)^{k}}}{término general del binomio}
+\F{\SigA{= \binom{7}{k}\,2^{7-k}\,x^{28 - 7k}}}{$(2x^4)^{7-k} = 2^{7-k} x^{4(7-k)}$ y $1/x^3 = x^{-3}$; exponentes: $4(7 - k) - 3k = 28 - 7k$}
+\F{El término es constante cuando el exponente vale 0:\newline
+   \M{28 - 7k = 0 \iff k = 4}}{$x^0 = 1$; $k = 4$ es entero y está entre 0 y 7}
+\F{\M{\binom{7}{4}\,2^3 = 35 \cdot 8 = 280}}{$\binom{7}{4} = \binom{7}{3} = \dfrac{7 \cdot 6 \cdot 5}{3 \cdot 2 \cdot 1} = 35$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna a esta única casilla los 10 puntos del problema.]{\Valor{1}{280}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para $(\alpha x^p + \beta x^q)^n$, con $n$ entero positivo, $p > 0 > q$ y $k$ contando los factores del segundo sumando, toda la cuenta del problema se escribe con esos cinco números ($\alpha = 2$, $\beta = 1$, $p = 4$, $q = -3$, $n = 7$):
+% verif dato: p = 4; q = -3; n = 7; alpha = 2; beta = 1
+\begin{Cuenta}
+\F{\Ini{T_{k+1}}{= \binom{n}{k}\,(\alpha x^p)^{n-k}\,(\beta x^q)^{k}}}{$n - k$ factores $\alpha x^p$ y $k$ factores $\beta x^q$}
+\F{\Sig{= \binom{n}{k}\,\alpha^{n-k} \beta^{k}\,x^{pn - (p-q)k}}}{agrupar los exponentes: $p(n - k) + qk$}
+\F{Constante: $(p - q)k = pn$, de donde $k = \dfrac{pn}{p - q}$}{exponente igual a 0}
+\end{Cuenta}
+Aquí $k = 28/7 = 4$. Como $p > 0 > q$, es $p < p - q$, de donde $0 < pn/(p - q) < n$: solo hay que comprobar que $k$ sea entero, es decir, que $p - q$ divida a $pn$; si no, el término constante es $0$: con $n = 8$ el exponente es $32 - 7k$, sin raíz entera. Con $p$ y $q$ del mismo signo no hay término constante. El mismo esqueleto con un parámetro es \VerProblema{B2014-1-2}.
+
+\Apartado{La matemática detrás}El desarrollo es un polinomio de Laurent, con potencias negativas de $x$, y su término constante es el coeficiente de $x^0$. Con $k = 4$:
+\begin{Cuenta}
+\F{Se eligen 4 de los 7 factores para que aporten $1/x^3$: $\binom{7}{4} = 35$ formas. Cada una da $(2x^4)^3\left(\dfrac{1}{x^3}\right)^4 = 8x^{12} \cdot x^{-12} = 8$, y en total $35 \cdot 8 = 280$}{los otros 3 aportan $2x^4$; $12 - 12 = 0$: todas aportan el mismo monomio}
+\end{Cuenta}
+Asignar $k'$ a los factores $2x^4$ es igual de válido: $7k' - 21 = 0$ da $k' = 3 = 7 - k$, el mismo término, pues $\binom{7}{3} = \binom{7}{4}$; basta no mezclar las asignaciones. Otra vía evita el exponente negativo: sacando $1/x^3$ de cada factor, el binomio es $(2x^7 + 1)^7/x^{21}$, y el término constante es el coeficiente de $x^{21}$ en $(2x^7 + 1)^7$, que con $y = x^7$ es el de $y^3$ en $(2y + 1)^7$: $\binom{7}{3}\,2^3 = 280$. Evaluar en $x = 1$ suma todos los coeficientes (\VerProblema{B2017-1-5}).
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · binomios de monomios, también con exponentes fraccionarios}
+\begin{Cuenta}
+\F{Cada factor $2x^4$ aporta $+4$ y cada factor $1/x^3$, $-3$: con $3$ factores del primero y $4$ del segundo, $4 \cdot 3 - 3 \cdot 4 = 0$}{balance de exponentes: $4(7 - k) - 3k = 0$ da $k = 4$}
+\F{Coeficiente: $\binom{7}{4}\,2^3 = 280$}{un 2 por cada factor $2x^4$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · el término general de la Solución, sin desarrollar}
+Es la cuenta de la Solución, sin desarrollar la potencia. El desarrollo completo, de unos 4 min, solo sirve para comprobar: son ocho productos, y basta un error para estropearlo.
+% verif: limpiar
+\begin{Cuenta}
+\F{Coeficientes $\binom{7}{k}\,2^{7-k}$: $128, 448, 672, 560, 280, 84, 14, 1$}{fila 7 de Pascal por $2^{7-k}$}
+\F{Exponentes $28 - 7k$: $28, 21, 14, 7, 0, -7, -14, -21$}{solo $k = 4$ da 0}
+\F{Su suma es $2187 = 3^7$}{valor en $x = 1$: $(2 + 1)^7$}
+\end{Cuenta}
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{El exponente se anula con $k = 4$, así que el término constante es el coeficiente binomial, $\binom{7}{4} = 35$; o bien, el 2 se eleva al índice: $\binom{7}{4}\,2^4 = 560$.}
+\DondeError{El coeficiente binomial solo cuenta las formas de elegir los factores; cada elección aporta además $2^3 = 8$, porque tres de los factores son $2x^4$: el exponente del 2 es $7 - k = 3$, no el índice $k = 4$.}
+\Comprobacion{Contar los factores: 3 factores $2x^4$ y 4 factores $1/x^3$ dan $x^0$, con $2^3 = 8$. El 35 olvida ese $8$ ($35 \cdot 8 = 280$) y el 560 $= 35 \cdot 2^4$ eleva el 2 al número de factores $1/x^3$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Declarar qué sumando cuenta $k$ y mantenerlo en toda la cuenta: su coeficiente se eleva a $k$ y el del otro, a $n - k$.
+\Regla En $(\alpha x^p + \beta x^q)^n$, con $n$ entero positivo, $p > 0 > q$ y $k$ contando los factores $\beta x^q$, el término constante exige $(p - q)k = pn$; como $p < p - q$, $k$ queda entre $0$ y $n$ y solo falta que sea entero: si no lo es, el término constante es $0$.
+\end{LoQueTeLlevas}

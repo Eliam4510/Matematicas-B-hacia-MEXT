@@ -1,0 +1,43 @@
+% Figura lateral · MEXT 2020 · Sección 3 (B2020-3)
+% Un arco de la cicloide C: x = θ - sin θ, y = 1 - cos θ, 0 ≤ θ ≤ 2π, y la región A bajo él
+% (rosa), de x = 0 a x = 2π. Cima en (π, 2) (θ = π). Franja azul en θ = 1.9:
+% x = 0.9537, y = 1.3233, ancho dx = 0.2 (altura tomada en su borde izquierdo).
+% Ventana x en [-0.5, 6.9], y en [-0.5, 2.6]. Escala x = 5.3 mm, y = 8 mm (ancho 39.2 mm <= 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=5.3mm, y=8mm,
+  xmin=-0.5, xmax=6.9, ymin=-0.5, ymax=2.6,
+  axis lines=middle, clip=false, trig format plots=rad,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.03)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% región A bajo el arco
+\addplot[parametric, variable=\t, domain=0:6.283185, samples=120, fill=rosa, draw=none]
+  ({\t-sin(\t)}, {1-cos(\t)}) -- (axis cs:6.283185,0) -- (axis cs:0,0) -- cycle;
+% guías punteadas de la cima (π, 2)
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:3.141593,2) -- (axis cs:3.141593,0)
+  (axis cs:3.141593,2) -- (axis cs:0,2);
+% franja de altura y y ancho dx (azul)
+\draw[line width=.5pt, color=azul, fill=azul] (axis cs:0.9537,0) rectangle (axis cs:1.1537,1.3233);
+% curva C
+\addplot[parametric, variable=\t, domain=0:6.283185, samples=160, smooth, line width=.7pt, color=tinta]
+  ({\t-sin(\t)}, {1-cos(\t)});
+% extremos de la curva (dato: huecos) y cima
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:0,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:6.283185,0) circle[radius=.6mm];
+% rótulos
+\node[anchor=north, inner sep=1.4pt, yshift=-.6mm] at (axis cs:3.141593,0) {$\pi$};
+\node[anchor=north, inner sep=1.4pt, yshift=-.6mm] at (axis cs:6.283185,0) {$2\pi$};
+\node[anchor=east, inner sep=1.4pt] at (axis cs:0,2) {$2$};
+\node[anchor=north east, inner sep=1.2pt] at (axis cs:0,0) {O};
+\node[anchor=south east, inner sep=1.2pt] at (axis cs:0.85,1.35) {$y$};
+\node[anchor=north, inner sep=1.2pt, yshift=-.5mm] at (axis cs:1.05,0) {$dx$};
+\node[anchor=center, inner sep=1pt] at (axis cs:3.14,0.62) {A};
+\node[anchor=south west, inner sep=1.2pt] at (axis cs:4.75,1.72) {C};
+\end{axis}
+\end{tikzpicture}%

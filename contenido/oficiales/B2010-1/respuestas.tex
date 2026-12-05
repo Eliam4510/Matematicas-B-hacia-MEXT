@@ -1,0 +1,109 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2010 · Problema 1 (B2010-1)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{«Mínimo en $x = 4$» es un vértice de abscisa 4: partir de $y = a(x - 4)^2 + q$.}
+\Pista{Sustituir los dos valores dados y restar las ecuaciones: $q$ desaparece.}
+\Pista{Las distancias de $x = 1$ y de $x = 6$ al eje son 3 y 2: $9a + q$ y $4a + q$.}
+\Respuesta{\Valor{A}{2}\Valor{B}{16}\Valor{C}{27}\Valor{D}{$-5$}}
+% verif dato: f(x) = a*(x - 4)**2 + q
+% verif: a = 2; q = -5; y = 2*x**2 - 16*x + 27
+\begin{Cuenta}
+\F{$y = a(x - 4)^2 + q$, con $a > 0$}{vértice $(4, q)$; con mínimo, $a > 0$}
+\F{$f(1) = 9a + q = 13$}{$(1 - 4)^2 = 9$}
+\F{$f(6) = 4a + q = 3$}{$(6 - 4)^2 = 4$}
+\F{\M{5a = 10}, de donde $a = 2$}{restar}
+\F{$q = 3 - 4a = 3 - 8 = -5$}{de la segunda ecuación}
+\F{\Ini{y}{= 2(x - 4)^2 - 5 = 2(x^2 - 8x + 16) - 5}}{$(x - 4)^2 = x^2 - 8x + 16$}
+\F{\SigA{= 2x^2 - 16x + 27}}{$2 \cdot 16 - 5 = 27$}
+\F{Valor mínimo: $f(4) = q = -5$}{en el vértice, $(x - 4)^2 = 0$}
+\F{Comprobación: $f(1) = 2 - 16 + 27 = 13$ y $f(6) = 72 - 96 + 27 = 3$}{valores del enunciado}
+\end{Cuenta}
+\SiSeObtuvo{$B = -16$}{la casilla ya lleva el signo menos: $y = Ax^2 - Bx + C$ con $y = 2x^2 - 16x + 27$ da $B = 16$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Dos puntos con el mismo valor, $f(0) = f(4)$, están a la misma distancia del eje: el eje pasa por el punto medio de sus abscisas.}
+\Pista{Con vértice $(2, 7)$ y máximo, $f(x) = a(x - 2)^2 + 7$ con $a < 0$; un solo valor de $f$ basta para hallar $a$.}
+\Pista{Para $f(x) > 5$, restar 5 y despejar $(x - 2)^2$.}
+\Respuesta{$f(x) = -2x^2 + 8x - 1$; $f(x) > 5$ si y solo si $1 < x < 3$.}
+% verif dato: f(x) = a*(x - 2)**2 + 7
+% verif: a = -2; y = -2*x**2 + 8*x - 1
+\begin{Cuenta}
+\F{Valores iguales en $x = 0$ y $x = 4$: el eje es $x = \dfrac{0 + 4}{2} = 2$}{simetría respecto del eje}
+\F{Máximo 7 en $x = 2$: $f(x) = a(x - 2)^2 + 7$, con $a < 0$}{vértice $(2, 7)$}
+\F{$f(0) = 4a + 7 = -1$, de donde $a = -2$}{$(0 - 2)^2 = 4$}
+\F{\Ini{y}{= -2(x - 2)^2 + 7 = -2(x^2 - 4x + 4) + 7}}{$(x - 2)^2 = x^2 - 4x + 4$}
+\F{\SigA{= -2x^2 + 8x - 1}}{$-8 + 7 = -1$}
+\F{Comprobación: $f(4) = -32 + 32 - 1 = -1$}{el otro dato}
+\F{\M{f(x) > 5 \iff -2(x - 2)^2 + 7 > 5 \iff (x - 2)^2 < 1}}{restar 5 y dividir entre $-2$: se invierte el sentido}
+\F{\M{(x - 2)^2 < 1 \iff |x - 2| < 1 \iff 1 < x < 3}}{distancia al eje menor que 1}
+\end{Cuenta}
+\SiSeObtuvo{$x < 1$ o $x > 3$}{es el conjunto donde $f(x) < 5$. Como $f$ tiene un máximo, los valores mayores que 5 están alrededor del vértice, entre las dos raíces de $f(x) = 5$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Máximo en $t = 2$: $h(t) = a(t - 2)^2 + q$ con $a < 0$, y dos valores de $h$ para hallar $a$ y $q$.}
+\Pista{Para el instante pedido, usar la simetría respecto de $t = 2$: dos instantes a la misma distancia de 2 dan la misma altura.}
+\Pista{Para el inciso (3), situar el vértice, $t = 2$, respecto del intervalo $[3, 4]$: si queda fuera, $h$ es monótona en él y los extremos están en los bordes.}
+\Respuesta{(1) $h(t) = -5t^2 + 20t + 1$; altura máxima 21 m. (2) $t = 4$ s. (3) Máxima 16 m, en $t = 3$; mínima 1 m, en $t = 4$.}
+% verif dato: h(t) = a*(t - 2)**2 + q
+% verif: a = -5; q = 21
+\begin{Cuenta}
+\F{(1) $h(t) = a(t - 2)^2 + q$, con $a < 0$}{vértice $(2, q)$; con máximo, $a < 0$}
+\F{$h(0) = 4a + q = 1$}{$(0 - 2)^2 = 4$}
+\F{$h(3) = a + q = 16$}{$(3 - 2)^2 = 1$}
+\F{\M{3a = -15}, de donde $a = -5$}{restar la segunda a la primera}
+\F{$q = 16 - a = 21$}{de la segunda ecuación}
+\F{\Ini{h(t)}{= -5(t - 2)^2 + 21 = -5(t^2 - 4t + 4) + 21}}{$(t - 2)^2 = t^2 - 4t + 4$}
+\F{\SigA{= -5t^2 + 20t + 1}}{$-20 + 21 = 1$}
+\F{Altura máxima: $h(2) = q = 21$}{en el vértice, $(t - 2)^2 = 0$}
+% verif: limpiar
+\F{(2) $t = 0$ está a distancia 2 del eje $t = 2$; el simétrico es $t = 2 + 2 = 4$}{simetría respecto del eje}
+\F{Comprobación: $h(4) = -80 + 80 + 1 = 1$}{altura de 1 m}
+\F{(3) El vértice, $t = 2$, no está en $[3, 4]$; con $a < 0$, $h$ decrece a la derecha del vértice}{vértice fuera del intervalo}
+\F{Máxima: $h(3) = 16$; mínima: $h(4) = 1$}{extremos en los bordes: $t = 3$ y $t = 4$}
+\end{Cuenta}
+\SiSeObtuvo{$t = 3$}{es el instante del dato $h(3) = 16$. La altura de 1 m se repite en el simétrico de $t = 0$ respecto de $t = 2$, que es $t = 4$.}
+\SiSeObtuvo{21 m en el inciso (3)}{es la altura del vértice, $t = 2$, que no pertenece a $[3, 4]$: en ese intervalo $h$ solo llega a 16 m.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Con $t = a + \frac{1}{a}$, el término $a^2 + \frac{1}{a^2}$ se escribe $t^2 - 2$ (\VerHerramienta{ALG.SIM}): cada expresión pasa a ser una cuadrática en $t$.}
+\Pista{Con $a > 0$, la desigualdad entre las medias (\VerHerramienta{ALG.AMGM}) da $t \ge 2$: la cuadrática en $t$ no se minimiza en todo $\mathbb{R}$, sino en $[2, +\infty)$.}
+\Pista{Situar la abscisa del vértice de la cuadrática en $t$ respecto de 2 (\VerHerramienta{CUA.VERT}): si cae dentro del dominio, el mínimo es $q$; si cae fuera, está en $t = 2$.}
+\Respuesta{(1) Mínimo $-11$, para $a = \dfrac{3 \pm \sqrt{5}}{2}$. (2) Mínimo $-4$, para $a = 1$.}
+% verif dato: E = a**2 + 1/a**2 - 6*(a + 1/a)
+\begin{Cuenta}
+\F{(1) Con $a > 0$: \M{t = a + \dfrac{1}{a} \ge 2\sqrt{a \cdot \dfrac{1}{a}} = 2}}{media aritmética y geométrica de $a$ y $\frac{1}{a}$; igualdad si y solo si $a = 1$}
+\F{\M{t^2 = a^2 + 2 + \dfrac{1}{a^2}}, de donde \M{a^2 + \dfrac{1}{a^2} = t^2 - 2}}{desarrollo de $\left(a + \frac{1}{a}\right)^2$}
+\F{\M{E = t^2 - 2 - 6t = t^2 - 6t - 2 = (t - 3)^2 - 11}}{completar el cuadrado}
+\F{El vértice, $t = 3$, cumple $t \ge 2$: el mínimo de $E$ es $-11$}{vértice dentro del dominio}
+\F{\M{a + \dfrac{1}{a} = 3 \iff a^2 - 3a + 1 = 0 \iff a = \dfrac{3 \pm \sqrt{5}}{2}}}{multiplicar por $a$; $D = 9 - 4 = 5$}
+\F{Las dos raíces son positivas: su producto es 1 y su suma, 3}{Vieta; valen para $a > 0$}
+\F{(2) \M{F = t^2 - 2 - 3t = \left(t - \dfrac{3}{2}\right)^2 - \dfrac{17}{4}}}{completar el cuadrado}
+\F{El vértice, $t = \frac{3}{2}$, no cumple $t \ge 2$; para $t \ge 2$, $t - \frac{3}{2} \ge \frac{1}{2} > 0$ y $F$ crece}{vértice fuera del dominio}
+\F{Mínimo en $t = 2$: $F = 2^2 - 3 \cdot 2 - 2 = -4$, con $a = 1$}{$t = 2 \iff a = 1$}
+\F{Comprobación: $F(1) = 1 + 1 - 3 \cdot 2 = -4$}{sustituir $a = 1$ en $F$}
+\end{Cuenta}
+\SiSeObtuvo{$-\frac{17}{4}$ en el inciso (2)}{es el valor del vértice, $t = \frac{3}{2}$, que no corresponde a ningún $a > 0$: con $a > 0$, la suma $a + \frac{1}{a}$ nunca baja de 2.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{El punto $(0, 14)$ está en la parábola: $f(0) = c$ da una de las incógnitas directamente.}
+\Pista{Con coeficiente principal $1 > 0$, el valor mínimo es la ordenada del vértice, $c - \frac{b^2}{4}$ (\VerHerramienta{CUA.VERT}): igualarla a 5.}
+\Pista{La ecuación resultante solo contiene $b^2$: ver cuántos valores de $b$ la cumplen y qué tiene de particular cada parábola.}
+\Respuesta{(1) $c = 14$ y $b = 6$ o $b = -6$: dos parábolas, $y = x^2 + 6x + 14$ e $y = x^2 - 6x + 14$. (2) Los ejes son $x = -3$ y $x = 3$.}
+\begin{Cuenta}
+\F{(1) \M{f(0) = 0^2 + b \cdot 0 + c = c = 14}}{el punto $(0, 14)$ está en la parábola}
+\F{\M{x^2 + bx + c = \left(x + \dfrac{b}{2}\right)^2 + c - \dfrac{b^2}{4}}}{completar el cuadrado}
+\F{Con coeficiente principal $1 > 0$, el valor mínimo es \M{c - \dfrac{b^2}{4} = 5}}{ordenada del vértice}
+\F{\M{14 - \dfrac{b^2}{4} = 5 \iff b^2 = 36 \iff b = 6 \text{ o } b = -6}}{con $c = 14$; $4 \cdot 9 = 36$}
+\F{Hay dos parábolas: $b$ aparece al cuadrado en el valor mínimo, y $b$ y $-b$ dan el mismo}{una es la imagen de la otra al cambiar $x$ por $-x$}
+\F{(2) Eje: $x = -\dfrac{b}{2}$, es decir, $x = -3$ si $b = 6$ y $x = 3$ si $b = -6$}{abscisa del vértice}
+\F{Comprobación: $f(-3) = 9 - 18 + 14 = 5$ con $b = 6$, y $f(3) = 9 - 18 + 14 = 5$ con $b = -6$}{el vértice está a altura 5}
+\end{Cuenta}
+\SiSeObtuvo{$b = 6$ solamente}{se tomó $\sqrt{36} = 6$ sin el signo. La parábola $y = x^2 - 6x + 14$ también tiene mínimo 5 y pasa por $(0, 14)$; su eje es $x = 3$.}
+\end{SolucionPractica}

@@ -1,0 +1,91 @@
+% =====================================================================
+%  Pistas y respuestas del mixto · Día 7 · Semana 1
+%  Igual que respuestas.tex de un oficial: 1–3 pistas (la primera dice
+%  QUÉ herramienta de la semana reconocer y por qué), Respuesta y
+%  solución completa en Cuenta. Cada SolucionIntercalado empieza con el
+%  contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionIntercalado}{1}
+% verif dato: f(x) = (3*x - 1)/(x + 2); g(x) = (p*x + 1)/(3 - x)
+% verif: p = 2; u = 1 + sqrt(2); s = 2*sqrt(2)
+\Pista{La identidad $f(g(x)) = x$ con $f$ inyectiva dice que $g = f^{-1}$: despejar $x$ de $y = f(x)$ o aplicar la fórmula de la inversa homográfica fija $p$ (\VerHerramienta{ALG.COMP}).}
+\Pista{Al evaluar $u = g(\sqrt{2})$, racionalizar el denominador con el conjugado de $3 - \sqrt{2}$ (\VerHerramienta{ALG.RACI}): el valor de $u$ es una suma $\sqrt{A} + \sqrt{B}$ con $A - B = 1$, de modo que su conjugado $\sqrt{A} - \sqrt{B}$ es su inverso.}
+\Pista{Con $s = u + \frac{1}{u}$, calcular $u^3 + \frac{1}{u^3} = s^3 - 3s$ sin elevar $u$ al cubo (\VerHerramienta{ALG.SIM}).}
+\Respuesta{$p = 2$, $u^3 + \frac{1}{u^3} = 10\sqrt{2}$.}
+\begin{Cuenta}
+\F{$f$ es inyectiva ($3 \cdot 2 - (-1) \cdot 1 = 7 \neq 0$), luego $f(g(x)) = x$ para todo $x \neq 3$ obliga a $g = f^{-1}$ en ese conjunto}{inversa de una homográfica (\VerHerramienta{ALG.COMP})}
+\F{\M{y = \dfrac{3x - 1}{x + 2} \iff x\,(y - 3) = -2y - 1}}{quitar denominador y agrupar $x$}
+\F{\M{x = \dfrac{2y + 1}{3 - y}}}{$y \neq 3$; cambiar signos}
+\F{$f^{-1}(x) = \dfrac{2x + 1}{3 - x}$; comparando con $g(x) = \dfrac{px + 1}{3 - x}$, $p = 2$}{mismo denominador: iguales los numeradores}
+\F{\Ini{u = g(\sqrt{2})}{= \dfrac{2\sqrt{2} + 1}{3 - \sqrt{2}} = \dfrac{(2\sqrt{2} + 1)(3 + \sqrt{2})}{9 - 2}}}{racionalizar por el conjugado $3 + \sqrt{2}$}
+\F{\Sig{= \dfrac{6\sqrt{2} + 4 + 3 + \sqrt{2}}{7}}}{desarrollar el numerador}
+\F{\Sig{= \dfrac{7 + 7\sqrt{2}}{7} = 1 + \sqrt{2}}}{cancelar el factor 7}
+\F{\M{\dfrac{1}{u} = \dfrac{1}{\sqrt{2} + 1} = \sqrt{2} - 1}}{$(\sqrt{2} + 1)(\sqrt{2} - 1) = 1$}
+\F{\M{s = u + \dfrac{1}{u} = (1 + \sqrt{2}) + (\sqrt{2} - 1) = 2\sqrt{2}}}{se cancelan los términos racionales}
+\F{\Ini{u^3 + \dfrac{1}{u^3}}{= s^3 - 3s = (2\sqrt{2})^3 - 3 \cdot 2\sqrt{2}}}{$s^3 = u^3 + \frac{1}{u^3} + 3s$}
+\F{\Sig{= 16\sqrt{2} - 6\sqrt{2} = 10\sqrt{2}}}{$(2\sqrt{2})^3 = 8 \cdot 2\sqrt{2}$}
+\F{Comprobación: $g(1) = \frac{3}{2}$ y $f\bigl(\frac{3}{2}\bigr) = \frac{7/2}{7/2} = 1$; $u^3 = 7 + 5\sqrt{2}$ y $\frac{1}{u^3} = 5\sqrt{2} - 7$}{$u^3 + \frac{1}{u^3} = 10\sqrt{2}$}
+\end{Cuenta}
+% verif: limpiar
+\SiSeObtuvo{$p = -2$}{se perdió un signo al despejar o en la fórmula $f^{-1}(x) = \frac{dx - b}{-cx + a}$ (con $a = 3$, $b = -1$, $c = 1$, $d = 2$): con $p = -2$, $g(1) = -\frac{1}{2}$ y $f\bigl(-\frac{1}{2}\bigr) = -\frac{5}{3} \neq 1$.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{2}
+\Pista{Un solo valor absoluto, con $B = x - 1$ que depende de $x$: la equivalencia $|A| < B \iff -B < A < B$ lo convierte en una doble desigualdad sin separar casos (\VerHerramienta{ALG.VABS}).}
+\Pista{La doble desigualdad son dos desigualdades cuadráticas: resolver cada una por el signo entre y fuera de las raíces (\VerHerramienta{CUA.DESIG}) e intersecar. Las raíces son irracionales: acotar cada radical entre enteros no basta para situar $2 - \sqrt{2}$ y $3 - \sqrt{5}$ (ambas están en $(0, 1)$), de modo que se ordenan elevando al cuadrado miembros positivos.}
+\Respuesta{$2 + \sqrt{2} < x < 3 + \sqrt{5}$.}
+\begin{Cuenta}
+\F{La desigualdad equivale a la doble desigualdad\newline \M{-(x - 1) < x^2 - 5x + 3 < x - 1}}{$|A| < B \iff -B < A < B$}
+\F{\M{-(x - 1) < x^2 - 5x + 3 \iff x^2 - 4x + 2 > 0}}{pasar todo al lado derecho}
+\F{\M{x^2 - 4x + 2 = 0 \iff x = 2 \pm \sqrt{2}}}{$\frac{D}{4} = 4 - 2 = 2$}
+\F{$x^2 - 4x + 2 > 0 \iff x < 2 - \sqrt{2}$ o $x > 2 + \sqrt{2}$}{$a > 0$: positiva fuera de las raíces}
+\F{\M{x^2 - 5x + 3 < x - 1 \iff x^2 - 6x + 4 < 0}}{pasar todo al lado izquierdo}
+\F{\M{x^2 - 6x + 4 = 0 \iff x = 3 \pm \sqrt{5}}}{$\frac{D}{4} = 9 - 4 = 5$}
+\F{$x^2 - 6x + 4 < 0 \iff 3 - \sqrt{5} < x < 3 + \sqrt{5}$}{$a > 0$: negativa entre las raíces}
+\F{\M{2 - \sqrt{2} < 3 - \sqrt{5} \iff \sqrt{5} < 1 + \sqrt{2}}}{pasar términos de un lado al otro}
+\F{\M{\sqrt{5} < 1 + \sqrt{2} \iff 5 < 3 + 2\sqrt{2} \iff 1 < \sqrt{2}}}{cuadrado de positivos, $(1 + \sqrt{2})^2 = 3 + 2\sqrt{2}$; la última es cierta}
+\F{La primera rama, $x < 2 - \sqrt{2}$, no corta el intervalo, que empieza en $3 - \sqrt{5}$}{ya ordenados: $2 - \sqrt{2} < 3 - \sqrt{5}$}
+\F{La segunda rama, $x > 2 + \sqrt{2}$, corta el intervalo en $2 + \sqrt{2} < x < 3 + \sqrt{5}$}{$3 - \sqrt{5} < 2 + \sqrt{2} < 3 + \sqrt{5}$}
+\F{Comprobación: $x = 4$ da $|16 - 20 + 3| = 1 < 3$; $x = 3$ da $|9 - 15 + 3| = 3 \not< 2$}{un punto dentro y uno fuera}
+\end{Cuenta}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{3}
+\Pista{Hay dos raíces cuadradas y se piden extremos: elevar al cuadrado, con $y \ge 0$, convierte la suma en $4 + 2\sqrt{(x - 1)(5 - x)}$ (\VerHerramienta{ALG.RAD}).}
+\Pista{El radicando $(x - 1)(5 - x)$ es una cuadrática en forma canónica, $4 - (x - 3)^2$, de vértice $(3, 4)$ (\VerHerramienta{CUA.VERT}); su máximo también sale de la desigualdad entre medias (\VerHerramienta{ALG.AMGM}), pero esta no da el mínimo.}
+\Pista{La raíz cuadrada es creciente: los extremos de $y$ se leen en los del producto de los radicandos, sin derivar (\VerHerramienta{ALG.MONO}).}
+\Respuesta{Máximo $2\sqrt{2}$, en $x = 3$; mínimo $2$, en $x = 1$ y en $x = 5$.}
+\begin{Cuenta}
+\F{En $[1, 5]$ los dos radicandos son no negativos y $y \ge 0$}{suma de raíces cuadradas}
+\F{\Ini[Cuadrado:]{y^2}{= (x - 1) + (5 - x) + 2\sqrt{(x - 1)(5 - x)}}}{cuadrado de una suma; doble producto $2\sqrt{AB}$}
+\F{\Sig{= 4 + 2\sqrt{w}}}{con $w = (x - 1)(5 - x)$}
+\F{\M{w = -x^2 + 6x - 5 = 4 - (x - 3)^2}}{completar el cuadrado: $x^2 - 6x + 5 = (x - 3)^2 - 4$}
+\F{En $[1, 5]$, $|x - 3| \le 2$, de donde $0 \le (x - 3)^2 \le 4$ y $0 \le w \le 4$}{extremos de $(x - 3)^2$}
+\F{$w = 4$ solo si $x = 3$, y $w = 0$ solo si $x = 1$ o $x = 5$}{$(x - 3)^2 = 0$ y $(x - 3)^2 = 4$}
+\F{\M{0 \le \sqrt{w} \le 2 \implies 4 \le y^2 = 4 + 2\sqrt{w} \le 8}}{la raíz es creciente; multiplicar por 2 y sumar 4}
+\F{\M{y \ge 0 \implies 2 \le y \le \sqrt{8} = 2\sqrt{2}}}{la raíz es creciente}
+\F{Máximo: $x = 3$ da $\sqrt{2} + \sqrt{2} = 2\sqrt{2}$}{$w = 4$}
+\F{Mínimo: $x = 1$ da $0 + 2 = 2$ y $x = 5$ da $2 + 0 = 2$}{$w = 0$}
+\end{Cuenta}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{4}
+\Pista{La condición $\alpha^2 + \beta^2 = 34$ es simétrica en las raíces: se escribe con $\alpha + \beta$ y $\alpha\beta$ y da una ecuación en $k$ sin resolver la cuadrática (\VerHerramienta{CUA.VIETA}).}
+\Pista{Las relaciones de Vieta valen aunque las raíces sean complejas o negativas: para dos raíces reales positivas hacen falta tres condiciones, $\frac{D}{4} \ge 0$, suma $\alpha + \beta > 0$ y producto $\alpha\beta > 0$ (\VerHerramienta{CUA.DISC}).}
+\Respuesta{$k = 3$.}
+\begin{Cuenta}
+\F{\M{\alpha + \beta = 2k \qquad \alpha\beta = 7 - 2k}}{relaciones entre raíces y coeficientes}
+\F{\Ini{\alpha^2 + \beta^2}{= (\alpha + \beta)^2 - 2\alpha\beta}}{expresión simétrica}
+\F{\Sig{= 4k^2 - 2(7 - 2k) = 4k^2 + 4k - 14}}{sustituir suma y producto}
+\F{\M{4k^2 + 4k - 14 = 34 \iff k^2 + k - 12 = 0}}{pasar al primer miembro y dividir entre 4}
+\F{\M{k^2 + k - 12 = (k + 4)(k - 3)}}{dos números de suma 1 y producto $-12$}
+\F{$k = -4$ o $k = 3$}{raíces del producto nulo}
+\F{\M{\dfrac{D}{4} = k^2 - (7 - 2k) = k^2 + 2k - 7}}{raíces positivas $\iff$ $\frac{D}{4} \ge 0$, $\alpha + \beta > 0$ y $\alpha\beta > 0$}
+\F{$k = -4$: $\frac{D}{4} = 16 - 8 - 7 = 1 > 0$ y $\alpha\beta = 15 > 0$, pero $\alpha + \beta = -8 < 0$}{dos raíces reales negativas: se descarta}
+\F{$k = 3$: $\frac{D}{4} = 9 + 6 - 7 = 8 > 0$, $\alpha + \beta = 6 > 0$ y $\alpha\beta = 1 > 0$}{dos raíces reales positivas distintas}
+\F{Comprobación ($k = 3$): $x^2 - 6x + 1 = 0$ tiene raíces $3 \pm 2\sqrt{2} > 0$}{$3 = \sqrt{9} > \sqrt{8} = 2\sqrt{2}$}
+\F{\Ini{\alpha^2 + \beta^2}{= (3 + 2\sqrt{2})^2 + (3 - 2\sqrt{2})^2}}{raíces $\alpha, \beta = 3 \pm 2\sqrt{2}$}
+\F{\Sig{= (17 + 12\sqrt{2}) + (17 - 12\sqrt{2}) = 34}}{$(3 \pm 2\sqrt{2})^2 = 17 \pm 12\sqrt{2}$}
+\end{Cuenta}
+\SiSeObtuvo{$k = -4$ y $k = 3$}{se comprobó solo el discriminante ($\frac{D}{4} = 1 > 0$ para $k = -4$) y se omitió el signo de la suma: con $k = -4$ la ecuación es $x^2 + 8x + 15 = (x + 3)(x + 5) = 0$, cuyas raíces $-3$ y $-5$ cumplen $(-3)^2 + (-5)^2 = 34$ pero son negativas.}
+\end{SolucionIntercalado}

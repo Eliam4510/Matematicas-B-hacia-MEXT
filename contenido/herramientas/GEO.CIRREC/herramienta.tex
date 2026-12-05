@@ -1,0 +1,47 @@
+% =====================================================================
+%  Herramienta · Intersección de una circunferencia y una recta (GEO.CIRREC)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2017 · Sección 1 · Pregunta 4).
+%  Anatomía: Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Secante (continua), tangente y recta exterior (discontinuas) para $d < r$, $d = r$ y $d > r$, con $d$ la distancia del centro a la recta.]{herramienta}
+\begin{Resultado}
+Sean la circunferencia de centro $(p, q)$ y radio $r > 0$, y la recta no vertical $\ell\colon y = mx + k$, con $u = k - q$. Al sustituir $y$ en $(x - p)^2 + (y - q)^2 = r^2$ queda la \idea{ecuación de intersección}
+\[ (1 + m^2)\,x^2 + 2(mu - p)\,x + p^2 + u^2 - r^2 = 0, \]
+de segundo grado (el coeficiente principal $1 + m^2$ nunca se anula), cuyas raíces son las abscisas de los puntos comunes. Sea $d = \lvert mp + u \rvert/\sqrt{1 + m^2}$ la distancia de $(p, q)$ a $\ell$.
+\begin{Lista}
+\item \Entrada{Número de puntos.} El discriminante cumple $D/4 = (1 + m^2)(r^2 - d^2)$: hay dos puntos si $d < r$, uno (tangencia, raíz doble) si $d = r$ y ninguno si $d > r$.
+\item \Entrada{Suma y producto.} Las raíces $x_1, x_2$ (con multiplicidad) cumplen $x_1 + x_2 = 2(p - mu)/(1 + m^2)$ y $x_1 x_2 = (p^2 + u^2 - r^2)/(1 + m^2)$. Si se conoce un punto común, la otra abscisa es $x_2 = (x_1 + x_2) - x_1$, o bien $x_2 = (x_1 x_2)/x_1$ si $x_1 \neq 0$, sin resolver la ecuación.
+\item \Entrada{Cuerda.} Si $d < r$, la cuerda determinada por $\ell$ mide $2\sqrt{r^2 - d^2}$.
+\end{Lista}
+\end{Resultado}
+
+% verif dato: u = k - q
+\begin{Demostracion}
+\begin{Cuenta}
+\F{La sustitución $y = mx + k$ da $(x - p)^2 + (mx + u)^2 = r^2$, es decir,\newline
+   \M{(1 + m^2)\,x^2 + 2(mu - p)\,x + p^2 + u^2 - r^2 = 0}}{desarrollo y agrupación por potencias de $x$}
+\F{\Ini{D/4}{= (mu - p)^2 - (1 + m^2)(p^2 + u^2 - r^2)}}{$D/4 = B'^2 - AC$}
+\F{\Sig{= (1 + m^2)\,r^2 - (mp + u)^2}}{se cancelan $p^2$ y $m^2u^2$}
+\F{\M{(mp + u)^2 = (1 + m^2)\,d^2}}{definición de $d$: distancia de $(p, q)$ a $mx - y + k = 0$}
+\F{\M{D/4 = (1 + m^2)\,r^2 - (1 + m^2)\,d^2 = (1 + m^2)(r^2 - d^2)}}{sacar el factor $1 + m^2$}
+\F{Como $1 + m^2 > 0$, $D$ tiene el signo de $r^2 - d^2$: dos raíces reales distintas si $d < r$, una doble si $d = r$ y ninguna real si $d > r$}{criterio del discriminante}
+\F{\M{x_1 + x_2 = -\dfrac{2(mu - p)}{1 + m^2},\qquad x_1 x_2 = \dfrac{p^2 + u^2 - r^2}{1 + m^2}}}{suma y producto de raíces (\VerHerramienta{CUA.VIETA})}
+\F{Si $d < r$, las raíces son $\dfrac{-(mu - p) \pm \sqrt{D/4}}{1 + m^2}$ y\newline
+   \M{\lvert x_1 - x_2 \rvert = \dfrac{2\sqrt{D/4}}{1 + m^2} = \dfrac{2\sqrt{r^2 - d^2}}{\sqrt{1 + m^2}}}}{fórmula de las raíces con $B'$ mitad del coeficiente lineal}
+\F{Los dos puntos están sobre $\ell$, de modo que $\Delta y = m\,\Delta x$ y\newline
+   \M{\text{cuerda} = \sqrt{1 + m^2}\,\lvert x_1 - x_2 \rvert = 2\sqrt{r^2 - d^2}}\FinDemostracion}{$\sqrt{(\Delta x)^2 + (\Delta y)^2}$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Se da una recta y una circunferencia, con un parámetro, y se pregunta cuántos puntos comunes hay o para qué valores se cortan, son tangentes o no se tocan: se impone una condición a $D$, o a $d$ frente a $r$. Si se admite la tangencia, la condición de corte es $D \geq 0$. En \VerProblema{B2019-1-4}, los valores extremos del parámetro que la cumplen son tangencias ($D = 0$).
+\item La recta pasa por un punto de la circunferencia (o se conoce otro punto común) y se pide el otro punto, con coeficientes literales: la suma o el producto de las raíces da la otra abscisa sin factorizar una ecuación con parámetros.
+\item Se pide la longitud de una cuerda, o la distancia entre los puntos de corte, sin hallar los puntos: $2\sqrt{r^2 - d^2}$.
+\item Como comprobación de una tangencia obtenida con la distancia del centro a la recta: la ecuación de intersección debe tener raíz doble.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si la recta es vertical, $x = c$, no es de la forma $y = mx + k$: se sustituye $x = c$ y queda una ecuación de segundo grado en $y$, con dos soluciones si $\lvert c - p \rvert < r$ (aquí la distancia es $d = \lvert c - p \rvert$). Si se intersecta una circunferencia con una curva cuadrática como $y = x^2$, la sustitución puede producir una ecuación de cuarto grado. Antes de usar el discriminante, comprobar el grado de la ecuación obtenida. Con dos circunferencias de centros distintos, restar sus ecuaciones elimina $x^2 + y^2$ y deja la recta que contiene los puntos comunes: después se aplica el resultado a esa recta y a una de las circunferencias (si los centros tienen la misma ordenada, esa recta es vertical, $x = c$, y se trata con la sustitución ya descrita). Si solo se pide la tangente desde un punto exterior o con pendiente dada, es más corto imponer $d = r$ que escribir la ecuación de intersección (\VerHerramienta{GEO.TANG}).
+\end{CuandoNoSirve}
+\end{Herramienta}

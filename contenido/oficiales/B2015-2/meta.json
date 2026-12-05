@@ -1,0 +1,19 @@
+{
+  "id": "B2015-2",
+  "tipo": "oficial",
+  "estado": "verificado",
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "CMB.CUERDAS",
+    "CMB.PASCAL"
+  ],
+  "problemas_citados": [],
+  "nivel_variacion": 4,
+  "nivel_transferencia": 3,
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_combinada": 4
+}

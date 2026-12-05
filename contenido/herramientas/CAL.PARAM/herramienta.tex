@@ -1,0 +1,50 @@
+% =====================================================================
+%  Herramienta · Curvas paramétricas: área y volumen (CAL.PARAM)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2020 · Sección 3). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[La curva C, con $x$ creciente, es la gráfica de una función. La franja azul tiene altura $y(\theta)$ y ancho $dx = x'(\theta)\,d\theta$.]{herramienta}
+\begin{Resultado}
+Sea C la curva $x = x(\theta)$, $y = y(\theta)$, con $\alpha \le \theta \le \beta$ y $x'$, $y'$ continuas. Donde $x'(\theta) \neq 0$, la tangente a C tiene pendiente
+\[ \frac{dy}{dx} = \frac{y'(\theta)}{x'(\theta)}, \]
+expresada en el parámetro. Si $x'(\theta) > 0$ salvo en un número finito de valores de $\theta$, $x$ crece estrictamente de $a = x(\alpha)$ a $b = x(\beta)$ y C es la gráfica de una función continua $y = g(x)$ en $[a, b]$. Si además $y \ge 0$, el área $S$ de la región limitada por C, el eje $x$ y las rectas $x = a$ y $x = b$, y el volumen $V$ del sólido que engendra esa región al girar alrededor del eje $x$ son
+\[ S = \int_\alpha^\beta y\,x'\,d\theta, \qquad V = \pi \int_\alpha^\beta y^2\,x'\,d\theta. \]
+\idea{El cambio $dx = x'(\theta)\,d\theta$} lleva los extremos $a$ y $b$ a $\alpha$ y $\beta$: no hace falta despejar $\theta$ ni conocer $g$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Si $x'(\theta) \neq 0$, como $x'$ es continua conserva su signo cerca de $\theta$: $x$ es estrictamente monótona y tiene una inversa derivable $\theta(x)$, con\newline
+   \M{\theta'(x) = \dfrac{1}{x'(\theta)}}}{derivada de la función inversa}
+\F{\Ini{\dfrac{dy}{dx}}{= \dfrac{d}{dx}\,y\bigl(\theta(x)\bigr) = y'(\theta)\,\theta'(x)}}{regla de la cadena}
+\F{\Sig{= \dfrac{y'(\theta)}{x'(\theta)}}}{$\theta'(x) = 1/x'(\theta)$}
+\F{Con $x' > 0$ salvo en un número finito de puntos, $x$ es biyectiva de $[\alpha, \beta]$ en $[a, b]$ y $g = y \circ x^{-1}$ es continua, con $g\bigl(x(\theta)\bigr) = y(\theta)$}{función continua estrictamente creciente: su inversa es continua}
+\F{\Ini{S}{= \int_a^b g(x)\,dx}}{área bajo la gráfica de $g \ge 0$}
+\F{\Sig{= \int_\alpha^\beta g\bigl(x(\theta)\bigr)\,x'(\theta)\,d\theta}}{sustitución $x = x(\theta)$, $dx = x'\,d\theta$, $x(\alpha) = a$, $x(\beta) = b$}
+\F{\Sig{= \int_\alpha^\beta y(\theta)\,x'(\theta)\,d\theta}}{$g\bigl(x(\theta)\bigr) = y(\theta)$}
+\F{El segmento de altura $g(x)$ que baja al eje gira y barre un disco de área $\pi\,g(x)^2$ en cada $x$ de $[a, b]$}{sección del sólido (\VerHerramienta{CAL.VOLSEC})}
+\F{\Ini{V}{= \int_a^b \pi\,g(x)^2\,dx}}{integral de las áreas de las secciones}
+\F{\Sig{= \pi \int_\alpha^\beta y(\theta)^2\,x'(\theta)\,d\theta}\FinDemostracion}{misma sustitución, con $g\bigl(x(\theta)\bigr)^2 = y(\theta)^2$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado da la curva por ecuaciones paramétricas y pide la pendiente de la tangente «en $\theta$»: basta el cociente $y'/x'$, sin eliminar el parámetro. La tangente es horizontal donde $y' = 0$ y $x' \neq 0$, y vertical donde $x' = 0$ y $y' \neq 0$. Si $x' = y' = 0$ (punto singular, como una cúspide), el cociente $y'/x'$ no está definido y no decide: con $x' \neq 0$ a su alrededor, se estudia su límite cuando $\theta$ tiende a ese valor. Con $x = \theta^2$, $y = \theta^3$ en $\theta = 0$, el cociente es $\frac{3\theta^2}{2\theta} = \frac{3\theta}{2}$ para $\theta \neq 0$, su límite es $0$ y la tangente es horizontal. Si, en cambio, $\lvert y'/x'\rvert$ crece sin límite cuando $\theta$ tiende a ese valor, la tangente es vertical: con $x = \theta^3$, $y = \theta^2$ en $\theta = 0$, el cociente es $\frac{2\theta}{3\theta^2} = \frac{2}{3\theta}$ para $\theta \neq 0$, y su valor absoluto tiende a infinito por ambos lados.
+\item Se pide el área limitada por la curva y el eje $x$, o el volumen de su giro alrededor de ese eje. Los extremos $\alpha$ y $\beta$ son los valores del parámetro donde la curva toca el eje ($y = 0$) o donde alcanza las rectas $x = a$ y $x = b$ dadas. Es la situación de \VerProblema{B2020-3}, con la pendiente, el área y el volumen encadenados en tres incisos. Despejar $\theta$ y escribir $y = g(x)$ solo compensa cuando es fácil: con $x = \theta^2$, $y = \theta^3$ y $0 \le \theta \le 2$, $\int_0^2 \theta^3 \cdot 2\theta\,d\theta = \frac{64}{5}$ es lo mismo que $\int_0^4 x^{3/2}\,dx$. Cuando $x(\theta)$ no se invierte con funciones elementales, como en ese problema, la sustitución es el camino natural.
+\item Como comprobación: con $x' \ge 0$ y $y \ge 0$ el integrando de $S$ y de $V$ no es negativo, y un resultado negativo delata un error de signo o de orden de los extremos. Para el área bajo una curva dada como $y = g(x)$, véase la \VerHerramienta{CAL.AREA}.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si $x$ decrece estrictamente, se invierten los extremos en el cambio de variable o se usa $\lvert x'\rvert$ con los extremos del parámetro en orden creciente. En la semicircunferencia $x=\cos\theta$, $y=\sin\theta$, con $0\le\theta\le\pi$, el uso de $x'$ da $-\pi/2$ para el área y $-4\pi/3$ para el volumen. Con $\lvert x'\rvert$ ambos son positivos.
+
+Si $x'$ cambia de signo, se corta la curva en ramas en las que $x$ es monótona. Las áreas bajo las ramas se suman si las regiones tienen interiores disjuntos. Si se pide el área cubierta por varias regiones y estas se solapan, se mide su unión y cada parte común se cuenta una sola vez. En particular, si dos ramas repasan la misma gráfica, la región bajo ella se cuenta una sola vez. Con $x=\theta^2$, $y=1$ y $-1\le\theta\le 1$, sumar con $\lvert x'\rvert$ da $2$ para el área y $2\pi$ para el volumen, aunque la región tiene área $1$ y el sólido tiene volumen $\pi$.
+
+Si la región pedida queda entre dos ramas no negativas en un intervalo, se resta la altura de la rama inferior de la superior. Por ejemplo, con $x=4\theta-\theta^2$ e $y=3\theta-\theta^2$ para $0\le\theta\le3$, la curva llega hasta $x=4$ y vuelve a $x=3$ por debajo de la rama de ida. En la región cerrada por la curva y el eje $x$ se conserva lo que hay bajo la rama de ida y se quita lo que hay bajo la de vuelta. Las áreas bajo cada rama son $\frac{16}{3}$ y $\frac{5}{6}$; el área pedida es $\frac{16}{3}-\frac{5}{6}=\frac{9}{2}$. La integral $\int_0^3 y\,x'\,d\theta$ hace esa resta porque $x'<0$ en la vuelta. Si se gira la región entre las ramas alrededor del eje $x$, las secciones son coronas en el tramo común, tal como se explica en la \VerHerramienta{CAL.VOLSEC}.
+
+Si $y$ cambia de signo y $x$ es monótona, para el área se usa la altura $\lvert y\rvert$. Con $x=\theta$, $y=\sin\theta$ y $0\le\theta\le 2\pi$, la integral de $y\,dx$ vale $0$ y el área es $4$. Para una curva cerrada simple, regular por tramos y recorrida una vez, el teorema de Green da el área encerrada como $\lvert\oint y\,dx\rvert$. La circunferencia completa en sentido antihorario da $\oint y\,dx=-\pi$.
+
+La fórmula de $V$ es para el giro alrededor del eje $x$ de una región que toca ese eje. Alrededor del eje $y$ se intercambian los papeles: para la región limitada por C y el eje $y$, con $x \ge 0$ e $y$ creciente, $V = \pi \int x^2\,y'\,d\theta$. En el cuarto de elipse $x = 2\cos\theta$, $y = \sin\theta$, $0 \le \theta \le \frac{\pi}{2}$, limitado por los dos ejes, el giro alrededor del eje $y$ da $\frac{8\pi}{3}$ y el giro alrededor del eje $x$ da $\frac{4\pi}{3}$, con $\lvert x' \rvert$ porque $x$ decrece. Si la región queda entre dos curvas $y = g_1(x) \ge g_2(x) \ge 0$, se restan los cuadrados, $V = \pi \int_a^b \bigl(g_1^2 - g_2^2\bigr)\,dx$, y cada término se pasa al parámetro de su curva.
+\end{CuandoNoSirve}
+\end{Herramienta}

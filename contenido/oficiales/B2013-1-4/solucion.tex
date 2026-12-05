@@ -1,0 +1,83 @@
+% =====================================================================
+%  Solución · MEXT 2013 · Sección 1 · Pregunta 4 (B2013-1-4)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+Un cociente con radicales en el denominador que debe quedar en la forma $a + b\sqrt{6}$, con $a$ y $b$ racionales. MEXT evalúa si se reconoce que $\sqrt{3} - \sqrt{2}$ y $\sqrt{3} + \sqrt{2}$ tienen producto $3 - 2 = 1$: \idea{el conjugado es el inverso} (\VerHerramienta{ALG.RACI}). El cociente se reduce entonces a una cuarta potencia, sin racionalizar a ciegas ni desarrollar el cubo. Elevamos al cuadrado dos veces y leemos $a$ y $b$ por la unicidad de la forma $a + b\sqrt{6}$, que vale porque $\sqrt{6}$ es irracional.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{\M{\bigl(\sqrt{3} - \sqrt{2}\bigr)\bigl(\sqrt{3} + \sqrt{2}\bigr) = 3 - 2 = 1}}{suma por diferencia}
+\F{\M{\dfrac{1}{\sqrt{3} - \sqrt{2}} = \sqrt{3} + \sqrt{2}}}{el conjugado es el inverso}
+\F{\Ini{\dfrac{(\sqrt{3} + \sqrt{2})^3}{\sqrt{3} - \sqrt{2}}}{= (\sqrt{3} + \sqrt{2})^3\,(\sqrt{3} + \sqrt{2})}}{multiplicar por el inverso}
+\F{\Sig{= (\sqrt{3} + \sqrt{2})^4}}{producto de potencias de igual base}
+\F{\M{(\sqrt{3} + \sqrt{2})^2 = 3 + 2\sqrt{3}\sqrt{2} + 2 = 5 + 2\sqrt{6}}}{cuadrado de una suma; $\sqrt{3}\sqrt{2} = \sqrt{6}$}
+\F{\Ini{(\sqrt{3} + \sqrt{2})^4}{= (5 + 2\sqrt{6})^2}}{el cuadrado anterior, al cuadrado}
+\F{\Sig{= 25 + 20\sqrt{6} + 4 \cdot 6}}{$(x + y)^2$, con $(2\sqrt{6})^2 = 4 \cdot 6$}
+\F{\Sig{= 49 + 20\sqrt{6}}}{$25 + 24 = 49$}
+\F{$a = 49$ y $b = 20$}{$\sqrt{6}$ irracional: la forma $a + b\sqrt{6}$ es única}
+\F{\Ini[Comprobación:]{49^2 - 6 \cdot 20^2}{= 2401 - 2400 = 1}}{la norma de $49 + 20\sqrt{6}$}
+\F{\M{(49 + 20\sqrt{6})(49 - 20\sqrt{6}) = 1^4 = 1}}{$49 \pm 20\sqrt{6} = (\sqrt{3} \pm \sqrt{2})^4$ y $(\sqrt{3} + \sqrt{2})(\sqrt{3} - \sqrt{2}) = 1$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 4 puntos a cada casilla.]{\Valor{1}{49}\Valor{2}{20}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para $A, B \ge 0$ con $A \neq B$, el mismo cociente se expresa con $s = \sqrt{AB}$:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\dfrac{(\sqrt{A} + \sqrt{B})^3}{\sqrt{A} - \sqrt{B}} = \dfrac{(\sqrt{A} + \sqrt{B})^4}{A - B}}}{multiplicar por el conjugado}
+\F{\M{(\sqrt{A} + \sqrt{B})^2 = A + B + 2s}}{cuadrado de una suma}
+\F{\M{(\sqrt{A} + \sqrt{B})^4 = (A + B)^2 + 4s^2 + 4(A + B)s}}{$(u + 2s)^2$ con $u = A + B$}
+\F{\M{(\sqrt{A} + \sqrt{B})^4 = (A + B)^2 + 4AB + 4(A + B)\sqrt{AB}}}{$s^2 = AB$}
+\F{Con $A = 3$ y $B = 2$: $5^2 + 4 \cdot 6 = 49$, $4 \cdot 5 = 20$ y $A - B = 1$}{los datos del problema}
+\end{Cuenta}
+Cuando $A - B = 1$ no queda divisor, y $a$ y $b$ son los números de la última fila. Con $A - B \neq 1$ hay que dividir ambos coeficientes entre $A - B$. Para leerlos como coeficientes de $a + b\sqrt{AB}$ se exige además que $A$ y $B$ sean racionales y que $\sqrt{AB}$ sea irracional: con $A = 4$ y $B = 1$, por ejemplo, $\sqrt{AB} = 2$ y la escritura no es única.
+
+\Apartado{La matemática detrás: conjugado y norma}Para $u = p + q\sqrt{6}$ con $p, q$ racionales, el conjugado es $\overline{u} = p - q\sqrt{6}$ y la \emph{norma}, $N(u) = u\,\overline{u} = p^2 - 6q^2$, el producto de la Herramienta. La norma es multiplicativa:
+% verif: limpiar
+\begin{Cuenta}
+\F{Para $u = p + q\sqrt{6}$ y $v = r + t\sqrt{6}$: \M{uv = (pr + 6qt) + (pt + qr)\sqrt{6}}}{$(\sqrt{6})^2 = 6$}
+\F{\M{N(uv) = uv\,\overline{uv} = u\,\overline{u}\,v\,\overline{v} = N(u)\,N(v)}}{$\overline{uv} = \overline{u}\,\overline{v}$: el mismo producto con $-\sqrt{6}$}
+\F{$N(5 + 2\sqrt{6}) = 25 - 24 = 1$, de donde $N\bigl((5 + 2\sqrt{6})^2\bigr) = 1 \cdot 1 = 1$}{la norma es multiplicativa}
+\end{Cuenta}
+Con otro $\sqrt{d}$ irracional la cuenta es la misma, y por inducción $N(u^n) = N(u)^n$. De ahí la comprobación de la Solución, de cinco segundos: toda potencia par de $\sqrt{3} + \sqrt{2}$, escrita como $a + b\sqrt{6}$, cumple $a^2 - 6b^2 = 1$; los pares $(5, 2)$, $(49, 20)$, $(485, 198)$, \ldots{} son las soluciones enteras positivas de la ecuación de Pell $a^2 - 6b^2 = 1$.
+
+El mismo número $\sqrt{2} + \sqrt{3}$ y sus potencias reaparecen en \VerProblema{B2024-1-2}, donde la norma 1 sirve de comprobación. La idea «el conjugado es el inverso» vuelve, con una variable bajo el radical, en \VerProblema{B2015-1-3}, y la unicidad de la forma $a + b\sqrt{d}$ es un argumento análogo al de \VerProblema{B2010-2}.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · vale para cualquier $A \neq B$; sin divisor si $A - B = 1$}
+\begin{Cuenta}
+\F{\Ini{\dfrac{(\sqrt{3} + \sqrt{2})^3}{\sqrt{3} - \sqrt{2}}}{= (\sqrt{3} + \sqrt{2})^4}}{conjugado = inverso}
+\F{\Sig{= (5 + 2\sqrt{6})^2 = 49 + 20\sqrt{6}}}{$(\sqrt{3} + \sqrt{2})^2 = 5 + 2\sqrt{6}$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · desarrollar el cubo y racionalizar}
+% verif: limpiar
+\begin{Cuenta}
+\F{\Ini{(\sqrt{3} + \sqrt{2})^3}{= 3\sqrt{3} + 9\sqrt{2} + 6\sqrt{3} + 2\sqrt{2}}}{binomio al cubo}
+\F{\Sig{= 9\sqrt{3} + 11\sqrt{2}}}{reducir términos semejantes}
+\F{\Ini{\dfrac{9\sqrt{3} + 11\sqrt{2}}{\sqrt{3} - \sqrt{2}}}{= \dfrac{(9\sqrt{3} + 11\sqrt{2})(\sqrt{3} + \sqrt{2})}{3 - 2}}}{numerador y denominador por el conjugado}
+\F{\Ini{(9\sqrt{3} + 11\sqrt{2})(\sqrt{3} + \sqrt{2})}{= 27 + 9\sqrt{6} + 11\sqrt{6} + 22}}{distribuir}
+\F{\Sig{= 49 + 20\sqrt{6}}}{$27 + 22 = 49$ y $9 + 11 = 20$}
+\end{Cuenta}
+Ambos métodos sirven para cualquier par $A \neq B$: multiplicar primero por el conjugado forma $(\sqrt{A} + \sqrt{B})^4/(A - B)$ y ahorra desarrollar el cubo siempre; cuando además $A - B = 1$, desaparece el divisor y el problema es una potencia.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Al elevar $(5 + 2\sqrt{6})^2$, se toma $(2\sqrt{6})^2 = 2 \cdot 6 = 12$: $(5 + 2\sqrt{6})^2 = 25 + 20\sqrt{6} + 12 = 37 + 20\sqrt{6}$, de donde $a = 37$ y $b = 20$.}
+\DondeError{Al elevar un producto al cuadrado se elevan ambos factores: $(2\sqrt{6})^2 = 2^2 \cdot 6 = 24$, no $12$. Con ese término correcto, $25 + 24 = 49$ y resulta $49 + 20\sqrt{6}$.}
+\Comprobacion{Evaluar la norma $a^2 - 6b^2$: con $a = 37$ y $b = 20$ da $37^2 - 6 \cdot 20^2 = 1369 - 2400 = -1031 \neq 1$, lo que descarta el par al instante porque toda potencia par de $\sqrt{3} + \sqrt{2}$ tiene norma $1$. La norma detecta errores de cuenta, no de exponente: el par $(5, 2)$, que resulta de quedarse en el cuadrado, también tiene norma $1$, de modo que conviene confirmar además que se elevó a la cuarta.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para $A, B \ge 0$, $(\sqrt{A} + \sqrt{B})(\sqrt{A} - \sqrt{B}) = A - B$; si $A - B = 1$, cada conjugado es el inverso del otro y $(\sqrt{A} + \sqrt{B})^n/(\sqrt{A} - \sqrt{B}) = (\sqrt{A} + \sqrt{B})^{n + 1}$.
+\Regla Con $d$ entero positivo que no es cuadrado perfecto, $a + b\sqrt{d}$ con $a, b$ racionales es única: se lee $a$ y $b$ igualando coeficientes.
+\Regla Comprobación por la norma: con $p, q, a, b$ racionales y $d$ entero positivo que no es cuadrado perfecto, si $u = p + q\sqrt{d}$ y $u^n = a + b\sqrt{d}$, entonces $a^2 - d\,b^2 = (p^2 - d\,q^2)^n$. Con $u = 5 + 2\sqrt{6}$, de norma $1$, resulta $a^2 - 6b^2 = 1$.
+\end{LoQueTeLlevas}

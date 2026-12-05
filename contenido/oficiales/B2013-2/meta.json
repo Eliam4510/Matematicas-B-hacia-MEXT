@@ -1,0 +1,26 @@
+{
+  "id": "B2013-2",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 4,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "CAL.TFC",
+    "CAL.AREA",
+    "CAL.CUBICA"
+  ],
+  "problemas_citados": [
+    "B2019-1-3",
+    "B2018-3",
+    "B2008-3",
+    "B2017-2",
+    "B2015-3"
+  ],
+  "dificultad_propuesta": null,
+  "notas": ""
+}

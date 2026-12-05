@@ -1,0 +1,44 @@
+% =====================================================================
+%  Día 7 · Semana 6 (repaso, 80 min, sin oficiales nuevos)
+%  La cabecera del día, el plan, los dos oficiales en frío
+%  (MEXT 2008 · Sección 1 · Pregunta 2 y MEXT 2019 · Sección 1 · Pregunta 1),
+%  la corrección, los reintentos, la hoja de fórmulas de memoria y
+%  «Registro de trampas» los pone la clase. Aquí solo van:
+%    · Lo esencial de la semana: 12 reglas con sus hipótesis, copiadas de
+%      las dos Herramientas de la semana y de los «Lo que te llevas» de los
+%      diez oficiales (área entre curvas, funciones definidas por una
+%      integral, extremos, tangentes, ángulos y MA–MG);
+%    · el mixto: 4 problemas de intercalado que obligan a elegir entre
+%      las Herramientas de la semana y las de semanas anteriores:
+%        1. tangentes desde un punto exterior + área con frontera partida
+%           + ángulo entre rectas (semanas 3, 4 y 6);
+%        2. integral con límites variables: regla de la cadena y extremo
+%           global frente a integración directa y forma canónica
+%           (semanas 1, 3 y 6);
+%        3. integración por partes + integral con valor absoluto como
+%           área frente a integral neta (semanas 5 y 6);
+%        4. sumas de potencias de raíces de una cuadrática y derivación
+%           de una integral cuyo integrando también depende de x (semanas 1 y 6).
+%  Soluciones en respuestas_dia7.tex; verificación en verificar.py.
+% =====================================================================
+\begin{LoEsencial}
+\Esencial{Si $f$ y $g$ son continuas en $[a, b]$, con $a < b$, la región entre sus gráficas, de $x = a$ a $x = b$, tiene área $\int_a^b \lvert f(x) - g(x) \rvert\,dx$, que es $\int_a^b \bigl(f(x) - g(x)\bigr)\,dx$ si $f \ge g$: curva de arriba menos curva de abajo, aunque tomen valores negativos (el eje $x$ es la curva $g = 0$). Si las gráficas limitan la región, $a$ y $b$ son cortes consecutivos, donde $f - g$ no cambia de signo (se decide con un punto intermedio); si la curva de arriba o la de abajo cambia dentro de la región, se parte la integral donde cambia. Si la diferencia cambia de signo y se integra con un orden fijo de resta, resulta el área neta.}
+\Esencial{Si $f - g = k(x - a)(x - b)$, con $k \neq 0$ y $a < b$ (parábola y cuerda), el área entre ambas gráficas, de $a$ a $b$, es $\frac{\lvert k \rvert}{6}(b - a)^3$. Si $f - g = k(x - p)^2(x - q)$, con $k \neq 0$ y $p \neq q$ (cúbica y su tangente en $x = p$, que la corta de nuevo en $x = q$; el eje $x$ si la tangente es el eje), el área entre ambas gráficas, de $p$ a $q$, es $\frac{\lvert k \rvert\,\lvert q - p \rvert^4}{12}$. Con un cero doble, la fórmula de $\frac{1}{6}$ no vale.}
+\Esencial{Si una frontera es un arco de la circunferencia $x^2 + y^2 = r^2$, el orden entre cortes consecutivos se decide evaluando en un punto intermedio, y para $0 < w \le r$ el área bajo $y = \sqrt{r^2 - x^2}$ entre $-w$ y $w$ es $r^2\arcsin\frac{w}{r} + w\sqrt{r^2 - w^2}$ (sector más dos triángulos). Si la región se describe mejor con $x$ entre dos funciones de $y$, el área es $\int_{y_1}^{y_2}\bigl(h_2(y) - h_1(y)\bigr)\,dy$, con $y_1<y_2$ y $h_2\ge h_1$ continuas: derecha menos izquierda.}
+\Esencial{Si $f$ es continua en un intervalo $I$, $a \in I$ y $F(x) = \int_a^x f(t)\,dt$, entonces $F(a) = 0$ y $F^{\prime} = f$ en $I$ (derivada lateral en un extremo incluido). Si $u$ y $v$ son derivables y toman valores en $I$, la derivada de $\int_{u(x)}^{v(x)} f(t)\,dt$ respecto de $x$ es $f\bigl(v(x)\bigr)\,v^{\prime}(x) - f\bigl(u(x)\bigr)\,u^{\prime}(x)$: no se omite el factor $v^{\prime}(x)$.}
+\Esencial{Si $f$ es continua en $I$, $a\in I$ y la función $F(x) = \int_a^x f(t)\,dt$ se da también por una expresión $E(x)$ derivable y de derivada continua en $I$, es decir, $F = E$, entonces $f = E^{\prime}$. Con esa derivada fijada, la condición $E(a) = 0$ es necesaria y suficiente, porque $\int_a^x E^{\prime}\,dt = E(x) - E(a)$; si $E(a) = 0$ tiene varias raíces, las condiciones del enunciado ($a \neq 0$) eligen entre ellas. El área entre la gráfica de $f$ y el eje $x$, de un cero $r$ al siguiente $s$, es $\lvert F(s) - F(r) \rvert$, sea cual sea el límite inferior.}
+\Esencial{Si $F(x) = \int_a^x f(t)\,dt$, con $f$ continua, $F^{\prime} = f$ da el crecimiento de $F$, no su signo: $F$ crece donde $f > 0$ y decrece donde $f < 0$, y el signo de $F$ se obtiene factorizando o localizando sus ceros por monotonía. Se comparan con $0$ los valores de $F$ en los extremos de cada tramo, incluidos los límites donde los extremos quedan fuera del dominio. Si $F$ es derivable en un intervalo $I$ y $c$ es un punto interior de $I$ con $F^{\prime}(x) \neq 0$ para $x \neq c$, un cambio de signo de $F^{\prime}$ en $c$ hace de $F(c)$ el extremo global en $I$ (de $-$ a $+$ el mínimo; de $+$ a $-$ el máximo), sin evaluar la frontera. El valor $F(c)$ sale de la definición, y $c$ suele simplificar el integrando.}
+\Esencial{Si $x$ también figura en el integrando, $\frac{d}{dx}\int_a^x k(x, t)\,dt = k(x, x) + \int_a^x \frac{\partial k}{\partial x}(x, t)\,dt$, con $a$ constante y $k$ y $\frac{\partial k}{\partial x}$ continuas en un entorno de los puntos $(x, t)$ con $t$ entre $a$ y $x$: evaluar el integrando en $t = x$ da solo el primer sumando. Si $k(x, t) = g(t) + \varphi(x)\,q(t)$, equivale a sacar $\varphi(x)$ de la integral y derivar el producto.}
+\Esencial{Si $D^{\prime} = 0$ en un intervalo, $D$ es constante en él y su valor sale evaluando en un punto cómodo; si el dominio no es un intervalo, hay una constante por cada intervalo. Con $D^{\prime}$ de signo fijo en lugar de nula, el mismo argumento da una desigualdad.}
+\Esencial{Un polinomio $f$ es tangente al eje $x$ en $x = x_0$ si y solo si $f(x_0) = 0$ y $f^{\prime}(x_0) = 0$, es decir, si $(x - x_0)^2$ divide a $f$. Si la gráfica $y = f(x)$, con $f$ derivable, y la circunferencia $(x - a)^2 + (y - b)^2 = r^2$ son tangentes en el punto de abscisa $t$, entonces $G(x) = (x - a)^2 + \bigl(f(x) - b\bigr)^2 - r^2$ cumple $G(t) = G^{\prime}(t) = 0$.}
+\Esencial{Si $f$ es derivable, la tangente a $y = f(x)$ en $x = t$ es $y = f^{\prime}(t)(x - t) + f(t)$. Para que pase por un punto dado $(x_1, y_1)$ se impone $y_1 = f^{\prime}(t)(x_1 - t) + f(t)$: la incógnita es $t$, y la ecuación puede tener varias soluciones o ninguna. Una recta tangente a $y = f(x)$ en $t$ y a $y = g(x)$ en $s$, con $f$ y $g$ derivables, cumple $f^{\prime}(t) = g^{\prime}(s)$ y $f(t) - t\,f^{\prime}(t) = g(s) - s\,g^{\prime}(s)$.}
+\Esencial{Dos rectas no verticales de pendientes $m_1$ y $m_2$ son perpendiculares si y solo si $m_1 m_2 = -1$; si $m_1 m_2 \neq -1$, el menor ángulo $\theta$ entre ellas cumple $\tan\theta = \left\lvert \frac{m_1 - m_2}{1 + m_1 m_2} \right\rvert$: la diferencia de pendientes sola no es la tangente del ángulo. Para maximizar un ángulo por su tangente, todo su recorrido debe quedar en un mismo intervalo de crecimiento de la tangente. En los problemas de ángulos agudos se comprueba que $0<\theta<\frac{\pi}{2}$.}
+\Esencial{Si $\alpha, \beta, t > 0$, entonces $\alpha t + \frac{\beta}{t} \ge 2\sqrt{\alpha\beta}$, con igualdad en $t = \sqrt{\beta/\alpha}$; es el mínimo solo si ese valor pertenece al dominio. Con $\lambda, \mu, \nu, u > 0$, $\frac{\lambda\,u}{\mu u^2 + \nu} \le \frac{\lambda}{2\sqrt{\mu\nu}}$, con igualdad en $u = \sqrt{\nu/\mu}$, que es el máximo solo si ese valor de $u$ es admisible.}
+\end{LoEsencial}
+
+\begin{Mixto}
+\Intercalado{Desde un punto $\mathrm{P}$ del semieje $y$ negativo se trazan las dos tangentes a la parábola $y = x^2$. Los puntos de contacto son $\mathrm{A}$, a la izquierda, y $\mathrm{B}$, a la derecha. (a) Hallar $\mathrm{P}$ si la región encerrada por la parábola y las tangentes tiene área $18$. (b) Hallar las dos tangentes. (c) Clasificar el ángulo $\theta = \angle\mathrm{APB}$ y calcular su tangente.}
+\Intercalado{Sea $\varphi(x) = \int_x^{2x} e^{-t}\,dt$ para todo $x$ real. (a) Hallar $\varphi^{\prime}(x)$. (b) Hallar el valor máximo de $\varphi$ y el valor de $x$ en que se alcanza.}
+\Intercalado{Sea $f(x) = (x - 1)e^x$. (a) Calcular $\int_0^2 f(x)\,dx$. (b) Hallar el área de la región limitada por la gráfica de $f$, el eje $x$ y las rectas $x = 0$ y $x = 2$.}
+\Intercalado{Sean $\alpha$ y $\beta$ las raíces de $x^2 - 6x + 4 = 0$, con $\alpha > \beta$. (a) Calcular $\alpha^5 + \beta^5$. (b) Para $\Phi(x)=\int_{\beta}^{x}(x-t)(1+t^2)\,dt$, hallar $\Phi^{\prime}(\alpha)$ sin calcular por separado $\alpha^3$ y $\beta^3$.}
+\end{Mixto}

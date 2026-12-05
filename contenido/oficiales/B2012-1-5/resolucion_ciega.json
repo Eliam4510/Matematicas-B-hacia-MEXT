@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "5"
+ ],
+ "notas": "p=(n-7)(n-11); primo con p>0 exige un factor igual a 1 (n=6 o n=12), p=5."
+}

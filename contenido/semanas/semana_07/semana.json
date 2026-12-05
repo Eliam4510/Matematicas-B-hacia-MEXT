@@ -1,0 +1,15 @@
+{
+  "semana": 7,
+  "titulo": "Volúmenes, vectores, complejos y conteo",
+  "lema": "Elegir una sección, un vector o un conteo reduce la cuenta.",
+  "presentacion": "La semana abre con volúmenes por secciones y con el estudio de una curva paramétrica. Después, la colinealidad, las razones de áreas y el módulo de un complejo muestran cómo aprovechar la representación de los puntos antes de operar. El bloque final reúne permutaciones, caminos, recurrencias de conteo y regiones formadas por cuerdas. El día 7 exige elegir entre estas herramientas y recuperar métodos de semanas anteriores.",
+  "dias": {
+    "1": "Volúmenes por secciones",
+    "2": "Curvas paramétricas",
+    "3": "Paralelismo y operaciones con complejos",
+    "4": "Razones de áreas y módulo",
+    "5": "Caminos, permutaciones y recurrencia de Pascal",
+    "6": "Permutaciones y regiones por cuerdas"
+  },
+  "estado": "terminado"
+}

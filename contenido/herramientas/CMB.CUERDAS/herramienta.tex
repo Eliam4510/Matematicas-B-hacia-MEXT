@@ -1,0 +1,28 @@
+\begin{Herramienta}
+\FiguraLateral[Los puntos marcados dividen la cuerda azul en tres tramos.]{herramienta}
+\begin{Resultado}
+En un disco con algunas cuerdas ya trazadas, una cuerda nueva y distinta añade $k+1$ regiones si contiene $k$ puntos de corte distintos en su interior. Dos cuerdas con cuatro extremos distintos se cortan en el interior si y solo si sus extremos se alternan en la circunferencia.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Los $k$ cortes interiores dejan $k+1$ tramos de cuerda.}{se incluyen los dos extremos de la cuerda al delimitar los tramos}
+\F{Cada tramo resultante, incluidos los que tocan el borde del disco, atraviesa el interior de una región y la divide en dos.}{las regiones previas son convexas: intersecciones del disco con semiplanos}
+\F{Los tramos atraviesan regiones distintas.}{una recta corta una región convexa en un intervalo}
+\F{La recta de una cuerda deja los dos arcos abiertos en semiplanos opuestos.}{la recta corta la circunferencia en los extremos de la cuerda}
+\F{Unir extremos en arcos opuestos causa un cruce. Si los dos extremos están en el mismo arco, la cuerda que los une queda en un mismo semiplano abierto y no hay cruce interior.\FinDemostracion}{el segmento sigue dentro del disco y pasa de un semiplano al otro}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Si se añaden cuerdas distintas con extremos en la circunferencia y se piden las regiones que aparecen, contar primero los cortes interiores de la cuerda nueva.
+\item Si se conoce el orden circular de los extremos, decidir si hay un cruce sin calcular coordenadas.
+\item Si se prohíben los cruces triples, un punto interior puede contarse a partir del par de cuerdas que lo forma.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Cuando varias cuerdas concurren, para el incremento se toma un solo corte por cada punto distinto de la cuerda nueva. Los extremos comunes sobre la circunferencia quedan fuera de ese recuento.
+
+Para dividir una de las regiones convexas, el tramo de corte debe atravesar su interior y llegar a la frontera por ambos extremos. Un segmento con sus dos extremos estrictamente en el interior de un disco sin cuerdas no lo divide.
+\end{CuandoNoSirve}
+\end{Herramienta}

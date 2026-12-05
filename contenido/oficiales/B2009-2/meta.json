@@ -1,0 +1,25 @@
+{
+  "id": "B2009-2",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "GEO.TANG",
+    "GEO.CIRREC",
+    "CAL.TANGEN",
+    "CUA.DESIG"
+  ],
+  "problemas_citados": [
+    "B2018-2",
+    "B2008-1-4",
+    "B2014-2"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_combinada": 3
+}

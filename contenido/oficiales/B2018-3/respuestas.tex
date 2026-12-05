@@ -1,0 +1,97 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2018 · Sección 3 (B2018-3)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{El teorema fundamental da $f'$ como el integrando en $x$. Para $g$ hace falta la regla de la cadena: la derivada de $9/x$ es $-9/x^2$.}
+\Pista{El punto donde $x$ y $9/x$ coinciden no es $1$, sino $3$: allí $g(3) = f(3)$. Para $f(3)$, la sustitución $t = 3\tan\theta$ cancela el factor de $9 + t^2$.}
+\Pista{La derivada de $f + g$ es nula por (1), de modo que $C$ se evalúa en $x = 3$. Para el límite, acotar $0 \le f(u) \le \frac{u}{9}$ y usar $g(x) = f(9/x)$.}
+\Respuesta{\Valor{1}{$\frac{1}{9 + x^2}$}\Valor{2}{$-\frac{1}{9 + x^2}$}\Valor{3}{$\frac{\pi}{12}$}\Valor{4}{$\frac{\pi}{6}$}\Valor{5}{$\frac{\pi}{6}$}}
+% verif dato: f(x) = atan(x/3)/3; g(x) = atan(3/x)/3
+\begin{Cuenta}
+\F{\M{f'(x) = \dfrac{1}{9 + x^2}}}{el integrando en $x$ (\VerHerramienta{CAL.TFC})}
+\F{\Ini{g'(x)}{= f'\!\left(\dfrac{9}{x}\right)\cdot\left(-\dfrac{9}{x^2}\right)}}{regla de la cadena: $\left(\frac{9}{x}\right)' = -\frac{9}{x^2}$}
+\F{\Sig{= \dfrac{1}{9 + \frac{81}{x^2}}\cdot\left(-\dfrac{9}{x^2}\right)}}{se sustituye $f'$ en $\frac{9}{x}$}
+\F{\Sig{= \dfrac{x^2}{9\,(x^2 + 9)}\cdot\left(-\dfrac{9}{x^2}\right) = -\dfrac{1}{x^2 + 9}}}{se multiplica numerador y denominador por $x^2$}
+\F{Sustitución $t = 3\tan\theta$, $\theta \in \left[0, \dfrac{\pi}{4}\right]$: $dt = \dfrac{3\,d\theta}{\cos^2\theta}$ y $9 + t^2 = \dfrac{9}{\cos^2\theta}$}{$t = 3$ corresponde a $\theta = \frac{\pi}{4}$}
+\F{\Ini{f(3)}{= \int_0^{\pi/4} \dfrac{\cos^2\theta}{9}\cdot\dfrac{3\,d\theta}{\cos^2\theta} = \dfrac{1}{3}\int_0^{\pi/4} d\theta}}{se cancela $\cos^2\theta$}
+\F{\Sig{= \dfrac{1}{3}\cdot\dfrac{\pi}{4} = \dfrac{\pi}{12}}}{$\left[\theta\right]_0^{\pi/4}$}
+\F{$(f + g)'(x) = \dfrac{1}{9 + x^2} - \dfrac{1}{9 + x^2} = 0$ en $(0, \infty)$, un intervalo: $f + g$ es constante}{resultado de (1); teorema del valor medio}
+\F{En $x = 3$: $\dfrac{9}{3} = 3$, luego $g(3) = f(3)$ y\newline
+   \M{C = f(3) + g(3) = 2\,f(3) = 2 \cdot \dfrac{\pi}{12} = \dfrac{\pi}{6}}}{$x = 3$ es el punto fijo de $x \mapsto \frac{9}{x}$}
+\F{$0 < \dfrac{1}{9 + t^2} \le \dfrac{1}{9}$, de modo que\newline
+   \M{0 \le g(x) = f\!\left(\dfrac{9}{x}\right) \le \dfrac{1}{9}\cdot\dfrac{9}{x} = \dfrac{1}{x} \xrightarrow[x \to \infty]{} 0}}{monotonía de la integral; sándwich}
+\F{\M{\lim_{x \to \infty} f(x) = C - \lim_{x \to \infty} g(x) = \dfrac{\pi}{6} - 0 = \dfrac{\pi}{6}}}{$f = C - g$}
+\end{Cuenta}
+\SiSeObtuvo{$g'(x) = \frac{x^2}{9\,(x^2 + 9)}$ en (1)}{se evaluó $f'$ en $9/x$ y se omitió el factor $-\frac{9}{x^2}$ de la regla de la cadena; con él, $f' + g' = 0$.}
+\SiSeObtuvo{$C = \frac{\pi}{12}$ en (3)}{se tomó $C = f(3)$, cuando $C$ es la suma $f(3) + g(3)$, que duplica ese valor.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Las derivadas de (1) del problema valen también para $x < 0$: el integrando $\frac{1}{1 + t^2}$ es continuo en todo $\mathbb{R}$. La derivada de $f + g$ es nula en un intervalo.}
+\Pista{En $(-\infty, 0)$ el punto fijo de $x \mapsto \frac{1}{x}$ es $x = -1$. Para $f(-1) = \int_0^{-1}$ conviene el cambio $t = -s$, porque el integrando es par.}
+\Pista{Para el límite, usar $f = C_{-} - g$ y la cota $\lvert f(u) \rvert \le \lvert u \rvert$. Para (3), comparar las dos constantes.}
+\Respuesta{(1) $C_{-} = -\frac{\pi}{2}$. (2) $-\frac{\pi}{2}$. (3) No es constante en $\{x \neq 0\}$: vale $\frac{\pi}{2}$ en $x > 0$ y $-\frac{\pi}{2}$ en $x < 0$.}
+% verif dato: f(x) = atan(x); g(x) = atan(1/x)
+\begin{Cuenta}
+\F{Con $f'(x) = \dfrac{1}{1 + x^2}$ y la cadena, para todo $x < 0$:\newline
+   \M{g'(x) = \dfrac{1}{1 + \frac{1}{x^2}}\cdot\left(-\dfrac{1}{x^2}\right) = -\dfrac{1}{1 + x^2}}}{los cálculos del inciso (1) solo usan $x \neq 0$}
+\F{$(f + g)'(x) = 0$ en $(-\infty, 0)$, un intervalo: $f + g$ es constante en él}{teorema del valor medio}
+\F{En $x = -1$: $\dfrac{1}{-1} = -1$, luego $g(-1) = f(-1)$}{punto fijo de $x \mapsto \frac{1}{x}$ en $x < 0$}
+\F{Con $t = -s$, $dt = -ds$:\newline
+   \Ini{f(-1)}{= \int_0^{-1} \dfrac{dt}{1 + t^2} = -\int_0^{1} \dfrac{ds}{1 + s^2}}}{$1 + (-s)^2 = 1 + s^2$}
+\F{\Sig{= -\dfrac{\pi}{4}}}{valor de $\int_0^1$ en (2) del problema}
+\F{\M{C_{-} = f(-1) + g(-1) = 2\,f(-1) = -\dfrac{\pi}{2}}}{(1)}
+\F{$\lvert f(u) \rvert \le \lvert u \rvert$ porque $\dfrac{1}{1 + t^2} \le 1$; luego $\lvert g(x) \rvert \le \dfrac{1}{\lvert x \rvert} \xrightarrow[x \to -\infty]{} 0$}{sándwich}
+\F{\M{\lim_{x \to -\infty} f(x) = C_{-} - 0 = -\dfrac{\pi}{2}}}{$f = C_{-} - g$ (2)}
+\F{En $x > 0$ la constante es $\dfrac{\pi}{2}$ y en $x < 0$ es $-\dfrac{\pi}{2}$: son distintas}{(3): no hay una sola constante en $\{x \neq 0\}$}
+\end{Cuenta}
+\SiSeObtuvo{$C_{-} = \frac{\pi}{2}$}{se supuso que la constante de $x > 0$ sirve en $x < 0$; con $f$ impar, $f(-1) = -\frac{\pi}{4}$ y la suma cambia de signo.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Derivar $G(x) = F(1/x)$ con la regla de la cadena y usar $\ln(1/x) = -\ln x$.}
+\Pista{Sumar $F'(x)$ y $G'(x)$ y simplificar: queda la derivada de una función conocida de $\ln x$.}
+\Pista{Esa función se determina salvo una constante, que se obtiene en $x = 1$, donde $F(1) = 0$ y $G(1) = F(1)$. Después, evaluar en $x = e^2$.}
+\Respuesta{\Valor{1}{$\frac{\ln x}{x\,(x + 1)}$}\Valor{2}{$\frac{1}{2}(\ln x)^2$}\Valor{3}{$2$}}
+\begin{Cuenta}
+\F{$F'(u) = \dfrac{\ln u}{1 + u}$ para $u > 0$}{teorema fundamental}
+\F{\Ini{G'(x)}{= F'\!\left(\dfrac{1}{x}\right)\cdot\left(-\dfrac{1}{x^2}\right) = \dfrac{\ln\frac{1}{x}}{1 + \frac{1}{x}}\cdot\left(-\dfrac{1}{x^2}\right)}}{cadena}
+\F{\Sig{= \dfrac{-x\ln x}{x + 1}\cdot\left(-\dfrac{1}{x^2}\right) = \dfrac{\ln x}{x\,(x + 1)}}}{$\ln\frac{1}{x} = -\ln x$ y $\frac{1}{1 + 1/x} = \frac{x}{x + 1}$}
+\F{\Ini{F'(x) + G'(x)}{= \dfrac{\ln x}{1 + x} + \dfrac{\ln x}{x\,(x + 1)}}}{(1)}
+\F{\Sig{= \dfrac{(x + 1)\ln x}{x\,(x + 1)} = \dfrac{\ln x}{x}}}{denominador común $x\,(x + 1)$}
+\F{$\dfrac{\ln x}{x} = \dfrac{d}{dx}\left[\dfrac{1}{2}(\ln x)^2\right]$, luego $F(x) + G(x) - \dfrac{1}{2}(\ln x)^2$ tiene derivada nula en $(0, \infty)$ y es constante, igual a $K$}{regla de la cadena en $(\ln x)^2$; teorema del valor medio}
+\F{En $x = 1$: $F(1) = \int_1^1 = 0$ y $G(1) = F(1) = 0$, de modo que $K = 0 + 0 - \dfrac{1}{2}(\ln 1)^2 = 0$}{$x = 1$ es el punto fijo de $x \mapsto \frac{1}{x}$}
+\F{\M{F(x) + G(x) = \dfrac{1}{2}(\ln x)^2}}{valor de $K$}
+\F{Con $x = e^2$ es $G(e^2) = F(e^{-2})$, y\newline
+   \M{F(e^2) + F(e^{-2}) = \dfrac{1}{2}\bigl(\ln e^2\bigr)^2 = \dfrac{1}{2}\cdot 2^2 = 2}}{$\ln e^2 = 2$}
+\end{Cuenta}
+\SiSeObtuvo{$G'(x) = -\frac{x\ln x}{x + 1}$ en (1)}{se evaluó $F'$ en $1/x$ y se omitió el factor $-\frac{1}{x^2}$ de la regla de la cadena.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Por el teorema fundamental, $f'(x) = \frac{1}{1 + x^2}$, que es también la derivada de $\arctan x$, y las dos funciones valen $0$ en $x = 0$ (\VerHerramienta{CAL.TFC}). Con eso se conoce $\tan f(x)$ para cada $x$.}
+\Pista{Si $\alpha = f(a)$ y $\beta = f(b)$, entonces $\tan\alpha = a$ y $\tan\beta = b$, y la tangente de $\alpha + \beta$ sale de la fórmula de la suma (\VerHerramienta{TRI.TANSUM}).}
+\Pista{Una tangente no determina el ángulo. Ubicar $\alpha + \beta$ con la monotonía de $f$, con $f(1) = \frac{\pi}{4}$ y con la cota $f(x) < \frac{\pi}{2}$, antes de decidir qué ángulo tiene esa tangente.}
+\Respuesta{(1) $f\!\left(\frac{1}{2}\right) + f\!\left(\frac{1}{3}\right) = \frac{\pi}{4}$. (2) $f(2) + f(3) = \frac{3\pi}{4}$.}
+% verif dato: f(x) = atan(x)
+\begin{Cuenta}
+\F{(1) $f'(x) = \frac{1}{1 + x^2} > 0$ y $f(0) = 0$: $f$ es estrictamente creciente en $[0, \infty)$}{teorema fundamental del cálculo}
+\F{$(\arctan x)' = \frac{1}{1 + x^2} = f'(x)$ y $\arctan 0 = 0 = f(0)$: $f(x) - \arctan x$ tiene derivada nula y vale $0$ en $0$, luego $f(x) = \arctan x$}{derivada nula en un intervalo: función constante}
+\F{De aquí $\tan f(x) = x$, con $0 \le f(x) < \frac{\pi}{2}$ y $f(1) = \arctan 1 = \frac{\pi}{4}$}{$\arctan$ toma valores en $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$}
+\F{Sean $\alpha = f\!\left(\frac{1}{2}\right)$ y $\beta = f\!\left(\frac{1}{3}\right)$: $\tan\alpha = \frac{1}{2}$, $\tan\beta = \frac{1}{3}$ y, como $\frac{1}{2} < 1$ y $\frac{1}{3} < 1$, $0 < \alpha, \beta < \frac{\pi}{4}$}{$f$ creciente y $f(1) = \frac{\pi}{4}$}
+\F{\Ini{\tan(\alpha + \beta)}{= \dfrac{\tan\alpha + \tan\beta}{1 - \tan\alpha\,\tan\beta}}}{tangente de la suma (\VerHerramienta{TRI.TANSUM}); $\tan\alpha\tan\beta = \frac{1}{6} \neq 1$}
+\F{\Sig{= \dfrac{\frac{1}{2} + \frac{1}{3}}{1 - \frac{1}{2}\cdot\frac{1}{3}} = \dfrac{5/6}{5/6} = 1}}{$\frac{1}{2} + \frac{1}{3} = \frac{5}{6}$ y $1 - \frac{1}{6} = \frac{5}{6}$}
+\F{Como $0 < \alpha + \beta < \frac{\pi}{2}$ y en ese intervalo solo $\frac{\pi}{4}$ tiene tangente $1$:\newline
+   \M{f\!\left(\dfrac{1}{2}\right) + f\!\left(\dfrac{1}{3}\right) = \dfrac{\pi}{4}}}{$\tan$ es inyectiva en $\left(0, \frac{\pi}{2}\right)$}
+\end{Cuenta}
+% verif: limpiar
+\begin{Cuenta}
+\F{(2) Sean $\gamma = f(2)$ y $\delta = f(3)$: $\tan\gamma = 2$ y $\tan\delta = 3$; como $2 > 1$ y $3 > 1$, $\frac{\pi}{4} < \gamma, \delta < \frac{\pi}{2}$}{$f$ creciente, $f(1) = \frac{\pi}{4}$ y $f(x) < \frac{\pi}{2}$}
+\F{\Ini{\tan(\gamma + \delta)}{= \dfrac{2 + 3}{1 - 2\cdot 3} = \dfrac{5}{-5} = -1}}{tangente de la suma; $\tan\gamma\tan\delta = 6 \neq 1$}
+\F{Como $\frac{\pi}{2} < \gamma + \delta < \pi$ y en ese intervalo solo $\frac{3\pi}{4}$ tiene tangente $-1$:\newline
+   \M{f(2) + f(3) = \dfrac{3\pi}{4}}}{$\tan$ es inyectiva en $\left(\frac{\pi}{2}, \pi\right)$}
+\F{Comprobación con el inciso (3) del problema, $f(x) + f\!\left(\frac{1}{x}\right) = \frac{\pi}{2}$: $f(2) = \frac{\pi}{2} - f\!\left(\frac{1}{2}\right)$ y $f(3) = \frac{\pi}{2} - f\!\left(\frac{1}{3}\right)$, de modo que\newline
+   \M{f(2) + f(3) = \pi - \dfrac{\pi}{4} = \dfrac{3\pi}{4}}}{valor de (1)}
+\end{Cuenta}
+\SiSeObtuvo{$f(2) + f(3) = -\frac{\pi}{4}$}{es el valor que da la calculadora para $\arctan(-1)$, pero $f(2) + f(3) > 0$ y, en concreto, está entre $\frac{\pi}{2}$ y $\pi$: la tangente $-1$ no basta para fijar el ángulo.}
+\end{SolucionPractica}

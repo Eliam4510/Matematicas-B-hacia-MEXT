@@ -1,0 +1,106 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2006 · Sección 3 (B2006-3)
+%  Por práctica: 1–3 pistas graduadas, Respuesta, solución completa en
+%  Cuenta (estilo libro de soluciones del Chart) y, si conviene, «Si se
+%  obtuvo…». Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{La tangente en el punto de abscisa $t$ pasa por $\mathrm{P}$ si y solo si $t$ es raíz de una ecuación cúbica que ya tiene la raíz doble $t = p$.}
+\Pista{La tangente en $t$ corta de nuevo la curva en una abscisa $x_3$; como $f(x) = x^3 + \frac{3}{4}x$ no tiene término en $x^2$, $2t + x_3 = 0$. El punto $\mathrm{P}$ es ese tercer corte.}
+\Pista{Con $m_1 > m_2 > 0$, $\tan\theta = \dfrac{m_1 - m_2}{1 + m_1 m_2}$. Al dividir numerador y denominador entre $p^2$, el numerador queda constante y el denominador es una constante más una suma de dos términos positivos de producto constante.}
+\Respuesta{\Valor{1}{$\dfrac{3}{4}(p^2 + 1)$}\Valor{2}{$\dfrac{36p^2}{36p^4 + 45p^2 + 25}$}\Valor{3}{$\dfrac{12}{35}$}}
+% verif dato: f(x) = x**3 + 3*x/4
+% verif: y = (3*t**2 + 3/4)*x - 2*t**3; m_1 = 3*p**2 + 3/4; m_2 = 3*(p**2 + 1)/4
+\begin{Cuenta}
+\F{\M{f'(x) = 3x^2 + \dfrac{3}{4}}}{pendiente de la tangente en cada punto}
+\F{\Ini[Tangente en $t$:]{y}{= \left(3t^2 + \dfrac{3}{4}\right)(x - t) + t^3 + \dfrac{3}{4}\,t}}{$y = f'(t)(x - t) + f(t)$}
+\F{\Sig{= \left(3t^2 + \dfrac{3}{4}\right)x - 2t^3}}{$-3t^3 - \frac{3}{4}t + t^3 + \frac{3}{4}t = -2t^3$}
+\F{Corte con la curva: \M{x^3 + \dfrac{3}{4}\,x = \left(3t^2 + \dfrac{3}{4}\right)x - 2t^3}}{igualar la curva y la tangente}
+\F{\M{x^3 - 3t^2 x + 2t^3 = 0}}{sin término en $x^2$}
+\F{Raíces: $t$ (doble) y $x_3$ con $2t + x_3 = 0$}{suma de raíces nula}
+\F{$\mathrm{P}$ es ese tercer punto, $x_3 = p$: $t = -\dfrac{p}{2}$}{$t \neq p$ porque $p > 0$}
+\F{\M{m_2 = f'\!\left(-\dfrac{p}{2}\right) = \dfrac{3p^2}{4} + \dfrac{3}{4} = \dfrac{3}{4}\,(p^2 + 1)}}{inciso (1)}
+\F{\M{m_1 = f'(p) = 3p^2 + \dfrac{3}{4}}}{tangente en $\mathrm{P}$}
+\F{$m_1 - m_2 = \dfrac{9}{4}\,p^2$}{resta de las pendientes}
+\F{$m_1 m_2 = \dfrac{9}{4}\left(p^2 + \dfrac{1}{4}\right)(p^2 + 1)$}{producto positivo}
+\F{$1 + m_1 m_2 = \dfrac{36p^4 + 45p^2 + 25}{16}$}{desarrollar el producto y sumar $1$}
+\F{\Ini[(2)]{\tan\theta}{= \dfrac{m_1 - m_2}{1 + m_1 m_2}}}{$m_1 > m_2 > 0$: sin valor absoluto}
+\F{\Sig{= \dfrac{36p^2}{36p^4 + 45p^2 + 25}}}{$\frac{9}{4}p^2 \cdot \frac{16}{36p^4 + 45p^2 + 25}$}
+\F{\Ini[(3)]{\tan\theta}{= \dfrac{36}{36p^2 + 45 + \dfrac{25}{p^2}}}}{dividir entre $p^2$}
+\F{\M{36p^2 + \dfrac{25}{p^2} \ge 2\sqrt{36 \cdot 25} = 60}}{MA--MG, producto constante $900$}
+\F{\M{\tan\theta \le \dfrac{36}{60 + 45} = \dfrac{12}{35}}}{denominador al menos $105$}
+\F{Igualdad si $36p^2 = \dfrac{25}{p^2}$, es decir, $p^2 = \dfrac{5}{6}$}{valor admisible: $p = \sqrt{5/6} > 0$}
+\end{Cuenta}
+\SiSeObtuvo{$m_2 = 3p^2 + \frac{3}{4}$}{es la pendiente de $l_1$: se tomó $t = -p$ por simetría. Como $f'$ es par, $f'(-p) = f'(p)$, pero la tangente en $-p$ es paralela a $l_1$ y no pasa por $\mathrm{P}$; la ecuación en $t$ da $t = -p/2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Igualar la expresión de $\tan\theta$ del inciso (2) a $\frac{3}{5}$: resulta una ecuación en $p^2$.}
+\Pista{Es una ecuación cuadrática en $u = p^2$; después de resolverla, extraer la raíz cuadrada positiva, porque $p > 0$.}
+\Pista{Para $\theta = \frac{\pi}{4}$, $\tan\theta = 1$: comparar con el máximo del inciso (3).}
+\Respuesta{$p = \dfrac{\sqrt{6}}{6}$ o $p = \dfrac{\sqrt{6}}{3}$. No existe ningún $p$ con $\theta = \dfrac{\pi}{4}$.}
+% verif dato: T = 9*p**2/(2*(9*p**4 + 1))
+\begin{Cuenta}
+\F{\M{\tan\theta = \dfrac{9p^2}{2(9p^4 + 1)} = \dfrac{3}{5} \iff 45p^2 = 6\,(9p^4 + 1)}}{inciso (2) del problema; multiplicar en cruz}
+\F{\M{18u^2 - 15u + 2 = 0}, con $u = p^2 > 0$}{dividir entre $3$ y pasar todo a un lado}
+\F{\M{u = \dfrac{15 \pm \sqrt{225 - 144}}{36} = \dfrac{15 \pm 9}{36}}}{fórmula cuadrática: discriminante $81$}
+\F{$u = \dfrac{2}{3}$ o $u = \dfrac{1}{6}$, ambos positivos}{los dos son admisibles}
+\F{\M{p = \sqrt{\dfrac{2}{3}} = \dfrac{\sqrt{6}}{3}}, \quad \M{p = \sqrt{\dfrac{1}{6}} = \dfrac{\sqrt{6}}{6}}}{$p > 0$}
+\F{Comprobación con $p^2 = \dfrac{2}{3}$: \M{\dfrac{9 \cdot \frac{2}{3}}{2\left(9 \cdot \frac{4}{9} + 1\right)} = \dfrac{6}{10} = \dfrac{3}{5}}}{y con $p^2 = \dfrac{1}{6}$: $\dfrac{\frac{3}{2}}{2 \cdot \frac{5}{4}} = \dfrac{3}{5}$}
+\F{\M{\tan\theta = 1 \iff 9p^2 = 2(9p^4 + 1)}}{$\theta = \frac{\pi}{4}$}
+\F{\M{18u^2 - 9u + 2 = 0}, con $u = p^2$}{pasar todo a un lado}
+\F{Discriminante: $81 - 144 = -63 < 0$: no hay solución real}{también por el inciso (3): $\tan\theta \le \dfrac{3}{4} < 1$}
+\end{Cuenta}
+\SiSeObtuvo{$p = \frac{2}{3}$ y $p = \frac{1}{6}$}{son los valores de $p^2$ y no de $p$: falta la raíz cuadrada. Con $p = \frac{2}{3}$, $\tan\theta = \frac{9 \cdot 4/9}{2\,(9 \cdot 16/81 + 1)} = \frac{4}{50/9} = \frac{18}{25} \neq \frac{3}{5}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{La pendiente de la tangente en $\mathrm{T}(t, t^2)$ es $2t$, y la de la recta $\mathrm{OT}$ es $t$.}
+\Pista{Con la fórmula del ángulo entre dos rectas, $\tan\theta$ queda como un cociente de $t$ entre un polinomio de segundo grado.}
+\Pista{Dividir numerador y denominador entre $t$: el denominador es una suma de dos términos positivos de producto constante.}
+\Respuesta{\Valor{1}{2}\Valor{2}{1}\Valor{3}{$\dfrac{\sqrt{2}}{4}$}\Valor{4}{$\dfrac{\sqrt{2}}{2}$}}
+% verif dato: f(x) = x**2
+% verif: m_1 = 2*t; m_2 = t
+\begin{Cuenta}
+\F{\M{m_1 = f'(t) = 2t,\qquad m_2 = \dfrac{t^2 - 0}{t - 0} = t}}{tangente en $\mathrm{T}$ y recta $\mathrm{OT}$}
+\F{$m_1 > m_2 > 0$ y $1 + m_1 m_2 = 1 + 2t^2 > 0$}{$t > 0$: sin valor absoluto}
+\F{\Ini{\tan\theta}{= \dfrac{m_1 - m_2}{1 + m_1 m_2}}}{ángulo entre dos rectas}
+\F{\Sig{= \dfrac{2t - t}{1 + 2t \cdot t} = \dfrac{t}{2t^2 + 1}}}{casillas \cnum{1} $= 2$ y \cnum{2} $= 1$}
+\F{\M{\tan\theta = \dfrac{1}{2t + \dfrac{1}{t}}}}{dividir entre $t > 0$}
+\F{\M{2t + \dfrac{1}{t} \ge 2\sqrt{2t \cdot \dfrac{1}{t}} = 2\sqrt{2}}}{MA--MG, producto constante $2$}
+\F{\M{\tan\theta \le \dfrac{1}{2\sqrt{2}} = \dfrac{\sqrt{2}}{4}}}{casilla \cnum{3}}
+\F{Igualdad si $2t = \dfrac{1}{t}$, es decir, $t^2 = \dfrac{1}{2}$ y $t = \dfrac{\sqrt{2}}{2}$}{casilla \cnum{4}; $t > 0$ es admisible}
+\end{Cuenta}
+\SiSeObtuvo{$\tan\theta = t$}{se tomó solo el numerador de la fórmula, $m_1 - m_2$; falta el denominador $1 + m_1 m_2 = 2t^2 + 1$. La expresión $t$ crece sin cota y no tiene máximo.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{El punto de inflexión de una cúbica es su centro de simetría (\VerHerramienta{CAL.INFLEX}): al trasladar el origen a él desaparece el término en $u^2$, y queda una cúbica impar más una constante.}
+\Pista{La tangente en el punto de contacto de abscisa $v$ vuelve a cortar la curva en $u = -2v$, porque la ecuación de corte no tiene término en $u^2$ y sus tres raíces suman $0$, por las relaciones de Vieta, que recoge la \VerHerramienta{ALG.VIETA3}. Como $\mathrm{P}$ es ese tercer corte, $v$ queda fijado por $p$.}
+\Pista{Para (3), la pendiente de la otra tangente es $f'$ en su abscisa de contacto: imponer que sea nula y despejar $p$.}
+\Respuesta{(1) $\mathrm{I}(1, -2)$ y $f(x) = u^3 - 3u - 2$, con $u = x - 1$. (2) La otra tangente toca en $x = \dfrac{3 - p}{2}$ y solo coincide con $l_1$ si $p = 1$. (3) $\mathrm{P}(3, 0)$ y $\mathrm{P}(-1, -4)$.}
+\begin{Cuenta}
+\F{(1) \M{f'(x) = 3x^2 - 6x,\qquad f''(x) = 6x - 6}}{derivadas sucesivas}
+\F{\M{f''(x) = 0 \iff x = 1}, y $f''$ pasa de negativa a positiva: el punto de inflexión es $\mathrm{I}(1, -2)$}{$f(1) = 1 - 3 = -2$}
+\F{Con $x = u + 1$: \M{f(x) = (u + 1)^3 - 3(u + 1)^2 = u^3 - 3u - 2}}{se sustituye y se simplifica; desaparece el término en $u^2$}
+\F{$f(x) + 2 = u^3 - 3u$ es impar en $u$: $C$ es simétrica respecto de $\mathrm{I}$}{$(-u)^3 - 3(-u) = -(u^3 - 3u)$}
+\F{(2) Con $Y = y + 2$, la curva es $Y = u^3 - 3u$ y la tangente en el punto de abscisa $v$ (en $u$) es\newline
+   \M{Y = (3v^2 - 3)(u - v) + v^3 - 3v = (3v^2 - 3)\,u - 2v^3}}{$Y = g'(v)(u - v) + g(v)$, con $g(u) = u^3 - 3u$}
+\F{Puntos comunes de la tangente y la curva:\newline
+   \M{u^3 - 3u = (3v^2 - 3)\,u - 2v^3}}{se igualan las dos expresiones de $Y$}
+\F{\M{u^3 - 3v^2 u + 2v^3 = 0}}{se pasa todo a un lado}
+\F{\M{u^3 - 3v^2 u + 2v^3 = (u - v)^2 (u + 2v)}}{$u = v$ es raíz doble: tangencia}
+\F{La tangente en $v$ vuelve a cortar la curva en $u = -2v$}{tercera raíz: suma $v + v + (-2v) = 0$}
+\F{Pasa por $\mathrm{P}$, de $u_{\mathrm{P}} = p - 1$, si $v = p - 1$ (es $l_1$) o si $-2v = p - 1$: la otra tangente tiene $v = -\dfrac{p - 1}{2}$}{$\mathrm{P}$ es el tercer corte}
+\F{\M{t = 1 + v = 1 - \dfrac{p - 1}{2} = \dfrac{3 - p}{2}}}{abscisa en $x$: $x = 1 + u$}
+\F{\M{\dfrac{3 - p}{2} = p \iff p = 1}}{la otra tangente coincide con $l_1$ solo en $\mathrm{I}$}
+\F{Si $p \neq 1$ hay exactamente una tangente distinta de $l_1$ por $\mathrm{P}$; si $p = 1$, $l_1$ es la única tangente por $\mathrm{I}$}{la ecuación en $v$ tiene la raíz doble $v = p - 1$ y la simple $-2v = p - 1$}
+\F{(3) La otra tangente toca en $t = \dfrac{3 - p}{2}$, con pendiente\newline
+   \M{f'\!\left(\dfrac{3 - p}{2}\right) = 3\left(\dfrac{3 - p}{2}\right)^2 - 6\cdot\dfrac{3 - p}{2} = \dfrac{3p^2 - 6p - 9}{4}}}{$f'(x) = 3x^2 - 6x$}
+\F{La pendiente es nula si \M{3p^2 - 6p - 9 = 0 \iff p^2 - 2p - 3 = 0}}{se divide entre $3$}
+\F{\M{p^2 - 2p - 3 = (p - 3)(p + 1) = 0}, de donde $p = 3$ o $p = -1$}{factorización: suma $2$, producto $-3$}
+\F{Con $p = 3$ y $p = -1$: $\mathrm{P}(3, 0)$ y $\mathrm{P}(-1, -4)$, y el contacto está en $t = 0$ y en $t = 2$}{$f(3) = 0$, $f(-1) = -4$; $t = \frac{3 - p}{2}$}
+\F{Comprobación: $f(0) = f'(0) = 0$ y la recta $y = 0$ pasa por $(3, 0)$; $f(2) = -4$ y $f'(2) = 0$, y la recta $y = -4$ pasa por $(-1, -4)$}{las tangentes horizontales de $C$ son $y = 0$ e $y = -4$}
+\end{Cuenta}
+\SiSeObtuvo{$t = -\frac{p}{2}$ en (2)}{se aplicó el resultado de $y = kx^3$, cuya simetría está en el origen. En esta cúbica la simetría está en $\mathrm{I}(1, -2)$ y la distancia se mide desde $x = 1$: $t - 1 = -\frac{p - 1}{2}$. Con $p = 3$ saldría $t = -\frac{3}{2}$, y la pendiente $f'\!\left(-\frac{3}{2}\right) = \frac{63}{4}$ no es nula, aunque la tangente horizontal $y = 0$ sí pasa por $(3, 0)$.}
+\end{SolucionPractica}

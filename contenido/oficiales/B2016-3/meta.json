@@ -1,0 +1,16 @@
+{
+  "id": "B2016-3",
+  "tipo": "oficial",
+  "estado": "verificado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "SUC.ITER"
+  ],
+  "problemas_citados": [],
+  "dificultad_propuesta": null,
+  "nivel_combinada": 4,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "notas": ""
+}

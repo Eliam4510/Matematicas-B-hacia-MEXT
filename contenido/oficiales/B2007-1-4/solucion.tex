@@ -1,0 +1,62 @@
+% =====================================================================
+%  Cara B · MEXT 2007 · Sección 1 · Pregunta 4 (B2007-1-4)
+% =====================================================================
+% verif dato: a = 4; b = 5; c = 6
+\FiguraLateral[Triángulo $\mathrm{ABC}$ a escala exacta, con $\mathrm{AB} = 6$, $\mathrm{CA} = 5$ y $\mathrm{BC} = 4$.]{solucion}
+\begin{Estrategia}
+Se conocen las tres longitudes de los lados de $\triangle\mathrm{ABC}$ y se pide el coseno de uno de sus ángulos: es la aplicación directa de la ley de cosenos (\VerHerramienta{GEO.TRIANG}). MEXT evalúa identificar el lado opuesto al ángulo pedido ($a = \mathrm{BC}$) y despejar \idea{el coseno en un único cociente} sin necesidad de ángulos auxiliares.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: A = acos(Rational(3, 4))
+\begin{Cuenta}
+\F{Sean $a = \mathrm{BC} = 4$, $b = \mathrm{CA} = 5$ y $c = \mathrm{AB} = 6$.}{lados opuestos a $A$, $B$ y $C$}
+\F{\Ini[Por la ley de cosenos:]{a^2}{= b^2 + c^2 - 2bc\cos A}}{\VerHerramienta{GEO.TRIANG}}
+\F{\Ini{\cos A}{= \dfrac{b^2 + c^2 - a^2}{2bc}}}{despejando $\cos A$, pues $bc > 0$}
+\F{\Sig{= \dfrac{5^2 + 6^2 - 4^2}{2 \cdot 5 \cdot 6}}}{sustituyendo $a = 4$, $b = 5$, $c = 6$}
+\F{\Sig{= \dfrac{25 + 36 - 16}{60} = \dfrac{45}{60} = \dfrac{3}{4}}}{fracción irreducible}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{3}{4}$}}
+
+\begin{Discusion}
+\Apartado{Clasificación del ángulo, área y circunradio}El signo del numerador $b^2 + c^2 - a^2$ clasifica el ángulo $A$: agudo, recto u obtuso según sea positivo, nulo o negativo (el caso nulo es el teorema de Pitágoras). Aquí vale $45 > 0$, luego $A$ es agudo. El triángulo existe ($4 + 5 > 6$; la desigualdad triangular equivale a $\lvert\cos A\rvert < 1$). Como $A \in (0, \pi)$, $\sin A > 0$, y en un solo paso adicional salen el área $S$ y el circunradio $R$ (\VerHerramienta{GEO.TRIANG}):
+\begin{Cuenta}
+\F{\M{\sin A = \sqrt{1 - \cos^2 A} = \sqrt{1 - \dfrac{9}{16}} = \dfrac{\sqrt{7}}{4}}}{$\sin A > 0$ para $A \in (0, \pi)$}
+\F{\M{S = \dfrac{1}{2}bc\sin A = \dfrac{1}{2} \cdot 5 \cdot 6 \cdot \dfrac{\sqrt{7}}{4} = \dfrac{15\sqrt{7}}{4}}}{área de $\triangle\mathrm{ABC}$}
+\F{\M{R = \dfrac{a}{2\sin A} = \dfrac{4}{2 \cdot \frac{\sqrt{7}}{4}} = \dfrac{8}{\sqrt{7}} = \dfrac{8\sqrt{7}}{7}}}{ley de senos}
+\end{Cuenta}
+
+La ley de cosenos reaparece con otros datos: con dos lados y el ángulo comprendido de $60^\circ$ da el tercer lado en \VerProblema{B2008-2}, donde luego la ley de senos da el circunradio; da la distancia entre centros en \VerProblema{B2014-2} y la condición del ángulo de $60^\circ$ en \VerProblema{B2020-2}, inciso (3); su criterio de signo, con Pitágoras como caso límite, decide el triángulo rectángulo en el inciso (2).
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · ley de cosenos}
+\begin{Cuenta}
+\F{\M{\cos A = \dfrac{5^2 + 6^2 - 4^2}{2 \cdot 5 \cdot 6} = \dfrac{45}{60} = \dfrac{3}{4}}}{fórmula despejada}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método alternativo}{≈ 3 min · altura y teorema de Pitágoras}
+Si se traza la altura $h$ desde $\mathrm{C}$ sobre $\mathrm{AB}$, llamando $p = \mathrm{AH}$ a la proyección de $\mathrm{AC}$ (con $\mathrm{HB} = 6 - p$), al igualar $h^2$ en los dos triángulos rectángulos queda:
+% verif: limpiar
+% verif dato: a = 4; b = 5; c = 6
+% verif: p = Rational(15, 4)
+\begin{Cuenta}
+\F{\M{5^2 - p^2 = 4^2 - (6 - p)^2}\newline
+   \M{25 - p^2 = 16 - 36 + 12p - p^2}}{$h^2 = \mathrm{CA}^2 - \mathrm{AH}^2 = \mathrm{BC}^2 - \mathrm{HB}^2$}
+\F{\M{12p = 45}, de donde $p = \dfrac{15}{4}$ y $\cos A = \dfrac{p}{5} = \dfrac{3}{4}$}{coordenada del pie de altura}
+\end{Cuenta}
+Este segundo método reproduce la demostración de la ley de cosenos, pero requiere más álgebra; en el examen conviene aplicar la fórmula directamente y reservar la altura para comprobar o dibujar a escala.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Aislar un lado adyacente a $A$ en la ley de cosenos, empezando por el lado mayor: con $\mathrm{AB} = 6$, $6^2 = 4^2 + 5^2 - 2 \cdot 4 \cdot 5 \cos A$ da $\cos A = \frac{16 + 25 - 36}{40} = \frac{1}{8}$; con $\mathrm{CA} = 5$, $5^2 = 4^2 + 6^2 - 2 \cdot 4 \cdot 6 \cos A$ da $\cos A = \frac{16 + 36 - 25}{48} = \frac{9}{16}$.}
+\DondeError{El lado que va aislado al cuadrado es siempre el opuesto al ángulo buscado, aquí $\mathrm{BC} = 4$, mientras que $\mathrm{AB} = 6$ y $\mathrm{CA} = 5$ son adyacentes a $A$. Los valores $\frac{1}{8}$ y $\frac{9}{16}$ son en realidad $\cos C$ y $\cos B$.}
+\Comprobacion{Los dos lados del denominador contienen la letra $A$ ($\mathrm{AB}$ y $\mathrm{CA}$) y el lado que se resta, $\mathrm{BC}$, no la contiene. Además, $\mathrm{BC}$ es el lado menor, luego $A$ es el ángulo menor, $A < \frac{\pi}{3}$ y $\cos A > \frac{1}{2}$: esto descarta $\frac{1}{8}$, pero no $\frac{9}{16}$, que solo delatan las letras.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En la ley de cosenos $\cos A = \frac{b^2 + c^2 - a^2}{2bc}$, el término que se resta es el cuadrado del lado opuesto al ángulo $A$.
+\Regla Con los tres lados conocidos, el signo de $b^2 + c^2 - a^2$ clasifica el ángulo $A$ (agudo, recto u obtuso) y $\cos A$ determina de inmediato $\sin A > 0$, el área $\frac{1}{2}bc\sin A$ y el circunradio $R = \frac{a}{2\sin A}$.
+\end{LoQueTeLlevas}

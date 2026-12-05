@@ -1,0 +1,11 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "a^{n}x+\\dfrac{b(1-a^{n})}{1-a}",
+  "\\dfrac{(a-1)x+b}{a}",
+  "\\dfrac{b(1-a)}{a^{2}-a+1}",
+  "\\dfrac{b}{a^{2}-a+1}",
+  "\\dfrac{b}{1-a}"
+ ],
+ "notas": "f^n(x)=a^n x+b(1-a^n)/(1-a) por inducción. La diferencia es a^{n-1}((a-1)x+b). El cociente al dividir esa diferencia entre a^n es independiente de n. Se usa la intersección de y=((a-1)x+b)/a con y=ax+b y el límite para |a|<1."
+}

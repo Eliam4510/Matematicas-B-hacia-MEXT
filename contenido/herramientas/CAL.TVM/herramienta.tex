@@ -1,0 +1,38 @@
+% =====================================================================
+%  Herramienta · Teorema del valor medio (CAL.TVM)
+%  Va ANTES del primer oficial de su sub-tema: B2025-1-2.
+%  Anatomía obligatoria: Resultado · Demostración · Cuándo sirve · Cuándo no sirve.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral{herramienta}
+\begin{Resultado}
+Sea $f$ una función \textbf{continua} en el intervalo cerrado $[a, b]$ y \textbf{derivable} en el abierto $(a, b)$, con $a < b$. Entonces existe al menos un punto $c \in (a, b)$ tal que
+\[ f'(c) = \frac{f(b) - f(a)}{b - a}. \]
+Geométricamente, \idea{existe al menos una tangente paralela a la cuerda} que une $(a, f(a))$ y $(b, f(b))$. El teorema asegura existencia en $(a, b)$, pero no unicidad ni que $c$ sea el punto medio.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Sea $m = \dfrac{f(b) - f(a)}{b - a}$ la pendiente de la secante; definimos\newline
+   \M{h(x) = f(x) - f(a) - m(x - a)}}{diferencia vertical entre la curva y la secante}
+\F{La función $h$ es continua en $[a, b]$ y derivable en $(a, b)$}{combinación lineal de $f$ y una recta}
+\F{$h(a) = f(a) - f(a) - 0 = 0$\newline
+   $h(b) = f(b) - f(a) - m(b - a) = 0$}{$h$ se anula en ambos extremos}
+\F{Por ser continua en $[a, b]$, $h$ alcanza un máximo y un mínimo. Si ambos están en los extremos, $h \equiv 0$; si no, uno está en un punto interior $c$}{teorema de Weierstrass; $h(a) = h(b)$}
+\F{En ambos casos existe un $c \in (a, b)$ donde se anula $h'$ (teorema de Rolle)}{$h \equiv 0$, o extremo interior: lema de Fermat}
+\F{Como $h'(x) = f'(x) - m$, resulta $f'(c) - m = 0$, es decir,\newline
+   \M{f'(c) = \dfrac{f(b) - f(a)}{b - a}}\FinDemostracion}{derivación término a término}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Cuando el enunciado cita el teorema del valor medio (\ingles{mean value theorem}) o pide hallar $c \in (a, b)$ con tangente paralela a la cuerda: comprobar continuidad en $[a, b]$ y derivabilidad en $(a, b)$, resolver $f'(c) = m$ y descartar las soluciones que queden fuera de $(a, b)$ o incumplan condiciones adicionales (como $c > 0$). En un polinomio, $m$ se calcula término a término: las constantes no aportan, $x$ aporta $1$, $x^2$ aporta $a + b$ y $x^3$ aporta $a^2 + ab + b^2$. En un intervalo simétrico $[-k, k]$ solo cuentan los términos de grado impar ($x$ aporta $1$ y $x^3$ aporta $k^2$).
+\item Para justificar el crecimiento y el decrecimiento a partir del signo de la derivada: si $f$ es continua en $[a, b]$, derivable en $(a, b)$ y $f^{\prime}(x) > 0$ en $(a, b)$, entonces para cualesquiera $x_1 < x_2$ en $[a, b]$ existe $c \in (x_1, x_2)$ con $f(x_2) - f(x_1) = f^{\prime}(c)(x_2 - x_1) > 0$, luego $f$ es estrictamente creciente en $[a, b]$ (\VerHerramienta{CAL.CUBICA}; \VerProblema{B2023-2}).
+\item Para probar que una función es constante: si $f^{\prime}(x) = 0$ en todo un intervalo, entonces $f(x_2) - f(x_1) = f^{\prime}(c)(x_2 - x_1) = 0$ para cualesquiera $x_1 < x_2$ de ese intervalo, y el valor de la constante se obtiene evaluando $f$ en un punto cómodo (\VerProblema{B2018-3}, con dos funciones de derivadas opuestas).
+\item Para comparar funciones: si $x < 0$, $e^x - 1 = e^c x$ con $c \in (x, 0)$ y $e^c < 1$, de modo que $e^c x > x$ y $e^x > 1 + x$. En general, si $F$ y $G$ son continuas en $[t, b]$ y derivables en $(t, b)$, con $F^{\prime} > G^{\prime}$ en $(t, b)$ y $F(b) = G(b)$, entonces $F - G$ es estrictamente creciente y $F(t) < G(t)$: a la izquierda del punto de coincidencia, el orden de las funciones es el inverso del de sus derivadas (\VerHerramienta{CAL.COMPF}; \VerProblema{B2019-3}). Con las hipótesis del Resultado, una cota $\lvert f' \rvert \le M$ en $(a, b)$ acota los incrementos: $\lvert f(b) - f(a) \rvert \le M\lvert b - a \rvert$.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si $f$ deja de ser continua en $[a, b]$ o pierde derivabilidad en algún punto de $(a, b)$ (por ejemplo, $f(x) = \lvert x \rvert$ en $[-1, 1]$, cuya secante tiene pendiente $0$ mientras $f'(x) = \pm 1$ nunca se anula), el teorema no se aplica y su conclusión puede fallar. Además, incluso cumpliéndose las hipótesis, el teorema solo garantiza existencia: salvo en parábolas de eje vertical, donde $c = (a + b)/2$ exactamente (\VerProblema{B2019-1-3}; \VerHerramienta{CAL.TANGEN}), el valor de $c$ no coincide en general con $(a + b)/2$ y se calcula resolviendo $f'(c) = m$.
+\end{CuandoNoSirve}
+\end{Herramienta}

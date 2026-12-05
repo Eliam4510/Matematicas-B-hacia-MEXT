@@ -1,0 +1,61 @@
+\begin{SolucionPractica}{gemela}
+\Pista{Escribir cada término que aparece en el producto en función de $a_1=x$ y de $d$.}
+\Pista{Los dos productos tienen el mismo término en $d^2$. Usar $a_{11}=40$ para eliminar $x$.}
+\Pista{Tomar la diferencia mayor y usar la media de los extremos en la suma.}
+\Respuesta{\Valor{A}{9}\Valor{B}{$-5$}\Valor{C}{$-50$}\Valor{D}{9}\Valor{E}{59}\Valor{F}{21}}
+\begin{Cuenta}
+\F{(1) \M{(x+4d)(x+6d)-(x+3d)(x+8d)=-xd}}{los términos en $x^2$ y $d^2$ se cancelan}
+\F{\M{x+10d=40\iff x=40-10d}}{dato $a_{11}$}
+\F{\M{-(40-10d)d=450\iff d^2-4d-45=0}}{se sustituye $x$ y se divide entre $10$}
+\F{\M{d^2-4d-45=(d-9)(d+5)}}{factorización}
+\F{$d=9$ o $d=-5$}{$9$ es la diferencia mayor}
+\F{(2) \M{a_1=40-10\cdot9=-50}}{se fija $d=9$}
+\F{\M{a_n=-50+(n-1)9=9n-59}}{fórmula del término general}
+\F{\M{S_n=\dfrac{n(9n-109)}2}}{media de los extremos por número de términos}
+\F{\M{S_n=840\iff 9n^2-109n-1680=0}}{se iguala la suma}
+\F{\M{9n^2-109n-1680=(n-21)(9n+80)}}{factorización}
+\F{$n=21$ o $n=-80/9$}{solo el primer índice es admisible}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Expresar la suma como una cuadrática en $n$. Si la diferencia es negativa, la suma puede tomar el mismo valor a ambos lados de su máximo.}
+\Pista{Después de dividir entre $3$, se buscan dos enteros de suma $46$ y producto $493$.}
+\Respuesta{$n=17$ o $n=29$.}
+\begin{Cuenta}
+\F{\M{a_n=135-6(n-1)=141-6n}}{término general}
+\F{\M{S_n=\dfrac{n(276-6n)}2=3n(46-n)}}{suma con los extremos}
+\F{\M{3n(46-n)=1479\iff n^2-46n+493=0}}{se impone el valor pedido}
+\F{\M{n^2-46n+493=(n-17)(n-29)}}{factorización}
+\F{$n=17$ y $n=29$}{ambas raíces son enteras positivas}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{El número de asientos por fila forma una progresión aritmética. El número de filas es el índice de la suma.}
+\Pista{Escribir el último término en función del número de filas antes de usar la fórmula de la suma.}
+\Respuesta{\Valor{1}{31}\Valor{2}{131}}
+\begin{Cuenta}
+\F{\M{a_n=41+3(n-1)=3n+38}}{la fila $n$ está a $n-1$ incrementos de la primera}
+\F{\M{S_n=\dfrac{n(3n+79)}2}}{media de los extremos por número de filas}
+\F{\M{S_n=2666\iff 3n^2+79n-5332=0}}{se impone la capacidad total}
+\F{\M{3n^2+79n-5332=(n-31)(3n+172)}}{factorización}
+\F{$n=31$}{la otra raíz, $-172/3$, queda fuera del dominio}
+\F{\M{a_{31}=3\cdot31+38=131}}{asientos de la última fila}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Los logaritmos en base dos pasan de los términos de $(b_n)$ a los de $(a_n)$.}
+\Pista{Expresar $a_2$ y $a_5$ desde el término $a_4$, conservando el signo del desplazamiento de cada índice.}
+\Respuesta{$a_n=5n-9$; la razón de $(b_n)$ es $32$.}
+\begin{Cuenta}
+\F{$a_2+a_5=17$ y $a_4=11$}{logaritmo de un producto y $\log_2(2^x)=x$}
+\F{\M{a_2=a_4-2d,\qquad a_5=a_4+d}}{se usa $a_4$ como término de referencia}
+\F{\M{17=(11-2d)+(11+d)=22-d}}{se sustituye el dato del producto en escala logarítmica}
+\F{$d=5$, de modo que $a_n=11+5(n-4)=5n-9$}{se despeja la diferencia y se restituye el índice general}
+\F{\M{\dfrac{b_{n+1}}{b_n}=2^{a_{n+1}-a_n}=2^5=32}}{el cociente depende solo de la diferencia constante}
+\F{\M{a_2=5\cdot2-9=1,\quad a_5=5\cdot5-9=16}}{comprobación: $1+16=17$}
+\F{\M{a_4=5\cdot4-9=11}}{coincide con el dato logarítmico}
+\end{Cuenta}
+\end{SolucionPractica}

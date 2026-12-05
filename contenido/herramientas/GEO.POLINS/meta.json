@@ -1,0 +1,10 @@
+{
+  "codigo": "GEO.POLINS",
+  "tipo": "herramienta",
+  "nombre": "Áreas de polígonos inscritos",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

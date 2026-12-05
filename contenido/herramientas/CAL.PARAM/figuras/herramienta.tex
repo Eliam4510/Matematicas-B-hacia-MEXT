@@ -1,0 +1,42 @@
+% Figura genérica de la Herramienta «Curvas paramétricas: área y volumen»: sin números.
+% C: x = θ + (1/2) sin θ, y = (11/5) sin θ, α = 0.4, β = 2.8 (x' = 1 + (1/2) cos θ > 0: x crece).
+% a = x(α) = 0.5947, b = x(β) = 2.9675; franja de x = 1.2917 (θ = 0.9) a 1.4117, ancho 0.12,
+% con la altura de la curva en su centro (x = 1.3517, y = 1.7845).
+% Ventana x en [-0.3, 3.7], y en [-0.3, 2.9]. Escala: 8 mm por unidad en x, 6 mm en y
+% (cabe en las 4 columnas exteriores, 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=8mm, y=6mm,
+  xmin=-0.3, xmax=3.7, ymin=-0.3, ymax=2.9,
+  axis lines=middle, clip=false, trig format plots=rad,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% región bajo la curva, de x = a a x = b
+\addplot[parametric, variable=\t, domain=0.4:2.8, samples=80, fill=rosa, draw=none]
+  ({\t+0.5*sin(\t)}, {2.2*sin(\t)}) -- (axis cs:2.9675,0) -- (axis cs:0.5947,0) -- cycle;
+% guías punteadas en a y en b
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:0.5947,0.8567) -- (axis cs:0.5947,0)
+  (axis cs:2.9675,0.737) -- (axis cs:2.9675,0);
+% curva C
+\addplot[parametric, variable=\t, domain=0.4:2.8, samples=100, smooth, line width=.7pt, color=tinta]
+  ({\t+0.5*sin(\t)}, {2.2*sin(\t)});
+% franja de altura y y ancho dx (azul)
+\draw[line width=.5pt, color=azul, fill=azul] (axis cs:1.2917,0) rectangle (axis cs:1.4117,1.7845);
+% extremos de la curva (dato: huecos)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:0.5947,0.8567) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:2.9675,0.737) circle[radius=.6mm];
+% rótulos del eje
+\node[anchor=north, inner sep=1.4pt, yshift=-1.1mm] at (axis cs:0.5947,0) {$a$};
+\node[anchor=north, inner sep=1.4pt, yshift=-1.1mm] at (axis cs:2.9675,0) {$b$};
+\node[anchor=north, inner sep=1.4pt, yshift=-1.1mm] at (axis cs:1.3517,0) {$dx$};
+% altura de la franja y rótulo de la curva
+\node[anchor=east, inner sep=1.2pt] at (axis cs:1.27,0.85) {$y$};
+\node[anchor=south west, inner sep=1.2pt] at (axis cs:2.75,1.75) {C};
+\end{axis}
+\end{tikzpicture}%

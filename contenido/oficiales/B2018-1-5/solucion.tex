@@ -1,0 +1,81 @@
+% =====================================================================
+%  Cara B · MEXT 2018 · Sección 1 · Pregunta 5 (B2018-1-5)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Modelo: contenido/oficiales/B2019-1-3/.
+% =====================================================================
+% verif dato: z = cos(pi/3) + I*sin(pi/3)
+\FiguraLateral[Los vectores $1, z, z^2, \dots, z^5$, uno a continuación de otro, forman un hexágono regular de lado 1 que se cierra en el origen. El vector azul, del extremo del primero al origen, es $z + z^2 + z^3 + z^4 + z^5 = -1$.]{solucion}
+\begin{Estrategia}
+La suma pedida tiene cinco potencias consecutivas de $z = \cos\frac{\pi}{3} + i\sin\frac{\pi}{3}$. MEXT evalúa si se reconoce que \idea{$\frac{\pi}{3} = \frac{2\pi}{6}$ convierte a $z$ en una raíz sexta de la unidad}: por la fórmula de De Moivre, $z^6 = 1$ y $z \neq 1$, de modo que la suma de un periodo completo, $1 + z + \dots + z^5$, es cero y la pedida vale $-1$, sin calcular ninguna potencia (\VerHerramienta{CPX.OPER}). Procedemos así: $z^6$ con De Moivre, suma del periodo completo y resta del término $1$; las cinco potencias, calculadas una a una, sirven de comprobación.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: S = -1
+\begin{Cuenta}
+\F{$\dfrac{\pi}{3} = \dfrac{2\pi}{6}$, de modo que $z = \cos\dfrac{2\pi}{6} + i\sin\dfrac{2\pi}{6}$}{ángulo de la forma $\dfrac{2\pi}{n}$, con $n = 6$}
+\F{\Ini{z^6}{= \cos\left(6\cdot\dfrac{\pi}{3}\right) + i\sin\left(6\cdot\dfrac{\pi}{3}\right)}}{fórmula de De Moivre}
+\F{\Sig{= \cos 2\pi + i\sin 2\pi = 1}}{}
+\F{$z \neq 1$, pues $\sin\dfrac{\pi}{3} = \dfrac{\sqrt{3}}{2} \neq 0$ y el número $1$ es real}{la parte imaginaria de $z$ no es nula}
+\F{\M{(z - 1)(1 + z + z^2 + z^3 + z^4 + z^5) = z^6 - 1 = 0}}{se cancelan los términos intermedios; $z^6 = 1$}
+\F{Como $z - 1 \neq 0$, el segundo factor es nulo: $1 + z + z^2 + z^3 + z^4 + z^5 = 0$}{producto nulo con un factor no nulo}
+\F{\Ini{S}{= z + z^2 + z^3 + z^4 + z^5}}{suma pedida}
+\F{\Sig{= (1 + z + z^2 + z^3 + z^4 + z^5) - 1 = 0 - 1 = -1}}{se añade y se quita el término $1$}
+\F{Comprobación con De Moivre, $z^k = \cos\dfrac{k\pi}{3} + i\sin\dfrac{k\pi}{3}$: $z = \dfrac{1}{2} + \dfrac{\sqrt{3}}{2}i$ y $z^2 = -\dfrac{1}{2} + \dfrac{\sqrt{3}}{2}i$}{valores notables del coseno y del seno}
+\F{$z^3 = -1$, $z^4 = -\dfrac{1}{2} - \dfrac{\sqrt{3}}{2}i$ y $z^5 = \dfrac{1}{2} - \dfrac{\sqrt{3}}{2}i$}{ídem}
+\F{Partes reales: $\dfrac{1}{2} - \dfrac{1}{2} - 1 - \dfrac{1}{2} + \dfrac{1}{2} = -1$. Partes imaginarias: $\dfrac{\sqrt{3}}{2} + \dfrac{\sqrt{3}}{2} + 0 - \dfrac{\sqrt{3}}{2} - \dfrac{\sqrt{3}}{2} = 0$}{se suman por separado}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$-1$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Lo que decide el resultado no es el ángulo $\frac{\pi}{3}$, sino que $z^6 = 1$ con $z \neq 1$: sirve cualquiera de las cinco raíces sextas de la unidad distintas de $1$, y con $n$ en lugar de $6$, $z + z^2 + \dots + z^{n-1} = -1$. Tres comprobaciones con raíces distintas de la del enunciado:
+% verif: limpiar
+\begin{Cuenta}
+\F{Con $z = -1$ ($z^6 = 1$, $z \neq 1$): $z + z^2 + z^3 + z^4 + z^5 = -1 + 1 - 1 + 1 - 1 = -1$}{potencias alternadas de $-1$}
+% verif dato: z = cos(2*pi/3) + I*sin(2*pi/3)
+\F{Con $z = \cos\dfrac{2\pi}{3} + i\sin\dfrac{2\pi}{3}$ ($z^3 = 1$, de modo que $z^6 = 1$): $z + z^2 + 1 + z + z^2 = 1 + 2(z + z^2) = 1 - 2 = -1$}{$z^3 = 1$; $1 + z + z^2 = 0$, de donde $z + z^2 = -1$}
+% verif: limpiar
+\F{Con $z = i$ ($z^4 = 1$ pero $z^6 = -1$): $z + z^2 + z^3 + z^4 + z^5 = i - 1 - i + 1 + i = i \neq -1$}{no es raíz sexta de la unidad: el resultado no se aplica}
+\end{Cuenta}
+Que el último exponente sea $5 = n - 1$ indica que la suma es un periodo completo sin el término $1$; con otro último exponente se suma o se resta la parte del periodo que falte o sobre.
+
+\Apartado{La matemática detrás}Las seis raíces sextas de la unidad son los vértices de un hexágono regular inscrito en la circunferencia unidad, y su suma es el vector nulo: el hexágono es simétrico respecto del centro. Aquí se ve sin usar el producto $(z - 1)(\dots)$, con la simetría central, que vale para todo $n$ par:
+% verif dato: z = cos(pi/3) + I*sin(pi/3)
+\begin{Cuenta}
+\F{$z^3 = \cos\pi + i\sin\pi = -1$}{De Moivre}
+\F{$z^4 = z \cdot z^3 = -z$ y $z^5 = z^2 \cdot z^3 = -z^2$}{multiplicar por $z^3 = -1$ gira medio giro: vértices opuestos}
+\F{$z + z^2 + z^3 + z^4 + z^5 = z + z^2 - 1 - z - z^2 = -1$}{los vértices opuestos se cancelan y queda $z^3$}
+\end{Cuenta}
+Con $n$ impar no hay vértices opuestos y se usa el producto $(z - 1)(\dots)$. La poligonal de la figura de la Solución es la misma suma vista como vectores encadenados: cierra en el origen porque $1 + z + \dots + z^5 = 0$.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif dato: z = cos(pi/3) + I*sin(pi/3)
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · $z^n = 1$ con $z \neq 1$ y exponente final $n - 1$}
+\begin{Cuenta}
+\F{\M{z^6 = \cos 2\pi + i\sin 2\pi = 1,\quad z \neq 1}}{De Moivre}
+\F{\M{z + z^2 + z^3 + z^4 + z^5 = 0 - 1 = -1}}{suma de un periodo completo, menos el término $1$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · suma geométrica, vale con cualquier exponente final}
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{z + z^2 + z^3 + z^4 + z^5 = \dfrac{z^6 - z}{z - 1}}}{$z(z^5 - 1)/(z - 1)$: suma geométrica, $z \neq 1$}
+\F{\M{\dfrac{z^6 - z}{z - 1} = \dfrac{1 - z}{z - 1} = -1}}{$z^6 = 1$}
+\end{Cuenta}
+El directo es el más corto si se recuerda que la suma de un periodo completo es cero. El general solo exige $z^6 = 1$ y $z \neq 1$, y sirve también cuando la suma no empieza en $z$ ni termina en $z^{n-1}$, con $z^a + z^{a+1} + \dots + z^{b-1} = \frac{z^b - z^a}{z - 1}$ ($z \neq 1$). Calcular las cinco potencias una a una (última parte de la Solución) es más largo y queda para comprobar.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $z^6 = 1$, la suma de las potencias de $z$ en un periodo es cero: $z + z^2 + z^3 + z^4 + z^5 = 0$.}
+\DondeError{El periodo completo tiene seis términos y empieza en $z^0 = 1$: $1 + z + z^2 + z^3 + z^4 + z^5 = 0$. La suma pedida es la de los cinco últimos, a la que falta el término $1$, y por eso vale $0 - 1 = -1$.}
+\Comprobacion{Aplicar la afirmación al caso más pequeño, $n = 2$ y $z = -1$ ($z^2 = 1$, $z \neq 1$): la suma de las potencias hasta $z^{n-1}$ es solo $z = -1$, y no $0$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $z^n = 1$ y $z \neq 1$, la suma de $n$ potencias consecutivas es $0$; sin el término $1$, $z + z^2 + \dots + z^{n-1} = -1$.
+\Regla $\cos\frac{2\pi}{n} + i\sin\frac{2\pi}{n}$ cumple $z^n = 1$ (De Moivre): del ángulo se lee $n$. Lo que decide es $z^n = 1$ con $z \neq 1$, no el ángulo concreto.
+\end{LoQueTeLlevas}

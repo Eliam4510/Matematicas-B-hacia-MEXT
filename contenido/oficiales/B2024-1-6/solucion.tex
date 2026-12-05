@@ -1,0 +1,45 @@
+\begin{Estrategia}
+Se piden la media y el radicando de la desviación estándar poblacional. La fila «Frequency» da multiplicidades, por lo que cada valor y cada cuadrado se ponderan por su frecuencia. MEXT evalúa esa ponderación y la distinción entre varianza y desviación estándar. «Population» indica que la varianza se calcula sobre toda la población, así que se divide entre el total de observaciones $N$. Como los datos están espaciados de diez en diez, se pueden calcular ambos resultados con códigos pequeños, según la \VerHerramienta{EST.MEDIA}.
+\end{Estrategia}
+
+\begin{Solucion}
+Tomamos $u=(x-65)/10$. Los valores de $u$ son $-2,-1,0,1,2$, con las frecuencias de la tabla.
+\begin{Cuenta}
+\F{\M{N=3+6+4+2+1=16}}{total de observaciones}
+\F{\M{\sum_i f_i u_i=-6-6+0+2+2=-8}}{suma de los códigos con multiplicidad}
+\F{\M{\bar u=\dfrac{-8}{16}=-\dfrac12}}{media de los códigos}
+\F{\M{\mu=65+10\left(-\dfrac12\right)=60}}{se restaura origen y escala}
+\F{\M{\sum_i f_i u_i^2=12+6+0+2+4=24}}{se eleva cada código al cuadrado antes de ponderar}
+\F{\M{\sigma^2=10^2\left(\dfrac{24}{16}-\dfrac14\right)=125}}{varianza de los códigos por el cuadrado de la escala}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave asigna 5 puntos a cada casilla.]{\Valor{1}{60}\Valor{2}{125}}
+
+\begin{Discusion}
+\Apartado{El origen y la escala}
+El origen elegido para calcular no tiene que ser la media. Se puede centrar en $65$ y corregir el segundo momento restando $\bar u^2$. Cambiar el origen desplaza la media, mientras que multiplicar cada distancia por $10$ multiplica la desviación estándar por $10$ y la varianza por $10^2$.
+
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · valores igualmente espaciados}
+Usar $-2,-1,0,1,2$ como en la Solución. Se suman productos pequeños y se restaura la escala al final.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3–4 min · desviaciones desde la media}
+Calcular $\sum_i f_i x_i/N$, restar la media de cada valor y ponderar los cuadrados de esas diferencias. Funciona con cualquier tabla de frecuencias.
+\begin{Cuenta}
+\F{\M{3\cdot45+6\cdot55+4\cdot65+2\cdot75+85=960}}{suma de los datos}
+\F{\M{\dfrac{960}{16}=60}}{media}
+\F{\M{3\cdot225+6\cdot25+4\cdot25+2\cdot225+625=2000}}{cuadrados de las desviaciones}
+\F{\M{\dfrac{2000}{16}=125}}{varianza poblacional}
+\end{Cuenta}
+\end{Discusion}
+
+\begin{Trampa}
+\Error{La media de $45,55,65,75,85$ es $65$, el valor central.}
+\DondeError{La simetría de los valores no implica simetría de las frecuencias. Hay más observaciones a la izquierda de $65$ que a la derecha, y la suma ponderada de las desviaciones respecto a $65$ es negativa.}
+\Comprobacion{Comparar las frecuencias a igual distancia de $65$. Tanto a distancia $10$ como a distancia $20$, pesan más las observaciones inferiores a $65$. La media debe quedar por debajo.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Ponderar por frecuencias y dividir entre el total de observaciones para calcular media y varianza poblacional.
+\Regla Un cambio de escala por $h$ multiplica la varianza por $h^2$. Si la desviación estándar se pide como una sola casilla debajo de una raíz ya impresa, en la casilla va la varianza.
+\end{LoQueTeLlevas}

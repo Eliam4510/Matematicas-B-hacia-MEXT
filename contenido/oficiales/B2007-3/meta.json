@@ -1,0 +1,16 @@
+{
+  "id": "B2007-3",
+  "tipo": "oficial",
+  "estado": "verificado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "SUC.ENTERA"
+  ],
+  "problemas_citados": [],
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_combinada": 2,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 2
+}

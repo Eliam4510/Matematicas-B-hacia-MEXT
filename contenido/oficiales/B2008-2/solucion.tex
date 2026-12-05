@@ -1,0 +1,104 @@
+% =====================================================================
+%  Cara B · MEXT 2008 · Sección 2 (B2008-2)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+% verif dato: a = 4; c = 5; B = pi/3
+\FiguraLateral[Circunferencia circunscrita de $\triangle\mathrm{ABC}$ (centro $\mathrm{O}$, radio $\sqrt{7}$). El punto $\mathrm{D}$ es el punto medio del arco menor $\mathrm{AC}$ y el triángulo $\mathrm{ACD}$ (azul) es el de mayor área posible.]{solucion}
+\begin{Estrategia}
+Los tres incisos tratan el mismo triángulo. En (1), dos lados y el ángulo comprendido dan el tercer lado por la ley de cosenos; en (2), un lado y su ángulo opuesto dan el circunradio por la ley de senos (\VerHerramienta{GEO.TRIANG}). En (3) se conserva la cuerda $\mathrm{AC}$ de (1) en la circunferencia de (2). La señal nueva es que $\mathrm{D}$ puede moverse por un arco concreto: hay que identificar el ángulo que se mantiene fijo antes de maximizar el área. Como $\angle\mathrm{B} = 60^\circ$ es agudo, el arco $\mathrm{AC}$ que no contiene a $\mathrm{B}$ es el arco menor, de modo que $\mathrm{ABCD}$ es un cuadrilátero inscrito y \idea{$\angle\mathrm{D} = 180^\circ - \angle\mathrm{B} = 120^\circ$} (\VerHerramienta{GEO.CICLICO}). La diagonal $\mathrm{AC}$ lo parte en $\triangle\mathrm{ABC}$, de área fija, y $\triangle\mathrm{ACD}$, con el lado $\mathrm{AC}$ y el ángulo opuesto $120^\circ$ fijos: solo hay que maximizar el producto $\mathrm{AD}\cdot\mathrm{DC}$. La ley de cosenos liga esos dos lados con $\mathrm{AC}$ y la desigualdad entre las medias (\VerHerramienta{ALG.AMGM}) acota el producto y dice cuándo se alcanza.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{La longitud de $\mathrm{AC}$}
+% verif: AC = sqrt(21)
+\begin{Cuenta}
+\F{Sean $a = \mathrm{BC} = 4$ y $c = \mathrm{AB} = 5$. Se conocen dos lados y el ángulo comprendido $B = 60^\circ$, y se pide el lado opuesto a $B$}{notación de lados y ángulos opuestos}
+\F{\Ini[Ley de cosenos:]{\mathrm{AC}^2}{= a^2 + c^2 - 2ac\cos B}}{\VerHerramienta{GEO.TRIANG}}
+\F{\Sig{= 4^2 + 5^2 - 2 \cdot 4 \cdot 5 \cdot \dfrac{1}{2}}}{$\cos 60^\circ = \frac{1}{2}$}
+\F{\Sig{= 16 + 25 - 20 = 21}}{}
+\F{Por tanto, $\mathrm{AC} = \sqrt{21}$}{$\mathrm{AC} > 0$}
+\end{Cuenta}
+
+\Parte{(2)}{El radio de la circunferencia circunscrita}
+% verif: R = sqrt(7)
+\begin{Cuenta}
+\F{\Ini[Ley de senos:]{2R}{= \dfrac{\mathrm{AC}}{\sin B}}}{lado sobre el seno de su ángulo opuesto}
+\F{\Sig{= \dfrac{\sqrt{21}}{\sqrt{3}/2} = \dfrac{2\sqrt{21}}{\sqrt{3}} = 2\sqrt{7}}}{$\sin 60^\circ = \frac{\sqrt{3}}{2}$ y $\frac{\sqrt{21}}{\sqrt{3}} = \sqrt{7}$}
+\F{Por tanto, $R = \sqrt{7}$}{}
+\end{Cuenta}
+
+\Parte{(3)}{El área máxima de $\mathrm{ABCD}$}
+\begin{Cuenta}
+\F{El arco $\mathrm{AC}$ que no contiene a $\mathrm{B}$ mide $2B = 120^\circ < 180^\circ$: es el arco menor del enunciado. Por tanto $\mathrm{B}$ y $\mathrm{D}$ quedan en lados opuestos de $\mathrm{AC}$ y $\mathrm{ABCD}$ es un cuadrilátero convexo inscrito}{ángulo inscrito $=$ mitad del arco que abarca}
+\F{\Ini[Ángulos opuestos:]{\angle\mathrm{ADC}}{= 180^\circ - B = 120^\circ}}{suplementarios en un cuadrilátero inscrito}
+\F{La diagonal $\mathrm{AC}$ divide $\mathrm{ABCD}$ en dos triángulos:\newline
+   \M{S = S_{\mathrm{ABC}} + S_{\mathrm{ACD}}}}{están en lados opuestos de $\mathrm{AC}$}
+\F{\Ini{S_{\mathrm{ABC}}}{= \dfrac{1}{2}ac\sin B = \dfrac{1}{2} \cdot 4 \cdot 5 \cdot \dfrac{\sqrt{3}}{2} = 5\sqrt{3}}}{fija: no depende de $\mathrm{D}$}
+\F{Sean $x = \mathrm{AD}$ y $y = \mathrm{DC}$, con $x, y > 0$:\newline
+   \M{S_{\mathrm{ACD}} = \dfrac{1}{2}xy\sin 120^\circ = \dfrac{\sqrt{3}}{4}\,xy}}{dos lados y el ángulo comprendido}
+\end{Cuenta}
+Falta acotar el producto $xy$. La ley de cosenos en $\triangle\mathrm{ACD}$ lo liga con $\mathrm{AC}$, y la desigualdad entre las medias da la cota:
+\begin{Cuenta}
+\F{\Ini[Ley de cosenos en $\triangle\mathrm{ACD}$:]{\mathrm{AC}^2}{= x^2 + y^2 - 2xy\cos 120^\circ}}{lado opuesto al ángulo de $120^\circ$}
+\F{\Sig{= x^2 + y^2 + xy = 21}}{$\cos 120^\circ = -\frac{1}{2}$ y $\mathrm{AC}^2 = 21$}
+\F{Como $x^2 + y^2 \ge 2xy$, resulta\newline
+   \M{21 = x^2 + y^2 + xy \ge 2xy + xy = 3xy}\newline
+   \M{\text{de donde}\quad xy \le 7}}{$(x - y)^2 \ge 0$, con igualdad si y solo si $x = y$ (\VerHerramienta{ALG.AMGM})}
+\F{La cota se alcanza: $x = y$ da $3x^2 = 21$, esto es, $x = y = \sqrt{7}$. El punto medio del arco $\mathrm{AC}$ cumple $\mathrm{AD} = \mathrm{DC}$, pues $\angle\mathrm{ABD} = \angle\mathrm{DBC} = 30^\circ$ y $\mathrm{AD} = 2R\sin 30^\circ = \sqrt{7}$}{ley de senos con $R = \sqrt{7}$}
+\F{\Ini{S_{\mathrm{ACD}}}{\le \dfrac{\sqrt{3}}{4} \cdot 7 = \dfrac{7\sqrt{3}}{4}}}{máximo en $x = y = \sqrt{7}$}
+\F{\Ini[Área máxima:]{S_{\max}}{= 5\sqrt{3} + \dfrac{7\sqrt{3}}{4} = \dfrac{20\sqrt{3} + 7\sqrt{3}}{4} = \dfrac{27\sqrt{3}}{4}}}{$S_{\mathrm{ABC}} + S_{\mathrm{ACD}}$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\sqrt{21}$}\Valor{2}{$\sqrt{7}$}\Valor{3}{$\dfrac{27\sqrt{3}}{4}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}
+Sean $\beta = \angle\mathrm{B} \in (0, \pi)$, $a = \mathrm{BC}$, $c = \mathrm{AB}$, $b = \mathrm{AC}$, y $\mathrm{D}$ en el arco $\mathrm{AC}$ que no contiene a $\mathrm{B}$ (solo es el arco menor si $\beta < \frac{\pi}{2}$). Con $x = \mathrm{AD}$, $y = \mathrm{DC}$ y $\angle\mathrm{ADC} = \pi - \beta$, la Solución se repite con letras:
+% verif: limpiar
+% verif dato: a = 4; c = 5; beta = pi/3
+\begin{Cuenta}
+\F{\Ini{b^2}{= x^2 + y^2 + 2xy\cos\beta \ge 2xy\,(1 + \cos\beta)}}{$\cos(\pi - \beta) = -\cos\beta$; $x^2 + y^2 \ge 2xy$}
+\F{\M{S_{\mathrm{ACD}} = \dfrac{1}{2}xy\sin\beta \le \dfrac{b^2\sin\beta}{4(1 + \cos\beta)} = \dfrac{b^2}{4}\tan\dfrac{\beta}{2}}}{$1 + \cos\beta > 0$ y $\frac{\sin\beta}{1 + \cos\beta} = \tan\frac{\beta}{2}$; igualdad si $x = y$}
+\F{\M{S_{\max} = \dfrac{1}{2}ac\sin\beta + \dfrac{b^2}{4}\tan\dfrac{\beta}{2} = \dfrac{(a + c)^2}{4}\tan\dfrac{\beta}{2}}}{$\sin\beta = 2\sin\frac{\beta}{2}\cos\frac{\beta}{2}$ y $b^2 = (a + c)^2 - 4ac\cos^2\frac{\beta}{2}$}
+\F{\Ini[Con $\beta = 60^\circ$:]{S_{\max}}{= \dfrac{(a + c)^2}{4}\tan 30^\circ = \dfrac{\sqrt{3}}{12}(a + c)^2}}{$\tan 30^\circ = \frac{1}{\sqrt{3}}$}
+\F{\Sig{= \dfrac{\sqrt{3}}{12} \cdot 9^2 = \dfrac{27\sqrt{3}}{4}}}{$a + c = 5 + 4 = 9$}
+\end{Cuenta}
+La igualdad $x = y$ se alcanza siempre, en el punto medio del arco, y la fórmula vale para cualquier $\beta \in (0, \pi)$ y cualquier $a, c > 0$.
+
+\Apartado{La matemática detrás}
+El ángulo inscrito mide la mitad del arco que abarca. De ahí se distinguen dos casos: los vértices que ven una cuerda desde el mismo lado la ven bajo ángulos iguales, y desde lados opuestos, bajo ángulos suplementarios. Aquí se usa el segundo caso porque la diagonal separa los dos vértices (véase la Trampa). El enunciado dice «arco menor» porque $\angle\mathrm{B}$ es agudo; si fuera obtuso, el arco $\mathrm{AC}$ opuesto a $\mathrm{B}$ sería el mayor y la fórmula anterior seguiría valiendo.
+
+También se descarta una conjetura tentadora: que el máximo se dé cuando $\mathrm{BD}$ es un diámetro, por ser la diagonal mayor. Entonces $\angle\mathrm{BAD} = \angle\mathrm{BCD} = 90^\circ$ y $\mathrm{AD} = \sqrt{28 - 25} = \sqrt{3}$, $\mathrm{DC} = \sqrt{28 - 16} = 2\sqrt{3}$, de donde $xy = 6 < 7$. La fórmula $S = \frac{1}{2}(\mathrm{AB}\cdot\mathrm{BC} + \mathrm{CD}\cdot\mathrm{DA})\sin B$ del cuadrilátero inscrito (\VerHerramienta{GEO.CICLICO}) da entonces $\frac{1}{2}(20 + 6)\cdot\frac{\sqrt{3}}{2} = \frac{13\sqrt{3}}{2} < \frac{27\sqrt{3}}{4}$.
+
+El mismo hecho, un punto del arco menor que ve la cuerda bajo el suplemento del ángulo inscrito, aparece en \VerProblema{B2023-1-2}. Dividir un cuadrilátero inscrito en triángulos y sumar sus áreas es lo que pide \VerProblema{B2006-2}, y la ley de cosenos con un ángulo fijo seguida de la optimización de la expresión resultante vuelve en \VerProblema{B2014-2}.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1.5 min para el inciso (3) · altura máxima sobre la cuerda}
+% verif: limpiar
+% verif dato: R = sqrt(7)
+\begin{Cuenta}
+\F{Si $\mathrm{M}$ es el punto medio de $\mathrm{AC}$, el centro $\mathrm{O}$ dista de la cuerda\newline
+   \M{\mathrm{OM} = \sqrt{R^2 - \left(\dfrac{\mathrm{AC}}{2}\right)^2} = \sqrt{7 - \dfrac{21}{4}} = \dfrac{\sqrt{7}}{2}}}{Pitágoras en $\triangle\mathrm{OMA}$}
+\F{$\mathrm{O}$ está del lado de $\mathrm{B}$ (el arco $\mathrm{AC}$ de $\mathrm{D}$ es el menor), luego $\mathrm{D}$ dista de $\mathrm{AC}$ a lo sumo\newline
+   \M{h_{\max} = R - \mathrm{OM} = \sqrt{7} - \dfrac{\sqrt{7}}{2} = \dfrac{\sqrt{7}}{2}}}{extremo del radio perpendicular a $\mathrm{AC}$, el punto medio del arco}
+\F{\Ini{S_{\mathrm{ACD}}}{\le \dfrac{1}{2}\,\mathrm{AC}\cdot h_{\max} = \dfrac{1}{2}\sqrt{21} \cdot \dfrac{\sqrt{7}}{2} = \dfrac{7\sqrt{3}}{4}}}{$\sqrt{21}\sqrt{7} = 7\sqrt{3}$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · ley de cosenos y MA--MG}
+La Solución sigue este camino. No exige conocer el circunradio ni la posición del centro, solo el lado $\mathrm{AC}$ y su ángulo opuesto, y sirve igual si se pide el perímetro de $\triangle\mathrm{ACD}$ en lugar del área, caso que la altura no permite resolver. El método directo es más corto aquí porque el inciso (2) ya dio $R$, pero exige que el centro y el arco queden en los lados correctos de la cuerda (si el arco fuese el mayor, la altura máxima sería $R + \mathrm{OM}$). Conviene, pues, cuando se conoce $R$ y se pide un área o una altura; el método general, cuando la pregunta es otra o no está claro de qué lado queda el centro.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $\mathrm{B}$ y $\mathrm{D}$ ven la misma cuerda $\mathrm{AC}$, los ángulos inscritos son iguales: $\angle\mathrm{D} = \angle\mathrm{B} = 60^\circ$. Entonces $21 = x^2 + y^2 - xy \ge xy$, de donde $xy \le 21$, $S_{\mathrm{ACD}} \le \frac{\sqrt{3}}{4} \cdot 21 = \frac{21\sqrt{3}}{4}$ y el área sería $5\sqrt{3} + \frac{21\sqrt{3}}{4} = \frac{41\sqrt{3}}{4}$.}
+\DondeError{Los ángulos inscritos sobre una misma cuerda son iguales solo si sus vértices están del mismo lado de la cuerda. $\mathrm{D}$ está del lado opuesto a $\mathrm{B}$, de modo que $\angle\mathrm{B} + \angle\mathrm{D} = 180^\circ$ y $\angle\mathrm{D} = 120^\circ$. Con $60^\circ$, el triángulo equilátero de lado $\sqrt{21}$ sobre $\mathrm{AC}$ tiene su tercer vértice del mismo lado que $\mathrm{B}$, donde se solapa con $\triangle\mathrm{ABC}$: la suma anterior no es el área de ningún cuadrilátero $\mathrm{ABCD}$.}
+\Comprobacion{Los ángulos opuestos de un cuadrilátero inscrito suman $180^\circ$, y $60^\circ + 60^\circ \neq 180^\circ$. Además, $\mathrm{D}$ queda al otro lado de $\mathrm{AC}$ que el centro, a una distancia de la cuerda de a lo sumo $R - \mathrm{OM} = \frac{\sqrt{7}}{2} \approx 1.3$; así $S_{\mathrm{ACD}} \le \frac{1}{2}\sqrt{21} \cdot 1.3 \approx 3.0$, y el valor $\frac{21\sqrt{3}}{4} \approx 9.1$ es imposible.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En un cuadrilátero convexo $\mathrm{ABCD}$ inscrito en ese orden, $\angle\mathrm{B} + \angle\mathrm{D} = 180^\circ$. Dos vértices del mismo lado de una cuerda la ven bajo ángulos iguales y los de lados opuestos, bajo ángulos suplementarios. Si $\angle\mathrm{B} < 90^\circ$, el arco $\mathrm{AC}$ que no contiene a $\mathrm{B}$ es el menor.
+\Regla Con la cuerda $\mathrm{AC}$ y el ángulo opuesto $\varphi \in (0, \pi)$ fijos, $x = \mathrm{AD}$ y $y = \mathrm{DC}$ cumplen $\mathrm{AC}^2 = x^2 + y^2 - 2xy\cos\varphi \ge 2xy\,(1 - \cos\varphi)$. El área $\frac{1}{2}xy\sin\varphi$ es máxima solo si $x = y$ (triángulo isósceles), y entonces vale $\frac{\mathrm{AC}^2}{4}\cot\frac{\varphi}{2}$.
+\Regla Si un vértice recorre un arco de una circunferencia de radio $R$, su distancia máxima a la cuerda se alcanza en el punto medio del arco y vale $R - d$ si el arco es el menor, o $R + d$ si es el mayor, donde $d$ es la distancia del centro a la cuerda.
+\end{LoQueTeLlevas}

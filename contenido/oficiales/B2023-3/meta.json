@@ -1,0 +1,16 @@
+{
+  "id": "B2023-3",
+  "tipo": "oficial",
+  "estado": "verificado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "PRO.DADOS"
+  ],
+  "problemas_citados": [],
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_combinada": 3,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 2
+}

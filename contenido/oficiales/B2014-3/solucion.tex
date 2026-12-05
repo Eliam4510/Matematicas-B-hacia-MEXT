@@ -1,0 +1,82 @@
+% =====================================================================
+%  Cara B · MEXT 2014 · Sección 3 (B2014-3)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Gráfica de $g(X) = X^3 - 9X^2 + 15X$ para $X > 0$, destacando el intervalo $[1, 7]$. El máximo local en $(1, 7)$ empata con el extremo $(7, 7)$ y el mínimo global cae en $(5, -25)$.]{solucion}
+\begin{Estrategia}
+Las potencias $8^x$, $4^x$ y $2^x$ son potencias enteras de una misma base $2^x$: el cambio $X = 2^x$ convierte la expresión exponencial en una cúbica $g(X)$ sobre el semieje $X > 0$. MEXT evalúa dos cosas: saber que una sustitución estrictamente creciente conserva los extremos locales y traslada el intervalo cerrado de $x$ a un intervalo cerrado de $X$, y \idea{comparar los críticos interiores con ambos extremos de la frontera} (\VerHerramienta{CAL.EXTR}). Dos señales del enunciado: (2) pide los valores de $X$ y (3) los de $x$; y el extremo $\log_2 7$, elegido para que $X = 7$ sea entero, avisa de que la frontera derecha importa. Resolvemos (1) por propiedades de potencias, (2) mediante la regla de la cadena y el signo de $g'(X)$, y (3) evaluando $g$ en los candidatos del intervalo imagen.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Expresión de $y$ en función de $X$}
+% verif dato: g(X) = X**3 - 9*X**2 + 15*X
+\begin{Cuenta}
+\F{Con $X = 2^x$ se tiene $X > 0$ para todo $x \in \mathbb{R}$, y además $4^x = (2^2)^x = (2^x)^2 = X^2$, $8^x = (2^3)^x = (2^x)^3 = X^3$}{propiedades de potencias; imagen $(0, \infty)$}
+\F{\Ini{y}{= 8^x - 9 \cdot 4^x + 15 \cdot 2^x}}{}
+\F{\Sig{= X^3 - 9X^2 + 15X}}{denotamos $g(X) = X^3 - 9X^2 + 15X$}
+\end{Cuenta}
+
+\Parte{(2)}{Extremos locales de $y$ y valores de $X$}
+% verif: X_1 = 1; X_2 = 5; M_loc = 7; m_loc = -25
+\begin{Cuenta}
+\F{Como $X = 2^x$ cumple $\dfrac{dX}{dx} = 2^x \ln 2 > 0$ para todo $x \in \mathbb{R}$, la regla de la cadena da\newline
+   \M{\dfrac{dy}{dx} = g'(2^x) \cdot 2^x \ln 2}}{mismos ceros y signo que $g'(X)$ en $X > 0$ (\VerHerramienta{CAL.EXTR})}
+\F{\Ini{g'(X)}{= 3X^2 - 18X + 15 = 3(X^2 - 6X + 5)}}{derivada de $g(X)$}
+\F{\Sig{= 3(X - 1)(X - 5)}}{factorización}
+\F{$g'(X) = 0 \iff X = 1$ o $X = 5$; ambos cumplen $X > 0$}{pertenecen a la imagen de $2^x$}
+\F{En $(0, 1)$ es $g'(X) > 0$; en $(1, 5)$ es $g'(X) < 0$; en $(5, \infty)$ es $g'(X) > 0$}{signo de $3(X - 1)(X - 5)$ en $X > 0$}
+\F{En $X = 1$, $g'$ cambia de $+$ a $-$: máximo local\newline
+   \M{g(1) = 1^3 - 9 \cdot 1^2 + 15 \cdot 1 = 7}}{$X = 1$ corresponde a $x = 0$}
+\F{En $X = 5$, $g'$ cambia de $-$ a $+$ : mínimo local\newline
+   \M{g(5) = 5^3 - 9 \cdot 5^2 + 15 \cdot 5 = 125 - 225 + 75 = -25}}{$X = 5$ corresponde a $x = \log_2 5$}
+\end{Cuenta}
+
+\Parte{(3)}{Extremos globales en $0 \le x \le \log_2 7$}
+% verif: x_1 = 0; x_2 = log(5, 2); x_3 = log(7, 2); g_7 = 7
+\begin{Cuenta}
+\F{Como $X = 2^x$ es estrictamente creciente,\newline
+   \M{0 \le x \le \log_2 7 \iff 1 \le X \le 7}}{$2^0 = 1$, $2^{\log_2 7} = 7$}
+\F{En $[1, 7]$, $g$ decrece en $[1, 5]$ y crece en $[5, 7]$; los candidatos son $X = 1$, $X = 5$ y $X = 7$}{crítico interior $5$ y frontera $1, 7$}
+\F{$g(1) = 7$ (en $2^x = 1 \iff x = 0$);\quad $g(5) = -25$ (en $2^x = 5 \iff x = \log_2 5$)}{valores de (2)}
+\F{\M{g(7) = 7^3 - 9 \cdot 7^2 + 15 \cdot 7 = 343 - 441 + 105 = 7}}{en $2^x = 7 \iff x = \log_2 7$}
+\F{Comparando $g(1) = 7$, $g(5) = -25$ y $g(7) = 7$: máximo global $7$ en $x = 0$ y en $x = \log_2 7$; mínimo global $-25$ en $x = \log_2 5$}{empate en ambos extremos de $[1, 7]$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$X^3 - 9X^2 + 15X$}\Valor{2}{7}\Valor{3}{1}\Valor{4}{$-25$}\Valor{5}{5}\Valor{6}{7}\Valor{7}{$0$ o $\log_2 7$}\Valor{8}{$-25$}\Valor{9}{$\log_2 5$}}
+
+\begin{Discusion}
+\Apartado{Por qué el empate $g(7) = g(1)$ no es casual: la razón $2:1$}
+Al restar el valor máximo $7$ a $g(X)$ aparece una raíz doble en $X = 1$, porque allí $g(1) = 7$ y $g^{\prime}(1) = 0$:
+\begin{Cuenta}
+\F{\M{g(X) - 7 = X^3 - 9X^2 + 15X - 7 = (X - 1)^2(X - 7)}}{tangencia horizontal en $X = 1$}
+\F{El segundo corte con $y = 7$ cae en $X = 7 = 5 + \dfrac{5 - 1}{2}$}{distancia mitad entre extremos más allá de $5$}
+\end{Cuenta}
+Esta propiedad vale para toda cúbica con dos extremos locales: la tangente horizontal en un extremo corta de nuevo la curva exactamente a distancia $\frac{1}{2}\lvert X_2 - X_1\rvert$ más allá del otro extremo. La demostración general y sus usos en otros problemas del examen están en \VerProfundizar{B2014-3}.
+
+\Apartado{Restricción de dominio $X > 0$ y sentido de la monotonía}
+En este problema los dos ceros de $g'(X)$ fueron positivos ($1$ y $5$), por lo que ambos originaron extremos locales de $y(x)$. No siempre ocurre así: si una raíz crítica de $g'$ cae en $X \le 0$, no corresponde a ningún $x \in \mathbb{R}$ y debe descartarse. Por ejemplo, en $k(X) = X^3 + 6X^2 - 15X$ con $X = 2^x > 0$:
+% verif: limpiar
+% verif dato: k(X) = X**3 + 6*X**2 - 15*X
+\begin{Cuenta}
+\F{$k'(X) = 3X^2 + 12X - 15 = 3(X + 5)(X - 1)$, con raíces $X = -5$ y $X = 1$}{}
+\F{$X = -5 \le 0$ queda fuera de la imagen de $2^x$: en $(0, \infty)$ solo subsiste el mínimo local en $X = 1$ ($x = 0$), sin máximo local}{$k(1) = -8$: mínimo global de $y(x)$ en $\mathbb{R}$}
+\end{Cuenta}
+Del mismo modo, si el cambio fuese estrictamente decreciente (como $X = (1/2)^x$, con $\frac{dX}{dx} = -(1/2)^x \ln 2 < 0$), la regla de la cadena invertiría el signo de $dy/dx$ respecto de $g'(X)$, pero al invertirse también el sentido izquierda--derecha al cruzar $X_0$, un máximo local de $g$ seguiría siendo máximo local de $y$ (y análogamente el mínimo), mientras el intervalo $[u, v]$ se transformaría en $[2^{-v}, 2^{-u}]$.
+
+Es la misma restricción que, en \VerProblema{B2018-1-2}, obliga a descartar la raíz negativa de la ecuación en $2^x$. El esquema completo (sustituir, trasladar el intervalo y optimizar el polinomio) ya apareció con $t = \log_2 x$ en \VerProblema{B2006-1-3}, donde la imagen es todo $\mathbb{R}$, y reaparece con una sustitución no monótona, $t = \sin x$ con imagen $[-1, 1]$, en \VerProblema{B2013-1-1}.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{En (3), el máximo local de (2) es $7$ en $X = 1$ ($x = 0$) y el mínimo local es $-25$ en $X = 5$ ($x = \log_2 5$). Como ambos pertenecen a $[0, \log_2 7]$, el máximo global es $7$ únicamente en $x = 0$ y el mínimo global es $-25$ en $x = \log_2 5$.}
+\DondeError{Se omitió evaluar el extremo derecho $x = \log_2 7$ ($X = 7$). Después del mínimo en $X = 5$, la cúbica vuelve a subir hasta $g(7) = 7$, empatando exactamente con $g(1) = 7$: dejar fuera $\log_2 7$ hace perder la casilla \cnum{7}.}
+\Comprobacion{Evaluar siempre ambos extremos de $[1, 7]$ junto a los críticos interiores y comprobar la razón $2:1$: $5 + (5 - 1)/2 = 7$ avisa de inmediato que $g(7) = g(1)$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Con una sustitución estrictamente creciente $X = \phi(x)$ ($\phi' > 0$), $\frac{dy}{dx} = g'(X)\,\phi'(x)$ conserva los ceros y el signo de $g'(X)$, pero solo valen los críticos dentro de la imagen de $\phi$ (para $X = 2^x$, exigir $X > 0$).
+\Regla Para hallar extremos globales en un intervalo cerrado $[a, b]$, comparar siempre los críticos interiores con ambos extremos de la frontera: un extremo puede superar al óptimo local o empatar con él.
+\Regla En toda cúbica con extremos locales en $X_1$ y $X_2$, la tangente horizontal en $X_1$ vuelve a cortar la curva en $X_3 = X_2 + \frac{1}{2}(X_2 - X_1)$ (regla de la razón $2:1$). Para cualquier recta tangente a $aX^3 + bX^2 + cX + d$ en $X_1$ que la corta de nuevo en $X_3$, vale $2X_1 + X_3 = -\frac{b}{a}$ (suma de raíces).
+\end{LoQueTeLlevas}

@@ -1,0 +1,7 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\dfrac{15}{4}"
+  ],
+  "notas": "IV cuadrante: cos(2theta)=1/sqrt(2), sin(2theta)=-1/sqrt(2), 3pi<2theta<4pi => 2theta=(15/4)pi."
+}

@@ -1,0 +1,38 @@
+% Figura de la Solución · MEXT 2020 · Sección 1 · Pregunta 3.
+% Plano (a, b). Los pares con exactamente dos soluciones forman el arco
+% b = a^2/4, a < 0 (sin el origen, punto hueco). La recta a + 2b = -1/2,
+% o b = -a/2 - 1/4, lo toca en (-1, 1/4): valor mínimo de a + 2b.
+% Ventana a en [-3.3, 0.9], b en [-0.55, 2.9]. Escala: 7.4 mm por unidad en a,
+% 7 mm en b (cabe en las 4 columnas, 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=7.4mm, y=7mm,
+  xmin=-3.3, xmax=0.9, ymin=-0.55, ymax=2.9,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick={-1}, ytick={0.25},
+  xticklabels={$-1$}, yticklabels=\empty,
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm},
+  xlabel={$a$}, ylabel={$b$},
+  xlabel style={at={(ticklabel* cs:1.04)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south, yshift=1.8mm, inner sep=1.2pt},
+]
+% guías punteadas del punto de tangencia a los dos ejes
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:-1,0.25) -- (axis cs:-1,0) (axis cs:-1,0.25) -- (axis cs:0,0.25);
+% arco b = a^2/4, a < 0 (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=-3.3:-0.03, samples=100, smooth] {x^2/4};
+% recta a + 2b = -1/2 (elemento buscado: continua, azul)
+\addplot[line width=.9pt, color=azul, domain=-3.3:0.3, samples=2] {-x/2 - 1/4}
+  node[pos=.25, sloped, below, inner sep=1.2pt, text=azul, font=\sffamily\fontsize{8}{9}\selectfont] {$a + 2b = -1/2$};
+% punto de tangencia (resultado: azul relleno) y origen excluido (hueco)
+\fill[color=azul] (axis cs:-1,0.25) circle[radius=.65mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:0,0) circle[radius=.6mm];
+% 1/4 a la derecha del eje b, sobre la guía horizontal
+\node[anchor=south west, inner sep=1pt] at (axis cs:0.05,0.27) {$1/4$};
+% rótulo del arco, dentro de la copa; con barra en línea, como el 1/4 de la marca y el pie
+\node[anchor=center, inner sep=1pt] at (axis cs:-1.75,2.35) {$b = a^2/4$};
+\end{axis}
+\end{tikzpicture}%

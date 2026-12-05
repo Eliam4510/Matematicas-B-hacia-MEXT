@@ -1,0 +1,39 @@
+% =====================================================================
+%  Herramienta · Reducción de potencias con el polinomio mínimo (ALG.PMIN)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2024 · Sección 1 · Pregunta 2). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Sea $m$ un polinomio mónico de grado $n$ con coeficientes racionales y $m(\alpha) = 0$. Para todo polinomio $P$ con coeficientes racionales,
+\[ P = q\,m + r, \qquad \deg r < n, \qquad P(\alpha) = r(\alpha), \]
+donde $r$ es el resto de dividir $P$ entre $m$: \idea{toda potencia de $\alpha$ se reduce a grado menor que $n$}. Si $m$ es además el polinomio mínimo de $\alpha$ (el mónico de coeficientes racionales y menor grado que lo anula), la reducción es única: dos polinomios racionales de grado menor que $n$ que coinciden en $\alpha$ son iguales. En particular, si $\alpha$ es irracional y raíz de una cuadrática racional, $u\alpha + v$ con $u$ y $v$ racionales es racional si y solo si $u = 0$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{División de polinomios: $P = q\,m + r$, con $q$ y $r$ racionales y $\deg r < n$}{división racional; con $m$ mónico, sin denominadores nuevos}
+\F{Evaluando en $\alpha$: $P(\alpha) = q(\alpha)\,m(\alpha) + r(\alpha) = r(\alpha)$}{$m(\alpha) = 0$}
+\F{Si $r_1(\alpha) = r_2(\alpha)$, con $\deg r_1, \deg r_2 < n$, entonces $d = r_1 - r_2$ cumple $d(\alpha) = 0$ y $\deg d < n$}{resta de los dos valores}
+\F{Si $d \neq 0$, $d$ dividido entre su coeficiente principal sería mónico, racional, de grado menor que $n$ y nulo en $\alpha$; por tanto $d = 0$ y $r_1 = r_2$}{$m$ tiene el grado mínimo}
+\F{Caso $n = 2$: si $u\alpha + v = s$, con $s$ racional y $u \neq 0$, entonces $\alpha = \dfrac{s - v}{u}$ es racional}{despejar $\alpha$; contradice que sea irracional}
+\F{Luego $u = 0$ y $s = v$\FinDemostracion}{}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Se pide el valor de un polinomio de grado alto, o de una potencia $\alpha^k$, en una raíz de una ecuación dada: se reduce con la ecuación en lugar de calcular las potencias. Con $m$ cuadrático, lo más rápido es despejar $\alpha^2$ de $m(\alpha) = 0$ y sustituirlo cada vez que aparezca; el resto es el mismo que da la división. Si $\alpha^2 = \alpha + 1$, entonces $\alpha^3 = 2\alpha + 1$, $\alpha^4 = 3\alpha + 2$ y $\alpha^5 = 5\alpha + 3$.
+\item El exponente es grande. Si alguna potencia es constante, $\alpha^k = c$ con $c$ racional, se busca antes y se reduce el exponente módulo $k$: $\alpha^{qk + r} = c^q\alpha^r$. Con $\alpha^2 = -1$ se tiene $\alpha^4 = 1$ y $\alpha^{2023} = \alpha^3 = -\alpha$; con $\alpha = 1 + i$, raíz de $x^2 - 2x + 2$, se tiene $\alpha^4 = -4$ y $\alpha^{2023} = (-4)^{505}\alpha^3$. Si $\alpha$ es raíz de la unidad, la constante es $\pm 1$; la misma idea, con $\alpha^3 = \pm 1$, aparece en \VerProblema{B2008-1-2} y \VerProblema{B2009-1-1}. Si no existe tal potencia (con $m$ el polinomio mínimo de $\alpha$, basta que sus raíces no tengan todas el mismo valor absoluto, como $1 \pm \sqrt{2}$: si $\alpha^k = c$, cada raíz $\beta$ cumple $\beta^k = c$ y todas tienen el mismo valor absoluto), se reduce con la ecuación o se divide entre $m$; con un exponente muy grande se eleva al cuadrado y se reduce en cada paso ($\alpha^2$, $\alpha^4$, $\alpha^8$, \ldots) y se multiplican, reduciendo, los que forman el exponente: $\alpha^{100} = \alpha^{64}\alpha^{32}\alpha^4$.
+\item Se exige que $P(\alpha)$ sea racional, con un parámetro racional en $P$: el coeficiente de $\alpha$ en el resto debe anularse. Con $\alpha^2 = 2\alpha + 1$, de raíces irracionales (el discriminante de $x^2 - 2x - 1$ es $8$, que no es el cuadrado de un racional), el número $\alpha^3 - a\alpha$ es $(5 - a)\alpha + 2$, y es racional si y solo si $a = 5$. Antes de anular el coeficiente se comprueba siempre que las raíces sean irracionales. Con dos parámetros y dos raíces, la misma reducción da dos condiciones (\VerProblema{B2024-2}, inciso (3)).
+\item Se da un número con radicales y se pide una ecuación racional que lo anule: se aísla un radical, se eleva al cuadrado y se repite hasta que no quede ninguno. De $\beta = 2 + \sqrt{3}$ sale $(\beta - 2)^2 = 3$, es decir, $\beta^2 - 4\beta + 1 = 0$. Con una suma de dos raíces conviene elevar primero al cuadrado, que funde los dos radicales en uno: de $\gamma = \sqrt{2} + \sqrt{5}$ sale $\gamma^2 = 7 + 2\sqrt{10}$, luego $(\gamma^2 - 7)^2 = 40$, es decir, $\gamma^4 - 14\gamma^2 + 9 = 0$. Con $k$ raíces cuadradas existe una ecuación de grado a lo sumo $2^k$; anula al número, pero no tiene por qué ser la de grado mínimo: basta para reducir potencias, no para invocar la unicidad.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si $m$ no es el polinomio mínimo, la unicidad se pierde: con $x^2 = 4$ (discriminante $16$, un cuadrado), el resto de $x^3 + ax + 1$ es $(4 + a)x + 1$, racional para todo $a$ racional porque las raíces $\pm 2$ ya lo son; entonces se factoriza $m$ y se reduce con el factor que se anula en $\alpha$, que aquí es lineal: basta sustituir $x = 2$ o $x = -2$.
+
+Con un parámetro no racional la reducción sigue valiendo, pero el criterio del coeficiente nulo ya no: para $\alpha = 1 + \sqrt{2}$ y $a = 6 - \sqrt{2}$, el número $\alpha^3 - a\alpha = (5 - a)\alpha + 2$ vale $3$, racional, aunque $a \neq 5$; si $a$ es de la forma $p + q\sqrt{2}$, con $p$ y $q$ racionales, se separan la parte racional y la de $\sqrt{2}$: el número es $(7 - p - 2q) + (5 - p - q)\sqrt{2}$, racional si y solo si $p + q = 5$.
+
+Un número que no es raíz de ningún polinomio racional, como $\pi$ o $e$, no admite esta reducción.
+\end{CuandoNoSirve}
+\end{Herramienta}

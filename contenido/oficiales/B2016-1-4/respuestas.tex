@@ -1,0 +1,101 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2016 · Sección 1 · Pregunta 4 (B2016-1-4)
+%  Por práctica: 1–3 pistas graduadas, Respuesta, solución completa en
+%  Cuenta y «Si se obtuvo…». Cada SolucionPractica empieza con el
+%  contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Escribir cada premisa como «si …, entonces …» y pasarla a su contrapositiva: ¿qué dicen sobre un número con $M = 1$?}
+\Pista{Con $M = 1$ las dos premisas fuerzan $L$ y $N$: solo queda un número posible. Leer \cnum{3} como una implicación.}
+\Pista{Para refutar \cnum{2} basta un conjunto con ese número y otro con $M = 2$ y $L = 1$.}
+\Respuesta{\Valor{1}{1}\Valor{2}{0}\Valor{3}{1}}
+\begin{Cuenta}
+\F{\M{L = 2 \Rightarrow M = 2 \qquad N = 1 \Rightarrow M = 2}}{premisas en forma de implicación}
+\F{Contrapositivas: \M{M = 1 \Rightarrow L = 1 \qquad M = 1 \Rightarrow N = 2}}{$M \neq 2$ es $M = 1$; $L \neq 2$ es $L = 1$; $N \neq 1$ es $N = 2$}
+\F{La primera es la conclusión \cnum{1}: se deduce}{contrapositiva de una premisa}
+\F{\cnum{3}: «no hay números con $N = 1$ y $M = 1$» dice \M{N = 1 \Rightarrow M = 2}, la segunda premisa: se deduce}{$M \neq 1$ es $M = 2$}
+\F{El único número con $M = 1$ es $211$, y existe}{$M = 1$ fuerza $L = 1$ y $N = 2$; premisa de existencia}
+\F{Conjunto de prueba: $S = \{211,\ 121\}$}{un número con $M = 1$ y otro con $M = 2$}
+\F{En $211$ ninguna hipótesis se cumple; en $121$, $M = 2$: las dos implicaciones valen en $S$}{la tesis, $M = 2$, es cierta en $121$}
+\F{\cnum{2}: $121$ tiene $L = 1$ y $M = 2$, luego es falsa en $S$}{contraejemplo: no se deduce}
+\end{Cuenta}
+\SiSeObtuvo{$1$, $1$, $1$}{se tomó \cnum{2} por equivalente de \cnum{1}. Es su recíproca, «si $L = 1$, entonces $M = 1$», y $121$ la contradice.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Escribir las dos implicaciones y sus contrapositivas: observar que se encadenan, $L = 2 \Rightarrow M = 2 \Rightarrow N = 2$.}
+\Pista{Con $N = 1$ la cadena fija las otras dos cifras; con $N = 2$ revisar todavía «si $L = 2$, entonces $M = 2$» para descartar el número prohibido.}
+\Pista{Una afirmación de existencia se deduce si la cumple un número presente en todo conjunto admisible; para contar, elegir al menos uno de los números permitidos con $N = 2$.}
+\Respuesta{(1) (a) no se deduce; (b) se deduce; (c) se deduce. (2) Hay 7 conjuntos.}
+\begin{Cuenta}
+\F{\M{M = 2 \Rightarrow N = 2 \qquad L = 2 \Rightarrow M = 2}}{implicaciones dadas; se encadenan en $L = 2 \Rightarrow N = 2$}
+\F{Contrapositivas: \M{N = 1 \Rightarrow M = 1 \Rightarrow L = 1}}{cifras en $\{1, 2\}$: el único número permitido con $N = 1$ es $111$}
+\F{Con $N = 2$, la segunda implicación prohíbe $212$ ($L = 2$, $M = 1$): quedan $211$, $221$ y $222$}{números prohibidos: $112$, $121$, $122$ y $212$}
+\F{(1) (a) $S = \{111,\ 211\}$ cumple las cuatro condiciones y no tiene ningún número con $L = 2$: no se deduce}{contraejemplo}
+\F{(b) Todo conjunto admisible contiene a $111$, que tiene $L = 1$: se deduce}{premisa de existencia: hay un número con $N = 1$}
+\F{(c) Encadenar $L = 2 \Rightarrow M = 2$ y $M = 2 \Rightarrow N = 2$ da $L = 2 \Rightarrow N = 2$: se deduce}{ningún número permitido tiene $L = 2$ y $N = 1$}
+\F{(2) Hay que incluir a $111$ y elegir al menos uno de los tres números permitidos con $N = 2$}{premisas de existencia}
+\F{\M{2^3 - 1 = 7}}{subconjuntos no vacíos de $\{211,\ 221,\ 222\}$}
+\end{Cuenta}
+\SiSeObtuvo{$15$}{se dieron por válidos los cuatro números con $N = 2$, olvidando que $212$ viola «si $L = 2$, entonces $M = 2$». Si se obtuvo $8$, se contó también $\{111\}$, que viola la existencia de un número con $N = 2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Cada premisa es una implicación: escribirla y pasarla a su contrapositiva.}
+\Pista{Para (2), ¿puede existir un cliente de café frío sin leche y sin azúcar sin violar ninguna premisa?}
+\Pista{(3) es una afirmación de existencia: ¿qué cliente existe seguro, y qué sabemos de él?}
+\Respuesta{(1) Se deduce. (2) No se deduce. (3) Se deduce.}
+\begin{Cuenta}
+\F{Premisas: «con leche $\Rightarrow$ frío» y «con azúcar $\Rightarrow$ frío»; hay clientes de café frío y de café caliente}{formalización}
+\F{Contrapositivas: «caliente $\Rightarrow$ sin leche» y «caliente $\Rightarrow$ sin azúcar»}{si no $q$, entonces no $p$; cada pregunta tiene solo dos opciones}
+\F{(1) es la primera contrapositiva: se deduce}{equivale a una premisa}
+\F{(3) Existe un cliente de café caliente, y no toma azúcar: hay clientes sin azúcar, se deduce}{premisa de existencia y segunda contrapositiva}
+\F{(2) Conjunto de prueba: un cliente de café frío sin leche y sin azúcar, y otro de café caliente sin leche y sin azúcar}{nadie toma leche ni azúcar}
+\F{En ese conjunto se cumplen las dos implicaciones, y hay clientes de café frío y de café caliente}{premisas cumplidas, también las de existencia}
+\F{El cliente de café frío no toma leche: (2) es falsa, no se deduce}{contraejemplo}
+\end{Cuenta}
+\SiSeObtuvo{«(2) se deduce»}{se confundió con la recíproca de «con leche $\Rightarrow$ frío». La premisa solo dice que quien toma leche toma café frío, no que todo el que lo toma frío lo tome con leche.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Las afirmaciones (1), (3) y (4) comparan la suma y el producto de dos números positivos: es la desigualdad entre las medias aritmética y geométrica (\VerHerramienta{ALG.AMGM}). Escribirla con $x + y$ y $\sqrt{xy}$.}
+\Pista{En (1), (3) y (4), sustituir la hipótesis en $x + y \ge 2\sqrt{xy}$ y tomar raíces o cuadrados, que conservan el orden entre números no negativos.}
+\Pista{Una afirmación «si $p$, entonces $q$» no se deduce si existe un caso con $p$ cierta y $q$ falsa (\VerHerramienta{ALG.LOGICA}): para (2) y (5), buscar un par concreto con números sencillos.}
+\Respuesta{(1) Se deduce. (2) No se deduce; por ejemplo, $\bigl(\frac{1}{2},\ \frac{1}{2}\bigr)$. (3) Se deduce. (4) Se deduce. (5) No se deduce; por ejemplo, $\bigl(2,\ \frac{1}{2}\bigr)$.}
+\begin{Cuenta}
+\F{Para $x, y > 0$: \M{x + y \ge 2\sqrt{xy}}}{AM-GM: $\bigl(\sqrt{x} - \sqrt{y}\bigr)^2 \ge 0$}
+\F{(1) Si $x + y = 2$: \M{2 \ge 2\sqrt{xy}}, luego \M{\sqrt{xy} \le 1} y \M{xy \le 1}}{AM-GM con la hipótesis; elevar al cuadrado conserva el orden entre números no negativos}
+\F{(2) Con $x = y = \frac{1}{2}$: $xy = \frac{1}{4} \le 1$, pero $x + y = 1 \ne 2$: no se deduce}{contraejemplo: hipótesis cierta y tesis falsa}
+\F{(3) Si $xy = 1$: \M{x + y \ge 2\sqrt{xy} = 2\sqrt{1} = 2}}{AM-GM con $xy = 1$}
+\F{(4) Si $xy > 1$: \M{x + y \ge 2\sqrt{xy} > 2\sqrt{1} = 2}}{AM-GM; $\sqrt{xy} > 1$ porque la raíz es creciente}
+\F{(5) Con $x = 2$ e $y = \frac{1}{2}$: $xy = 1$, pero $x + y = \frac{5}{2} \ne 2$: no se deduce}{contraejemplo}
+\F{Con $xy = 1$, la suma vale $2$ solo si $x = y = 1$: $x + \dfrac{1}{x} = 2 \iff (x - 1)^2 = 0$}{caso de igualdad de AM-GM; en (5), $x = 2$ no lo cumple}
+\end{Cuenta}
+\SiSeObtuvo{(2) «se deduce»}{se tomó (2) por equivalente a (1). Es su recíproca: $(\frac{1}{2},\ \frac{1}{2})$ cumple $xy \le 1$ y no cumple $x + y = 2$.}
+\SiSeObtuvo{(5) «se deduce»}{con $xy = 1$ AM-GM solo da $x + y \ge 2$, con igualdad únicamente si $x = y = 1$; para $x = 2$ e $y = \frac{1}{2}$ la suma es $\frac{5}{2}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Con las premisas del problema solo son posibles $112$, $211$, $212$, $221$ y $222$. ¿Qué número debe prohibir la premisa añadida para que se deduzca \cnum{3}, y cuáles debe dejar posibles para que \cnum{2} siga sin deducirse y se cumplan las premisas de existencia?}
+\Pista{Una premisa «si $X = x$, entonces $Y = y$» prohíbe exactamente los números con $X = x$ e $Y \neq y$. Debe prohibir $211$ y no $212$, que solo difieren en la cifra $L$: ¿puede no nombrar a $L$?}
+\Pista{Separar los casos $Y = L$ y $X = L$, y comprobar cada candidata en $112$ y en $212$.}
+\Respuesta{(1) Cuatro premisas: «si $M = 1$, entonces $L = 2$», «si $L = 1$, entonces $M = 2$», «si $N = 2$, entonces $L = 2$» y «si $L = 1$, entonces $N = 1$». (2) Las dos últimas, cada una contrapositiva de la otra; con ellas, por ejemplo, $\{112,\ 212\}$.}
+\begin{Cuenta}
+\F{Números posibles con las premisas del problema: \M{112,\ 211,\ 212,\ 221,\ 222}}{método general de la Discusión: $N = 1$ fuerza $M = 1$ y $L = 2$; con $N = 2$ valen todos}
+\F{\cnum{3} se deduce si y solo si ningún número posible tiene $M = 1$ y $L = 1$: la premisa añadida debe prohibir $211$, el único de la lista con esa propiedad}{una conclusión «no hay números con …» falla si un número posible la contradice}
+\F{\cnum{2} no se deduce si sigue siendo posible algún número con $M = 1$ y $N = 2$: quitado $211$, solo queda $212$, que no debe prohibirse}{$212$ es el testigo de que \cnum{2} no se deduce}
+\F{Tampoco debe prohibirse $112$, el único número posible con $N = 1$: sin él ningún conjunto cumpliría las premisas, y toda conclusión, también \cnum{2}, se deduciría}{premisa de existencia de un número con $N = 1$; con $212$ posible se cumple la de $N = 2$}
+\F{«Si $X = x$, entonces $Y = y$» prohíbe exactamente los números con $X = x$ e $Y \neq y$}{una implicación solo falla con hipótesis cierta y tesis falsa}
+\F{$211$ y $212$ solo difieren en $L$: una premisa que no nombre a $L$ prohíbe los dos o ninguno. La premisa añadida debe nombrar a $L$}{hay que prohibir $211$ y conservar $212$}
+\F{Si $Y = L$: como $211$ tiene $L = 1$, la tesis es $L = 2$, y la hipótesis debe cumplirse en $211$: «si $N = 2$, entonces $L = 2$» o «si $M = 1$, entonces $L = 2$»}{en $211$, $N = 2$ y $M = 1$}
+\F{Si $X = L$: la hipótesis es $L = 1$, la cifra $L$ de $211$, y la tesis debe ser falsa en $211$: «si $L = 1$, entonces $N = 1$» o «si $L = 1$, entonces $M = 2$»}{en $211$ son falsas $N = 1$ y $M = 2$}
+\F{Las cuatro respetan $112$ y $212$: los dos tienen $L = 2$, que cumple la tesis de las dos primeras y no cumple la hipótesis de las dos últimas}{ninguna de las cuatro prohíbe $112$ ni $212$}
+\F{(1) Son cuatro premisas, en dos pares de contrapositivas: «si $M = 1$, entonces $L = 2$» con «si $L = 1$, entonces $M = 2$», y «si $N = 2$, entonces $L = 2$» con «si $L = 1$, entonces $N = 1$»}{cada premisa y su contrapositiva prohíben los mismos números}
+\F{(2) «Si $M = 1$, entonces $L = 2$» es la propia \cnum{3}, «no hay números con $M = 1$ y $L = 1$», escrita como implicación. La premisa nueva es «si $N = 2$, entonces $L = 2$», o su contrapositiva}{añadir \cnum{3} como premisa la hace deducible sin más}
+\F{Con «si $N = 2$, entonces $L = 2$», los números posibles son \M{112,\ 212,\ 222}: quedan prohibidos $211$ y $221$, los de $N = 2$ y $L = 1$}{ninguno de los tres tiene $M = 1$ y $L = 1$: \cnum{3} se deduce}
+\F{Conjunto de prueba: $\{112,\ 212\}$. En $112$ no se cumple ninguna hipótesis ($N = 1$, $M = 1$, $L = 2$); en $212$, $N = 2$ y $L = 2$ hacen ciertas las tres tesis}{se cumplen las cinco premisas: las dos de existencia, las dos del problema y la añadida}
+\F{$212$ tiene $M = 1$ y $N = 2$: \cnum{2} es falsa en ese conjunto, y no se deduce}{contraejemplo}
+\end{Cuenta}
+\SiSeObtuvo{«si $N = 2$, entonces $M = 2$»}{esa premisa prohíbe $211$, de modo que \cnum{3} se deduce, pero prohíbe también $212$, el único testigo que quedaba contra \cnum{2}, y \cnum{2} pasa a deducirse. Es la contrapositiva de la propia \cnum{2}, «si $M = 1$, entonces $N = 1$».}
+\SiSeObtuvo{solo «si $M = 1$, entonces $L = 2$»}{es la conclusión \cnum{3} reescrita, no una premisa nueva. Faltan su contrapositiva y el par «si $N = 2$, entonces $L = 2$», «si $L = 1$, entonces $N = 1$», que aparece al exigir que la premisa prohíba $211$ y conserve $212$.}
+\end{SolucionPractica}

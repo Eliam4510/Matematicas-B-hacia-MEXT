@@ -1,0 +1,8 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\sqrt{2}",
+    "-1"
+  ],
+  "notas": "sqrt(2)sin(x+pi/4) con x+pi/4 en [-pi/4, 3pi/4] => max sqrt(2), min -1."
+}

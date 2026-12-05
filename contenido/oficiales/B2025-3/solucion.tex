@@ -1,0 +1,56 @@
+\begin{Estrategia}
+Los índices enteros acotados en las dos fórmulas indican que cada conjunto es una progresión finita. La segunda contiene pares: basta filtrar por paridad la primera progresión, como en la \VerHerramienta{SUC.CONJ}. MEXT evalúa cómo se cuentan y suman los términos comunes bajo dos topes, y si al invertir la suma se reconoce que varios cortes pueden dar la misma intersección.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{El último término común}
+\begin{Cuenta}
+\F{$3k+1$ es par exactamente cuando $k$ es impar.}{$3k$ tiene la misma paridad que $k$}
+\F{\M{k=2j-1\ \Longrightarrow\ 3k+1=6j-2}}{$j\ge1$ recorre los índices impares}
+\F{\M{U=\min(3\cdot18+1,2\cdot25)=\min(55,50)=50}}{los dos topes}
+\F{\M{6\cdot 8-2=46\le50<52=6\cdot9-2}}{términos comunes ideales consecutivos a ambos lados del tope}
+\end{Cuenta}
+\Parte{(2)}{Contar intersección y unión}
+\begin{Cuenta}
+\F{\M{U=\min(3\cdot44+1,2\cdot77)=133}}{ahora limita el conjunto $A$}
+\F{\M{6\cdot22-2=130\le133<136=6\cdot23-2}}{el término $22$ es el último admitido}
+\F{\M{|A(44)\cup B(77)|=44+77-22=99}}{se resta la intersección contada dos veces}
+\end{Cuenta}
+\Parte{(3)}{Recuperar el corte a partir de la suma}
+\begin{Cuenta}
+\F{\M{S_J=\dfrac{J}{2}\bigl(4+(6J-2)\bigr)=J(3J+1)}}{suma de los primeros $J$ términos comunes}
+\F{\M{3J^2+J-252=(J-9)(3J+28)=0}}{$J$ entero positivo, de modo que $3J+28>0$ y solo puede anularse $J-9$}
+\F{\M{252=9(3\cdot9+1)=9\cdot28}}{la suma crece estrictamente con $J$ porque se agregan positivos, así que $J=9$ es el único valor}
+\F{\M{6\cdot9-2=52,\quad6\cdot10-2=58,\quad58\le91}}{términos consecutivos disponibles en $A(30)$, cuyo tope es $91$}
+\F{\M{52\le2n<58\ \iff\ 26\le n\le28}}{el corte admite $52$ y excluye $58$}
+\end{Cuenta}
+\end{Solucion}
+\Respuesta{\Valor{1}{46}\Valor{2}{22}\Valor{3}{99}\Valor{4}{26}\Valor{5}{28}\Valor{6}{52}}
+
+\begin{Discusion}
+\Apartado{Qué ocurre al agotar la lista fija}
+En este problema el término común siguiente todavía pertenece a $A(30)$. Si se pidiera la suma de todos los pares de $A(30)$, bastaría alcanzar el último y no habría cota superior para $n$. Al invertir una suma, primero se comprueba que el prefijo cabe en el conjunto fijo y después se distingue si queda un término siguiente.
+\Apartado{Contar por índices en vez de por valores}
+Las dos listas permiten expresar el valor común como $6j-2$. El índice en $A$ es $2j-1$ y el índice en $B$ es $3j-1$. Contar la intersección equivale a contar los enteros positivos que satisfacen simultáneamente $2j-1\le m$ y $3j-1\le n$. Esta forma hace explícito qué lista se agota primero.
+\begin{Cuenta}
+\F{\M{3(2j-1)+1=2(3j-1)=6j-2}}{dos representaciones del mismo valor}
+\end{Cuenta}
+\Apartado{Elección bajo reloj}
+\begin{MetodoDirecto}{Método directo}{≈ 5 min · filtrado por paridad}
+Reconocer el paso $6$ y comparar cada tope con los dos términos que lo rodean. Para la suma, como $3J^2\approx252$, probar $J$ cerca de $\sqrt{84}\approx9.2$: con $J=9$ se obtiene $9\cdot28=252$.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 8 min · congruencias y ecuación cuadrática}
+Igualar las expresiones con índices distintos, resolver la congruencia y aplicar las dos cotas a la progresión común. Despejar $J$ en la ecuación de suma cuando no aparezca de inmediato una factorización entera.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $52=2\cdot26$, el único valor posible es $n=26$.}
+\DondeError{Se obtuvo el menor corte que incluye $52$. El corte puede aumentar mientras el siguiente término común, $58$, siga fuera.}
+\Comprobacion{Probar un corte más: con $n=27$, $2n=54$ todavía queda entre $52$ y $58$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Dos progresiones aritméticas finitas de pasos positivos $d$ y $e$ comparten los enteros que cumplen ambas congruencias y están en ambos recorridos. Si hay un primer término común, los siguientes avanzan con paso $\operatorname{mcm}(d,e)$ hasta el menor de los últimos términos.
+\Regla Al invertir una suma de términos comunes positivos, hallar primero cuántos incluye. Acotar el corte entre el último incluido y el primero excluido, cuando este exista.
+\end{LoQueTeLlevas}

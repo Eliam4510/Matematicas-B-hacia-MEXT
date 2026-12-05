@@ -1,0 +1,69 @@
+% =====================================================================
+%  Cara B · MEXT 2016 · Sección 1 · Pregunta 4 (B2016-1-4)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+Una conclusión «se deduce» de las premisas si es verdadera en todo conjunto de números que las cumple; basta un conjunto que las cumpla y la contradiga para que no se deduzca (\VerHerramienta{ALG.LOGICA}). MEXT evalúa si se distingue \idea{la contrapositiva, que se deduce, de la recíproca, que no}: \cnum{1} es la contrapositiva de «si $M = 2$, entonces $N = 2$», porque cada cifra vale $1$ o $2$, y \cnum{2} es la recíproca de \cnum{1}. Pasamos las premisas a implicaciones, reconocemos \cnum{1} y, para \cnum{2} y \cnum{3}, buscamos un conjunto de prueba que cumpla las cuatro premisas, también las dos de existencia.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{Premisas en forma de implicación:\newline
+   \M{M = 2 \Rightarrow N = 2 \qquad L = 1 \Rightarrow N = 2}}{«si …, entonces …»}
+\F{Contrapositiva de la primera: \M{N \neq 2 \Rightarrow M \neq 2}, es decir, \M{N = 1 \Rightarrow M = 1}. Es la conclusión \cnum{1}: se deduce}{si no $q$, entonces no $p$; cada cifra es $1$ o $2$}
+\F{Contrapositiva de la segunda: \M{N = 1 \Rightarrow L = 2}}{misma regla}
+\F{Con \cnum{1}: el único número con $N = 1$ es $112$, y existe}{$N = 1$ fuerza $M = 1$ y $L = 2$; premisa de existencia}
+\F{Con $N = 2$ las dos premisas se cumplen, sean cuales sean $M$ y $L$: $211$, $212$, $221$ y $222$ son posibles}{su conclusión, $N = 2$, ya es cierta}
+\F{Negar \cnum{2} y \cnum{3}: hace falta un número posible con $M = 1$ y $N = 2$, y otro con $M = 1$ y $L = 1$. El $211$ sirve para las dos y es posible, porque $N = 2$}{la negación de «no hay …» es «hay uno»}
+\F{Conjunto de prueba: $S = \{112,\ 211\}$}{$211$, el testigo; $112$, el número con $N = 1$ que pide la existencia}
+\F{En $112$, $M = 1$ y $L = 2$: ninguna hipótesis se cumple; en $211$, $N = 2$}{las dos implicaciones se cumplen en $S$}
+\F{\cnum{2}: $211$ tiene $M = 1$ y $N = 2$, luego \cnum{2} es falsa en $S$}{contraejemplo: \cnum{2} no se deduce}
+\F{\cnum{3}: $211$ tiene $M = 1$ y $L = 1$, luego \cnum{3} es falsa en $S$}{el mismo conjunto: \cnum{3} no se deduce}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{1}\Valor{2}{0}\Valor{3}{0}}
+
+\begin{Discusion}
+\Apartado{Qué conjuntos cumplen las premisas}Con las contrapositivas, los números posibles son $112$, el único con $N = 1$, y los cuatro con $N = 2$ (la lista está en el método general). Por las dos premisas de existencia, un conjunto las cumple si contiene a $112$ y al menos a uno de los cuatro: hay $2^4 - 1 = 15$ conjuntos. De ahí sale qué conclusiones se deducen: «no hay números con …» se deduce si y solo si ninguno de los cinco números posibles tiene la propiedad prohibida; «hay números con …», si y solo si la cumple $112$, que está en todos los conjuntos, o la cumplen los cuatro con $N = 2$, porque alguno siempre está. Así, «hay un número con $L = 2$» se deduce, y «hay un número con $M = 2$» no, pues $S$ no tiene ninguno. Por eso pesan las premisas de existencia: el conjunto de prueba debe contener a $112$ y a un número con $N = 2$. Si «varios» se leyera como «tres o más», bastaría añadir $222$: $\{112,\ 211,\ 222\}$ también cumple las premisas y contradice \cnum{2} y \cnum{3}.
+
+\Apartado{La matemática detrás: contrapositiva y recíproca}«Si $p$, entonces $q$» solo falla con un caso que cumple $p$ y no $q$; «si no $q$, entonces no $p$» falla con el mismo caso, de modo que son equivalentes. La recíproca, «si $q$, entonces $p$», falla con otros casos. Lo vemos con los números:
+% verif: limpiar
+\begin{Cuenta}
+\F{Violan «$M = 2 \Rightarrow N = 2$» los números con $M = 2$ y $N = 1$: $121$ y $122$}{una implicación falla con hipótesis cierta y tesis falsa}
+\F{Violan \cnum{1} los números con $N = 1$ y $M = 2$: $121$ y $122$}{los mismos: premisa y \cnum{1} son equivalentes}
+\F{Violan \cnum{2} los números con $M = 1$ y $N = 2$: $211$ y $212$}{otros distintos: \cnum{2} es la recíproca de \cnum{1}}
+\end{Cuenta}
+Para \cnum{3}, «si $M = 1$, entonces $L = 2$», haría falta encadenar una implicación que parta de $M = 1$ con otra que llegue a $L = 2$, y no hay cadena: las dos premisas terminan en $N = 2$, y sus contrapositivas parten de $N = 1$. Que ninguna premisa nombre juntas a $M$ y $L$ no basta por sí solo, porque dos premisas pueden encadenarse a través de $N$, como en la práctica con variación. Lo que decide es el testigo: con $N = 2$ valen cualesquiera $M$ y $L$, y por eso $211$ es posible. La misma distinción de sentido decide \VerProblema{B2010-3}, donde «necesaria» y «suficiente» son una misma inclusión leída en sentidos opuestos.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1.5 min · conclusiones «si …, entonces …» y «no hay números con …»}
+\begin{Cuenta}
+\F{\cnum{1} es la contrapositiva de «$M = 2 \Rightarrow N = 2$»: se deduce}{$N \neq 2 \Rightarrow M \neq 2$, con cifras $1$ y $2$}
+\F{$S = \{112,\ 211\}$ cumple las premisas y falla \cnum{2} y \cnum{3}}{$211$: $M = 1$, $N = 2$, $L = 1$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · lista de los ocho números, vale para toda conclusión}
+\begin{Cuenta}
+\F{Los ocho números, de $111$ a $222$. Se tachan $111$ y $121$ ($N = 1$, $L = 1$) y $121$ y $122$ ($N = 1$, $M = 2$)}{violan una premisa: hipótesis cierta y tesis $N = 2$ falsa}
+\F{Quedan $112$, $211$, $212$, $221$ y $222$}{cinco números posibles}
+\F{\cnum{1} la cumplen los cinco: solo $112$ tiene $N = 1$, y su $M$ es $1$}{se deduce}
+\F{\cnum{2} la violan $211$ y $212$; \cnum{3} la viola $211$}{pueden estar en el conjunto: no se deducen}
+\end{Cuenta}
+El método directo solo decide implicaciones y negaciones de existencia; la lista decide cualquier conclusión, también las de existencia.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Las conclusiones \cnum{1} y \cnum{2} dicen lo mismo: «si $N = 1$, entonces $M = 1$» y «no hay números con $M = 1$ y $N = 2$». Como \cnum{1} se deduce, \cnum{2} también, y se marcan $1$, $1$, $0$.}
+\DondeError{\cnum{2} es la recíproca de \cnum{1}, «si $M = 1$, entonces $N = 1$», y la recíproca no se deduce de una implicación. Con $S = \{112,\ 211\}$ se cumplen las cuatro premisas y $211$ tiene $M = 1$ y $N = 2$.}
+\Comprobacion{Buscar un número con $M = 1$ y $N = 2$ que no viole ninguna premisa: $211$ las cumple, porque su cifra $N$ ya es $2$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla «Si $p$, entonces $q$» equivale a «si no $q$, entonces no $p$», y no a «si $q$, entonces $p$»; con cifras que valen $1$ o $2$, «no es $2$» significa «es $1$».
+\Regla Una conclusión no se deduce si existe un conjunto que cumple todas las premisas, también las de existencia, y la contradice: se escribe ese conjunto y se comprueba premisa por premisa.
+\Regla Para decidir varias conclusiones a la vez, se listan los casos posibles y se tachan los que violan alguna premisa.
+\end{LoQueTeLlevas}

@@ -1,0 +1,98 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2012 · Sección 2 (B2012-2)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Derivar $f(x) = e^{-2x}$ aplicando la regla de la cadena y escribir la tangente en $\mathrm{P}(a, e^{-2a})$ factorizando $e^{-2a}$.}
+\Pista{Hallar los cortes con los ejes y comprobar que ambos son positivos para $a > -1/2$.}
+\Pista{Derivar $S(a)$, extraer el factor positivo $e^{-2a}$ y estudiar el signo en $(-1/2, \infty)$.}
+\Respuesta{\Valor{1}{$\dfrac{1}{4}(2a + 1)^2 e^{-2a}$}\Valor{2}{$\dfrac{1}{e}$}}
+% verif dato: f(x) = exp(-2*x)
+% verif: y = exp(-2*a)*(2*a + 1 - 2*x); x_0 = (2*a + 1)/2; y_0 = (2*a + 1)*exp(-2*a); S(a) = (2*a + 1)**2*exp(-2*a)/4
+\begin{Cuenta}
+\F{$f(x) = e^{-2x}$, de donde $f'(x) = -2e^{-2x}$ y $f'(a) = -2e^{-2a}$}{regla de la cadena}
+\F{Tangente: $y = -2e^{-2a}(x - a) + e^{-2a} = e^{-2a}(2a + 1 - 2x)$}{factor común $e^{-2a}$}
+\F{Cortes: $x_0 = \dfrac{2a + 1}{2} > 0$ y $y_0 = (2a + 1)e^{-2a} > 0$}{pues $a > -1/2$ y $e^{-2a} > 0$}
+\F{\M{S(a) = \dfrac{1}{2}\,x_0\,y_0 = \dfrac{1}{4}(2a + 1)^2 e^{-2a}}}{ambos catetos son positivos}
+\F{\Ini{S'(a)}{= \dfrac{1}{4}\Bigl[4(2a + 1)e^{-2a} - 2(2a + 1)^2 e^{-2a}\Bigr]}}{regla del producto}
+\F{\Sig{= \dfrac{1}{2}(2a + 1)(1 - 2a)e^{-2a}}}{factor común $\frac{1}{2}(2a + 1)e^{-2a} > 0$}
+\F{En $(-1/2, \infty)$, $S'(a) > 0$ en $(-1/2, 1/2)$ y $S'(a) < 0$ en $(1/2, \infty)$}{signo de $1 - 2a$}
+\F{Máximo global único en $a = \dfrac{1}{2}$: $S\!\left(\dfrac{1}{2}\right) = \dfrac{1}{4}\cdot 2^2 e^{-1} = \dfrac{1}{e}$}{}
+\F{Comprobación: $x_0 = 2a \iff \dfrac{2a + 1}{2} = 2a \iff a = \dfrac{1}{2}$}{punto medio de los cortes}
+\end{Cuenta}
+\SiSeObtuvo{$\dfrac{2}{e}$}{se omitió el factor $\frac{1}{2}$ al despejar el corte $x_0$ de $2a + 1 - 2x = 0$, escribiendo $x_0 = 2a + 1$ en lugar de $(2a + 1)/2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Escribir la tangente a $y = 3 - x^2$ en $\mathrm{P}(a, 3 - a^2)$ y calcular sus cortes con ambos ejes para $a > 0$.}
+\Pista{Como $a > 0$, ambos cortes son positivos: escribir $S(a) = \frac{1}{2}x_0 y_0$ y expandir el numerador dividiendo término a término por el denominador para derivar como suma de potencias de $a$.}
+\Pista{Factorizar el numerador de $S'(a)$ para estudiar su signo en todo $(0, \infty)$.}
+\Respuesta{$S(a) = \dfrac{(3 + a^2)^2}{4a}$; mínimo global $4$, alcanzado en $a = 1$.}
+% verif dato: f(x) = 3 - x**2
+% verif: y = -2*a*x + 3 + a**2; x_0 = (3 + a**2)/(2*a); y_0 = 3 + a**2; S(a) = (3 + a**2)**2/(4*a)
+\begin{Cuenta}
+\F{$f'(x) = -2x$; tangente en $\mathrm{P}(a, 3 - a^2)$: $y = -2a(x - a) + 3 - a^2 = -2ax + 3 + a^2$}{}
+\F{Cortes: $x_0 = \dfrac{3 + a^2}{2a} > 0$ y $y_0 = 3 + a^2 > 0$}{ambos positivos pues $a > 0$}
+\F{\M{S(a) = \dfrac{1}{2}\,x_0\,y_0 = \dfrac{(3 + a^2)^2}{4a} = \dfrac{a^3}{4} + \dfrac{3a}{2} + \dfrac{9}{4a}}}{expansión para derivar directo}
+\F{\Ini{S'(a)}{= \dfrac{3a^2}{4} + \dfrac{3}{2} - \dfrac{9}{4a^2} = \dfrac{3(a^4 + 2a^2 - 3)}{4a^2}}}{denominador común $4a^2 > 0$}
+\F{\Sig{= \dfrac{3(a^2 + 3)(a + 1)(a - 1)}{4a^2}}}{factorización en $a^2$}
+\F{Para $a > 0$, $\dfrac{3(a^2 + 3)(a + 1)}{4a^2} > 0$: $S'(a) < 0$ en $(0, 1)$ y $S'(a) > 0$ en $(1, \infty)$}{signo de $a - 1$}
+\F{Mínimo global único en $a = 1$: $S(1) = \dfrac{(3 + 1)^2}{4 \cdot 1} = 4$}{valor mínimo}
+\F{Comprobación: $x_0 = 2a \iff \dfrac{3 + a^2}{2a} = 2a \iff a = 1$}{con $a > 0$: punto medio de los cortes}
+\end{Cuenta}
+\SiSeObtuvo{$a = \sqrt{3}$}{ese valor anula $3 - a^2$ (corte de la parábola con el eje $x$), donde la tangente sigue formando un triángulo de área $S(\sqrt{3}) = 3\sqrt{3} \approx 5.20 > 4$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Escribir la tangente en $\mathrm{P}(a, 1/a^2)$ y hallar sus cortes con los ejes: ambos son positivos para $a > 0$.}
+\Pista{La longitud del segmento es $L = \sqrt{x_0^2 + y_0^2}$: minimizar $L$ equivale a minimizar $L^2 = x_0^2 + y_0^2$, que es una suma de potencias de $a$.}
+\Pista{Derivar $L^2$, factorizar el numerador de la derivada y estudiar su signo en todo $(0, \infty)$.}
+\Respuesta{Longitud mínima $\dfrac{3\sqrt{3}}{2}$, alcanzada en $a = \sqrt{2}$.}
+% verif dato: f(x) = x**(-2)
+% verif: y = -2*x/a**3 + 3/a**2; x_0 = 3*a/2; y_0 = 3/a**2; L2 = 9*a**2/4 + 9/a**4
+\begin{Cuenta}
+\F{$f'(x) = -2x^{-3}$; tangente en $\mathrm{P}$: $y = -\frac{2}{a^3}(x - a) + \frac{1}{a^2} = -\frac{2}{a^3}\,x + \frac{3}{a^2}$}{$y = f'(a)(x - a) + f(a)$}
+\F{Cortes: $x_0 = \dfrac{3a}{2} > 0$ e $y_0 = \dfrac{3}{a^2} > 0$}{pues $a > 0$}
+\F{\Ini{L^2}{= x_0^2 + y_0^2 = \dfrac{9a^2}{4} + \dfrac{9}{a^4}}}{teorema de Pitágoras}
+\F{\Ini{(L^2)'}{= \dfrac{9a}{2} - \dfrac{36}{a^5} = \dfrac{9(a^6 - 8)}{2a^5}}}{denominador común $2a^5 > 0$}
+\F{Para $a > 0$: $(L^2)' < 0$ en $(0, \sqrt{2})$, $(L^2)' = 0$ en $a = \sqrt{2}$ y $(L^2)' > 0$ en $(\sqrt{2}, \infty)$}{signo de $a^6 - 8$, con $a^6 = 8 \iff a = \sqrt{2}$}
+\F{Mínimo global único en $a = \sqrt{2}$: $L^2 = \frac{9 \cdot 2}{4} + \frac{9}{4} = \frac{27}{4}$ y $L = \frac{3\sqrt{3}}{2}$}{$L = \sqrt{27/4}$}
+\end{Cuenta}
+\SiSeObtuvo{$\dfrac{27}{4}$}{es el cuadrado de la longitud mínima, $L^2$; falta la raíz, $L = \sqrt{27/4} = 3\sqrt{3}/2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Para derivar $2^{-x}$ se pasa a base $e$: $2^{-x} = e^{-x \ln 2}$ (\VerHerramienta{LOG.BASE}). La derivada lleva el factor $-\ln 2$. Escribir la tangente en $\mathrm{P}$ y leer sus cortes con los ejes.}
+\Pista{Con $a > -\frac{1}{\ln 2}$ ambos cortes son positivos y el área es $\frac{1}{2}x_0 y_0$. Para el máximo, extraer de $S'(a)$ el factor positivo y estudiar el signo del otro factor en todo el intervalo, como en el problema original.}
+\Pista{El valor de $a$ que resulta contiene $\frac{1}{\ln 2}$: por cambio de base, $\frac{1}{\ln 2} = \log_2 e$, y $2^{-\log_2 e} = \frac{1}{e}$.}
+\Respuesta{(1) $S(a) = \dfrac{\ln 2}{2}\,2^{-a}\left(a + \dfrac{1}{\ln 2}\right)^2$. (2) El máximo es $\dfrac{2}{e \ln 2} = \dfrac{2}{e}\log_2 e \approx 1.06$, y se alcanza en $a = \dfrac{1}{\ln 2} = \log_2 e \approx 1.44$.}
+% verif dato: f(x) = 2**(-x)
+\begin{Cuenta}
+\F{(1) \M{2^{-x} = e^{-x \ln 2}}}{cambio de base: $b^u = e^{u \ln b}$}
+\F{$f'(x) = -\ln 2 \cdot 2^{-x}$, de donde $f'(a) = -\ln 2 \cdot 2^{-a}$}{regla de la cadena en $e^{-x \ln 2}$}
+\F{\Ini[Tangente en $\mathrm{P}$:]{y}{= -\ln 2 \cdot 2^{-a}(x - a) + 2^{-a}}}{$y = f'(a)(x - a) + f(a)$}
+\F{\Sig{= 2^{-a}\bigl(1 + a \ln 2 - x \ln 2\bigr)}}{factor común $2^{-a}$}
+\F{\Sig{= 2^{-a} \cdot \ln 2 \cdot \left(a + \dfrac{1}{\ln 2} - x\right)}}{factor común $\ln 2$ en el paréntesis}
+\F{Corte con el eje $x$ ($y = 0$): \M{x_0 = a + \dfrac{1}{\ln 2}}}{se cancela $2^{-a}\ln 2 > 0$}
+\F{Corte con el eje $y$ ($x = 0$): \M{y_0 = 2^{-a} \cdot \ln 2 \cdot \left(a + \dfrac{1}{\ln 2}\right)}}{$y_0 = 2^{-a}(1 + a \ln 2)$}
+\F{Como $a > -\dfrac{1}{\ln 2}$, se tiene $x_0 > 0$ e $y_0 > 0$}{$2^{-a}\ln 2 > 0$: el triángulo está en el primer cuadrante}
+\F{\Ini[Área:]{S(a)}{= \dfrac{1}{2}\,x_0\,y_0 = \dfrac{1}{2}\left(a + \dfrac{1}{\ln 2}\right) \cdot 2^{-a} \cdot \ln 2 \cdot \left(a + \dfrac{1}{\ln 2}\right)}}{catetos $x_0 > 0$ e $y_0 > 0$}
+\F{\Sig{= \dfrac{\ln 2}{2}\,2^{-a}\left(a + \dfrac{1}{\ln 2}\right)^2}}{}
+\end{Cuenta}
+% verif dato: S(a) = log(2)*2**(-a)*(a + 1/log(2))**2/2; c = 1/log(2)
+\begin{Cuenta}
+\F{(2) Sea $c = \dfrac{1}{\ln 2}$: $S(a) = \dfrac{\ln 2}{2}\,2^{-a}(a + c)^2$ y $2^{-a} = e^{-a \ln 2}$}{notación; base $e$ para derivar}
+\F{\Ini{S'(a)}{= \dfrac{\ln 2}{2}\,2^{-a}\Bigl[2(a + c) - \ln 2 \cdot (a + c)^2\Bigr]}}{regla del producto; $(2^{-a})' = -\ln 2 \cdot 2^{-a}$}
+\F{\Sig{= \dfrac{\ln 2}{2}\,2^{-a}(a + c)\bigl[2 - \ln 2 \cdot (a + c)\bigr]}}{factor común $a + c$}
+\F{\Sig{= \dfrac{\ln 2}{2}\,2^{-a}(a + c)(1 - a \ln 2)}}{$\ln 2 \cdot c = 1$, luego $2 - \ln 2 \cdot (a + c) = 1 - a \ln 2$}
+\F{En $(-c, \infty)$, $\dfrac{\ln 2}{2}\,2^{-a}(a + c) > 0$: $S'(a)$ tiene el signo de $1 - a \ln 2$}{$a + c > 0$ y $2^{-a} > 0$}
+\F{$1 - a \ln 2 > 0 \iff a < c$: $S$ crece en $(-c, c]$ y decrece en $[c, \infty)$. Máximo global único en $a = c$}{cambio de signo único de $+$ a $-$}
+\F{\M{a = c = \dfrac{1}{\ln 2} = \dfrac{\ln e}{\ln 2} = \log_2 e \approx 1.443}}{cambio de base: $\log_2 e = \frac{\ln e}{\ln 2}$}
+\F{\M{2^{-a} = 2^{-\log_2 e} = \dfrac{1}{e}}}{$2^{\log_2 e} = e$}
+\F{\Ini{S(c)}{= \dfrac{\ln 2}{2} \cdot \dfrac{1}{e}\left(\dfrac{2}{\ln 2}\right)^2}}{$c + c = \frac{2}{\ln 2}$}
+\F{\Sig{= \dfrac{\ln 2}{2e} \cdot \dfrac{4}{(\ln 2)^2} = \dfrac{2}{e \ln 2}}}{simplificación de $\ln 2$}
+\F{\Sig{= \dfrac{2}{e}\log_2 e \approx 1.061}}{$\frac{1}{\ln 2} = \log_2 e$; $\frac{2}{e \ln 2} \approx \frac{2}{1.8842}$}
+\F{Comprobación con $x_0 = 2a$ (P es el punto medio entre los cortes): \M{a + c = 2a \iff a = c}}{misma condición que $S'(a) = 0$}
+\end{Cuenta}
+\SiSeObtuvo{$S(a) = \frac{1}{2}(a + 1)^2\,2^{-a}$}{se derivó $2^{-x}$ como $-2^{-x}$, sin el factor $\ln 2$ que sale al escribirlo $e^{-x \ln 2}$. La pendiente es $-2^{-a}\ln 2$, y los cortes con los ejes llevan $\frac{1}{\ln 2}$ en lugar de $1$.}
+\SiSeObtuvo{$\dfrac{2}{e}$ como máximo}{es el máximo del problema con base $e$. Con base $2$ aparece el factor $\frac{1}{\ln 2}$ y el máximo es $\frac{2}{e \ln 2} \approx 1.06$, no $\frac{2}{e} \approx 0.74$.}
+\end{SolucionPractica}

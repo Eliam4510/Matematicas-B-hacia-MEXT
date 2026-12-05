@@ -1,0 +1,113 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2008 · Sección 2 (B2008-2)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Dos lados y el ángulo comprendido dan el tercero por la ley de cosenos; con él y su ángulo opuesto, la ley de senos da el circunradio.}
+\Pista{Como $\angle\mathrm{B}$ es agudo, $\mathrm{D}$ está en el arco opuesto a $\mathrm{B}$ y $\angle\mathrm{ADC}$ es el suplemento de $\angle\mathrm{B}$.}
+\Pista{El área de $\mathrm{ABCD}$ es la de $\triangle\mathrm{ABC}$ más $\frac{1}{2}xy\sin\angle\mathrm{ADC}$, con $x = \mathrm{AD}$, $y = \mathrm{DC}$: la ley de cosenos en $\triangle\mathrm{ACD}$ y $x^2 + y^2 \ge 2xy$ acotan $xy$.}
+\Respuesta{\Valor{1}{$\sqrt{57}$}\Valor{2}{$\sqrt{19}$}\Valor{3}{$\dfrac{75\sqrt{3}}{4}$}}
+% verif dato: a = 7; c = 8; B = pi/3
+% verif: AC = sqrt(57); R = sqrt(19)
+\begin{Cuenta}
+\F{\Ini[Ley de cosenos:]{\mathrm{AC}^2}{= a^2 + c^2 - 2ac\cos B}}{$a = \mathrm{BC} = 7$, $c = \mathrm{AB} = 8$}
+\F{\Sig{= 7^2 + 8^2 - 2 \cdot 7 \cdot 8 \cdot \dfrac{1}{2}}}{$\cos 60^\circ = \frac{1}{2}$}
+\F{\Sig{= 49 + 64 - 56 = 57}}{}
+\F{De donde $\mathrm{AC} = \sqrt{57}$}{$\mathrm{AC} > 0$}
+\F{\Ini[Ley de senos:]{2R}{= \dfrac{\mathrm{AC}}{\sin B} = \dfrac{\sqrt{57}}{\sqrt{3}/2} = 2\sqrt{19}}}{$\frac{\sqrt{57}}{\sqrt{3}} = \sqrt{19}$, luego $R = \sqrt{19}$}
+\F{\Ini[Ángulo opuesto:]{\angle\mathrm{ADC}}{= 180^\circ - B = 120^\circ}}{$B < 90^\circ$: $\mathrm{D}$ en el arco opuesto a $\mathrm{B}$}
+\F{\Ini{S_{\mathrm{ABC}}}{= \dfrac{1}{2}ac\sin B = \dfrac{1}{2} \cdot 7 \cdot 8 \cdot \dfrac{\sqrt{3}}{2} = 14\sqrt{3}}}{fija}
+\F{\Ini{\mathrm{AC}^2}{= x^2 + y^2 - 2xy\cos 120^\circ = x^2 + y^2 + xy = 57}}{ley de cosenos en $\triangle\mathrm{ACD}$}
+\F{\M{57 = x^2 + y^2 + xy \ge 3xy,\quad\text{es decir,}\quad xy \le 19}}{$x^2 + y^2 \ge 2xy$; igualdad si $x = y = \sqrt{19}$}
+\F{\Ini{S_{\mathrm{ACD}}}{= \dfrac{1}{2}xy\sin 120^\circ \le \dfrac{\sqrt{3}}{4} \cdot 19 = \dfrac{19\sqrt{3}}{4}}}{punto medio del arco}
+\F{\Ini{S_{\max}}{= 14\sqrt{3} + \dfrac{19\sqrt{3}}{4} = \dfrac{56\sqrt{3} + 19\sqrt{3}}{4} = \dfrac{75\sqrt{3}}{4}}}{}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{113\sqrt{3}}{4}$}{se tomó $\angle\mathrm{D} = \angle\mathrm{B} = 60^\circ$: queda $57 = x^2 + y^2 - xy \ge xy$, $xy \le 57$ y $14\sqrt{3} + \frac{57\sqrt{3}}{4} = \frac{113\sqrt{3}}{4}$; ese valor corresponde a un $\mathrm{D}$ del mismo lado de $\mathrm{AC}$ que $\mathrm{B}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Con $\angle\mathrm{B}$ obtuso, el arco $\mathrm{AC}$ que no contiene a $\mathrm{B}$ es el mayor, y $\mathrm{D}$ está en él.}
+\Pista{Los ángulos opuestos de $\mathrm{ABCD}$ siguen siendo suplementarios, de modo que en la ley de cosenos de $\triangle\mathrm{ACD}$ interviene el coseno de $60^\circ$.}
+\Respuesta{$\mathrm{AC} = 7$; $R = \dfrac{7\sqrt{3}}{3}$; área máxima $16\sqrt{3}$, con $\triangle\mathrm{ACD}$ equilátero.}
+% verif dato: a = 5; c = 3; B = 2*pi/3
+% verif: AC = 7; R = 7*sqrt(3)/3
+\begin{Cuenta}
+\F{\Ini[Ley de cosenos:]{\mathrm{AC}^2}{= a^2 + c^2 - 2ac\cos B}}{$a = \mathrm{BC} = 5$, $c = \mathrm{AB} = 3$}
+\F{\Sig{= 5^2 + 3^2 - 2 \cdot 5 \cdot 3 \cdot \left(-\dfrac{1}{2}\right)}}{$\cos 120^\circ = -\frac{1}{2}$}
+\F{\Sig{= 25 + 9 + 15 = 49}}{$\mathrm{AC} = 7$}
+\F{\Ini[Ley de senos:]{2R}{= \dfrac{\mathrm{AC}}{\sin B} = \dfrac{7}{\sqrt{3}/2} = \dfrac{14}{\sqrt{3}}}}{$\sin 120^\circ = \frac{\sqrt{3}}{2}$}
+\F{\Sig{= \dfrac{14\sqrt{3}}{3}}}{racionalizando, $R = \dfrac{7\sqrt{3}}{3}$}
+\F{\Ini[Ángulo opuesto:]{\angle\mathrm{ADC}}{= 180^\circ - B = 60^\circ}}{$\mathrm{D}$ en el arco mayor, opuesto a $\mathrm{B}$}
+\F{\Ini{S_{\mathrm{ABC}}}{= \dfrac{1}{2}ac\sin B = \dfrac{1}{2} \cdot 5 \cdot 3 \cdot \dfrac{\sqrt{3}}{2} = \dfrac{15\sqrt{3}}{4}}}{fija}
+\F{\Ini{\mathrm{AC}^2}{= x^2 + y^2 - 2xy\cos 60^\circ = x^2 + y^2 - xy = 49}}{ley de cosenos en $\triangle\mathrm{ACD}$}
+\F{\M{49 = x^2 + y^2 - xy \ge 2xy - xy = xy}\newline
+   \M{\text{de donde}\quad xy \le 49}}{igualdad si $x = y = 7 = \mathrm{AC}$: $\triangle\mathrm{ACD}$ equilátero}
+\F{\Ini{S_{\mathrm{ACD}}}{= \dfrac{1}{2}xy\sin 60^\circ \le \dfrac{\sqrt{3}}{4} \cdot 49 = \dfrac{49\sqrt{3}}{4}}}{punto medio del arco mayor}
+\F{\Ini{S_{\max}}{= \dfrac{15\sqrt{3}}{4} + \dfrac{49\sqrt{3}}{4} = \dfrac{64\sqrt{3}}{4} = 16\sqrt{3}}}{}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{47\sqrt{3}}{6}$}{se tomó $\angle\mathrm{D} = \angle\mathrm{B} = 120^\circ$: queda $49 = x^2 + y^2 + xy \ge 3xy$, $xy \le \frac{49}{3}$ y $\frac{15\sqrt{3}}{4} + \frac{49\sqrt{3}}{12} = \frac{47\sqrt{3}}{6}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{En $\triangle\mathrm{PAB}$ se conocen $\mathrm{AB}$ y su ángulo opuesto: la ley de senos da un circunradio constante, luego $\mathrm{P}$ está en una circunferencia fija por $\mathrm{A}$ y $\mathrm{B}$.}
+\Pista{El centro está en $x = 0$. Como $\angle\mathrm{APB}$ es obtuso, $\mathrm{P}$ recorre el arco menor, del lado de $\mathrm{AB}$ opuesto al centro.}
+\Pista{Con $x = \mathrm{PA}$, $y = \mathrm{PB}$, la ley de cosenos acota $xy$ (área) y, al desarrollar $(x + y)^2$, también $x + y$ (perímetro).}
+\Respuesta{Centro $(0, -\sqrt{3})$ y radio $2\sqrt{3}$; área máxima $3\sqrt{3}$ en $\mathrm{P}(0, \sqrt{3})$; perímetro máximo $6 + 4\sqrt{3}$.}
+% verif dato: c = 6; phi = 2*pi/3
+% verif: R = 2*sqrt(3); k = sqrt(3)
+\begin{Cuenta}
+\F{\Ini[Ley de senos en $\triangle\mathrm{PAB}$:]{2R}{= \dfrac{\mathrm{AB}}{\sin\varphi} = \dfrac{6}{\sqrt{3}/2} = \dfrac{12}{\sqrt{3}} = 4\sqrt{3}}}{$\mathrm{AB} = 6$, $\varphi = 120^\circ$; $R = 2\sqrt{3}$}
+\F{El centro es $\mathrm{O}(0, -k)$, con $k > 0$ por estar del lado opuesto a $\mathrm{P}$:\newline
+   \M{\mathrm{OA}^2 = 3^2 + k^2 = R^2 = 12,\quad\text{es decir,}\quad k = \sqrt{3}}}{ángulo obtuso: $\mathrm{P}$ en el arco menor}
+\F{La circunferencia es $x^2 + (y + \sqrt{3})^2 = 12$, de centro $(0, -\sqrt{3})$ y radio $2\sqrt{3}$}{$y > 0$ da el arco menor}
+\F{El punto más alto del arco es $\mathrm{P}(0, \sqrt{3})$, pues $-\sqrt{3} + 2\sqrt{3} = \sqrt{3}$}{extremo del radio vertical}
+\F{\Ini{S_{\max}}{= \dfrac{1}{2}\,\mathrm{AB}\cdot\sqrt{3} = \dfrac{1}{2} \cdot 6 \cdot \sqrt{3} = 3\sqrt{3}}}{altura máxima sobre $\mathrm{AB}$}
+\F{\Ini[Comprobación con $x = \mathrm{PA}$, $y = \mathrm{PB}$:]{36}{= x^2 + y^2 - 2xy\cos 120^\circ = x^2 + y^2 + xy \ge 3xy}}{ley de cosenos y $x^2 + y^2 \ge 2xy$}
+\F{De donde $xy \le 12$ y $S = \dfrac{1}{2}xy\sin 120^\circ \le \dfrac{\sqrt{3}}{4} \cdot 12 = 3\sqrt{3}$}{igualdad si $x = y = 2\sqrt{3} = \mathrm{PA}$ en $\mathrm{P}(0, \sqrt{3})$}
+\F{\Ini[Perímetro:]{(x + y)^2}{= x^2 + y^2 + 2xy = 36 + xy \le 36 + 12 = 48}}{$x^2 + y^2 + xy = 36$ y $xy \le 12$}
+\F{De donde $x + y \le 4\sqrt{3}$ y\newline
+   \M{\text{perímetro} = 6 + x + y \le 6 + 4\sqrt{3}}}{igualdad en $x = y = 2\sqrt{3}$, el mismo $\mathrm{P}$}
+\end{Cuenta}
+\SiSeObtuvo{$9\sqrt{3}$}{se tomó el centro $(0, \sqrt{3})$, del mismo lado que $\mathrm{P}$: ese arco es el mayor y ve $\mathrm{AB}$ bajo $60^\circ$, no bajo $120^\circ$. Entonces la altura máxima es $\sqrt{3} + 2\sqrt{3} = 3\sqrt{3}$ y el área, $\frac{1}{2} \cdot 6 \cdot 3\sqrt{3} = 9\sqrt{3}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{$\mathrm{D}$ y $\mathrm{B}$ quedan en lados opuestos de $\mathrm{AC}$: $\angle\mathrm{ADC}$ es el suplemento de $\angle\mathrm{B}$ (\VerHerramienta{GEO.CICLICO}), y la ley de cosenos en $\triangle\mathrm{ACD}$ liga $x$, $y$ y $\mathrm{AC}$.}
+\Pista{Dada la suma $x + y$, la ecuación anterior da el producto $xy$; entonces $x$ e $y$ son las raíces de $t^2 - (x + y)\,t + xy = 0$ (\VerHerramienta{CUA.VIETA}).}
+\Pista{En (3), que $x$ e $y$ sean reales y positivos exige discriminante no negativo y producto positivo (\VerHerramienta{CUA.DISC}). Un par $(x, y)$ con $x \ne y$ da dos posiciones de $\mathrm{D}$, que se corresponden por la simetría respecto de la mediatriz de $\mathrm{AC}$.}
+\Respuesta{(1) $\mathrm{AC} = 7$ y $x^2 + y^2 + xy = 49$. (2) $x = 3$, $y = 5$, o $x = 5$, $y = 3$. (3) $7 < k \le \dfrac{14\sqrt{3}}{3}$: hay dos puntos $\mathrm{D}$ si $k < \dfrac{14\sqrt{3}}{3}$ y uno solo, el punto medio del arco, si $k = \dfrac{14\sqrt{3}}{3}$.}
+% verif: AC = 7
+\begin{Cuenta}
+\F{(1) \Ini[Ley de cosenos en $\triangle\mathrm{ABC}$:]{\mathrm{AC}^2}{= 5^2 + 8^2 - 2 \cdot 5 \cdot 8\cos 60^\circ}}{$\mathrm{AB} = 5$, $\mathrm{BC} = 8$}
+\F{\Sig{= 25 + 64 - 40 = 49}}{$\cos 60^\circ = \frac{1}{2}$}
+\F{De donde $\mathrm{AC} = 7$}{$\mathrm{AC} > 0$}
+\F{$\mathrm{D}$ está del lado de $\mathrm{AC}$ opuesto a $\mathrm{B}$:\newline
+   \M{\angle\mathrm{ADC} = 180^\circ - \angle\mathrm{B} = 120^\circ}}{ángulos opuestos de $\mathrm{ABCD}$}
+\F{\Ini[Ley de cosenos en $\triangle\mathrm{ACD}$:]{\mathrm{AC}^2}{= x^2 + y^2 - 2xy\cos 120^\circ}}{lado opuesto al ángulo de $120^\circ$}
+\F{\Sig{= x^2 + y^2 + xy = 49}}{$\cos 120^\circ = -\frac{1}{2}$ y $\mathrm{AC}^2 = 49$}
+\end{Cuenta}
+\begin{Cuenta}
+\F{(2) \M{x^2 + y^2 + xy = (x + y)^2 - xy}}{$(x + y)^2 = x^2 + y^2 + 2xy$}
+\F{Con $x + y = 8$:\newline
+   \M{49 = 8^2 - xy \iff xy = 15}}{sustituir en $x^2 + y^2 + xy = 49$}
+\F{$x$ e $y$ son las raíces de $t^2 - 8t + 15 = 0$}{suma $8$ y producto $15$}
+\F{\M{t^2 - 8t + 15 = (t - 3)(t - 5) = 0 \iff t = 3 \ \text{o} \ t = 5}}{factorización}
+\F{Comprobación: $3^2 + 5^2 + 3 \cdot 5 = 9 + 25 + 15 = 49$}{ecuación del inciso (1)}
+\end{Cuenta}
+\begin{Cuenta}
+\F{(3) Con $x + y = k$:\newline
+   \M{xy = k^2 - 49}}{$(x + y)^2 - xy = 49$}
+\F{$x$ e $y$ son las raíces de\newline
+   \M{t^2 - kt + (k^2 - 49) = 0}}{suma $k$ y producto $k^2 - 49$}
+\F{\Ini[Discriminante:]{\Delta}{= k^2 - 4\,(k^2 - 49) = 196 - 3k^2}}{$b^2 - 4ac$}
+\F{Raíces reales: \M{\Delta \ge 0 \iff k \le \dfrac{14}{\sqrt{3}} = \dfrac{14\sqrt{3}}{3}}}{$k > 0$}
+\F{Raíces positivas: suma $k > 0$ y\newline
+   \M{xy = k^2 - 49 > 0 \iff k > 7}}{dos raíces reales de suma y producto positivos son positivas}
+\F{Si $7 < k \le \frac{14\sqrt{3}}{3}$, el triángulo de lados $x$, $y$ y $7$ existe y su ángulo opuesto a $7$ mide $120^\circ$}{$(x + y)^2 = 49 + xy > 49$ y $(x - y)^2 = 49 - 3xy < 49$; ley de cosenos}
+\F{Entonces existe un único $\mathrm{D}$ con $\mathrm{DA} = x$ y $\mathrm{CD} = y$ del lado opuesto a $\mathrm{B}$, y está en el arco}{el punto que ve $\mathrm{AC}$ bajo $120^\circ$ desde ese lado está en la circunferencia}
+\F{Si $\Delta > 0$, las raíces $t_1 \ne t_2$ dan los pares $(t_1, t_2)$ y $(t_2, t_1)$: dos puntos $\mathrm{D}$, simétricos respecto de la mediatriz de $\mathrm{AC}$}{intercambiar $\mathrm{DA}$ y $\mathrm{CD}$ es reflejar}
+\F{Si $\Delta = 0$, $x = y = \dfrac{k}{2} = \dfrac{7\sqrt{3}}{3}$: un solo $\mathrm{D}$, el punto medio del arco}{raíz doble; es el circunradio $R = \frac{7}{\sqrt{3}}$}
+\F{Para $k = 8$: $7 < 8 < \dfrac{14\sqrt{3}}{3} \approx 8.08$, dos puntos $\mathrm{D}$}{son los del inciso (2): $(x, y) = (3, 5)$ y $(5, 3)$}
+\end{Cuenta}
+\SiSeObtuvo{$x, y = 4 \pm \sqrt{11}$}{en (2), se tomó $\angle\mathrm{ADC} = 60^\circ$ en lugar de $120^\circ$: la ecuación pasa a ser $x^2 + y^2 - xy = 49$ y resulta $xy = 5$. Ese ángulo corresponde a un punto $\mathrm{D}$ del mismo lado de $\mathrm{AC}$ que $\mathrm{B}$.}
+\SiSeObtuvo{$0 < k \le \frac{14\sqrt{3}}{3}$ en (3)}{se omitió la condición $xy > 0$. Con $k = 5$, por ejemplo, $xy = -24$ y las raíces son $8$ y $-3$: no son longitudes.}
+\end{SolucionPractica}

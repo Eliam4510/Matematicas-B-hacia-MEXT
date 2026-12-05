@@ -1,0 +1,10 @@
+{
+  "codigo": "CAL.EXTR",
+  "tipo": "herramienta",
+  "nombre": "Extremos y optimización con la derivada",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

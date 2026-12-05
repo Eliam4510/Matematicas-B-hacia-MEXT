@@ -1,0 +1,10 @@
+{
+  "codigo": "CMB.CUERDAS",
+  "tipo": "herramienta",
+  "nombre": "Regiones determinadas por cuerdas",
+  "estado": "verificado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

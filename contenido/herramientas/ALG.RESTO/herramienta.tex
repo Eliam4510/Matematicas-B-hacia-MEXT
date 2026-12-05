@@ -1,0 +1,41 @@
+% =====================================================================
+%  Herramienta · Teorema del resto y raíces dobles (ALG.RESTO)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2018 · Sección 1 · Pregunta 3). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+% verif dato: P(x) = (x - c)**2*(x + 3); D(x) = (x - c)**2*(x + 1); R(x) = 2*(x - c)**2
+\FiguraLateral[La gráfica toca el eje $x$ en la raíz doble $c$ y lo cruza en la simple.]{herramienta}
+\begin{Resultado}
+Sean $P$, $D \neq 0$ polinomios y $c$ un número.
+\Entrada{Resto.}El resto de $P$ entre $x - c$ es $P(c)$: $x - c$ divide a $P$ si y solo si $P(c) = 0$.
+\Entrada{Raíz doble.}$(x - c)^2$ divide a $P$ si y solo si $P(c) = P^{\prime}(c) = 0$.
+\Entrada{Resto general.}El resto $R$ de $P$ entre $D$, de grado menor que el de $D$, \idea{toma en las raíces de $D$ los valores de $P$}, y en las dobles, los de $P^{\prime}$.
+\Entrada{Congruencias.}$A \equiv B \pmod{D}$ si $D$ divide a $A - B$; se suman, se multiplican y se elevan a potencias. $P \equiv R$ módulo $D$ y módulo cada divisor de $D$; $R$ es el único de grado menor que el de $D$ con $P \equiv R \pmod{D}$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{$P(x) = (x - c)\,Q(x) + r$, con $r$ constante; en $x = c$: $P(c) = 0 \cdot Q(c) + r = r$}{división entre $x - c$; el sumando con $x - c$ se anula}
+\F{Si $P = (x - c)^2 S$: $P'(x) = 2(x - c)\,S(x) + (x - c)^2 S'(x)$, de donde $P(c) = 0$ y $P'(c) = 0$}{regla del producto}
+\F{Recíproco: $P(c) = 0$ da $P = (x - c)\,T$ y $P'(x) = T(x) + (x - c)\,T'(x)$, de donde $P'(c) = T(c)$. Si además $P'(c) = 0$: $T(c) = 0$, $T = (x - c)\,S$ y $P = (x - c)^2 S$}{teorema del resto aplicado a $P$ y a $T$; regla del producto}
+\F{$P = DQ + R$ da $P - R = DQ$: $P \equiv R \pmod{D}$, y también módulo cada divisor de $D$}{$D$ divide a $P - R$}
+\F{Si $R_1 \equiv R_2 \pmod{D}$ y los dos tienen grado menor que el de $D$, $D$ divide a $R_1 - R_2$, de grado menor: $R_1 = R_2$}{un múltiplo no nulo de $D$ tiene grado mayor o igual que el de $D$}
+\F{$P = DQ + R$ da $P' = D'Q + DQ' + R'$; con $D(c) = 0$ queda $P(c) = R(c)$, y si además $D'(c) = 0$, $P'(c) = R'(c)$}{evaluar en $c$}
+\F{$AC - BE = A\,(C - E) + E\,(A - B)$}{múltiplo de $D$ si $A \equiv B$, $C \equiv E$}
+\F{Con $C = A^{k-1}$ y $E = B^{k-1}$: $A \equiv B$ da $A^k \equiv B^k$\FinDemostracion}{inducción sobre $k$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Un polinomio con parámetros que debe ser divisible por $(x - c)^2$, tener una raíz doble en $c$ o ser tangente al eje $x$ en $c$ (\VerProblema{B2018-1-3}; como tangencia al eje, \VerProblema{B2015-3}): las dos condiciones $P(c) = 0$ y $P^{\prime}(c) = 0$ dan un sistema de dos ecuaciones en los parámetros, lineal si estos aparecen en primer grado.
+\item Se conocen los restos de un mismo polinomio entre dos o más divisores y se pide el resto entre otro divisor formado con factores de aquellos (\VerProblema{B2020-1-4}): cada resto dado se lee como valores de $P$, y de $P^{\prime}$ en las raíces dobles (entre $(x - c)^2$, el resto es $P(c) + P^{\prime}(c)(x - c)$); el resto pedido, de grado menor que su divisor, sale de un sistema lineal con tantas ecuaciones como el grado de ese divisor.
+\item El resto de una potencia grande entre un divisor de grado 2, como $x^{2007}$ entre $x^2 - x + 1$ (\VerProblema{B2008-1-2}): se busca una congruencia sencilla, $x^k \equiv \pm 1$, multiplicando el divisor por un factor que lo complete a $x^k \pm 1$ (una suma o diferencia de cubos, por ejemplo), y se escribe el exponente como múltiplo de $k$ más un residuo. La misma reducción, con números en lugar de polinomios, sirve en \VerProblema{B2009-1-1}.
+\item Un parámetro que no debe importar (señal: \ingles{regardless of the value of $a$}): si el parámetro aparece en primer grado, se ordena $P$ según él, $P = A(x) + a\,B(x)$, y se busca la raíz común $c$ de $A$ y $B$; después se divide entre $x - c$ y se estudia el cociente, comprobando si $c$ es raíz también de él (\VerProblema{B2024-2}). Es la idea de «para todo $k$» de \VerProblema{B2013-1-2}.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+El teorema da el resto, no el cociente: $x^3 - 6x^2 + 11x - 6$ tiene resto $0$ al dividir entre $x - 1$, pero el cociente $x^2 - 5x + 6$ exige la regla de Ruffini o la división. Las condiciones $P(c) = P^{\prime}(c) = 0$ aseguran que $(x - c)^2$ divide a $P$, no que $c$ sea una raíz exactamente doble: $(x - 1)^3$ las cumple y tiene raíz triple, y para excluirlo hay que comprobar además $P''(c) \neq 0$. Una condición sobre $P^{\prime}$ pasa al resto solo en las raíces dobles del divisor nuevo: si $c$ es raíz simple de $D$, el dato sobre $P^{\prime}(c)$ no se impone, aunque el enunciado lo dé (\VerProblema{B2020-1-4}), y si su multiplicidad es $m > 2$, hacen falta también las derivadas hasta la de orden $m - 1$. Con un divisor sin raíces racionales, como $x^2 + 1$ o $x^2 + 2x - 2$ (\VerProblema{B2010-2}), los valores $P(c)$ son complejos o llevan radicales y conviene reducir con congruencias, $x^2 \equiv -1$ o $x^2 \equiv -2x + 2$.
+\end{CuandoNoSirve}
+\end{Herramienta}

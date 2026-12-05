@@ -1,0 +1,111 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2014 · Sección 1 · Pregunta 1 (B2014-1-1)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Escribir la suma y el producto de $\sin\theta$ y $\cos\theta$ en función de los coeficientes de $2\sqrt{2}x^2 - (\sqrt{2} + \sqrt{6})x + k = 0$, dividiendo entre $a = 2\sqrt{2}$.}
+\Pista{Usar $(\sin\theta + \cos\theta)^2 = 1 + 2\sin\theta\cos\theta$ y comprobar luego que $D \ge 0$ y que $s$ y $p$ son positivos.}
+\Respuesta{\Valor{1}{$\dfrac{\sqrt{6}}{2}$}}
+% verif: s = (1 + sqrt(3))/2; k = sqrt(6)/2; p = sqrt(3)/4; D = 8 - 4*sqrt(3)
+\begin{Cuenta}
+\F{Por Vieta: $s = \sin\theta + \cos\theta = \dfrac{\sqrt{2} + \sqrt{6}}{2\sqrt{2}} = \dfrac{1 + \sqrt{3}}{2}$}{dividir entre $a = 2\sqrt{2}$; $\sqrt{6} = \sqrt{2}\,\sqrt{3}$}
+\F{$p = \sin\theta\cos\theta = \dfrac{k}{2\sqrt{2}}$}{producto de las raíces: término independiente entre $a$}
+\F{$s^2 = \dfrac{4 + 2\sqrt{3}}{4} = 1 + \dfrac{\sqrt{3}}{2}$, y $s^2 = 1 + 2p = 1 + \dfrac{k}{\sqrt{2}}$}{$\sin^2\theta + \cos^2\theta = 1$}
+\F{$\dfrac{k}{\sqrt{2}} = \dfrac{\sqrt{3}}{2}$, de donde $k = \dfrac{\sqrt{6}}{2}$ y $p = \dfrac{\sqrt{3}}{4}$}{despejar $k$}
+\F{Discriminante: $D = (\sqrt{2} + \sqrt{6})^2 - 4 \cdot 2\sqrt{2} \cdot \dfrac{\sqrt{6}}{2} = 8 + 4\sqrt{3} - 8\sqrt{3}$}{$(\sqrt{2} + \sqrt{6})^2 = 2 + 2\sqrt{12} + 6$; $\sqrt{2}\,\sqrt{6} = 2\sqrt{3}$}
+\F{$D = 8 - 4\sqrt{3} = 2(4 - 2\sqrt{3}) = 2(\sqrt{3} - 1)^2 > 0$}{raíces reales y distintas}
+\F{Raíces $\dfrac{1}{2}$ y $\dfrac{\sqrt{3}}{2}$: $s > 0$ y $p = \dfrac{\sqrt{3}}{4} > 0$, luego son positivas, y $x_1^2 + x_2^2 = s^2 - 2p = 1$}{son $\sin\frac{\pi}{6}$ y $\cos\frac{\pi}{6}$: existe $\theta \in (0, \frac{\pi}{2})$}
+\end{Cuenta}
+\SiSeObtuvo{$k = \frac{\sqrt{3}}{4}$}{se olvidó dividir el término independiente entre $a = 2\sqrt{2}$ al tomar el producto de raíces: con $p = k$ resulta $2k = \frac{\sqrt{3}}{2}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{En $\left(\frac{\pi}{2}, \frac{3\pi}{4}\right)$ se cumple $\sin\theta > -\cos\theta > 0$, por lo que $\sin\theta + \cos\theta > 0$.}
+\Pista{Para $\sin\theta - \cos\theta$, calcular su cuadrado $1 - 2\sin\theta\cos\theta$ y decidir el signo.}
+\Respuesta{$k = 1$ y $\sin\theta - \cos\theta = \dfrac{7}{5}$.}
+% verif: s = 1/5; p = -12/25; k = 1; d = 7/5
+\begin{Cuenta}
+\F{Por Vieta: $s = \sin\theta + \cos\theta = \dfrac{5k}{25} = \dfrac{k}{5}$,\qquad $p = \sin\theta\cos\theta = -\dfrac{12}{25}$}{coeficiente principal $25$}
+\F{$s^2 = 1 + 2p = 1 - \dfrac{24}{25} = \dfrac{1}{25}$, de donde $s = \pm\dfrac{1}{5}$}{$\sin^2\theta + \cos^2\theta = 1$}
+\F{Para $\dfrac{\pi}{2} < \theta < \dfrac{3\pi}{4}$ vale $\sin\theta > \lvert\cos\theta\rvert$, luego $s > 0$ y $s = \dfrac{1}{5}$}{$\sin\theta + \cos\theta > 0$ en $(\frac{\pi}{2}, \frac{3\pi}{4})$}
+\F{$\dfrac{k}{5} = \dfrac{1}{5}$, de donde $k = 1$; además $D = (-5)^2 - 4\cdot 25\cdot(-12) = 1225 > 0$}{las raíces son $\frac{4}{5}$ y $-\frac{3}{5}$}
+\F{$(\sin\theta - \cos\theta)^2 = 1 - 2p = 1 + \dfrac{24}{25} = \dfrac{49}{25}$}{identidad pitagórica}
+\F{Como $\sin\theta > 0 > \cos\theta$, resulta $\sin\theta - \cos\theta = \dfrac{7}{5}$}{signo positivo}
+\end{Cuenta}
+\SiSeObtuvo{$k = -1$}{se tomó $s = -\frac{1}{5}$, que corresponde al intervalo $(\frac{3\pi}{4}, \pi)$, no a $(\frac{\pi}{2}, \frac{3\pi}{4})$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Como $\mathrm{P}$ está en $x + y = \frac{4}{3}$, se conoce $s = \sin\theta + \cos\theta = \frac{4}{3}$; de ahí sale $\sin\theta\cos\theta$.}
+\Pista{Factorizar $\sin^3\theta + \cos^3\theta$ como suma de cubos y sustituir $\sin^2\theta + \cos^2\theta = 1$.}
+\Respuesta{Área $\dfrac{7}{36}$ y $\sin^3\theta + \cos^3\theta = \dfrac{22}{27}$.}
+% verif: s = 4/3; p = 7/18; area = 7/36; suma3 = 22/27
+\begin{Cuenta}
+\F{De la recta: $s = \sin\theta + \cos\theta = \dfrac{4}{3}$ (válido pues $1 < \dfrac{4}{3} < \sqrt{2}$)}{$(4/3)^2 = \frac{16}{9} < 2$}
+\F{$\left(\dfrac{4}{3}\right)^2 = 1 + 2\sin\theta\cos\theta \implies \sin\theta\cos\theta = \dfrac{\frac{16}{9} - 1}{2} = \dfrac{7}{18}$}{$\sin^2\theta + \cos^2\theta = 1$}
+\F{Área del triángulo rectángulo: $S = \dfrac{1}{2}\sin\theta\cos\theta = \dfrac{1}{2}\cdot\dfrac{7}{18} = \dfrac{7}{36}$}{semiproducto de los catetos}
+\F{\Ini{\sin^3\theta + \cos^3\theta}{= (\sin\theta + \cos\theta)(1 - \sin\theta\cos\theta)}}{suma de cubos; $\sin^2\theta + \cos^2\theta = 1$}
+\F{\Sig{= \dfrac{4}{3}\left(1 - \dfrac{7}{18}\right) = \dfrac{4}{3}\cdot\dfrac{11}{18} = \dfrac{22}{27}}}{}
+\end{Cuenta}
+\SiSeObtuvo{área $\frac{7}{18}$}{se calculó $\sin\theta\cos\theta$ sin multiplicar por $\frac{1}{2}$ en la fórmula del área del triángulo.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Las raíces son $\sin\theta$ y $\cos\theta$: su suma y su producto no son independientes, porque $(\sin\theta + \cos\theta)^2 = 1 + 2\sin\theta\cos\theta$ (\VerHerramienta{TRI.PIT}). Con Vieta, la suma y el producto son aquí ambos iguales a $m$.}
+\Pista{Esa relación da una ecuación en $m$ con dos soluciones; solo sirve la que deja raíces reales, y eso lo decide el discriminante (\VerHerramienta{CUA.DISC}).}
+\Pista{Para (2), con $0 \le \theta \le \frac{\pi}{2}$ el seno y el coseno no son negativos: ver qué signo deben tener la suma y el producto de las raíces.}
+\Respuesta{(1) $m = 1 - \sqrt{2}$. (2) No existe ningún $m$: con $m = 1 - \sqrt{2}$ las raíces tienen signos opuestos.}
+\begin{Cuenta}
+\F{(1) Por Vieta: $s = \sin\theta + \cos\theta = m$ y $p = \sin\theta\cos\theta = m$}{$a = 1$, $b = -m$, $c = m$ (\VerHerramienta{CUA.VIETA})}
+\F{\M{s^2 = 1 + 2p \iff m^2 = 1 + 2m}}{$\sin^2\theta + \cos^2\theta = 1$}
+\F{\M{m^2 - 2m - 1 = 0 \iff m = 1 \pm \sqrt{2}}}{fórmula general; $D = 4 + 4 = 8$}
+\F{Discriminante de la ecuación dada: \M{D(m) = m^2 - 4m = m(m - 4)}}{$b^2 - 4ac$ con $a = 1$, $b = -m$, $c = m$}
+\F{Con $m = 1 + \sqrt{2}$: $D = (1 + \sqrt{2})(\sqrt{2} - 3) = -1 - 2\sqrt{2} < 0$}{sin raíces reales: se descarta}
+\F{Con $m = 1 - \sqrt{2}$: $D = (1 - \sqrt{2})(-3 - \sqrt{2}) = 2\sqrt{2} - 1 > 0$}{raíces reales y distintas}
+\F{Para $m = 1 - \sqrt{2}$ las raíces son reales y $x_1^2 + x_2^2 = s^2 - 2p = (3 - 2\sqrt{2}) - 2(1 - \sqrt{2}) = 1$}{suma de cuadrados igual a 1: son $\sin\theta$ y $\cos\theta$ de un $\theta$}
+\F{(2) Si $0 \le \theta \le \dfrac{\pi}{2}$, el seno y el coseno no son negativos: harían falta $s = m \ge 0$ y $p = m \ge 0$}{signos en el primer cuadrante}
+\F{Pero $1 - \sqrt{2} < 0$: con $m = 1 - \sqrt{2}$ las raíces tienen signos opuestos ($p < 0$)}{$\sqrt{2} > 1$}
+\F{El otro candidato, $m = 1 + \sqrt{2} > 0$, ya fue descartado por $D < 0$: no existe tal $m$}{no hay otro valor de $m$ en (1)}
+\end{Cuenta}
+\SiSeObtuvo{$m = 1 + \sqrt{2}$ (o los dos valores $1 \pm \sqrt{2}$)}{se resolvió $m^2 = 1 + 2m$ sin comprobar el discriminante. Con $m = 1 + \sqrt{2}$ la ecuación $x^2 - mx + m = 0$ no tiene raíces reales y no puede haber $\sin\theta$ ni $\cos\theta$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{En cada ecuación, calcular la suma $s$ y el producto $p$ de las soluciones con Vieta y comparar $s^2 - 2p$, la suma de los cuadrados de las soluciones, con 1.}
+\Pista{La relación $s^2 - 2p = 1$ es necesaria, pero no suficiente: también hacen falta soluciones reales (discriminante) y, con $0 \le \theta \le \frac{\pi}{2}$, no negativas (signos de $s$ y $p$).}
+\Pista{Para (2), escribir la suma como un solo seno, $\sin\theta + \cos\theta = \sqrt{2}\sin\left(\theta + \frac{\pi}{4}\right)$, como en el método general de la solución, y tener en cuenta que $\theta + \frac{\pi}{4}$ está en $\left[\frac{\pi}{4}, \frac{3\pi}{4}\right]$. Con $-5$, hallar antes $c$ con la misma relación $s^2 - 2p = 1$.}
+\Respuesta{(1) Solo (A). (B) no cumple $s^2 - 2p = 1$; (C) no tiene soluciones reales; (D) tiene soluciones negativas. (2) En (A), $\sin\left(\theta + \frac{\pi}{4}\right) = \dfrac{\sqrt{3}}{2}$ y $\theta = \dfrac{\pi}{12}$ o $\dfrac{5\pi}{12}$. Con $-5$, $c = \dfrac{9}{8}$ y $\sin\left(\theta + \frac{\pi}{4}\right) = \dfrac{5\sqrt{2}}{8}$: $\theta \approx 17.1^\circ$ o $72.9^\circ$, que no son ángulos notables.}
+% verif: s = sqrt(6)/2; p = 1/4; D = 8
+\begin{Cuenta}
+\F{(1) (A): $s = \dfrac{2\sqrt{6}}{4} = \dfrac{\sqrt{6}}{2}$ y $p = \dfrac{1}{4}$; \M{s^2 - 2p = \dfrac{3}{2} - \dfrac{1}{2} = 1}}{suma de los cuadrados de las soluciones}
+\F{$D = (2\sqrt{6})^2 - 4 \cdot 4 \cdot 1 = 24 - 16 = 8 > 0$; $s > 0$ y $p > 0$}{raíces reales y positivas}
+% verif: limpiar
+% verif: s = sqrt(6)/2; p = 1/5; D = 70
+\F{(B): $s = \dfrac{5\sqrt{6}}{10} = \dfrac{\sqrt{6}}{2}$ y $p = \dfrac{2}{10} = \dfrac{1}{5}$; \M{s^2 - 2p = \dfrac{3}{2} - \dfrac{2}{5} = \dfrac{11}{10} \neq 1}}{la suma de cuadrados no es 1}
+\F{Sus soluciones, $\dfrac{5\sqrt{6} \pm \sqrt{70}}{20}$, son reales ($D = 150 - 80 = 70 > 0$), pero $\dfrac{5\sqrt{6} + \sqrt{70}}{20} > 1$}{ningún seno ni coseno supera 1}
+% verif: limpiar
+% verif: s = sqrt(3); p = 1; D = -1
+\F{(C): $s = \sqrt{3}$ y $p = 1$; \M{s^2 - 2p = 3 - 2 = 1}}{sí cumple la relación}
+\F{Pero $D = 3 - 4 = -1 < 0$: no hay soluciones reales}{la relación sola no basta}
+% verif: limpiar
+% verif: s = -sqrt(6)/2; p = 1/4; D = 8
+\F{(D): $s = -\dfrac{\sqrt{6}}{2}$ y $p = \dfrac{1}{4}$; \M{s^2 - 2p = \dfrac{3}{2} - \dfrac{1}{2} = 1}}{sí cumple la relación}
+\F{$D = 24 - 16 = 8 > 0$, pero $s < 0$ y $p > 0$: las dos soluciones son negativas}{no son $\sin\theta$ y $\cos\theta$ con $\theta \in [0, \frac{\pi}{2}]$}
+% verif: limpiar
+\F{(2) (A) es la ecuación del problema oficial con $k = \dfrac{\sqrt{2}}{4}$, multiplicada por $2\sqrt{2}$: \M{2\sqrt{2}\left(\sqrt{2}x^2 - \sqrt{3}x + \dfrac{\sqrt{2}}{4}\right) = 4x^2 - 2\sqrt{6}\,x + 1}}{$2\sqrt{2}\cdot\sqrt{3} = 2\sqrt{6}$}
+% verif: s = sqrt(6)/2; q = sqrt(3)/2
+\F{En (A), \M{s = \sqrt{2}\sin\left(\theta + \dfrac{\pi}{4}\right) = \dfrac{\sqrt{6}}{2}}, de donde \M{\sin\left(\theta + \dfrac{\pi}{4}\right) = \dfrac{\sqrt{6}}{2\sqrt{2}} = \dfrac{\sqrt{3}}{2}}}{composición en un solo seno; $\sqrt{6} = \sqrt{2}\,\sqrt{3}$}
+\F{Con $\theta + \frac{\pi}{4} \in \left[\frac{\pi}{4}, \frac{3\pi}{4}\right]$: $\theta + \frac{\pi}{4} = \frac{\pi}{3}$ o $\frac{2\pi}{3}$}{pues $0 \le \theta \le \frac{\pi}{2}$; seno $\frac{\sqrt{3}}{2}$}
+\F{\M{\theta = \dfrac{\pi}{3} - \dfrac{\pi}{4} = \dfrac{\pi}{12}} o \M{\theta = \dfrac{2\pi}{3} - \dfrac{\pi}{4} = \dfrac{5\pi}{12}}}{las soluciones de (A) son $\sin 15^\circ$ y $\cos 15^\circ = \sin 75^\circ$}
+% verif: limpiar
+% verif: s = 5/4; c = 9/8; p = 9/32; D = 7; q = 5*sqrt(2)/8
+\F{Con $-5$: $s = \dfrac{5}{4}$ y $p = \dfrac{c}{4}$; \M{s^2 = 1 + 2p \iff \dfrac{25}{16} = 1 + \dfrac{c}{2}}, de donde $c = \dfrac{9}{8}$}{$\sin^2\theta + \cos^2\theta = 1$}
+\F{$D = 5^2 - 4 \cdot 4 \cdot \dfrac{9}{8} = 25 - 18 = 7 > 0$; $s > 0$ y $p = \dfrac{9}{32} > 0$}{soluciones reales y positivas, con suma de cuadrados 1}
+\F{\M{\sin\left(\theta + \dfrac{\pi}{4}\right) = \dfrac{s}{\sqrt{2}} = \dfrac{5}{4\sqrt{2}} = \dfrac{5\sqrt{2}}{8}}}{composición en un solo seno; racionalizar}
+\F{$\left(\frac{5\sqrt{2}}{8}\right)^2 = \frac{25}{32}$, que no es $\frac{1}{2}$, $\frac{3}{4}$ ni $1$: no es seno notable}{en $[\frac{\pi}{4}, \frac{3\pi}{4}]$, los senos notables son $\frac{\sqrt{2}}{2}$, $\frac{\sqrt{3}}{2}$ y $1$}
+\F{$\theta + \frac{\pi}{4} \approx 62.1^\circ$ o $117.9^\circ$, de donde $\theta \approx 17.1^\circ$ o $72.9^\circ$}{$\frac{5\sqrt{2}}{8} \approx 0.884$, entre $\frac{\sqrt{3}}{2} \approx 0.866$ y $1$}
+% verif: limpiar
+\end{Cuenta}
+La propiedad que se aprovecha es la de los números del oficial: $s = \frac{\sqrt{6}}{2} = \sqrt{2}\cdot\frac{\sqrt{3}}{2}$, de modo que $\sin\left(\theta + \frac{\pi}{4}\right) = \frac{\sqrt{3}}{2}$ es un seno notable y las soluciones son $\sin 15^\circ$ y $\sin 75^\circ$. La relación $s^2 - 2p = 1$, con soluciones reales y no negativas, es solo la condición de compatibilidad que debe cumplir cualquier ecuación de este tipo: (B) falla en la primera, (C) en la segunda y (D) en la tercera. Con $-5$ la condición se cumple ($c = \frac{9}{8}$), pero $\sin\left(\theta + \frac{\pi}{4}\right) = \frac{5\sqrt{2}}{8}$ y $\theta$ deja de ser un ángulo notable.
+\SiSeObtuvo{que (C) también cumple la condición}{se comprobó solo $s^2 - 2p = 1$. Con $D = -1 < 0$ la ecuación no tiene soluciones reales y no pueden ser $\sin\theta$ ni $\cos\theta$.}
+\SiSeObtuvo{$c = \frac{9}{32}$}{se tomó el producto de las soluciones igual a $c$, sin dividir entre $a = 4$: con $p = c$ resulta $\frac{25}{16} = 1 + 2c$.}
+\end{SolucionPractica}

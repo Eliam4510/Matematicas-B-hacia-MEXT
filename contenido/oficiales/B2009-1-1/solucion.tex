@@ -1,0 +1,80 @@
+% =====================================================================
+%  Cara B · MEXT 2009 · Sección 1 · Pregunta 1 (B2009-1-1)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Modelo: contenido/oficiales/B2019-1-3/.
+% =====================================================================
+% verif dato: omega = -1/2 + sqrt(3)*I/2
+\begin{Estrategia}
+El enunciado no da $\omega$, sino la ecuación que cumple; tiene dos soluciones complejas y el resultado ha de valer para cualquiera de ellas. MEXT evalúa si se evita calcularlas: \idea{multiplicar la ecuación por $\omega - 1$ da $\omega^3 = 1$}, de modo que $\omega$ es una raíz cúbica de la unidad distinta de $1$ (\VerHerramienta{CPX.OPER}). Los exponentes se reducen módulo $3$, $\omega^{10} = \omega$ y $\omega^5 = \omega^2$, y la propia ecuación, $\omega^2 + \omega + 1 = 0$, cierra la cuenta. Calcular $\omega$ con la fórmula de segundo grado y De Moivre sirve de comprobación.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: S = 2
+\begin{Cuenta}
+\F{\M{(\omega - 1)(\omega^2 + \omega + 1) = \omega^3 - 1 = 0}, de donde $\omega^3 = 1$}{se multiplica la ecuación por $\omega - 1$}
+\F{$\omega^{10} = (\omega^3)^3\,\omega = \omega$}{$10 = 3 \cdot 3 + 1$; $\omega^3 = 1$}
+\F{$\omega^5 = \omega^3\,\omega^2 = \omega^2$}{$5 = 3 + 2$; $\omega^3 = 1$}
+\F{\Ini{S}{= \omega^{10} + \omega^5 + 3}}{expresión pedida}
+\F{\Sig{= \omega + \omega^2 + 3}}{exponentes reducidos}
+\F{\Sig{= (\omega^2 + \omega + 1) + 2 = 0 + 2 = 2}}{$3 = 1 + 2$; $\omega^2 + \omega + 1 = 0$}
+\F{Comprobación con $\omega = -\dfrac{1}{2} + \dfrac{\sqrt{3}}{2}i = \cos\dfrac{2\pi}{3} + i\sin\dfrac{2\pi}{3}$: $\omega^2 = \cos\dfrac{4\pi}{3} + i\sin\dfrac{4\pi}{3} = -\dfrac{1}{2} - \dfrac{\sqrt{3}}{2}i$ y $\omega^3 = \cos 2\pi + i\sin 2\pi = 1$}{De Moivre; la otra solución, $-\dfrac{1}{2} - \dfrac{\sqrt{3}}{2}i$, es la conjugada}
+\F{$\omega^{10} + \omega^5 = \omega + \omega^2 = -1$, y $-1 + 3 = 2$}{las partes imaginarias son opuestas}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{2}}
+
+\begin{Discusion}
+\Apartado{Generalización}El resultado depende solo de los restos de los exponentes entre $3$, no de su tamaño:
+% verif: limpiar
+\begin{Cuenta}
+\F{Si $m = 3q + r$, con $r = 0, 1, 2$: $\omega^m = (\omega^3)^q\,\omega^r = \omega^r$}{$\omega^3 = 1$}
+\F{Restos $1$ y $2$: $\omega^a + \omega^b = \omega + \omega^2 = -1$}{ecuación original}
+\F{Restos $0$ y $0$: $\omega^a + \omega^b = 1 + 1 = 2$}{$\omega^0 = 1$}
+\end{Cuenta}
+Los exponentes $10$ y $5$ dejan restos $1$ y $2$, y por eso la suma es un número real. Con restos $1$ y $1$, por ejemplo, queda $2\omega$, que depende de cuál de las dos soluciones sea $\omega$. La idea es la de \VerProblema{B2018-1-5}, con la raíz de la unidad dada por una ecuación y no por su ángulo.
+
+\Apartado{La matemática detrás}Las dos soluciones son $\omega = \cos\frac{2\pi}{3} \pm i\sin\frac{2\pi}{3}$, las raíces cúbicas de la unidad distintas de $1$: $x^3 - 1 = (x - 1)(x^2 + x + 1)$. Trabajar con $\omega$ equivale a trabajar con restos de la división entre $x^2 + x + 1$ (\VerHerramienta{ALG.RESTO}): el valor de un polinomio en una raíz del divisor es el valor de su resto. Es la reducción de \VerProblema{B2008-1-2}: allí el divisor es $x^2 - x + 1$ y, como $x^3 + 1 = (x + 1)(x^2 - x + 1)$, la relación es $x^3 \equiv -1$ módulo $x^2 - x + 1$, en lugar de $x^3 \equiv 1$ módulo $x^2 + x + 1$. Paso a paso, para $P(x) = x^{10} + x^5 + 3$:
+% verif dato: P(x) = x**10 + x**5 + 3
+% verif: limpiar
+\begin{Cuenta}
+\F{$P(x) = (x^2 + x + 1)\,Q(x) + r(x)$, con $r$ de grado a lo sumo $1$}{división con resto entre un divisor de grado $2$}
+\F{$P(\omega) = (\omega^2 + \omega + 1)\,Q(\omega) + r(\omega) = r(\omega)$}{se sustituye $x = \omega$; el divisor se anula}
+\F{$x^3 - 1$ es múltiplo de $x^2 + x + 1$: $x^3 \equiv 1$, $x^{10} \equiv x$ y $x^5 \equiv x^2$ módulo $x^2 + x + 1$}{$x^3 - 1 = (x - 1)(x^2 + x + 1)$}
+\F{$P(x) \equiv x + x^2 + 3 = (x^2 + x + 1) + 2$, de modo que $r(x) = 2$}{se separa el divisor}
+\F{$P(\omega) = r(\omega) = 2$ para las dos soluciones}{el resto es constante}
+\end{Cuenta}
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif dato: omega = -1/2 + sqrt(3)*I/2
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · cualquier exponente, sin calcular $\omega$}
+\begin{Cuenta}
+\F{\M{\omega^3 = 1,\quad \omega^{10} = \omega,\quad \omega^5 = \omega^2}}{se multiplica por $\omega - 1$; exponentes módulo $3$}
+\F{\M{\omega + \omega^2 + 3 = (\omega^2 + \omega + 1) + 2 = 2}}{ecuación original}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · forma trigonométrica, con la solución explícita}
+% verif: limpiar
+% verif dato: omega = -1/2 + sqrt(3)*I/2
+\begin{Cuenta}
+\F{\M{\omega = \dfrac{-1 + \sqrt{3}\,i}{2} = \cos\dfrac{2\pi}{3} + i\sin\dfrac{2\pi}{3}}}{fórmula de segundo grado, con $\sqrt{-3} = \sqrt{3}\,i$}
+\F{\M{\omega^{10} = \cos\dfrac{20\pi}{3} + i\sin\dfrac{20\pi}{3} = \cos\dfrac{2\pi}{3} + i\sin\dfrac{2\pi}{3}}}{De Moivre; $\dfrac{20\pi}{3} = 6\pi + \dfrac{2\pi}{3}$}
+\F{\M{\omega^5 = \cos\dfrac{10\pi}{3} + i\sin\dfrac{10\pi}{3} = -\dfrac{1}{2} - \dfrac{\sqrt{3}}{2}i}}{$\dfrac{10\pi}{3} = 2\pi + \dfrac{4\pi}{3}$}
+\F{\M{\omega^{10} + \omega^5 + 3 = \left(-\dfrac{1}{2} - \dfrac{1}{2}\right) + 3 = 2}}{las partes imaginarias se cancelan}
+\end{Cuenta}
+El directo no necesita calcular $\omega$ y vale para cualquier exponente, por grande que sea. El general exige la solución explícita, De Moivre y valores del seno y del coseno, pero es independiente del directo y sirve de comprobación; con la otra solución, $\cos\frac{2\pi}{3} - i\sin\frac{2\pi}{3}$, la cuenta es la misma con los signos de las partes imaginarias cambiados.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{De $\omega^3 = 1$ se concluye $\omega = 1$, y entonces $\omega^{10} + \omega^5 + 3 = 1 + 1 + 3 = 5$.}
+\DondeError{La ecuación $x^3 = 1$ tiene tres soluciones: $1$ y las dos de $x^2 + x + 1 = 0$; el factor $\omega - 1$ que se introdujo al multiplicar es el que añade la solución $1$. Pero $1$ no cumple la ecuación del enunciado: $1^2 + 1 + 1 = 3 \neq 0$.}
+\Comprobacion{Sustituir el valor supuesto en la ecuación original: con $x = 1$ resulta $3$, y no $0$; luego $\omega \neq 1$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla De $\omega^2 + \omega + 1 = 0$ se obtiene $\omega^3 = 1$ y $\omega \neq 1$ (pues $1^2 + 1 + 1 = 3$): los exponentes se reducen módulo $3$, $\omega^{3q + r} = \omega^r$.
+\Regla Después se usa $1 + \omega + \omega^2 = 0$: el valor de un polinomio en $\omega$ es el de su resto al dividirlo entre $x^2 + x + 1$. Si el resto es constante, el valor coincide para las dos soluciones.
+\end{LoQueTeLlevas}

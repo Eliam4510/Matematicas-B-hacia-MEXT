@@ -1,0 +1,107 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2020 · Sección 1 · Pregunta 4 (B2020-1-4)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{El resto buscado es $px^2 + qx + s$. Como $x^2$ divide al divisor, tiene el mismo resto que $f$ entre $x^2$.}
+\Pista{De $3x + 1$ salen $q$ y $s$. Falta $p$: usar el valor de $f$ en la raíz simple $x = 2$.}
+\Pista{El primer dato da $f(2)$; su derivada no hace falta.}
+\Respuesta{\Valor{1}{$-1$}\Valor{2}{3}\Valor{3}{1}}
+% verif dato: f(x) = -x**3/4 - x**2/2 + 3*x + 1
+% verif: p = -1; q = 3; s = 1; r(x) = p*x**2 + q*x + s
+\begin{Cuenta}
+\F{Al dividir $f(x) = x^2\bigl((x - 2)\,Q(x) + p\bigr) + qx + s$ entre $x^2$, el resto es $qx + s$}{los dos primeros sumandos son múltiplos de $x^2$ y $qx + s$ tiene grado menor que 2}
+\F{Segundo dato: ese resto es $3x + 1$, de donde $q = 3$ y $s = 1$}{unicidad del resto}
+\F{Primer dato: $f(2) = -2 \cdot 2 + 7 = 3$}{el sumando con $(x - 2)^2$ se anula en $2$}
+\F{$f(2) = r(2) = 4p + 2q + s = 4p + 7$}{teorema del resto con divisor $x - 2$}
+\F{$4p + 7 = 3$, de donde $p = -1$}{$f(2) = 3$}
+\F{Resto: $r(x) = -x^2 + 3x + 1$}{}
+\F{Comprobación: $r(0) = 1$, $r'(0) = 3$ y $r(2) = -4 + 6 + 1 = 3$}{coinciden con $f(0) = 1$, $f'(0) = 3$ y $f(2) = 3$}
+\end{Cuenta}
+\SiSeObtuvo{$p = -5/4$}{se exigió también $r^{\prime}(2) = f^{\prime}(2) = -2$, es decir, $4p + 3 = -2$. El divisor tiene la raíz $x = 2$ solo una vez: la derivada no se iguala.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{El divisor $(x - 1)^2(x + 1)$ tiene grado 3 y contiene a $(x - 1)^2$: el resto es $2x + 1$ más un múltiplo de $(x - 1)^2$.}
+\Pista{Falta un coeficiente: usar el valor de $f$ en $x = -1$.}
+\Pista{Para (2), el divisor $x^2 - 1$ tiene las raíces simples $1$ y $-1$: bastan $f(1)$ y $f(-1)$.}
+\Respuesta{(1) $2x^2 - 2x + 3$. (2) $-2x + 5$.}
+% verif dato: f(x) = x**3 + x**2 - 3*x + 4
+% verif: p = 2; r(x) = 2*x + 1 + p*(x - 1)**2
+\begin{Cuenta}
+\F{(1) $r(x) = 2x + 1 + p(x - 1)^2$}{$r$ y $f$ tienen el mismo resto entre $(x - 1)^2$}
+\F{$r(-1) = -2 + 1 + 4p = 4p - 1$}{sustituir $x$ por $-1$}
+\F{$4p - 1 = 7$, de donde $p = 2$}{$f(-1) = 7$}
+\F{\Ini{r(x)}{= 2x + 1 + 2(x^2 - 2x + 1)}}{$(x - 1)^2 = x^2 - 2x + 1$}
+\F{\Sig{= 2x^2 - 2x + 3}}{}
+% verif: u = -2; v = 5
+\F{(2) $f(1) = 2 \cdot 1 + 1 = 3$ y $f(-1) = 7$}{valores en las raíces de $x^2 - 1$}
+\F{Resto $ux + v$: $u + v = 3$ y $-u + v = 7$, de donde $v = 5$ y $u = -2$}{sumar y restar las ecuaciones}
+\F{Comprobación: $2x^2 - 2x + 3 = 2(x^2 - 1) + (-2x + 5)$}{el resto de (1) entre $x^2 - 1$ es el de (2)}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{(1) El divisor tiene una raíz doble en $x = 1$: el resto $ux + v$ coincide con $x^{50}$ en valor y en derivada.}
+\Pista{(2) El divisor tiene la raíz doble $x = 0$ y la simple $x = 1$: valor y derivada en $0$, y valor en $1$.}
+\Respuesta{(1) $50x - 49$. (2) $x^2 + 3x + 1$.}
+% verif dato: f(x) = x**50
+% verif: u = 50; v = -49; r(x) = u*x + v
+\begin{Cuenta}
+\F{(1) $r(x) = ux + v$; $(x - 1)^2$ tiene la raíz doble $1$: $r(1) = f(1)$ y $r'(1) = f'(1)$}{raíz doble: valor y derivada}
+\F{$f(1) = 1$ y $f'(x) = 50x^{49}$, de donde $f'(1) = 50$}{regla de la potencia}
+\F{$u + v = 1$ y $u = 50$, de donde $v = -49$}{$r(1) = u + v$ y $r'(x) = u$}
+\F{Resto: $r(x) = 50x - 49$}{}
+\F{Otra vía para (1): $x^{50} = \bigl(1 + (x - 1)\bigr)^{50}$ es congruente con $1 + 50(x - 1) = 50x - 49$ módulo $(x - 1)^2$}{binomio: los demás términos llevan $(x - 1)^2$}
+% verif: limpiar
+% verif dato: f(x) = x**50 + 3*x + 1
+% verif: p = 1; q = 3; s = 1; r(x) = p*x**2 + q*x + s
+\F{(2) $r(x) = px^2 + qx + s$. En la raíz doble $0$: $r(0) = f(0) = 1$ y $r'(0) = f'(0) = 3$, de donde $s = 1$ y $q = 3$}{$f(0) = 0 + 0 + 1$ y $f'(x) = 50x^{49} + 3$}
+\F{En la raíz simple $1$: $r(1) = f(1) = 1 + 3 + 1 = 5$}{solo el valor}
+\F{$p + 3 + 1 = 5$, de donde $p = 1$}{$r(1) = p + q + s$}
+\F{Resto: $r(x) = x^2 + 3x + 1$}{}
+\F{Otra vía para (2): $x^{50} - x^2 = x^2(x^{48} - 1)$ es múltiplo de $x^2(x - 1)$, de modo que $x^{50} + 3x + 1$ es congruente con $x^2 + 3x + 1$}{$x - 1$ divide a $x^{48} - 1$}
+\end{Cuenta}
+\SiSeObtuvo{(1) $1$}{es el resto entre $x - 1$, de grado 1. Entre $(x - 1)^2$ el resto tiene grado menor que 2 y hace falta también la derivada, $f^{\prime}(1) = 50$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Escribir la división dada como identidad en una variable $u$, con cociente $Q(u)$, y sustituir $u$ por $x^2 + 1$ (\VerHerramienta{ALG.COMP}).}
+\Pista{Con $u = x^2 + 1$, el factor $(u - 1)(u - 2)$ se convierte en el divisor pedido, $x^2(x^2 - 1)$, y $Q(x^2 + 1)$ sigue siendo un polinomio.}
+\Pista{El sumando que no es múltiplo del divisor es el resto, siempre que su grado sea menor que el del divisor, que es 4.}
+\Respuesta{El resto es $2x^2 + 3$.}
+% verif dato: r(x) = 2*x**2 + 3
+\begin{Cuenta}
+\F{$f(u) = (u - 1)(u - 2)\,Q(u) + 2u + 1$, con $Q$ un polinomio}{división de $f$ entre $(u - 1)(u - 2)$}
+\F{Con $u = x^2 + 1$: $u - 1 = x^2$ y $u - 2 = x^2 - 1$}{sustituir $u$; el divisor pasa a ser $x^2(x^2 - 1)$}
+\F{\Ini{g(x)}{= x^2(x^2 - 1)\,Q(x^2 + 1) + 2(x^2 + 1) + 1}}{$g(x) = f(x^2 + 1)$: sustituir $u$ en la identidad}
+\F{\Sig{= x^2(x^2 - 1)\,Q(x^2 + 1) + 2x^2 + 3}}{$2(x^2 + 1) + 1 = 2x^2 + 3$}
+\F{$Q(x^2 + 1)$ es un polinomio en $x$: el primer sumando es múltiplo del divisor}{composición de polinomios}
+\F{El resto es $2x^2 + 3$, de grado $2 < 4$}{el resto es único}
+\F{Comprobación en las raíces del divisor. Del dato: $f(1) = 2 \cdot 1 + 1 = 3$ y $f(2) = 2 \cdot 2 + 1 = 5$}{el resto $2u + 1$ iguala a $f$ en las raíces $1$ y $2$}
+\F{$g(0) = f(1) = 3$, $g(1) = g(-1) = f(2) = 5$ y $g^{\prime}(0) = 2 \cdot 0 \cdot f^{\prime}(1) = 0$}{$x^2 + 1$ vale $1$ en $0$ y $2$ en $\pm 1$; regla de la cadena}
+\F{Con $r(x) = 2x^2 + 3$: $r(0) = 3$, $r(1) = r(-1) = 5$ y $r^{\prime}(0) = 0$}{coinciden con $g$ en la raíz doble $0$ y en las simples $\pm 1$}
+\end{Cuenta}
+\SiSeObtuvo{$2x + 1$}{se dejó el resto del dato sin sustituir $u$ por $x^2 + 1$. Ese polinomio vale $3$ en $x = 1$, pero $g(1) = f(2) = 5$: no puede ser el resto de $g$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Escribir el dato como una identidad, $f(x) = x^2(x - 1)\,Q(x) + 2x^2 - x + 4$, y agrupar los sumandos según el divisor que se pide en cada inciso.}
+\Pista{Entre $x^2$ desaparece todo múltiplo de $x^2$; entre $x - 1$ basta evaluar $f$ en $x = 1$ (\VerHerramienta{ALG.RESTO}).}
+\Pista{En (2) el resto es $f(1) + f^{\prime}(1)(x - 1)$: el dato da $f(1)$, pero conviene derivar la identidad del primer paso para ver si da también $f^{\prime}(1)$.}
+\Respuesta{(1) $-x + 4$ y $5$. (2) $n = 5 - m$; el dato no fija $m$: cualquier valor real es posible.}
+\begin{Cuenta}
+\F{$f(x) = x^2(x - 1)\,Q(x) + 2x^2 - x + 4$, con $Q$ un polinomio}{división de $f$ entre $x^2(x - 1)$}
+\F{(1) $f(x) = x^2\bigl((x - 1)\,Q(x) + 2\bigr) + (-x + 4)$}{$2x^2$ es múltiplo de $x^2$}
+\F{El resto entre $x^2$ es $-x + 4$, de grado $1 < 2$}{el resto es único}
+\F{El resto entre $x - 1$ es $f(1) = 0 + 2 - 1 + 4 = 5$}{teorema del resto: el primer sumando se anula en $1$}
+\F{(2) El resto entre $(x - 1)^2$ es $f(1) + f^{\prime}(1)(x - 1) = 5 + m(x - 1)$, con $m = f^{\prime}(1)$}{raíz doble $1$: valor y derivada}
+\F{\Ini{5 + m(x - 1)}{= mx + (5 - m)}, de donde $n = 5 - m$}{reagrupar}
+\F{$f^{\prime}(x) = (3x^2 - 2x)\,Q(x) + x^2(x - 1)\,Q^{\prime}(x) + 4x - 1$, de donde $m = f^{\prime}(1) = Q(1) + 3$}{regla del producto; $3x^2 - 2x$ vale $1$ en $1$ y $x - 1$ se anula}
+\F{$Q(1)$ no lo fija el dato: $m = Q(1) + 3$ puede ser cualquier número real}{$Q$ es un polinomio cualquiera}
+\F{Con $Q = 0$: $f = 2x^2 - x + 4$, $f^{\prime}(1) = 3$ y resto $3x + 2$. Con $Q = 1$: $f = x^3 + x^2 - x + 4$, $f^{\prime}(1) = 4$ y resto $4x + 1$}{mismo resto entre $x^2(x - 1)$ y distinto entre $(x - 1)^2$}
+\end{Cuenta}
+El dato fija $f(1)$ pero no $f^{\prime}(1)$: $x - 1$ aparece una sola vez en $x^2(x - 1)$, y esa raíz simple solo controla el valor. Por eso hay un resto entre $(x - 1)^2$ por cada valor de $m$, todos de la forma $mx + 5 - m$.
+\SiSeObtuvo{(2) $3x + 2$}{es el resto de $f = 2x^2 - x + 4$, que cumple el dato, pero no es el único posible: se supuso que $f$ es el propio resto, y con otro $Q$ cambia $f^{\prime}(1)$.}
+\end{SolucionPractica}

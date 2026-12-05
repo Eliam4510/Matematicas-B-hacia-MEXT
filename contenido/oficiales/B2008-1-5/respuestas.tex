@@ -1,0 +1,105 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2008 · Sección 1 · Pregunta 5 (B2008-1-5)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Si el máximo común divisor es 14, los dos números son múltiplos de 14: escribirlos como $14m$ y $14n$.}
+\Pista{La suma da una ecuación para $m + n$; además $m$ y $n$ deben ser coprimos y $m < n$.}
+\Pista{De los pares con $m < n$ de esa suma, solo uno es coprimo.}
+\Respuesta{\Valor{1}{14}\Valor{2}{70}}
+% verif: x = 14; y = 70; m = 1; n = 5
+\begin{Cuenta}
+\F{$x = 14m$, $y = 14n$ con $\operatorname{mcd}(m, n) = 1$ y $m < n$}{parametrización con $g = 14$}
+\F{\M{14m + 14n = 84}, de donde $m + n = 6$}{dividir entre 14}
+\F{Pares con $m < n$ y $m + n = 6$: $(1, 5)$ y $(2, 4)$}{$(3, 3)$ no cumple $m < n$}
+\F{$\operatorname{mcd}(1, 5) = 1$ sirve; $\operatorname{mcd}(2, 4) = 2$ no}{$m$ y $n$ deben ser coprimos}
+\F{$x = 14 \cdot 1 = 14$ e $y = 14 \cdot 5 = 70$}{con $m = 1$ y $n = 5$}
+\F{Comprobación: $14 + 70 = 84$ y $70 = 5 \cdot 14$, de donde $\operatorname{mcd}(14, 70) = 14$}{}
+\end{Cuenta}
+\SiSeObtuvo{$(28, 56)$}{se tomó $(m, n) = (2, 4)$, que suma 6 pero no es coprimo: entonces $\operatorname{mcd}(28, 56) = 28$, no 14. Es la misma trampa del problema oficial.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Con máximo común divisor 6, escribir $x = 6m$ e $y = 6n$ con $m$ y $n$ coprimos.}
+\Pista{Con $m$ y $n$ coprimos, el mínimo común múltiplo de $x$ e $y$ es $6mn$: de ahí sale el producto $mn$.}
+\Pista{Listar los pares $m < n$ con ese producto y quedarse con los coprimos.}
+\Respuesta{Dos pares: $(6, 72)$ y $(18, 24)$.}
+% verif dato: x = 18; y = 24; m = 3; n = 4
+\begin{Cuenta}
+\F{$x = 6m$, $y = 6n$ con $\operatorname{mcd}(m, n) = 1$ y $m < n$}{parametrización con $g = 6$}
+\F{El mínimo común múltiplo de $x$ e $y$ es $6mn$}{$m$ y $n$ coprimos no comparten factores}
+\F{\M{6mn = 72}, de donde $mn = 12$}{dividir entre 6}
+\F{Pares con $m < n$ y $mn = 12$: $(1, 12)$, $(2, 6)$ y $(3, 4)$}{divisores de 12}
+\F{$\operatorname{mcd}(1, 12) = 1$ y $\operatorname{mcd}(3, 4) = 1$ sirven; $\operatorname{mcd}(2, 6) = 2$ no}{coprimos}
+\F{$(x, y) = (6 \cdot 1,\ 6 \cdot 12) = (6, 72)$ y $(6 \cdot 3,\ 6 \cdot 4) = (18, 24)$}{$x = 6m$, $y = 6n$}
+\F{Comprobación: $6 \cdot 72 = 432 = 18 \cdot 24$, y es $\operatorname{mcd} \cdot \mathrm{mcm} = 6 \cdot 72$}{$\operatorname{mcd} \cdot \mathrm{mcm} = xy$}
+\end{Cuenta}
+\SiSeObtuvo{$(12, 36)$}{es el par $(m, n) = (2, 6)$, que tiene producto 12 pero no es coprimo: el máximo común divisor de 12 y 36 es 12 y su mínimo común múltiplo, 36.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Una fracción $m/n$ es irreducible si y solo si $\operatorname{mcd}(m, n) = 1$. Con $m + n = 30$ se puede escribir $\operatorname{mcd}(m, n)$ en términos de $m$ y 30.}
+\Pista{La condición $0 < m/n < 1$ equivale a $m < n$: acota $m$ con la suma.}
+\Pista{El inciso (2) es el mismo problema con $g = 7$: ¿cuánto vale $m + n$?}
+\Respuesta{(1) $\frac{1}{29}$, $\frac{7}{23}$, $\frac{11}{19}$ y $\frac{13}{17}$. (2) 4 pares.}
+% verif dato: x = 49; y = 161; m = 7; n = 23
+\begin{Cuenta}
+\F{(1) $\operatorname{mcd}(m, n) = \operatorname{mcd}(m, m + n) = \operatorname{mcd}(m, 30)$}{restar $m$ de $m + n$ no cambia el mcd}
+\F{$m < n$ y $m + n = 30$ dan $m < 15$}{$m < 30 - m$}
+\F{Los $m < 15$ coprimos con $30 = 2 \cdot 3 \cdot 5$ son 1, 7, 11 y 13}{ni pares ni múltiplos de 3 ni de 5}
+\F{Fracciones: $\dfrac{1}{29}$, $\dfrac{7}{23}$, $\dfrac{11}{19}$ y $\dfrac{13}{17}$}{$n = 30 - m$}
+\F{(2) $x = 7m$, $y = 7n$ con $\operatorname{mcd}(m, n) = 1$, $m < n$ y $7(m + n) = 210$, de donde $m + n = 30$}{parametrización con $g = 7$}
+\F{Son los mismos cuatro pares $(m, n)$ del inciso (1)}{misma suma, mismas condiciones}
+\F{$(x, y) = (7, 203)$, $(49, 161)$, $(77, 133)$ y $(91, 119)$}{$x = 7m$, $y = 7n$}
+\F{Comprobación: $91 + 119 = 210$ y $\operatorname{mcd}(91, 119) = \operatorname{mcd}(7 \cdot 13,\ 7 \cdot 17) = 7$}{13 y 17 son coprimos}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{2}{28}$ o $\frac{4}{26}$}{no son irreducibles: $m$ y 30 comparten el factor 2, de modo que $m$ y $n$ también. Basta descartar los $m$ pares y los múltiplos de 3 o de 5.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Son una condición necesaria y otra suficiente (\VerHerramienta{ALG.LOGICA}): para (1) basta una propiedad del máximo común divisor; para (2), un contraejemplo.}
+\Pista{Escribir $x = gm$, $y = gn$ con $m$ y $n$ coprimos (\VerHerramienta{ALG.ENT}): la suma queda $g(m + n) = 90$, y $m + n$ es un número natural.}
+\Pista{Para (3), ¿cuánto vale como mínimo $m + n$ si $m < n$? Y si $g$ divide a 90 y es menor que 45, probar con el par $x = g$, $y = 90 - g$.}
+\Respuesta{(1) $g(m + n) = 90$, luego $g$ divide a 90. (2) $g = 45$ (también $g = 90$). (3) Los divisores de 90 menores que 45: $g \in \{1, 2, 3, 5, 6, 9, 10, 15, 18, 30\}$.}
+\begin{Cuenta}
+\F{(1) $g$ divide a $x$ y a $y$: $x = gm$, $y = gn$ con $m$ y $n$ naturales coprimos}{definición de máximo común divisor}
+\F{\M{x + y = g(m + n) = 90}}{sumar las dos igualdades}
+\F{Luego $g$ divide a 90, y $m + n = 90/g$}{$m + n$ es un natural}
+\F{(2) $g = 45$ divide a 90, pero $m + n = 90/45 = 2$}{de $g(m + n) = 90$}
+\F{Si $m < n$ son naturales, $m + n \ge 1 + 2 = 3$}{el menor $m$ es 1 y el menor $n > m$ es 2}
+\F{No hay par con $m + n = 2$: el único candidato, $(1, 1)$, incumple $m < n$}{$g = 90$ da $m + n = 1$, que tampoco admite naturales}
+\F{Ningún par $x < y$ de suma 90 tiene máximo común divisor 45: «$g$ divide a 90» no basta}{contraejemplo}
+\F{(3) Hace falta que $g$ divida a 90 y que $N = m + n = 90/g$ cumpla $N \ge 3$}{(1), y $m < n$ obliga a $N \ge 3$}
+\F{Basta con eso: si $N \ge 3$, el par $x = g$, $y = 90 - g = g(N - 1)$ cumple $x < y$}{$N - 1 \ge 2 > 1$}
+\F{\M{\operatorname{mcd}(g,\ g(N - 1)) = g \cdot \operatorname{mcd}(1, N - 1) = g}}{el máximo común divisor es homogéneo; $\operatorname{mcd}(1, N - 1) = 1$}
+\F{\M{N \ge 3 \iff g = \dfrac{90}{N} \le 30}}{$g$ y $N$ son inversos: $gN = 90$}
+\F{Divisores de 90: 1, 2, 3, 5, 6, 9, 10, 15, 18, 30, 45 y 90}{$90 = 2 \cdot 3^2 \cdot 5$ tiene $2 \cdot 3 \cdot 2 = 12$ divisores}
+\F{Los que no pasan de 30: 1, 2, 3, 5, 6, 9, 10, 15, 18 y 30}{se descartan 45 y 90}
+\F{Comprobación: $g = 18$ da $(18, 72)$, de suma 90 y $\operatorname{mcd}(18, 72) = 18$; $g = 30$ da $(30, 60)$, con $\operatorname{mcd} = 30$}{$72 = 4 \cdot 18$ y $60 = 2 \cdot 30$}
+\end{Cuenta}
+La condición necesaria y suficiente es, pues, «$g$ divide a 90 y $g < 45$».
+\SiSeObtuvo{los doce divisores de 90}{se tomó la condición necesaria como si fuera suficiente. Los valores 45 y 90 dividen a 90, pero ningún par $x < y$ de suma 90 tiene ese máximo común divisor.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Con $x = gm$, $y = gn$ y $m < n$ coprimos, los pares corresponden a las parejas $(m, n)$ de suma $N = 100/g$: $g$ debe dividir a 100.}
+\Pista{Para $N > 2$ hay $\varphi(N)/2$ parejas coprimas (Discusión del problema): cuatro pares exigen $\varphi(N) = 8$.}
+\Pista{Calcular $\varphi(N)$ para cada divisor $N$ de 100, con la factorización $100 = 2^2 \cdot 5^2$.}
+\Respuesta{Solo $g = 5$; los pares son $(5, 95)$, $(15, 85)$, $(35, 65)$ y $(45, 55)$.}
+\begin{Cuenta}
+\F{$x = gm$, $y = gn$ con $m < n$ coprimos y $g(m + n) = 100$}{parametrización con el máximo común divisor}
+\F{$N = m + n = 100/g$ es un divisor de 100: 1, 2, 4, 5, 10, 20, 25, 50 o 100}{$100 = 2^2 \cdot 5^2$}
+\F{Número de pares: 0 si $N \le 2$, y $\varphi(N)/2$ si $N > 2$}{los coprimos con $N$ se agrupan en parejas $\{m, N - m\}$}
+\F{Cuatro pares: $\varphi(N)/2 = 4$, es decir, $\varphi(N) = 8$}{$N > 2$}
+\F{\M{\varphi(4) = 2,\ \varphi(5) = 4,\ \varphi(10) = 4}}{$\varphi(p^a) = p^{a - 1}(p - 1)$ y $\varphi(uv) = \varphi(u)\varphi(v)$ si $\operatorname{mcd}(u, v) = 1$}
+\F{\M{\varphi(25) = 20,\ \varphi(50) = 20,\ \varphi(100) = 40}}{mismas reglas: $\varphi(25) = 5 \cdot 4$}
+\F{\M{\varphi(20) = \varphi(4)\,\varphi(5) = 2 \cdot 4 = 8}}{$\operatorname{mcd}(4, 5) = 1$}
+\F{Solo $N = 20$ da $\varphi(N) = 8$, y entonces $g = 100/20 = 5$}{los demás valen 1 ($N = 1, 2$), 2, 4, 20 o 40}
+\F{Con $m + n = 20$ y $m < 10$ coprimo con 20: $m = 1, 3, 7, 9$}{$\operatorname{mcd}(m, n) = \operatorname{mcd}(m, 20)$: ni pares ni múltiplos de 5}
+\F{Pares: $(5, 95)$, $(15, 85)$, $(35, 65)$ y $(45, 55)$}{$x = 5m$, $y = 5(20 - m)$}
+\F{Comprobación: $45 + 55 = 100$ y $\operatorname{mcd}(45, 55) = \operatorname{mcd}(5 \cdot 9,\ 5 \cdot 11) = 5$}{9 y 11 son coprimos}
+\end{Cuenta}
+El valor es único: de los nueve divisores de 100, solo $N = 20$ cumple $\varphi(N) = 8$.
+\SiSeObtuvo{$g = 10$}{se contaron los coprimos con $N$, que son $\varphi(N)$, como si fueran pares, sin exigir $x < y$: con $g = 10$ ($N = 10$) hay $\varphi(10) = 4$ coprimos, pero solo dos pares con $x < y$, $(10, 90)$ y $(30, 70)$.}
+\end{SolucionPractica}

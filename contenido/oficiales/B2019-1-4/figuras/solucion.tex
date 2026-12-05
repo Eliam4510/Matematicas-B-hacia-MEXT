@@ -1,0 +1,48 @@
+% Figura lateral · MEXT 2019 · Sección 1 · Pregunta 4 (B2019-1-4)
+% Circunferencia x² + y² = 9 (centro O en el origen), punto P(5, 3) y las dos tangentes por P:
+% y = 3 (contacto A(0, 3)) y 15x − 8y = 51 (contacto T(765/289, −408/289) = (2.6471, −1.4118)); PA = PT = 5.
+% Escala: 3.95 mm por unidad en x y en y (ventana x ∈ [−3.5, 5.7], y ∈ [−3.5, 3.9]; ≤ 41.9 mm con rótulos).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=3.95mm, y=3.95mm,
+  xmin=-3.5, xmax=5.7, ymin=-3.5, ymax=3.9,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-2mm},
+  xtick={5}, ytick={3},
+  xticklabels={$5$}, yticklabels={},
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm},
+  yticklabel style={inner sep=1pt, xshift=-.2mm},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.06)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.04)}, anchor=south, inner sep=1pt},
+]
+% radios OA, OT y OP (referencias: discontinuas)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt]
+  (axis cs:0,0) -- (axis cs:0,3)
+  (axis cs:0,0) -- (axis cs:2.6471,-1.4118)
+  (axis cs:0,0) -- (axis cs:5,3);
+% circunferencia (trazo principal)
+\draw[line width=.7pt, color=tinta] (axis cs:0,0) circle[x radius=3, y radius=3];
+% tangentes desde P (elemento buscado: azul, continuo)
+\draw[line width=.9pt, color=azul] (axis cs:5,3) -- (axis cs:0,3) (axis cs:5,3) -- (axis cs:2.6471,-1.4118);
+% ángulos rectos en A y en T
+\draw[line width=.4pt, color=tinta]
+  (axis cs:0,2.7) -- (axis cs:0.3,2.7) -- (axis cs:0.3,3)
+  (axis cs:2.3824,-1.2706) -- (axis cs:2.5235,-1.0059) -- (axis cs:2.7882,-1.1471);
+% puntos: O y P son datos (huecos); A y T son resultados (azul)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:0,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:5,3) circle[radius=.6mm];
+\fill[color=azul] (axis cs:0,3) circle[radius=.65mm];
+\fill[color=azul] (axis cs:2.6471,-1.4118) circle[radius=.65mm];
+% rótulos
+\node[anchor=north east, inner sep=1.4pt] at (axis cs:0,0) {$\mathrm{O}$};
+\node[anchor=south west, inner sep=1.4pt] at (axis cs:5,3) {$\mathrm{P}$};
+\node[anchor=south west, inner sep=1.2pt] at (axis cs:0,3) {$\mathrm{A}$};
+\node[anchor=north west, inner sep=1.2pt] at (axis cs:2.6471,-1.4118) {$\mathrm{T}$};
+\node[anchor=east, inner sep=1.2pt, text=gris60] at (axis cs:-0.05,1.5) {$r = 3$};
+\node[anchor=north, inner sep=1.2pt, text=azul, font=\sffamily\fontsize{8}{9}\selectfont] at (axis cs:2.5,3) {$m = 0$};
+\node[anchor=west, inner sep=1.2pt, text=azul, font=\sffamily\fontsize{8}{9}\selectfont] at (axis cs:3.95,0.75) {$m = \frac{15}{8}$};
+\end{axis}
+\end{tikzpicture}%

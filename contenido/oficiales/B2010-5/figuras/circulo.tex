@@ -1,0 +1,26 @@
+% Figura centrada de la Discusión · MEXT 2010 · Problema 5
+% Recta AB: y = (x + 3)/2, que corta al eje x en E(-3, 0). Circunferencia por A y B tangente al eje x
+% en P(t0, 0), t0 = sqrt(10) - 3 = 0.162278; centro (t0, r0) con r0 = (15 - 4 sqrt(10))/2 = 1.175445.
+% EP = sqrt(10) = 3.162278. Escala: 13 mm por unidad (ancho total <= 87.9 mm).
+\begin{tikzpicture}[x=13mm, y=13mm, font=\fontsize{8.5}{10}\selectfont]
+% eje x
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (-3.6,0) -- (1.9,0);
+\node[anchor=north, inner sep=1pt] at (1.82,-0.05) {$x$};
+% recta AB (referencia)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (-3,0) -- (1.5,2.25);
+\node[anchor=north west, inner sep=1pt, text=gris60, font=\sffamily\fontsize{8}{9}\selectfont, sloped] at (-1.55,0.42) {recta AB};
+% circunferencia tangente (elemento buscado)
+\draw[line width=.9pt, color=azul] (0.162278,1.175445) circle[radius=1.175445];
+% puntos
+\draw[line width=.5pt, color=tinta, fill=papel] (1,2) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (-1,1) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (-3,0) circle[radius=.6mm];
+\fill[color=azul] (0.162278,0) circle[radius=.65mm];
+\node[anchor=south west, inner sep=1.2pt] at (1,2) {$\mathrm{A}$};
+\node[anchor=south east, inner sep=1.2pt] at (-1,1) {$\mathrm{B}$};
+\node[anchor=south, inner sep=1.6pt] at (-3,0.02) {$\mathrm{E}$};
+\node[anchor=north, inner sep=1.8pt, text=azul] at (0.162278,0) {$\mathrm{P}$};
+% distancia EP
+\draw[line width=.45pt, color=gris60, decorate, decoration={brace, mirror, amplitude=1.1mm}]
+  (-2.96,-0.28) -- (0.12,-0.28) node[midway, below=1.2mm, inner sep=.5pt, text=gris60] {$\sqrt{10}$};
+\end{tikzpicture}%

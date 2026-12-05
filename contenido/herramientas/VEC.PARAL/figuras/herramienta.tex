@@ -1,0 +1,29 @@
+% Figura genérica de la Herramienta: sin números en los rótulos.
+% u = (a, b) = (3, 2) en tinta; recta de sus paralelos (discontinua) y w = (-b, a) = (-2, 3) en azul, perpendicular a u.
+% Ventana x en [-2.6, 4.2], y en [-1.2, 3.6]. Escala igual en los dos ejes (5.4 mm por unidad):
+% 6.8 u x 5.4 mm = 36.7 mm, dentro de las 4 columnas exteriores (41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=5.4mm, y=5.4mm,
+  xmin=-2.6, xmax=4.2, ymin=-1.2, ymax=3.6,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% recta de los vectores paralelos a u (referencia: discontinua)
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-1.8:4.2, samples=2] {2*x/3};
+% u = (3, 2), trazo principal
+\draw[line width=.7pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (axis cs:0,0) -- (axis cs:3,2);
+% w = (-2, 3), elemento buscado: continuo, azul
+\draw[line width=.9pt, color=azul, -{Stealth[length=1.8mm, width=1.3mm]}] (axis cs:0,0) -- (axis cs:-2,3);
+% marca de ángulo recto en el origen, entre u y w (lados de 0.5 u a lo largo de cada vector)
+\draw[line width=.4pt, color=tinta] (axis cs:0.416,0.277) -- (axis cs:0.139,0.693) -- (axis cs:-0.277,0.416);
+% rótulos
+\node[anchor=north west, inner sep=1.2pt] at (axis cs:3,2) {$(a, b)$};
+\node[anchor=south east, inner sep=1.2pt] at (axis cs:-2,3) {$(-b, a)$};
+\end{axis}
+\end{tikzpicture}%

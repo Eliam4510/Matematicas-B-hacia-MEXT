@@ -1,0 +1,93 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2020 · Sección 1 · Pregunta 1 (B2020-1-1)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Pasar todos los factores a una base común para cancelar los términos intermedios.}
+\Pista{El producto se reduce a un único logaritmo en base $3$.}
+\Pista{Encuadrar $3000$ entre dos potencias consecutivas de $3$ calculando $3^5, 3^6, \dots$ hasta superarlo.}
+\Respuesta{\Valor{1}{7}}
+% verif: P = log(3000, 3)
+\begin{Cuenta}
+\F{\Ini{P}{= \dfrac{\ln 4}{\ln 3} \cdot \dfrac{\ln 5}{\ln 4} \cdots \dfrac{\ln 3000}{\ln 2999}}}{cambio a base $e$ (\VerHerramienta{LOG.BASE})}
+\F{\Sig{= \dfrac{\ln 3000}{\ln 3} = \log_{3} 3000}}{cancelación telescópica}
+\F{$3^{7} = 2187$ y $3^{8} = 6561$}{potencias consecutivas de $3$}
+\F{\M{3^{7} < 3000 < 3^{8} \implies 7 < \log_{3} 3000 < 8}}{$\log_3$ es creciente ($3 > 1$)}
+\F{El mayor natural menor que $P$ es $7$}{$7 < P < 8$}
+\end{Cuenta}
+\SiSeObtuvo{$8$}{se tomó el exponente superior del encuadre, pero $3^8 = 6561 > 3000$, de modo que $\log_3 3000 < 8$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Aunque las bases saltan de $3$ en $3$ ($2, 5, 8, \dots, 509$), el argumento de cada factor sigue siendo la base del siguiente; el último argumento es $512$.}
+\Pista{Reducir el producto a $\log_2 512$ y expresar $512$ como potencia de $2$.}
+\Pista{Atender a la desigualdad estricta: si el producto resulta un entero $m$, el mayor natural estrictamente menor es $m - 1$.}
+\Respuesta{$8$.}
+% verif: Q = log(512, 2)
+\begin{Cuenta}
+\F{\Ini{Q}{= \dfrac{\ln 5}{\ln 2} \cdot \dfrac{\ln 8}{\ln 5} \cdots \dfrac{\ln 512}{\ln 509}}}{cambio de base (\VerHerramienta{LOG.BASE})}
+\F{\Sig{= \dfrac{\ln 512}{\ln 2} = \log_{2} 512}}{cancelación telescópica}
+\F{\M{512 = 2^{9} \implies Q = \log_{2} 2^{9} = 9}}{valor entero exacto}
+\F{El mayor natural estrictamente menor que $9$ es $8$}{$8 < 9$ y $9$ queda excluido}
+\end{Cuenta}
+\SiSeObtuvo{$9$}{se confundió «estrictamente menor que $9$» con «menor o igual que $9$». Como $Q = 9$ es entero, $9$ no satisface $k < Q$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Simplificar el miembro izquierdo mediante cancelación telescópica.}
+\Pista{Pasar $\log_4 2500$ a base $2$ usando $\log_{2^2} b = \frac{1}{2}\log_2 b = \log_2 \sqrt{b}$.}
+\Pista{Usar que $\log_2$ es estrictamente creciente para pasar a una desigualdad en $n$.}
+\Respuesta{$n = 51$.}
+\begin{Cuenta}
+\F{\M{\log_{2} 3 \cdot \log_{3} 4 \cdots \log_{n-1} n = \log_{2} n}}{producto telescópico (\VerHerramienta{LOG.BASE})}
+\F{\M{\log_{4} 2500 = \dfrac{1}{2}\log_{2} 2500 = \log_{2} \sqrt{2500} = \log_{2} 50}}{$\log_{a^m} b = \frac{1}{m}\log_a b$ y $50^2 = 2500$}
+\F{\M{\log_{2} n > \log_{2} 50 \iff n > 50}}{$\log_2$ es estrictamente creciente}
+\F{El menor entero $n \ge 3$ con $n > 50$ es $n = 51$}{desigualdad estricta: $n = 50$ da igualdad}
+\end{Cuenta}
+\SiSeObtuvo{$n = 50$}{con $n = 50$ ambos miembros valen $\log_2 50$ y no se cumple la desigualdad estricta $>$; hace falta $n = 51$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{El producto es de la misma forma que el del problema: pasar a una base común y cancelar lo reduce a un solo logaritmo (\VerHerramienta{LOG.BASE}).}
+\Pista{Si ese logaritmo es un entero $t$, el argumento es una potencia de la base: $n = m^{t}$. Sustituir en $m + n = 30$ y sacar $m$ como factor común.}
+\Pista{La ecuación que resulta dice que $m$ divide a $30$ (\VerHerramienta{ALG.ENT}): probar los divisores posibles y ver en cada uno si el cociente es de la forma $1 + m^{t-1}$.}
+\Respuesta{$(m, n) = (3, 27)$ y $(m, n) = (5, 25)$.}
+\begin{Cuenta}
+\F{\M{\log_{m}(m+1) \cdot \log_{m+1}(m+2) \cdots \log_{n-1} n = \log_{m} n}}{cambio a base común y cancelación telescópica (\VerHerramienta{LOG.BASE})}
+\F{Sea $t = \log_{m} n$, entero. Como $n > m > 1$, resulta $t > 1$ y, siendo entero, $t \ge 2$}{$\log_m$ es creciente y $\log_m m = 1$}
+\F{\M{n = m^{t}}}{definición de logaritmo}
+\F{\M{m + m^{t} = 30 \iff m\,(1 + m^{t-1}) = 30}}{sacar $m$ como factor común}
+\F{$m$ divide a $30$ y, como $m < n = 30 - m$, es $m < 15$: $m \in \{2, 3, 5, 6, 10\}$}{divisores de $30$ menores que $15$ (\VerHerramienta{ALG.ENT}); $m \ge 2$}
+\F{$m = 2$: $1 + 2^{t-1} = 15$, de donde $2^{t-1} = 14$, imposible}{$2^3 = 8$ y $2^4 = 16$: $14$ no es potencia de $2$}
+\F{$m = 3$: $1 + 3^{t-1} = 10$, de donde $3^{t-1} = 9$ y $t = 3$}{$9 = 3^2$}
+\F{$m = 5$: $1 + 5^{t-1} = 6$, de donde $5^{t-1} = 5$ y $t = 2$}{$5 = 5^1$}
+\F{$m = 6$: $1 + 6^{t-1} = 5$, de donde $6^{t-1} = 4$, imposible}{con $t \ge 2$, $6^{t-1} \ge 6 > 4$}
+\F{$m = 10$: $1 + 10^{t-1} = 3$, de donde $10^{t-1} = 2$, imposible}{con $t \ge 2$, $10^{t-1} \ge 10 > 2$}
+\F{Los pares son \M{(m, n) = (3, 27)} y \M{(m, n) = (5, 25)}}{$n = m^{t}$: $27 = 3^3$ y $25 = 5^2$}
+\F{Comprobación: $\log_{3} 27 = 3$ y $\log_{5} 25 = 2$ son enteros, y $3 + 27 = 5 + 25 = 30$}{cada producto vale $\log_m n$}
+\end{Cuenta}
+\SiSeObtuvo{solo el par $(3, 27)$}{se dejó de probar divisores al hallar el primero que funciona. También $m = 5$ cumple: $5 + 5^2 = 30$ y $\log_5 25 = 2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{El producto es telescópico y se reduce a un solo logaritmo de base $5$ (\VerHerramienta{LOG.BASE}); en cada inciso, pasar de la forma logarítmica a la exponencial.}
+\Pista{En (2), el exponente fraccionario se quita elevando al cuadrado: ver si el resultado es un cuadrado perfecto.}
+\Pista{En (3), si $\log_{5} n = \frac{p}{q}$ con la fracción irreducible, entonces $n^{q} = 5^{p}$: preguntarse qué primos pueden dividir a $n$ (\VerHerramienta{ALG.ENT}).}
+\Respuesta{(1) $n = 125$. (2) No existe: haría falta $n = 25\sqrt{5}$, que no es entero. (3) $n = 25$, $125$, $625$ y $3125$.}
+\begin{Cuenta}
+\F{\M{Q(n) = \log_{5} 6 \cdot \log_{6} 7 \cdots \log_{n-1} n = \log_{5} n}}{cambio a base común y cancelación telescópica (\VerHerramienta{LOG.BASE})}
+\F{(1) \M{\log_{5} n = 3 \iff n = 5^{3} = 125}}{definición de logaritmo}
+\F{Es el único valor, y cumple $n > 5$}{$n \mapsto \log_5 n$ es estrictamente creciente: toma cada valor una sola vez}
+\F{(2) \M{\log_{5} n = \dfrac{5}{2} \iff n = 5^{5/2} = 5^{2} \cdot \sqrt{5} = 25\sqrt{5}}}{definición de logaritmo}
+\F{Si $n$ fuera entero, $n^{2} = 5^{5} = 3125$ sería un cuadrado perfecto}{elevar al cuadrado}
+\F{\M{55^{2} = 3025 < 3125 < 3136 = 56^{2}}}{$3125$ queda entre dos cuadrados consecutivos}
+\F{No existe ningún entero $n$ con $Q(n) = \dfrac{5}{2}$; el único real que lo cumple es $25\sqrt{5} \approx 55.9$}{$55 < 25\sqrt{5} < 56$}
+\F{(3) Si $Q(n) = \log_{5} n = \dfrac{p}{q}$, con $p$ y $q$ naturales sin factores comunes, entonces \M{n^{q} = 5^{p}}}{$\log_5 n > 1$ porque $n > 5$; elevar $n = 5^{p/q}$ a la $q$}
+\F{Todo primo que divide a $n$ divide a $n^{q} = 5^{p}$ y, por tanto, es $5$: \M{n = 5^{s}} con $s$ natural}{factorización única en primos (\VerHerramienta{ALG.ENT})}
+\F{\M{5^{sq} = 5^{p} \implies sq = p}}{igualar exponentes}
+\F{$q$ divide a $p$ y no tienen factores comunes, así que $q = 1$ y $Q(n) = s$ es entero}{un valor racional de $\log_5 n$ solo puede ser entero}
+\F{Recíprocamente, si $n = 5^{s}$ con $s$ natural, $Q(n) = s$ es racional}{$\log_5 5^{s} = s$}
+\F{\M{5 < 5^{s} \le 10^{4} \iff s \in \{2, 3, 4, 5\}}}{$5^{5} = 3125 \le 10^{4}$ y $10^{4} < 15625 = 5^{6}$}
+\F{Los enteros pedidos son $n = 25$, $125$, $625$ y $3125$}{$n = 5^{s}$ con $s = 2, 3, 4, 5$}
+\end{Cuenta}
+\SiSeObtuvo{(2) $n = 56$}{se redondeó $5^{5/2} \approx 55.9$ al entero más próximo, pero la igualdad exige el valor exacto: $56^{2} = 3136 \neq 3125 = 5^{5}$, así que $Q(56) = \log_5 56 \neq \frac{5}{2}$.}
+\end{SolucionPractica}

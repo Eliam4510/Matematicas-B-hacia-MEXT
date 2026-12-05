@@ -1,0 +1,59 @@
+% =====================================================================
+%  Herramienta · Cuadriláteros inscritos en una circunferencia (GEO.CICLICO)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2008 · Sección 2).
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Los ángulos opuestos $B = 70^\circ$ y $D = 110^\circ$ suman $\pi$; la diagonal $\mathrm{AC}$ (discontinua) es cuerda común de $\triangle\mathrm{ABC}$ y $\triangle\mathrm{ACD}$.]{herramienta}
+\begin{Resultado}
+Sea $\mathrm{ABCD}$ un cuadrilátero convexo cuyos vértices, en ese orden, están sobre una circunferencia de radio $R$, y sean $A, B, C, D$ sus ángulos interiores (por ejemplo, $B = \angle\mathrm{ABC}$ y $D = \angle\mathrm{CDA}$). Entonces:
+\begin{Lista}
+\item \Entrada{Ángulos opuestos:} \idea{$B + D = \pi$} y $A + C = \pi$. En general, un punto $\mathrm{P}$ de la circunferencia, distinto de $\mathrm{A}$ y $\mathrm{C}$, ve la cuerda $\mathrm{AC}$ bajo el ángulo $B$ si está del mismo lado de $\mathrm{AC}$ que $\mathrm{B}$, y bajo $\pi - B$ si está del lado opuesto.
+\item \Entrada{Recíproco:} un cuadrilátero convexo con $B + D = \pi$ tiene sus cuatro vértices sobre una circunferencia.
+\item \Entrada{Diagonal común:} $\mathrm{AC} = 2R\sin B = 2R\sin D$, y como $\cos D = -\cos B$, la ley de cosenos en $\triangle\mathrm{ABC}$ y en $\triangle\mathrm{ACD}$ da dos expresiones de $\mathrm{AC}^2$:
+\[ \begin{aligned} \mathrm{AC}^2 &= \mathrm{AB}^2 + \mathrm{BC}^2 - 2\,\mathrm{AB}\cdot\mathrm{BC}\cos B \\ &= \mathrm{CD}^2 + \mathrm{DA}^2 + 2\,\mathrm{CD}\cdot\mathrm{DA}\cos B. \end{aligned} \]
+\item \Entrada{Área:} $S = \frac{1}{2}\,(\mathrm{AB}\cdot\mathrm{BC} + \mathrm{CD}\cdot\mathrm{DA})\sin B$.
+\item \Entrada{Ptolomeo:} $\mathrm{AC}\cdot\mathrm{BD} = \mathrm{AB}\cdot\mathrm{CD} + \mathrm{BC}\cdot\mathrm{DA}$.
+\end{Lista}
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Sean $2\alpha, 2\beta, 2\gamma, 2\delta$ las medidas de los arcos $\widehat{\mathrm{AB}}, \widehat{\mathrm{BC}}, \widehat{\mathrm{CD}}, \widehat{\mathrm{DA}}$ que no contienen a los otros vértices:\newline
+   \M{2\alpha + 2\beta + 2\gamma + 2\delta = 2\pi \iff \alpha + \beta + \gamma + \delta = \pi}}{los cuatro arcos forman la circunferencia}
+\F{Cada ángulo inscrito mide la mitad del arco que abarca (\VerHerramienta{GEO.CIRCUNS}), y el de cada vértice abarca los dos arcos que no lo tocan:\newline
+   \M{A = \beta + \gamma,\quad B = \gamma + \delta,\quad C = \delta + \alpha,\quad D = \alpha + \beta}}{por ejemplo, $B$ abarca $\widehat{\mathrm{CD}}$ y $\widehat{\mathrm{DA}}$}
+\F{\M{B + D = (\gamma + \delta) + (\alpha + \beta) = \pi}}{$\alpha + \beta + \gamma + \delta = \pi$; análogamente, $A + C = (\beta + \gamma) + (\delta + \alpha) = \pi$}
+\F{Un punto $\mathrm{P}$ del arco $\widehat{\mathrm{ADC}}$ (el opuesto a $\mathrm{B}$) abarca $\widehat{\mathrm{AB}}$ y $\widehat{\mathrm{BC}}$, y uno del arco $\widehat{\mathrm{ABC}}$ abarca $\widehat{\mathrm{CD}}$ y $\widehat{\mathrm{DA}}$:\newline
+   \M{\angle\mathrm{APC} = \alpha + \beta = \pi - B\quad\text{o}\quad \angle\mathrm{APC} = \gamma + \delta = B}}{lado opuesto a $\mathrm{B}$: $\pi - B$; mismo lado: $B$}
+\F{\M{\mathrm{AC} = 2R\sin B = 2R\sin D}}{cuerda $= 2R\sin(\text{ángulo inscrito})$ (\VerHerramienta{GEO.CIRCUNS}); $\sin D = \sin(\pi - B) = \sin B$}
+\F{\Ini[Ley de cosenos en $\triangle\mathrm{ABC}$:]{\mathrm{AC}^2}{= \mathrm{AB}^2 + \mathrm{BC}^2 - 2\,\mathrm{AB}\cdot\mathrm{BC}\cos B}}{\VerHerramienta{GEO.TRIANG}}
+\F{\Ini[En $\triangle\mathrm{ACD}$:]{\mathrm{AC}^2}{= \mathrm{CD}^2 + \mathrm{DA}^2 - 2\,\mathrm{CD}\cdot\mathrm{DA}\cos D}}{misma ley, con el ángulo $D$}
+\F{\Sig{= \mathrm{CD}^2 + \mathrm{DA}^2 + 2\,\mathrm{CD}\cdot\mathrm{DA}\cos B}}{$\cos D = \cos(\pi - B) = -\cos B$}
+\F{\Ini[Área:]{S}{= \dfrac{1}{2}\,\mathrm{AB}\cdot\mathrm{BC}\sin B + \dfrac{1}{2}\,\mathrm{CD}\cdot\mathrm{DA}\sin D}}{la diagonal $\mathrm{AC}$ divide el cuadrilátero convexo en dos triángulos}
+\F{\Sig{= \dfrac{1}{2}\,(\mathrm{AB}\cdot\mathrm{BC} + \mathrm{CD}\cdot\mathrm{DA})\sin B}}{$\sin D = \sin B$}
+\F{Cada lado y cada diagonal es una cuerda, de longitud $2R$ por el seno del ángulo inscrito que la ve:\newline
+   \M{\mathrm{AB} = 2R\sin\alpha,\quad \mathrm{BC} = 2R\sin\beta}\newline
+   \M{\mathrm{CD} = 2R\sin\gamma,\quad \mathrm{DA} = 2R\sin\delta}\newline
+   \M{\mathrm{AC} = 2R\sin(\alpha + \beta),\quad \mathrm{BD} = 2R\sin(\beta + \gamma)}}{$\mathrm{AC}$ se ve desde $\mathrm{D}$ bajo $\alpha + \beta$; $\mathrm{BD}$, desde $\mathrm{A}$ bajo $\beta + \gamma$}
+\F{Al sustituir y dividir entre $4R^2$, Ptolomeo equivale a\newline
+   \M{\sin(\alpha + \beta)\sin(\beta + \gamma) = \sin\alpha\sin\gamma + \sin\beta\sin\delta}}{}
+% verif dato: u = alpha + gamma
+\F{\Ini{\sin(\alpha + \beta)\sin(\beta + \gamma)}{= \dfrac{1}{2}\bigl[\cos(\alpha - \gamma) - \cos(u {+} 2\beta)\bigr]}}{producto a suma, con $u = \alpha + \gamma$}
+\F{\SigA{= \sin\alpha\sin\gamma + \dfrac{1}{2}\bigl[\cos u - \cos(u {+} 2\beta)\bigr]}}{producto a suma de $\sin\alpha\sin\gamma$}
+\F{\SigA{= \sin\alpha\sin\gamma + \sin\beta\sin(u + \beta)}}{diferencia de cosenos a producto}
+\F{\SigA{= \sin\alpha\sin\gamma + \sin\beta\sin\delta}}{$u + \beta = \pi - \delta$}
+\F{\Entrada{Recíproco.} Sea $\Gamma$ la circunferencia por $\mathrm{A}$, $\mathrm{B}$ y $\mathrm{C}$ y $\mathrm{M}$ el punto medio de $\mathrm{AC}$, interior a $\Gamma$. Por convexidad, $\mathrm{D}$ queda del lado de $\mathrm{AC}$ opuesto a $\mathrm{B}$: la semirrecta $\mathrm{MD}$ corta a $\Gamma$ en un solo punto $\mathrm{E}$, del arco opuesto a $\mathrm{B}$, y $\angle\mathrm{AEC} = \pi - B$.}{todo punto del arco opuesto a $\mathrm{B}$ ve $\mathrm{AC}$ bajo $\pi - B$}
+\F{Si $\mathrm{D}$ está entre $\mathrm{M}$ y $\mathrm{E}$, es interior a $\triangle\mathrm{AEC}$ y $\angle\mathrm{ADC} > \angle\mathrm{AEC}$; si $\mathrm{E}$ está entre $\mathrm{M}$ y $\mathrm{D}$, es interior a $\triangle\mathrm{ADC}$ y $\angle\mathrm{ADC} < \angle\mathrm{AEC}$. Como $\angle\mathrm{ADC} = D = \pi - B = \angle\mathrm{AEC}$, ninguno ocurre: $\mathrm{D} = \mathrm{E} \in \Gamma$.\FinDemostracion}{un punto interior a un triángulo ve un lado bajo un ángulo mayor que el vértice opuesto}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Un triángulo con un ángulo dado y un cuarto punto sobre su circunferencia circunscrita, por ejemplo «un punto del arco menor $\widehat{\mathrm{AC}}$»: el ángulo en ese punto es $\pi - B$ si cae del lado opuesto a $\mathrm{B}$ y $B$ si cae del mismo lado. Conviene decidir el lado antes de calcular: el arco $\widehat{\mathrm{AC}}$ opuesto a $\mathrm{B}$ mide $2B$, así que es el menor cuando $B < \frac{\pi}{2}$, como en \VerProblema{B2008-2}. El mismo razonamiento explica el ángulo central $2(\pi - \alpha)$ de un ángulo inscrito obtuso $\alpha$ que subtiende la cuerda $\mathrm{BC}$ en otra configuración: un cuarto punto del arco mayor $\widehat{\mathrm{BC}}$ ve $\mathrm{BC}$ bajo $\pi - \alpha$, y el central es su doble, como en \VerProblema{B2023-1-2}.
+\item Una diagonal común a dos triángulos: la ley de cosenos en ambos, con $\cos D = -\cos B$, liga los cuatro lados con una sola incógnita; $\mathrm{AC} = 2R\sin B$ da el circunradio a partir de una diagonal y su ángulo opuesto, o al revés (\VerHerramienta{GEO.TRIANG}). Si se pide el área del cuadrilátero, se suman las de los dos triángulos: $S = \frac{1}{2}(\mathrm{AB}\cdot\mathrm{BC} + \mathrm{CD}\cdot\mathrm{DA})\sin B$. Si se busca un extremo del área, la fórmula permite distinguir qué factores son fijos y cuáles cambian al mover un vértice.
+\item Ningún oficial lo exige, pero con los cuatro lados y una diagonal de un cuadrilátero inscrito la otra diagonal sale de Ptolomeo sin calcular ángulos. Para decidir si un cuadrilátero convexo es inscriptible basta comprobar que sus ángulos interiores cumplen $B + D = \pi$, o que dos ángulos sobre una misma cuerda y del mismo lado sean iguales.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Exige cuatro vértices sobre una misma circunferencia y recorridos en el orden en que se encuentran en ella. Un paralelogramo es inscriptible solo si es un rectángulo ($B = D$ obliga a $B = \frac{\pi}{2}$) y un trapecio solo si es isósceles; un rombo con $B = 60^\circ$ tiene $B + D = \frac{2\pi}{3} \neq \pi$. En un cuadrilátero que no es inscriptible, Ptolomeo se reduce a la desigualdad $\mathrm{AC}\cdot\mathrm{BD} < \mathrm{AB}\cdot\mathrm{CD} + \mathrm{BC}\cdot\mathrm{DA}$. Si los puntos no se nombran en el orden de la circunferencia (por ejemplo, $\mathrm{B}$ y $\mathrm{D}$ en el mismo arco $\widehat{\mathrm{AC}}$), los ángulos en $\mathrm{B}$ y $\mathrm{D}$ son iguales, no suplementarios. En un polígono inscrito de más lados no hay, en general, pares de ángulos suplementarios: se razona con los arcos, como en la demostración. Y si el dato es la razón de las áreas de triángulos con vértice en el centro, conviene el ángulo central $\theta$ y $\frac{1}{2}R^2\sin\theta$, sin pasar por los ángulos del cuadrilátero, como en \VerProblema{B2006-2}.
+\end{CuandoNoSirve}
+\end{Herramienta}

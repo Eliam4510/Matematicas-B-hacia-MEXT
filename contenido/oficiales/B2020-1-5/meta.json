@@ -1,0 +1,25 @@
+{
+  "id": "B2020-1-5",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 2,
+  "nivel_transferencia": 2,
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "TRI.ANGREC",
+    "TRI.TANSUM"
+  ],
+  "problemas_citados": [
+    "B2006-3",
+    "B2010-5",
+    "B2015-1-2",
+    "B2019-1-2"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_combinada": 2,
+  "nivel_intencion": 3
+}

@@ -1,0 +1,19 @@
+{
+  "id": "B2019-1-1",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "ALG.DIV"
+  ],
+  "problemas_citados": [
+    "B2014-1-5"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 2,
+  "nivel_transferencia": 2,
+  "nivel_combinada": 2,
+  "nivel_inversa": 2,
+  "notas": "Extensión justificada: la Solución tiene 10 renglones, frente a 4–8 orientativos del nivel 1. Cuatro de ellos prueban que 673 es primo (cota √673 < 26 y los restos entre los primos hasta 23), el paso del que depende la respuesta, y no se recortan."
+}

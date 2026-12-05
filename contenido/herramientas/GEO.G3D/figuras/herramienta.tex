@@ -1,0 +1,30 @@
+% Figura lateral de la Herramienta GEO.G3D
+% Proyección oblicua (x, y, z) -> (x + 0.42 y, z + 0.26 y). Base ABCD = rectángulo 3 x 2: A(0,0,0), B(3,0,0), C(3,2,0), D(0,2,0).
+% Vértice P(1.2, 0.9, 1.6) sobre H(1.2, 0.9, 0). Escala: 8.5 mm por unidad (ancho 3.84 * 8.5 = 32.6 mm; con rótulos <= 41.9 mm).
+\begin{tikzpicture}[x=8.5mm, y=8.5mm, font=\fontsize{8.5}{10}\selectfont]
+% aristas ocultas (discontinuas)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (1.578,1.834) -- (0.84,0.52);
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (3.84,0.52) -- (0.84,0.52);
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0.84,0.52) -- (0,0);
+% aristas visibles
+\draw[line width=.7pt, color=tinta] (1.578,1.834) -- (0,0);
+\draw[line width=.7pt, color=tinta] (1.578,1.834) -- (3,0);
+\draw[line width=.7pt, color=tinta] (1.578,1.834) -- (3.84,0.52);
+\draw[line width=.7pt, color=tinta] (0,0) -- (3,0);
+\draw[line width=.7pt, color=tinta] (3,0) -- (3.84,0.52);
+% altura h = PH (elemento buscado, azul)
+\draw[line width=.9pt, color=azul] (1.578,0.234) -- (1.578,1.834);
+\draw[line width=.5pt, color=tinta, fill=papel] (0,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (3,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (3.84,0.52) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0.84,0.52) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (1.578,1.834) circle[radius=.6mm];
+\fill[color=azul] (1.578,0.234) circle[radius=.65mm];
+\node[anchor=north east, inner sep=1.4pt] at (0,0) {$\mathrm{A}$};
+\node[anchor=north west, inner sep=1.4pt] at (3,0) {$\mathrm{B}$};
+\node[anchor=west, inner sep=1.6pt] at (3.84,0.52) {$\mathrm{C}$};
+\node[anchor=south east, inner sep=1.4pt] at (0.84,0.52) {$\mathrm{D}$};
+\node[anchor=south, inner sep=1.6pt] at (1.578,1.834) {$\mathrm{P}$};
+\node[anchor=south east, inner sep=1.2pt, text=azul] at (1.578,0.234) {$\mathrm{H}$};
+\node[anchor=east, inner sep=1.5pt, text=azul] at (1.578,1.034) {$h$};
+\end{tikzpicture}%

@@ -1,0 +1,21 @@
+% El punto ilustrado tiene p = 4/5. No se rotula la abscisa del otro contacto.
+\begin{tikzpicture}[x=16mm, y=12mm, font=\fontsize{9.5}{11}\selectfont]
+\coordinate (P) at (0.8,-0.828);
+\draw[-{Stealth[length=2mm]}, line width=.4pt, color=gris60] (-0.18,0) -- (3.78,0);
+\draw[-{Stealth[length=2mm]}, line width=.4pt, color=gris60] (0,-2.66) -- (0,2.61);
+\node[anchor=north west, inner sep=2pt, text=gris60] at (3.78,0) {$x$};
+\node[anchor=south west, inner sep=2pt, text=gris60] at (0,2.61) {$y$};
+\node[anchor=north east, inner sep=1.5pt, text=gris60] at (0,0) {$\mathrm O$};
+\draw[line width=.7pt, color=tinta, domain=.40:3.57, samples=105, smooth]
+  plot (\x, {(\x-2)*(\x-2)*(\x-2)-0.75*(\x-2)});
+% Rectas por P con pendientes 357/100 y 33/100, respectivamente.
+\draw[line width=.6pt, color=tinta] (0.40,-2.256) -- (1.72,2.4564);
+\draw[line width=.6pt, color=tinta] (0.38,-0.9666) -- (3.39,0.0267);
+\draw[line width=.5pt, color=tinta] (P) ++(13.90:5.7mm) arc[start angle=13.90, end angle=69.52, radius=5.7mm];
+\node[inner sep=0pt] at ($(P)+(41.7:8.5mm)$) {$\theta$};
+\fill[color=tinta] (P) circle[radius=.5mm];
+\node[anchor=south east, inner sep=2pt] at (P) {$\mathrm P$};
+\node[anchor=south, inner sep=2pt] at (1.72,2.4564) {$\ell_1$};
+\node[anchor=south east, inner sep=2pt] at (3.44,0.0465) {$\ell_2$};
+\node[anchor=west, inner sep=2pt] at (3.57,2.692693) {$C$};
+\end{tikzpicture}%

@@ -1,0 +1,7 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\dfrac{\\sqrt{2}}{4}"
+  ],
+  "notas": "Vieta: s=sqrt(3)/sqrt(2), p=k/sqrt(2); 1+2p=s^2=3/2 => p=1/4 => k=sqrt(2)/4."
+}

@@ -1,0 +1,39 @@
+% =====================================================================
+%  Herramienta · Relaciones entre raíces y coeficientes (CUA.VIETA)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2007 · Sección 1 · Pregunta 5).
+%  Sin figura: el resultado es algebraico.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Sea $ax^2 + bx + c = 0$ con $a \ne 0$, y sean $\alpha$ y $\beta$ sus dos raíces (reales o complejas; una raíz doble cuenta dos veces). Entonces
+\[ \alpha + \beta = -\frac{b}{a}, \qquad \alpha\beta = \frac{c}{a}. \]
+Recíprocamente, si $\alpha + \beta = s$ y $\alpha\beta = p$, entonces $\alpha$ y $\beta$ son las raíces de $x^2 - sx + p = 0$. De aquí se obtiene toda expresión polinómica o racional simétrica de las raíces (la que no cambia al intercambiar $\alpha$ y $\beta$) \idea{sin calcular las raíces}. La simetría se comprueba sobre la expresión completa: $(m\alpha + n\beta)(m\beta + n\alpha)$ es simétrica aunque ningún factor lo sea, porque el intercambio solo los permuta. Con $s$ y $p$:
+\[ \alpha^2 + \beta^2 = s^2 - 2p, \qquad \alpha^3 + \beta^3 = s^3 - 3sp, \qquad (\alpha - \beta)^2 = s^2 - 4p = \frac{b^2 - 4ac}{a^2}, \]
+y, si $p \ne 0$, $\frac{1}{\alpha} + \frac{1}{\beta} = \frac{s}{p}$ y $\frac{1}{\alpha^2} + \frac{1}{\beta^2} = \frac{s^2 - 2p}{p^2}$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{$ax^2 + bx + c = a(x - \alpha)(x - \beta)$}{teorema del factor, dos veces, con coeficiente principal $a$ (raíz doble si $\beta = \alpha$)}
+\F{$a(x - \alpha)(x - \beta) = ax^2 - a(\alpha + \beta)\,x + a\alpha\beta$}{desarrollo}
+\F{$b = -a(\alpha + \beta)$ y $c = a\alpha\beta$}{dos polinomios iguales para todo $x$ tienen los mismos coeficientes}
+\F{$\alpha + \beta = -\dfrac{b}{a}$ y $\alpha\beta = \dfrac{c}{a}$}{dividir entre $a \ne 0$}
+\F{Recíproco: $(x - \alpha)(x - \beta) = x^2 - (\alpha + \beta)\,x + \alpha\beta = x^2 - sx + p$}{mismo desarrollo, con $s$ y $p$}
+\F{$(\alpha + \beta)^2 = \alpha^2 + 2\alpha\beta + \beta^2$, de donde $\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta$}{cuadrado de una suma}
+\F{$\alpha^3 + \beta^3 = (\alpha + \beta)^3 - 3\alpha\beta(\alpha + \beta)$ y, si $\alpha\beta \ne 0$,\newline
+   $\dfrac{1}{\alpha} + \dfrac{1}{\beta} = \dfrac{\alpha + \beta}{\alpha\beta}$, $\dfrac{1}{\alpha^2} + \dfrac{1}{\beta^2} = \dfrac{\alpha^2 + \beta^2}{(\alpha\beta)^2}$}{cubo de una suma; común denominador}
+\F{$(\alpha - \beta)^2 = (\alpha + \beta)^2 - 4\alpha\beta = \dfrac{b^2}{a^2} - \dfrac{4c}{a} = \dfrac{b^2 - 4ac}{a^2}$\FinDemostracion}{$(\alpha + \beta)^2 - (\alpha - \beta)^2 = 4\alpha\beta$; sustituir suma y producto}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado da una ecuación cuadrática y pide el valor de una expresión simétrica de sus soluciones $\alpha$ y $\beta$, como $\alpha^2 + \beta^2$, $\frac{1}{\alpha} + \frac{1}{\beta}$ o $\alpha^3 + \beta^3$, y sobre todo si las soluciones son irracionales o complejas: se calcula con $\alpha + \beta$ y $\alpha\beta$, sin resolver la ecuación. Con dos cuadráticas a la vez es el núcleo de \VerProblema{B2013-3}. Si se pide una ecuación de raíces $f(\alpha)$ y $f(\beta)$, es $x^2 - Sx + P = 0$, con $S = f(\alpha) + f(\beta)$ y $P = f(\alpha)\,f(\beta)$ escritos con $\alpha + \beta$ y $\alpha\beta$.
+\item Una relación entre las raíces determina un parámetro: si una raíz es el doble de la otra, $\alpha + 2\alpha = -\frac{b}{a}$ y $2\alpha^2 = \frac{c}{a}$, y al eliminar $\alpha$ queda $2b^2 = 9ac$. También si las raíces son valores conocidos de una función, como $\sin\theta$ y $\cos\theta$ en \VerProblema{B2014-1-1}: suma y producto, con $\sin^2\theta + \cos^2\theta = 1$, fijan el parámetro.
+\item Se pide el producto o la suma de los valores de un parámetro que cumplen una condición y esos valores son las raíces de una ecuación cuadrática en el parámetro: el producto es el cociente del término independiente entre el coeficiente principal, y la suma, el del coeficiente de primer grado cambiado de signo entre el principal, sin hallar los valores (\VerProblema{B2024-1-5} pide el producto). Antes hay que comprobar que las dos raíces son admisibles (reales, si se pide, y no excluidas).
+\item Se conoce una de las dos raíces, por ejemplo un punto de corte que el enunciado ya da: la otra es $\beta = -\frac{b}{a} - \alpha$ o, si $\alpha \ne 0$, $\beta = \frac{c}{a\alpha}$, sin resolver la ecuación (\VerProblema{B2017-1-4}: una recta por un punto de la circunferencia unidad; con tres raíces, \VerHerramienta{ALG.VIETA3}).
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Las relaciones dan la suma y el producto, pero no aseguran que las raíces sean reales: $x^2 - 2x + 5 = 0$ tiene suma 2 y producto 5, ambos positivos, y sus raíces son $1 \pm 2i$. Si el enunciado exige raíces reales, positivas o distintas, hay que imponer y comprobar la condición sobre el discriminante (en \VerProblema{B2014-1-1}, $\sin\theta$ y $\cos\theta$ tienen que ser reales). Una expresión que cambia al intercambiar $\alpha$ y $\beta$, como $\alpha - \beta$ o $\alpha^2 + \beta$, no sale de $s$ y $p$: de $\alpha - \beta$ solo se conoce el cuadrado, $\frac{b^2 - 4ac}{a^2}$, y el signo queda sin fijar, salvo que las raíces sean reales y ordenadas, $\alpha < \beta$, caso en que $\beta - \alpha = \frac{\sqrt{b^2 - 4ac}}{\lvert a \rvert}$, lo que necesitan las áreas con parábola (\VerProblema{B2025-2}, \VerProblema{B2013-2}).
+\end{CuandoNoSirve}
+\end{Herramienta}

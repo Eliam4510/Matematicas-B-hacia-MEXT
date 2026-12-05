@@ -1,0 +1,99 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2018 · Sección 1 · Pregunta 2 (B2018-1-2)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Escribir $3^{x+1}$ y $3^{-x}$ en función de $u = 3^x$.}
+\Pista{Multiplicar por $u$: queda una ecuación de segundo grado en $u$.}
+\Pista{Solo una de las dos raíces es positiva; con ella, volver a $x$.}
+\Respuesta{\Valor{1}{$-1$}}
+% verif: u = 1/3; x = -1
+\begin{Cuenta}
+\F{Con $u = 3^x > 0$: $3^{x+1} = 3u$ y $3^{-x} = 1/u$}{leyes de los exponentes}
+\F{\M{3u - \dfrac{1}{u} + 2 = 0}}{la ecuación en $u$}
+\F{\M{3u^2 + 2u - 1 = 0}}{multiplicar por $u \neq 0$}
+\F{\M{3u^2 + 2u - 1 = (3u - 1)(u + 1)}}{$D = 2^2 + 4 \cdot 3 = 16$; raíces $(-2 \pm 4)/6$}
+\F{Raíces: $u = 1/3$ y $u = -1$; solo vale $u = 1/3$}{$u = 3^x > 0$}
+\F{$3^x = 1/3 = 3^{-1}$, de donde $x = -1$}{igual base, igual exponente}
+\F{Comprobación: $3^{-1+1} - 3^{1} + 2 = 1 - 3 + 2 = 0$}{sustituir en la ecuación}
+\end{Cuenta}
+\SiSeObtuvo{dos soluciones, $x = -1$ y $x = \log_3(-1)$}{no se descartó la raíz $u = -1$. $3^x = -1$ no tiene solución real, porque $3^x > 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Con $u = 2^x > 0$ la ecuación es de segundo grado en $u$: hay que contar sus raíces positivas.}
+\Pista{Una solución en $x$ equivale a exactamente una raíz positiva en $u$. Distinguir según el discriminante y los signos de las raíces.}
+\Pista{Usar la suma y el producto de las raíces; el caso $k = 0$ se resuelve factorizando.}
+\Respuesta{$k \le 0$ o $k = 1$.}
+\begin{Cuenta}
+\F{Con $u = 2^x > 0$: $4^x = u^2$ y $2^{x+1} = 2u$; la ecuación es \M{u^2 - 2u + k = 0}}{cada raíz $u > 0$ da un solo $x = \log_2 u$}
+\F{\M{\dfrac{D}{4} = 1 - k}}{discriminante reducido}
+\F{$k > 1$: $D < 0$, sin raíces reales, sin soluciones}{$D/4 = 1 - k < 0$}
+\F{$k = 1$: raíz doble $u = 1 > 0$, una solución, $x = 0$}{$D = 0$}
+\F{$0 < k < 1$: $u_1 + u_2 = 2 > 0$ y $u_1 u_2 = k > 0$, dos raíces positivas, dos soluciones}{suma y producto de las raíces}
+\F{$k = 0$: $u(u - 2) = 0$; solo $u = 2 > 0$, una solución, $x = 1$}{$u = 0$ no es una potencia}
+\F{$k < 0$: $u_1 u_2 = k < 0$, raíces de signo opuesto, una solución}{una raíz positiva y una negativa}
+\F{Exactamente una solución si $k \le 0$ o $k = 1$}{unión de los casos}
+\end{Cuenta}
+\SiSeObtuvo{$k = 1$ solamente}{se contó solo la raíz doble. También hay una única solución cuando una raíz es negativa o nula, es decir, cuando $k \le 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Con $u = 2^x$, cada función es un polinomio de segundo grado en $u$, pero $u$ solo toma valores positivos.}
+\Pista{Completar el cuadrado y comprobar si el vértice está en $u > 0$.}
+\Pista{Si el vértice queda fuera de $u > 0$, la función es monótona en $u > 0$ y el valor en $u = 0$ no se alcanza.}
+\Respuesta{(1) Mínimo 1, en $x = 1$. (2) Valores $(-5, \infty)$; no hay mínimo.}
+\begin{Cuenta}
+\F{\Ini[(1)]{f(x)}{= u^2 - 4u + 5}}{$u = 2^x > 0$; $4^x = u^2$ y $2^{x+2} = 4u$}
+\F{\Sig{= (u - 2)^2 + 1}}{completar el cuadrado}
+\F{El vértice $u = 2$ es positivo: el mínimo es 1, y $2^x = 2$ da $x = 1$}{$(u - 2)^2 \ge 0$, con igualdad en $u = 2$}
+\F{\Ini[(2)]{g(x)}{= u^2 + 4u - 5}}{$4^x = u^2$ y $2^{x+2} = 4u$}
+\F{\Sig{= (u + 2)^2 - 9}}{completar el cuadrado}
+\F{El vértice $u = -2$ no es positivo: para $u > 0$, $g$ es creciente}{$(u + 2)^2$ crece si $u > -2$}
+\F{Si $u \to 0^+$, $g \to -5$ sin alcanzarlo; si $u \to \infty$, $g \to \infty$}{$u > 0$ nunca vale 0}
+\F{Conjunto de valores: $(-5, \infty)$, sin mínimo}{$g$ continua y creciente en $u > 0$}
+\end{Cuenta}
+\SiSeObtuvo{mínimo $-9$ en $x = \log_2(-2)$}{se tomó el vértice $u = -2$, que no es un valor de $2^x$. En $u > 0$, $g$ supera a $-5$ sin llegar a él.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Con $t = 2^x$ la ecuación es de segundo grado en $t$ (\VerHerramienta{EXP.ECEXP}), y $2^{x_1} \cdot 2^{x_2}$ contiene la suma $x_1 + x_2$ en el exponente.}
+\Pista{El producto de las raíces de una ecuación de segundo grado lo da Vieta (\VerHerramienta{CUA.VIETA}): compararlo con $2^{x_1 + x_2}$.}
+\Pista{Al final hay que comprobar que, con ese $k$, la ecuación en $t$ tiene dos raíces reales distintas y positivas; si no, no habría dos soluciones.}
+\Respuesta{$k = 4$.}
+\begin{Cuenta}
+\F{Con $t = 2^x > 0$: $4^x = t^2$, y la ecuación es \M{t^2 - 10t + k = 0}}{$4^x = (2^x)^2$}
+\F{Dos soluciones distintas $x_1 \neq x_2$ equivalen a dos raíces positivas distintas $t_1$ y $t_2$}{cada raíz $t > 0$ da un solo $x$: $2^x$ es inyectiva}
+\F{\M{t_1 t_2 = k}}{producto de las raíces de $t^2 - 10t + k$}
+\F{\M{t_1 t_2 = 2^{x_1} \cdot 2^{x_2} = 2^{x_1 + x_2} = 2^2 = 4}}{$x_1 + x_2 = 2$}
+\F{De donde $k = 4$}{igualar los dos valores de $t_1 t_2$}
+\F{Existencia: \M{t^2 - 10t + 4 = 0} tiene \M{D = 100 - 16 = 84 > 0}}{dos raíces reales distintas}
+\F{La suma $t_1 + t_2 = 10$ y el producto $t_1 t_2 = 4$ son positivos: las dos raíces son positivas}{raíces reales del mismo signo y de suma positiva}
+\F{Las raíces son $t = 5 \pm \sqrt{21}$, y $5 - \sqrt{21} > 0$}{$\sqrt{21} < 5$, porque $21 < 25$}
+\F{Comprobación: $(5 + \sqrt{21})(5 - \sqrt{21}) = 25 - 21 = 4 = 2^2$}{$2^{x_1} \cdot 2^{x_2} = 2^2$, de modo que $x_1 + x_2 = 2$}
+\end{Cuenta}
+El valor es único: el producto $t_1 t_2$ fija $k = 4$, y para ese $k$ las dos soluciones existen.
+\SiSeObtuvo{$k = 2$}{se igualó el producto de las raíces con la suma de las soluciones, $t_1 t_2 = x_1 + x_2$, en lugar de con $2^{x_1 + x_2}$. Con $k = 2$ las soluciones cumplen $2^{x_1 + x_2} = 2$, no $2^2 = 4$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{En (1), sustituir $x = 1$ en la ecuación y despejar $a$.}
+\Pista{En (2), con $u = 2^x > 0$ la ecuación es de segundo grado en $u$ (\VerHerramienta{EXP.ECEXP}): cada raíz positiva da una solución, y las raíces que no son positivas se descartan.}
+\Pista{Los signos de las raíces se leen de su suma y su producto (\VerHerramienta{CUA.VIETA}). Distinguir los casos $a > 0$, $a = 0$ y $a < 0$.}
+\Respuesta{(1) $a = 22$. (2) Hay solución si y solo si $a > 0$, y entonces es una sola.}
+\begin{Cuenta}
+\F{(1) Con $x = 1$: $2^{1 + 2} - a \cdot 2^{-1} + 3 = 0$}{sustituir en la ecuación}
+\F{\M{8 - \dfrac{a}{2} + 3 = 0}, de donde $a = 22$}{despejar $a$}
+\F{Comprobación: $4u^2 + 3u - 22 = (u - 2)(4u + 11)$, y la raíz positiva $u = 2 = 2^1$ da $x = 1$}{la otra raíz, $-11/4$, no es positiva}
+\F{(2) Con $u = 2^x > 0$: $2^{x+2} = 4u$ y $2^{-x} = 1/u$}{leyes de los exponentes}
+\F{\M{4u - \dfrac{a}{u} + 3 = 0 \iff 4u^2 + 3u - a = 0}}{multiplicar por $u \neq 0$}
+\F{Suma de las raíces: $-3/4$. Producto: $-a/4$}{Vieta}
+\F{$a > 0$: el producto $-a/4$ es negativo y $D = 9 + 16a > 0$: dos raíces reales de signo opuesto, una sola positiva}{una raíz positiva da una solución}
+\F{$a = 0$: $u(4u + 3) = 0$ da $u = 0$ o $u = -3/4$, ninguna positiva}{$2^x$ nunca vale 0 ni es negativo}
+\F{$a < 0$: el producto es positivo y la suma $-3/4$ es negativa; si hay raíces reales, las dos son negativas}{raíces del mismo signo con suma negativa}
+\F{Hay solución si y solo si $a > 0$, y es única}{cada raíz positiva da un solo $x$}
+\F{Ejemplos: $a = 1$ da $4u^2 + 3u - 1 = (4u - 1)(u + 1)$, $u = \frac{1}{4}$ y $x = -2$ (el problema); $a = 22$ da $x = 1$}{raíz positiva en cada caso}
+\end{Cuenta}
+\SiSeObtuvo{(2) una solución para todo $a$}{se extendió la conclusión de la Discusión del problema, donde el producto de las raíces es $-1/4$ para cualquier constante $c$. Aquí el producto es $-a/4$ y depende de $a$: con $a = -1$ la ecuación $4u^2 + 3u + 1 = 0$ tiene $D = -7 < 0$ y no hay solución.}
+\end{SolucionPractica}

@@ -1,0 +1,8 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\dfrac{1}{2}(a+1)^{2}e^{-a}",
+    "\\dfrac{2}{e}"
+  ],
+  "notas": "Tangente en P(a, e^{-a}): cortes (a+1,0) y (0,(a+1)e^{-a}), ambos > 0 para a > -1. S(a) = (1/2)(a+1)^2 e^{-a}, maximo global en a = 1: 2/e."
+}

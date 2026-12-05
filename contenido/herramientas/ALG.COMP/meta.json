@@ -1,0 +1,10 @@
+{
+  "codigo": "ALG.COMP",
+  "tipo": "herramienta",
+  "nombre": "Composición e inversa de funciones",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

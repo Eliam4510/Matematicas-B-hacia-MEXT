@@ -1,0 +1,99 @@
+% =====================================================================
+%  Cara B · MEXT 2006 · Sección 2 (B2006-2)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Circunferencia de radio $1$ y centro $\mathrm{O}$, con $\mathrm{AD}$ diámetro; el cuadrilátero $\mathrm{ABCD}$ está sombreado. A escala exacta con los valores de la Solución: $\alpha \approx 29^\circ$ y $\beta = \gamma \approx 75.5^\circ$.]{solucion}
+\begin{Estrategia}
+Los tres triángulos tienen el vértice $\mathrm{O}$ y dos lados iguales al radio $1$: el de ángulo central $\theta$ tiene área $\frac{1}{2}\sin\theta$ (\VerHerramienta{GEO.POLINS}), de modo que la razón de áreas es una razón de \idea{senos}, no de ángulos. Como $\mathrm{AD}$ es un diámetro, los tres ángulos centrales $\alpha$, $\beta$ y $\gamma = \angle\mathrm{COD}$ suman $\pi$, y el cuadrilátero es la unión de los tres triángulos. El inciso (1) es la hipótesis reescrita; el trabajo está en (2). MEXT evalúa allí un paso fino: de $\sin\beta = \sin\gamma$ no se concluye $\beta = \gamma$ sin descartar el caso suplementario $\beta + \gamma = \pi$, que la suma de los tres ángulos impide. Con $\beta = \gamma$ se tiene $\alpha = \pi - 2\beta$; el ángulo doble da $\cos\beta$ y el área es $\frac{1}{2}(\sin\alpha + \sin\beta + \sin\gamma)$.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Razón de $\sin\alpha$ a $\sin\beta$}
+% verif dato: R = 1
+\begin{Cuenta}
+\F{Sean $\alpha = \angle\mathrm{AOB}$, $\beta = \angle\mathrm{BOC}$ y $\gamma = \angle\mathrm{COD}$. Por el orden $\mathrm{A}, \mathrm{B}, \mathrm{C}, \mathrm{D}$ y ser $\mathrm{AD}$ diámetro, $\mathrm{B}$ y $\mathrm{C}$ están en una misma semicircunferencia y\newline
+   \M{\alpha + \beta + \gamma = \angle\mathrm{AOD} = \pi,\qquad \alpha, \beta, \gamma > 0}}{$\mathrm{O}$ es el punto medio de $\mathrm{AD}$}
+\F{Un triángulo con dos lados iguales a $1$ y ángulo $\theta$ entre ellos tiene área $\frac{1}{2} \cdot 1 \cdot 1 \cdot \sin\theta$:\newline
+   \M{S_{\mathrm{OAB}} = \dfrac{1}{2}\sin\alpha,\quad S_{\mathrm{OBC}} = \dfrac{1}{2}\sin\beta,\quad S_{\mathrm{OCD}} = \dfrac{1}{2}\sin\gamma}}{$\frac{1}{2}ab\sin\theta$ con $a = b = 1$}
+\F{\M{\sin\alpha : \sin\beta : \sin\gamma = S_{\mathrm{OAB}} : S_{\mathrm{OBC}} : S_{\mathrm{OCD}} = 1 : 2 : 2}}{se cancela el factor común $\frac{1}{2}$}
+\F{Por tanto, \M{\sin\alpha : \sin\beta = 1 : 2,\qquad \sin\beta = \sin\gamma}}{inciso (1)}
+\end{Cuenta}
+
+\Parte{(2)}{Área del cuadrilátero $\mathrm{ABCD}$}
+% verif: limpiar
+\begin{Cuenta}
+\F{Como $\beta, \gamma \in (0, \pi)$ y $\sin\beta = \sin\gamma$, o bien $\gamma = \beta$, o bien $\gamma = \pi - \beta$}{dos senos iguales: ángulos iguales o suplementarios}
+\F{Si fuera $\gamma = \pi - \beta$, de $\alpha + \beta + \gamma = \pi$ saldría $\alpha = 0$, imposible. Luego\newline
+   \M{\gamma = \beta,\qquad \alpha = \pi - 2\beta}}{descarte del caso suplementario ($\alpha > 0$)}
+\F{\Ini{\sin\alpha}{= \sin(\pi - 2\beta)}}{$\alpha = \pi - 2\beta$}
+\F{\Sig{= \sin 2\beta = 2\sin\beta\cos\beta}}{$\sin(\pi - t) = \sin t$; ángulo doble}
+\F{Con $\sin\alpha = \dfrac{1}{2}\sin\beta$, de (1): \M{2\sin\beta\cos\beta = \dfrac{1}{2}\sin\beta}}{se igualan las dos expresiones de $\sin\alpha$}
+\F{Como $\sin\beta > 0$ ($\beta \in (0, \pi)$), se divide entre $\sin\beta$: \M{\cos\beta = \dfrac{1}{4}}}{$\beta < \dfrac{\pi}{2}$, coherente con $\alpha = \pi - 2\beta > 0$}
+\F{\Ini{\sin\beta}{= \sqrt{1 - \cos^2\beta}}}{$\sin^2\beta + \cos^2\beta = 1$ y $\sin\beta > 0$}
+\F{\Sig{= \sqrt{1 - \dfrac{1}{16}} = \dfrac{\sqrt{15}}{4}}}{$\cos\beta = \dfrac{1}{4}$}
+\F{\M{\sin\gamma = \sin\beta = \dfrac{\sqrt{15}}{4},\qquad \sin\alpha = \dfrac{1}{2}\sin\beta = \dfrac{\sqrt{15}}{8}}}{$\gamma = \beta$; inciso (1)}
+\F{$\mathrm{O}$ está en $\mathrm{AD}$, y $\mathrm{B}$ y $\mathrm{C}$ en un mismo lado de $\mathrm{AD}$: los tres triángulos recubren $\mathrm{ABCD}$ sin solaparse, y\newline
+   \M{S = S_{\mathrm{OAB}} + S_{\mathrm{OBC}} + S_{\mathrm{OCD}} = \dfrac{1}{2}(\sin\alpha + \sin\beta + \sin\gamma)}}{los tres triángulos forman el cuadrilátero}
+\F{\Ini{S}{= \dfrac{1}{2}\left(\dfrac{\sqrt{15}}{8} + \dfrac{\sqrt{15}}{4} + \dfrac{\sqrt{15}}{4}\right)}}{valores de los senos}
+\F{\Sig{= \dfrac{1}{2} \cdot \dfrac{5\sqrt{15}}{8} = \dfrac{5\sqrt{15}}{16}}}{$\dfrac{1}{8} + \dfrac{1}{4} + \dfrac{1}{4} = \dfrac{5}{8}$}
+\F{Comprobación: $\cos\beta = \dfrac{1}{4} > 0$ da $\beta < \dfrac{\pi}{2}$, luego $\alpha = \pi - 2\beta > 0$ y la configuración existe; además $\dfrac{\sin\alpha}{\sin\beta} = \dfrac{\sqrt{15}/8}{\sqrt{15}/4} = \dfrac{1}{2}$, es decir, $1 : 2$}{se cumple la razón dada}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$1 : 2$}\Valor{2}{$\dfrac{5\sqrt{15}}{16}$}}
+
+\begin{Discusion}
+\Apartado{Generalización a la razón $1 : k : k$}Si las áreas de los tres triángulos están en la razón $1 : k : k$, el mismo desarrollo (con $\sin\alpha = \frac{1}{k}\sin\beta$, $\gamma = \beta$ y $\alpha = \pi - 2\beta$) da
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{2\sin\beta\cos\beta = \dfrac{1}{k}\sin\beta \implies \cos\beta = \dfrac{1}{2k}}}{ángulo doble}
+\F{\Ini{\sin\beta}{= \sqrt{1 - \dfrac{1}{4k^2}} = \dfrac{\sqrt{4k^2 - 1}}{2k}}}{$\sin\beta > 0$}
+\F{\Ini{S}{= \dfrac{1}{2}\sin\beta\left(\dfrac{1}{k} + 1 + 1\right)}}{$\sin\alpha = \frac{1}{k}\sin\beta$ y $\sin\gamma = \sin\beta$}
+\F{\Sig{= \dfrac{(2k + 1)\sqrt{4k^2 - 1}}{4k^2}}}{se sustituye $\sin\beta$}
+\end{Cuenta}
+La configuración existe si y solo si $\cos\beta = \frac{1}{2k} < 1$, es decir, $k > \frac{1}{2}$. Con $k = 2$ se recupera $\frac{5\sqrt{15}}{16}$; con $k = 1$ resulta $\alpha = \beta = \gamma = \frac{\pi}{3}$: tres triángulos equiláteros de lado $1$ (medio hexágono regular), de área $\frac{3\sqrt{3}}{4}$, como da la fórmula. Con radio $R$, las áreas se multiplican por $R^2$.
+
+\Apartado{La matemática detrás: senos iguales y áreas con senos}El paso que decide el problema es el de la hipótesis $\sin\beta = \sin\gamma$.
+\begin{Lista}
+\item \Entrada{Enunciado.}Si $s, t \in (0, \pi)$ y $\sin s = \sin t$, entonces $s = t$ o $s + t = \pi$.
+\item \Entrada{Sentido geométrico.}En $(0, \pi)$ la gráfica del seno es simétrica respecto de $x = \frac{\pi}{2}$: cada valor entre $0$ y $1$, excluidos ambos extremos, se toma en dos ángulos, $t$ y $\pi - t$, que son suplementarios.
+\end{Lista}
+Un renglón por paso lógico:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\sin s - \sin t = 2\cos\dfrac{s + t}{2}\,\sin\dfrac{s - t}{2} = 0}}{diferencia de senos como producto}
+\F{Un factor se anula: $\sin\dfrac{s - t}{2} = 0$ o $\cos\dfrac{s + t}{2} = 0$}{producto nulo}
+\F{Como $\left\lvert\dfrac{s - t}{2}\right\rvert < \dfrac{\pi}{2}$, el primer factor solo se anula si $s = t$}{$s, t \in (0, \pi)$}
+\F{Como $\dfrac{s + t}{2} \in (0, \pi)$, el segundo solo se anula si $\dfrac{s + t}{2} = \dfrac{\pi}{2}$, es decir, $s + t = \pi$}{ceros del coseno en $(0, \pi)$}
+\F{Aquí, con $s = \beta$ y $t = \gamma$: $\beta + \gamma = \pi$ forzaría $\alpha = \pi - \beta - \gamma = 0$, contra $\alpha > 0$}{solo queda $\beta = \gamma$}
+\end{Cuenta}
+El área $\frac{1}{2}R^2\sin\theta$ es proporcional al seno del ángulo central, no al ángulo; la proporcionalidad con el ángulo vale para sectores, de área $\frac{1}{2}R^2\theta$. La misma fórmula de área de un triángulo con dos lados dados interviene en \VerProblema{B2023-1-2}, donde el ángulo central sale de un ángulo inscrito, y en \VerProblema{B2008-2}, donde un cuadrilátero inscrito se parte en dos triángulos por una diagonal. Convertir una razón de áreas de triángulos con un vértice común en la razón de otra magnitud (aquí senos; allí longitudes) es la primera idea de \VerProblema{B2009-3}.
+
+\Apartado{Método directo y método general}
+\Figura[Triángulo auxiliar de lados $1$, $2$ y $2$: sus ángulos son $\alpha$ (opuesto al lado $1$), $\beta$ y $\gamma$.]{auxiliar}
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · triángulo auxiliar de lados $1$, $2$, $2$ y ley de cosenos}
+Tres ángulos positivos de suma $\pi$ son los ángulos de un triángulo. Por la ley de senos, sus lados son proporcionales a $\sin\alpha$, $\sin\beta$, $\sin\gamma$, es decir, a $1$, $2$, $2$.
+% verif: limpiar
+\begin{Cuenta}
+\F{Ley de cosenos en el triángulo auxiliar, para el ángulo $\beta$ (opuesto al lado $2$, entre los lados $1$ y $2$): \M{\cos\beta = \dfrac{1^2 + 2^2 - 2^2}{2 \cdot 1 \cdot 2} = \dfrac{1}{4}}}{$\cos\beta = \dfrac{a^2 + c^2 - b^2}{2ac}$}
+\F{\M{\sin\beta = \dfrac{\sqrt{15}}{4},\qquad \sin\alpha = \dfrac{1}{2}\sin\beta,\qquad \sin\gamma = \sin\beta}}{proporcionalidad de los lados}
+\F{\M{S = \dfrac{1}{2}\left(\dfrac{1}{2} + 1 + 1\right)\sin\beta = \dfrac{5}{4}\sin\beta = \dfrac{5\sqrt{15}}{16}}}{sin descartar a mano el caso suplementario}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · sistema $\sin\beta = \sin\gamma$, $\alpha + \beta + \gamma = \pi$ y ángulo doble}
+Es el de la Solución: no exige ver el triángulo auxiliar, pero sí justificar que $\beta = \gamma$, y solo resulta cómodo cuando dos senos coinciden. El triángulo auxiliar tiene más alcance: sirve para toda razón $a : b : c$ que cumpla la desigualdad triangular (condición necesaria y suficiente de existencia) y evita el ángulo doble; con $2 : 3 : 4$, la ley de cosenos da $\cos\alpha = \frac{7}{8}$ de una vez.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como las áreas están en la razón $1 : 2 : 2$, los ángulos centrales lo están también: $\alpha : \beta : \gamma = 1 : 2 : 2$ y, con $\alpha + \beta + \gamma = \pi$, resulta $\alpha = \frac{\pi}{5}$ y $\beta = \gamma = \frac{2\pi}{5}$. El área sería $\frac{1}{2}\left(\sin\frac{\pi}{5} + 2\sin\frac{2\pi}{5}\right) \approx 1.245$.}
+\DondeError{Las áreas son proporcionales a $\sin\theta$, no a $\theta$; la proporcionalidad con el ángulo vale para sectores, no para triángulos. Con esos ángulos, $\sin\frac{\pi}{5} \approx 0.588$ y $\sin\frac{2\pi}{5} \approx 0.951$, de razón $\frac{0.588}{0.951} \approx 0.62 \neq \frac{1}{2}$: no se cumple la hipótesis, y el área obtenida difiere de la correcta, $\frac{5\sqrt{15}}{16} \approx 1.210$.}
+\Comprobacion{Devolver los ángulos obtenidos a la hipótesis: $S_{\mathrm{OAB}} : S_{\mathrm{OBC}}$ debe valer $1 : 2$. Con $\alpha = 36^\circ$ y $\beta = 2\alpha$, el ángulo doble da $\dfrac{\sin\alpha}{\sin\beta} = \dfrac{1}{2\cos\alpha} > \dfrac{1}{2}$, porque $0 < \cos\alpha < 1$; con $\cos\beta = \frac{1}{4}$ resulta $\frac{\sin\alpha}{\sin\beta} = \frac{\sqrt{15}/8}{\sqrt{15}/4} = \frac{1}{2}$ exactamente.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Un triángulo con dos lados iguales al radio $R$ y ángulo central $\theta \in (0, \pi)$ tiene área $\frac{1}{2}R^2\sin\theta$: las áreas de triángulos con vértice en el centro son proporcionales a los senos de sus ángulos centrales, no a los ángulos.
+\Regla Si $s, t \in (0, \pi)$ y $\sin s = \sin t$, entonces $s = t$ o $s + t = \pi$; el segundo caso se descarta cuando los demás ángulos de la figura, que deben ser positivos, no dejan sitio para él.
+\Regla Si $\alpha, \beta, \gamma > 0$ suman $\pi$ y sus senos están en la razón $a : b : c$, esos ángulos son los de un triángulo de lados $a$, $b$, $c$ (ley de senos); la configuración existe si y solo si $a$, $b$, $c$ cumplen la desigualdad triangular.
+\end{LoQueTeLlevas}

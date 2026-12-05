@@ -1,0 +1,23 @@
+{
+  "id": "B2017-1-5",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "ALG.BINOM",
+    "CUA.DISC"
+  ],
+  "problemas_citados": [
+    "B2014-1-2",
+    "B2009-1-2",
+    "B2019-2",
+    "B2015-2"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 2,
+  "nivel_transferencia": 3,
+  "notas": "",
+  "nivel_combinada": 2,
+  "nivel_inversa": 2
+}

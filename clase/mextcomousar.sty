@@ -1,0 +1,167 @@
+% =====================================================================
+%  mextcomousar.sty · «Cómo está organizado este libro» (Parte 0)
+%  Miniaturas REALES de páginas del libro, recortadas y ampliadas, con
+%  marcas numeradas (círculos rojos) y llamadas rojas punteadas hacia una
+%  explicación breve de cada pieza, como en «本書の構成» del Chart, pero
+%  legibles: cada recorte va a 0.42-0.5 de su
+%  tamaño real (el texto de 10 pt queda a 4.2-5 pt; los rótulos, mayores).
+%
+%  Fuente de las miniaturas: clase/comousar/mx-comousar.pdf y
+%  mx-comousar-pos.tex, que genera scripts/miniaturas_como_usar.py a partir
+%  de salida/semana_03.pdf (la semana del ejemplo de oro). Ambos están en
+%  TEXINPUTS (build.py exporta clase//), así que el libro compila sin otro
+%  PDF previo. Si faltan, las miniaturas salen como cajas grises y la
+%  compilación sigue (aviso en el .log).
+%
+%  API (dentro de un tikzpicture con x=1mm, y=1mm; lo usa como_usar.tex):
+%    \CUMini{nodo}{recorte}{escala}{x}{y}   recorte de una página real con
+%        su esquina superior izquierda en (x, y); x e y llevan unidades
+%        (p. ej. 0pt y \CUy)
+%    \CUMarca{n}{nodo}{punto}               círculo rojo n sobre la pieza
+%    \CUNota{n}{nodo}{Título}{Texto}         explicación n a la derecha del
+%        nodo, a la altura de su marca o debajo de la nota anterior, unida a
+%        la marca por una llamada punteada con un codo en el blanco
+%    \CUColumna                              empieza una columna de notas
+%    \CUColumnaX{x}                           notas alineadas a partir de x
+%    \CUSiguiente{separación}                 \CUy = debajo de lo último
+%    \CUDato{nombre}                          dato del PDF fuente (numero)
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mextcomousar}[2026/11/27 Miniaturas reales y llamadas de Como esta organizado este libro]
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+
+% ---------------------------------------------------------------- datos
+\newcommand\CUdefDato[2]{\expandafter\gdef\csname cu@dato@#1\endcsname{#2}}
+\newcommand\CUdefPagina[3]{\expandafter\gdef\csname cu@pag@#1\endcsname{#2}%
+  \expandafter\gdef\csname cu@folio@#1\endcsname{#3}}
+\newcommand\CUdefRecorte[6]{\expandafter\gdef\csname cu@rec@#1\endcsname{{#2}{#3}{#4}{#5}{#6}}}
+\newcommand\CUdefPunto[3]{\expandafter\gdef\csname cu@pt@#1\endcsname{{#2}{#3}}}
+\newcommand\CUDato[1]{\ifcsname cu@dato@#1\endcsname\csname cu@dato@#1\endcsname\else ??\fi}
+\newif\ifcu@hay
+\IfFileExists{mx-comousar-pos.tex}
+  {\input{mx-comousar-pos.tex}\IfFileExists{mx-comousar.pdf}{\cu@haytrue}{}}
+  {\PackageWarningNoLine{mextcomousar}{Faltan las miniaturas: ejecutar
+   python scripts/miniaturas_como_usar.py}}
+
+% ---------------------------------------------------------------- estilo
+\definecolor{cuMarco}{HTML}{A8A59E}       % = gris35
+\tikzset{
+  cu/llamada/.style={rojo, line width=.8pt, line cap=round, dash pattern=on 0pt off 1.25mm},
+  cu/numero/.style={circle, fill=rojo, draw=white, line width=.45pt, inner sep=0pt,
+    minimum size=3.1mm, text=white, font=\sffamily\bfseries\fontsize{6.3}{6.3}\selectfont},
+  cu/nota/.style={anchor=north west, inner sep=0pt, text width=#1, align=left,
+    font=\fLlamada},
+}
+\newcommand\cu@sube{1.35mm}   % del centro del primer renglón de la nota a su borde superior
+\newcommand\cu@sep{2.2mm}     % entre notas
+\newcommand\cu@hueco{3.4mm}   % de la miniatura al número de la nota
+\newcommand\cu@sangria{4.3mm} % del número al texto de la nota
+\def\cu@ult{16000pt}
+\def\cu@ultmini{0pt}
+\newcommand\CUColumna{\gdef\cu@ult{16000pt}}
+\def\cu@colx{0pt}
+% \CUColumnaX{x}: las notas de la figura empiezan como pronto en x (alinea las
+% columnas de notas de miniaturas de anchos distintos en una misma página)
+\newcommand\CUColumnaX[1]{\pgfmathsetlengthmacro\cu@tmp{#1}\xdef\cu@colx{\cu@tmp}}
+\def\CUy{0pt}
+
+% ---------------------------------------------------------------- miniatura
+\newcommand\CUMini[5]{%
+  \ifcsname cu@rec@#2\endcsname
+    \expandafter\expandafter\expandafter\cu@mini\csname cu@rec@#2\endcsname{#1}{#3}{#4}{#5}%
+  \else
+    \PackageWarning{mextcomousar}{Recorte desconocido: #2}%
+    \node[anchor=north west, inner sep=0pt, minimum width=60mm, minimum height=40mm, fill=gris08]
+      (#1) at (#4,#5) {};%
+  \fi}
+% #1 página #2 x0 #3 y0 #4 x1 #5 y1 (mm) #6 nodo #7 escala #8 x #9 y
+\def\cu@mini#1#2#3#4#5#6#7#8#9{%
+  \expandafter\xdef\csname cu@org@#6\endcsname{{#2}{#3}{#7}}%
+  \ifcu@hay
+    % viewport en bp desde la esquina inferior izquierda (1 mm = 2.8346457 bp)
+    \pgfmathsetmacro\cu@va{#2*2.8346457}\pgfmathsetmacro\cu@vb{(254-#5)*2.8346457}%
+    \pgfmathsetmacro\cu@vc{#4*2.8346457}\pgfmathsetmacro\cu@vd{(254-#3)*2.8346457}%
+    \edef\cu@opc{page=\csname cu@pag@#1\endcsname, viewport={\cu@va\space\cu@vb\space\cu@vc\space\cu@vd},
+      clip, scale=#7}%
+    \node[anchor=north west, inner sep=0pt] (#6) at (#8,#9)
+      {\expandafter\includegraphics\expandafter[\cu@opc]{mx-comousar.pdf}};%
+  \else
+    \node[anchor=north west, inner sep=0pt, fill=gris08,
+      minimum width={(#4-#2)*#7*1mm}, minimum height={(#5-#3)*#7*1mm}] (#6) at (#8,#9) {};%
+  \fi
+  \draw[cuMarco, line width=.4pt] ($(#6.north west)+(.2pt,-.2pt)$) rectangle ($(#6.south east)+(-.2pt,.2pt)$);%
+  \path (#6.south); \pgfgetlastxy{\cu@tmp}{\cu@sy}\xdef\cu@ultmini{\cu@sy}}
+
+% ---------------------------------------------------------------- marcas
+% \CUMarca{n}{nodo}{punto}: el punto está en mm de la página de origen
+\newcommand\CUMarca[3]{%
+  \ifcsname cu@pt@#3\endcsname
+    \expandafter\expandafter\expandafter\cu@marcaA\csname cu@pt@#3\endcsname{#1}{#2}%
+  \else   % sin posiciones (no se ejecutó miniaturas_como_usar.py): en el borde derecho
+    \PackageWarning{mextcomousar}{Punto desconocido: #3}%
+    \coordinate (cu-m-#1) at ($(#2.east)+(-2mm,0)$);\node[cu/numero] at (cu-m-#1) {#1};%
+  \fi}
+\def\cu@marcaA#1#2#3#4{%  px py n nodo
+  \expandafter\expandafter\expandafter\cu@marcaB\csname cu@org@#4\endcsname{#1}{#2}{#3}{#4}}
+\def\cu@marcaB#1#2#3#4#5#6#7{% x0 y0 s px py n nodo
+  \coordinate (cu-m-#6) at ($(#7.north west)+({#3*(#4-#1)},{-#3*(#5-#2)})$);%
+  \node[cu/numero] at (cu-m-#6) {#6};}
+
+% \CUSigue{dato}{n}{texto}: si existe el dato (la pieza de la marca n sigue en
+% la página siguiente), rótulo gris a la izquierda de la marca, bajo el recorte
+\newcommand\CUSigue[3]{%
+  \ifcsname cu@dato@#1\endcsname
+    \node[anchor=east, inner sep=0pt, font=\fDatos\color{gris60}] at ($(cu-m-#2)+(-2.6mm,0)$) {#3};%
+  \fi}
+
+% ---------------------------------------------------------------- notas
+% \CUNota{n}{nodo}{Título}{Texto}: columna a la derecha del nodo, hasta el
+% borde de la caja; el primer renglón queda a la altura de la marca si cabe
+\newcommand\CUNota[4]{%
+  \path (cu-m-#1); \pgfgetlastxy{\cu@mx}{\cu@my}%
+  \path (#2.east); \pgfgetlastxy{\cu@ex}{\cu@tmp}%
+  \pgfmathsetlengthmacro\cu@ex{max(\cu@ex,\cu@colx)}%       columna común de la página
+  \pgfmathsetlengthmacro\cu@ty{min(\cu@my+\cu@sube, \cu@ult-\cu@sep)}%
+  \pgfmathsetlengthmacro\cu@ly{\cu@ty-\cu@sube}%           centro del primer renglón
+  \pgfmathsetlengthmacro\cu@nx{\cu@ex+\cu@hueco+1.55mm}%   centro del número
+  \pgfmathsetlengthmacro\cu@tx{\cu@ex+\cu@hueco+\cu@sangria}%
+  \pgfmathsetlengthmacro\cu@tw{\linewidth-\cu@tx}%
+  \pgfmathsetlengthmacro\cu@gx{\cu@ex+.5*\cu@hueco}%       codo de la llamada, en el blanco
+  \node[cu/nota=\cu@tw] (cu-t-#1) at (\cu@tx,\cu@ty) {\TitLlamada{#3}#4\par};%
+  \pgfmathparse{abs(\cu@ly-\cu@my)<.3mm ? 1 : 0}%
+  \ifnum\pgfmathresult=1
+    \draw[cu/llamada] ($(cu-m-#1)+(1.7mm,0)$) -- (\cu@nx-1.7mm,\cu@my);%
+  \else
+    \draw[cu/llamada] ($(cu-m-#1)+(1.7mm,0)$) -- (\cu@gx,\cu@my) -- (\cu@gx,\cu@ly) -- (\cu@nx-1.7mm,\cu@ly);%
+  \fi
+  \node[cu/numero] at (\cu@nx,\cu@ly) {#1};%
+  \path (cu-t-#1.south); \pgfgetlastxy{\cu@tmp}{\cu@sy}\xdef\cu@ult{\cu@sy}}
+
+% \CUSiguiente{sep}: \CUy = debajo de la última miniatura y de la última nota
+\newcommand\CUSiguiente[1]{%
+  \pgfmathsetlengthmacro\cu@tmp{min(\cu@ultmini, \cu@ult)-#1}\xdef\CUy{\cu@tmp}}
+% \CUFin: la figura mide exactamente el ancho de la caja y llega hasta lo
+% último que se dibujó (los filetes de las miniaturas no la ensanchan)
+\newcommand\CUFin{%
+  \pgfmathsetlengthmacro\cu@tmp{min(\cu@ultmini, \cu@ult)}%
+  \pgfresetboundingbox\path (0pt,0pt) rectangle (\linewidth,\cu@tmp);}
+
+% Rótulo dentro de la figura (■ + seminegra, como \Subtitulo)
+\newcommand\CUSubtitulo[1]{%
+  \node[anchor=north west, inner sep=0pt] (cu-sub) at (0pt,\CUy)
+    {\cuadazul\hspace{1.8mm}{\sffamily\bfseries\fontsize{10}{12}\selectfont #1}};%
+  \path (cu-sub.south); \pgfgetlastxy{\cu@tmp}{\cu@sy}%
+  \pgfmathsetlengthmacro\cu@tmp{\cu@sy-2.6mm}\xdef\CUy{\cu@tmp}%
+  \gdef\cu@ult{16000pt}\xdef\cu@ultmini{\CUy}}
+
+% Casilla □ a la medida de las notas (8.5 pt): \cuadro es un tikz de 3 mm que
+% abriría el interlineado
+\newcommand\CUCasilla{\mbox{\color{tinta}\setlength\fboxsep{0pt}\setlength\fboxrule{.45pt}%
+  \fbox{\rule{0pt}{2.1mm}\rule{2.1mm}{0pt}}}}
+
+% Pequeño rótulo bajo una miniatura (p. ej. «al dorso»)
+\newcommand\CUPie[2]{\node[anchor=north, inner sep=0pt, font=\fDatos\color{gris60}]
+  at ($(#1.south)+(0,-1.2mm)$) {#2};}
+
+\endinput

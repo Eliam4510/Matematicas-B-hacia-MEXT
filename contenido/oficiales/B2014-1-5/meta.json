@@ -1,0 +1,19 @@
+{
+  "id": "B2014-1-5",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "ALG.DIV"
+  ],
+  "problemas_citados": [
+    "B2019-1-1"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 2,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 2,
+  "nivel_inversa": 2,
+  "notas": ""
+}

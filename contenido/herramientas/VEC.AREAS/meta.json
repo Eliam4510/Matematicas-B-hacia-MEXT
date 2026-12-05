@@ -1,0 +1,10 @@
+{
+  "codigo": "VEC.AREAS",
+  "tipo": "herramienta",
+  "nombre": "Vectores de posición y razones de áreas",
+  "estado": "verificado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

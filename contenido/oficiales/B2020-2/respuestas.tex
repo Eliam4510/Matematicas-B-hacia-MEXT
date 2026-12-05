@@ -1,0 +1,66 @@
+\begin{SolucionPractica}{gemela}
+\Pista{En (1), ordenar las caras y comparar solo el lado mayor con la suma de los otros dos.}
+\Pista{En (2), las dos caras que corresponden a los catetos deben sumar otra cara del mismo dado.}
+\Pista{En (3), hallar primero qué pares adyacentes al ángulo tienen producto cuadrado. Después, fijar el producto $abc$ y decidir qué cara conviene colocar en $a$.}
+\Respuesta{\Valor{1}{$\dfrac{43}{64}$}\Valor{2}{$\dfrac{2}{3}$}\Valor{3}{63}}
+\begin{Cuenta}
+\F{(1) Para caras ordenadas $x\leq y\leq z$, se exige $(\sqrt{x}+\sqrt{y})^2>z$.}{basta comparar el lado mayor con la suma de los otros dos}
+\F{Con $y\geq7$, se cumple $(1+\sqrt7)^2>9$.}{ningún lado supera $\sqrt9$}
+\F{Para $(x,y)=(1,1)$, la suma al cuadrado es $4$. Fallan $z=7,9$.}{cada terna excluida admite tres órdenes}
+\F{Para $(x,y)=(1,2)$, se tiene $3+2\sqrt2<7$. Fallan $z=7,9$.}{cada terna excluida admite seis órdenes}
+\F{Para $(x,y)=(2,2)$, la suma al cuadrado es $8$. Falla $z=9$.}{la terna excluida admite tres órdenes}
+\F{\M{3+3+6+6+3=21}}{ternas ordenadas excluidas}
+\F{\M{\dfrac{4^3-21}{4^3}=\dfrac{43}{64}}}{probabilidad de existencia}
+\F{(2) Los pares de catetos al cuadrado son $(1,1),(2,7),(7,2)$.}{las sumas presentes en el dado son $2$ y $9$}
+\F{\M{\dfrac{3\cdot2}{3\cdot3}=\dfrac{2}{3}}}{en dos pares los catetos difieren y la hipotenusa admite tres posiciones}
+\F{(3) $p=q+r-\sqrt{qr}$, así que $\sqrt{qr}$ debe ser entero.}{ley de cosenos con cuadrados de lados adyacentes $q,r$ y opuesto $p$}
+\F{Si $q=r$, se tiene $p=q$. En el caso equilátero, $bc/a=a\leq 9$.}{el cociente coincide con la cara común}
+\F{Con $q\ne r$, solo $\{q,r\}=\{1,9\}$ tiene producto cuadrado.}{son las únicas caras distintas con la misma parte libre de cuadrados}
+\F{\M{p=1+9-3=7}}{lados adyacentes de longitudes $1$ y $3$ y ángulo de $60^\circ$}
+\F{$bc/a=abc/a^2=63/a^2$}{cualquier orden de las caras $1,7,9$ es admisible}
+\F{El máximo es $63$ y se alcanza con $a=1$.}{se elige la menor cara y se supera el máximo equilátero}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{El denominador ahora cuenta ternas ordenadas de caras distintas.}
+\Pista{Para el numerador, fijar la hipotenusa y retirar las soluciones de catetos iguales.}
+\Respuesta{$\dfrac{3}{10}$.}
+\begin{Cuenta}
+\F{\M{6\cdot 5\cdot 4=120}}{ternas ordenadas con caras distintas}
+\F{\M{1+2+3+4+5=15}}{pares de catetos que suman $2,\ldots,6$}
+\F{$3$ pares tienen catetos iguales: $(1,1)$, $(2,2)$ y $(3,3)$}{la suma no debe superar $6$}
+\F{\M{3(15-3)=36}}{posiciones de la hipotenusa por pares admitidos}
+\F{\M{\dfrac{36}{120}=\dfrac{3}{10}}}{probabilidad condicionada a caras distintas}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Comparar los cuadrados de las distancias para evitar radicales.}
+\Pista{Fijar $x$ y anotar hasta qué valor puede llegar $y$ sin tocar la circunferencia.}
+\Respuesta{\Valor{1}{$\dfrac{3}{8}$}}
+\begin{Cuenta}
+\F{$x^2+y^2<13$}{interior del círculo}
+\F{$x=1$: $y\in\{1,2,3\}$; $x=2$: $y\in\{1,2\}$}{respectivamente, $y^2<12$ y $y^2<9$}
+\F{$x=3$: $y=1$; $x=4$: ninguna opción}{respectivamente, $y^2<4$ y $y^2<-3$}
+\F{\M{\dfrac{3+2+1}{4^2}=\dfrac{3}{8}}}{seis puntos de dieciséis}
+\end{Cuenta}
+\SiSeObtuvo{$\dfrac12$}{se incluyeron los puntos $(2,3)$ y $(3,2)$, que están sobre la circunferencia.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{La naturaleza de las raíces depende del discriminante. Conviene fijar el coeficiente central y contar pares ordenados.}
+\Pista{Para cada $b$, imponer $ac\le b^2/4$. Entre esos pares, comprobar cuándo $\Delta=b^2-4ac$ es un cuadrado perfecto, incluido el cero.}
+\Respuesta{(1) $\dfrac{43}{216}$. (2) $\dfrac{20}{43}$.}
+\begin{Cuenta}
+\F{$\Delta=b^2-4ac\ge0$ para raíces reales}{el coeficiente $a$ siempre es positivo}
+\F{Las raíces reales son ambas racionales si y solo si $\Delta$ es un cuadrado entero}{en la fórmula cuadrática aparece $\sqrt{\Delta}$ y la raíz racional de un entero es entera}
+\F{$b=1$: ningún par. $b=2$: un par, con $\Delta=0$}{$ac$ es un entero positivo y para $b=2$ se exige $ac\le1$}
+\F{$b=3$: tres pares, dos con $\Delta=1$}{$ac=1,2$ tiene respectivamente uno y dos pares}
+\F{$b=4$: ocho pares, cinco con $\Delta\in\{0,4\}$}{para $ac=1,2,3,4$ hay $1,2,2,3$ pares; son cuadrados si $ac=3,4$}
+\F{$b=5$: catorce pares, siete con $\Delta\in\{1,9\}$}{para $ac\le 6$ se cuentan $6,3,2,1,1,1$ opciones de $c$ por valor de $a$; sirven $ac=4,6$}
+\F{$b=6$: diecisiete pares, cinco con $\Delta\in\{0,4,16\}$}{para $ac\le 9$ se cuentan $6,4,3,2,1,1$ opciones por valor de $a$; sirven $ac=5,8,9$}
+\F{\M{\dfrac{0+1+3+8+14+17}{6^3}=\dfrac{43}{216}}}{todos los resultados ordenados son equiprobables}
+\F{\M{\dfrac{0+1+2+5+7+5}{43}=\dfrac{20}{43}}}{al condicionar solo se conservan los casos de raíces reales}
+\end{Cuenta}
+\end{SolucionPractica}

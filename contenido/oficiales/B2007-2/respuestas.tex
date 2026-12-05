@@ -1,0 +1,93 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2007 · Sección 2 (B2007-2)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Resolver desde la sección axial, sin leer el resultado en la fórmula general en $R$ de la Discusión, que solo sirve para comprobarlo. Dibujar la sección axial del cono y la esfera: ahora el centro está a altura $3$ de la base y el radio perpendicular a la generatriz mide $3$.}
+\Pista{El dominio geométrico exige que la altura supere el diámetro de la esfera ($h > 6$); hallar el cateto $\mathrm{AT}$ por Pitágoras antes de aplicar semejanza.}
+\Pista{Con $V(h) = \frac{1}{3}\pi r^2 h$, sustituir $r^2$ y minimizar en $(6, \infty)$ con $V^{\prime}(h)$ o con el cambio $u = h - 6 > 0$ y MA--MG.}
+\Respuesta{\Valor{1}{$\dfrac{3h}{\sqrt{h^2 - 6h}}$}\Valor{2}{$72\pi$}}
+% verif dato: V(h) = 3*pi*h**2/(h - 6)
+% verif: h_0 = 12; V_min = 72*pi
+\begin{Cuenta}
+\F{En la sección axial, la esfera tiene diámetro $6$, luego $h > 6$; además $\mathrm{AO} = h - 3$ y $\mathrm{OT} = 3$}{dominio $h > 6$}
+\F{\M{\mathrm{AT} = \sqrt{(h - 3)^2 - 3^2} = \sqrt{h^2 - 6h}}}{Pitágoras en $\triangle\mathrm{ATO}$}
+\F{Por semejanza $\triangle\mathrm{ATO} \sim \triangle\mathrm{AMC}$: $\dfrac{r}{h} = \dfrac{3}{\sqrt{h^2 - 6h}}$, de donde $r = \dfrac{3h}{\sqrt{h^2 - 6h}}$ (y $r = 3\sqrt{\dfrac{h}{h - 6}}$ para $h > 6$)}{equivalente en $h > 6$}
+\F{\M{V(h) = \dfrac{\pi}{3} r^2 h = \dfrac{\pi}{3} \cdot \dfrac{9h}{h - 6} \cdot h = 3\pi \cdot \dfrac{h^2}{h - 6}}}{$h > 6$}
+\F{\M{V'(h) = 3\pi \cdot \dfrac{2h(h - 6) - h^2}{(h - 6)^2} = 3\pi \cdot \dfrac{h(h - 12)}{(h - 6)^2}}}{en $(6, \infty)$, el signo es el de $h - 12$}
+\F{$V'(h) < 0$ en $(6, 12)$ y $V'(h) > 0$ en $(12, \infty)$: mínimo global en $h_0 = 12$}{}
+\F{\M{V_{\min} = V(12) = 3\pi \cdot \dfrac{144}{6} = 72\pi}}{comprobación: $2 \cdot \frac{4}{3}\pi \cdot 3^3 = 72\pi$}
+\end{Cuenta}
+\SiSeObtuvo{$216\pi$}{se omitió el factor $\frac{1}{3}$ del volumen del cono ($V = \frac{1}{3}\pi r^2 h$): $216\pi$ es el volumen del cilindro de igual base y altura.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{En la sección axial, el triángulo isósceles queda inscrito en una circunferencia de centro O y radio $3$; el vértice está a distancia $3$ de O.}
+\Pista{La distancia del centro O al plano de la base es $\lvert h - 3\rvert$: aplicar Pitágoras al triángulo formado por O, el centro de la base y un punto del borde de la base.}
+\Pista{Expresar $V(h) = \frac{1}{3}\pi r^2 h$ como polinomio cúbico en $(0, 6)$ y analizar el signo de $V^{\prime}(h)$.}
+\Respuesta{$r^2 = 6h - h^2$ ($0 < h < 6$); volumen máximo $\dfrac{32\pi}{3}$ (en $h = 4$).}
+% verif dato: V(h) = pi*(6*h**2 - h**3)/3
+% verif: h_0 = 4; V_max = 32*pi/3
+\begin{Cuenta}
+\F{El cono cabe dentro de la esfera de diámetro $6$, por lo que $0 < h < 6$}{dominio geométrico}
+\F{La distancia del centro O al plano de la base es $\lvert h - 3\rvert$; como $(h - 3)^2 = (3 - h)^2$, en todo $(0, 6)$ se cumple\newline
+   \M{r^2 + (h - 3)^2 = 3^2},\quad de donde\newline
+   \M{r^2 = 9 - (h^2 - 6h + 9) = 6h - h^2}}{Pitágoras; válido si O está dentro o fuera del cono}
+\F{\M{V(h) = \dfrac{\pi}{3} r^2 h = \dfrac{\pi}{3}(6h^2 - h^3)}}{derivable en $(0, 6)$}
+\F{\M{V'(h) = \dfrac{\pi}{3}(12h - 3h^2) = \pi h(4 - h)}}{factorización}
+\F{En $(0, 6)$ se tiene $\pi h > 0$: $V'(h) > 0$ en $(0, 4)$, $V'(4) = 0$, $V'(h) < 0$ en $(4, 6)$}{único cambio de $+$ a $-$ en $(0, 6)$}
+\F{Máximo global en $h_0 = 4$: $V_{\max} = V(4) = \dfrac{\pi}{3}(6 \cdot 16 - 64) = \dfrac{32\pi}{3}$}{con $r^2 = 8$, $r = 2\sqrt{2}$}
+\end{Cuenta}
+\SiSeObtuvo{$9\pi$}{corresponde a colocar la base en el ecuador de la esfera ($h = 3$, $r = 3$). Al bajar la base hasta $h = 4$, la mayor altura compensa la reducción del radio y da $\frac{32\pi}{3} > 9\pi$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Imponer que los puntos $\mathrm{A}(a, 0)$, $\mathrm{P}(3, 2)$ y $\mathrm{B}(0, b)$ sean colineales igualando pendientes (o usar la forma segmentaria $\frac{x}{a} + \frac{y}{b} = 1$).}
+\Pista{Sustituir $b$ en el área $S(a) = \frac{1}{2}ab$: aparece la misma estructura racional que en el problema del cono.}
+\Pista{Minimizar $S(a)$ en $(3, \infty)$ mediante $S^{\prime}(a)$, o con el cambio $u = a - 3 > 0$ y la desigualdad MA--MG.}
+\Respuesta{$b = \dfrac{2a}{a - 3}$ ($a > 3$); área mínima $12$ (en $a = 6$, $b = 4$).}
+% verif dato: S(a) = a**2/(a - 3)
+% verif: a_0 = 6; S_min = 12
+\begin{Cuenta}
+\F{Forma segmentaria de $\ell$: $\dfrac{x}{a} + \dfrac{y}{b} = 1$; como $\mathrm{P}(3, 2) \in \ell$,\newline
+   \M{\dfrac{3}{a} + \dfrac{2}{b} = 1 \iff \dfrac{2}{b} = \dfrac{a - 3}{a}}}{$a > 3$, $b > 2$}
+\F{Despejamos $b$: $b = \dfrac{2a}{a - 3}$}{positivo y $> 2$ para todo $a > 3$}
+\F{Área de $\triangle\mathrm{OAB}$: $S(a) = \dfrac{1}{2}ab = \dfrac{1}{2}a \cdot \dfrac{2a}{a - 3} = \dfrac{a^2}{a - 3}$}{función en $(3, \infty)$}
+\F{\M{S'(a) = \dfrac{2a(a - 3) - a^2}{(a - 3)^2} = \dfrac{a(a - 6)}{(a - 3)^2}}}{en $(3, \infty)$, el signo es el de $a - 6$}
+\F{$S'(a) < 0$ en $(3, 6)$ y $S'(a) > 0$ en $(6, \infty)$: mínimo global en $a_0 = 6$}{}
+\F{\M{S_{\min} = S(6) = \dfrac{36}{3} = 12}, con $b = \dfrac{12}{3} = 4$}{comprobación MA--MG: $u + 6 + \frac{9}{u} \ge 12$}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{25}{2}$}{corresponde a suponer un triángulo isósceles ($a = b = 5$, pendiente $-1$). El mínimo no ocurre con catetos iguales, sino cuando $\mathrm{P}(3, 2)$ es el punto medio de $\mathrm{AB}$ ($a = 6$, $b = 4$, área $12$).}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Escribir $f(x)$ con la distancia entre dos puntos y derivar (\VerHerramienta{CAL.EXTR}): $f^{\prime}(x) = 0$ queda como una igualdad entre dos cocientes con raíces cuadradas en los denominadores.}
+\Pista{Elevar al cuadrado elimina los radicales (\VerHerramienta{ALG.RAD}), pero añade soluciones: la ecuación original exige que los dos cocientes tengan el mismo signo. Comprobar el signo de cada cociente en cada solución obtenida.}
+\Pista{Para el mínimo global, ver que $f^{\prime}$ solo se anula en un punto y cambia allí de signo; el valor $f(x_0)$ sale con radicandos que son cuadrados de números racionales.}
+\Respuesta{(1) $x = \dfrac{16}{5}$; la solución $x = -16$ de la ecuación elevada al cuadrado es extraña. (2) Valor mínimo $17$, en $\mathrm{P}\!\left(\dfrac{16}{5}, 0\right)$.}
+% verif dato: f(x) = sqrt(x**2 + 36) + sqrt((8 - x)**2 + 81)
+% verif: x_0 = 16/5; f_min = 17
+\begin{Cuenta}
+\F{(1) \M{f(x) = \sqrt{x^2 + 36} + \sqrt{(8 - x)^2 + 81}}}{distancia entre dos puntos: $\mathrm{AP}^2 = (x - 0)^2 + (0 - 6)^2$ y $\mathrm{PB}^2 = (8 - x)^2 + (9 - 0)^2$}
+\F{Los dos radicandos son positivos para todo $x$, luego $f$ es derivable en $\mathbb{R}$:\newline
+   \M{f^{\prime}(x) = \dfrac{x}{\sqrt{x^2 + 36}} - \dfrac{8 - x}{\sqrt{(8 - x)^2 + 81}}}}{regla de la cadena en cada raíz}
+\F{\M{f^{\prime}(x) = 0 \iff \dfrac{x}{\sqrt{x^2 + 36}} = \dfrac{8 - x}{\sqrt{(8 - x)^2 + 81}}}}{pasar el segundo cociente al otro miembro}
+\F{Elevando al cuadrado: \M{\dfrac{x^2}{x^2 + 36} = \dfrac{(8 - x)^2}{(8 - x)^2 + 81}}}{$U = V \Rightarrow U^2 = V^2$; la vuelta exige $U$ y $V$ del mismo signo (\VerHerramienta{ALG.RAD})}
+\F{\M{x^2\bigl[(8 - x)^2 + 81\bigr] = (8 - x)^2\,(x^2 + 36)}}{productos cruzados; denominadores positivos}
+\F{\M{81x^2 = 36\,(8 - x)^2}, es decir, \M{9x^2 = 4\,(8 - x)^2}}{se cancela $x^2 (8 - x)^2$ en los dos miembros; se divide entre $9$}
+\F{\Ini{9x^2 - 4\,(8 - x)^2}{= \bigl[3x - 2(8 - x)\bigr]\bigl[3x + 2(8 - x)\bigr]}}{diferencia de cuadrados}
+\F{\Sig{= (5x - 16)(x + 16)}}{reducir cada corchete}
+\F{Soluciones de la ecuación elevada al cuadrado: $x = \dfrac{16}{5}$ y $x = -16$}{producto nulo}
+\F{En $x = \frac{16}{5}$: $x > 0$ y $8 - x = \frac{24}{5} > 0$, del mismo signo. El primer cociente vale \M{\dfrac{16/5}{\sqrt{(16/5)^2 + 36}} = \dfrac{16/5}{34/5} = \dfrac{8}{17}}}{radicando $1156/25$, con $34^2 = 1156$}
+\F{El segundo cociente vale \M{\dfrac{24/5}{\sqrt{(24/5)^2 + 81}} = \dfrac{24/5}{51/5} = \dfrac{8}{17}}: son iguales y se cumple la ecuación original}{radicando $2601/25$, con $51^2 = 2601$}
+\F{En $x = -16$: el primer cociente es negativo ($x < 0$) y el segundo positivo ($8 - x = 24 > 0$): no pueden ser iguales, es raíz extraña, y \M{f^{\prime}(-16) = -\dfrac{16}{\sqrt{292}} - \dfrac{24}{\sqrt{657}} = -\dfrac{8}{\sqrt{73}} - \dfrac{8}{\sqrt{73}} \neq 0}}{$292 = 4 \cdot 73$ y $657 = 9 \cdot 73$}
+\F{(2) $f^{\prime}(x) \neq 0$ para $x \neq \frac{16}{5}$; como $f^{\prime}$ es continua, conserva el signo en $\left(-\infty, \frac{16}{5}\right)$ y en $\left(\frac{16}{5}, \infty\right)$}{valor intermedio: un cambio de signo exige un cero}
+\F{\M{f^{\prime}(0) = -\dfrac{8}{\sqrt{145}} < 0} y \M{f^{\prime}(8) = \dfrac{8}{\sqrt{100}} = \dfrac{4}{5} > 0}}{$0 < \frac{16}{5}$ y $8 > \frac{16}{5}$}
+\F{$f^{\prime} < 0$ en $\left(-\infty, \frac{16}{5}\right)$ y $f^{\prime} > 0$ en $\left(\frac{16}{5}, \infty\right)$: mínimo global en todo $\mathbb{R}$ en $x_0 = \dfrac{16}{5}$}{crítico único con cambio de $-$ a $+$ (\VerHerramienta{CAL.EXTR})}
+\F{\Ini{f\!\left(\dfrac{16}{5}\right)}{= \sqrt{\dfrac{256}{25} + 36} + \sqrt{\dfrac{576}{25} + 81}}}{sustituir $x = \frac{16}{5}$; $8 - \frac{16}{5} = \frac{24}{5}$}
+\F{\Sig{= \sqrt{\dfrac{1156}{25}} + \sqrt{\dfrac{2601}{25}}}}{$256 + 900 = 1156$ y $576 + 2025 = 2601$}
+\F{\Sig{= \dfrac{34}{5} + \dfrac{51}{5} = 17}}{$1156 = 34^2$ y $2601 = 51^2$}
+\F{Comprobación: con $\mathrm{A}^{\prime}(0, -6)$, simétrico de $\mathrm{A}$ respecto del eje $x$, $\mathrm{AP} = \mathrm{A}^{\prime}\mathrm{P}$ y \M{f(x) = \mathrm{A}^{\prime}\mathrm{P} + \mathrm{PB} \ge \mathrm{A}^{\prime}\mathrm{B} = \sqrt{8^2 + 15^2} = 17}}{desigualdad triangular; $8^2 + 15^2 = 289$}
+\F{La igualdad se da si $\mathrm{P}$ está en el segmento $\mathrm{A}^{\prime}\mathrm{B}$, de pendiente $\dfrac{9 + 6}{8} = \dfrac{15}{8}$, que corta el eje $x$ en $0 + 6 \cdot \dfrac{8}{15} = \dfrac{16}{5}$}{recta $y = -6 + \frac{15}{8}\,x$; $y = 0 \iff x = \frac{16}{5}$}
+\end{Cuenta}
+\SiSeObtuvo{$x = -16$}{se elevó al cuadrado sin comprobar el signo de los dos miembros. En $x = -16$ los cocientes valen $-\frac{8}{\sqrt{73}}$ y $\frac{8}{\sqrt{73}}$: son opuestos, no iguales, y $f(-16) = 5\sqrt{73} \approx 42.7$, muy por encima de $17$.}
+\end{SolucionPractica}

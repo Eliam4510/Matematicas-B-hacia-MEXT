@@ -1,0 +1,22 @@
+{
+  "id": "B2008-3",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "CAL.TFC",
+    "CAL.EXTR"
+  ],
+  "problemas_citados": [
+    "B2013-2",
+    "B2018-3"
+  ],
+  "dificultad_propuesta": null,
+  "notas": ""
+}

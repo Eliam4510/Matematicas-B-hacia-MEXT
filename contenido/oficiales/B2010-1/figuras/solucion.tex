@@ -1,0 +1,36 @@
+% Figura de la Solución · MEXT 2010 · Problema 1
+% y = 3(x - 2)^2 - 7 = 3x^2 - 12x + 5. Puntos del enunciado (-2, 41) y (5, 20) (huecos);
+% sus simétricos respecto de x = 2: (6, 41) y (-1, 20) (huecos, grises); vértice (2, -7) (azul).
+% Ventana x en [-3, 7], y en [-14, 46]. Escala: 3.6 mm por unidad en x, 0.62 mm en y
+% (36 mm de ancho más rótulos: cabe en las 4 columnas exteriores, 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=3.6mm, y=0.62mm,
+  xmin=-3, xmax=7, ymin=-14, ymax=46,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.04)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south, yshift=1.8mm, inner sep=1.2pt},
+]
+% eje de simetría x = 2 (punteado) y guías de los datos al eje
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:2,-7) -- (axis cs:2,44)
+  (axis cs:-2,41) -- (axis cs:6,41)
+  (axis cs:5,20) -- (axis cs:-1,20);
+% parábola y = 3(x - 2)^2 - 7
+\addplot[line width=.7pt, color=tinta, domain=-2.15:6.15, samples=100, smooth] {3*(x-2)^2 - 7};
+% simétricos de los datos (referencia), datos y vértice
+\draw[line width=.5pt, color=gris60, fill=papel] (axis cs:6,41) circle[radius=.5mm];
+\draw[line width=.5pt, color=gris60, fill=papel] (axis cs:-1,20) circle[radius=.5mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:-2,41) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:5,20) circle[radius=.6mm];
+\fill[color=azul] (axis cs:2,-7) circle[radius=.65mm];
+% rótulos
+\node[anchor=north west, inner sep=1.2pt] at (axis cs:-1.0,40) {$(-2, 41)$};
+\node[anchor=west, inner sep=1.5pt] at (axis cs:5.1,17) {$(5, 20)$};
+\node[anchor=north, inner sep=1.5pt] at (axis cs:2,-8.5) {$(2, -7)$};
+\end{axis}
+\end{tikzpicture}%

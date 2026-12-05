@@ -1,0 +1,60 @@
+% =====================================================================
+%  Para profundizar · MEXT 2019 · Sección 3 (B2019-3)
+%  Empieza SIEMPRE con \Puente{…} y cierra con «Dónde ahorra tiempo
+%  en el examen». Extensión: exactamente 2 páginas.
+% =====================================================================
+\begin{ParaProfundizar}{Polinomios de Taylor de $e^x$ y alternancia del residuo en $x < 0$}
+\Puente{La comparación del problema —encerrar $e^x$ entre $1 + x$ y $1 + x + \frac{1}{2}x^2$ en $x < 0$— es el primer escalón de una jerarquía completa: los polinomios de Taylor de $e^x$ alternan por debajo y por encima de la exponencial en $x < 0$, lo que permite acotar $e^{-1}$ y $e$ sin calculadora y verificar resultados en problemas con exponenciales y logaritmos.}
+En $x > 0$ todos los polinomios parciales quedan debajo de $e^x$, pero en $x < 0$ cada integración invierte el orden y \idea{encierra a $e^x$ entre dos polinomios consecutivos}.
+
+\FiguraLateral[En $x < 0$, los polinomios impares ($T_1, T_3$) acotan $e^x$ por debajo y los pares ($T_2$) por encima; en $x > 0$ todos quedan debajo de $e^x$.]{profundizar}
+\begin{Formula}
+\Entrada{Alternancia del residuo.}Para cada entero $n \ge 0$, definamos el polinomio de Taylor de grado $n$ de $e^x$ en $0$ y su residuo:
+\[ T_n(x) = \sum_{k=0}^{n} \frac{x^k}{k!}, \qquad R_n(x) = e^x - T_n(x). \]
+\begin{Lista}
+\item Si $x > 0$: $R_n(x) > 0$, es decir, $T_n(x) < e^x$ para todo $n \ge 0$.
+\item Si $x < 0$: el signo de $R_n(x)$ es $(-1)^{n+1}$, de modo que todo polinomio impar queda debajo y todo polinomio par encima: $T_{2k+1}(x) < e^x < T_{2m}(x)$ para cualesquiera $k, m \ge 0$.
+\item Exactamente para $-2 < x < 0$, y en particular en $[-1, 0)$, vale el encajamiento monótono completo
+\[ T_1(x) < T_3(x) < \cdots < e^x < \cdots < T_2(x) < T_0(x), \]
+pues
+\[ T_{n+2}(x) - T_n(x) = \frac{x^{n+1}}{(n+2)!}(n + 2 + x). \]
+Para $x \le -2$ ya falla con $n = 0$; por ejemplo, $T_2(-3) = \frac{5}{2}$ supera a $T_0(-3) = 1$.
+\item Además, en $x < 0$ el error cumple $\lvert R_n(x) \rvert < \frac{\lvert x \rvert^{n+1}}{(n + 1)!}$ para todo $n \ge 0$.
+\end{Lista}
+\end{Formula}
+
+\Subtema{Demostración por inducción y valor medio}
+\begin{Cuenta}
+\F{Base $n = 0$: $T_0(x) = 1$ y $R_0(x) = e^x - 1$; como $e^x$ crece con $e^0 = 1$, resulta $R_0(x) > 0$ en $x > 0$ y $R_0(x) < 0$ en $x < 0$}{signo $(-1)^{0+1} = -1$ en $x < 0$}
+\F{Enlace ($n \ge 1$): $T_n^{\prime}(x) = \sum_{k=1}^{n} \dfrac{k\,x^{k-1}}{k!} = \sum_{j=0}^{n-1} \dfrac{x^j}{j!} = T_{n-1}(x)$, luego $R_n^{\prime}(x) = R_{n-1}(x)$ con $R_n(0) = 0$}{cambio $j = k - 1$; $R_n^{\prime} = R_{n-1}$}
+\F{Paso en $x > 0$: si $R_{n-1} > 0$, el TVM en $[0, x]$ da $c \in (0, x)$ con $R_n(x) = R_{n-1}(c)\,x > 0$}{$x > 0$: conserva el signo $+$}
+\F{Paso en $x < 0$: si $R_{n-1}$ tiene signo $(-1)^n$, el TVM en $[x, 0]$ da $c \in (x, 0)$ con $0 - R_n(x) = R_{n-1}(c)(0 - x)$, es decir, $R_n(x) = -R_{n-1}(c)(-x)$}{el signo «$-$» delante de $R_{n-1}(c)$ lo cambia a $(-1)^{n+1}$; $-x > 0$ no lo altera}
+\F{Cota del error en $x < 0$: como $R_n(x)$ y $R_{n+1}(x)$ tienen signos opuestos, $e^x$ queda entre $T_n(x)$ y $T_{n+1}(x)$, luego\newline
+   \M{\lvert e^x - T_n(x)\rvert < \lvert T_{n+1}(x) - T_n(x)\rvert = \dfrac{\lvert x \rvert^{n+1}}{(n + 1)!}}}{distancia menor que el ancho del intervalo}
+\F{\Ini[Encajamiento:]{T_{n+2}(x) - T_n(x)}{= \dfrac{x^{n+1}}{(n + 1)!} + \dfrac{x^{n+2}}{(n + 2)!}}}{los dos términos siguientes del desarrollo}
+\F{\Sig{= \dfrac{x^{n+1}}{(n + 2)!}(n + 2 + x)}\FinDemostracion}{de signo $(-1)^{n+1}$ si $-2 < x < 0$, pues $n + 2 + x > 0$}
+\end{Cuenta}
+El problema oficial es el caso $n = 1, 2$ ($g = T_1$, $h = T_2$): $T_1 < e^x < T_2$ en $x < 0$, y al derivar aparece $T_1 < e^x < T_0$ porque $T_2^{\prime} = T_1$ y $T_1^{\prime} = T_0$.
+
+\Subtema{Acotación de $e^{-1}$ y $e$ sin calculadora}
+Evaluando en $x = -1$, cada sumando $\frac{(-1)^k}{k!}$ estrecha el encierro de $e^{-1}$:
+\begin{Cuenta}
+\F{$T_1(-1) = 0$,\quad $T_2(-1) = \dfrac{1}{2}$,\quad $T_3(-1) = \dfrac{1}{2} - \dfrac{1}{6} = \dfrac{1}{3}$}{$0 < \frac{1}{3} < e^{-1} < \frac{1}{2}$, luego $2 < e < 3$}
+\F{$T_4(-1) = \dfrac{1}{3} + \dfrac{1}{24} = \dfrac{3}{8}$}{$\frac{1}{3} < e^{-1} < \frac{3}{8}$, luego $\frac{8}{3} < e < 3$}
+\end{Cuenta}
+Con $T_3$ y $T_4$ basta: el error de $T_4(-1) = \frac{3}{8}$ es menor que $\frac{1}{5!} = \frac{1}{120} < 0.01$.
+
+\Subtema{Conexión con las integrales del problema}
+Las áreas $I_1$ e $I_2$ integran $\lvert R_1\rvert$ y $\lvert R_2\rvert$ en $[-1, 0]$; integrando $\lvert R_n(x)\rvert < \frac{(-x)^{n+1}}{(n+1)!}$ se acotan antes de calcular y, en general, $\int_{-1}^{0} \lvert R_n(x)\rvert\,dx < \frac{1}{(n + 2)!}$:
+\begin{Cuenta}
+\F{$I_1 = \int_{-1}^{0} R_1(x)\,dx < \int_{-1}^{0} \dfrac{x^2}{2}\,dx = \dfrac{1}{6}$;\quad $I_2 = \int_{-1}^{0} (-R_2(x))\,dx < \int_{-1}^{0} \dfrac{(-x)^3}{6}\,dx = \dfrac{1}{24}$}{$I_1 \approx 0.132 < 0.167$; $I_2 \approx 0.035 < 0.042$}
+\end{Cuenta}
+
+\Subtema{Dónde ahorra tiempo en el examen}
+El ahorro es de comprobación y no de cálculo: ningún oficial exige estas cotas.
+\begin{Lista}
+\item \VerProblema{B2012-2}: tangente a $y = e^{-x}$ y área máxima; con $\frac{1}{3} < e^{-1} < \frac{3}{8}$ se comprueba el tamaño del valor obtenido, y $e^{-x} \ge 1 - x$ es la convexidad que ubica la tangente.
+\item \VerProblema{B2010-7} y \VerProblema{B2025-2}: en problemas de tangentes y áreas con el logaritmo natural aparecen expresiones con $e$ y $e^{-1}$; con $\frac{8}{3} < e < 3$ se comprueban signos y plausibilidad geométrica.
+\end{Lista}
+Para el examen basta retener dos cosas: en $x < 0$ se cumple $1 + x < e^x < 1 + x + \frac{1}{2}x^2$ (los polinomios de Taylor alternan) y $2 < e < 3$ (más fino, $\frac{8}{3} < e < 3$).
+\end{ParaProfundizar}

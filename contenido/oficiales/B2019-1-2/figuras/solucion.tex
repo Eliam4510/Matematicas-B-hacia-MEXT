@@ -1,0 +1,27 @@
+% Figura lateral · MEXT 2019 · Sección 1 · Pregunta 2 (B2019-1-2)
+% Triángulo O(0, 0), A(3, 0), B(3, 4) y bisectriz y = x/2 hasta D(3, 3/2) sobre AB.
+% Ángulos iguales: atan(1/2) = 26.565° y atan(4/3) - atan(1/2) = 53.130° - 26.565° = 26.565°.
+% Escala: x=8mm, y=8mm (ancho OA = 24 mm; con rótulos <= 41.9 mm).
+\begin{tikzpicture}[x=8mm, y=8mm, font=\fontsize{8.5}{10}\selectfont]
+% ángulos iguales (azul), con una marca cada uno
+\draw[line width=.7pt, color=azul] (1.15,0) arc[start angle=0, end angle=26.565, radius=1.15];
+\draw[line width=.7pt, color=azul] (26.565:1.15) arc[start angle=26.565, end angle=53.130, radius=1.15];
+\draw[line width=.5pt, color=azul] (13.283:1.06) -- (13.283:1.24);
+\draw[line width=.5pt, color=azul] (39.848:1.06) -- (39.848:1.24);
+% triángulo OAB (trazo principal) y ángulo recto en A
+\draw[line width=.7pt, color=tinta] (0,0) -- (3,0) -- (3,4) -- cycle;
+\draw[line width=.4pt, color=gris60] (2.78,0) -- (2.78,0.22) -- (3,0.22);
+% bisectriz (elemento buscado) de O a D
+\draw[line width=.9pt, color=azul] (0,0) -- (3,1.5)
+  node[pos=.56, sloped, above, inner sep=1.2pt, text=azul, font=\sffamily\fontsize{8}{9}\selectfont] {bisectriz};
+% vértices (datos) y D (resultado)
+\draw[line width=.5pt, color=tinta, fill=papel] (0,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (3,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (3,4) circle[radius=.6mm];
+\fill[color=azul] (3,1.5) circle[radius=.65mm];
+% rótulos
+\node[anchor=north east, inner sep=1.4pt] at (0,0) {$\mathrm{O}$};
+\node[anchor=north, inner sep=1.6pt] at (3,0) {$\mathrm{A}(3, 0)$};
+\node[anchor=west, inner sep=1.8pt] at (3,4) {$\mathrm{B}(3, 4)$};
+\node[anchor=west, inner sep=2pt, text=azul] at (3,1.5) {$\mathrm{D}$};
+\end{tikzpicture}%

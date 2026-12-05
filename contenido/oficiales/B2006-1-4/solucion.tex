@@ -1,0 +1,75 @@
+% =====================================================================
+%  Cara B · MEXT 2006 · Sección 1 · Pregunta 4 (B2006-1-4)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Los tres puntos sobre la recta, con su parámetro $t$ en $\mathrm{C} = \mathrm{A} + t\,\overrightarrow{\mathrm{AB}}$. La coordenada $z = 10$ da $t = 3$.]{solucion}
+\begin{Estrategia}
+«Alineados» significa que el vector de $\mathrm{A}$ a $\mathrm{C}$ es un múltiplo del vector de $\mathrm{A}$ a $\mathrm{B}$: es la condición de paralelismo (\VerHerramienta{VEC.PARAL}) aplicada a $\overrightarrow{\mathrm{AB}}$ y $\overrightarrow{\mathrm{AC}}$. En el espacio no hay un determinante $2 \times 2$ que la decida, y MEXT evalúa que se pase al \idea{parámetro $t$ de $\mathrm{C} = \mathrm{A} + t\,\overrightarrow{\mathrm{AB}}$}: la única coordenada conocida de $\mathrm{C}$, $z = 10$, fija $t$, y $t$ da las otras dos. Se restan las coordenadas siempre desde $\mathrm{A}$ y se iguala componente a componente.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: t = 3; p = 4; q = 11
+\begin{Cuenta}
+\F{Sean $\mathrm{A}(1, 2, 4)$, $\mathrm{B}(2, 5, 6)$ y $\mathrm{C}(p, q, 10)$, con $p$ y $q$ las incógnitas \cnum{1} y \cnum{2}. Dirección de la recta:\newline
+   \M{\overrightarrow{\mathrm{AB}} = (2 - 1,\ 5 - 2,\ 6 - 4) = (1, 3, 2)}}{coordenadas de $\mathrm{B}$ menos las de $\mathrm{A}$}
+\F{$\mathrm{C}$ está en la recta $\mathrm{AB}$ si y solo si\newline
+   \M{\overrightarrow{\mathrm{AC}} = (p - 1,\ q - 2,\ 10 - 4) = t\,(1, 3, 2)}}{paralelos: $\overrightarrow{\mathrm{AC}} = t\,\overrightarrow{\mathrm{AB}}$ (\VerHerramienta{VEC.PARAL})}
+\F{Tercera componente: $6 = 2t$, de donde $t = 3$}{única coordenada conocida de $\mathrm{C}$}
+\F{Primera componente: $p - 1 = t = 3$, de donde $p = 4$}{se sustituye $t = 3$}
+\F{Segunda componente: $q - 2 = 3t = 9$, de donde $q = 11$}{}
+\F{Comprobación:\newline
+   \M{\overrightarrow{\mathrm{AC}} = (4 - 1,\ 11 - 2,\ 10 - 4) = (3, 9, 6) = 3\,(1, 3, 2)}}{$\overrightarrow{\mathrm{AC}} = 3\,\overrightarrow{\mathrm{AB}}$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{4}\Valor{2}{11}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para $\mathrm{A}(a_1, a_2, a_3)$ y $\mathrm{B}(b_1, b_2, b_3)$, con $\mathrm{A} \neq \mathrm{B}$, y un punto $\mathrm{C}$ del que solo se conoce la tercera coordenada $z$, el parámetro sale de esa coordenada:
+% verif: limpiar
+\begin{Cuenta}
+\F{$\mathrm{C} = \mathrm{A} + t\,(\mathrm{B} - \mathrm{A})$, y su tercera coordenada es $z = a_3 + t\,(b_3 - a_3)$}{ecuación de la recta (\VerHerramienta{VEC.PARAL})}
+\F{$t = \dfrac{z - a_3}{b_3 - a_3}$, siempre que $b_3 \neq a_3$}{se despeja $t$}
+\F{Con los datos del problema: $t = \dfrac{10 - 4}{6 - 4} = 3$}{$a_3 = 4$, $b_3 = 6$, $z = 10$}
+\end{Cuenta}
+Si $b_3 = a_3$, la tercera coordenada vale $a_3$ en todos los puntos de la recta y no distingue unos de otros: con $z = a_3$ queda $t$ libre y hace falta otra coordenada, y con $z \neq a_3$ ningún punto de la recta cumple lo pedido. Por ejemplo, la recta que pasa por $(1, 2, 4)$ y $(2, 5, 4)$ está en el plano $z = 4$ y no contiene ningún punto con $z = 10$. El caso de los vectores del plano reaparece en \VerProblema{B2023-1-6}.
+
+\Apartado{La matemática detrás}Dos vectores no nulos $\vec{u} = (u_1, u_2, u_3)$ y $\vec{v} = (v_1, v_2, v_3)$ del espacio son paralelos si y solo si su producto vectorial es nulo: $\vec{u} \times \vec{v} = \vec{0}$, con $\vec{u} \times \vec{v} = (u_2 v_3 - u_3 v_2,\ u_3 v_1 - u_1 v_3,\ u_1 v_2 - u_2 v_1)$. Cada componente es un determinante $2 \times 2$ de dos de las tres coordenadas (la segunda, con el signo cambiado), de modo que el criterio del plano de la Herramienta se aplica a las tres parejas de coordenadas a la vez. Si $\vec{u} = t\,\vec{v}$, cada determinante vale $t\,v_i v_j - t\,v_j v_i = 0$. Y si el producto es nulo, como $\vec{v} \neq \vec{0}$ hay una coordenada $v_i \neq 0$: con $t = u_i / v_i$, el determinante de la pareja $(i, j)$, $u_i v_j - u_j v_i = 0$, da $u_j = u_i v_j / v_i = t\,v_j$ para cada otra coordenada $j$, y resulta $\vec{u} = t\,\vec{v}$. Geométricamente, $\lvert\vec{u} \times \vec{v}\rvert$ es el área del paralelogramo que ambos forman, y es nula cuando ese paralelogramo se aplana en un segmento. Aquí:
+% verif: limpiar
+\begin{Cuenta}
+\F{\Ini{\overrightarrow{\mathrm{AB}} \times \overrightarrow{\mathrm{AC}}}{= (1, 3, 2) \times (p - 1,\ q - 2,\ 6)}}{producto vectorial, con $10 - 4 = 6$}
+\F{\Sig{= (22 - 2q,\ 2p - 8,\ q - 3p + 1)}}{componentes $3 \cdot 6 - 2(q - 2)$, $2(p - 1) - 1 \cdot 6$ y $1 \cdot (q - 2) - 3(p - 1)$}
+\F{Las dos primeras se anulan si y solo si $q = 11$ y $p = 4$}{$22 - 2q = 0$ y $2p - 8 = 0$}
+\F{La tercera, $q - 3p + 1 = 11 - 12 + 1$, vale $0$}{es consecuencia de las otras dos}
+\end{Cuenta}
+Son tres ecuaciones y dos incógnitas, pero la tercera no añade nada: el producto vectorial es perpendicular a $\overrightarrow{\mathrm{AB}}$ y aquí $1 \cdot (22 - 2q) + 3\,(2p - 8) + 2\,(q - 3p + 1) = 0$ para todo $p$ y todo $q$, de modo que la tercera componente sale de las otras dos. El método del parámetro es ese mismo sistema, resuelto en tres pasos cortos.
+
+\Apartado{Método directo y razones iguales}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · si se conoce una coordenada de C}
+\begin{Cuenta}
+\F{Con $\overrightarrow{\mathrm{AB}} = (1, 3, 2)$, la tercera coordenada sube $2$ por paso; de $4$ a $10$ hay $6 = 3 \cdot 2$, es decir, $3$ pasos}{$\mathrm{C}$ está $3$ pasos más allá de $\mathrm{A}$}
+\F{\M{\mathrm{C} = (1, 2, 4) + 3\,(1, 3, 2) = (4, 11, 10)}}{Herramienta}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Otra vía: razones iguales}{≈ 2 min · atajo de alcance menor, si ninguna componente es nula}
+% verif: p = 4; q = 11
+\begin{Cuenta}
+\F{\M{\dfrac{p - 1}{1} = \dfrac{q - 2}{3} = \dfrac{10 - 4}{2} = 3}}{coordenada menos la de $\mathrm{A}$, entre la componente de la dirección}
+\end{Cuenta}
+Las tres razones iguales equivalen a $\overrightarrow{\mathrm{AC}} = t\,\overrightarrow{\mathrm{AB}}$, con $t$ su valor común, pero son un atajo de alcance menor que el parámetro de la Solución: solo valen si ninguna componente de la dirección es nula, porque no se divide entre $0$, y con una componente nula se usa el parámetro. El método directo solo divide entre la componente de la coordenada conocida (contar los pasos, $6 = 3 \cdot 2$, es calcular $t = 6/2$): le basta con que la dirección varíe en esa coordenada, aunque las otras componentes sean nulas.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Se plantea\newline $(p - 1)/(2 - 1) = (q - 2)/(5 - 2) = (10 - 6)/(6 - 4) = 2$, de donde $p = 3$ y $q = 8$.}
+\DondeError{En una misma razón, todas las diferencias deben medirse desde el mismo punto. Aquí $p - 1$ y $q - 2$ parten de $\mathrm{A}$, y $10 - 6$ parte de $\mathrm{B}$. El punto $(3, 8, 10)$ cumple $\overrightarrow{\mathrm{AC}} = (2, 6, 6)$, que no es múltiplo de $\overrightarrow{\mathrm{AB}} = (1, 3, 2)$.}
+\Comprobacion{Restar $\mathrm{A}$ al punto obtenido y dividir cada componente entre la de $(1, 3, 2)$: deben salir tres cocientes iguales. Con $(3, 8, 10)$ salen $2$, $2$ y $3$; con $(4, 11, 10)$, $3$, $3$ y $3$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Tres puntos $\mathrm{A}$, $\mathrm{B}$, $\mathrm{C}$, con $\mathrm{A} \neq \mathrm{B}$, están alineados si y solo si $\mathrm{C} = \mathrm{A} + t\,(\mathrm{B} - \mathrm{A})$ para algún $t$; una coordenada conocida de $\mathrm{C}$, en la que la dirección no sea nula, fija $t$, y $t$ da las demás.
+\Regla Las diferencias se miden siempre desde el mismo punto. Con $\mathrm{A}(a_1, a_2, a_3)$ y $(d_1, d_2, d_3) = \mathrm{B} - \mathrm{A}$ la dirección de la recta, un punto $\mathrm{C}(x, y, z)$ de ella cumple $(x - a_1)/d_1 = (y - a_2)/d_2 = (z - a_3)/d_3$, razones que solo valen si $d_1$, $d_2$ y $d_3$ no son nulos.
+\end{LoQueTeLlevas}

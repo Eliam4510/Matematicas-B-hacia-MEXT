@@ -1,0 +1,10 @@
+{
+  "codigo": "TRI.MAXMIN",
+  "tipo": "herramienta",
+  "nombre": "Máximos y mínimos trigonométricos",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

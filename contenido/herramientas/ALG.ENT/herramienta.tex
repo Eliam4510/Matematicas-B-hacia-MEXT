@@ -1,0 +1,41 @@
+% =====================================================================
+%  Herramienta · Ecuaciones en números enteros (ALG.ENT)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2017 · Sección 1 · Pregunta 6). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Tres recursos que reducen ciertas ecuaciones en enteros a casos finitos.
+\begin{Lista}
+\item \Entrada{Acotar.} Si $x_1 \le \dots \le x_n$ son naturales ($n \ge 2$) y $\frac{1}{x_1} + \dots + \frac{1}{x_n} = c$, entonces $\frac{1}{c} < x_1 \le \frac{n}{c}$ (cota superior estricta si $x_1 < \dots < x_n$): \idea{la menor incógnita queda acotada}.
+\item \Entrada{Factorizar.} Sean $p$, $q$, $r$ enteros dados, $k = r + pq \ne 0$, y $a$, $b$ incógnitas enteras: $ab - qa - pb = r$ equivale a $(a - p)(b - q) = k$. Entonces $b - q$ es uno de los $2N$ divisores de $k$, positivos y negativos, con $N$ el número de divisores positivos de $\lvert k \rvert$, y cada uno da una sola solución: $a = p + \frac{k}{b - q}$.
+\item \Entrada{Máximo común divisor.} Para naturales $x$, $y$, $g$: $\operatorname{mcd}(x, y) = g$ si y solo si $x = gm$ e $y = gn$ con $m$, $n$ naturales coprimos; entonces $x + y = g(m + n)$, $xy = g^2 mn$ y $\mathrm{mcm}(x, y) = gmn$.
+\end{Lista}
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{$x_1 \le \dots \le x_n \implies \dfrac{1}{x_n} \le \dots \le \dfrac{1}{x_1}$}{$t \mapsto 1/t$ decrece en los positivos}
+\F{\M{c = \dfrac{1}{x_1} + \dots + \dfrac{1}{x_n} \le \dfrac{n}{x_1} \iff x_1 \le \dfrac{n}{c}}}{cada sumando es $\le 1/x_1$; la desigualdad es estricta si son distintos}
+\F{\M{\dfrac{1}{x_1} < c \iff x_1 > \dfrac{1}{c}}}{los otros sumandos son positivos}
+\F{\M{(a - p)(b - q) = ab - qa - pb + pq}, de donde\newline
+   $ab - qa - pb = r \iff (a - p)(b - q) = r + pq = k$}{propiedad distributiva; sumar $pq$ a los dos miembros}
+\F{Cada divisor $u$ de $k$, con cualquier signo, da $b - q = u$ y $a = p + k/u$, y viceversa}{$k \ne 0$: ningún factor es nulo; $2N$ casos}
+\F{Si $\operatorname{mcd}(x, y) = g$, entonces $x = gm$, $y = gn$ y $\operatorname{mcd}(m, n) = 1$: si $d = \operatorname{mcd}(m, n) > 1$, $gd$ dividiría a $x$ y a $y$}{$g$ divide a ambos; contra la maximalidad de $g$}
+\F{Recíprocamente, si $x = gm$, $y = gn$ y $\operatorname{mcd}(m, n) = 1$, hay enteros $s$, $t$ con $ms + nt = 1$, de donde $xs + yt = g$}{identidad de Bézout, multiplicada por $g$}
+\F{Todo divisor común de $x$ e $y$ divide a $xs + yt = g$, y $g$ divide a $x$ y a $y$: $\operatorname{mcd}(x, y) = g$\FinDemostracion}{$g$ es el mayor divisor común}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Naturales y una suma de recíprocos, como $x < y < z$ con $\frac{1}{x} + \frac{1}{y} + \frac{1}{z} = 1$ (\VerProblema{B2017-1-6}): se acota la menor, se fija y se repite con un sumando menos; sin orden dado se impone $x \le y \le z$ y al final se permuta. Con dos recíprocos, $\frac{1}{y} + \frac{1}{z} = \frac{1}{m}$ equivale a $(y - m)(z - m) = m^2$, que se remata con Factorizar. En otras ecuaciones simétricas en naturales, ordenar las incógnitas y sustituirlas todas por la menor o por la mayor suele dar una cota.
+\item El enunciado da el máximo común divisor de dos números junto con su suma, su producto o su mínimo común múltiplo: se parametriza $x = gm$, $y = gn$, como en \VerProblema{B2008-1-5}. Una condición inmediata es que $g$ divida a $x + y$.
+\item Un producto de incógnitas con términos de primer grado, como $xy + 2x - 3y = 11$: con $p = 3$ y $q = -2$ se suma $pq$ y resulta $(x - 3)(y + 2) = 5$; se recorren los divisores de 5, positivos y negativos (técnica de \VerProblema{B2025-1-6}). Si el producto lleva coeficiente, como en $3xy + x - 6y = 7$, queda $(x - 2)(3y + 1) = 5$ y el factor debe tener además la forma $3y + 1$.
+\item Una expresión que se factoriza y debe ser un número primo: un producto de dos enteros es primo solo si un factor vale $\pm 1$, como en \VerProblema{B2012-1-5}. Si se pide cuántas soluciones tiene $(a - p)(b - q) = k$, son $2N$, o $N$ si $k > 0$ y los factores deben ser positivos (con $k < 0$ no hay ninguna), y $N$ sale de la factorización en primos de $\lvert k \rvert$, como en \VerProblema{B2014-1-5}.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Con incógnitas de cualquier signo la acotación se pierde: $(1, t, -t)$ cumple $\frac{1}{x} + \frac{1}{y} + \frac{1}{z} = 1$ para todo entero $t \ne 0$; y aun en naturales hay ecuaciones simétricas que no se acotan: $x^2 + y^2 + z^2 = 3xyz$ tiene infinitas soluciones, como $(1, 2, 5)$, $(1, 5, 13)$ y $(2, 5, 29)$. Si $k = 0$, $(a - p)(b - q) = 0$ solo dice que un factor es nulo: las soluciones llenan dos rectas enteras, $a = p$ y $b = q$. Una ecuación lineal $ux + vy = w$ no se factoriza: en enteros tiene infinitas soluciones, descritas con una particular y un parámetro, si $\operatorname{mcd}(u, v)$ divide a $w$ ($7x + 11y = 1$ da $x = -3 + 11t$, $y = 2 - 7t$), y ninguna si no lo divide ($2x + 4y = 1$); con incógnitas naturales y $u$, $v$, $w$ positivos son finitas y se acota ($y \le w/v$) para probar por casos.
+\end{CuandoNoSirve}
+\end{Herramienta}

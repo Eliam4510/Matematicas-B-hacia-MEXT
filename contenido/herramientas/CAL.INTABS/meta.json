@@ -1,0 +1,10 @@
+{
+  "codigo": "CAL.INTABS",
+  "tipo": "herramienta",
+  "nombre": "Integrales con valor absoluto",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

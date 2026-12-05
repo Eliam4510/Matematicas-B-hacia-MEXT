@@ -1,0 +1,60 @@
+% =====================================================================
+%  Cara B · MEXT 2025 · Sección 1 · Pregunta 2 (B2025-1-2)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+% verif dato: f(x) = x**3 - x/2 + 2
+\FiguraLateral[En $[-1, 1]$, la secante (discontinua) y la tangente azul en $c = 1/\sqrt{3}$ tienen pendiente $1/2$.]{solucion}
+\begin{Estrategia}
+Se pide el valor positivo de $c$ del teorema del valor medio (\VerHerramienta{CAL.TVM}); la casilla ocupa solo el denominador de $1/\cnum{1}$. MEXT evalúa la pendiente de la secante (con $b - a = 2$), la raíz positiva y la lectura de la casilla. La constante $+2$ nunca influye en $m$ y, por ser simétrico el intervalo $[-1, 1]$, solo cuenta la parte impar de $f$.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif dato: f(x) = x**3 - x/2 + 2
+% verif: m = 1/2
+\begin{Cuenta}
+\F{$f(x) = x^3 - \dfrac{x}{2} + 2$ es un polinomio: es continua en $[-1, 1]$ y derivable en $(-1, 1)$}{cumple las hipótesis del teorema del valor medio}
+\F{$f(-1) = (-1)^3 - \dfrac{-1}{2} + 2 = \dfrac{3}{2}$,\qquad $f(1) = 1^3 - \dfrac{1}{2} + 2 = \dfrac{5}{2}$}{valores en los extremos}
+\F{\Ini[Pendiente secante:]{m}{= \dfrac{f(1) - f(-1)}{1 - (-1)} = \dfrac{\frac{5}{2} - \frac{3}{2}}{2} = \dfrac{1}{2}}}{tasa de variación media en $[-1, 1]$}
+\F{$f'(x) = 3x^2 - \dfrac{1}{2}$; la condición $f'(c) = m$ es $3c^2 - \dfrac{1}{2} = \dfrac{1}{2}$}{tangente paralela a la secante}
+\F{$3c^2 = 1 \iff c^2 = \dfrac{1}{3}$, de donde $c = \dfrac{1}{\sqrt{3}}$ o $c = -\dfrac{1}{\sqrt{3}}$}{dos candidatos}
+\F{Ambas raíces cumplen $-1 < c < 1$ y satisfacen el teorema, pero se pide $c > 0$: queda $c = \dfrac{1}{\sqrt{3}}$}{se descarta $-\frac{1}{\sqrt{3}}$ por signo}
+\F{Comparando con $\dfrac{1}{\cnum{1}}$, el denominador pedido es $\sqrt{3}$}{la casilla pide solo el denominador}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 5 puntos a la casilla \cnum{1}; el punto es $c = 1/\sqrt{3}$, pero la casilla pide únicamente el denominador.]{\Valor{1}{$\sqrt{3}$}}
+
+\begin{Discusion}
+\Apartado{Simetría de la cúbica y por qué aparecen dos soluciones}El teorema del valor medio garantiza \textit{al menos un} $c \in (-1, 1)$, pero no unicidad. En esta función, $f'(x) = 3x^2 - \frac{1}{2}$ es par, luego las tangentes en $x$ y en $-x$ son siempre paralelas. En general, para $g(x) = \alpha x^3 + \beta x + \gamma$ ($\alpha \neq 0$) en $[-r, r]$ ($r > 0$):
+% verif: limpiar
+% verif dato: f(x) = x**3 - x/2 + 2; g(x) = alpha*x**3 + beta*x + gamma
+\begin{Cuenta}
+\F{$m = \dfrac{g(r) - g(-r)}{2r} = \dfrac{2(\alpha r^3 + \beta r)}{2r} = \alpha r^2 + \beta$}{pendiente secante; $\gamma$ se cancela}
+\F{$g'(c) = m \iff 3\alpha c^2 = \alpha r^2 \iff c = \pm \dfrac{r}{\sqrt{3}} \in (-r, r)$}{$\alpha \neq 0$ y $\sqrt{3} > 1$}
+\end{Cuenta}
+En la parábola $y = x^2$, en cambio, la tangente paralela a la cuerda toca en el punto medio de las abscisas (\VerProblema{B2019-1-3}; \VerHerramienta{CAL.TANGEN}). La simetría de la cúbica es general: con $t = x - x_0$, siendo $x_0$ la abscisa de inflexión, toda cúbica queda $\alpha t^3 + \beta t + \gamma$ (\VerProblema{B2010-6}), luego en $[x_0 - r, x_0 + r]$ los puntos del teorema son $c = x_0 \pm r/\sqrt{3}$, nunca el punto medio $x_0$.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo (parte impar en un intervalo simétrico)}{≈ 1 min · solo si el intervalo es $[-r, r]$}
+\begin{Cuenta}
+\F{En $[-1, 1]$ solo cuenta la parte impar de $f$, que es $x^3 - \dfrac{x}{2}$: $f(1) - f(-1) = 2\left(1 - \dfrac{1}{2}\right) = 1$, luego $m = \dfrac{1}{2}$}{la constante y los términos pares se cancelan en $[-r, r]$}
+\F{$3c^2 - \frac{1}{2} = \frac{1}{2}$ y $c > 0$ dan $c = \frac{1}{\sqrt{3}}$: la casilla vale $\sqrt{3}$}{}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 1.5 min · cualquier función derivable en $[a, b]$}
+Es el de la Solución, el único si el intervalo no es simétrico. La fórmula $c = \pm r/\sqrt{3}$ (para $\alpha x^3 + \beta x + \gamma$, $\alpha \neq 0$, en $[-r, r]$) es comprobación, no método.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Se racionaliza $c = \frac{1}{\sqrt{3}}$ y se anota $\frac{\sqrt{3}}{3}$; o se omite dividir entre $b - a = 2$ (o se evalúa $f(-1)$ con el signo de $-\frac{x}{2}$ cambiado), y $m = 1$ lleva a $c = \frac{1}{\sqrt{2}}$ y a la casilla $\sqrt{2}$.}
+\DondeError{La casilla espera el denominador de $\frac{1}{\cnum{1}}$; la pendiente lleva el denominador $b - a = 2$, y $-\frac{x}{2}$ vale $+\frac{1}{2}$ en $x = -1$.}
+\Comprobacion{Leer la casilla como $c = 1/\cnum{1}$ y evaluar $f'$: con $\sqrt{3}$ resulta $\frac{1}{2} = m$; con $\frac{\sqrt{3}}{3}$ resulta $c = \sqrt{3} \notin (-1, 1)$, y con $\sqrt{2}$, $f'\bigl(\frac{1}{\sqrt{2}}\bigr) = 1 \neq m$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Teorema del valor medio: comprobar las hipótesis, resolver $f'(c) = \frac{f(b) - f(a)}{b - a}$ (puede haber varias raíces) y retener las de $(a, b)$ que cumplan el enunciado; $c$ se reescribe en la forma impresa (racionalizando o no) y la casilla recibe solo lo que falta.
+\Regla En un intervalo simétrico $[-r, r]$, $f(r) - f(-r)$ es el doble de la parte impar de $f$ en $r$: la constante y las potencias pares se cancelan.
+\end{LoQueTeLlevas}

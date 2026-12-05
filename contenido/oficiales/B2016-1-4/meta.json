@@ -1,0 +1,20 @@
+{
+  "id": "B2016-1-4",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "ALG.AMGM",
+    "ALG.LOGICA"
+  ],
+  "problemas_citados": [
+    "B2010-3"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 4,
+  "nivel_transferencia": 3,
+  "notas": "",
+  "nivel_combinada": 2,
+  "nivel_inversa": 3
+}

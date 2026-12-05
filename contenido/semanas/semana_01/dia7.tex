@@ -1,0 +1,36 @@
+% =====================================================================
+%  Día 7 · Semana 1 (repaso, 80 min, sin oficiales nuevos)
+%  La cabecera del día, el plan, los dos oficiales en frío, la corrección,
+%  los reintentos, la hoja de fórmulas de memoria y «Registro de trampas» los pone
+%  la clase. Aquí solo van:
+%    · Lo esencial de la semana: 12 reglas tomadas de los «Lo que te llevas»
+%      de la semana (una por sub-tema, salvo las dos de la semana que más pesan);
+%    · el mixto: 4 problemas de intercalado, con números propios, en que hay
+%      que elegir entre las Herramientas de la semana:
+%        1. composición e inversa homográfica, racionalización y expresiones simétricas;
+%        2. valor absoluto y desigualdades cuadráticas;
+%        3. radicales, forma canónica, desigualdad entre medias y monotonía;
+%        4. relaciones entre raíces y coeficientes, discriminante y signo de las raíces.
+%  Soluciones en respuestas_dia7.tex; verificación en verificar.py.
+% =====================================================================
+\begin{LoEsencial}
+\Esencial{Donde $A$ y $B$ están definidas, $|A| < B \iff -B < A < B$ y $|A| > B \iff A < -B$ o $A > B$ (igual con $\le$ y $\ge$), aunque $B$ dependa de $x$: sin casos ni imponer antes $B > 0$.}
+\Esencial{$\sqrt{A} = B \iff A = B^2$ y $B \ge 0$. Con $A, B \ge 0$: $(\sqrt{A} + \sqrt{B})^2 = A + B + 2\sqrt{AB}$; vigilar el signo en cada paso y el dominio de todos los radicandos originales.}
+\Esencial{Para $A, B \ge 0$, $(\sqrt{A} + \sqrt{B})(\sqrt{A} - \sqrt{B}) = A - B$: si $A - B = 1$, los conjugados son inversos. Si $d > 0$ es racional y $\sqrt{d}$ irracional, la escritura $a + b\sqrt{d}$ ($a, b \in \mathbb{Q}$) es única.}
+\Esencial{Para $a \neq 0$, con $s = a + \frac{1}{a}$ se cumplen $a^2 + \frac{1}{a^2} = s^2 - 2$ y $a^3 + \frac{1}{a^3} = s^3 - 3s$; con $d = a - \frac{1}{a}$, en cambio, $a^2 + \frac{1}{a^2} = d^2 + 2$ y $a^3 - \frac{1}{a^3} = d^3 + 3d$; además, $s^2 - d^2 = 4$.}
+\Esencial{Para $a, b \ge 0$, $\frac{a + b}{2} \ge \sqrt{ab}$, con igualdad si y solo si $a = b$; la cota es el extremo solo si esa igualdad es compatible con las condiciones del problema.}
+\Esencial{Una función continua y monótona en $[\alpha, \beta]$ alcanza sus extremos en $\alpha$ y en $\beta$; $1/u$ invierte el sentido de la monotonía si $u$ es continua y no se anula en el intervalo (para $u$ monótona basta $u(\alpha)\,u(\beta) > 0$).}
+\Esencial{«$p$ es necesaria para $q$» es $q \Rightarrow p$, es decir, $Q \subseteq P$; «suficiente», $P \subseteq Q$. La contrapositiva se deduce; la recíproca, no.}
+\Esencial{Para $a \neq 0$, $ax^2 + bx + c = a(x - p)^2 + q$, con $p = -\frac{b}{2a}$ y $q = c - \frac{b^2}{4a}$: vértice $(p, q)$, eje $x = p$; para $x$ real, $q$ es el mínimo si $a > 0$ y el máximo si $a < 0$. En un intervalo cerrado se sitúa $p$: si está dentro, $q$ sigue siendo ese extremo y el contrario está en el borde más alejado de $p$; si está fuera, ambos están en los bordes.}
+\Esencial{Una parábola $y = ax^2 + bx + c$ ($a \neq 0$) y una recta no vertical $y = mx + n$ son tangentes $\iff D = 0$, con $D$ el discriminante de $ax^2 + bx + c - (mx + n)$, y la raíz doble es la abscisa de tangencia ($D > 0$: dos cortes; $D < 0$: ninguno). Para contar raíces con signo fijo, combinar $D$ con el signo de la suma y el producto.}
+\Esencial{Si $\alpha$ y $\beta$ son las raíces de $ax^2 + bx + c = 0$ ($a \neq 0$; reales o complejas, y una doble cuenta dos veces), $\alpha + \beta = -\frac{b}{a}$ y $\alpha\beta = \frac{c}{a}$; $\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta$. Si se piden raíces reales, se comprueba además que $D = b^2 - 4ac \ge 0$.}
+\Esencial{Con $a > 0$ y $D > 0$ (raíces $\alpha < \beta$), la cuadrática es negativa entre ellas y positiva fuera; una doble desigualdad son dos a la vez, y las raíces irracionales se sitúan acotando el radical entre enteros y, si no basta, elevando al cuadrado miembros no negativos.}
+\Esencial{$f(g(x))$ se forma escribiendo $g(x)$ entre paréntesis donde $f$ tiene la variable, y solo donde $g(x)$ está en el dominio de $f$; si $f$ es inyectiva, $f(g(x)) = x$ para todo $x$ de un conjunto $D$ obliga a $g = f^{-1}$ en $D$, y $f^{-1}$ no es el recíproco $1/f$.}
+\end{LoEsencial}
+
+\begin{Mixto}
+\Intercalado{Sean $f(x) = \frac{3x - 1}{x + 2}$ ($x \neq -2$) y $g(x) = \frac{px + 1}{3 - x}$ ($x \neq 3$) con $f(g(x)) = x$ para todo $x \neq 3$. Hallar $p$ y, con $u = g(\sqrt{2})$, el valor de $u^3 + \frac{1}{u^3}$.}
+\Intercalado{Hallar los números reales $x$ que cumplen $|x^2 - 5x + 3| < x - 1$.}
+\Intercalado{Hallar el valor máximo y el valor mínimo de $y = \sqrt{x - 1} + \sqrt{5 - x}$ para $1 \le x \le 5$, y los valores de $x$ en que se alcanzan.}
+\Intercalado{Hallar los valores reales de $k$ para los que la ecuación $x^2 - 2kx - 2k + 7 = 0$ tiene raíces reales positivas $\alpha$ y $\beta$ que cumplen $\alpha^2 + \beta^2 = 34$.}
+\end{Mixto}

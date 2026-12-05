@@ -1,0 +1,98 @@
+{
+  "simulacro": 3,
+  "era": "2012–2016",
+  "estado": "terminado",
+  "tiempo_min": 60,
+  "puntos_total": 100,
+  "instrucciones_extra": [
+    "Answer the following questions and fill in your responses in the corresponding boxes on the answer sheet.",
+    "In Problem 1, both boxes of question (2) must be correct to earn its 10 points. In each of Problems 2 and 3, questions (1), (2), and (3) are worth 5, 10, and 10 points, respectively."
+  ],
+  "preguntas": [
+    {
+      "pregunta": "1 (1)",
+      "problema": 1,
+      "tipo": "corta",
+      "puntos": 10,
+      "casillas": ["1"],
+      "clave_tex": ["\\frac{49}{5}"],
+      "clave_py": ["49/5"],
+      "fuente_adn": "B2013-1-5",
+      "tema": "Cambio de base",
+      "t_estimado_min": 3
+    },
+    {
+      "pregunta": "1 (2)",
+      "problema": 1,
+      "tipo": "corta",
+      "puntos": 10,
+      "casillas": ["1", "2"],
+      "clave_tex": ["-2", "1"],
+      "clave_py": ["-2", "1"],
+      "fuente_adn": "B2014-1-4",
+      "tema": "Inecuación logarítmica",
+      "t_estimado_min": 4
+    },
+    {
+      "pregunta": "1 (3)",
+      "problema": 1,
+      "tipo": "corta",
+      "puntos": 10,
+      "casillas": ["1"],
+      "clave_tex": ["\\frac{55}{12}"],
+      "clave_py": ["55/12"],
+      "fuente_adn": "B2015-1-2",
+      "tema": "Ángulo doble",
+      "t_estimado_min": 5
+    },
+    {
+      "pregunta": "1 (4)",
+      "problema": 1,
+      "tipo": "corta",
+      "puntos": 10,
+      "casillas": ["1"],
+      "clave_tex": ["-13"],
+      "clave_py": ["-13"],
+      "fuente_adn": "B2014-1-3",
+      "tema": "Composición e inversa",
+      "t_estimado_min": 4
+    },
+    {
+      "pregunta": "1 (5)",
+      "problema": 1,
+      "tipo": "corta",
+      "puntos": 10,
+      "casillas": ["1"],
+      "clave_tex": ["21"],
+      "clave_py": ["21"],
+      "fuente_adn": "B2016-1-5",
+      "tema": "Caminos en un grafo",
+      "t_estimado_min": 5
+    },
+    {
+      "pregunta": "2",
+      "problema": 2,
+      "tipo": "larga",
+      "puntos": 25,
+      "casillas": ["1", "2", "3"],
+      "clave_tex": ["-6", "x<-6", "\\frac{15}{2}"],
+      "clave_py": ["-6", "x < -6", "15/2"],
+      "fuente_adn": "B2013-2",
+      "tema": "Función integral y área",
+      "t_estimado_min": 15
+    },
+    {
+      "pregunta": "3",
+      "problema": 3,
+      "tipo": "larga",
+      "puntos": 25,
+      "casillas": ["1", "2", "3"],
+      "clave_tex": ["\\frac{1}{14}", "\\frac{137}{42}", "37"],
+      "clave_py": ["1/14", "137/42", "37"],
+      "fuente_adn": "B2012-3",
+      "tema": "Sucesión por bloques",
+      "t_estimado_min": 16
+    }
+  ],
+  "notas": ""
+}

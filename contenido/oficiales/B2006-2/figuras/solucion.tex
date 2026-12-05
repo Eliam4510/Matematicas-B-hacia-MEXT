@@ -1,0 +1,35 @@
+% Figura lateral · MEXT 2006 · Sección 2 (B2006-2)
+% Circunferencia de centro O(0, 0) y radio 1; A(-1, 0), D(1, 0) diámetro.
+% B(-7/8, sqrt(15)/8) = (-0.875, 0.484123), C(1/4, sqrt(15)/4) = (0.25, 0.968246).
+% Ángulos centrales: alfa = 28.955° (AOB, de 151.045° a 180°), beta = gamma = 75.522°.
+% Escala: x=16mm, y=16mm (diámetro 32 mm; con rótulos <= 41.9 mm).
+\begin{tikzpicture}[x=16mm, y=16mm, font=\fontsize{8.5}{10}\selectfont]
+% cuadrilátero ABCD sombreado
+\fill[rosa] (-1,0) -- (-0.875,0.484123) -- (0.25,0.968246) -- (1,0) -- cycle;
+% circunferencia principal
+\draw[line width=.7pt, color=tinta] (0,0) circle[radius=1];
+% lados del cuadrilátero y diámetro AD
+\draw[line width=.7pt, color=tinta] (-1,0) -- (-0.875,0.484123) -- (0.25,0.968246) -- (1,0) -- cycle;
+% radios OB y OC (referencias discontinuas)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0,0) -- (-0.875,0.484123);
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0,0) -- (0.25,0.968246);
+% ángulos centrales alfa, beta, gamma (arcos de radios distintos para distinguirlos)
+\draw[line width=.65pt, color=azul] (0,0) ++(151.045:0.42) arc[start angle=151.045, end angle=180, radius=0.42];
+\draw[line width=.65pt, color=azul] (0,0) ++(75.522:0.26) arc[start angle=75.522, end angle=151.045, radius=0.26];
+\draw[line width=.65pt, color=azul] (0,0) ++(0:0.42) arc[start angle=0, end angle=75.522, radius=0.42];
+\node[text=azul, inner sep=0pt] at (165.5:0.64) {$\alpha$};
+\node[text=azul, inner sep=0pt] at (113.3:0.50) {$\beta$};
+\node[text=azul, inner sep=0pt] at (37.8:0.64) {$\gamma$};
+% puntos
+\draw[line width=.5pt, color=tinta, fill=papel] (-1,0) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (-0.875,0.484123) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0.25,0.968246) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (1,0) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0,0) circle[radius=.55mm];
+% rótulos
+\node[anchor=east, inner sep=1.6pt] at (-1,0) {$\mathrm{A}$};
+\node[anchor=south east, inner sep=1.2pt] at (-0.875,0.484123) {$\mathrm{B}$};
+\node[anchor=south, inner sep=1.8pt] at (0.25,0.968246) {$\mathrm{C}$};
+\node[anchor=west, inner sep=1.6pt] at (1,0) {$\mathrm{D}$};
+\node[anchor=north, inner sep=1.8pt] at (0,0) {$\mathrm{O}$};
+\end{tikzpicture}%

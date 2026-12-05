@@ -1,0 +1,62 @@
+% =====================================================================
+%  Cara B · MEXT 2025 · Sección 1 · Pregunta 4 (B2025-1-4)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[En el triángulo isósceles ABC ($\overline{\mathrm{AB}} = \overline{\mathrm{AC}}$), $\angle\mathrm{C} = \beta$ da $\alpha + 2\beta = \pi$ y el ángulo exterior en C mide $\alpha + \beta = \pi - \beta$.]{solucion}
+\begin{Estrategia}
+Se pide $\tan\alpha$ a partir de $\tan(\alpha + \beta) = -\frac{5}{4}$ en un triángulo isósceles ABC ($\overline{\mathrm{AB}} = \overline{\mathrm{AC}}$). MEXT evalúa traducir la igualdad de lados en $\alpha + 2\beta = \pi$ y combinar ángulos suplementarios (\VerHerramienta{TRI.TANSUM}) con el ángulo doble (\VerHerramienta{TRI.DOBLE}). Señal: en un triángulo con $\angle\mathrm{C} \neq \frac{\pi}{2}$, $\tan(\alpha + \beta) = -\tan\angle\mathrm{C}$; aquí $\angle\mathrm{C} = \beta$ por ser isósceles, luego el dato da $\tan\beta$, y de $\alpha = \pi - 2\beta$ sale $\tan\alpha$ mediante $\tan 2\beta$.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: tan_b = 5/4
+\begin{Cuenta}
+\F{Como $\overline{\mathrm{AB}} = \overline{\mathrm{AC}}$, $\angle\mathrm{C} = \angle\mathrm{B} = \beta$ y $\alpha + 2\beta = \pi$ ($0 < \beta < \dfrac{\pi}{2}$)}{triángulo isósceles}
+\F{$\alpha + \beta = \pi - \beta$, luego $\tan(\alpha + \beta) = \tan(\pi - \beta) = -\tan\beta$}{suplementario (\VerHerramienta{TRI.TANSUM})}
+\F{Por el dato, $-\tan\beta = -\dfrac{5}{4}$, de donde $\tan\beta = \dfrac{5}{4} > 1$}{luego $\frac{\pi}{4} < \beta < \frac{\pi}{2}$}
+\F{Así $\dfrac{\pi}{2} < 2\beta < \pi$, y $\alpha = \pi - 2\beta \in \left(0, \dfrac{\pi}{2}\right)$ es agudo}{$\cos 2\beta \neq 0$ y $\tan\alpha > 0$}
+\F{\Ini{\tan 2\beta}{= \dfrac{2\tan\beta}{1 - \tan^2\beta} = \dfrac{2 \cdot \frac{5}{4}}{1 - \left(\frac{5}{4}\right)^2} = \dfrac{\frac{5}{2}}{-\frac{9}{16}} = -\dfrac{40}{9}}}{ángulo doble (\VerHerramienta{TRI.DOBLE})}
+\F{$\tan\alpha = \tan(\pi - 2\beta) = -\tan 2\beta = \dfrac{40}{9}$}{positivo por ser $\alpha$ agudo}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 5 puntos a la casilla \cnum{1} y acepta también la forma decimal 4.444\dots]{\Valor{1}{$\dfrac{40}{9}$}}
+
+\begin{Discusion}
+\Apartado{Por qué $\tan\alpha$ resulta positivo: clasificación del vértice A}En un triángulo isósceles con $\alpha + 2\beta = \pi$, el parámetro $t = \tan\beta > 0$ decide si $\angle\mathrm{A}$ es agudo, recto u obtuso:
+\begin{Cuenta}
+\F{En general, si $\tan(\alpha + \beta) = -t$ ($t > 0$), entonces $\tan\beta = t$ y, para $t \neq 1$,\newline
+   \M{\tan\alpha = -\tan 2\beta = -\dfrac{2t}{1 - t^2} = \dfrac{2t}{t^2 - 1}}}{con $t = \frac{5}{4}$ da $\frac{5/2}{9/16} = \frac{40}{9}$}
+\F{Si $t = 1$, vale $\beta = \dfrac{\pi}{4}$ y $\alpha = \dfrac{\pi}{2}$ (recto): $\tan\alpha$ no existe}{coincide con $t^2 - 1 = 0$}
+\F{Si $0 < t < 1$, vale $\beta < \dfrac{\pi}{4}$, luego $\alpha > \dfrac{\pi}{2}$ (obtuso) y $\tan\alpha < 0$}{denominador $t^2 - 1 < 0$}
+\F{Si $t > 1$, vale $\beta > \dfrac{\pi}{4}$, luego $\alpha < \dfrac{\pi}{2}$ (agudo) y $\tan\alpha > 0$}{aquí $t = \frac{5}{4} > 1$, por eso $\tan\alpha > 0$}
+\end{Cuenta}
+La misma herramienta con suma fija está en \VerProblema{B2016-1-2}; la pareja suplementario y tangente de la suma reaparece en \VerProblema{B2010-5} ($\theta = \pi - (\alpha + \beta)$, con el mismo riesgo de signo); el ángulo doble reaparece en la Discusión de \VerProblema{B2020-1-5}; la tangente de la diferencia aplicada a las pendientes de dos tangentes, en \VerProblema{B2006-3}.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo (suplementarios + ángulo doble)}{≈ 1.5 min · triángulo isósceles}
+\begin{Cuenta}
+\F{$\tan\beta = -\tan(\alpha + \beta) = \dfrac{5}{4}$;\qquad $\tan\alpha = -\tan 2\beta = \dfrac{2 \cdot \frac{5}{4}}{\left(\frac{5}{4}\right)^2 - 1} = \dfrac{40}{9}$}{fórmula directa}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · $\alpha = (\alpha + \beta) - \beta$, sin ángulo doble}
+\begin{Cuenta}
+\F{\Ini{\tan\alpha}{= \tan\bigl((\alpha + \beta) - \beta\bigr) = \dfrac{\tan(\alpha + \beta) - \tan\beta}{1 + \tan(\alpha + \beta)\tan\beta}}}{tangente de la diferencia (\VerHerramienta{TRI.TANSUM})}
+\F{\Sig{= \dfrac{-\frac{5}{4} - \frac{5}{4}}{1 + \left(-\frac{5}{4}\right)\cdot\frac{5}{4}} = \dfrac{-\frac{5}{2}}{-\frac{9}{16}} = \dfrac{40}{9}}}{el signo sale solo}
+\end{Cuenta}
+Sirve siempre que se conozcan $\tan(\alpha + \beta)$ y $\tan\beta$ (con $1 + \tan(\alpha + \beta)\tan\beta \neq 0$) y evita discutir el cuadrante de $2\beta$.
+
+\Entrada{Otra vía, geométrica (unos 2.5 min).}La altura $\mathrm{AM}$ sobre $\mathrm{BC}$ da $\tan\beta = \frac{\mathrm{AM}}{\mathrm{BM}} = \frac{5}{4}$ ($\mathrm{BM} = 4$, $\mathrm{AM} = 5$); como $\mathrm{AM}$ biseca $\angle\mathrm{A}$, $\tan\frac{\alpha}{2} = \frac{4}{5}$ y $\tan\alpha = \frac{2 \cdot (4/5)}{1 - (4/5)^2} = \frac{40}{9}$.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $\tan(\alpha + \beta) = -\frac{5}{4}$ y $\alpha + 2\beta = \pi$, tomar $\tan\beta = -\frac{5}{4}$, o bien calcular $\tan 2\beta = -\frac{40}{9}$ y responder $\tan\alpha = -\frac{40}{9}$ omitiendo el signo menos de $\tan(\pi - 2\beta)$.}
+\DondeError{En un triángulo, $\beta \in (0, \frac{\pi}{2})$ es agudo, luego $\tan\beta > 0$: el signo menos proviene de $\tan(\alpha + \beta) = \tan(\pi - \beta) = -\tan\beta$. Del mismo modo, $\alpha = \pi - 2\beta$ exige cambiar el signo a $\tan 2\beta$.}
+\Comprobacion{Como $\tan\beta = \frac{5}{4} > 1$, el ángulo $\beta$ supera $\frac{\pi}{4}$; luego $\alpha = \pi - 2\beta$ es menor que $\frac{\pi}{2}$, es decir, agudo, y $\tan\alpha$ debe ser positivo. Además, con $\tan\alpha = \frac{40}{9}$ y $\tan\beta = \frac{5}{4}$, la tangente de la suma vale $\frac{205/36}{-164/36} = -\frac{5}{4}$, que es el dato.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En un triángulo, $\tan(\alpha + \beta) = -\tan\angle\mathrm{C}$ si $\angle\mathrm{C} \neq \frac{\pi}{2}$; si además $\overline{\mathrm{AB}} = \overline{\mathrm{AC}}$, $\angle\mathrm{C} = \beta$ y $\alpha = \pi - 2\beta$.
+\Regla Comprobar el signo de $\tan\alpha$: con $\overline{\mathrm{AB}} = \overline{\mathrm{AC}}$, $\tan\beta > 1$ equivale a $\beta > \frac{\pi}{4}$ y asegura que $\alpha$ es agudo ($\tan\alpha > 0$).
+\end{LoQueTeLlevas}

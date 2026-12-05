@@ -1,0 +1,9 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "n",
+  "\\dfrac{n(n+1)}{2}",
+  "15"
+ ],
+ "notas": "I(m+1,n+1)=I(m+1,n)+I(m,n+1) => I(m,n)=C(m+n-2,m-1); I(2,n)=n, I(3,n)=n(n+1)/2, I(5,3)=C(6,4)=15."
+}

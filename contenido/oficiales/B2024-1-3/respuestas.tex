@@ -1,0 +1,84 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2024 · Sección 1 · Pregunta 3 (B2024-1-3)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Transformar primero el intervalo $-\frac{\pi}{2} \le x \le \frac{\pi}{2}$ al intervalo de $2x$.}
+\Pista{Usar $\sin x\cos x = \frac{1}{2}\sin 2x$ y resolver $\sin 2x = \frac{\sqrt{2}}{2}$ en $[-\pi, \pi]$.}
+\Respuesta{\Valor{1}{$\dfrac{\pi}{8}$}\Valor{2}{$\dfrac{3\pi}{8}$}}
+\begin{Cuenta}
+\F{\M{-\dfrac{\pi}{2} \le x \le \dfrac{\pi}{2} \iff -\pi \le 2x \le \pi}}{intervalo para $2x$}
+\F{\M{\dfrac{1}{2}\sin 2x = \dfrac{\sqrt{2}}{4} \iff \sin 2x = \dfrac{1}{\sqrt{2}}}}{ángulo doble}
+\F{En $[-\pi, \pi]$, los ángulos con $\sin 2x = \dfrac{1}{\sqrt{2}}$ son $2x = \dfrac{\pi}{4}$ y $2x = \dfrac{3\pi}{4}$}{I y II cuadrantes}
+\F{Dividiendo entre $2$: $x = \dfrac{\pi}{8}$ y $x = \dfrac{3\pi}{8}$}{ambos en $[-\frac{\pi}{2}, \frac{\pi}{2}]$}
+\end{Cuenta}
+\SiSeObtuvo{solo $x = \dfrac{\pi}{8}$}{se olvidó la segunda solución en el II cuadrante ($2x = \frac{3\pi}{4}$), que también cae dentro de $[-\pi, \pi]$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Identificar $\cos^2 x - \sin^2 x = \cos 2x$ y multiplicar por $2$ los extremos de $\frac{\pi}{2} \le x \le \frac{3\pi}{2}$.}
+\Pista{Buscar en $[\pi, 3\pi]$ los dos valores de $2x$ donde $\cos 2x = \frac{1}{2}$.}
+\Respuesta{$x = \dfrac{5\pi}{6}$ y $x = \dfrac{7\pi}{6}$.}
+\begin{Cuenta}
+\F{\M{\dfrac{\pi}{2} \le x \le \dfrac{3\pi}{2} \iff \pi \le 2x \le 3\pi}}{transformar primero el intervalo}
+\F{\M{\cos^2 x - \sin^2 x = \cos 2x = \dfrac{1}{2}}}{ángulo doble del coseno}
+\F{En $[\pi, 3\pi]$, $\cos 2x = \dfrac{1}{2}$ en $2x = 2\pi - \dfrac{\pi}{3} = \dfrac{5\pi}{3}$ y $2x = 2\pi + \dfrac{\pi}{3} = \dfrac{7\pi}{3}$}{alrededor de $2\pi$}
+\F{Dividiendo entre $2$: $x = \dfrac{5\pi}{6}$ y $x = \dfrac{7\pi}{6}$}{ambos en $[\frac{\pi}{2}, \frac{3\pi}{2}]$}
+\end{Cuenta}
+\SiSeObtuvo{$x = \dfrac{\pi}{6}$ y $x = \dfrac{11\pi}{6}$}{se escribió $x = \pm\frac{\pi}{6} + 2k\pi$, con período $2\pi$ para $x$ en lugar de $\pi$ (el de $\cos 2x$); además, ninguno de esos dos valores está en $[\frac{\pi}{2}, \frac{3\pi}{2}]$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Escribir el área $A(x) = (4\cos x)(2\sin x)$ y reducirla con la fórmula de $\sin 2x$.}
+\Pista{Transformar $0 < x < \frac{\pi}{2}$ a $0 < 2x < \pi$ antes de resolver la ecuación.}
+\Respuesta{$x = \dfrac{\pi}{12}$ y $x = \dfrac{5\pi}{12}$.}
+\begin{Cuenta}
+\F{\M{0 < x < \dfrac{\pi}{2} \iff 0 < 2x < \pi}}{intervalo para $2x$}
+\F{\M{A(x) = (4\cos x)(2\sin x) = 8\sin x\cos x = 4\sin 2x}}{ángulo doble}
+\F{\M{4\sin 2x = 2 \iff \sin 2x = \dfrac{1}{2}}}{área igual a $2$}
+\F{En $(0, \pi)$, $\sin 2x = \dfrac{1}{2}$ en $2x = \dfrac{\pi}{6}$ y $2x = \dfrac{5\pi}{6}$}{I y II cuadrantes}
+\F{Dividiendo entre $2$: $x = \dfrac{\pi}{12}$ y $x = \dfrac{5\pi}{12}$}{ambos en $(0, \frac{\pi}{2})$}
+\end{Cuenta}
+\SiSeObtuvo{solo $x = \dfrac{\pi}{12}$}{al pasar a $2x$ hay dos rectángulos de igual área (uno alto y estrecho en $\frac{5\pi}{12}$ y otro ancho y bajo en $\frac{\pi}{12}$), correspondientes a $\sin 2x = \frac{1}{2}$ en el I y II cuadrantes.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Reducir el producto $\sin x\cos x$ con el ángulo doble (\VerHerramienta{TRI.DOBLE}) y transformar el intervalo de $x$ al de $2x$ antes de leer nada.}
+\Pista{Resolver la inecuación en $\sin 2x$ sobre la circunferencia unitaria (\VerHerramienta{TRI.ECTRI}): la recta horizontal que corresponde al número del segundo miembro deja un arco por debajo.}
+\Pista{Con $0 \le x \le 2\pi$, el ángulo $2x$ da dos vueltas y el arco aparece dos veces. Deshacer el cambio dividiendo entre $2$.}
+\Respuesta{$\dfrac{5\pi}{8} < x < \dfrac{7\pi}{8}$ o $\dfrac{13\pi}{8} < x < \dfrac{15\pi}{8}$.}
+\begin{Cuenta}
+\F{\M{0 \le x \le 2\pi \iff 0 \le 2x \le 4\pi}}{multiplicar por $2$: $u = 2x$ recorre dos vueltas}
+\F{\M{\sin x\cos x = \dfrac{1}{2}\sin 2x}}{ángulo doble: $\sin 2x = 2\sin x\cos x$ (\VerHerramienta{TRI.DOBLE})}
+\F{\M{\dfrac{1}{2}\sin 2x < -\dfrac{\sqrt{2}}{4} \iff \sin 2x < -\dfrac{\sqrt{2}}{2}}}{multiplicar por $2$}
+\F{Con $u = 2x \in [0, 4\pi]$, la recta $Y = -\frac{\sqrt{2}}{2}$ corta la circunferencia en $u = \frac{5\pi}{4}$ y $u = \frac{7\pi}{4}$ en la primera vuelta}{III y IV cuadrantes (\VerHerramienta{TRI.ECTRI})}
+\F{El arco abierto con $Y < -\frac{\sqrt{2}}{2}$ es \M{\dfrac{5\pi}{4} < u < \dfrac{7\pi}{4}}}{desigualdad estricta: extremos huecos}
+\F{En la segunda vuelta, sumando $2\pi$: \M{\dfrac{13\pi}{4} < u < \dfrac{15\pi}{4}}}{ambos extremos caen en $[0, 4\pi]$}
+\F{Dividiendo entre $2$: \M{\dfrac{5\pi}{8} < x < \dfrac{7\pi}{8}} o \M{\dfrac{13\pi}{8} < x < \dfrac{15\pi}{8}}}{$x = \frac{u}{2}$}
+\F{Comprobación: $x = \frac{3\pi}{4}$ da $\sin x\cos x = \frac{\sqrt{2}}{2} \cdot \left(-\frac{\sqrt{2}}{2}\right) = -\frac{1}{2}$, que es menor que $-\frac{\sqrt{2}}{4}$; $x = \pi$ da $0$, que no lo es}{dentro del primer arco; fuera}
+\end{Cuenta}
+Como $\sin x\cos x$ tiene periodo $\pi$, el segundo arco es el primero desplazado en $\pi$: $\frac{5\pi}{8} + \pi = \frac{13\pi}{8}$ y $\frac{7\pi}{8} + \pi = \frac{15\pi}{8}$.
+\SiSeObtuvo{solo $\dfrac{5\pi}{8} < x < \dfrac{7\pi}{8}$}{se leyó una sola vuelta de $u = 2x$, como si el intervalo fuera $[0, \pi]$. Con $0 \le x \le 2\pi$, $u$ llega hasta $4\pi$ y el arco se repite en $\frac{13\pi}{4} < u < \frac{15\pi}{4}$.}
+\SiSeObtuvo{$\dfrac{5\pi}{4} < x < \dfrac{7\pi}{4}$}{se dejó el resultado en $u = 2x$ sin dividir entre $2$. Con $x = \frac{3\pi}{2}$ resulta $\sin x\cos x = 0$, que no es menor que $-\frac{\sqrt{2}}{4}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Con el ángulo doble, la ecuación es $\sin 2x = 2k$ con $2x \in [-\pi, \pi]$ (\VerHerramienta{TRI.DOBLE}).}
+\Pista{En (1), sustituir $x = -\frac{\pi}{6}$ para hallar $k$ y resolver $\sin 2x = 2k$ en $[-\pi, \pi]$: hay otro ángulo con el mismo seno, en otro cuadrante.}
+\Pista{En (2), $k = \frac{1}{2}\sin 2x$ con $2x \in \left[\frac{\pi}{3}, \frac{2\pi}{3}\right]$. Hallar los valores que toma $\sin 2x$ en ese intervalo, atendiendo a su máximo.}
+\Respuesta{(1) $k = -\dfrac{\sqrt{3}}{4}$; las soluciones son $x = -\dfrac{\pi}{6}$ y $x = -\dfrac{\pi}{3}$. (2) $\dfrac{\sqrt{3}}{4} \le k \le \dfrac{1}{2}$.}
+\begin{Cuenta}
+\F{(1) \M{k = \sin\left(-\dfrac{\pi}{6}\right)\cos\left(-\dfrac{\pi}{6}\right) = -\dfrac{1}{2} \cdot \dfrac{\sqrt{3}}{2} = -\dfrac{\sqrt{3}}{4}}}{sustituir $x = -\frac{\pi}{6}$; el seno es impar y el coseno, par}
+\F{\M{\sin x\cos x = -\dfrac{\sqrt{3}}{4} \iff \sin 2x = -\dfrac{\sqrt{3}}{2}}, con $-\pi \le 2x \le \pi$}{ángulo doble; intervalo para $2x$}
+\F{En $[-\pi, \pi]$, $\sin 2x = -\frac{\sqrt{3}}{2}$ se cumple en $2x = -\frac{\pi}{3}$ y en $2x = -\pi + \frac{\pi}{3} = -\frac{2\pi}{3}$}{IV y III cuadrantes; en $(0, \pi)$ el seno es positivo}
+\F{Dividiendo entre $2$: $x = -\frac{\pi}{6}$ y $x = -\frac{\pi}{3}$}{ambos en $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$}
+\F{Comprobación: $\sin\left(-\frac{\pi}{3}\right)\cos\left(-\frac{\pi}{3}\right) = -\frac{\sqrt{3}}{2} \cdot \frac{1}{2} = -\frac{\sqrt{3}}{4}$}{las dos soluciones suman $-\frac{\pi}{6} - \frac{\pi}{3} = -\frac{\pi}{2}$}
+\F{(2) Para $x \in \left[\frac{\pi}{6}, \frac{\pi}{3}\right]$: \M{k = \sin x\cos x = \dfrac{1}{2}\sin 2x}, con $2x \in \left[\frac{\pi}{3}, \frac{2\pi}{3}\right]$}{ángulo doble; multiplicar por $2$}
+\F{En $\left[\frac{\pi}{3}, \frac{2\pi}{3}\right]$, $\sin u$ sube de $\frac{\sqrt{3}}{2}$ a $1$ en $u = \frac{\pi}{2}$ y vuelve a bajar a $\frac{\sqrt{3}}{2}$}{el máximo está en el centro; $\sin\frac{\pi}{3} = \sin\frac{2\pi}{3}$}
+\F{Por continuidad, $\sin 2x$ toma todos los valores de $\frac{\sqrt{3}}{2}$ a $1$ y ninguno más}{teorema del valor intermedio}
+\F{\M{\dfrac{\sqrt{3}}{4} \le k = \dfrac{1}{2}\sin 2x \le \dfrac{1}{2}}}{multiplicar por $\frac{1}{2}$}
+\F{Comprobación: con $k = \frac{1}{2}$ la solución es $x = \frac{\pi}{4}$, y con $k = \frac{\sqrt{3}}{4}$ son $x = \frac{\pi}{6}$ y $x = \frac{\pi}{3}$}{extremos del conjunto de valores de $k$}
+\end{Cuenta}
+En (1), las dos soluciones son simétricas respecto de $x = -\frac{\pi}{4}$ y suman $-\frac{\pi}{2}$. En (2) no basta evaluar en los extremos del intervalo: dan el mismo valor, $\frac{\sqrt{3}}{4}$, y el máximo, $\frac{1}{2}$, está en el interior.
+\SiSeObtuvo{(1) solo $x = -\dfrac{\pi}{6}$}{se tomó únicamente la solución dada. En $[-\pi, \pi]$ la ecuación $\sin 2x = -\frac{\sqrt{3}}{2}$ tiene otra solución, $2x = -\frac{2\pi}{3}$, en el III cuadrante.}
+\SiSeObtuvo{(2) $k = \dfrac{\sqrt{3}}{4}$}{se evaluó $\sin x\cos x$ solo en $x = \frac{\pi}{6}$ y en $x = \frac{\pi}{3}$, que dan el mismo valor. Dentro del intervalo la función sube hasta $\frac{1}{2}$ en $x = \frac{\pi}{4}$, de modo que $k$ recorre todo $\left[\frac{\sqrt{3}}{4}, \frac{1}{2}\right]$.}
+\end{SolucionPractica}

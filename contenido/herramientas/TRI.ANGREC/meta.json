@@ -1,0 +1,10 @@
+{
+  "codigo": "TRI.ANGREC",
+  "tipo": "herramienta",
+  "nombre": "Ángulo entre dos rectas",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

@@ -1,0 +1,122 @@
+% =====================================================================
+%  Cara B · MEXT 2010 · Problema 7 (B2010-7)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Los comentarios «% verif» declaran los
+%  valores con los que verificar.py comprueba cada renglón.
+% =====================================================================
+% verif dato: f(x) = 2*log(x)
+\FiguraLateral[La curva $y = 2\ln x$, la tangente $\ell$ por el origen (discontinua), la perpendicular $m$ en $\mathrm{P}$ (azul) y la región de área $S$ (rosa): bajo la curva de $x = 1$ a $x = e$ y bajo $m$ de $x = e$ al eje.]{solucion}
+\begin{Estrategia}
+Se piden la tangente $\ell$ a $y = 2\ln x$ por el origen, la perpendicular $m$ a $\ell$ en el punto de contacto $\mathrm{P}$ y el área limitada por la curva, $m$ y el eje $x$ (en el enunciado, «log» es el logaritmo natural; aquí, $\ln$). El origen no está en la curva: MEXT evalúa que \idea{«pasa por el origen» se imponga sobre la abscisa $t$ del contacto} (\VerHerramienta{CAL.TANGEN}), que la perpendicularidad se traduzca en pendientes y que el área se parta donde la frontera cambia de curva, en $\mathrm{P}$ (\VerHerramienta{CAL.AREA}): la curva de $x = 1$ a $x = e$, integrada por partes (\VerHerramienta{CAL.INTDEF}), y la recta $m$ de $x = e$ al eje, que da un triángulo, de área conocida sin integrar.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(A, B)}{El punto de contacto y la tangente $\ell$}
+% verif: t = E; y = 2*x/E
+\begin{Cuenta}
+\F{La curva existe para $x > 0$; $f(x) = 2\ln x$, de donde $f'(x) = \dfrac{2}{x}$}{pendiente de la tangente en cada punto}
+\F{Tangente en el punto de abscisa $t > 0$:\newline
+   \M{y = \dfrac{2}{t}(x - t) + 2\ln t = \dfrac{2}{t}\,x - 2 + 2\ln t}}{$y = f'(t)(x - t) + f(t)$}
+\F{Si pasa por el origen, $(x, y) = (0, 0)$ la satisface:\newline
+   \M{0 = \dfrac{2}{t}\cdot 0 - 2 + 2\ln t \iff \ln t = 1}}{la condición se impone sobre $t$}
+\F{$t = e$}{$\ln$ es inyectiva: solución única (casilla \cnum{A} $= 1$)}
+\F{$f(e) = 2\ln e = 2$: el punto de contacto es $\mathrm{P}(e, 2)$}{}
+\F{Con $t = e$, la tangente es\newline
+   \M{\ell\colon\ y = \dfrac{2}{e}\,x - 2 + 2 = \dfrac{2}{e}\,x}}{la ordenada en el origen vale $-2 + 2\ln e = 0$ (casilla \cnum{B} $= 2$)}
+\F{Comprobación: $\dfrac{2}{e}\cdot e = 2$}{$\ell$ pasa por $\mathrm{P}$}
+\end{Cuenta}
+
+\Parte{(C, D, E)}{La perpendicular $m$}
+% verif: y = -E*x/2 + E**2/2 + 2
+\begin{Cuenta}
+\F{La pendiente de $\ell$ es $\dfrac{2}{e} \neq 0$; la de $m$ es\newline
+   \M{-\dfrac{1}{2/e} = -\dfrac{e}{2}}}{perpendiculares: $\mu_1 \mu_2 = -1$}
+\F{\Ini[$m$ pasa por $\mathrm{P}(e, 2)$:]{y}{= -\dfrac{e}{2}(x - e) + 2}}{$y = \mu(x - x_0) + y_0$}
+\F{\Sig{= -\dfrac{e}{2}\,x + \dfrac{e^2}{2} + 2}}{casillas \cnum{C} $= 2$, \cnum{D} $= 2$, \cnum{E} $= 2$}
+\end{Cuenta}
+
+\Parte{(F, G)}{El área $S$}
+Primero se determina la región. Los cortes con el eje $x$ son los de la curva y los de $m$:
+\begin{Cuenta}
+\F{Curva: $2\ln x = 0 \iff x = 1$}{$\ln$ es inyectiva}
+\F{$m\colon\ -\dfrac{e}{2}\,x + \dfrac{e^2}{2} + 2 = 0$, de donde\newline
+   \M{x = \dfrac{2}{e}\left(\dfrac{e^2}{2} + 2\right) = e + \dfrac{4}{e}}}{despejar $x$}
+\end{Cuenta}
+Sea $h$ la función afín cuya gráfica es $m$. La curva y $m$ se cruzan solo en $\mathrm{P}$.
+% verif: limpiar
+% verif dato: f(x) = 2*log(x)
+\begin{Cuenta}
+\F{Si $0 < x < e$: $f(x) = 2\ln x < 2$, mientras que $h(x) = 2 + \dfrac{e}{2}(e - x) > 2$}{$\ln$ creciente; $h(x) - 2 = \frac{e}{2}(e - x)$}
+\F{Si $x > e$: $f(x) > 2$ y $h(x) < 2$}{lo mismo con las desigualdades invertidas}
+\end{Cuenta}
+Así, las tres líneas se cortan de dos en dos en un único punto, $(1, 0)$, $\mathrm{P}$ y $\bigl(e + \frac{4}{e}, 0\bigr)$, y encierran una sola región. Para $1 \le x \le e$ queda entre el eje y la curva ($2\ln x \ge 0$); para $e \le x \le e + \frac{4}{e}$, entre el eje y $m$. La frontera cambia en $x = e$, y se parte la integral allí:
+% verif: limpiar
+% verif: S = 2 + 4/E
+\begin{Cuenta}
+\F{\Ini{\int_1^e \ln x\,dx}{= \bigl[x\ln x\bigr]_1^e - \int_1^e x\cdot\dfrac{1}{x}\,dx}}{partes: $u = \ln x$, $v' = 1$ (\VerHerramienta{CAL.INTDEF})}
+\F{\Sig{= e - (e - 1) = 1}}{$\bigl[x\ln x\bigr]_1^e = e\ln e - 1\cdot\ln 1 = e$}
+\F{\M{\int_1^e 2\ln x\,dx = 2 \cdot 1 = 2}}{factor constante}
+\F{Triángulo de vértices $(e, 0)$, $\bigl(e + \dfrac{4}{e}, 0\bigr)$ y $\mathrm{P}(e, 2)$: ángulo recto en $(e, 0)$, base $\dfrac{4}{e}$ y altura $2$}{$\mathrm{P}$ está sobre $(e, 0)$}
+\F{\M{\dfrac{1}{2}\cdot\dfrac{4}{e}\cdot 2 = \dfrac{4}{e}}}{$\frac{1}{2}\,\text{base} \times \text{altura}$}
+\F{\M{S = 2 + \dfrac{4}{e}}}{suma de los dos trozos (casillas \cnum{F} $= 2$, \cnum{G} $= 4$)}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{A}{1}\Valor{B}{2}\Valor{C}{2}\Valor{D}{2}\Valor{E}{2}\Valor{F}{2}\Valor{G}{4}}
+
+\begin{Discusion}
+\Apartado{Generalización: la curva $y = k\ln x$ y la condición de tangencia desde el origen}Para $k > 0$, el punto de contacto no depende de $k$ y el área sale en función de $k$:
+% verif: limpiar
+% verif dato: f(x) = k*log(x)
+\begin{Cuenta}
+\F{Tangente en $t$ por el origen: $0 = \dfrac{k}{t}\cdot 0 - k + k\ln t = k(\ln t - 1)$}{$f'(t) = \frac{k}{t}$; $k \neq 0$}
+\F{$\ln t = 1$, luego $t = e$ cualquiera que sea $k$}{$\mathrm{P}(e, k)$}
+\F{\M{\ell\colon\ y = \dfrac{k}{e}\,x,\qquad m\colon\ y = -\dfrac{e}{k}(x - e) + k}}{pendiente de $m$: $-\frac{e}{k}$}
+\F{$m$ corta el eje $x$ en $e + \dfrac{k^2}{e}$}{$-\frac{e}{k}(x - e) + k = 0$}
+\F{\Ini{S}{= \int_1^e k\ln x\,dx + \dfrac{1}{2}\cdot\dfrac{k^2}{e}\cdot k}}{curva de $1$ a $e$ más el triángulo}
+\F{\Sig{= k + \dfrac{k^3}{2e}}}{$\int_1^e \ln x\,dx = 1$}
+\F{Con $k = 2$: \M{S = 2 + \dfrac{8}{2e} = 2 + \dfrac{4}{e}}}{la respuesta del problema}
+\end{Cuenta}
+Para una curva $y = f(x)$ cualquiera, «la tangente en $t$ pasa por el origen» equivale a $f(t) = t\,f'(t)$: la ordenada en el origen de la tangente es $f(t)-t\,f'(t)$. Aquí, $f(x)/x = 2\ln x/x$ tiene derivada $2(1 - \ln x)/x^2$, que solo se anula en $x = e$: el contacto en $e$ es el único posible.
+
+\Apartado{La matemática detrás: la tangente queda por encima de una curva cóncava}En el dibujo, $\ell$ queda por encima de la curva y la toca solo en $\mathrm{P}$. La región de área $S$ está limitada por la curva, $m$ y el eje $x$. La posición de la tangente respecto de la curva se comprueba con el signo de la diferencia $g(x) = (2/e)\,x - 2\ln x$, paso a paso:
+% verif: limpiar
+% verif dato: f(x) = 2*log(x)
+\begin{Cuenta}
+\F{$g(e) = \dfrac{2}{e}\cdot e - 2\ln e = 0$}{$\ell$ y la curva coinciden en $\mathrm{P}$}
+\F{$g'(x) = \dfrac{2}{e} - \dfrac{2}{x} = \dfrac{2(x - e)}{e\,x}$}{para $x > 0$}
+\F{$g'(x) < 0$ si $0 < x < e$ y $g'(x) > 0$ si $x > e$}{el signo de $g'$ es el de $x - e$, pues $e\,x > 0$}
+\F{$g$ decrece hasta $x = e$ y crece después: su mínimo global es $g(e) = 0$}{único crítico con cambio de $-$ a $+$ (\VerHerramienta{CAL.EXTR})}
+\F{$g(x) > 0$ para todo $x \neq e$, es decir, $\ln x < \dfrac{x}{e}$}{$\ell$ queda sobre la curva y la toca solo en $\mathrm{P}$}
+\end{Cuenta}
+Es la manifestación de que $f''(x) = -2/x^2 < 0$: la curva es cóncava y cada tangente queda por encima de ella. Al dividir $\ln x < x/e$ por $x>0$, se obtiene $2\ln x/x < 2/e$ para $x\neq e$. Así, $2/e$ es la mayor pendiente de una recta por el origen que alcanza la curva. Las mismas ideas aparecen en otros oficiales: la perpendicularidad a la tangente en \VerProblema{B2017-2}, entre la tangente y una cuerda; la tangente en un punto de abscisa variable y la región que forma con los ejes, en \VerProblema{B2012-2}; la tangente que pasa por otro punto de la curva en \VerProblema{B2006-3}; y el área entre una parábola y la tangente a una curva logarítmica en \VerProblema{B2025-2}.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif dato: f(x) = 2*log(x)
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · franjas horizontales, si se puede despejar $x$ en las dos fronteras}
+\begin{Cuenta}
+\F{Curva: $y = 2\ln x \iff x = e^{y/2}$; recta $m\colon\ x = e + \dfrac{4}{e} - \dfrac{2}{e}\,y$}{$x$ en función de $y$, con $0 \le y \le 2$}
+\F{Para $0 \le y < 2$, la curva queda a la izquierda de $m$: $e^{y/2} < e + \dfrac{4}{e} - \dfrac{2}{e}\,y$}{el lado izquierdo crece y el derecho decrece; en $y = 2$ ambos valen $e$}
+\F{\Ini{S}{= \int_0^2 \left(e + \dfrac{4}{e} - \dfrac{2}{e}\,y - e^{y/2}\right)dy}}{derecha menos izquierda}
+\F{\Sig{= \left[\left(e + \dfrac{4}{e}\right)y - \dfrac{y^2}{e} - 2e^{y/2}\right]_0^2}}{primitiva de cada término}
+\F{\Sig{= \left(2e + \dfrac{8}{e} - \dfrac{4}{e} - 2e\right) - (0 - 0 - 2) = 2 + \dfrac{4}{e}}}{evaluar en $y = 2$ y $y = 0$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · franjas verticales con la integral partida en $x = e$}
+Las franjas verticales de la Solución evitan despejar $x$ cuando las fronteras ya están dadas como funciones de $x$. Aquí hay que partir en $x=e$, integrar por partes y reconocer el triángulo. Las franjas horizontales evitan la partición y las partes, a cambio de que las dos fronteras se despejen en $x$: aquí se puede, porque $2\ln x$ es estrictamente creciente y $m$ no es horizontal. Con $y = x + \ln x$, la inversa existe pero no es elemental. En ese caso las franjas verticales evitan despejar $x$. Conviene resolver por una vía y comprobar con la otra: ambas dan $2 + 4/e \approx 3.47$.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $m$ y $\ell$ son perpendiculares, sus pendientes son opuestas: la de $m$ es $-2/e$ y $m\colon\ y = -\frac{2}{e}(x - e) + 2 = -\frac{2}{e}\,x + 4$. Corta el eje $x$ en $x = 2e$, el triángulo mide $\frac{1}{2}\cdot e\cdot 2 = e$ y $S = 2 + e$.}
+\DondeError{Dos pendientes opuestas, $\mu$ y $-\mu$, son las de rectas simétricas respecto de una horizontal. Solo son perpendiculares cuando su producto es $-1$. La perpendicularidad pide $\mu_1 \mu_2 = -1$: la pendiente de $m$ es el recíproco de la de $\ell$ cambiado de signo, $-e/2$, y no $-2/e$.}
+\Comprobacion{El producto de las pendientes debe ser $-1$: con $-2/e$ resulta $-4/e^2 \approx -0.54$, y con $-e/2$ resulta exactamente $-1$. También se ve a ojo: $\ell$ tiene pendiente $2/e \approx 0.74 < 1$, forma menos de $45^\circ$ con el eje $x$, y su perpendicular debe ser más empinada, con pendiente de valor absoluto mayor que $1$. El molde del examen da otra comprobación. Para escribir $-2/e$ como $-e/\cnum{C}$, la casilla tendría que valer $e^2/2$, que está estrictamente entre $3$ y $4$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para la tangente a $y = f(x)$, con $f$ derivable, que pasa por un punto dado $(x_1, y_1)$, se toma un punto de contacto de abscisa $t$ desconocida, $y = f'(t)(x - t) + f(t)$, y se impone $y_1 = f'(t)(x_1 - t) + f(t)$: la incógnita es $t$, y la ecuación puede tener varias soluciones o ninguna. Si el punto es el origen, la condición es $f(t) = t\,f'(t)$.
+\Regla Dos rectas no verticales de pendientes $\mu_1$ y $\mu_2$ son perpendiculares si y solo si $\mu_1 \mu_2 = -1$; si una es horizontal, la otra es vertical y no tiene pendiente.
+\Regla Si la frontera de una región cambia de curva en un punto, se parte la integral en él; una recta oblicua, el eje $x$ y una vertical que no pase por el corte de las dos primeras cierran un triángulo. Para $x > 0$, $\int \ln x\,dx = x\ln x - x + C$ (partes con $u = \ln x$, $v' = 1$).
+\end{LoQueTeLlevas}

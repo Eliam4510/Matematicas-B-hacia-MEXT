@@ -1,0 +1,73 @@
+% =====================================================================
+%  Cara B · MEXT 2012 · Sección 2 (B2012-2)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+% verif dato: f(x) = exp(-x)
+\FiguraLateral[Caso óptimo ($a = 1$): la tangente a $y = e^{-x}$ en $\mathrm{P}(1, e^{-1})$ corta los ejes en $(2, 0)$ y $(0, 2/e)$ y encierra el triángulo sombreado.]{solucion}
+\begin{Estrategia}
+El problema pide, primero, expresar el área $S(a)$ del triángulo formado por los ejes coordenados y la tangente a $C\colon y = e^{-x}$ en $\mathrm{P}(a, e^{-a})$, y después hallar su valor máximo para $a > -1$. MEXT evalúa escribir la recta tangente a una exponencial en un punto paramétrico, usar la condición $a > -1$ para justificar que ambos cortes con los ejes son positivos (evitando valores absolutos) y demostrar mediante el signo de $S'(a)$ en todo $(-1, \infty)$ que el extremo hallado es un \idea{máximo global}. Como la curva no es una parábola (\VerHerramienta{CAL.TANGEN}), hallamos la tangente con la derivada, leemos los cortes con los ejes, comprobamos su signo y estudiamos la variación completa de $S(a)$.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{La función $S(a)$}
+% verif dato: f(x) = exp(-x)
+% verif: y = exp(-a)*(a + 1 - x); x_0 = a + 1; y_0 = (a + 1)*exp(-a); S(a) = (a + 1)**2*exp(-a)/2
+\begin{Cuenta}
+\F{$f(x) = e^{-x}$, de donde $f'(x) = -e^{-x}$ y $f'(a) = -e^{-a}$}{pendiente de la tangente en $x = a$}
+\F{\Ini[Tangente en $\mathrm{P}$:]{y}{= -e^{-a}(x - a) + e^{-a}}}{$y = f'(a)(x - a) + f(a)$}
+\F{\Sig{= e^{-a}(a + 1 - x)}}{factor común $e^{-a}$}
+\F{Corte con el eje $x$ ($y = 0$): $a + 1 - x = 0$, luego $x_0 = a + 1$}{como $e^{-a} > 0$, se cancela $e^{-a}$}
+\F{Corte con el eje $y$ ($x = 0$): $y_0 = (a + 1)e^{-a}$}{}
+\F{Como $a > -1$ y $e^{-a} > 0$, se tiene $a + 1 > 0$ y $(a + 1)e^{-a} > 0$}{ambos cortes son positivos: primer cuadrante}
+\F{\Ini[Área del triángulo:]{S(a)}{= \dfrac{1}{2}\,x_0\,y_0 = \dfrac{1}{2}(a + 1)\cdot(a + 1)e^{-a}}}{catetos $x_0 > 0$ e $y_0 > 0$, sin valor absoluto}
+\F{\Sig{= \dfrac{1}{2}(a + 1)^2 e^{-a}}}{}
+\end{Cuenta}
+
+\Parte{(2)}{Máximo de $S(a)$}
+\begin{Cuenta}
+\F{\Ini{S'(a)}{= \dfrac{1}{2}\Bigl[2(a + 1)e^{-a} + (a + 1)^2(-e^{-a})\Bigr]}}{regla del producto y $(e^{-a})' = -e^{-a}$}
+\F{\Sig{= \dfrac{1}{2}(a + 1)\bigl[2 - (a + 1)\bigr]e^{-a}}}{factor común $\frac{1}{2}(a + 1)e^{-a}$}
+\F{\Sig{= \dfrac{1}{2}(a + 1)(1 - a)e^{-a}}}{$2 - (a + 1) = 1 - a$}
+\F{En $(-1, \infty)$ se cumple $\dfrac{1}{2}(a + 1)e^{-a} > 0$, luego $S'(a)$ tiene el signo de $1 - a$}{$a + 1 > 0$ y $e^{-a} > 0$}
+\F{Si $-1 < a < 1$: $S'(a) > 0$; si $a = 1$: $S'(1) = 0$; si $a > 1$: $S'(a) < 0$}{crece en $(-1, 1]$ y decrece en $[1, \infty)$}
+\F{Por tanto, $S(a)$ alcanza su único máximo global en $(-1, \infty)$ en $a = 1$}{cambio de signo único de~$+$~a~$-$}
+\F{\M{S(1) = \dfrac{1}{2}(1 + 1)^2 e^{-1} = \dfrac{2}{e}}}{valor máximo pedido}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{1}{2}(a+1)^2 e^{-a}$}\Valor{2}{$\dfrac{2}{e}$}}
+
+\begin{Discusion}
+\Apartado{Por qué es indispensable la hipótesis $a > -1$}Si no se restringiera $a > -1$, en $a = -1$ la tangente pasaría por el origen y el triángulo degeneraría con $S(-1) = 0$. Para $a < -1$, tanto $x_0 = a + 1$ como $y_0 = (a + 1)e^{-a}$ son negativos: el triángulo pasa al tercer cuadrante y su área geométrica es $\frac{1}{2}\lvert x_0 y_0 \rvert = \frac{1}{2}(a + 1)^2 e^{-a}$. Como $S'(a) < 0$ en $(-\infty, -1)$ y $\lim_{a \to -\infty} \frac{1}{2}(a + 1)^2 e^{-a} = +\infty$, el área crecería sin cota y no existiría máximo global en todo $\mathbb{R}$. La condición $a > -1$ aísla la rama del primer cuadrante donde $a = 1$ es máximo global.
+
+\Apartado{Método directo y método general}
+% verif dato: S(a) = (a + 1)**2*exp(-a)/2
+\begin{MetodoDirecto}{Método directo en (2) (derivada logarítmica)}{≈ 1 min · producto de potencias y exponenciales}
+\begin{Cuenta}
+\F{Como $S > 0$ en $(-1, \infty)$: $\ln S = 2\ln(a + 1) - a - \ln 2$}{logaritmo del producto}
+\F{$\dfrac{S'}{S} = \dfrac{2}{a + 1} - 1 = \dfrac{1 - a}{a + 1}$}{derivada de $\ln S$}
+\F{$S'$ tiene el signo de $1 - a$: máximo global en $a = 1$, $S(1) = 2/e$}{$S > 0$, $a + 1 > 0$; único cambio de signo}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general en (2)}{≈ 2 min · regla del producto y factor común}
+Es el seguido en la Solución: derivar $S(a)$, factorizar $\frac{1}{2}(a + 1)e^{-a}$ y estudiar el signo del otro factor en todo $(-1, \infty)$. Sirve para cualquier función; la derivada logarítmica ahorra el producto, pero exige $S > 0$ en todo el intervalo.
+
+\Apartado{Propiedad geométrica del óptimo}En el óptimo $a = 1$ la tangente corta los ejes en $\mathrm{A}(2, 0)$ y $\mathrm{B}(0, 2/e)$, y su punto medio, $(1, 1/e)$, es el propio $\mathrm{P}$. No es casual: para $y = f(x)$ con $f'(a) < 0$, $x_0 = a - f(a)/f'(a)$, $y_0 = f(a) - a f'(a)$ y $S = \frac{1}{2}x_0 y_0 = -y_0^2/\bigl(2f'(a)\bigr)$; como $y_0' = -a f''(a)$,
+\[ S'(a) = \frac{y_0\,f''(a)\,\bigl[f(a) + a f'(a)\bigr]}{2f'(a)^2}. \]
+Si $f''(a) \neq 0$ y $y_0 \neq 0$ (la tangente no pasa por el origen), $S'$ se anula si y solo si $f(a) + a f'(a) = 0$, es decir, si y solo si $x_0 = 2a$: P es el punto medio entre los cortes. Eso localiza el candidato, no su carácter, que exige el signo de $S'$. En el examen, $x_0 = 2a$ (aquí $a + 1 = 2a \implies a = 1$) lo confirma al instante. La misma configuración (la tangente en un punto paramétrico y el extremo de una magnitud geométrica) reaparece en \VerProblema{B2006-3} (máximo de $\tan\theta$) y en \VerProblema{B2017-2} (área en función de un parámetro y su mínimo); la tangente a una curva logarítmica con un área asociada, en \VerProblema{B2010-7} y \VerProblema{B2025-2}.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Al derivar $S(a) = \frac{1}{2}(a + 1)^2 e^{-a}$ se omite el signo menos de la regla de la cadena en $e^{-a}$: $S'(a) = \frac{1}{2}\cdot 2(a + 1)e^{-a} + \frac{1}{2}(a + 1)^2 e^{-a} = \frac{1}{2}(a + 1)(a + 3)e^{-a}$, que es siempre positiva para $a > -1$ y no produce ningún máximo.}
+\DondeError{La derivada de $e^{-a}$ respecto de $a$ es $-e^{-a}$, con signo negativo. Otros descuidos frecuentes: dar $a = 1$ como máximo global sin estudiar el signo de $S'$ en $(-1, 1)$ y en $(1, \infty)$; omitir el factor $\frac{1}{2}$ del triángulo, que da $4/e$ en lugar de $2/e$; responder $a = 1$ en vez del valor máximo $2/e$.}
+\Comprobacion{Una $S'$ positiva en todo $(-1, \infty)$ haría crecer a $S$, pero $S(a) \to 0$ cuando $a \to \infty$ porque domina la exponencial: el error está en el signo de $(e^{-a})'$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para el área encerrada por una tangente y los ejes, escribir la tangente factorizada, leer ambos cortes y comprobar con el dominio que ambos son positivos antes de prescindir del valor absoluto.
+\Regla Al derivar $P(a)\,e^{-a}$, extraer el factor positivo $e^{-a}$ desde el primer renglón: el signo de la derivada queda determinado por $P'(a) - P(a)$.
+\Regla Anular la derivada solo entrega un candidato: para probar un máximo global en un intervalo abierto hay que verificar el cambio de signo de $+$ a $-$ en todo el intervalo.
+\end{LoQueTeLlevas}

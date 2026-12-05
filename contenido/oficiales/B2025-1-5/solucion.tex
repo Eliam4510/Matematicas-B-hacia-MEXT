@@ -1,0 +1,46 @@
+\begin{Estrategia}
+El denominador $2^{n+1}$ ya aparece impreso en la segunda casilla. Sugiere estudiar el numerador $2^{n+1}a_n$. MEXT evalúa si se reconoce que, con esa escala, el término anterior y el actual presentan una diferencia constante, como en la \VerHerramienta{SUC.REC1}. Como $a_k=\frac12a_{k-1}+\frac1{2^{k+1}}$, la herramienta toma $r=\frac12$ y su escala es $2^{k-1}a_k$, cuyo incremento constante es $\frac14$. Aquí se multiplica por $4$ para que el incremento sea $1$ y aparezca el denominador $2^{n+1}$ de la casilla. De una sola progresión aritmética salen ambas casillas.
+\end{Estrategia}
+\begin{Solucion}
+\begin{Cuenta}
+\F{\M{2^{k+1}a_k-2^ka_{k-1}=1}}{multiplicar por $2^k$}
+\F{Definimos $b_k=2^{k+1}a_k$. Entonces $b_k-b_{k-1}=1$ para $k\ge2$.}{la potencia de $b_{k-1}$ es $2^k$}
+\F{\M{b_1=2^{1+1}\cdot 2=8}}{dato inicial, en la nueva escala}
+\F{\M{b_n=8+(n-1)=n+7}}{hay $n-1$ incrementos desde $b_1$}
+\F{\M{a_n=\dfrac{n+7}{2^{n+1}},\qquad a_3=\dfrac{10}{16}=\dfrac58}}{recuperar $a_n$ y sustituir $n=3$}
+\end{Cuenta}
+\end{Solucion}
+\Respuesta{\Valor{1}{$\frac58$}\Valor{2}{$n+7$}}
+\begin{Discusion}
+\Apartado{Qué cambia si cambia el término añadido}
+Si en este mismo ejercicio el lado derecho fuera $c/2^k$ y el valor inicial fuera $A$, la diferencia en la escala de $b_k$ sería $c$. La coincidencia entre las potencias del lado derecho y las del cambio de escala explica por qué aparece un numerador lineal.
+\begin{Cuenta}
+\F{\M{b_1=4A,\qquad b_k-b_{k-1}=c}}{misma escala y nuevo dato inicial}
+\F{\M{a_n=\dfrac{4A+(n-1)c}{2^{n+1}}}}{progresión aritmética en la escala intermedia}
+\end{Cuenta}
+\Apartado{Elección bajo reloj}La forma de la casilla permite fijar la escala desde el principio. El término general ofrece otra forma de comprobarla.
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · normalización indicada}
+Usar el denominador de la casilla para elegir la escala. Dos sustituciones directas comprueban la primera respuesta con independencia del término general:
+\begin{Cuenta}
+\F{\M{a_2=\dfrac{2+1/4}{2}=\dfrac98}}{sustituir $a_1=2$}
+\F{\M{a_3=\dfrac{9/8+1/8}{2}=\dfrac{10}{16}}}{sustituir $a_2$}
+\end{Cuenta}
+En la escala de la segunda casilla, $a_1=8/4$, $a_2=9/8$ y $a_3=10/16$ dan los numeradores $8$, $9$ y $10$, que coinciden con $n+7$.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · sustitución repetida}
+Despejar $a_k$ y sustituir sucesivamente el término anterior. Cada aportación del paso $k$ recibe $n-k$ factores adicionales de $\frac12$ antes de llegar a $a_n$. Esta vía sigue funcionando aunque las aportaciones no se vuelvan constantes.
+\begin{Cuenta}
+\F{\Ini{a_n}{=\dfrac{2}{2^{n-1}}+\sum_{k=2}^n\dfrac{1}{2^{k+1}}\dfrac{1}{2^{n-k}}}}{aporte inicial y aportes nuevos}
+\F{\Sig{=\dfrac{8}{2^{n+1}}+\dfrac{n-1}{2^{n+1}}=\dfrac{n+7}{2^{n+1}}}}{todos los aportes nuevos tienen el mismo denominador}
+\end{Cuenta}
+\end{Discusion}
+% verif: limpiar
+\begin{Trampa}
+\Error{Hay $n$ incrementos desde el primer término, de modo que $b_n=8+n$.}
+\DondeError{El primer incremento ocurre al pasar de $b_1$ a $b_2$. La recurrencia empieza en $k=2$. Se cuenta el número de saltos desde el término inicial como en \VerProblema{B2010-4}.}
+\Comprobacion{Sustituir $n=1$ en el numerador propuesto: $8+1=9$, pero el dato inicial exige $8$.}
+\end{Trampa}
+\begin{LoQueTeLlevas}
+\Regla Si el multiplicador del término anterior es constante y no nulo, quitar su potencia acumulada para convertir la recurrencia en una diferencia.
+\Regla Entre el índice inicial $1$ y el índice $n$ hay $n-1$ incrementos.
+\end{LoQueTeLlevas}

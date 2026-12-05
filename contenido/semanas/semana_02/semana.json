@@ -1,0 +1,15 @@
+{
+  "semana": 2,
+  "titulo": "Polinomios, enteros, exponentes y logaritmos",
+  "lema": "Reducir el grado, factorizar y unificar la base desarma potencias altas y ecuaciones enteras.",
+  "presentacion": "La semana cubre los polinomios de grado superior, la aritmética en enteros y la transición a exponentes y logaritmos: teorema del resto y raíces dobles, polinomio mínimo, intersección cúbica–recta, sistemas homogéneos, binomio de Newton, divisores y primos, ecuaciones en enteros, ecuaciones exponenciales y propiedades de los logaritmos. Salvo un problema largo en el día 2, la semana reúne ejercicios cortos de la Sección 1, y no todos los días abren con herramienta: los días 2 y 5 comienzan directamente aplicando la del día anterior. En cada pieza se evalúa si se reconoce la estructura —un resto, un factor común, una potencia reducida o una base única— antes de desarrollar. El día 7 mezcla las nueve herramientas para entrenar esa elección bajo reloj.",
+  "dias": {
+    "1": "Teorema del resto y raíces dobles",
+    "2": "Raíz múltiple y polinomio mínimo",
+    "3": "Cúbicas, sistemas homogéneos y binomio",
+    "4": "Divisores, primos y ecuaciones enteras",
+    "5": "Ecuaciones enteras y exponenciales",
+    "6": "Propiedades de los logaritmos"
+  },
+  "estado": "terminado"
+}

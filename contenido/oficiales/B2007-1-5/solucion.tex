@@ -1,0 +1,81 @@
+% =====================================================================
+%  Solución · MEXT 2007 · Sección 1 · Pregunta 5 (B2007-1-5)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: problema algebraico.
+% =====================================================================
+\begin{Estrategia}
+El problema pide el valor de una expresión de las dos soluciones de $3x^2 + 6x + 7 = 0$, complejas porque el discriminante es negativo; no conviene calcularlas. MEXT evalúa si se reconoce que el producto, aunque ningún factor sea simétrico, \idea{no cambia al intercambiar $\alpha$ y $\beta$}: los factores se permutan. Todo se reduce entonces a $\alpha + \beta$ y $\alpha\beta$, que dan los coeficientes (\VerHerramienta{CUA.VIETA}): se desarrolla el producto, se escribe $\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta$ y se sustituye.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif dato: a = 3; b = 6; c = 7
+% verif: alpha = -1 + 2*sqrt(3)/3*I; beta = -1 - 2*sqrt(3)/3*I
+\begin{Cuenta}
+\F{Con $a = 3$, $b = 6$, $c = 7$:\newline
+   \M{\alpha + \beta = -\dfrac{6}{3} = -2, \qquad \alpha\beta = \dfrac{7}{3}}}{Vieta: $\alpha + \beta = -\dfrac{b}{a}$ y $\alpha\beta = \dfrac{c}{a}$}
+\F{Discriminante: $6^2 - 4 \cdot 3 \cdot 7 = 36 - 84 = -48 < 0$}{raíces complejas; Vieta vale igual}
+\F{\Ini{(2\alpha - \beta)(2\beta - \alpha)}{= 4\alpha\beta - 2\alpha^2 - 2\beta^2 + \alpha\beta}}{desarrollo}
+\F{\Sig{= 5\alpha\beta - 2(\alpha^2 + \beta^2)}}{agrupar $\alpha\beta$ y sacar $-2$}
+\F{\M{\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta = (-2)^2 - 2 \cdot \dfrac{7}{3} = -\dfrac{2}{3}}}{$(\alpha + \beta)^2 = \alpha^2 + 2\alpha\beta + \beta^2$}
+\F{\Ini{5\alpha\beta - 2(\alpha^2 + \beta^2)}{= 5 \cdot \dfrac{7}{3} - 2\left(-\dfrac{2}{3}\right)}}{sustituir}
+\F{\Sig{= \dfrac{35}{3} + \dfrac{4}{3} = \dfrac{39}{3} = 13}}{}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{13}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para cualquier ecuación $ax^2 + bx + c = 0$ con raíces $\alpha$ y $\beta$, el mismo desarrollo da una fórmula en los coeficientes:
+% verif: limpiar
+\begin{Cuenta}
+\F{\Ini{(2\alpha - \beta)(2\beta - \alpha)}{= 5\alpha\beta - 2\{(\alpha + \beta)^2 - 2\alpha\beta\}}}{$\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta$}
+\F{\Sig{= 9\alpha\beta - 2(\alpha + \beta)^2}}{}
+% verif dato: a = 3; b = 6; c = 7
+\F{\M{9\alpha\beta - 2(\alpha + \beta)^2 = 9 \cdot \dfrac{c}{a} - 2\left(-\dfrac{b}{a}\right)^2 = \dfrac{9ac - 2b^2}{a^2}}}{Vieta}
+\F{Con $a = 3$, $b = 6$, $c = 7$:\newline
+   \M{\dfrac{9ac - 2b^2}{a^2} = \dfrac{189 - 72}{9} = \dfrac{117}{9} = 13}}{mismo valor que en la solución}
+\end{Cuenta}
+
+\Apartado{La matemática detrás}Aquí la parábola $y = 3x^2 + 6x + 7$ no corta el eje $x$: su eje de simetría, $x = -\frac{b}{2a} = -1$, es la parte real común de las raíces conjugadas, y por eso $\alpha + \beta = -2$ es real. El método se apoya en el teorema de los polinomios simétricos: todo polinomio en $\alpha$ y $\beta$ que no cambia al intercambiarlas es un polinomio en $\alpha + \beta$ y $\alpha\beta$.
+% verif: limpiar
+% verif: t = 2*sqrt(3)/3; alpha = -1 + t*I; beta = -1 - t*I
+\begin{Cuenta}
+\F{Raíces: $\alpha = -1 + t\,i$ y $\beta = -1 - t\,i$, con $t^2 = \dfrac{4}{3}$}{fórmula general; $t = \dfrac{2\sqrt{3}}{3}$, pues $\sqrt{-48} = 4\sqrt{3}\,i$}
+\F{$\alpha + \beta = -2$ y $\alpha\beta = (-1)^2 + t^2 = 1 + \dfrac{4}{3} = \dfrac{7}{3}$}{suma real; producto de conjugados}
+\F{Al intercambiar $\alpha$ y $\beta$, el producto pasa a $(2\beta - \alpha)(2\alpha - \beta)$, el mismo}{los factores se permutan: simétrico}
+\end{Cuenta}
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1.5 min · expresión simétrica en las raíces}
+\begin{Cuenta}
+\F{\Ini{(2\alpha - \beta)(2\beta - \alpha)}{= 9\alpha\beta - 2(\alpha + \beta)^2}}{}
+\F{\Sig{= 9 \cdot \dfrac{7}{3} - 2 \cdot 4 = 21 - 8 = 13}}{Vieta}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · calcular las raíces y sustituir}
+\begin{Cuenta}
+\F{\M{2\alpha - \beta = -1 + 3t\,i, \qquad 2\beta - \alpha = -1 - 3t\,i}}{con las raíces de arriba}
+\F{\M{(-1 + 3t\,i)(-1 - 3t\,i) = 1 + 9t^2 = 1 + 9 \cdot \dfrac{4}{3} = 13}}{producto de un complejo por su conjugado}
+\end{Cuenta}
+\TituloMetodo{Vía intermedia}{≈ 2 min · cada factor en una sola raíz}
+\begin{Cuenta}
+\F{\M{2\alpha - \beta = 3\alpha + 2, \qquad 2\beta - \alpha = 3\beta + 2}}{pues $\alpha + \beta = -2$}
+\F{\Ini{(3\alpha + 2)(3\beta + 2)}{= 9\alpha\beta + 6(\alpha + \beta) + 4}}{desarrollo}
+\F{\Sig{= 21 - 12 + 4 = 13}}{Vieta}
+\end{Cuenta}
+El general sirve también si la expresión no es simétrica (su valor depende entonces de cuál raíz se llame $\alpha$); en el examen conviene el directo.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Usar Vieta sin dividir por $a = 3$: $\alpha + \beta = -6$ y $\alpha\beta = 7$, de donde $\alpha^2 + \beta^2 = (-6)^2 - 2 \cdot 7 = 22$ y $5\alpha\beta - 2(\alpha^2 + \beta^2) = 35 - 44 = -9$.}
+\DondeError{Vieta da $-\frac{b}{a}$ y $\frac{c}{a}$, con $a = 3$: $x^2 + 2x + \frac{7}{3} = 0$ da $\alpha + \beta = -2$, $\alpha\beta = \frac{7}{3}$ y $\alpha^2 + \beta^2 = -\frac{2}{3}$ (con $D < 0$, las raíces son complejas conjugadas y la suma de sus cuadrados puede ser negativa).}
+\Comprobacion{Comprobar el denominador $a = 3$ en la suma y el producto (o normalizar antes); los factores son conjugados, luego su producto es positivo y descarta $-9$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla $\alpha + \beta = -\frac{b}{a}$ y $\alpha\beta = \frac{c}{a}$ en $ax^2 + bx + c = 0$ con $a \ne 0$, aunque las raíces sean complejas.
+\Regla Toda expresión polinómica simétrica de las raíces se reduce a $\alpha + \beta$ y $\alpha\beta$; por ejemplo, $\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta$.
+\Regla Un producto cuyos factores se intercambian al permutar $\alpha$ y $\beta$ es simétrico aunque ningún factor lo sea: se desarrolla y se reduce a $\alpha + \beta$ y $\alpha\beta$ antes de sustituir números.
+\end{LoQueTeLlevas}

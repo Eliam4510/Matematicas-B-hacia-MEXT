@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "16",
+  "80"
+ ],
+ "notas": "x=16a,y=16b, a+b=6, mcd(a,b)=1, a<b -> (1,5)."
+}

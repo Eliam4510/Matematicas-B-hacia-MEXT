@@ -1,0 +1,63 @@
+% =====================================================================
+%  Solución · MEXT 2008 · Sección 1 · Pregunta 1 (B2008-1-1)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+Dos radicales conjugados, $\sqrt{6 + \sqrt{a}}$ y $\sqrt{6 - \sqrt{a}}$: al elevar al cuadrado su suma, el doble producto es $2\sqrt{(6 + \sqrt{a})(6 - \sqrt{a})} = 2\sqrt{36 - a}$ y \idea{el radical interior desaparece} (\VerHerramienta{ALG.RAD}). MEXT evalúa ese reconocimiento: sin él hay que aislar un radical y elevar al cuadrado dos veces. Dentro del dominio, los dos lados son positivos, así que elevar al cuadrado es reversible en él y no aparecen raíces extrañas; basta comprobar que el valor obtenido deja no negativos todos los radicandos.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: a = 35
+\begin{Cuenta}
+\F{Dominio: $a \ge 0$ y $6 - \sqrt{a} \ge 0$, es decir, $0 \le a \le 36$}{radicandos no negativos}
+\F{\M{\left(\sqrt{6 + \sqrt{a}} + \sqrt{6 - \sqrt{a}}\right)^2}}{cuadrado del lado izquierdo}
+\F{\SigA{= 12 + 2\sqrt{(6 + \sqrt{a})(6 - \sqrt{a})}}}{doble producto $2\sqrt{AB}$}
+\F{\SigA{= 12 + 2\sqrt{36 - a}}}{$(6 + \sqrt{a})(6 - \sqrt{a}) = 36 - a$}
+\F{\M{12 + 2\sqrt{36 - a} = 14}}{$\bigl(\sqrt{14}\bigr)^2 = 14$; lados positivos}
+\F{\M{\sqrt{36 - a} = 1}}{restar 12 y dividir entre 2}
+\F{\M{36 - a = 1}, de donde $a = 35$}{$1 > 0$: paso reversible}
+\F{\M{0 \le 35 \le 36}: dentro del dominio}{}
+\F{Comprobación: $12 + 2\sqrt{36 - 35} = 14$ y la suma es positiva}{cuadrado de la suma con $a = 35$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{35}}
+
+\begin{Discusion}
+\Apartado{Generalización: cuándo hay solución}Para $\sqrt{m + \sqrt{a}} + \sqrt{m - \sqrt{a}} = \sqrt{k}$, con $m, k > 0$, la misma cuenta da la solución y dice cuándo existe:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{2m + 2\sqrt{m^2 - a} = k}}{la Solución con $m$ y $k$}
+\F{\M{\sqrt{m^2 - a} = \dfrac{k - 2m}{2}}, que exige $k \ge 2m$}{el lado izquierdo es $\ge 0$}
+\F{\M{a = m^2 - \dfrac{(k - 2m)^2}{4}}}{reversible si $k \ge 2m$}
+\F{$a \ge 0 \iff (k - 2m)^2 \le 4m^2 \iff k \le 4m$}{con $k \ge 2m > 0$}
+\F{Con $m = 6$ y $k = 14$: $a = 36 - \dfrac{(14 - 12)^2}{4} = 36 - 1 = 35$}{la respuesta del problema}
+\end{Cuenta}
+Hay solución si y solo si $2m \le k \le 4m$, y entonces es única: el lado izquierdo decrece de $\sqrt{4m}$ ($a = 0$) a $\sqrt{2m}$ ($a = m^2$). Con $m = 6$, $\sqrt{12} < \sqrt{14} < \sqrt{24}$.
+
+\Apartado{Radicales dobles: otra vía y comprobación}Si $p \ge q \ge 0$, $p + q = s$ y $pq = t$, entonces $s \pm 2\sqrt{t} = \bigl(\sqrt{p} \pm \sqrt{q}\bigr)^2$ y el radical doble $\sqrt{s \pm 2\sqrt{t}}$ vale $\sqrt{p} \pm \sqrt{q}$. Los números $p$ y $q$ son las raíces de $X^2 - sX + t = 0$. Con $a = 35$, $6 + \sqrt{35} = \frac{12 + 2\sqrt{35}}{2}$:
+% verif: p = 7; q = 5
+\begin{Cuenta}
+\F{\M{p + q = 12,\quad pq = 35}: $p = 7$, $q = 5$}{raíces de $X^2 - 12X + 35$}
+\F{\Ini{\sqrt{6 + \sqrt{35}} + \sqrt{6 - \sqrt{35}}}{= \dfrac{\sqrt{7} + \sqrt{5}}{\sqrt{2}} + \dfrac{\sqrt{7} - \sqrt{5}}{\sqrt{2}}}}{$12 \pm 2\sqrt{35} = \bigl(\sqrt{7} \pm \sqrt{5}\bigr)^2$}
+\F{\Sig{= \dfrac{2\sqrt{7}}{\sqrt{2}} = \sqrt{14}}}{los $\sqrt{5}$ se cancelan}
+\end{Cuenta}
+Esta vía exige conocer $a$: sirve para comprobar. Es también la comprobación de \VerProblema{B2017-1-3}: $4 - 2\sqrt{3} = \bigl(\sqrt{3} - 1\bigr)^2$, con $p = 3$ y $q = 1$.
+
+\Apartado{Método directo y método general}El método directo es la cuenta de la Solución (unos 1.5 min) y exige radicandos conjugados. El método general (unos 3.5 min, radicandos cualesquiera) aísla un radical, eleva al cuadrado, aísla el otro, $7 - \sqrt{a} = \sqrt{14}\,\sqrt{6 - \sqrt{a}}$ con $7 - \sqrt{a} \ge 0$, y eleva otra vez: se cancelan los $14\sqrt{a}$ y queda $a + 49 = 84$: el doble de cuentas y una condición de signo más. Con $u = \sqrt{6 + \sqrt{a}}$ y $v = \sqrt{6 - \sqrt{a}}$, de $u^2 + v^2 = 12$ y $(u + v)^2 = 14$ sale $uv = 1$, la lectura simétrica de \VerProblema{B2014-1-1} ($\sin\theta + \cos\theta$) y, al revés, de \VerProblema{B2007-1-2}; el producto de conjugados elimina radicales también en \VerProblema{B2013-1-4} y \VerProblema{B2015-1-3}.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Elevar al cuadrado término a término: $(6 + \sqrt{a}) + (6 - \sqrt{a}) = 14$, es decir, $12 = 14$, y concluir que la ecuación no tiene solución.}
+\DondeError{El cuadrado de una suma no es la suma de los cuadrados: $(\sqrt{A} + \sqrt{B})^2 = A + B + 2\sqrt{AB}$. Se perdió el doble producto $2\sqrt{36 - a}$, el único término con la incógnita.}
+\Comprobacion{Probar el desarrollo con números sencillos: $\bigl(\sqrt{1} + \sqrt{1}\bigr)^2 = 4$, mientras que $1 + 1 = 2$. Si la incógnita desaparece y queda una igualdad falsa, se perdió un término.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla $(\sqrt{A} + \sqrt{B})^2 = A + B + 2\sqrt{AB}$. Con radicales conjugados, $\sqrt{m + \sqrt{a}}$ y $\sqrt{m - \sqrt{a}}$, el doble producto es $2\sqrt{m^2 - a}$ y el radical interior desaparece.
+\Regla Con los dos lados no negativos en el dominio, elevar al cuadrado es reversible; queda comprobar que el valor deje no negativos los radicandos originales.
+\Regla $\sqrt{s + 2\sqrt{t}} = \sqrt{p} + \sqrt{q}$ si $p + q = s$ y $pq = t$; con signo menos, $\sqrt{p} - \sqrt{q}$, tomando $p \ge q \ge 0$.
+\end{LoQueTeLlevas}

@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "2:3",
+  "\\dfrac{3}{10}\\vec{a}+\\dfrac{1}{2}\\vec{b}+\\dfrac{1}{5}\\vec{c}"
+ ],
+ "notas": "Q en AC con AQ:QC=[PAB]:[PBC]=2:3; P=(3a+5b+2c)/10 (pesos = areas opuestas); comprobado Q=(3a+2c)/5 en la recta BP."
+}

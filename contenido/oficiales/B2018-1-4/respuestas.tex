@@ -1,0 +1,89 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2018 · Sección 1 · Pregunta 4 (B2018-1-4)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Hacer el cambio $u = 2x$ y multiplicar el intervalo por $2$.}
+\Pista{En la circunferencia unitaria, $\cos u$ es la abscisa (coordenada horizontal).}
+\Pista{Comprobar si $u = 0$ y $u = \pi$ pertenecen al arco obtenido.}
+\Respuesta{\Valor{1}{$\dfrac{\sqrt{3}}{2}$}\Valor{2}{$-1$}}
+% verif dato: f(x) = cos(2*x)
+% verif: mx = sqrt(3)/2; mn = -1
+\begin{Cuenta}
+\F{Con $u = 2x$, de $\dfrac{\pi}{12} \le x \le \dfrac{2\pi}{3}$ se obtiene $\dfrac{\pi}{6} \le u \le \dfrac{4\pi}{3}$}{multiplicamos por $2$}
+\F{En $\left[\dfrac{\pi}{6}, \dfrac{4\pi}{3}\right]$, $u = 0$ y $u = 2\pi$ quedan fuera, luego el máximo de $\cos u$ está en un borde: $\cos\dfrac{\pi}{6} = \dfrac{\sqrt{3}}{2} > -\dfrac{1}{2} = \cos\dfrac{4\pi}{3}$}{polos del máximo fuera; se comparan los bordes}
+\F{Como $\dfrac{\pi}{6} < \pi < \dfrac{4\pi}{3}$, $u = \pi$ está en el arco, luego el mínimo es $\cos\pi = -1$}{polo izquierdo dentro del arco}
+\end{Cuenta}
+\SiSeObtuvo{$1$ como máximo}{se supuso $\cos 2x \le 1$ sin advertir que $2x = 0$ ($x = 0$) queda por debajo del dominio $x \ge \frac{\pi}{12}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Trasladar $0 \le x \le \frac{\pi}{2}$ al argumento $u = 2x - \frac{\pi}{3}$.}
+\Pista{Hallar primero el máximo y el mínimo de $\cos u$ en $\left[-\frac{\pi}{3}, \frac{2\pi}{3}\right]$ y luego multiplicar por $2$ y sumar $1$.}
+\Respuesta{Máximo $3$ en $x = \frac{\pi}{6}$; mínimo $0$ en $x = \frac{\pi}{2}$.}
+% verif dato: f(x) = 2*cos(2*x - pi/3) + 1
+% verif: mx = 3; mn = 0
+\begin{Cuenta}
+\F{Sea $u = 2x - \dfrac{\pi}{3}$; de $0 \le x \le \dfrac{\pi}{2}$ resulta $-\dfrac{\pi}{3} \le u \le \dfrac{2\pi}{3}$}{multiplicamos por $2$ y restamos $\frac{\pi}{3}$}
+\F{En $\left[-\dfrac{\pi}{3}, \dfrac{2\pi}{3}\right]$, $\cos u$ alcanza su máximo $1$ en $u = 0$ ($x = \dfrac{\pi}{6}$)}{$u = 0$ dentro del arco}
+\F{Como $\cos\left(-\dfrac{\pi}{3}\right) = \dfrac{1}{2}$ y $\cos\dfrac{2\pi}{3} = -\dfrac{1}{2}$, el mínimo de $\cos u$ es $-\dfrac{1}{2}$ en $u = \dfrac{2\pi}{3}$ ($x = \dfrac{\pi}{2}$)}{extremo derecho}
+\F{Máximo: $2 \cdot 1 + 1 = 3$; mínimo: $2\left(-\dfrac{1}{2}\right) + 1 = 0$}{sustitución en $f$}
+\end{Cuenta}
+\SiSeObtuvo{$-1$ como mínimo}{se tomó $\cos u = -1$ en $u = \pi$, pero el arco termina en $u = \frac{2\pi}{3} < \pi$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Hacer $u = \frac{\pi t}{2}$ y transformar $\frac{4}{3} \le t \le \frac{10}{3}$.}
+\Pista{Como el coeficiente de $\sin u$ es $-4 < 0$, la altura es máxima cuando $\sin u$ es mínimo, y viceversa.}
+\Pista{Inciso (2): la altura mínima es $1$ m cuando $\sin u$ alcanza $1$; localizar el primer polo norte posterior al inicio del arco.}
+\Respuesta{(1) Altura máxima $9\text{ m}$ (en $t = 3\text{ s}$); altura mínima $5 - 2\sqrt{3}\text{ m}$ (en $t = \frac{4}{3}\text{ s}$). (2) $T = 5\text{ s}$.}
+% verif dato: h(t) = 5 - 4*sin(pi*t/2)
+% verif: mx = 9; mn = 5 - 2*sqrt(3); T = 5
+\begin{Cuenta}
+\F{Con $u = \dfrac{\pi t}{2}$, de $\dfrac{4}{3} \le t \le \dfrac{10}{3}$ resulta $\dfrac{2\pi}{3} \le u \le \dfrac{5\pi}{3}$}{multiplicamos por $\frac{\pi}{2}$}
+\F{En $\left[\dfrac{2\pi}{3}, \dfrac{5\pi}{3}\right]$, $u = \dfrac{\pi}{2}$ queda fuera; como $\sin\dfrac{2\pi}{3} = \dfrac{\sqrt{3}}{2} > -\dfrac{\sqrt{3}}{2} = \sin\dfrac{5\pi}{3}$, el máximo de $\sin u$ es $\dfrac{\sqrt{3}}{2}$ en $u = \dfrac{2\pi}{3}$ ($t = \dfrac{4}{3}$)}{extremo izquierdo}
+\F{Como $\dfrac{2\pi}{3} < \dfrac{3\pi}{2} < \dfrac{5\pi}{3}$, el mínimo de $\sin u$ es $-1$ en $u = \dfrac{3\pi}{2}$ ($t = 3$)}{polo sur dentro del arco}
+\F{Altura máxima: $5 - 4(-1) = 9\text{ m}$; altura mínima: $5 - 4\left(\dfrac{\sqrt{3}}{2}\right) = 5 - 2\sqrt{3}\text{ m}$}{el signo menos invierte máximo y mínimo}
+\F{Inciso (2): la altura vale $1$ cuando $\sin u = 1$, es decir, $u = \dfrac{\pi}{2} + 2k\pi$, o sea $t = 1 + 4k$}{$5 - 4\sin u = 1$}
+\F{Con $u \ge \dfrac{2\pi}{3}$, el primer polo norte es $u = \dfrac{5\pi}{2}$ ($k = 1$), pues $\dfrac{\pi}{2} < \dfrac{2\pi}{3}$; luego $T = 5$}{$t = 1$ queda antes de $\frac{4}{3}$}
+\end{Cuenta}
+\SiSeObtuvo{$1\text{ m}$ como altura mínima}{se usó $\sin u = 1$ en $u = \frac{\pi}{2}$, que corresponde a $t = 1 < \frac{4}{3}$, fuera del intervalo.}
+\SiSeObtuvo{$T = 1$}{es el primer instante con $\sin u = 1$ desde $t = 0$, pero queda antes de $t = \frac{4}{3}$; hay que tomar el primero que pertenece al arco, $u = \frac{5\pi}{2}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Primero el seno: con $u = 3x$, hallar el máximo y el mínimo de $\sin u$ en el arco que corresponde al intervalo, leyendo qué polos contiene.}
+\Pista{Escribir el denominador $D = 3 - 2\sin 3x$ y hallar su recorrido. Comprobar que $D$ es positivo en todo el intervalo: $\frac{1}{D}$ decrece al crecer $D$ solo mientras $D$ no cambia de signo (\VerHerramienta{ALG.MONO}).}
+\Pista{El máximo de $f$ corresponde al mínimo de $D$ y el mínimo de $f$, al máximo de $D$. Racionalizar el resultado.}
+\Respuesta{Máximo $1$, en $x = \dfrac{\pi}{6}$; mínimo $\dfrac{3 - \sqrt{3}}{6}$, en $x = \dfrac{4\pi}{9}$.}
+\begin{Cuenta}
+\F{Con $u = 3x$, de $\frac{\pi}{9} \le x \le \frac{4\pi}{9}$ resulta $\frac{\pi}{3} \le u \le \frac{4\pi}{3}$}{multiplicamos por $3$}
+\F{El polo norte $u = \frac{\pi}{2}$ pertenece al arco: el máximo de $\sin u$ es $1$, en $x = \frac{\pi}{6}$}{$\frac{\pi}{3} < \frac{\pi}{2} < \frac{4\pi}{3}$}
+\F{El polo sur $u = \frac{3\pi}{2}$ queda fuera, porque $\frac{4\pi}{3} < \frac{3\pi}{2}$. Se comparan los bordes: $\sin\frac{\pi}{3} = \frac{\sqrt{3}}{2} > -\frac{\sqrt{3}}{2} = \sin\frac{4\pi}{3}$, luego el mínimo de $\sin u$ es $-\frac{\sqrt{3}}{2}$, en $x = \frac{4\pi}{9}$}{ningún polo sur en el arco; borde derecho}
+\F{De $-\frac{\sqrt{3}}{2} \le \sin 3x \le 1$ resulta que $D = 3 - 2\sin 3x$ cumple $1 \le D \le 3 + \sqrt{3}$}{multiplicar por $-2$ invierte el sentido; sumar $3$}
+\F{Como $D \ge 1 > 0$, la función $D \mapsto \frac{1}{D}$ decrece en $[1, 3 + \sqrt{3}]$}{el inverso de números positivos invierte el orden}
+\F{Máximo de $f$: con $D = 1$ vale $\frac{1}{1} = 1$. Mínimo de $f$: con $D = 3 + \sqrt{3}$ vale $\frac{1}{3 + \sqrt{3}}$}{extremos del denominador, intercambiados}
+\F{\M{\dfrac{1}{3 + \sqrt{3}} = \dfrac{3 - \sqrt{3}}{(3 + \sqrt{3})(3 - \sqrt{3})} = \dfrac{3 - \sqrt{3}}{9 - 3} = \dfrac{3 - \sqrt{3}}{6}}}{racionalizar}
+\F{Comprobación: $f\left(\frac{\pi}{6}\right) = \frac{1}{3 - 2 \cdot 1} = 1$ y $f\left(\frac{4\pi}{9}\right) = \frac{1}{3 - 2\sin\frac{4\pi}{3}} = \frac{1}{3 + \sqrt{3}}$}{valores en los dos puntos}
+\end{Cuenta}
+\SiSeObtuvo{mínimo $\frac{1}{5}$}{se tomó $\sin 3x = -1$, que daría $D = 5$. Ese valor exige $x = \frac{\pi}{2}$, fuera del intervalo, porque $\frac{\pi}{2} > \frac{4\pi}{9}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Con $u = 3x$, el arco empieza en $u = \frac{3\pi}{4}$ y termina en $3b$. Hay que decidir hasta dónde puede llegar $3b$ sin cambiar el máximo ni el mínimo.}
+\Pista{Para que el mínimo sea $-1$, el arco debe llegar al primer polo sur posterior a $\frac{3\pi}{4}$. Para que el máximo siga siendo $\frac{\sqrt{2}}{2}$, el seno no puede superar su valor inicial.}
+\Pista{Después del polo sur, el seno crece y vuelve a valer $\frac{\sqrt{2}}{2}$ en un punto concreto; pasado ese punto, el máximo cambia.}
+\Respuesta{$\dfrac{\pi}{2} \le b \le \dfrac{3\pi}{4}$: infinitos valores, todos los del intervalo cerrado.}
+\begin{Cuenta}
+\F{Con $u = 3x$, de $\frac{\pi}{4} \le x \le b$ resulta $\frac{3\pi}{4} \le u \le 3b$, y el valor inicial es $\sin\frac{3\pi}{4} = \frac{\sqrt{2}}{2}$}{multiplicamos por $3$}
+\F{Mínimo $-1$: el arco debe contener un polo sur, y el primero a partir de $\frac{3\pi}{4}$ es $u = \frac{3\pi}{2}$; luego $3b \ge \frac{3\pi}{2}$, es decir, $b \ge \frac{\pi}{2}$}{$\sin u = -1$ solo en $-\frac{\pi}{2} + 2k\pi$}
+\F{De $u = \frac{3\pi}{4}$ a $u = \frac{3\pi}{2}$, $\sin u$ decrece de $\frac{\sqrt{2}}{2}$ a $-1$; después crece y vuelve a valer $\frac{\sqrt{2}}{2}$ en $u = \frac{9\pi}{4}$}{$\sin\frac{9\pi}{4} = \sin\frac{\pi}{4} = \frac{\sqrt{2}}{2}$}
+\F{Si $3b \le \frac{9\pi}{4}$, ningún valor del arco supera a $\frac{\sqrt{2}}{2}$ y el máximo es el valor inicial. Si $3b > \frac{9\pi}{4}$, el seno sigue creciendo y lo supera}{$\sin u > \frac{\sqrt{2}}{2}$ en $\left(\frac{9\pi}{4}, \frac{11\pi}{4}\right)$}
+\F{Máximo $\frac{\sqrt{2}}{2}$: $3b \le \frac{9\pi}{4}$, es decir, $b \le \frac{3\pi}{4}$}{dividir entre $3$}
+\F{Las dos condiciones a la vez: \M{\dfrac{\pi}{2} \le b \le \dfrac{3\pi}{4}}}{intersección de $b \ge \frac{\pi}{2}$ y $b \le \frac{3\pi}{4}$}
+\F{Los dos extremos sirven: con $b = \frac{\pi}{2}$, $u \in \left[\frac{3\pi}{4}, \frac{3\pi}{2}\right]$, y con $b = \frac{3\pi}{4}$, $u \in \left[\frac{3\pi}{4}, \frac{9\pi}{4}\right]$; en ambos el máximo es $\frac{\sqrt{2}}{2}$ y el mínimo, $-1$}{comprobación en los extremos del intervalo de $b$}
+\F{Fuera del intervalo no sirve: con $b = \frac{2\pi}{5}$ el mínimo es $\sin\frac{6\pi}{5} \approx -0.59 > -1$, y con $b = \frac{4\pi}{5}$ el máximo es $\sin\frac{12\pi}{5} \approx 0.95 > 0.71$}{un valor a cada lado}
+\end{Cuenta}
+No hay un único $b$: sirven todos los valores del intervalo $\left[\frac{\pi}{2}, \frac{3\pi}{4}\right]$, que tiene longitud $\frac{\pi}{4}$.
+\SiSeObtuvo{$b = \frac{\pi}{2}$ como único valor}{se tomó el primer $b$ para el que se alcanza $-1$ y se olvidó que el máximo no cambia mientras el seno no vuelva a superar su valor inicial, lo que ocurre solo pasado $u = \frac{9\pi}{4}$.}
+\SiSeObtuvo{$\frac{\pi}{2} \le b < \frac{3\pi}{4}$}{en $b = \frac{3\pi}{4}$ el seno solo iguala su valor inicial, $\sin\frac{9\pi}{4} = \frac{\sqrt{2}}{2}$, y no lo supera: el extremo se incluye.}
+\end{SolucionPractica}

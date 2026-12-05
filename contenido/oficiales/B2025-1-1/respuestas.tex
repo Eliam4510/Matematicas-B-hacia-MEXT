@@ -1,0 +1,94 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2025 · Sección 1 · Pregunta 1 (B2025-1-1)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Simplificar primero $\cos\frac{\pi}{4} = \frac{\sqrt{2}}{2}$ y $\log_{9}(3\sqrt{3})$ pasando base y argumento a potencias de $3$.}
+\Pista{Ordenar al cuadrado los tres valores sin raíz cuarta ($\frac{\sqrt{2}}{2}$, $\frac{8}{11}$ y $\frac{3}{4}$).}
+\Pista{Comparar $\frac{\sqrt[4]{5}}{2}$ con $\frac{3}{4}$ a la cuarta potencia y con $\frac{\sqrt{2}}{2}$ igualando índices, y escribir las expresiones originales.}
+\Respuesta{\Valor{1}{$\cos\dfrac{\pi}{4}$}\Valor{2}{$\log_{9}\left(3\sqrt{3}\right)$}}
+\begin{Cuenta}
+\F{$\log_{9}\left(3\sqrt{3}\right) = \log_{3^2} 3^{3/2} = \dfrac{3/2}{2} = \dfrac{3}{4}$ y $\cos\dfrac{\pi}{4} = \dfrac{\sqrt{2}}{2}$}{simplificación exacta}
+\F{Cuadrados de $\dfrac{\sqrt{2}}{2}$ y $\dfrac{8}{11}$: $\dfrac{1}{2} = \dfrac{121}{242} < \dfrac{128}{242} = \dfrac{64}{121}$, luego $\dfrac{\sqrt{2}}{2} < \dfrac{8}{11}$}{los valores son positivos}
+\F{Entre $\dfrac{8}{11}$ y $\dfrac{3}{4}$: $8 \cdot 4 = 32 < 33 = 3 \cdot 11$, luego $\dfrac{8}{11} < \dfrac{3}{4}$}{productos cruzados}
+\F{Cuartas potencias de $\dfrac{\sqrt[4]{5}}{2}$ y $\dfrac{3}{4}$: $\dfrac{5}{16} = \dfrac{80}{256} < \dfrac{81}{256} = \left(\dfrac{3}{4}\right)^4$}{$\frac{\sqrt[4]{5}}{2} < \frac{3}{4}$}
+\F{$\dfrac{\sqrt{2}}{2} = \dfrac{\sqrt[4]{4}}{2} < \dfrac{\sqrt[4]{5}}{2}$}{igualar índices: $\sqrt{2} = \sqrt[4]{4}$}
+\F{$\cos\dfrac{\pi}{4}$ es menor que los otros tres y $\log_{9}\left(3\sqrt{3}\right) = \dfrac{3}{4}$ es mayor que los otros tres}{menor y mayor, sin el orden completo}
+\F{El orden completo no se pide; si se quiere, $4096 \cdot 16 = 65536 < 73205 = 5 \cdot 14641$ da $\dfrac{8}{11} < \dfrac{\sqrt[4]{5}}{2}$}{$\left(\frac{8}{11}\right)^4 = \frac{4096}{14641}$ frente a $\frac{5}{16}$}
+\end{Cuenta}
+\SiSeObtuvo{$\dfrac{3}{4}$ (en vez de $\log_9(3\sqrt{3})$) o $\dfrac{\sqrt[4]{5}}{2}$ como mayor}{en el primer caso se escribió el valor simplificado en lugar de la expresión original; en el segundo se elevó a la cuarta solo el numerador de $\frac{\sqrt[4]{5}}{2}$, obteniendo $\frac{5}{2} > \frac{81}{256}$ (olvidando $2^4 = 16$).}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Tomar $\frac{5}{3}$ como valor de referencia y comparar los otros tres números con $\frac{5}{3}$ elevando a potencias exactas.}
+\Pista{Para desempatar $\log_2 3$ y $\log_3 6$, expresar $\log_3 6 = 1 + \log_3 2$.}
+\Pista{Intercalar $\frac{8}{5}$ entre ambos logaritmos.}
+\Respuesta{$\log_{2} 3 < \log_{3} 6 < \frac{5}{3} < \sqrt{3}$.}
+\begin{Cuenta}
+\F{$\left(\dfrac{5}{3}\right)^2 = \dfrac{25}{9} < \dfrac{27}{9} = 3$, luego $\dfrac{5}{3} < \sqrt{3}$}{ancla $\frac{5}{3}$}
+\F{$3^3 = 27 < 32 = 2^5 \implies 3 < 2^{5/3}$, luego $\log_2 3 < \dfrac{5}{3}$}{$\log_2$ creciente}
+\F{$6^3 = 216 < 243 = 3^5 \implies 6 < 3^{5/3}$, luego $\log_3 6 < \dfrac{5}{3}$}{$\log_3$ creciente}
+\F{$3^5 = 243 < 256 = 2^8 \implies 3 < 2^{8/5}$, luego $\log_2 3 < \dfrac{8}{5}$}{$\log_2$ creciente}
+\F{$2^5 = 32 > 27 = 3^3 \implies 2 > 3^{3/5}$, luego $\log_3 2 > \dfrac{3}{5}$}{$\log_3$ creciente}
+\F{$\log_3 6 = 1 + \log_3 2 > 1 + \dfrac{3}{5} = \dfrac{8}{5}$}{$\log_3 6 = \log_3 3 + \log_3 2$}
+\F{Así, $\log_2 3 < \dfrac{8}{5} < \log_3 6$}{racional intercalado}
+\F{Orden final: $\log_2 3 < \log_3 6 < \dfrac{5}{3} < \sqrt{3}$}{$1.58 < 1.63 < 1.67 < 1.73$}
+\end{Cuenta}
+\SiSeObtuvo{$\log_3 6$ antes que $\log_2 3$}{se razonó que a mayor base, menor logaritmo, sin advertir que el argumento también cambia (de $3$ a $6$).}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Buscar un exponente común a las cuatro potencias.}
+\Pista{$\operatorname{mcd}(36, 24, 16, 12) = 4$.}
+\Respuesta{$7^{12} < 2^{36} < 5^{16} < 3^{24}$.}
+\begin{Cuenta}
+\F{$2^{36} = (2^9)^4 = 512^4$ y $3^{24} = (3^6)^4 = 729^4$}{exponente común $4$}
+\F{$5^{16} = (5^4)^4 = 625^4$ y $7^{12} = (7^3)^4 = 343^4$}{$\operatorname{mcd}(36, 24, 16, 12) = 4$}
+\F{Como $343 < 512 < 625 < 729$, resulta $7^{12} < 2^{36} < 5^{16} < 3^{24}$}{función $t \mapsto t^4$ creciente en $t > 0$}
+\F{Comprobación por pares: $2^{36} = 8^{12} > 7^{12}$ y $5^{16} = 25^8 < 27^8 = 3^{24}$}{exponentes comunes $12$ y $8$}
+\end{Cuenta}
+\SiSeObtuvo{$5^{16}$ antes que $2^{36}$}{se comparó solo el tamaño de los exponentes ($16 < 36$) olvidando la diferencia de bases: $5^4 = 625$ supera a $2^9 = 512$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Dos de los cuatro valores llevan una raíz en el denominador: racionalizarlos con el conjugado (\VerHerramienta{ALG.RACI}). Quedan sumas de $1$ y una raíz.}
+\Pista{Escribir $\frac{11}{3} = 1 + \frac{8}{3}$ y comparar $\sqrt{7}$ y $2\sqrt{2} = \sqrt{8}$ con $\frac{8}{3}$ elevando al cuadrado (\VerHerramienta{LOG.COMPAR}).}
+\Pista{$2\sqrt[4]{11}$ y $1 + \sqrt{7}$ distan menos de $0.004$: elevar ambos a la cuarta potencia, con $\left(1 + \sqrt{7}\right)^2 = 8 + 2\sqrt{7}$.}
+\Respuesta{$2\sqrt[4]{11} < \dfrac{6}{\sqrt{7} - 1} < \dfrac{11}{3} < \dfrac{7}{2\sqrt{2} - 1}$.}
+\begin{Cuenta}
+\F{\Ini{\dfrac{6}{\sqrt{7} - 1}}{= \dfrac{6\left(\sqrt{7} + 1\right)}{\left(\sqrt{7} - 1\right)\left(\sqrt{7} + 1\right)}}}{multiplicar por el conjugado (\VerHerramienta{ALG.RACI})}
+\F{\Sig{= \dfrac{6\left(\sqrt{7} + 1\right)}{6} = 1 + \sqrt{7}}}{$7 - 1 = 6$}
+\F{\Ini{\dfrac{7}{2\sqrt{2} - 1}}{= \dfrac{7\left(2\sqrt{2} + 1\right)}{\left(2\sqrt{2}\right)^2 - 1^2}}}{multiplicar por el conjugado; $\left(2\sqrt{2}\right)^2 = 8$}
+\F{\Sig{= \dfrac{7\left(2\sqrt{2} + 1\right)}{7} = 1 + 2\sqrt{2}}}{$8 - 1 = 7$}
+\F{Los cuatro valores son $1 + \sqrt{7} \approx 3.646$, $\dfrac{11}{3} \approx 3.667$, $2\sqrt[4]{11} \approx 3.642$ y $1 + 2\sqrt{2} \approx 3.828$}{los decimales orientan, pero no deciden entre los tres primeros}
+\F{Con $\dfrac{11}{3} = 1 + \dfrac{8}{3}$: $\left(\dfrac{8}{3}\right)^2 = \dfrac{64}{9}$, y $7 = \dfrac{63}{9} < \dfrac{64}{9} < \dfrac{72}{9} = 8$}{elevar al cuadrado números positivos (\VerHerramienta{LOG.COMPAR})}
+\F{Luego $\sqrt{7} < \dfrac{8}{3} < \sqrt{8} = 2\sqrt{2}$, es decir, $1 + \sqrt{7} < \dfrac{11}{3} < 1 + 2\sqrt{2}$}{sumar $1$}
+\F{Cuartas potencias: $\left(2\sqrt[4]{11}\right)^4 = 2^4 \cdot 11 = 176$}{$\left(\sqrt[4]{11}\right)^4 = 11$}
+\F{$\left(1 + \sqrt{7}\right)^2 = 8 + 2\sqrt{7}$, de donde $\left(1 + \sqrt{7}\right)^4 = \left(8 + 2\sqrt{7}\right)^2 = 64 + 32\sqrt{7} + 28 = 92 + 32\sqrt{7}$}{cuadrado de un binomio}
+\F{$92 + 32\sqrt{7} > 176 \iff 32\sqrt{7} > 84$}{restar $92$ de los dos miembros}
+\F{$32\sqrt{7} > 84 \iff 8\sqrt{7} > 21 \iff 448 > 441$}{dividir entre $4$; elevar al cuadrado: $64 \cdot 7 = 448$ y $21^2 = 441$}
+\F{Por tanto, $\left(1 + \sqrt{7}\right)^4 > \left(2\sqrt[4]{11}\right)^4$ y $2\sqrt[4]{11} < 1 + \sqrt{7}$}{$t \mapsto t^4$ es creciente para $t > 0$}
+\F{Orden: $2\sqrt[4]{11} < \dfrac{6}{\sqrt{7} - 1} < \dfrac{11}{3} < \dfrac{7}{2\sqrt{2} - 1}$}{transitividad}
+\end{Cuenta}
+\SiSeObtuvo{un empate entre $\frac{6}{\sqrt{7} - 1}$ y $2\sqrt[4]{11}$}{se truncaron a dos decimales: $1 + 2.64 = 3.64$ y $2 \cdot 1.82 = 3.64$. La diferencia real es $0.0034$, menor que el error de esos truncamientos; la desigualdad $448 > 441$ decide.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Dejar sola la raíz: la desigualdad equivale a $\sqrt[n]{10} < \frac{7}{4}$. Elevar a $n$ (ambos lados son positivos).}
+\Pista{Queda $\left(\frac{7}{4}\right)^n > 10$. Como $\frac{7}{4} > 1$, la potencia crece con $n$: basta hallar el primer $n$ que la cumple, probando $n = 4$ y $n = 5$ con fracciones, sin decimales.}
+\Pista{En (2) el índice es $4$ y la incógnita es el radicando: $\left(\frac{\sqrt[4]{m}}{2}\right)^4 = \frac{m}{16}$.}
+\Respuesta{(1) Todos los enteros $n \ge 5$. (2) Los enteros $m$ con $1 \le m \le 9$.}
+\begin{Cuenta}
+\F{(1) \M{\dfrac{\sqrt[n]{10}}{2} < \dfrac{7}{8} \iff \sqrt[n]{10} < \dfrac{7}{4}}}{multiplicar por $2$}
+\F{\M{\sqrt[n]{10} < \dfrac{7}{4} \iff 10 < \left(\dfrac{7}{4}\right)^n}}{elevar a $n$: ambos lados son positivos}
+\F{La sucesión $\left(\dfrac{7}{4}\right)^n$ crece con $n$, porque $\dfrac{7}{4} > 1$: la desigualdad vale desde un $n$ en adelante}{cada paso multiplica por $\frac{7}{4}$}
+\F{$n = 4$: $\left(\dfrac{7}{4}\right)^4 = \dfrac{2401}{256}$, y $2401 < 2560 = 10 \cdot 256$: no cumple}{$7^4 = 49^2 = 2401$ y $4^4 = 256$}
+\F{$n = 5$: $\left(\dfrac{7}{4}\right)^5 = \dfrac{16807}{1024}$, y $16807 > 10240 = 10 \cdot 1024$: cumple}{$7^5 = 7 \cdot 2401 = 16807$ y $4^5 = 1024$}
+\F{Para $n \le 4$, $\left(\dfrac{7}{4}\right)^n \le \left(\dfrac{7}{4}\right)^4 < 10$, y para $n \ge 5$, $\left(\dfrac{7}{4}\right)^n \ge \left(\dfrac{7}{4}\right)^5 > 10$}{monotonía: la desigualdad vale exactamente para $n \ge 5$}
+\F{(2) Con $n = 4$: \M{\dfrac{\sqrt[4]{m}}{2} < \dfrac{7}{8} \iff \dfrac{m}{16} < \dfrac{7^4}{8^4} = \dfrac{2401}{4096}}}{elevar a la cuarta números positivos; $\left(\frac{\sqrt[4]{m}}{2}\right)^4 = \frac{m}{16}$}
+\F{\M{m < \dfrac{16 \cdot 2401}{4096} = \dfrac{2401}{256}}}{multiplicar por $16$; $4096 = 16 \cdot 256$}
+\F{Como $9 \cdot 256 = 2304 < 2401 < 2560 = 10 \cdot 256$, resulta $9 < \dfrac{2401}{256} < 10$}{multiplicar por $256$}
+\F{Los enteros $m \ge 1$ con $m < \dfrac{2401}{256}$ son $1, 2, \dots, 9$; el $10$ ya no cumple}{$\frac{2401}{256} \approx 9.38$}
+\end{Cuenta}
+Cada respuesta es única: en (1), la potencia $\left(\frac{7}{4}\right)^n$ crece y cruza el valor $10$ entre $n = 4$ y $n = 5$; en (2), $\frac{m}{16}$ crece con $m$ y el tope, $\frac{2401}{256}$, no es entero.
+\SiSeObtuvo{(1) $n \ge 4$}{se redondeó $\left(\frac{7}{4}\right)^4 \approx 9.38$ a $10$. Con $n = 4$ la desigualdad es la contraria: $\frac{\sqrt[4]{10}}{2} \approx 0.889 > 0.875 = \frac{7}{8}$, como indica $2401 < 2560$.}
+\end{SolucionPractica}

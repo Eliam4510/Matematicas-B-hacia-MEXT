@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "2\\sqrt{2}",
+  "3\\sqrt{2}"
+ ],
+ "notas": "Dos circunferencias |z|=1 y |z-beta|=5 con un unico punto comun iff tangentes: |beta|=a*sqrt2 = 5-1=4 o 5+1=6; a=2sqrt2 o 3sqrt2 (en ese orden)."
+}

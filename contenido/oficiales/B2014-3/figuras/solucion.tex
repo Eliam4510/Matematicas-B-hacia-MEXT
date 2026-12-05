@@ -1,0 +1,55 @@
+% Figura de la solución · MEXT 2014 · Sección 3 (B2014-3)
+% Gráfica de g(X) = X^3 - 9X^2 + 15X en (0, 7.25], destacando [1, 7].
+% Máximo local (1, 7), mínimo local (5, -25), empate en (7, 7).
+% Ventana X en [-0.5, 7.7], y en [-31, 17]. Escala: x = 3.70 mm, y = 0.78 mm
+% (ancho del eje 8.2 * 3.70 = 30.3 mm; con rótulos cabe holgado en 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont,
+  declare function={g(\x)=\x*\x*\x - 9*\x*\x + 15*\x;}]
+\begin{axis}[
+  x=3.70mm, y=0.78mm,
+  xmin=-0.5, xmax=7.7, ymin=-31, ymax=17,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick={-25, 7},
+  yticklabels={$-25$, $7$},
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  yticklabel style={inner sep=1.2pt, xshift=-.2mm},
+  xlabel={$X$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% guías punteadas verticales y horizontal del mínimo
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:1,7) -- (axis cs:1,0)
+  (axis cs:5,-25) -- (axis cs:5,0)
+  (axis cs:5,-25) -- (axis cs:0,-25)
+  (axis cs:7,7) -- (axis cs:7,0);
+% tangente horizontal y = 7 (referencia discontinua que muestra el empate)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt]
+  (axis cs:0,7) -- (axis cs:7.35,7);
+% curva g(X) fuera de [1, 7] (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=0.02:1, samples=40, smooth] {g(x)};
+\addplot[line width=.7pt, color=tinta, domain=7:7.26, samples=25, smooth] {g(x)};
+% arco destacado en el intervalo [1, 7] (elemento buscado: azul, continuo)
+\addplot[line width=.9pt, color=azul, domain=1:7, samples=120, smooth] {g(x)};
+% origen abierto (X = 2^x > 0)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:0,0) circle[radius=.6mm];
+% puntos destacados de [1, 7]: (1, 7), (5, -25) y (7, 7)
+\fill[color=azul] (axis cs:1,7) circle[radius=.65mm];
+\fill[color=azul] (axis cs:5,-25) circle[radius=.65mm];
+\fill[color=azul] (axis cs:7,7) circle[radius=.65mm];
+% marcas y rótulos del eje X (5 arriba para no cruzar su guía; 7 desplazado a la derecha)
+\draw[line width=.4pt, color=tinta]
+  (axis cs:1,-0.9) -- (axis cs:1,0.9)
+  (axis cs:5,-0.9) -- (axis cs:5,0.9)
+  (axis cs:7,-0.9) -- (axis cs:7,0.9);
+\node[anchor=north, inner sep=1.2pt, yshift=-.6mm] at (axis cs:1,0) {$1$};
+\node[anchor=south, inner sep=1.2pt, yshift=.6mm] at (axis cs:5,0) {$5$};
+\node[anchor=north, inner sep=1.2pt, yshift=-.6mm, xshift=1.4pt] at (axis cs:7,0) {$7$};
+% rótulos de puntos clave
+\node[anchor=south, inner sep=1.2pt] at (axis cs:1.15,8.2) {$(1, 7)$};
+\node[anchor=south east, inner sep=1.2pt] at (axis cs:6.85,8.2) {$(7, 7)$};
+\node[anchor=north, inner sep=1.2pt] at (axis cs:5,-26.3) {$(5, -25)$};
+\end{axis}
+\end{tikzpicture}%

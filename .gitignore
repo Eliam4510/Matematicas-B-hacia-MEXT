@@ -1,0 +1,37 @@
+# Auxiliares de LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.xdv
+*.bbl
+*.blg
+*.idx
+*.ilg
+*.ind
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*-figure*.pdf
+*.auxlock
+*.run.xml
+*.bcf
+
+# Salidas (PDF por semana, libro completo, vistas previas)
+salida/*
+!salida/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

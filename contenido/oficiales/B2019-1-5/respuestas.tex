@@ -1,0 +1,101 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2019 · Sección 1 · Pregunta 5 (B2019-1-5)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Factorizar $\sqrt{(\sqrt{3})^2 + 1^2} = 2$ para escribir la suma como un solo seno.}
+\Pista{Trasladar $0 \le x \le \frac{\pi}{2}$ al argumento $u = x + \frac{\pi}{6}$.}
+\Pista{Comprobar si $u = \frac{\pi}{2}$ y $u = -\frac{\pi}{2}$ pertenecen al arco obtenido.}
+\Respuesta{\Valor{1}{2}\Valor{2}{1}}
+% verif dato: f(x) = sqrt(3)*sin(x) + cos(x)
+% verif: mx = 2; mn = 1
+\begin{Cuenta}
+\F{\Ini{\sqrt{3}\sin x + \cos x}{= 2\left(\dfrac{\sqrt{3}}{2}\sin x + \dfrac{1}{2}\cos x\right)}}{$\sqrt{(\sqrt{3})^2 + 1^2} = 2$}
+\F{\Sig{= 2\sin\left(x + \dfrac{\pi}{6}\right)}}{$\cos\frac{\pi}{6} = \frac{\sqrt{3}}{2}$, $\sin\frac{\pi}{6} = \frac{1}{2}$}
+\F{Con $0 \le x \le \dfrac{\pi}{2}$, se tiene $\dfrac{\pi}{6} \le x + \dfrac{\pi}{6} \le \dfrac{2\pi}{3}$}{traslación del intervalo}
+\F{En $\left[\dfrac{\pi}{6}, \dfrac{2\pi}{3}\right]$, el máximo de $\sin u$ es $1$ en $u = \dfrac{\pi}{2}$ ($x = \dfrac{\pi}{3}$)}{polo superior dentro del arco}
+\F{Como $\sin\dfrac{\pi}{6} = \dfrac{1}{2} < \dfrac{\sqrt{3}}{2} = \sin\dfrac{2\pi}{3}$, el mínimo es $\dfrac{1}{2}$ en $u = \dfrac{\pi}{6}$ ($x = 0$)}{extremo inferior}
+\F{Máximo: $2 \cdot 1 = 2$; mínimo: $2 \cdot \dfrac{1}{2} = 1$}{}
+\end{Cuenta}
+\SiSeObtuvo{$-2$ como mínimo}{se asumió que $\sin u$ llega a $-1$, pero $u \in \left[\frac{\pi}{6}, \frac{2\pi}{3}\right]$ queda íntegramente en los cuadrantes I y II, donde $\sin u > 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Escribir $\sin x - \sqrt{3}\cos x$ en la forma $2\sin(x - \phi)$.}
+\Pista{Trasladar $-\frac{\pi}{2} \le x \le \frac{\pi}{3}$ al argumento $u = x - \frac{\pi}{3}$.}
+\Pista{Comprobar si algún polo norte $\frac{\pi}{2} + 2k\pi$ o algún polo sur $-\frac{\pi}{2} + 2k\pi$ pertenece al arco; el extremo cuyo polo no pertenece se decide comparando los dos bordes.}
+\Respuesta{Máximo $0$ en $x = \frac{\pi}{3}$; mínimo $-2$ en $x = -\frac{\pi}{6}$.}
+% verif dato: f(x) = sin(x) - sqrt(3)*cos(x)
+% verif: mx = 0; mn = -2
+\begin{Cuenta}
+\F{\Ini{f(x)}{= 2\left(\dfrac{1}{2}\sin x - \dfrac{\sqrt{3}}{2}\cos x\right) = 2\sin\left(x - \dfrac{\pi}{3}\right)}}{$\cos\frac{\pi}{3} = \frac{1}{2}$, $\sin\frac{\pi}{3} = \frac{\sqrt{3}}{2}$}
+\F{De $-\dfrac{\pi}{2} \le x \le \dfrac{\pi}{3}$ resulta $-\dfrac{5\pi}{6} \le x - \dfrac{\pi}{3} \le 0$}{traslación de $\left[-\frac{\pi}{2}, \frac{\pi}{3}\right]$}
+\F{El polo sur $u = -\dfrac{\pi}{2}$ pertenece a $\left[-\dfrac{5\pi}{6}, 0\right]$: el mínimo de $\sin u$ es $-1$, en $x = -\dfrac{\pi}{6}$}{polo sur dentro del arco}
+\F{Ningún polo norte pertenece al arco ($-\dfrac{3\pi}{2} < -\dfrac{5\pi}{6}$ y $\dfrac{\pi}{2} > 0$): el máximo está en un borde, y como $\sin\left(-\dfrac{5\pi}{6}\right) = -\dfrac{1}{2} < 0 = \sin 0$, vale $0$ en $x = \dfrac{\pi}{3}$}{comparación de los dos bordes}
+\F{Máximo: $2 \cdot 0 = 0$; mínimo: $2 \cdot (-1) = -2$}{multiplicamos por $2$}
+\end{Cuenta}
+\SiSeObtuvo{$2$ como máximo}{se tomó $\sin u = 1$, pero el polo norte $u = \frac{\pi}{2}$ queda fuera del arco $\left[-\frac{5\pi}{6}, 0\right]$ y el máximo está en un borde.}
+\SiSeObtuvo{$-1$ como mínimo}{se compararon solo los bordes, $f\left(-\frac{\pi}{2}\right) = -1$ y $f\left(\frac{\pi}{3}\right) = 0$, sin advertir que el polo sur $u = -\frac{\pi}{2}$ cae dentro del arco, en $x = -\frac{\pi}{6}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Como $\mathrm{AB}$ es diámetro de longitud $4$, el ángulo $\angle\mathrm{APB}$ es recto.}
+\Pista{Expresar $\mathrm{AP}$ y $\mathrm{BP}$ en términos de $4\cos\theta$ y $4\sin\theta$.}
+\Pista{Aplicar la síntesis armónica a $L(\theta)$ y acotar el argumento para $0 \le \theta \le \frac{\pi}{3}$.}
+\Respuesta{$L(\theta) = 8\sin\left(\theta + \frac{\pi}{6}\right)$; máximo $8$ (en $\theta = \frac{\pi}{3}$) y mínimo $4$ (en $\theta = 0$).}
+% verif dato: L(theta) = 4*cos(theta) + 4*sqrt(3)*sin(theta)
+% verif: mx = 8; mn = 4
+\begin{Cuenta}
+\F{Para $\theta > 0$, como $\mathrm{AB} = 4$ es diámetro, $\triangle\mathrm{APB}$ es rectángulo en $\mathrm{P}$}{ángulo inscrito en semicircunferencia}
+\F{$\mathrm{AP} = 4\cos\theta$, $\mathrm{BP} = 4\sin\theta$; en $\theta = 0$ ($\mathrm{P} = \mathrm{B}$) siguen valiendo: $\mathrm{AP} = 4$, $\mathrm{BP} = 0$}{razones en $\triangle\mathrm{APB}$; caso degenerado}
+\F{\Ini{L(\theta)}{= 4\cos\theta + 4\sqrt{3}\sin\theta = 8\left(\dfrac{\sqrt{3}}{2}\sin\theta + \dfrac{1}{2}\cos\theta\right)}}{factor común $\sqrt{4^2 + (4\sqrt{3})^2} = 8$}
+\F{\Sig{= 8\sin\left(\theta + \dfrac{\pi}{6}\right)}}{síntesis armónica}
+\F{Para $0 \le \theta \le \dfrac{\pi}{3}$, se cumple $\dfrac{\pi}{6} \le \theta + \dfrac{\pi}{6} \le \dfrac{\pi}{2}$}{traslación del dominio}
+\F{En $\left[\dfrac{\pi}{6}, \dfrac{\pi}{2}\right]$, $\sin u$ crece de $\dfrac{1}{2}$ a $1$}{arco en el primer cuadrante}
+\F{Mínimo en $\theta = 0$: $8 \cdot \dfrac{1}{2} = 4$; máximo en $\theta = \dfrac{\pi}{3}$: $8 \cdot 1 = 8$}{extremos del intervalo}
+\end{Cuenta}
+\SiSeObtuvo{$L(\theta) = 4\sin\theta + 4\sqrt{3}\cos\theta$}{se invirtieron los catetos adyacente y opuesto a $\theta$: $\mathrm{AP}$ es adyacente ($\cos\theta$) y $\mathrm{BP}$ es opuesto ($\sin\theta$).}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{La suma $x + 2\cos x$ no es una sinusoide: no se reduce a un solo seno y la síntesis armónica no sirve. Hay que derivar y comparar los puntos críticos con los bordes (\VerHerramienta{CAL.EXTR}).}
+\Pista{La derivada es $1 - 2\sin x$. Resolver $\sin x = \frac{1}{2}$ en $[0, \pi]$ leyendo la ordenada $\frac{1}{2}$ sobre la semicircunferencia superior: hay dos puntos.}
+\Pista{Evaluar $f$ en los dos puntos críticos y en $0$ y $\pi$, y comparar los cuatro valores; la diferencia entre algunos de ellos se decide sin calculadora.}
+\Respuesta{Máximo $\dfrac{\pi}{6} + \sqrt{3}$, en $x = \dfrac{\pi}{6}$; mínimo $\dfrac{5\pi}{6} - \sqrt{3}$, en $x = \dfrac{5\pi}{6}$.}
+% verif dato: f(x) = x + 2*cos(x)
+\begin{Cuenta}
+\F{$f'(x) = 1 - 2\sin x$, que se anula si y solo si $\sin x = \dfrac{1}{2}$}{derivada de $x + 2\cos x$}
+\F{En $[0, \pi]$, $\sin x = \dfrac{1}{2}$ ocurre solo en $x = \dfrac{\pi}{6}$ y $x = \dfrac{5\pi}{6}$}{dos puntos simétricos respecto de $x = \frac{\pi}{2}$ con ordenada $\frac{1}{2}$}
+\F{$f'(x) > 0$ si $\sin x < \dfrac{1}{2}$ y $f'(x) < 0$ si $\sin x > \dfrac{1}{2}$: $f$ crece en $\left[0, \dfrac{\pi}{6}\right]$, decrece en $\left[\dfrac{\pi}{6}, \dfrac{5\pi}{6}\right]$ y crece en $\left[\dfrac{5\pi}{6}, \pi\right]$}{signo de $1 - 2\sin x$ según el tramo}
+\F{$f(0) = 2$ y $f(\pi) = \pi - 2$}{$\cos 0 = 1$, $\cos\pi = -1$}
+\F{$f\left(\dfrac{\pi}{6}\right) = \dfrac{\pi}{6} + 2 \cdot \dfrac{\sqrt{3}}{2} = \dfrac{\pi}{6} + \sqrt{3}$ y $f\left(\dfrac{5\pi}{6}\right) = \dfrac{5\pi}{6} + 2 \cdot \left(-\dfrac{\sqrt{3}}{2}\right) = \dfrac{5\pi}{6} - \sqrt{3}$}{$\cos\frac{\pi}{6} = \frac{\sqrt{3}}{2}$, $\cos\frac{5\pi}{6} = -\frac{\sqrt{3}}{2}$}
+\F{Valores aproximados: $f(0) = 2$, $f\left(\dfrac{\pi}{6}\right) \approx 2.26$, $f\left(\dfrac{5\pi}{6}\right) \approx 0.89$, $f(\pi) \approx 1.14$}{$\pi \approx 3.1416$ y $\sqrt{3} \approx 1.7321$}
+\F{\M{f\left(\dfrac{\pi}{6}\right) - f(0) = \dfrac{\pi}{6} + \sqrt{3} - 2 = f(\pi) - f\left(\dfrac{5\pi}{6}\right)}}{la misma diferencia en los dos casos}
+\F{Esa diferencia es positiva, porque $\dfrac{\pi}{6} \approx 0.52 > 0.27 \approx 2 - \sqrt{3}$}{$f\left(\frac{\pi}{6}\right) > f(0)$ y $f\left(\frac{5\pi}{6}\right) < f(\pi)$}
+\F{El máximo es $f\left(\dfrac{\pi}{6}\right) = \dfrac{\pi}{6} + \sqrt{3}$ y el mínimo es $f\left(\dfrac{5\pi}{6}\right) = \dfrac{5\pi}{6} - \sqrt{3}$}{mayor y menor de los cuatro valores}
+\end{Cuenta}
+\SiSeObtuvo{máximo $2$ y mínimo $\pi - 2$}{se compararon solo los bordes, $f(0)$ y $f(\pi)$. Los dos puntos críticos están en el interior y mejoran ambos valores: $\frac{\pi}{6} + \sqrt{3} > 2$ y $\frac{5\pi}{6} - \sqrt{3} < \pi - 2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{El signo de $a$ cambia el comportamiento de $f$ en $\left[0, \frac{\pi}{2}\right]$: separar $a \le 0$ y $a > 0$.}
+\Pista{Con $a \le 0$, los dos sumandos $a\sin x$ y $2\cos x$ no crecen en el intervalo, de modo que el máximo está en un borde.}
+\Pista{Con $a > 0$, escribir $f(x) = \sqrt{a^2 + 4}\,\sin(x + \varphi)$ con $\varphi$ agudo (\VerHerramienta{TRI.MAXMIN}) y comprobar si el polo norte $\frac{\pi}{2}$ pertenece al arco.}
+\Respuesta{(1) $a = \sqrt{5}$, único valor. (2) El mínimo es $2$, en $x = 0$.}
+% verif dato: f(x) = a*sin(x) + 2*cos(x)
+\begin{Cuenta}
+\F{(1) Si $a \le 0$: $a\sin x$ no crece (porque $\sin x$ crece y $a \le 0$) y $2\cos x$ decrece en $\left[0, \frac{\pi}{2}\right]$, luego $f$ no crece}{suma de funciones que no crecen}
+\F{El máximo es entonces $f(0) = 2 \ne 3$: ningún $a \le 0$ sirve}{valor en el borde izquierdo}
+\F{Si $a > 0$: $f(x) = \sqrt{a^2 + 4}\,\sin(x + \varphi)$, con $\sin\varphi = \dfrac{2}{\sqrt{a^2 + 4}}$ y $\cos\varphi = \dfrac{a}{\sqrt{a^2 + 4}}$, de modo que $0 < \varphi < \frac{\pi}{2}$}{síntesis armónica; seno y coseno de $\varphi$ positivos}
+\F{Con $0 \le x \le \frac{\pi}{2}$, el argumento $u = x + \varphi$ recorre $\left[\varphi, \varphi + \frac{\pi}{2}\right]$, que contiene a $\frac{\pi}{2}$}{$\varphi < \frac{\pi}{2} < \varphi + \frac{\pi}{2}$}
+\F{El máximo de $f$ es $\sqrt{a^2 + 4}$, en $x = \frac{\pi}{2} - \varphi$}{polo norte dentro del arco}
+\F{$\sqrt{a^2 + 4} = 3 \iff a^2 + 4 = 9 \iff a^2 = 5$, y con $a > 0$, $a = \sqrt{5}$}{elevar al cuadrado; $a > 0$}
+% verif: a = sqrt(5)
+\F{Comprobación: con $a = \sqrt{5}$, $\sin\varphi = \frac{2}{3}$ y $\cos\varphi = \frac{\sqrt{5}}{3}$; el máximo $3$ se alcanza en $x = \frac{\pi}{2} - \varphi$, con $\tan x = \frac{\sqrt{5}}{2}$}{$\tan\left(\frac{\pi}{2} - \varphi\right) = \frac{\cos\varphi}{\sin\varphi}$; el punto pertenece al intervalo}
+\F{(2) Con $a = \sqrt{5}$, $f(x) = 3\sin(x + \varphi)$ y $\sin u$ crece hasta $u = \frac{\pi}{2}$ y decrece después: el mínimo está en un borde}{ningún polo sur en el arco}
+\F{$\sin\varphi = \frac{2}{3}$ y $\sin\left(\varphi + \frac{\pi}{2}\right) = \cos\varphi = \frac{\sqrt{5}}{3}$; como $2 < \sqrt{5}$, el menor es $\frac{2}{3}$, en $x = 0$, y el mínimo es $3 \cdot \frac{2}{3} = 2$}{comparación de los dos bordes; multiplicamos por $3$}
+\F{Comprobación directa: $f(0) = \sqrt{5} \cdot 0 + 2 \cdot 1 = 2$ y $f\left(\frac{\pi}{2}\right) = \sqrt{5} \cdot 1 + 2 \cdot 0 = \sqrt{5} \approx 2.24$}{valores en los dos bordes}
+\end{Cuenta}
+Es la única solución de (1): con $a \le 0$ el máximo vale siempre $2$, y con $a > 0$ el máximo, $\sqrt{a^2 + 4}$, crece con $a$ y vale $3$ una sola vez.
+\SiSeObtuvo{(1) $a = \pm\sqrt{5}$}{se resolvió $a^2 + 4 = 9$ sin tener en cuenta el intervalo. Con $a = -\sqrt{5}$, $f$ no crece y su máximo es $f(0) = 2$, no $3$.}
+\SiSeObtuvo{(2) $-3$}{se tomó el recorrido global $[-3, 3]$ de $3\sin u$. En $\left[0, \frac{\pi}{2}\right]$ con $a > 0$, ambos sumandos de $f$ no son negativos, luego $f \ge 0$.}
+\end{SolucionPractica}

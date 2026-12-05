@@ -1,0 +1,41 @@
+% Figura lateral · MEXT 2025 · Sección 1 · Pregunta 4 (B2025-1-4)
+% Triángulo isósceles ABC con AB = AC, tan(beta) = 5/4:
+% B(-4, 0), C(4, 0), A(0, 5), prolongación hasta (6.4, 0).
+% Escala: 2.6 mm/u -> ancho total ~35 mm <= 41.9 mm.
+\begin{tikzpicture}[x=2.6mm, y=2.6mm, font=\fontsize{8.5}{10}\selectfont]
+% Prolongación de la base BC más allá de C (referencia)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (4,0) -- (6.4,0);
+
+% Arcos de ángulos interiores (tinta) y ángulo exterior en C (azul)
+\draw[line width=.5pt, color=tinta] (-4,0) ++(0:1.5) arc[start angle=0, end angle=51.34, radius=1.5];
+\draw[line width=.5pt, color=tinta] (4,0) ++(180:1.5) arc[start angle=180, end angle=128.66, radius=1.5];
+\draw[line width=.5pt, color=tinta] (0,5) ++(-128.66:1.35) arc[start angle=-128.66, end angle=-51.34, radius=1.35];
+\draw[line width=.9pt, color=azul] (4,0) ++(0:0.95) arc[start angle=0, end angle=128.66, radius=0.95];
+
+% Triángulo isósceles ABC
+\draw[line width=.7pt, color=tinta] (-4,0) -- (4,0) -- (0,5) -- cycle;
+
+% Marcas de igualdad AB = AC (en puntos medios (-2, 2.5) y (2, 2.5))
+\draw[line width=.5pt, color=tinta] (-2,2.5) ++(-38.66:-0.28) -- ++(-38.66:0.56);
+\draw[line width=.5pt, color=tinta] (2,2.5) ++(38.66:-0.28) -- ++(38.66:0.56);
+
+% Vértices
+\draw[line width=.5pt, color=tinta, fill=papel] (-4,0) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (4,0) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0,5) circle[radius=.55mm];
+
+% Rótulos de vértices
+\node[anchor=south, inner sep=1.4pt] at (0,5.08) {A};
+\node[anchor=north east, inner sep=1.2pt] at (-4.05,-0.05) {B};
+\node[anchor=north, inner sep=1.4pt] at (4,-0.12) {C};
+
+% Rótulos de ángulos interiores
+\node[inner sep=0pt] at (0,2.95) {$\alpha$};
+\node[inner sep=0pt] at (-1.85,0.88) {$\beta$};
+\node[inner sep=0pt] at (1.85,0.88) {$\beta$};
+
+% Rótulo del ángulo exterior (apilado para caber en <= 41.9 mm) y suma interior
+\node[anchor=south west, inner sep=0pt, text=azul] at (4.45,2.78) {$\alpha + \beta$};
+\node[anchor=north west, inner sep=0pt, text=azul] at (4.45,2.52) {$= \pi - \beta$};
+\node[anchor=north, inner sep=1pt, text=gris60] at (0,-0.45) {$\alpha + 2\beta = \pi$};
+\end{tikzpicture}%

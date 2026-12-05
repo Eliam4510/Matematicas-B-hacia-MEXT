@@ -1,0 +1,10 @@
+{
+  "codigo": "CAL.TFC",
+  "tipo": "herramienta",
+  "nombre": "Funciones definidas por una integral",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

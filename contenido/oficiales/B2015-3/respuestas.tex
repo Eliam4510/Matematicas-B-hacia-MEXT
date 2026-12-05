@@ -1,0 +1,92 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2015 · Sección 3 (B2015-3)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{«Tangente al eje $x$ en $x = 2$» son dos condiciones sobre $f$ en $x = 2$; en $a$ y $b$ son lineales.}
+\Pista{Con $f(2) = f'(2) = 0$, la cúbica es $(x - 2)^2(x - s)$; la suma de las tres raíces, con $2$ contada dos veces, es el coeficiente de $x^2$ cambiado de signo.}
+\Pista{Entre las dos raíces distintas, $f$ no cambia de signo: se integra $f$ o $-f$ entre ellas, o se usa la fórmula de $\frac{1}{12}$.}
+\Respuesta{\Valor{1}{$8$}\Valor{2}{$-4$}\Valor{3}{$1$ o $2$}\Valor{4}{$\dfrac{1}{12}$}}
+% verif: a = 8; b = -4; s = 1; S = Rational(1, 12)
+% verif dato: f(x) = x**3 - 5*x**2 + a*x + b
+\begin{Cuenta}
+\F{(1) $f'(x) = 3x^2 - 10x + a$, luego $f'(2) = 12 - 20 + a = a - 8 = 0$ y $a = 8$}{$f'(2) = 0$}
+\F{$f(2) = 8 - 20 + 16 + b = b + 4 = 0$ y $b = -4$}{$f(2) = 0$, con $a = 8$}
+\F{(2) $f(x) = (x - 2)^2(x - s)$ con $-(4 + s) = -5$, de donde $s = 1$}{suma de raíces: $2 + 2 + s = 5$}
+\F{\M{(x - 2)^2(x - 1) = x^3 - 5x^2 + 8x - 4}}{coincide con $f$; los puntos comunes son $x = 2$ y $x = 1$}
+\F{(3) Para $x \neq 2$, $(x - 2)^2 > 0$ y $f(x)$ tiene el signo de $x - 1$: $f \ge 0$ en $[1, 2]$}{región entre las raíces $1$ y $2$, sobre el eje}
+\F{\Ini{S}{= \int_1^2 \left(x^3 - 5x^2 + 8x - 4\right)dx}}{sin valor absoluto: $f$ sobre el eje}
+\F{\Sig{= \left[\dfrac{x^4}{4} - \dfrac{5x^3}{3} + 4x^2 - 4x\right]_1^2}}{primitiva término a término}
+\F{\Sig{= \left(4 - \dfrac{40}{3} + 16 - 8\right) - \left(\dfrac{1}{4} - \dfrac{5}{3} + 4 - 4\right)}}{evaluar en $2$ y en $1$}
+\F{\Sig{= -\dfrac{4}{3} + \dfrac{17}{12} = \dfrac{1}{12}}}{denominador común $12$}
+\F{\M{\dfrac{1 \cdot \lvert 1 - 2 \rvert^4}{12} = \dfrac{1}{12}}}{comprobación con la fórmula de $\frac{1}{12}$}
+\end{Cuenta}
+\SiSeObtuvo{$x = 2$ o $x = 3$}{la raíz doble se contó una sola vez en la suma de raíces: $s = 5 - 2 = 3$ en lugar de $5 - 2 - 2 = 1$; con $f(3) = 27 - 45 + 24 - 4 = 2 \neq 0$ se descubre que $3$ no es raíz.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Las dos condiciones de tangencia en $x = 1$ fijan $a$ y $b$, y la suma de raíces, con $1$ contada dos veces, da la tercera.}
+\Pista{Ahora la raíz simple queda a la derecha de la doble; estudiar el signo de $f$ entre ambas antes de plantear la integral.}
+\Pista{Si $f \le 0$ entre las raíces, el área es $-\int f\,dx$; comprobar con la fórmula de $\frac{1}{12}$.}
+\Respuesta{(1) $a = 11$, $b = -5$; puntos comunes en $x = 1$ y $x = 5$. (2) $S = \dfrac{64}{3}$, con la región bajo el eje $x$.}
+% verif: a = 11; b = -5; s = 5; S = Rational(64, 3)
+% verif dato: f(x) = x**3 - 7*x**2 + a*x + b
+\begin{Cuenta}
+\F{(1) $f'(x) = 3x^2 - 14x + a$, luego $f'(1) = 3 - 14 + a = a - 11 = 0$ y $a = 11$}{$f'(1) = 0$}
+\F{$f(1) = 1 - 7 + 11 + b = b + 5 = 0$ y $b = -5$}{$f(1) = 0$, con $a = 11$}
+\F{$f(x) = (x - 1)^2(x - s)$ con $-(2 + s) = -7$, de donde $s = 5$}{suma de raíces: $1 + 1 + s = 7$}
+\F{\M{(x - 1)^2(x - 5) = x^3 - 7x^2 + 11x - 5}}{coincide con $f$; los puntos comunes son $x = 1$ y $x = 5$}
+\F{(2) Para $x \neq 1$, $(x - 1)^2 > 0$ y $f(x)$ tiene el signo de $x - 5$: $f \le 0$ en $[1, 5]$}{la región acotada queda bajo el eje}
+\F{\Ini{S}{= -\int_1^5 \left(x^3 - 7x^2 + 11x - 5\right)dx}}{bajo el eje, el área es $-\int f$}
+\F{\Sig{= -\left[\dfrac{x^4}{4} - \dfrac{7x^3}{3} + \dfrac{11x^2}{2} - 5x\right]_1^5}}{primitiva término a término}
+\F{\Sig{= -\left(-\dfrac{275}{12} + \dfrac{19}{12}\right)}}{valores en $5$ y en $1$: $-\frac{275}{12}$ y $-\frac{19}{12}$}
+\F{\Sig{= \dfrac{256}{12} = \dfrac{64}{3}}}{simplificar}
+\F{\M{\dfrac{1 \cdot \lvert 5 - 1 \rvert^4}{12} = \dfrac{256}{12} = \dfrac{64}{3}}}{comprobación con la fórmula de $\frac{1}{12}$}
+\end{Cuenta}
+\SiSeObtuvo{$S = -\frac{64}{3}$}{se integró $f$ sin invertir el signo, aunque $f \le 0$ entre $1$ y $5$; un área no puede ser negativa.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Para (2) y (3) conviene estudiar $f(x) - \ell(x)$ y no $f$: se anula en $x = 2$ y su derivada también, porque $\ell$ es tangente en ese punto.}
+\Pista{Esa diferencia es una cúbica mónica con raíz doble en $2$ y sin término en $x^2$; la suma de sus raíces da el otro punto común.}
+\Pista{Entre las dos abscisas la diferencia no cambia de signo: el área es la integral de $f - \ell$, o la fórmula de $\frac{1}{12}$.}
+\Respuesta{\Valor{1}{$8$}\Valor{2}{$16$}\Valor{3}{$-4$}\Valor{4}{$108$}}
+% verif dato: f(x) = x**3 - 4*x; l(x) = 8*x - 16
+% verif: s = -4; A = 108
+\begin{Cuenta}
+\F{(1) $f'(x) = 3x^2 - 4$ y $f'(2) = 12 - 4 = 8$: $\ell\colon y = 8(x - 2) = 8x - 16$}{recta por $\mathrm{P}(2, 0)$ con pendiente $f'(2)$}
+\F{(2) \M{f(x) - \ell(x) = x^3 - 12x + 16}}{$x^3 - 4x - (8x - 16)$}
+\F{En $x = 2$: $8 - 24 + 16 = 0$ y $3 \cdot 4 - 12 = 0$, luego $f - \ell = (x - 2)^2(x - s)$}{raíz doble en el punto de tangencia}
+\F{Coeficiente de $x^2$: $0 = -(4 + s)$, de donde $s = -4$}{suma de raíces: $2 + 2 + s = 0$}
+\F{\M{(x - 2)^2(x + 4) = x^3 - 12x + 16}}{comprobación; $\mathrm{Q}$ tiene abscisa $-4$ y ordenada $-48$}
+\F{(3) Para $x \neq 2$, $f - \ell$ tiene el signo de $x + 4$: $\mathrm{C}$ queda sobre $\ell$ en $[-4, 2]$}{región entre las dos abscisas}
+\F{\Ini{A}{= \int_{-4}^{2} \left(x^3 - 12x + 16\right)dx = \left[\dfrac{x^4}{4} - 6x^2 + 16x\right]_{-4}^{2}}}{primitiva de $f - \ell$}
+\F{\Sig{= (4 - 24 + 32) - (64 - 96 - 64) = 12 + 96 = 108}}{evaluar en $2$ y en $-4$}
+\F{\M{\dfrac{1 \cdot \lvert -4 - 2 \rvert^4}{12} = \dfrac{1296}{12} = 108}}{comprobación con la fórmula de $\frac{1}{12}$}
+\end{Cuenta}
+\SiSeObtuvo{$x = -2$ para $\mathrm{Q}$}{la raíz doble de $f - \ell$ se contó una sola vez en la suma de raíces: $0 - 2 = -2$ en lugar de $0 - 2 - 2 = -4$; en $x = -2$ es $f(-2) = 0$ y $\ell(-2) = -32$, luego no es un punto común.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Los puntos comunes son las raíces de $f(x) - \ell(x)$, una cúbica mónica con el mismo coeficiente de $x^2$ que $f$: la suma de sus tres raíces es ese coeficiente cambiado de signo (\VerHerramienta{ALG.VIETA3}).}
+\Pista{Con las tres raíces, $f(x) - \ell(x)$ queda factorizada y no hace falta hallar $\ell$: estudiar su signo en cada intervalo entre raíces consecutivas.}
+\Pista{Si el signo cambia en una raíz simple intermedia, hay dos regiones: la integral entre los extremos no es el área, y se parte en esa raíz (\VerHerramienta{CAL.INTABS}).}
+\Respuesta{(1) $x = 5$, es decir, $\mathrm{Q}(5, 6)$. (2) El área total es $8$: dos regiones de área $4$ cada una.}
+\begin{Cuenta}
+\F{(1) Los puntos comunes cumplen $f(x) = \ell(x)$. Sea $g(x) = f(x) - \ell(x)$: como $\ell$ es de primer grado, $g$ es una cúbica mónica con coeficiente $-9$ en $x^2$}{$\ell$ solo cambia los términos de grado $\leq 1$ (\VerHerramienta{ALG.VIETA3})}
+\F{Las raíces de $g$ son $1$, $3$ y la abscisa $x_3$ de $\mathrm{Q}$; su suma es el coeficiente de $x^2$ cambiado de signo:\newline
+   \M{1 + 3 + x_3 = 9 \iff x_3 = 5}}{suma de las raíces de una cúbica mónica}
+\F{La ordenada de $\mathrm{Q}$ es $f(5) = 125 - 225 + 120 - 14 = 6$}{$\mathrm{Q}$ está en $\mathrm{C}$}
+\F{Comprobación: $\ell$ pasa por $(1, 2)$ y $(3, 4)$, de pendiente $\dfrac{4 - 2}{3 - 1} = 1$, luego $\ell\colon y = x + 1$, y $\ell(5) = 6$}{$\mathrm{Q}$ también está en $\ell$}
+\F{(2) Por (1), \M{g(x) = (x - 1)(x - 3)(x - 5) = x^3 - 9x^2 + 23x - 15}}{mónica, con raíces $1$, $3$ y $5$; coincide con $f(x) - (x + 1)$}
+\F{$g(2) = 1 \cdot (-1) \cdot (-3) = 3 > 0$ y $g(4) = 3 \cdot 1 \cdot (-1) = -3 < 0$}{signo en cada intervalo entre raíces simples: cambia en $x = 3$}
+\F{$\mathrm{C}$ queda sobre $\ell$ en $[1, 3]$ y bajo $\ell$ en $[3, 5]$: son dos regiones, y la integral se parte en $x = 3$}{raíz simple intermedia (\VerHerramienta{CAL.INTABS})}
+\F{Con $u = x - 3$: \M{g(x) = (u + 2)\,u\,(u - 2) = u^3 - 4u}}{centro en la raíz intermedia}
+\F{\Ini{A_1}{= \int_1^3 g(x)\,dx = \int_{-2}^{0} \left(u^3 - 4u\right)du}}{$g \geq 0$ en $[1, 3]$}
+\F{\Sig{= \left[\dfrac{u^4}{4} - 2u^2\right]_{-2}^{0} = 0 - (4 - 8) = 4}}{primitiva y evaluación}
+\F{\Ini{A_2}{= -\int_3^5 g(x)\,dx = -\int_{0}^{2} \left(u^3 - 4u\right)du}}{$g \leq 0$ en $[3, 5]$: se cambia el signo}
+\F{\Sig{= -\left[\dfrac{u^4}{4} - 2u^2\right]_{0}^{2} = -(4 - 8) = 4}}{primitiva y evaluación}
+\F{\M{A = A_1 + A_2 = 4 + 4 = 8}}{suma de las dos regiones}
+\F{Comprobación: $u^3 - 4u$ es impar, de modo que \M{\int_1^5 g(x)\,dx = \int_{-2}^{2} \left(u^3 - 4u\right)du = 0}}{las dos áreas se compensan: esa integral no es el área}
+\end{Cuenta}
+\SiSeObtuvo{$0$ en (2)}{se integró $g$ de $1$ a $5$ sin partir en $x = 3$. La parte bajo $\ell$ cuenta con signo negativo y compensa exactamente la parte sobre $\ell$; el área suma los valores absolutos, $4 + 4 = 8$.}
+\end{SolucionPractica}

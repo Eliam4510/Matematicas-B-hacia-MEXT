@@ -1,0 +1,29 @@
+\begin{Herramienta}
+\begin{Resultado}
+Si $a_{j+1}-a_j=d$ para todo $j\ge1$, entonces, para índices positivos $k,n$,
+\[
+a_n=a_k+(n-k)d,\qquad S_n=\frac{n(a_1+a_n)}2.
+\]
+Conviene anclar los términos en el dato disponible. La suma $S_n$ tiene $n$ términos, de $a_1$ a $a_n$, ambos incluidos; la fórmula vale cualquiera que sea el signo de los términos y de $d$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{$a_n-a_k=(n-k)d$ para $n\ge k$}{suma de las $n-k$ diferencias consecutivas}
+\F{Para $n<k$, $a_k-a_n=(k-n)d$}{renglón anterior con $n$ y $k$ intercambiados}
+\F{$a_n=a_k+(n-k)d$}{despeje para $n<k$}
+\F{$a_j+a_{n+1-j}=a_1+a_n$}{los desplazamientos desde los extremos se cancelan}
+\F{$2S_n=n(a_1+a_n)$}{sumar la lista en orden directo y en orden inverso}
+\F{$S_n=n(a_1+a_n)/2$}{dividir el total de ambas listas entre dos}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item «Common difference» o «arithmetic progression»: escribir en función de $d$ todos los términos que aparecen, a partir de un solo término conocido.
+\item Si aparecen productos de términos, agrupar por potencias de $d$. Si además se da la suma de los primeros términos, resolver para un índice entero positivo.
+\item Para una suma de términos igualmente espaciados en índice, emplear los extremos y el número de términos de esa nueva progresión.
+\end{CuandoSirve}
+\begin{CuandoNoSirve}
+Si las diferencias consecutivas cambian, la fórmula de los extremos deja de valer en general: $1+2+4=7$, mientras que $3(1+4)/2=15/2$. En una progresión geométrica, usar la suma de potencias de la razón constante.
+\end{CuandoNoSirve}
+\end{Herramienta}

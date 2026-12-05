@@ -1,0 +1,82 @@
+% =====================================================================
+%  Cara B · MEXT 2015 · Sección 1 · Pregunta 3 (B2015-1-3)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+Una potencia de 2 cuyo exponente es un logaritmo en base 2: \idea{$2^y$ se obtiene sin calcular $y$}, porque $b^{\log_b u} = u$ (\VerHerramienta{LOG.PROP}). MEXT evalúa ese reconocimiento y un segundo: $x + \sqrt{x^2 + 1}$ y $\sqrt{x^2 + 1} - x$ son conjugados y su producto vale 1, de modo que cada uno es el inverso del otro y $2^{-y}$ también se obtiene sin calcular $y$. Procedemos así: hallar $2^y$, obtener $2^{-y}$ como su recíproco y restar; la casilla es el coeficiente de $x$.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif dato: y = log(x + sqrt(x**2 + 1), 2)
+\begin{Cuenta}
+\F{Dominio: $x + \sqrt{x^2 + 1} > 0$ para todo $x$ real}{$\sqrt{x^2 + 1} > \lvert x \rvert \ge -x$}
+\F{\M{2^y = 2^{\log_2\left(x + \sqrt{x^2 + 1}\right)} = x + \sqrt{x^2 + 1}}}{$b^{\log_b u} = u$ para $u$ positivo}
+\F{\M{\bigl(x + \sqrt{x^2 + 1}\bigr)\bigl(\sqrt{x^2 + 1} - x\bigr) = (x^2 + 1) - x^2 = 1}}{diferencia de cuadrados}
+\F{\M{2^{-y} = \dfrac{1}{2^y} = \dfrac{1}{x + \sqrt{x^2 + 1}} = \sqrt{x^2 + 1} - x}}{el producto vale 1: los dos factores son recíprocos}
+\F{\Ini{2^y - 2^{-y}}{= \bigl(x + \sqrt{x^2 + 1}\bigr) - \bigl(\sqrt{x^2 + 1} - x\bigr)}}{sustituir}
+\F{\Sig{= 2x}}{los radicales se cancelan; la casilla es el coeficiente de $x$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{2}}
+
+\begin{Discusion}
+\Apartado{Generalización: cualquier base y cualquier coeficiente}Para $b > 0$ con $b \neq 1$ y $u$ real, si $y = \log_b\bigl(u + \sqrt{u^2 + 1}\bigr)$, la cuenta de la Solución vale con $b^y$ en lugar de $2^y$:
+% verif: limpiar
+% verif dato: y = log(u + sqrt(u**2 + 1), 5); b = 5
+\begin{Cuenta}
+\F{$b^y = u + \sqrt{u^2 + 1}$ y $b^{-y} = \sqrt{u^2 + 1} - u$}{misma cuenta; $b$ solo interviene en $b^{\log_b t} = t$}
+\F{\M{b^y - b^{-y} = 2u}}{los radicales se cancelan}
+\F{\M{b^y + b^{-y} = 2\sqrt{u^2 + 1}}}{ahora se cancelan los $u$}
+\end{Cuenta}
+El renglón $b^y + b^{-y}$ no interviene en la casilla: es la otra mitad del par $b^y \pm b^{-y}$ y, con $t = y \ln b$, vale $2\cosh t$, la contrapartida del seno hiperbólico del apartado siguiente.
+
+Si el argumento lleva $kx$ en lugar de $x$, es decir, $y = \log_b\bigl(kx + \sqrt{k^2x^2 + 1}\bigr)$, basta tomar $u = kx$: la casilla vale $2k$, no 2.
+
+\Apartado{La matemática detrás: el seno hiperbólico}Con otro nombre, el enunciado es la identidad $2\sinh t = e^t - e^{-t}$, donde $\sinh t = (e^t - e^{-t})/2$ y la función $x \mapsto \ln\bigl(x + \sqrt{x^2 + 1}\bigr)$ es su inversa. Se demuestra paso a paso, con $s = e^t$:
+% verif: limpiar
+% verif dato: x = (exp(t) - exp(-t))/2; s = exp(t)
+\begin{Cuenta}
+\F{$x = \sinh t = \dfrac{s - 1/s}{2}$, con $s = e^t > 0$}{definición de $\sinh$}
+\F{\M{s^2 - 2xs - 1 = 0}}{multiplicar por $2s$}
+\F{\M{s = x \pm \sqrt{x^2 + 1}}}{fórmula cuadrática: $D/4 = x^2 + 1$}
+\F{\M{x - \sqrt{x^2 + 1} < 0}: se descarta}{$s > 0$}
+\F{\M{e^t = x + \sqrt{x^2 + 1}}, de donde $t = \ln\bigl(x + \sqrt{x^2 + 1}\bigr)$}{definición de logaritmo}
+\end{Cuenta}
+En el problema, $y = \log_2\bigl(x + \sqrt{x^2 + 1}\bigr) = t/\ln 2$ con $\sinh t = x$, de modo que $2^y = e^t$ y $2^y - 2^{-y} = 2\sinh t = 2x$.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif dato: x = 3/4
+% verif: y = 1; c = 2
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · solo si la respuesta es una constante}
+\begin{Cuenta}
+\F{\M{x = \dfrac{3}{4}:\quad \sqrt{x^2 + 1} = \sqrt{\dfrac{25}{16}} = \dfrac{5}{4}}}{terna 3, 4, 5: el radical sale exacto}
+\F{\M{2^y = \dfrac{3}{4} + \dfrac{5}{4} = 2,\quad y = 1}}{$b^{\log_b u} = u$}
+\F{\M{2^1 - 2^{-1} = \dfrac{3}{2} = c \cdot \dfrac{3}{4}}, de donde $c = 2$}{la casilla es el cociente por $x$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · ecuación de segundo grado en $t = 2^y$, sin buscar el conjugado}
+% verif: limpiar
+% verif dato: y = log(x + sqrt(x**2 + 1), 2); t = x + sqrt(x**2 + 1)
+\begin{Cuenta}
+\F{\M{t - x = \sqrt{x^2 + 1}}}{$t = 2^y = x + \sqrt{x^2 + 1}$, con el radical aislado}
+\F{\M{(t - x)^2 = x^2 + 1 \iff t^2 - 2xt - 1 = 0}}{elevar al cuadrado y reducir}
+\F{\M{t - \dfrac{1}{t} = 2x}}{dividir entre $t > 0$}
+\end{Cuenta}
+El método directo no demuestra nada: confía en que el enunciado fija una constante y solo da la casilla. Exige $x \neq 0$, pues $x = 0$ da $0 = c \cdot 0$, y conviene un $x$ de radical exacto ($\frac{3}{4}$ o $\frac{4}{3}$). El método general demuestra la identidad completa y no pide reconocer el conjugado; el de la Solución deja además calculadas $2^y$ y $2^{-y}$ por separado. La sustitución de la potencia por $t$, que convierte su inverso en $1/t$ (allí, $t = 2^x$), es la de \VerProblema{B2012-1-2}, donde aparece $t - 1/t$, y la de \VerProblema{B2018-1-2}, con otro coeficiente en $t$; la combinación $a - 1/a$ es la de \VerProblema{B2007-1-2}, y el recíproco de un binomio con raíces escrito como su conjugado ya apareció en \VerProblema{B2013-1-4}.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{$2^{-y} = x - \sqrt{x^2 + 1}$, porque «el inverso cambia el signo del radical»; entonces $2^y - 2^{-y} = \bigl(x + \sqrt{x^2 + 1}\bigr) - \bigl(x - \sqrt{x^2 + 1}\bigr) = 2\sqrt{x^2 + 1}$.}
+\DondeError{El inverso de $x + \sqrt{x^2 + 1}$ es $\sqrt{x^2 + 1} - x$, no $x - \sqrt{x^2 + 1}$: difieren en el signo, y $x - \sqrt{x^2 + 1}$ es negativo para todo $x$, mientras que $2^{-y}$ es una potencia y es positiva. Además, el resultado $2\sqrt{x^2 + 1}$ no es un número por $x$.}
+\Comprobacion{Con $x = 0$: $y = \log_2 1 = 0$ y $2^0 - 2^0 = 0$, pero $2\sqrt{0 + 1} = 2$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla $b^{\log_b u} = u$ para $b > 0$, $b \neq 1$ y $u > 0$: una potencia con un logaritmo de su misma base en el exponente se evalúa sin calcular el logaritmo.
+\Regla $\bigl(x + \sqrt{x^2 + 1}\bigr)\bigl(\sqrt{x^2 + 1} - x\bigr) = 1$: cuando la diferencia de cuadrados vale 1, los conjugados son recíprocos y $b^{-y}$ sale sin esfuerzo; si vale $c \neq 0$, el recíproco es el conjugado dividido entre $c$.
+\Regla Si la casilla es una constante, probar un $x$ que haga exacto el radical ($x = 3/4$ da $\sqrt{x^2 + 1} = 5/4$) permite verificar el resultado en un minuto.
+\end{LoQueTeLlevas}

@@ -1,0 +1,81 @@
+% =====================================================================
+%  Cara B · MEXT 2019 · Sección 1 · Pregunta 4 (B2019-1-4)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[La recta gira alrededor de $\mathrm{P}(5, 3)$. Las dos tangentes (azul) tocan a la circunferencia $x^2 + y^2 = 9$ en $\mathrm{A}$ y en $\mathrm{T}$ y marcan los extremos del intervalo de pendientes.]{solucion}
+\begin{Estrategia}
+La recta $y = m(x - 5) + 3$ pasa siempre por $\mathrm{P}(5, 3)$ y gira al variar $m$. Corta a la circunferencia mientras la distancia de su centro, el origen, a ella no supera $r$, y deja de cortarla al pasar por la tangente. Por eso los extremos del intervalo, $0$ y \cnum{1}, son las pendientes de las dos tangentes por $\mathrm{P}$ (\VerHerramienta{GEO.TANG}). MEXT evalúa esa lectura de «si y solo si» como tangencia en los extremos, en un problema inverso: $r$ no se da, se deduce de uno de ellos. La condición «distancia $\le r$» se escribe como una desigualdad cuadrática en $m$ (\VerHerramienta{GEO.CIRREC}); como $m = 0$ es un extremo, la cuadrática se anula en $0$ y eso da $r$; después se resuelve la desigualdad.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif dato: u = 5; w = 3
+% verif: r = 3; m2 = Rational(15, 8)
+\begin{Cuenta}
+\F{La recta es $y = m(x - 5) + 3$, es decir,\newline
+   \M{mx - y + 3 - 5m = 0}}{forma general}
+\F{\M{d(m) = \dfrac{\lvert 3 - 5m \rvert}{\sqrt{m^2 + 1}}}}{distancia del centro $(0, 0)$ a la recta}
+\F{La recta corta a la circunferencia si y solo si\newline
+   \M{d(m) \le r \iff (3 - 5m)^2 \le r^2\,(m^2 + 1)}}{se elevan al cuadrado ambos miembros, no negativos}
+\F{\M{g(m) = (25 - r^2)\,m^2 - 30m + 9 - r^2 \le 0}}{se desarrolla $(3 - 5m)^2$ y se pasa todo al primer miembro}
+\end{Cuenta}
+Según el enunciado, las soluciones de $g(m) \le 0$ son exactamente $0 \le m \le \cnum{1}$. Como $g$ es continua, en cada extremo del intervalo vale $g = 0$: la recta es tangente.
+\begin{Cuenta}
+\F{\M{g(0) = 9 - r^2 = 0 \iff r = 3}}{$m = 0$ es un extremo; $r > 0$}
+\F{Con $r = 3$:\newline
+   \M{g(m) = 16\,m^2 - 30m \le 0}}{$25 - 9 = 16$ y $9 - 9 = 0$}
+\F{\M{2m\,(8m - 15) \le 0 \iff 0 \le m \le \dfrac{15}{8}}}{parábola abierta hacia arriba: $\le 0$ entre sus raíces}
+\F{Comprobación: con $m = 1$, $d = \sqrt{2} < 3$ (corta); con $m = -1$, $d = 4\sqrt{2} > 3$, y con $m = 2$, $d = \dfrac{7}{\sqrt{5}} > 3$ (no cortan)}{el intervalo hallado es el de $d(m) \le 3$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 5 puntos a cada casilla.]{\Valor{1}{$\frac{15}{8}$}\Valor{2}{$3$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Con otro punto $\mathrm{P}(u, w)$ y otra circunferencia de centro en el origen, la condición de corte es la misma desigualdad cuadrática; aquí, $u = 5$ y $w = 3$ (\VerHerramienta{GEO.TANG}). Si $\lvert u \rvert > r$, sus raíces $m_1 < m_2$ son las pendientes de las tangentes, y la suma y el producto de raíces dan la otra tangente sin resolver nada:
+% verif dato: u = 5; w = 3; r = 3
+% verif: s = Rational(15, 8); prod = 0
+\begin{Cuenta}
+\F{\M{(u^2 - r^2)\,m^2 - 2uw\,m + w^2 - r^2 \le 0}}{condición de corte, como $g(m) \le 0$}
+\F{\M{m_1 + m_2 = \dfrac{2uw}{u^2 - r^2} = \dfrac{30}{16} = \dfrac{15}{8}}}{suma de las raíces}
+\F{\M{m_1 m_2 = \dfrac{w^2 - r^2}{u^2 - r^2} = \dfrac{0}{16} = 0}}{producto de las raíces; $w = r$}
+\F{Una raíz es $0$; la otra es $\dfrac{15}{8}$}{la suma es $\frac{15}{8}$}
+\end{Cuenta}
+La hipótesis $\lvert u \rvert > r$ no hace falta suponerla: la impone el enunciado, como se explica en el tercer paso del apartado siguiente.
+
+\Apartado{La matemática detrás}Las rectas por un punto exterior $\mathrm{P}$ que cortan a una circunferencia llenan el ángulo que forman las dos tangentes por $\mathrm{P}$ (y su opuesto por el vértice). La pendiente $m$ recorre un intervalo cuyos extremos son las de esas tangentes, porque $d(m) \le r$ es una desigualdad en $m$ y su frontera es $d(m) = r$. Para pasar de la geometría a la cuenta hay tres pasos, y en cada uno interviene una hipótesis:
+\begin{Lista}
+\item \Entrada{Distancia.} Una recta corta a la circunferencia si y solo si la distancia del centro a ella es a lo sumo $r$; con igualdad, la recta es tangente.
+\item \Entrada{Cuadrado.} Los dos miembros de $d(m) \le r$ no son negativos, de modo que elevarlos al cuadrado conserva la equivalencia. Queda $g(m) \le 0$, una cuadrática en $m$.
+\item \Entrada{Signo.} Si el coeficiente de $m^2$ es positivo ($r < 5$ aquí), $g(m) \le 0$ se cumple exactamente entre las dos raíces. Si fuera negativo ($r > 5$), se cumpliría fuera de ellas o, si $g$ no tuviera dos raíces reales distintas ($r \ge \sqrt{34}$, cuando $\mathrm{P}$ deja de ser exterior), para todo $m$; y si fuera nulo ($r = 5$), la desigualdad sería lineal: en ningún caso el conjunto sería un intervalo acotado. Geométricamente, con $r \ge 5$ la vertical $x = 5$ por $\mathrm{P}$ corta o toca a la circunferencia y las rectas casi verticales también la cortan (con $r = 5$, solo las de pendiente positiva), de modo que el conjunto de pendientes no estaría acotado y no podría ser $0 \le m \le \cnum{1}$; el enunciado obliga a $r < 5$, y $r = 3$ lo cumple.
+\end{Lista}
+La configuración, un punto exterior y las tangentes a una circunferencia, es la de \VerProblema{B2008-1-4}, donde se pide la longitud de la tangente en lugar de su pendiente. En \VerProblema{B2017-1-4}, la recta también gira alrededor de un punto fijo y se escribe con un parámetro, pero el punto está sobre la circunferencia y lo que se busca es el segundo punto de corte.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · una tangente horizontal y centro en el origen}
+\begin{Cuenta}
+\F{La recta $y = 3$ es el extremo $m = 0$, luego es tangente y $r = 3$}{distancia del origen a $y = 3$}
+\F{$\mathrm{OP}$ forma con el eje $x$ el ángulo $\theta$, con\newline
+   \M{\tan\theta = \dfrac{3}{5}}}{pendiente de $\mathrm{OP}$}
+\F{La otra tangente es la simétrica de $y = 3$ respecto de $\mathrm{OP}$ y forma con el eje $x$ el ángulo $2\theta$}{$\mathrm{OP}$ es bisectriz del ángulo entre las tangentes}
+\F{\Ini{m}{= \tan 2\theta = \dfrac{2\tan\theta}{1 - \tan^2\theta}}}{ángulo doble}
+\F{\Sig{= \dfrac{6/5}{16/25} = \dfrac{15}{8}}}{con $\tan\theta = \frac{3}{5}$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · distancia al centro y desigualdad cuadrática, como en la Solución}
+Sirve con cualquier punto, aunque ninguna tangente sea horizontal o vertical, y con el centro en cualquier lugar (basta sustituir $u = x_1 - p$ y $w = y_1 - q$). El método directo es más corto, pero exige conocer una tangente y medir las inclinaciones desde la tangente conocida; además, la fórmula de $\tan 2\theta$ no sirve si $2\theta = 90^\circ$, porque entonces la otra tangente es vertical y no tiene pendiente. La suma de raíces de la Generalización es otra vía igual de rápida.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Escribir la distancia del origen a $mx - y + 3 - 5m = 0$ como $\lvert 3 + 5m \rvert / \sqrt{m^2 + 1}$. Con $r = 3$ queda $(3 + 5m)^2 \le 9(m^2 + 1)$, es decir, $16m^2 + 30m \le 0$, de donde $-\frac{15}{8} \le m \le 0$, y se contesta $\cnum{1} = -\frac{15}{8}$.}
+\DondeError{El numerador es el valor de $mx - y + 3 - 5m$ en el centro $(0, 0)$, que es $3 - 5m$: el término $-5m$ conserva su signo. Con $+5m$ la recta sería $y = m(x + 5) + 3$, que pasa por $(-5, 3)$, el simétrico de $\mathrm{P}$ respecto del eje $y$, y sus pendientes que cortan son las opuestas.}
+\Comprobacion{La recta de $\mathrm{P}$ al centro, de pendiente $\frac{3}{5}$, pasa por el origen y por tanto corta a la circunferencia. Esa pendiente pertenece a $0 \le m \le \frac{15}{8}$ y no a $-\frac{15}{8} \le m \le 0$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En un haz de rectas por un punto exterior a una circunferencia, las que la cortan son las de pendiente comprendida entre las de las dos tangentes, siempre que la vertical por el punto no corte a la circunferencia; en los extremos, la distancia del centro a la recta es $r$.
+\Regla Para rectas de pendiente $m$ por $(x_1,y_1)$, con centro $(p,q)$, radio $r$, $u=x_1-p$ y $w=y_1-q$, la condición de corte es $g(m) = (u^2 - r^2)\,m^2 - 2uw\,m + w^2 - r^2 \le 0$. Si un extremo del intervalo es dato, $g$ se anula en él: da la incógnita $r$ y, si $u^2\ne r^2$, con la suma de raíces $\frac{2uw}{u^2 - r^2}$, el otro extremo.
+\Regla Desde un punto exterior, las dos tangentes son simétricas respecto de la recta que lo une con el centro. Si esa recta tiene inclinación $\theta$ y una tangente es horizontal, la otra tiene inclinación $2\theta$ módulo $180^\circ$.
+\end{LoQueTeLlevas}

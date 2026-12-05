@@ -1,0 +1,10 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "\\dfrac{(b-a)^3}{6}",
+  "-b-\\dfrac{1}{2b}",
+  "\\dfrac{4}{3}",
+  "\\dfrac{1}{2}"
+ ],
+ "notas": "Area de segmento parabolico (b-a)^3/6; pendiente a+b por 2b = -1; S=(2b+1/(2b))^3/6, AM-GM da minimo en b=1/2."
+}

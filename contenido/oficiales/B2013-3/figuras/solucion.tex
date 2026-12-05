@@ -1,0 +1,41 @@
+% Figura de la solución · MEXT 2013 · Sección 3
+% y = |x^2 - 3x + 2| (trazo principal): la parábola, con el tramo 1 < x < 2
+% reflejado sobre el eje x (tramo reflejado de altura 1/4 en x = 3/2). La recta y = mx
+% con m = 1/10 (azul) corta la gráfica en cuatro puntos, de abscisas
+% (31 ± sqrt(161))/20 y (29 ± sqrt(41))/20. La recta discontinua, de pendiente
+% 3 - 2 sqrt(2), es tangente al tramo reflejado en x = sqrt(2): es el caso límite.
+% Ventana x en [-0.25, 3.0], y en [-0.15, 2.15]; escala 11.2 mm por unidad en x
+% (36.4 mm de ventana más rótulos, cabe en 41.9 mm) y 16 mm en y.
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=11.2mm, y=16mm,
+  xmin=-0.25, xmax=3.0, ymin=-0.15, ymax=2.15,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick={1,2}, ytick=\empty,
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south, yshift=1.8mm, inner sep=1.2pt},
+]
+% recta tangente al tramo reflejado, m = 3 - 2 sqrt(2) (referencia: discontinua)
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=0:3, samples=2] {0.171573*x};
+% y = |x^2 - 3x + 2|: tres tramos
+\addplot[line width=.7pt, color=tinta, domain=0:1, samples=24, smooth] {x^2 - 3*x + 2};
+\addplot[line width=.7pt, color=tinta, domain=1:2, samples=24, smooth] {-(x^2 - 3*x + 2)};
+\addplot[line width=.7pt, color=tinta, domain=2:3, samples=24, smooth] {x^2 - 3*x + 2};
+% recta y = mx con m = 1/10 (elemento buscado)
+\addplot[line width=.9pt, color=azul, domain=0:3, samples=2] {0.1*x};
+% las cuatro soluciones (resultado)
+\fill[color=azul] (axis cs:0.9156,0.09156) circle[radius=.65mm];
+\fill[color=azul] (axis cs:1.1298,0.11298) circle[radius=.65mm];
+\fill[color=azul] (axis cs:1.7702,0.17702) circle[radius=.65mm];
+\fill[color=azul] (axis cs:2.1844,0.21844) circle[radius=.65mm];
+% punto de tangencia del caso límite (dato de referencia)
+\draw[line width=.5pt, color=gris60, fill=papel] (axis cs:1.4142,0.2426) circle[radius=.6mm];
+% rótulos
+\node[anchor=west, inner sep=1pt] at (axis cs:0.28,1.85) {$y = |x^2 - 3x + 2|$};
+\end{axis}
+\end{tikzpicture}%

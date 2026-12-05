@@ -1,0 +1,91 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2016 · Sección 1 · Pregunta 1 (B2016-1-1)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Fijar el dominio $x > 0$ antes de transformar la ecuación.}
+\Pista{Como $4 = 2^2$, pasar $\log_2 6$ y $\frac{1}{2}$ a base $4$ (o $\log_4 x$ a base $2$).}
+\Pista{Escribir $\log_2 6 = \log_4 36$ y $\frac{1}{2} = \log_4 2$, y reunir el lado izquierdo en un cociente.}
+\Respuesta{\Valor{1}{18}}
+% verif: x = 18
+\begin{Cuenta}
+\F{Dominio: $x > 0$}{argumento de $\log_4 x$}
+\F{$\log_2 6 = \log_{2^2} 6^2 = \log_4 36$ y $\dfrac{1}{2} = \log_4 4^{1/2} = \log_4 2$}{unificación a base $4$}
+\F{\M{\log_4 36 - \log_4 x = \log_4 2 \iff \log_4\dfrac{36}{x} = \log_4 2}}{diferencia de logaritmos}
+\F{\M{\dfrac{36}{x} = 2 \iff x = 18}}{inyectividad de $\log_4$; $18 > 0$}
+\F{Comprobación: $\log_2 6 - \log_4 18 = \log_2 6 - \log_2\sqrt{18} = \log_2\sqrt{2} = \dfrac{1}{2}$}{en base $2$}
+\end{Cuenta}
+\SiSeObtuvo{$x = 3$}{al pasar $\log_2 6$ a base $4$ no se elevó el argumento al cuadrado (se escribió $\log_4 6$ en lugar de $\log_4 36$). Comprobación: $\log_2 6 - \log_4 3 = \log_4 12 \neq \frac{1}{2}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Establecer el dominio original exigiendo que ambos argumentos sean positivos.}
+\Pista{Al pasar $\log_2(x + 1)$ a base $4$ como $\log_4(x + 1)^2$, el cuadrado puede introducir una solución extraña.}
+\Pista{Resolver la ecuación cuadrática resultante y descartar cualquier raíz fuera del dominio original.}
+\Respuesta{$x = 3$.}
+\begin{Cuenta}
+\F{Dominio original: $x + 1 > 0$ y $x + 5 > 0$, es decir, $x > -1$}{ambos argumentos positivos}
+\F{$\log_2(x + 1) = \log_4(x + 1)^2$ y $\dfrac{1}{2} = \log_4 2$}{base $4 = 2^2$, con $x + 1 > 0$}
+\F{\M{\log_4\dfrac{(x + 1)^2}{x + 5} = \log_4 2 \iff \dfrac{(x + 1)^2}{x + 5} = 2}}{inyectividad de $\log_4$}
+\F{\M{x^2 + 2x + 1 = 2x + 10 \iff x^2 = 9}}{multiplicar por $x + 5 > 0$}
+\F{Candidatos: $x = 3$ o $x = -3$; por el dominio $x > -1$, se descarta $x = -3$}{$-3 + 1 = -2 < 0$}
+\F{Comprobación con $x = 3$: $\log_2 4 - \log_4 8 = 2 - \dfrac{3}{2} = \dfrac{1}{2}$}{única solución válida}
+\end{Cuenta}
+\SiSeObtuvo{$x = 3$ y $x = -3$}{elevar $x + 1$ al cuadrado amplió el dominio y permitió que $x = -3$ satisficiera $\log_4\bigl((-2)^2\bigr) - \log_4 2 = \frac{1}{2}$, pero $\log_2(-2)$ no existe en $\mathbb{R}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Fijar el dominio $x > 0$ y pasar $\log_{25} x$ a base $5$.}
+\Pista{Con $t = \log_5 x$, que toma cualquier valor real cuando $x > 0$, la ecuación es una cuadrática en $t$.}
+\Pista{Cada raíz $t$ da una solución $x = 5^t > 0$: ninguna se descarta por su signo.}
+\Respuesta{$x = 25$ y $x = \frac{1}{25}$.}
+\begin{Cuenta}
+\F{Dominio: $x > 0$; sea $t = \log_5 x$, que toma todo valor real cuando $x > 0$}{biyección $x > 0 \leftrightarrow t \in \mathbb{R}$}
+\F{$\log_{25} x = \log_{5^2} x = \dfrac{1}{2}\log_5 x = \dfrac{t}{2}$}{$\log_{b^k} u = \frac{1}{k}\log_b u$}
+\F{\M{t \cdot \dfrac{t}{2} = 2 \iff t^2 = 4 \iff t = \pm 2}}{ecuación cuadrática en $t$}
+\F{$t = 2$ da $x = 5^2 = 25$; $t = -2$ da $x = 5^{-2} = \dfrac{1}{25}$}{$x = 5^t > 0$ para todo $t$ real}
+\F{Comprobación: $\log_5 25 \cdot \log_{25} 25 = 2 \cdot 1 = 2$ y $\log_5\dfrac{1}{25} \cdot \log_{25}\dfrac{1}{25} = (-2)(-1) = 2$}{las dos soluciones cumplen la ecuación}
+\end{Cuenta}
+\SiSeObtuvo{$x = 25$ solamente}{se descartó $t = -2$ por creer que el logaritmo debe ser positivo; pero $x = \frac{1}{25} > 0$ está en el dominio y cumple la ecuación, pues $(-2)(-1) = 2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Hay dos logaritmos con bases distintas, $9$ y $3$: unificar primero las bases, como en el problema, para que quede una sola incógnita (\VerHerramienta{LOG.ECLOG}).}
+\Pista{Con $u = \log_3 x$ queda una ecuación con radical, $\sqrt{u + 6} = u$: elevar al cuadrado y no olvidar la condición de signo de la raíz (\VerHerramienta{ALG.RAD}).}
+\Pista{Resolver la cuadrática en $u$, quedarse solo con la raíz que cumple $u \ge 0$ y volver a $x = 3^u$.}
+\Respuesta{$x = 27$.}
+\begin{Cuenta}
+\F{Dominio: $x > 0$}{argumento de los logaritmos}
+\F{\M{2\log_9 x = 2 \cdot \dfrac{1}{2}\log_3 x = \log_3 x}}{$\log_{3^2} x = \frac{1}{2}\log_3 x$}
+\F{Con $u = \log_3 x$: \M{\sqrt{u + 6} = u \iff u + 6 = u^2 \ \text{y}\ u \ge 0}}{$\sqrt{A} = B \iff A = B^2$ y $B \ge 0$}
+\F{\M{u^2 - u - 6 = 0 \iff (u - 3)(u + 2) = 0}}{dos números de suma $-1$ y producto $-6$}
+\F{Raíces: $u = 3$ y $u = -2$}{producto nulo}
+\F{$u = -2 < 0$ no cumple $u \ge 0$ y se descarta}{raíz extraña: $\sqrt{-2 + 6} = 2 = -u$}
+\F{\M{\log_3 x = 3 \iff x = 3^3 = 27}}{definición de logaritmo; $27 > 0$}
+\F{Comprobación: $2\log_9 27 + 6 = 2 \cdot \dfrac{3}{2} + 6 = 9$ y $\sqrt{9} = 3 = \log_3 27$}{$9^{3/2} = 27$}
+\end{Cuenta}
+\SiSeObtuvo{$x = 27$ y $x = \frac{1}{9}$}{se dieron las dos raíces de la cuadrática en $u$ sin comprobar el signo. Con $x = \frac{1}{9}$ (que corresponde a $u = -2$) el lado izquierdo vale $\sqrt{2 \cdot (-1) + 6} = 2$ y el derecho, $\log_3\frac{1}{9} = -2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Pasar $\log_3 a$ a base $9$ con $\log_3 a = \log_9 a^2$ y escribir $\frac{1}{2} = \log_9 3$: la ecuación iguala dos logaritmos de base $9$.}
+\Pista{Queda $\frac{a^2}{75} = 3$. Al despejar $a$ aparecen dos signos: el dominio $a > 0$ decide cuál vale.}
+\Pista{En (2), la incógnita es la base y $x = 12$ es dato: pasar $\log_b 6$ a base $b^2$ y reducir el lado izquierdo a un solo logaritmo, $\log_{b^2}(\cdot) = \frac{1}{2}$.}
+\Respuesta{(1) $a = 15$. (2) $b = 3$.}
+\begin{Cuenta}
+\F{(1) Dominio: $a > 0$}{argumento de $\log_3 a$}
+\F{$\log_3 a = \log_{3^2} a^2 = \log_9 a^2$ y $\dfrac{1}{2} = \log_9 9^{1/2} = \log_9 3$}{$\log_b u = \log_{b^k} u^k$ con $k = 2$; $c = \log_b b^c$}
+\F{\M{\log_9 a^2 - \log_9 75 = \log_9 3 \iff \log_9\dfrac{a^2}{75} = \log_9 3}}{diferencia de logaritmos}
+\F{\M{\dfrac{a^2}{75} = 3 \iff a^2 = 225 \iff a = \pm 15}}{$\log_9$ es inyectiva}
+\F{Con $a > 0$: $a = 15$}{$-15$ queda fuera del dominio}
+\F{Comprobación: \Ini{\log_3 15 - \log_9 75}{= \log_3 15 - \log_3\sqrt{75}}}{$\log_9 u = \log_3\sqrt{u}$}
+\F{\SigA{= \log_3\dfrac{15}{5\sqrt{3}} = \log_3\sqrt{3} = \dfrac{1}{2}}}{$\sqrt{75} = 5\sqrt{3}$}
+\F{(2) Condiciones: $b > 0$ y $b \neq 1$; entonces también $b^2 > 0$ y $b^2 \neq 1$}{bases de $\log_b$ y de $\log_{b^2}$}
+\F{$\log_b 6 = \log_{b^2} 6^2 = \log_{b^2} 36$}{$\log_b u = \log_{b^k} u^k$ con $k = 2$}
+\F{Con $x = 12$: \M{\log_{b^2} 36 - \log_{b^2} 12 = \log_{b^2}\dfrac{36}{12} = \log_{b^2} 3}}{diferencia de logaritmos}
+\F{\M{\log_{b^2} 3 = \dfrac{1}{2} \iff \bigl(b^2\bigr)^{1/2} = 3 \iff b = 3}}{definición de logaritmo; $(b^2)^{1/2} = b$ porque $b > 0$}
+\F{Comprobación: $\log_3 6 - \log_9 12 = \log_9 36 - \log_9 12 = \log_9 3 = \dfrac{1}{2}$}{$9^{1/2} = 3$}
+\end{Cuenta}
+La ecuación $\log_3 a - \log_9 75 = c$ tiene, para cada $c$ real, una única solución $a > 0$, porque $\log_3 a$ es estrictamente creciente: el valor $a = 15$ es el único del inciso (1). En (2), la solución $x = 12$ determina también una sola base, $b = 3$, porque $b \mapsto (b^2)^{1/2} = b$ es inyectiva en $b > 0$; leída hacia atrás, la ecuación devuelve la base del problema a partir de su resultado. La raíz $-15$ no es solución de nada: $\log_3(-15)$ no existe.
+\SiSeObtuvo{(1) $a = \pm 15$}{se resolvió $a^2 = 225$ sin recordar que $a$ es el argumento de $\log_3 a$ y debe ser positivo. Con $a = -15$, $\log_3(-15)$ no existe en $\mathbb{R}$.}
+\SiSeObtuvo{(2) $b = 9$}{se despejó $b^2 = 9$ y se tomó $b^2$ por la base pedida. La base del primer logaritmo es $b$, y con $b = 9$ resulta $\log_9 6 - \log_{81} 12 = \log_{81} 3 = \frac{1}{4} \neq \frac{1}{2}$.}
+\end{SolucionPractica}

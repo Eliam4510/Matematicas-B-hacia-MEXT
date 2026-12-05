@@ -1,0 +1,34 @@
+% =====================================================================
+%  Día 7 · Semana 2 (repaso, 80 min, sin oficiales nuevos)
+%  La cabecera del día, el plan, los dos oficiales en frío (MEXT 2020 · Sección 1 · Pregunta 4, MEXT 2012 · Sección 1 · Pregunta 3),
+%  la corrección, los reintentos, la hoja de fórmulas de memoria y
+%  «Registro de trampas» los pone la clase. Aquí solo van:
+%    · Lo esencial de la semana: 10 reglas tomadas de los «Lo que te llevas»
+%      y de las 9 herramientas de la semana;
+%    · el mixto: 4 problemas de intercalado que obligan a elegir entre
+%      las Herramientas de la semana:
+%        1. polinomio mínimo y reducción + intersección cúbica–recta;
+%        2. sistema lineal homogéneo (determinante) + binomio de Newton;
+%        3. ecuaciones en enteros por factorización + divisores y primos;
+%        4. ecuaciones exponenciales + propiedades de los logaritmos.
+%  Soluciones en respuestas_dia7.tex; verificación en verificar.py.
+% =====================================================================
+\begin{LoEsencial}
+\Esencial{Para polinomios $P$ y $D$ ($\deg D \ge 1$), el resto $R$ ($\deg R < \deg D$) toma en cada raíz de $D$ el valor de $P$, y en una raíz doble $c$, también $R^{\prime}(c) = P^{\prime}(c)$; $(x - c)^2$ divide a $P$ si y solo si $P(c) = P^{\prime}(c) = 0$.}
+\Esencial{Si $m$ es mónico racional de grado $n$ con $m(\alpha) = 0$, para todo polinomio racional $P$ vale $P(\alpha) = r(\alpha)$ con $r$ resto de $P$ entre $m$ ($\deg r < n$); si $\alpha$ es irracional y raíz de una cuadrática racional y $u, v \in \mathbb{Q}$, $u\alpha + v \in \mathbb{Q} \iff u = 0$.}
+\Esencial{Las raíces $x_1, x_2, x_3$ de $ax^3 + bx^2 + cx + d = mx + n$ ($a \neq 0$; con multiplicidad, de modo que la tangencia cuenta doble, y complejas si las hay) suman $x_1 + x_2 + x_3 = -\frac{b}{a}$, independiente de $m$ y $n$; si dos son reales, la tercera también lo es, y las reales son las abscisas de los puntos comunes de la cúbica $y = ax^3 + bx^2 + cx + d$ y la recta no vertical $y = mx + n$.}
+\Esencial{Con todo pasado a un miembro, un sistema homogéneo $A\vec{x} = \vec{0}$ con $A$ real y cuadrada tiene solución no nula ($\vec{x} \neq \vec{0}$) si y solo si $\det A = 0$; si $\det A(a) = \alpha a^2 + \beta a + \gamma = 0$ ($\alpha \neq 0$ y discriminante $D > 0$), las dos raíces reales suman $-\frac{\beta}{\alpha}$ y multiplican $\frac{\gamma}{\alpha}$.}
+\Esencial{Para todo entero $n \ge 0$ y reales $a, b$: $(a + b)^n = \mathop{\sum}_{k=0}^{n} \binom{n}{k}\,a^{n-k}b^k$; el término $T_{k+1}$ es $\binom{n}{k}\,a^{n-k}b^k$ ($k$ entero, $0 \le k \le n$), con $k$ asignado al mismo sumando en toda la cuenta. Si $a = \alpha x^p$ y $b = \beta x^q$ ($p \neq q$), $T_{k+1} = \binom{n}{k}\,\alpha^{n-k}\beta^k x^{p(n-k) + qk}$, y si el exponente pedido no da un $k$ entero entre $0$ y $n$, su coeficiente es $0$.}
+\Esencial{Si $n = p_1^{a_1}\cdots p_k^{a_k} \ge 2$ ($p_i$ primos distintos, $a_i \ge 1$), el número y la suma de sus divisores positivos son $\tau(n) = \prod (a_i + 1)$ y $\sigma(n) = \prod (1 + p_i + \cdots + p_i^{a_i}) = \prod (p_i^{a_i + 1} - 1)/(p_i - 1)$ (con exponentes pequeños conviene la forma desarrollada); $\tau(n)$ es impar si y solo si $n$ es cuadrado perfecto.}
+\Esencial{Para enteros $p, q, r$ con $k = r + pq \neq 0$ y enteros incógnitas $a, b$, $ab - qa - pb = r$ si y solo si $(a - p)(b - q) = k$: el factor $b - q$ recorre los $2N$ divisores ($\pm$) de $k$, con $N$ el número de divisores positivos de $\lvert k \rvert$, y cada uno da una sola solución, $a = p + \frac{k}{b - q}$.}
+\Esencial{Para enteros positivos $x < y < z$ con $\frac{1}{x} + \frac{1}{y} + \frac{1}{z} = c$ ($c > 0$), $\frac{1}{c} < x < \frac{3}{c}$; para enteros positivos $x, y$ y entero $g \ge 1$, $\operatorname{mcd}(x, y) = g$ si y solo si $x = gm,\ y = gn$ con $m, n$ enteros positivos y $\operatorname{mcd}(m, n) = 1$.}
+\Esencial{Para $a > 0$ con $a \neq 1$, $a^u = a^v \iff u = v$ y $a^x = c \iff x = \log_a c$ si $c > 0$ (ninguna real si $c \le 0$); al sustituir $t = a^x$, se exige $t > 0$.}
+\Esencial{Para $b > 0$ ($b \neq 1$), $x, y > 0$ y $r \in \mathbb{R}$, se cumplen $\log_b b^r = r$ y $b^{\log_b x} = x$; además, $\log_b x^r = r\log_b x$, $\log_b(xy) = \log_b x + \log_b y$ y $\log_b\frac{x}{y} = \log_b x - \log_b y$; si $x \neq 0$, $\log_b x^2 = 2\log_b\lvert x\rvert$.}
+\end{LoEsencial}
+
+\begin{Mixto}
+\Intercalado{La recta $y = 3x + k$ corta a $y = x^3 - 7x^2 + px + 5$ ($k, p$ racionales) en un punto de abscisa $2 + \sqrt{5}$. Hallar $p$ y la abscisa racional de corte.}
+\Intercalado{Si $a > 0$ hace que $(a - 2)x + y - z = 0$, $x + (a - 2)y - z = 0$, $2x + 2y + (a + 3)z = 0$ tenga solución $(x, y, z) \neq (0, 0, 0)$, hallar $a$ y el coeficiente de $x^2$ en $\bigl(x^2 + \frac{a}{x}\bigr)^4$.}
+\Intercalado{Hallar cuántos pares de enteros $(a, b)$ cumplen $ab - 3a + 2b = 42$ y la suma de los valores de $b$ en las soluciones con $b > 3$.}
+\Intercalado{Si $x$ es la solución real de $4^x - 2^{x+2} - 12 = 0$, hallar el valor de $3x + 2\log_2 \frac{4}{3\sqrt{3}}$.}
+\end{Mixto}

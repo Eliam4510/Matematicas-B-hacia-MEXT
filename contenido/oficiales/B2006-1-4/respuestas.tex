@@ -1,0 +1,106 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2006 · Sección 1 · Pregunta 4 (B2006-1-4)
+%  Van al final de la semana. Cada práctica: pistas graduadas, Respuesta,
+%  solución completa (Cuenta) y, si conviene, «Si se obtuvo…».
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{La recta queda fijada por los dos primeros puntos: calcular el vector que va del primero al segundo.}
+\Pista{El tercer punto es $\mathrm{A} + t\,\overrightarrow{\mathrm{AB}}$: su tercera coordenada, que se conoce, da $t$.}
+\Pista{Con ese $t$ se obtienen la primera y la segunda coordenada (\VerHerramienta{VEC.PARAL}).}
+\Respuesta{\Valor{1}{12}\Valor{2}{14}}
+% verif: t = 5; p = 12; q = 14
+\begin{Cuenta}
+\F{\M{\overrightarrow{\mathrm{AB}} = (4 - 2,\ 2 - (-1),\ 7 - 3) = (2, 3, 4)}}{$\mathrm{B} - \mathrm{A}$, con $\mathrm{A}(2, -1, 3)$ y $\mathrm{B}(4, 2, 7)$}
+\F{\M{\overrightarrow{\mathrm{AC}} = (p - 2,\ q + 1,\ 23 - 3) = t\,(2, 3, 4)}}{$\mathrm{C}(p, q, 23)$ en la recta $\mathrm{AB}$}
+\F{Tercera componente: $20 = 4t$, de donde $t = 5$}{única coordenada conocida de $\mathrm{C}$}
+\F{Primera: $p - 2 = 2t = 10$, de donde $p = 12$}{}
+\F{Segunda: $q + 1 = 3t = 15$, de donde $q = 14$}{}
+\F{Comprobación: \M{\overrightarrow{\mathrm{AC}} = (12 - 2,\ 14 + 1,\ 20) = (10, 15, 20) = 5\,(2, 3, 4)}}{}
+\end{Cuenta}
+\SiSeObtuvo{$(10, 11)$}{la tercera diferencia se midió desde $\mathrm{B}$ ($23 - 7 = 16$, entre $4$ da $t = 4$) y las otras dos desde $\mathrm{A}$. Con ese $t$, $\mathrm{A} + 4\,\overrightarrow{\mathrm{AB}}$ tiene $z = 19$ y no $23$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Calcular $\overrightarrow{\mathrm{AB}}$ y mirar sus componentes: ¿alguna es nula?}
+\Pista{En (1), la coordenada $z$ de $\mathrm{C}$ fija $t$; después hay que comprobar que la coordenada $y$ también concuerda.}
+\Pista{En (2), la segunda componente de $\overrightarrow{\mathrm{AB}}$ es nula: todos los puntos de la recta tienen la misma $y$.}
+\Respuesta{(1) $p = 17$. (2) No existe tal $p$: la recta está contenida en el plano $y = 1$.}
+% verif: t = 5; p = 17
+\begin{Cuenta}
+\F{\M{\overrightarrow{\mathrm{AB}} = (5 - 2,\ 1 - 1,\ 3 - (-1)) = (3, 0, 4)}}{$\mathrm{B} - \mathrm{A}$}
+\F{(1) \Ini{\overrightarrow{\mathrm{AC}}}{= (p - 2,\ 1 - 1,\ 19 - (-1))}}{$\mathrm{C}(p, 1, 19)$ en la recta $\mathrm{AB}$}
+\F{\Sig{= (p - 2, 0, 20) = t\,(3, 0, 4)}}{paralelos: $\overrightarrow{\mathrm{AC}} = t\,\overrightarrow{\mathrm{AB}}$}
+\F{Tercera componente: $20 = 4t$, de donde $t = 5$}{la segunda, $0 = 0 \cdot t$, se cumple para todo $t$}
+\F{Primera: $p - 2 = 3t = 15$, de donde $p = 17$}{}
+\F{(2) \Ini{\overrightarrow{\mathrm{AD}}}{= (p - 2,\ 3 - 1,\ 19 - (-1))}}{$\mathrm{D}(p, 3, 19)$ en la recta $\mathrm{AB}$}
+\F{\Sig{= (p - 2, 2, 20) = t\,(3, 0, 4)}}{paralelos: $\overrightarrow{\mathrm{AD}} = t\,\overrightarrow{\mathrm{AB}}$}
+\F{Segunda componente: $0 \cdot t$ vale $0$ para todo $t$, y la de $\overrightarrow{\mathrm{AD}}$ es $2$}{no se cumple con ningún $t$ ni ningún $p$}
+\end{Cuenta}
+Las razones $\frac{x - 2}{3}$, $\frac{y - 1}{0}$ y $\frac{z + 1}{4}$ no pueden igualarse porque la segunda no existe; con el parámetro $t$ no hay división y el caso se resuelve igual.
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{La recta es $\mathrm{A} + t\,\overrightarrow{\mathrm{AB}}$: escribir sus tres coordenadas en función de $t$.}
+\Pista{Cada condición, $z = 0$ en (1) y $x = y$ en (2), es una ecuación lineal en $t$.}
+\Pista{Sustituir el valor de $t$ en las tres coordenadas.}
+\Respuesta{\Valor{1}{2}\Valor{2}{$\frac{1}{2}$}\Valor{3}{$-1$}\Valor{4}{$-1$}\Valor{5}{$-6$}}
+% verif: t = -1/2
+\begin{Cuenta}
+\F{\M{\overrightarrow{\mathrm{AB}} = (5 - 3,\ 2 - 1,\ 6 - 2) = (2, 1, 4)}}{$\mathrm{B} - \mathrm{A}$}
+\F{\M{\mathrm{P}(t) = (3 + 2t,\ 1 + t,\ 2 + 4t)}}{$\mathrm{P} = \mathrm{A} + t\,\overrightarrow{\mathrm{AB}}$}
+\F{(1) $z = 0$: $2 + 4t = 0$, de donde $t = -\dfrac{1}{2}$}{la tercera coordenada de $\mathrm{P}(t)$}
+\F{Con $t = -\dfrac{1}{2}$: $3 + 2\left(-\dfrac{1}{2}\right) = 2$ y $1 + \left(-\dfrac{1}{2}\right) = \dfrac{1}{2}$}{las otras dos coordenadas}
+% verif: t = -2
+\F{(2) $x = y$: $3 + 2t = 1 + t$, de donde $t = -2$}{primera y segunda coordenadas iguales}
+\F{Con $t = -2$: $3 + 2(-2) = -1$, $1 + (-2) = -1$ y $2 + 4(-2) = -6$}{las tres coordenadas}
+\end{Cuenta}
+\SiSeObtuvo{$\left(4, \frac{3}{2}\right)$ en (1)}{se despejó $t = +\frac{1}{2}$ en lugar de $-\frac{1}{2}$. Con ese $t$, $z = 2 + 4 \cdot \frac{1}{2} = 4$ y no $0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Los puntos de $\ell$ son $\mathrm{A} + t\,\overrightarrow{\mathrm{AB}}$ (\VerHerramienta{VEC.PARAL}). Con esas coordenadas, $\lvert\mathrm{PQ}\rvert^2$ es una función de $t$.}
+\Pista{Minimizar $\lvert\mathrm{PQ}\rvert$ equivale a minimizar $\lvert\mathrm{PQ}\rvert^2$, que es un polinomio de segundo grado en $t$: se deriva, se anula la derivada y se estudia su signo (\VerHerramienta{CAL.EXTR}).}
+\Pista{Para (3), calcular $\overrightarrow{\mathrm{PQ}}$ con el $\mathrm{P}$ hallado y su producto escalar con $\overrightarrow{\mathrm{AB}}$.}
+\Respuesta{(1) $\lvert\mathrm{PQ}\rvert^2 = 14t^2 + 28t + 19$. (2) $\mathrm{P}(0, -1, 2)$, a distancia mínima $\sqrt{5}$. (3) $\overrightarrow{\mathrm{PQ}} \cdot \overrightarrow{\mathrm{AB}} = 0$.}
+\begin{Cuenta}
+\F{(1) \M{\overrightarrow{\mathrm{AB}} = (2 - 1,\ 5 - 2,\ 6 - 4) = (1, 3, 2)}}{coordenadas de $\mathrm{B}$ menos las de $\mathrm{A}$}
+\F{\M{\mathrm{P}(t) = \mathrm{A} + t\,\overrightarrow{\mathrm{AB}} = (1 + t,\ 2 + 3t,\ 4 + 2t)}}{puntos de la recta $\mathrm{AB}$ (\VerHerramienta{VEC.PARAL})}
+\F{\Ini{\lvert\mathrm{PQ}\rvert^2}{= (1 + t - 2)^2 + (2 + 3t + 1)^2 + (4 + 2t - 1)^2}}{$\mathrm{P} - \mathrm{Q}$ componente a componente, con $\mathrm{Q}(2, -1, 1)$}
+\F{\Sig{= (t - 1)^2 + (3t + 3)^2 + (2t + 3)^2}}{}
+\F{\Sig{= t^2 - 2t + 1 + 9t^2 + 18t + 9 + 4t^2 + 12t + 9}}{cuadrado de cada binomio}
+\F{\Sig{= 14t^2 + 28t + 19}}{sumar los términos semejantes}
+\F{(2) Sea $f(t) = 14t^2 + 28t + 19$: \M{f'(t) = 28t + 28 = 28\,(t + 1)}}{derivada de un polinomio}
+\F{$f' < 0$ si $t < -1$ y $f' > 0$ si $t > -1$: $f$ tiene un mínimo global en $t = -1$}{único crítico, con cambio de signo de $-$ a $+$ (\VerHerramienta{CAL.EXTR})}
+\F{$\lvert\mathrm{PQ}\rvert = \sqrt{f(t)}$ y la raíz cuadrada es creciente: $\lvert\mathrm{PQ}\rvert$ también es mínima en $t = -1$}{$\sqrt{u}$ crece con $u \ge 0$}
+\F{\M{\mathrm{P}(-1) = (1 - 1,\ 2 - 3,\ 4 - 2) = (0, -1, 2)}}{sustituir $t = -1$ en $\mathrm{P}(t)$}
+\F{\M{f(-1) = 14 - 28 + 19 = 5}, de modo que la distancia mínima es $\sqrt{5}$}{valor mínimo de $\lvert\mathrm{PQ}\rvert^2$}
+\F{(3) \M{\overrightarrow{\mathrm{PQ}} = (2 - 0,\ -1 + 1,\ 1 - 2) = (2, 0, -1)}}{$\mathrm{Q} - \mathrm{P}$, con $\mathrm{P}(0, -1, 2)$}
+\F{\M{\overrightarrow{\mathrm{PQ}} \cdot \overrightarrow{\mathrm{AB}} = 2 \cdot 1 + 0 \cdot 3 + (-1) \cdot 2 = 0}}{producto escalar nulo: perpendiculares (\VerHerramienta{VEC.PARAL})}
+\F{\M{\lvert\overrightarrow{\mathrm{PQ}}\rvert = \sqrt{4 + 0 + 1} = \sqrt{5}}}{coincide con la distancia mínima de (2)}
+\F{El resultado de (3) no es casual:\newline
+   \M{f'(t) = 2\,(\mathrm{P} - \mathrm{Q}) \cdot \overrightarrow{\mathrm{AB}}}}{derivar $\lvert\mathrm{P} - \mathrm{Q}\rvert^2$ da $2\,(\mathrm{P} - \mathrm{Q}) \cdot \mathrm{P}'(t)$, con $\mathrm{P}'(t) = \overrightarrow{\mathrm{AB}}$}
+\F{\Ini{(\mathrm{P} - \mathrm{Q}) \cdot \overrightarrow{\mathrm{AB}}}{= (t - 1) + 3(3t + 3) + 2(2t + 3)}}{componentes de $\mathrm{P} - \mathrm{Q}$ por las de $\overrightarrow{\mathrm{AB}}$}
+\F{\Sig{= 14\,(t + 1)}}{términos semejantes}
+\F{\M{f'(t) = 2 \cdot 14\,(t + 1) = 28\,(t + 1)}}{coincide con la derivada de (2)}
+\end{Cuenta}
+La derivada se anula exactamente cuando $\mathrm{P} - \mathrm{Q}$ es perpendicular a la dirección de la recta, y el mínimo es único porque $f$ es un polinomio de segundo grado con coeficiente principal positivo.
+\SiSeObtuvo{$\sqrt{19}$ como distancia mínima}{se tomó $\mathrm{A}$, es decir, $t = 0$, como el punto más cercano: $f(0) = 19$. Pero $f'(0) = 28 \neq 0$ y $\overrightarrow{\mathrm{AQ}} \cdot \overrightarrow{\mathrm{AB}} = (1, -3, -3) \cdot (1, 3, 2) = -14 \neq 0$: $\overrightarrow{\mathrm{AQ}}$ no es perpendicular a la recta y $\mathrm{P}$ puede acercarse más a $\mathrm{Q}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Los puntos de la recta $\mathrm{AB}$ son $\mathrm{A} + t\,\overrightarrow{\mathrm{AB}}$ (\VerHerramienta{VEC.PARAL}), y su distancia a $\mathrm{A}$ es el módulo de $t\,\overrightarrow{\mathrm{AB}}$, es decir, $\lvert t\rvert\,\lvert\overrightarrow{\mathrm{AB}}\rvert$.}
+\Pista{Calcular $\lvert\overrightarrow{\mathrm{AB}}\rvert$ y despejar $\lvert t\rvert$: un valor absoluto positivo corresponde a dos valores de $t$, de signos opuestos.}
+\Respuesta{(1) $\mathrm{C}(3, 8, 8)$ y $\mathrm{C}(-1, -4, 0)$. (2) Dos puntos si $d > 0$ y uno solo, $\mathrm{A}$, si $d = 0$.}
+\begin{Cuenta}
+\F{(1) \M{\overrightarrow{\mathrm{AB}} = (1, 3, 2)}, de módulo \M{\lvert\overrightarrow{\mathrm{AB}}\rvert = \sqrt{1 + 9 + 4} = \sqrt{14}}}{coordenadas de $\mathrm{B}$ menos las de $\mathrm{A}$}
+\F{\M{\mathrm{C} = \mathrm{A} + t\,\overrightarrow{\mathrm{AB}}}, de modo que \M{\overrightarrow{\mathrm{AC}} = t\,(1, 3, 2)}}{puntos alineados (\VerHerramienta{VEC.PARAL})}
+\F{\M{\lvert\overrightarrow{\mathrm{AC}}\rvert = \lvert t\rvert\,\sqrt{14} = 2\sqrt{14}}, de donde $\lvert t\rvert = 2$}{el módulo de $t\,\vec{u}$ es $\lvert t\rvert\,\lvert\vec{u}\rvert$}
+\F{$t = 2$: \M{\mathrm{C} = (1 + 2,\ 2 + 6,\ 4 + 4) = (3, 8, 8)}}{sustituir en $\mathrm{A} + t\,\overrightarrow{\mathrm{AB}}$}
+\F{$t = -2$: \M{\mathrm{C} = (1 - 2,\ 2 - 6,\ 4 - 4) = (-1, -4, 0)}}{sustituir en $\mathrm{A} + t\,\overrightarrow{\mathrm{AB}}$}
+\F{Comprobación, para ambos puntos:\newline
+   \M{\lvert\overrightarrow{\mathrm{AC}}\rvert^2 = 2^2 + 6^2 + 4^2 = 56 = (2\sqrt{14})^2}}{los signos de $t\,(1, 3, 2)$ no cambian los cuadrados}
+\F{(2) Con $d \ge 0$: \M{\lvert t\rvert\,\sqrt{14} = d \iff t = \pm\dfrac{d}{\sqrt{14}}}}{despejar $\lvert t\rvert$}
+\end{Cuenta}
+Si $d > 0$, los valores $t = \frac{d}{\sqrt{14}}$ y $t = -\frac{d}{\sqrt{14}}$ son distintos y dan dos puntos simétricos respecto de $\mathrm{A}$: uno del lado de $\mathrm{B}$ y otro del lado contrario. Si $d = 0$, solo $t = 0$ cumple la ecuación y el punto es $\mathrm{A}$. Por eso la respuesta de (1) no es única: se obtiene un solo punto, $(3, 8, 8)$, si se exige además que $\mathrm{C}$ esté del lado de $\mathrm{B}$, es decir, $t > 0$.
+\SiSeObtuvo{solo $(3, 8, 8)$}{se resolvió $t\sqrt{14} = 2\sqrt{14}$ sin valor absoluto. La distancia es $\lvert t\rvert\,\sqrt{14}$, y $t = -2$ da otro punto, $(-1, -4, 0)$, a la misma distancia de $\mathrm{A}$ y del lado contrario a $\mathrm{B}$.}
+\end{SolucionPractica}

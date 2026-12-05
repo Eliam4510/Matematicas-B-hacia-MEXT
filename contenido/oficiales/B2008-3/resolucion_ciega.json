@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "x^3 + x",
+  "-\\dfrac{3}{4}"
+ ],
+ "notas": "F(x)=x^4/4+x^2/2-3/4 integrando en t; F'=x^3+x=x(x^2+1), minimo en x=0."
+}

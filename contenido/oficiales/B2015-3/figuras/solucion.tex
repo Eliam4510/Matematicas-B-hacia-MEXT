@@ -1,0 +1,31 @@
+% Figura lateral · MEXT 2015 · Sección 3 (B2015-3)
+% C: y = f(x) = (x - 3)^2 (x + 2) = x^3 - 4x^2 - 3x + 18; región S (rosa) entre x = -2 y x = 3.
+% Ventana x en [-2.95, 4.0], y en [-14.5, 21]. Escalas distintas: x = 5.0 mm, y = 0.95 mm por unidad (<= 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=5.0mm, y=0.95mm,
+  xmin=-2.95, xmax=4.0, ymin=-14.5, ymax=21,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.04)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% región entre el eje x y la curva, de x = -2 a x = 3
+\addplot[name path=eje, draw=none, domain=-2:3, samples=2] {0};
+\addplot[name path=cur, draw=none, domain=-2:3, samples=80] {(x - 3)^2*(x + 2)};
+\addplot[fill=rosa, draw=none] fill between[of=eje and cur];
+% curva C
+\addplot[line width=.7pt, color=tinta, domain=-2.45:3.8, samples=100, smooth] {(x - 3)^2*(x + 2)};
+% puntos: tangencia (dato, hueco) y segundo corte (resultado, relleno)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:3,0) circle[radius=.6mm];
+\fill[color=azul] (axis cs:-2,0) circle[radius=.65mm];
+% rótulos
+\node[anchor=north, inner sep=1.4pt, yshift=-.8mm] at (axis cs:3,0) {$3$};
+\node[anchor=south east, inner sep=1.4pt, xshift=.2mm, yshift=.4mm] at (axis cs:-2,0) {$-2$};
+\node[anchor=center, inner sep=.5pt, text=tinta] at (axis cs:0.6,6.5) {$S$};
+\node[anchor=south west, inner sep=1.2pt, text=tinta] at (axis cs:1.0,14.6) {$\mathrm{C}$};
+\end{axis}
+\end{tikzpicture}%

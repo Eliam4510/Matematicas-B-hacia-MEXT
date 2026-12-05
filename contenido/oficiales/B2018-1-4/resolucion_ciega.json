@@ -1,0 +1,8 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\dfrac{1}{2}",
+    "-1"
+  ],
+  "notas": "u=3x en [5pi/6, 2pi] => max sin u = 1/2 en 5pi/6, min = -1 en 3pi/2."
+}

@@ -1,0 +1,42 @@
+% Figura de la Solución · MEXT 2023 · Sección 1 · Pregunta 5
+% f(a) = 1/(4 - a^3) en [-3/2, 3/2]: de 8/59 (a = -3/2, mínimo) a 8/5 (a = 3/2).
+% Asíntota vertical (referencia, discontinua) en a = cbrt(4) = 1.5874.
+% Ventana a en [-2, 2.3], y en [-0.2, 2.4]. Escala: 7 mm por unidad en a,
+% 12 mm en y. El eje y va a la izquierda de la ventana para que sus rótulos
+% (8/59 y 8/5) no choquen con la curva; con ellos cabe en las 4 columnas (41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=7mm, y=12mm,
+  xmin=-2, xmax=2.3, ymin=-0.2, ymax=2.4,
+  axis x line=middle, axis y line=left, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-2mm},
+  xtick={-1.5,1.5}, xticklabels={$-\frac{3}{2}$,$\frac{3}{2}$},
+  ytick={0.13559322, 1.6}, yticklabels={$\frac{8}{59}$,$\frac{8}{5}$},
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm},
+  yticklabel style={inner sep=1.2pt},
+  xlabel={$a$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.06)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(rel axis cs:0,1)}, rotate=-90, anchor=south, yshift=2.3mm, inner sep=1.2pt},
+  % eje y a la izquierda: pgfplots gira el rótulo 90 grados; rotate=-90 lo endereza y rel axis cs lo pone sobre la flecha
+]
+% guías punteadas desde los extremos hasta los ejes
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:-1.5,0.13559322) -- (axis cs:-1.5,0)
+  (axis cs:-2,0.13559322) -- (axis cs:-1.5,0.13559322)
+  (axis cs:1.5,1.6) -- (axis cs:1.5,0)
+  (axis cs:-2,1.6) -- (axis cs:1.5,1.6);
+% asíntota a = cbrt(4) (referencia: discontinua)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt]
+  (axis cs:1.5874011,0) -- (axis cs:1.5874011,2.25);
+\node[anchor=west, inner sep=1.2pt, text=gris60, font=\sffamily\fontsize{8}{9}\selectfont] at (axis cs:1.62,2.05) {$a = \sqrt[3]{4}$};
+% curva y = 1/(4 - a^3) solo en el intervalo
+\addplot[line width=.7pt, color=tinta, domain=-1.5:1.5, samples=80, smooth] {1/(4 - x^3)};
+% extremo derecho (hueco: dato) y mínimo pedido (azul relleno)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:1.5,1.6) circle[radius=.6mm];
+\fill[color=azul] (axis cs:-1.5,0.13559322) circle[radius=.65mm];
+\node[anchor=west, inner sep=1.2pt] at (axis cs:-1.95,1.2) {$y = \dfrac{1}{4 - a^3}$};
+\node[anchor=south, inner sep=1.2pt, text=azul, font=\sffamily\fontsize{8}{9}\selectfont] at (axis cs:-1.35,0.28) {mínimo};
+\end{axis}
+\end{tikzpicture}%

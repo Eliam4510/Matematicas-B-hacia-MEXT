@@ -1,0 +1,292 @@
+\SolSim{Q 1 (1)}{Coeficientes de la cuadrática}
+\IdeaSim{La abscisa del máximo fija el eje de simetría. Se empieza con la forma de vértice.}
+Escribimos $y=k(x-3)^2+h$. Las abscisas $4$ y $-1$ están a distancias
+$1$ y $4$ del eje, respectivamente. Por los dos valores dados,
+\[
+k+h=-1,\qquad 16k+h=-31.
+\]
+Al restar se obtiene $15k=-30$, de donde $k=-2$. Con la primera
+ecuación se despeja $h$.
+\[
+h=-1-k=-1+2=1.
+\]
+Al desarrollar la expresión,
+\[
+y=-2(x-3)^2+1=-2x^2+12x-17.
+\]
+Las tres casillas son $2$, $12$ y $17$.
+\TrampaSim{Los signos menos de los términos cuadrático y constante ya están impresos.}
+\RepasoSim{Forma de vértice en \VerHerramienta{CUA.VERT} y reconstrucción de una cuadrática en \VerProblema{B2010-1}.}
+
+\SolSim{Q 1 (2)}{Valor máximo}
+\IdeaSim{El término cuadrático en forma de vértice se anula en el eje.}
+Para todo $x$ real se cumple $-2(x-3)^2\le 0$, con igualdad solo
+en $x=3$. El máximo de $-2(x-3)^2+1$ es $1$.
+\TrampaSim{La casilla pide la ordenada del vértice. La abscisa $3$ ya es un dato.}
+\RepasoSim{Máximo y mínimo de una cuadrática en \VerHerramienta{CUA.VERT} y \VerProblema{B2010-1}.}
+
+\SolSim{Q 2 (1)}{Elección del parámetro}
+\IdeaSim{En una raíz de la cuadrática, el valor de la cúbica coincide con el de su resto lineal.}
+La ecuación da $x^2=3x+2$ y, por tanto, $x^3=3x^2+2x=11x+6$.
+Así,
+\[
+P=(11x+6)+(a-2)(3x+2)+x+7=(3a+6)x+2a+9.
+\]
+Las raíces $(3\pm\sqrt{17})/2$ son irracionales porque $17$ no es
+un cuadrado. Como $a$ es racional, si $P$ fuera racional con
+$3a+6\ne 0$, al despejar $x$ se obtendría un cociente de racionales.
+La contradicción obliga a $3a+6=0$, de donde $a=-2$. Con este valor
+el resto es constante y racional, así que sirve en ambas raíces.
+\TrampaSim{Sustituir directamente las raíces genera potencias de radicales. La ecuación permite reducir ambas con una sola cuenta.}
+\RepasoSim{Reducción por la ecuación de la raíz en \VerHerramienta{ALG.PMIN} y \VerProblema{B2010-2}.}
+
+\SolSim{Q 2 (2)}{Valor racional del polinomio}
+\IdeaSim{Una vez anulado el coeficiente de $x$, queda el término constante del resto.}
+El término constante $2a+9$ vale $5$ para $a=-2$. El valor es
+el mismo en las dos raíces porque el resto ya es independiente de $x$.
+\TrampaSim{El requisito de racionalidad anula el coeficiente de $x$. El término constante puede ser distinto de cero.}
+\RepasoSim{Valor del resto en una raíz en \VerHerramienta{ALG.PMIN} y \VerProblema{B2010-2}.}
+
+\SolSim{Q 3 (1)}{Intervalo de la cuadrática}
+\IdeaSim{Las raíces separan las zonas de signo del producto.}
+La expresión se factoriza como $(x+3)(x-8)$. Para $-3<x<8$,
+el primer factor es positivo y el segundo negativo. Fuera del intervalo
+tienen el mismo signo, y en los extremos el producto es cero.
+La condición equivale a $-3<x<8$. Corresponden las opciones $0$ y $2$.
+\RepasoSim{Equivalencia de condiciones en \VerHerramienta{ALG.LOGICA} y \VerProblema{B2010-3}.}
+
+\SolSim{Q 3 (2)}{Condición suficiente}
+\IdeaSim{Si el valor absoluto es una condición suficiente, su intervalo debe quedar dentro del de la cuadrática.}
+Con $a>0$, la condición $|x-6|<a$ describe $(6-a,6+a)$
+(\VerHerramienta{ALG.VABS}).
+Para que este intervalo esté contenido en $(-3,8)$ se requiere
+$-3\le 6-a$ y $6+a\le 8$. Son las cotas $a\le 9$ y
+$a\le 2$. Junto con $a>0$, se obtiene $0<a\le2$, opción $7$.
+\TrampaSim{El radio queda limitado por el extremo más cercano, que está a distancia $2$ del centro. Se permite $a=2$, pues los dos intervalos son abiertos y compartir el extremo derecho conserva la inclusión.}
+\RepasoSim{Sentido de la implicación en \VerHerramienta{ALG.LOGICA} y \VerProblema{B2010-3}; intervalo centrado en \VerHerramienta{ALG.VABS}.}
+
+\SolSim{Q 3 (3)}{Condición necesaria}
+\IdeaSim{Si el valor absoluto es una condición necesaria, su intervalo debe contener al de la cuadrática.}
+La inclusión $(-3,8)\subseteq(6-a,6+a)$ exige
+$6-a\le-3$ y $8\le 6+a$. Así, $a\ge 9$ y $a\ge 2$.
+El rango es $a\ge 9$, opción $9$.
+\TrampaSim{Un radio entre $2$ y $9$ puede cubrir el extremo derecho y todavía dejar fuera algunos $x$ cercanos a $-3$.}
+\RepasoSim{Condición necesaria e inclusión de conjuntos en \VerHerramienta{ALG.LOGICA} y \VerProblema{B2010-3}; intervalo centrado en \VerHerramienta{ALG.VABS}.}
+
+\SolSim{Q 4 (1)}{Diferencia común mayor}
+\IdeaSim{En cada producto se expresa el término como $a_1+(n-1)d$. Los términos en $a_1^2$ y en $d^2$ se cancelan.}
+En efecto, $2\cdot9=3\cdot6=18$ y $2+9-(3+6)=2$, de modo que
+\[
+(a_1+2d)(a_1+9d)-(a_1+3d)(a_1+6d)=2a_1d.
+\]
+La primera condición implica $a_1d=-6$. La segunda da $a_1=13-5d$.
+Por sustitución,
+\[
+d(13-5d)=-6
+\iff 5d^2-13d-6=(d-3)(5d+2)=0.
+\]
+Cada raíz permite recuperar un $a_1$ por $a_1=13-5d$, y las
+transformaciones anteriores son reversibles. La raíz mayor es $3$.
+\RepasoSim{Término general de una progresión en \VerHerramienta{SUC.PA} y cancelación en \VerProblema{B2010-4}.}
+
+\SolSim{Q 4 (2)}{Diferencia común menor}
+\IdeaSim{El segundo factor da la otra diferencia admisible.}
+De $5d+2=0$ se obtiene $d=-2/5$. Es menor que $3$ y cumple
+las dos condiciones con el primer término correspondiente.
+\TrampaSim{Una progresión aritmética admite una diferencia negativa. La restricción de ser natural corresponde al índice $n$.}
+\RepasoSim{Progresiones decrecientes en \VerHerramienta{SUC.PA} y \VerProblema{B2010-4}.}
+
+\SolSim{Q 4 (3)}{Primer término}
+\IdeaSim{Se retrocede desde el sexto término con la diferencia mayor.}
+Entre $a_1$ y $a_6$ hay cinco incrementos. Con $d=3$,
+$a_1=13-5\cdot 3=-2$.
+\TrampaSim{Retroceder seis incrementos llevaría a un índice anterior al primero.}
+\RepasoSim{Índices y diferencia común en \VerHerramienta{SUC.PA} y \VerProblema{B2010-4}.}
+
+\SolSim{Q 4 (4)}{Término general}
+\IdeaSim{El término de índice $n$ se obtiene tras $n-1$ incrementos.}
+Se tiene $a_n=-2+3(n-1)=3n-5$. El coeficiente de $n$ es $3$
+y en la última casilla se escribe $5$ por el signo menos impreso.
+\RepasoSim{Término general e índice inicial en \VerHerramienta{SUC.PA} y \VerProblema{B2010-4}.}
+
+\SolSim{Q 4 (5)}{Número de términos}
+\IdeaSim{La suma de una progresión aritmética es el número de términos por la media del primero y el último.}
+Al emparejar los términos en orden directo e inverso se obtiene
+$2S_n=n(a_1+a_n)$. Aquí,
+\[
+S_n=\frac{n(3n-7)}{2}=115
+\iff 3n^2-7n-230=(n-10)(3n+23)=0.
+\]
+Las raíces son $10$ y $-23/3$. Solo $10$ es un entero positivo y
+al sustituirlo se obtiene $S_{10}=10\cdot 23/2=115$.
+\TrampaSim{El índice es el número de sumandos, de modo que debe ser un entero positivo.}
+\RepasoSim{Suma de una progresión y dominio del índice en \VerHerramienta{SUC.PA} y \VerProblema{B2010-4}.}
+
+\SolSim{Q 5 (1)}{Tangente de $\alpha$}
+\IdeaSim{La semirrecta $\mathrm{PC}$ apunta hacia la derecha para todo punto del segmento abierto.}
+Como $0<t<3$, el triángulo rectángulo $\mathrm{PCA}$ tiene
+catetos $3-t>0$ y $4$. El ángulo $\alpha$ es agudo y
+$\tan\alpha=4/(3-t)$. Las dos casillas son $4$ y $3$.
+\RepasoSim{Planteamiento de la función objetivo en \VerHerramienta{CAL.EXTR} y \VerProblema{B2010-5}.}
+
+\SolSim{Q 5 (2)}{Tangente de $\beta$}
+\IdeaSim{La referencia horizontal es la misma para las dos semirrectas.}
+El pie de la perpendicular desde $\mathrm{B}$ al eje es $(4,0)$,
+a la derecha de $\mathrm{P}$. El cateto adyacente mide $4-t>0$
+y el opuesto, $3$. Entonces $\beta$ es agudo y
+$\tan\beta=3/(4-t)$. Las casillas son $3$ y $4$.
+\TrampaSim{El triángulo $\mathrm{PCB}$ no es rectángulo: $\mathrm{B}$ no está sobre la vertical de $\mathrm{C}$. Con $3-t$ como cateto adyacente saldría $3/(3-t)$ y el denominador de $\tan\theta$ sería $t^2-6t+21$, sin el término $-7t$ impreso.}
+\RepasoSim{Elección de la variable en \VerHerramienta{CAL.EXTR} y \VerProblema{B2010-5}.}
+
+\SolSim{Q 5 (3)}{Tangente del ángulo entre las visuales}
+\IdeaSim{Ambas visuales quedan por encima de la misma horizontal. El ángulo entre ellas es la diferencia de sus inclinaciones.}
+Al llevar las dos tangentes a un denominador común, su diferencia
+tiene numerador $4(4-t)-3(3-t)=7-t>0$. Así $\alpha>\beta$,
+porque la tangente crece en $(0,\pi/2)$. Se tiene
+$\theta=\alpha-\beta\in(0,\pi/2)$, y la fórmula de la tangente
+de una diferencia da
+\[
+\tan\theta=\frac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}
+=\frac{7-t}{(3-t)(4-t)+12}
+=\frac{7-t}{t^2-7t+24}.
+\]
+Las dos casillas son $7$ y $24$.
+\TrampaSim{Sumar las inclinaciones mediría otro ángulo. El término $1+\tan\alpha\tan\beta$ es positivo en todo el segmento.}
+\RepasoSim{Tangente de una diferencia de ángulos en \VerHerramienta{TRI.TANSUM} y \VerHerramienta{TRI.ANGREC}; transformación de la función a maximizar en \VerHerramienta{CAL.EXTR} y \VerProblema{B2010-5}.}
+
+\SolSim{Q 5 (4)}{Derivada de la tangente}
+\IdeaSim{La regla del cociente eleva al cuadrado el denominador original.}
+Con $q(t)=t^2-7t+24>0$ en $(0,3)$, la regla del cociente da
+\[
+(\tan\theta)'=\frac{-q(t)-(7-t)(2t-7)}{q(t)^2}
+=\frac{t^2-14t+25}{(t^2-7t+24)^2}.
+\]
+Los valores son $14$ y $24$. Como el denominador es positivo,
+el signo de la derivada depende únicamente del numerador.
+\RepasoSim{Uso del signo de la derivada en \VerHerramienta{CAL.EXTR} y \VerProblema{B2010-5}.}
+
+\SolSim{Q 5 (5)}{Punto que maximiza el ángulo}
+\IdeaSim{La tangente es estrictamente creciente para los ángulos agudos. Su máximo ocurre en el mismo punto que el de $\theta$.}
+El numerador de la derivada se escribe $(t-7)^2-24$. Sus raíces
+son $7-2\sqrt{6}$ y $7+2\sqrt{6}$. La primera queda en $(0,3)$
+porque $4<2\sqrt{6}<7$, y la segunda supera $3$. El numerador
+es positivo desde $0$ hasta la primera raíz y negativo desde
+ella hasta $3$, por el signo del producto de los factores lineales.
+Por tanto, $\tan\theta$ crece y luego decrece en $(0,3)$, así que
+$\mathrm{P}(7-2\sqrt{6},0)$ da el máximo único en el segmento abierto.
+\TrampaSim{Anular la derivada solo da candidatos. La segunda raíz queda fuera del segmento. El cambio de signo de la derivada confirma el máximo en la primera.}
+\RepasoSim{Máximos interiores y descarte por dominio en \VerHerramienta{CAL.EXTR} y \VerProblema{B2010-5}.}
+
+\SolSim{Q 6 (1)}{Primera derivada}
+\IdeaSim{En la derivada respecto a $x$, los coeficientes $a$, $b$ y $c$ son constantes.}
+La derivada término a término da $(3x^3)'=9x^2$, $(-5ax^2)'=-10ax$
+y $(bx+c)'=b$. Por tanto,
+\[
+f'(\alpha)=9\alpha^2-10a\alpha+b.
+\]
+Las casillas son $9$ y $10$.
+\RepasoSim{Derivadas de una cúbica en \VerHerramienta{CAL.INFLEX} y \VerProblema{B2010-6}.}
+
+\SolSim{Q 6 (2)}{Segunda derivada}
+\IdeaSim{La segunda derivada se obtiene derivando $f'(x)$ antes de evaluar.}
+Al derivar $9x^2-10ax+b$ queda $18x-10a$. Por tanto,
+$f''(\alpha)=18\alpha-10a$ y se escriben $18$ y $10$.
+\RepasoSim{Segunda derivada de un polinomio en \VerHerramienta{CAL.INFLEX} y \VerProblema{B2010-6}.}
+
+\SolSim{Q 6 (3)}{Ecuación de la gráfica trasladada}
+\IdeaSim{Un punto de abscisa nueva $x$ venía de la abscisa antigua $x+\alpha$. Su ordenada nueva se mide respecto a $f(\alpha)$.}
+Por tanto, $y=f(x+\alpha)-f(\alpha)$. Al expandir las potencias,
+el término constante de $f(x+\alpha)$ es $f(\alpha)$ y se cancela.
+Los demás términos son
+\[
+y=3x^3+(9\alpha-5a)x^2+(9\alpha^2-10a\alpha+b)x.
+\]
+El coeficiente de $x$ es $f'(\alpha)$ y $9\alpha-5a=f''(\alpha)/2$.
+El divisor pedido es $2$.
+\TrampaSim{La traslación de la gráfica resta $(\alpha,f(\alpha))$ a cada punto. Para evaluar la función original desde las coordenadas nuevas, se recupera la abscisa antigua sumando $\alpha$.}
+\RepasoSim{Traslación y término cuadrático en \VerHerramienta{CAL.INFLEX} y \VerProblema{B2010-6}.}
+
+\SolSim{Q 6 (4)}{Cero de la segunda derivada}
+\IdeaSim{El término en $x^2$ de la gráfica trasladada es $f''(\alpha)/2$. Se anula donde $f''$ se anula.}
+Para el ejemplo, $f'(x)=9x^2+18x+20$ y $f''(x)=18x+18$.
+De $f''(x)=0$ se obtiene $x=-1$, el único cero de una función afín.
+\RepasoSim{Criterio de inflexión en \VerHerramienta{CAL.INFLEX} y \VerProblema{B2010-6}.}
+
+\SolSim{Q 6 (5)}{Abscisa del punto que se lleva al origen}
+\IdeaSim{El término en $x^2$ desaparece cuando $f''(\alpha)/2=0$.}
+Si se traslada el punto de abscisa $\alpha$, el coeficiente de $x^2$ de la
+gráfica trasladada es $f''(\alpha)/2=(18\alpha+18)/2=9\alpha+9$. Solo se
+anula en $\alpha=-1$, de modo que el punto que se traslada tiene abscisa $-1$.
+\TrampaSim{Buscar un cero de $f'$ en lugar de uno de $f''$ no lleva a ningún punto: $f'(x)=9x^2+18x+20$ no se anula en ningún real.}
+\RepasoSim{Traslación al punto de inflexión en \VerHerramienta{CAL.INFLEX} y \VerProblema{B2010-6}.}
+
+\SolSim{Q 6 (6)}{Ordenada del punto que se lleva al origen}
+\IdeaSim{La ordenada que se resta es la de la gráfica original en la abscisa elegida.}
+Al sustituir $x=-1$ en la cúbica del ejemplo,
+$f(-1)=-3+9-20+1=-13$. El punto trasladado al origen es $(-1,-13)$.
+\TrampaSim{La ordenada del punto no es el término constante $1$ ni el valor de $f'(-1)$.}
+\RepasoSim{Coordenadas del punto de inflexión en \VerHerramienta{CAL.INFLEX} y \VerProblema{B2010-6}.}
+
+\SolSim{Q 6 (7)}{Coeficiente lineal de la gráfica trasladada}
+\IdeaSim{El término lineal de la función trasladada conserva la pendiente en el punto elegido.}
+El coeficiente de $x$ es $f'(-1)=9-18+20=11$. La gráfica
+trasladada es $y=3x^3+11x$.
+\TrampaSim{Que el término en $x^2$ desaparezca no obliga a que la tangente sea horizontal: aquí $f'(-1)=11\ne 0$.}
+\RepasoSim{Significado del coeficiente lineal en \VerHerramienta{CAL.INFLEX} y \VerProblema{B2010-6}.}
+
+\SolSim{Q 7 (1)}{Abscisa de tangencia}
+\IdeaSim{El paso por el punto fijo determina la ordenada al origen de la tangente.}
+Para $t>0$, la tangente en $\mathrm{P}(t,4\ln t-4)$ tiene pendiente $4/t$.
+Su ecuación es
+\[
+y=\frac{4}{t}(x-t)+4\ln t-4.
+\]
+Al imponer $y=4$ en $x=0$ se obtiene $4=-4+4\ln t-4$, es decir,
+$4\ln t=12$. Por tanto, $\ln t=3$ y $t=e^3$ es la única solución,
+porque $\ln$ es estrictamente creciente en su dominio.
+\TrampaSim{Al evaluar la recta en $x=0$ se juntan dos términos $-4$: el que sale de $\frac{4}{t}(0-t)$ y el de la curva. Olvidar cualquiera de los dos da $4\ln t-4=4$, es decir, $\ln t=2$.}
+\RepasoSim{Tangente a una curva por un punto exterior en \VerHerramienta{CAL.TANGEN}; determinación del punto de contacto para calcular el área en \VerHerramienta{CAL.AREA} y \VerProblema{B2010-7}.}
+
+\SolSim{Q 7 (2)}{Ecuación de la tangente}
+\IdeaSim{Conocido el contacto, se usa la pendiente y el corte con el eje $y$.}
+La pendiente es $4/t$ y el corte dado es $(0,4)$.
+Así $\ell$ tiene ecuación $y=(4/t)x+4$. El numerador pedido es $4$.
+\RepasoSim{Recta tangente en \VerHerramienta{CAL.TANGEN}; rectas que intervienen en el cálculo de áreas en \VerHerramienta{CAL.AREA} y \VerProblema{B2010-7}.}
+
+\SolSim{Q 7 (3)}{Ecuación de la normal}
+\IdeaSim{Como las dos rectas tienen pendiente finita y la tangente tiene pendiente no nula, el producto de sus pendientes debe ser $-1$.}
+La ordenada de $\mathrm{P}$ es $4\ln t-4=8$ y la normal tiene
+pendiente $-t/4$. Al imponer el paso por $(t,8)$ resulta
+\[
+m\colon\quad y=-\frac{t}{4}(x-t)+8
+=-\frac{t}{4}\,x+\frac{t^2}{4}+8.
+\]
+Con la pendiente se fija $\mathrm{C}=4$ y con la ordenada de
+$\mathrm{P}$ se fija $\mathrm{E}=8$. Para que $y=8$ cuando $x=t$,
+los dos primeros términos deben cancelarse, lo que fija $\mathrm{D}=4$.
+\TrampaSim{Cambiar solo el signo de $4/t$ daría una pendiente cuyo producto con la de la tangente sería $-16/t^2$, distinto de $-1$ para $t=e^3$.}
+\RepasoSim{Normal a una curva en \VerHerramienta{CAL.TANGEN}; planteamiento de las fronteras en \VerHerramienta{CAL.AREA} y \VerProblema{B2010-7}.}
+
+\SolSim{Q 7 (4)}{Área de la región}
+\IdeaSim{La frontera superior pasa de la curva a la normal en el punto de contacto.}
+La curva corta el eje $x$ donde $\ln x=1$, es decir, en $x=e$, y es
+creciente. La normal es decreciente y corta el eje en $x=t+32/t$.
+Las dos gráficas solo se cruzan en $(t,8)$, pues su diferencia es
+estrictamente creciente. Por ello la región comprende el área bajo
+la curva de $e$ a $t$ y un triángulo a la derecha de $t$.
+
+Para la primera parte, por integración por partes con
+$u=\ln x$ y $dv=dx$, una primitiva de $\ln x$ es $x\ln x-x$, así que
+una primitiva de $4\ln x-4$ es $4x\ln x-8x$. Como $\ln t=3$ y $\ln e=1$,
+\[
+S_1=\int_e^t(4\ln x-4)\,dx=\bigl[4x\ln x-8x\bigr]_e^t
+=(12t-8t)-(4e-8e)=4t+4e.
+\]
+El triángulo tiene base $32/t$ y altura $8$, por lo que
+$S_2=(32/t)(8/2)=128/t$. El área total es
+$S=4t+4e+128/t$. Como $t=e^3$, la igualdad
+$\mathrm{F}t+4e+\mathrm{G}/t=4t+4e+128/t$ con enteros equivale a
+$(\mathrm{F}-4)e^6=128-\mathrm{G}$, y como $e^6$ es irracional,
+obliga a $\mathrm{F}=4$ y $\mathrm{G}=128$.
+\TrampaSim{La región es compuesta: el área bajo la curva termina en $\mathrm{P}$ y a partir de ahí la frontera es la normal $m$. La tangente $\ell$ sirve para localizar $\mathrm{P}$, pero no delimita la región. Además, la curva corta el eje en $x=e$ y no en $x=1$; integrar desde $1$ añadiría el trozo de $1$ a $e$, donde la curva está bajo el eje.}
+\RepasoSim{División de una región al cambiar la frontera en \VerHerramienta{CAL.AREA}; primitiva de $\ln x$ por partes en \VerHerramienta{CAL.INTDEF} y \VerProblema{B2010-7}.}

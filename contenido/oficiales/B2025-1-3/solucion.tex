@@ -1,0 +1,77 @@
+% =====================================================================
+%  Cara B · MEXT 2025 · Sección 1 · Pregunta 3 (B2025-1-3)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[La parábola $4y = x^2$ (discontinua) y su imagen por la traslación $(-1, 1)$ (continua). El foco $\mathrm{F}(0, 1)$ pasa a $\mathrm{F}'(-1, 2)$.]{solucion}
+\begin{Estrategia}
+El enunciado pide el foco de una parábola ya trasladada. MEXT evalúa dos cosas: llevar $4y = x^2$ a la forma canónica $x^2 = 4py$ para leer el parámetro $p$ (\VerHerramienta{GEO.CONICA}), y saber que una traslación mueve el foco igual que cualquier otro punto de la figura. Por eso no hace falta escribir la ecuación de la parábola trasladada: \idea{se halla el foco de la parábola sin trasladar y se traslada ese punto}. La ecuación trasladada, que exige cuidado con los signos, queda como comprobación.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: p = 1
+\begin{Cuenta}
+\F{$4y = x^2 \iff x^2 = 4 \cdot 1 \cdot y$, de donde $p = 1$}{forma canónica $x^2 = 4py$}
+\F{Vértice $(0, 0)$; foco $(0, p) = (0, 1)$; directriz $y = -p = -1$}{parábola de eje vertical que abre hacia arriba ($p > 0$)}
+\F{El punto $(2, 1)$ está en la parábola, porque $4 \cdot 1 = 2^2$. Su distancia al foco es $\sqrt{(2 - 0)^2 + (1 - 1)^2} = 2$ y su distancia a la directriz, $1 - (-1) = 2$}{comprobación: un punto de la parábola equidista del foco y de la directriz}
+\F{La traslación de $-1$ en $x$ y de $1$ en $y$ lleva $(x, y)$ a $(x - 1, y + 1)$}{vector de traslación $(h, k) = (-1, 1)$}
+\F{\M{(0 - 1,\ 1 + 1) = (-1, 2)}}{el foco se traslada como cualquier otro punto}
+\F{Ecuación de la parábola trasladada: $(x + 1)^2 = 4(y - 1)$}{$(x', y')$ está en la imagen si $(x' + 1, y' - 1)$ está en $4y = x^2$}
+\F{Vértice $(-1, 1)$ y $p = 1$: foco $(-1, 1 + 1) = (-1, 2)$ y directriz $y = 1 - 1 = 0$. La imagen de $(2, 1)$, que es $(1, 2)$, dista $\sqrt{(1 + 1)^2 + (2 - 2)^2} = 2$ del foco y $2 - 0 = 2$ de la directriz}{foco $(h, k + p)$ y directriz $y = k - p$ (\VerHerramienta{GEO.CONICA}); coincide con el foco trasladado}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial concede 5 puntos y acepta también «$-1, 2$» sin paréntesis y «$x = -1,\ y = 2$».]{\Valor{1}{$(-1, 2)$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para una parábola de eje vertical con vértice $(h, k)$ y parámetro $p$:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{(x - h)^2 = 4p\,(y - k)}}{imagen de $x^2 = 4py$ por la traslación $(h, k)$}
+\F{Foco $(h, k + p)$ y directriz $y = k - p$}{el vértice está a distancia $\lvert p \rvert$ de ambos}
+\end{Cuenta}
+Si la parábola viene desarrollada, $y = \alpha x^2 + \beta x + \gamma$ con $\alpha \neq 0$, se completa el cuadrado y se compara con esa forma:
+% verif dato: y = alpha*x**2 + beta*x + gamma
+\begin{Cuenta}
+\F{\Ini{y}{= \alpha\left(x + \dfrac{\beta}{2\alpha}\right)^2 + \gamma - \dfrac{\beta^2}{4\alpha}}}{completar el cuadrado}
+\F{\M{\left(x + \dfrac{\beta}{2\alpha}\right)^2 = \dfrac{1}{\alpha}\left(y - \gamma + \dfrac{\beta^2}{4\alpha}\right)}}{despejar el cuadrado}
+\F{Vértice $\left(-\dfrac{\beta}{2\alpha},\ \gamma - \dfrac{\beta^2}{4\alpha}\right)$ y $4p = \dfrac{1}{\alpha}$, de donde $p = \dfrac{1}{4\alpha}$}{comparar con $(x - h)^2 = 4p\,(y - k)$}
+\F{Foco $\left(-\dfrac{\beta}{2\alpha},\ \gamma - \dfrac{\beta^2 - 1}{4\alpha}\right)$}{vértice más $p$ en la ordenada}
+\end{Cuenta}
+
+\Apartado{La matemática detrás}Una parábola es el lugar geométrico de los puntos que equidistan de un punto, el foco, y de una recta, la directriz. La forma $x^2 = 4py$ sale de igualar esas dos distancias para el foco $(0, p)$ y la directriz $y = -p$:
+% verif: limpiar
+\begin{Cuenta}
+\F{$\mathrm{PF} = \sqrt{x^2 + (y - p)^2}$}{$\mathrm{P}(x, y)$ y foco $(0, p)$}
+\F{$d(\mathrm{P}, \text{directriz}) = \lvert y + p \rvert$}{directriz $y = -p$}
+\F{\M{x^2 + (y - p)^2 = (y + p)^2 \iff x^2 = 4py}}{ambas distancias son no negativas, luego igualarlas equivale a igualar sus cuadrados; $(y + p)^2 - (y - p)^2 = 4py$}
+\end{Cuenta}
+Una traslación conserva distancias y rectas: lleva el foco al foco de la imagen y la directriz a su directriz. Por eso trasladar el foco y leer el foco de la ecuación trasladada dan lo mismo. Las otras cónicas se definen de modo análogo: la elipse, por la suma constante de las distancias a dos focos (\VerHerramienta{GEO.CONICA}), que es lo que usa \VerProblema{B2024-3}.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 30 s · parábola dada en la forma $x^2 = 4py$}
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{4y = x^2:\quad p = 1,\ \text{foco } (0, 1)}}{Herramienta}
+\F{\M{(0 - 1,\ 1 + 1) = (-1, 2)}}{se traslada el foco}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · escribir la parábola trasladada y leer su foco}
+Sustituyendo $x$ por $x + 1$ e $y$ por $y - 1$ en $4y = x^2$ resulta $(x + 1)^2 = 4(y - 1)$, y de ella se lee el foco $(h, k + p)$, como se hizo en la Solución para comprobar. Es el camino cuando el enunciado da la parábola ya trasladada y desarrollada, por ejemplo $y = \frac{1}{4}x^2 + \frac{1}{2}x + \frac{5}{4}$: no hay un foco previo que trasladar y se completa el cuadrado, como en la generalización.
+\TituloMetodo{Variante sin fórmula}{≈ 2 min · si no se recuerda la forma canónica}
+Se plantea la igualdad de distancias del apartado anterior con foco $(0, f)$ y directriz $y = -f$, que da $x^2 = 4fy$; comparada con $x^2 = 4y$, resulta $f = 1$.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Se traslada la ecuación sustituyendo $x - 1$ e $y + 1$, los números del enunciado con su signo: $(x - 1)^2 = 4(y + 1)$, de vértice $(1, -1)$ y $p = 1$. El foco sería $(1, -1 + 1) = (1, 0)$.}
+\DondeError{La traslación por $(-1, 1)$ lleva $(x, y)$ a $(x - 1, y + 1)$; un punto está en la imagen si su preimagen, $(x + 1, y - 1)$, está en la parábola original. Escribir $x - 1$ e $y + 1$ traslada por $(1, -1)$, en sentido contrario.}
+\Comprobacion{El vértice $(0, 0)$ de $4y = x^2$ pasa a $(-1, 1)$, que debe cumplir la ecuación obtenida. En $(x - 1)^2 = 4(y + 1)$ resulta $(-2)^2 = 4$ frente a $4 \cdot 2 = 8$: no la cumple. En $(x + 1)^2 = 4(y - 1)$ resulta $0 = 0$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla La parábola $x^2 = 4py$, de eje vertical, tiene foco $(0, p)$ y directriz $y = -p$ (con $p < 0$ abre hacia abajo). El coeficiente de $y$ es $4p$, no $p$: $4y = x^2$ tiene $p = 1$ y $y = x^2$ tiene $p = \frac{1}{4}$.
+\Regla Una traslación $(h, k)$ lleva el foco $(0, p)$ a $(h, k + p)$: se traslada el punto, no la ecuación. Si se traslada la ecuación, se sustituye $x$ por $x - h$ e $y$ por $y - k$ y se comprueba que el vértice $(h, k)$ anula los dos miembros de la ecuación obtenida ($0 = 0$): que solo resulten iguales no basta.
+\Regla Para comprobar el foco y la directriz mediante equidistancia, tomar un punto de la parábola distinto del vértice. El vértice equidista de cualquier par simétrico formado por un foco candidato y su directriz perpendicular al eje.
+\end{LoQueTeLlevas}

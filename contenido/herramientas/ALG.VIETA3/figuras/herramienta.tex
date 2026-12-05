@@ -1,0 +1,40 @@
+% Figura genérica de la Herramienta: tres puntos comunes a una cúbica y una recta.
+% f(x) = x^3/4 - x^2/2 - x + 9/2, recta l: y = x/4 + 3; f - l = (x + 2)(x - 1)(x - 3)/4,
+% de modo que las abscisas son x1 = -2, x2 = 1, x3 = 3 (suma 2 = -b/a).
+% Ventana x en [-3, 4.2], y en [-3.2, 7.6]. Escala: 5 mm por unidad en x,
+% 3.4 mm en y (36 mm de ancho: cabe en las 4 columnas exteriores, 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont,
+  declare function={f(\x)=0.25*\x*\x*\x-0.5*\x*\x-\x+4.5;}]
+\begin{axis}[
+  x=5mm, y=3.4mm,
+  xmin=-3, xmax=4.2, ymin=-3.2, ymax=7.6,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% guías punteadas de los tres puntos al eje x
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:-2,2.5) -- (axis cs:-2,0)
+  (axis cs:1,3.25) -- (axis cs:1,0)
+  (axis cs:3,3.75) -- (axis cs:3,0);
+% recta l (referencia, discontinua): pendiente 1/4
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-2.8:3.9, samples=2] {0.25*x+3};
+% cúbica
+\addplot[line width=.7pt, color=tinta, domain=-2.9:3.8, samples=100, smooth] {f(x)};
+% puntos: dos conocidos (huecos) y el tercero (resultado, azul)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:-2,2.5) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:1,3.25) circle[radius=.6mm];
+\fill[color=azul] (axis cs:3,3.75) circle[radius=.65mm];
+% rótulos de las abscisas, bajo el eje
+\node[anchor=north, inner sep=1.4pt, yshift=-.6mm] at (axis cs:-2,0) {$x_1$};
+\node[anchor=north, inner sep=1.4pt, yshift=-.6mm] at (axis cs:1,0) {$x_2$};
+\node[anchor=north, inner sep=1.4pt, yshift=-.6mm] at (axis cs:3,0) {$x_3$};
+% rótulos de las curvas
+\node[anchor=east, inner sep=1.5pt] at (axis cs:3.75,7.2) {$C$};
+\node[anchor=north, inner sep=1.5pt] at (axis cs:3.7,3.7) {$l$};
+\end{axis}
+\end{tikzpicture}%

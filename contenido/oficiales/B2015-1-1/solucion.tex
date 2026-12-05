@@ -1,0 +1,59 @@
+% =====================================================================
+%  Cara B · MEXT 2015 · Sección 1 · Pregunta 1 (B2015-1-1)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+El problema pide la condición sobre el cociente $b/a$ (con $a, b > 0$) para que la ecuación $\log_{10}(ax)\log_{10}(bx) + 1 = 0$ tenga al menos una solución $x > 0$. MEXT evalúa la reducción de una ecuación logarítmica a una cuadrática (\VerHerramienta{LOG.ECLOG}) y el análisis de existencia de raíces reales mediante el discriminante (\VerHerramienta{CUA.DISC}), vigilando el dominio. Las dos ramas de la respuesta anuncian una condición $\lvert \log_{10}(b/a) \rvert \ge c$. Como $u = \log_{10} x$ es una \idea{biyección de $(0, +\infty)$ sobre todo $\mathbb{R}$}, la existencia de $x > 0$ equivale a la existencia de $u \in \mathbb{R}$ sin restricción de signo. Separamos cada logaritmo, imponemos $D \ge 0$ y despejamos $b/a$ respetando su positividad.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: D = (q - p)**2 - 4
+\begin{Cuenta}
+\F{Dominio: $a, b, x > 0$, luego $ax > 0$, $bx > 0$ y $b/a > 0$}{logaritmos bien definidos}
+\F{Sean $u = \log_{10} x$, $p = \log_{10} a$ y $q = \log_{10} b$; la correspondencia $x > 0 \leftrightarrow u \in \mathbb{R}$ es biyectiva}{cada $u \in \mathbb{R}$ da un único $x = 10^u > 0$}
+\F{$\log_{10}(ax) = u + p$ y $\log_{10}(bx) = u + q$}{producto en suma (\VerHerramienta{LOG.PROP})}
+\F{\M{(u + p)(u + q) + 1 = 0}\newline
+   \M{\iff u^2 + (p + q)u + (pq + 1) = 0}}{ecuación de segundo grado en $u$}
+\F{Existe $u \in \mathbb{R}$ si y solo si el discriminante cumple $D \ge 0$ (\VerHerramienta{CUA.DISC}):\newline
+   \Ini{D}{= (p + q)^2 - 4(pq + 1) = (q - p)^2 - 4}}{$(p + q)^2 - 4pq = (q - p)^2$}
+\F{\M{(q - p)^2 - 4 \ge 0 \iff (q - p)^2 \ge 4 \iff \lvert q - p \rvert \ge 2}}{raíz cuadrada}
+\F{Como $q - p = \log_{10}(b/a)$, resulta $\log_{10}(b/a) \ge 2$ o $\log_{10}(b/a) \le -2$}{dos ramas del valor absoluto}
+\F{Primera rama (base $10 > 1$): \M{\log_{10}\dfrac{b}{a} \ge 2 \iff \dfrac{b}{a} \ge 10^2 = 100}}{\VerHerramienta{LOG.INEC}}
+\F{Segunda rama, añadiendo $\dfrac{b}{a} > 0$: \M{\log_{10}\dfrac{b}{a} \le -2 \iff 0 < \dfrac{b}{a} \le \dfrac{1}{100}}}{$\frac{1}{100} \ge \frac{b}{a} > 0$: la tercera casilla es $0$}
+\F{Comprobación: con $a = 1$, $b = 100$, $(u + 1)^2 = 0$ da $u = -1$, $x = \dfrac{1}{10} > 0$}{en el borde $b/a = 100$ hay raíz única}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{100}\Valor{2}{$\dfrac{1}{100}$}\Valor{3}{0}}
+
+\begin{Discusion}
+\Apartado{Generalización y simetría}Con base $B > 1$, constante $k > 0$ y $a, b > 0$, la ecuación $\log_B(ax)\log_B(bx) + k = 0$ tiene solución $x > 0$ si y solo si $(q - p)^2 - 4k \ge 0$, es decir, $b/a \ge B^{2\sqrt{k}}$ o $B^{-2\sqrt{k}} \ge b/a > 0$. El cambio $y = ax$ deja $\log_B y \cdot \log_B\bigl((b/a)y\bigr) + k = 0$, de modo que solo interviene $b/a$. Intercambiar $a$ y $b$ no altera la ecuación: el conjunto admisible de $b/a$ es invariante por $r \mapsto 1/r$, y las dos primeras casillas deben ser recíprocas.
+
+\Apartado{Método directo con un solo parámetro frente al método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo con un solo parámetro}{≈ 2 min · solo interviene $b/a$}
+Sean $w = \log_{10}(ax)$ y $c = \log_{10}(b/a)$. Entonces $\log_{10}(bx) = w + c$, y $w$ recorre todo $\mathbb{R}$ cuando $x > 0$:
+\begin{Cuenta}
+\F{\M{w(w + c) + 1 = 0 \iff w^2 + cw + 1 = 0}}{ecuación de segundo grado en $w$}
+\F{Existe $w \in \mathbb{R} \iff c^2 - 4 \ge 0 \iff \lvert c \rvert \ge 2$}{discriminante $D = c^2 - 4$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · desarrollar a cuadrática en $u$ y usar $D \ge 0$}
+Sirve también con coeficientes distintos o términos adicionales; geométricamente, el mínimo $-(q - p)^2/4$ de $(u + p)(u + q)$ debe ser $\le -1$.
+
+\Apartado{Variable libre y variable restringida}Basta $D \ge 0$ porque $u = \log_{10} x$ es libre en $\mathbb{R}$, como $t = \log_2 x$ en \VerProblema{B2006-1-3}; con una variable restringida ($u = 2^x > 0$ en \VerProblema{B2018-1-2}, $t = x^2 \ge 0$ en \VerProblema{B2020-1-3}, $x > 1$ en la práctica con variación) hay que localizar las raíces.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como se pide $x > 0$, el cambio $u = \log_{10} x$ exige $u > 0$; para $a = 1$, $b = 100$ resulta $(u + 1)^2 = 0$, $u = -1 < 0$, luego se descarta $b/a = 100$.}
+\DondeError{La condición $x > 0$ es el dominio completo de $\log_{10} x$, cuya imagen es todo $\mathbb{R}$: $u = -1$ da $x = 10^{-1} = \frac{1}{10} > 0$, solución válida. Exigir $u > 0$ impondría $x > 1$.}
+\Comprobacion{Con $a = 1$, $b = 100$ y $x = \frac{1}{10}$ queda $(-1)(1) + 1 = 0$. Las dos primeras casillas son valores de $b/a$, positivos y recíprocos: un $\pm 2$ es el logaritmo sin deshacer, y un $-100$ confunde $10^{-2}$ con $-10^2$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla El cambio $u = \log_B x$ ($B > 0$, $B \neq 1$) es una biyección entre $x > 0$ y $u \in \mathbb{R}$: hay solución $x > 0$ si y solo si hay raíz real $u$ de cualquier signo. Si se restringe $x$ (por ejemplo, $x > 1$), se restringe $u$ y no basta $D \ge 0$.
+\Regla En $(u + p)(u + q) + k = 0$, con $k > 0$, $p = \log_B a$ y $q = \log_B b$, el cambio $w = u + p$ da $w^2 + (q - p)w + k = 0$: hay raíz real si y solo si $\lvert \log_B(b/a) \rvert \ge 2\sqrt{k}$.
+\Regla Al despejar $\log_B r \le -c$ ($B > 1$, $c$ real), el dominio del argumento obliga siempre a conservar la cota inferior estricta $0 < r \le B^{-c}$.
+\end{LoQueTeLlevas}

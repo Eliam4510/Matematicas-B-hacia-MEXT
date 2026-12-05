@@ -1,0 +1,27 @@
+{
+  "id": "B2007-1-5",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": true,
+  "figuras": [],
+  "herramientas_citadas": [
+    "CUA.VIETA",
+    "ALG.VIETA3",
+    "ALG.PMIN"
+  ],
+  "problemas_citados": [
+    "B2017-1-4",
+    "B2013-3",
+    "B2023-1-4",
+    "B2008-1-2",
+    "B2010-2",
+    "B2009-1-1",
+    "B2024-2"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 2,
+  "nivel_transferencia": 2,
+  "nivel_combinada": 2,
+  "nivel_inversa": 2,
+  "notas": ""
+}

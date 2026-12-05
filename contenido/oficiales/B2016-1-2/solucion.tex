@@ -1,0 +1,55 @@
+% =====================================================================
+%  Cara B · MEXT 2016 · Sección 1 · Pregunta 2 (B2016-1-2)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+Se pide $(\tan\alpha + 1)(\tan\beta + 1)$ para $\alpha, \beta \in (0, \frac{\pi}{4})$ con $\alpha + \beta = \frac{\pi}{4}$; la casilla única indica que el valor no depende de $\alpha$. Al desarrollarlo aparecen la suma y el producto de las tangentes, $\tan\alpha\tan\beta + (\tan\alpha + \tan\beta) + 1$, y se conoce $\alpha + \beta$: señal de la tangente de la suma (\VerHerramienta{TRI.TANSUM}), que liga ambas cantidades. MEXT evalúa reconocer esa relación para cancelar los productos sin hallar $\alpha$ ni $\beta$: se desarrolla lo pedido y se sustituye $\tan\alpha + \tan\beta = 1 - \tan\alpha\tan\beta$.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{Como $0 < \alpha, \beta < \dfrac{\pi}{4}$, se cumple $\cos\alpha, \cos\beta > 0$ y $0 < \tan\alpha, \tan\beta < 1$}{tangentes definidas; $1 - \tan\alpha\tan\beta > 0$}
+\F{$(\tan\alpha + 1)(\tan\beta + 1) = \tan\alpha\tan\beta + (\tan\alpha + \tan\beta) + 1$}{desarrollo de lo pedido}
+\F{$\dfrac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta} = \tan(\alpha + \beta) = \tan\dfrac{\pi}{4} = 1$}{tangente de la suma (\VerHerramienta{TRI.TANSUM})}
+\F{$\tan\alpha + \tan\beta = 1 - \tan\alpha\tan\beta$}{multiplicar por $1 - \tan\alpha\tan\beta \neq 0$}
+\F{Sustituyendo: $\tan\alpha\tan\beta + (1 - \tan\alpha\tan\beta) + 1 = 2$, luego $(\tan\alpha + 1)(\tan\beta + 1) = 2$}{los productos se cancelan}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{2}}
+
+\begin{Discusion}
+\Apartado{Generalización a $\alpha + \beta = \frac{\pi}{4} + n\pi$}La identidad $(\tan\alpha + 1)(\tan\beta + 1) = 2$ vale para todo par con $\alpha + \beta = \frac{\pi}{4} + n\pi$ ($n \in \mathbb{Z}$) siempre que $\cos\alpha, \cos\beta \neq 0$: en ese caso $\tan(\frac{\pi}{4} + n\pi) = 1$, y no puede ocurrir $\tan\alpha\tan\beta = 1$ porque entonces $\cos(\alpha + \beta)$ valdría $0$, imposible siendo $\cos(\frac{\pi}{4} + n\pi) = \pm\frac{\sqrt{2}}{2}$. Para $\alpha + \beta = \theta$ con $\tan\theta = t \neq 0$:
+\begin{Cuenta}
+\F{$\tan\alpha + \tan\beta = t(1 - \tan\alpha\tan\beta)$}{despeje análogo en $\tan(\alpha + \beta) = t$}
+\F{Al desarrollar $\left(\tan\alpha + \dfrac{1}{t}\right)\left(\tan\beta + \dfrac{1}{t}\right)$ queda:\newline
+   \M{\tan\alpha\tan\beta + \dfrac{\tan\alpha + \tan\beta}{t} + \dfrac{1}{t^2} = 1 + \dfrac{1}{t^2}}}{con $t = 1$ da $2$}
+\end{Cuenta}
+En \VerProblema{B2025-1-4} se emplea la misma herramienta en un triángulo isósceles mediante ángulos suplementarios. Con $\tan\alpha$ y $\tan\beta$ leídas de coordenadas y $\theta = \pi - (\alpha + \beta)$, la misma fórmula es el primer paso de \VerProblema{B2010-5}; en su versión de diferencia da el ángulo entre dos rectas en \VerProblema{B2006-3} y \VerProblema{B2020-1-5}. Ligar la suma y el producto de dos cantidades trigonométricas mediante una identidad es también la técnica de \VerProblema{B2014-1-1}.
+
+\Apartado{Método directo y método general}El enunciado afirma que el producto toma un único valor numérico para todo par admisible; por tanto, basta evaluarlo en un caso particular.
+\begin{MetodoDirecto}{Método directo}{≈ 10 s con el límite · solo porque el enunciado garantiza un único valor}
+\begin{Cuenta}
+\F{Límite $\alpha \to 0^+$, $\beta \to \dfrac{\pi}{4}^-$: $(\tan\alpha + 1)(\tan\beta + 1) \to (0 + 1)(1 + 1) = 2$}{$\tan 0 = 0$ y $\tan\frac{\pi}{4} = 1$}
+\F{Caso $\alpha = \beta = \dfrac{\pi}{8}$: con $\tan\dfrac{\pi}{8} = \sqrt{2} - 1$, $(\sqrt{2} - 1 + 1)^2 = (\sqrt{2})^2 = 2$}{ángulo doble (\VerHerramienta{TRI.DOBLE})}
+\end{Cuenta}
+\end{MetodoDirecto}
+Es una comprobación y, si falta tiempo, un recurso de emergencia, no una demostración: un caso particular no detecta si la expresión depende de $\alpha$; la Solución sí lo demuestra.
+
+\TituloMetodo{Método general}{≈ 2 min · eliminar $\beta = \frac{\pi}{4} - \alpha$}
+Al sustituir $\beta = \frac{\pi}{4} - \alpha$ se obtiene $\tan\beta = \frac{1 - \tan\alpha}{1 + \tan\alpha}$; por tanto $1 + \tan\beta = \frac{2}{1 + \tan\alpha}$ y el producto vale $(1 + \tan\alpha)\frac{2}{1 + \tan\alpha} = 2$ (con $1 + \tan\alpha > 0$ en $(0, \frac{\pi}{4})$). A diferencia de la Solución, no exige que la expresión sea simétrica en $\tan\alpha$ y $\tan\beta$: vale también para expresiones no simétricas.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $\tan(\alpha + \beta) = 1$, se obtiene $\tan\alpha + \tan\beta + \tan\alpha\tan\beta = 1$ y se concluye que el producto pedido vale $1$.}
+\DondeError{Esa igualdad no es la pedida: el producto desarrollado es $\tan\alpha\tan\beta + \tan\alpha + \tan\beta + 1$, que incluye además el sumando $1$, y este se pierde si no se desarrolla lo pedido antes de sustituir. Otro error frecuente es escribir $1 + \tan\alpha\tan\beta$ en el denominador (es el de la diferencia): se llegaría a $2 + 2\tan\alpha\tan\beta$, que depende de $\alpha$; si la casilla pide un número, un resultado que aún depende de $\alpha$ delata un signo equivocado.}
+\Comprobacion{Como $0 < \tan\alpha < 1$ y $0 < \tan\beta < 1$, cada factor $\tan\alpha + 1$ y $\tan\beta + 1$ pertenece al intervalo $(1, 2)$, luego el producto pertenece a $(1, 4)$: el valor $1$ queda excluido.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Conocida la suma, con $\tan(\alpha + \beta) = t$ y $\cos\alpha\cos\beta\cos(\alpha + \beta) \neq 0$, la suma y el producto de las tangentes quedan ligados: $\tan\alpha + \tan\beta = t\,(1 - \tan\alpha\tan\beta)$. Así, toda expresión polinómica simétrica en $\tan\alpha$ y $\tan\beta$ depende solo del producto $\tan\alpha\tan\beta$.
+\Regla Si $\alpha + \beta = \frac{\pi}{4} + n\pi$ y existen $\tan\alpha$ y $\tan\beta$, entonces $(1 + \tan\alpha)(1 + \tan\beta) = 2$.
+\Regla Si el enunciado garantiza un único valor con $\alpha + \beta = c$ constante, evaluar el caso simétrico $\alpha = \beta = \frac{c}{2}$ (con $\cos\frac{c}{2} \neq 0$) o el límite $\alpha \to 0^+$, $\beta \to c^-$ (con $\cos c \neq 0$) lo comprueba en segundos, pero no lo demuestra.
+\end{LoQueTeLlevas}

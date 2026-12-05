@@ -1,0 +1,11 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "5",
+  "13",
+  "10",
+  "26",
+  "16"
+ ],
+ "notas": "Elipse: b^2=a^2-c^2 con c=F1F, F2F: a1=5,a2=13; Q1F=a1, Q2F=a2; ejes mayores 10 y 26; F1P=10-FP, F2P=26-FP, diferencia 16."
+}

@@ -1,0 +1,112 @@
+% =====================================================================
+%  Cara B · MEXT 2009 · Sección 2 (B2009-2)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Parábola $y = \frac{1}{2}x^2$, tangente en $\mathrm{P}$, que corta al eje $x$ en $\mathrm{T}$, y normal $\mathrm{PO}$ (discontinuas) y la circunferencia pedida, de centro $\mathrm{O}$ y radio $r = \mathrm{OX}$, tangente al eje $x$ en $\mathrm{X}$ y a la parábola en $\mathrm{P}$.]{solucion}
+\begin{Estrategia}
+Se pide el radio de la circunferencia $C$ que toca la parábola en $\mathrm{P}(2, 2)$, toca el eje $x$ y está contenida en el primer cuadrante $D$. MEXT evalúa tres hechos de la tangencia de una circunferencia (\VerHerramienta{GEO.TANG}): el centro está en la \idea{normal} a la curva en el punto de contacto; el radio es la distancia del centro a ese punto y también al eje $x$ (\VerHerramienta{GEO.CIRREC}); y la condición «contenida en $D$», que deja solo una de las dos circunferencias que cumplen las tangencias. Procedemos en cuatro pasos: la normal en $\mathrm{P}$ con la derivada (\VerHerramienta{CAL.TANGEN}), el centro $(h, r)$ con $h$ en función de $r$, la ecuación $\mathrm{OP} = r$ y la elección de la raíz con $D$. La Discusión da una vía sin ecuación de segundo grado, con las tangentes iguales desde un punto exterior.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{Paso 1.}{Normal a la parábola en $\mathrm{P}$}
+% verif dato: f(x) = x**2/2
+\begin{Cuenta}
+\F{$f(x) = \dfrac{1}{2}x^2$, de donde $f'(x) = x$: la tangente en $\mathrm{P}(2, 2)$ tiene pendiente $f'(2) = 2$}{derivada (\VerHerramienta{CAL.TANGEN})}
+\F{La normal es perpendicular a la tangente: su pendiente es $-\dfrac{1}{2}$, pues $2 \cdot \left(-\dfrac{1}{2}\right) = -1$.\newline
+   \M{y - 2 = -\dfrac{1}{2}(x - 2) \iff x + 2y = 6}}{recta por $\mathrm{P}$ de pendiente $-1/f'(2)$}
+\end{Cuenta}
+
+\Parte{Paso 2.}{El centro en función de $r$}
+% verif: limpiar
+\begin{Cuenta}
+\F{Sean $\mathrm{O}(h, k)$ el centro y $r > 0$ el radio. Como $C$ toca el eje $x$ y está contenida en $y \ge 0$, el centro está a distancia $r$ del eje y por encima de él: $k = r$}{$d(\mathrm{O}, \text{eje } x) = r$ (\VerHerramienta{GEO.CIRREC})}
+\F{En $\mathrm{P}$ el radio $\mathrm{OP}$ es perpendicular a la tangente común, de modo que $\mathrm{O}$ está en la normal: $h + 2r = 6$, es decir,\newline
+   \M{h = 6 - 2r}}{el centro está en la normal en el punto de contacto}
+\end{Cuenta}
+
+\Parte{Paso 3.}{La ecuación para $r$}
+\begin{Cuenta}
+\F{$\mathrm{P}$ pertenece a $C$: \M{\mathrm{OP}^2 = r^2 \iff (h - 2)^2 + (r - 2)^2 = r^2}}{distancia de $\mathrm{O}(h, r)$ a $\mathrm{P}(2, 2)$}
+\F{Como $h - 2 = 4 - 2r = -2(r - 2)$,\newline
+   \M{4(r - 2)^2 + (r - 2)^2 = r^2 \iff 5(r - 2)^2 = r^2}}{se sustituye $h = 6 - 2r$}
+\F{\M{4r^2 - 20r + 20 = 0 \iff r^2 - 5r + 5 = 0}}{se desarrolla $5(r^2 - 4r + 4) - r^2$ y se divide entre $4$}
+\F{\M{r = \dfrac{5 \pm \sqrt{5}}{2}}}{fórmula cuadrática, $\Delta = 25 - 20 = 5$}
+\end{Cuenta}
+Las dos raíces son positivas y dan sendas circunferencias tangentes al eje $x$ y a la parábola en $\mathrm{P}$. Solo la condición «contenida en $D$» las distingue.
+
+\Parte{Paso 4.}{La condición «contenida en $D$»}
+% verif: limpiar
+% verif dato: r1 = (5 - sqrt(5))/2; r2 = (5 + sqrt(5))/2
+\begin{Cuenta}
+\F{Las circunferencias $C_1$ y $C_2$, de radios $r_1 = \dfrac{5 - \sqrt{5}}{2}$ y $r_2 = \dfrac{5 + \sqrt{5}}{2}$, tienen centros $\mathrm{O}_i(6 - 2r_i, r_i)$, es decir, $\mathrm{O}_1\left(1 + \sqrt{5}, \dfrac{5 - \sqrt{5}}{2}\right)$ y $\mathrm{O}_2\left(1 - \sqrt{5}, \dfrac{5 + \sqrt{5}}{2}\right)$}{$h = 6 - 2r$}
+\F{La circunferencia está contenida en $x \ge 0$ si y solo si su abscisa mínima $h - r$ es no negativa, es decir, $h \ge r$. Con $h = 6 - 2r$: \M{6 - 2r \ge r \iff r \le 2}}{condición de pertenencia a $D$}
+\F{$r_2 = \dfrac{5 + \sqrt{5}}{2} > 2$ y su centro tiene abscisa $1 - \sqrt{5} < 0$: $C_2$ sale de $D$}{se descarta}
+\F{$r_1 = \dfrac{5 - \sqrt{5}}{2} \le 2 \iff \sqrt{5} \ge 1$, y la abscisa del centro, $1 + \sqrt{5} \approx 3.24$, supera a $r_1 \approx 1.38$: $C_1$ está contenida en $D$}{cumple $h \ge r$}
+\F{Comprobación en $\mathrm{O}_1$: \M{\mathrm{O}_1\mathrm{P}^2 = (\sqrt{5} - 1)^2 + \left(\dfrac{1 - \sqrt{5}}{2}\right)^2 = \dfrac{15 - 5\sqrt{5}}{2} = r_1^2}}{$\mathrm{P}$ está en la circunferencia}
+\F{\M{\overrightarrow{\mathrm{O}_1\mathrm{P}} \cdot (1, 2) = (1 - \sqrt{5}) + 2 \cdot \dfrac{\sqrt{5} - 1}{2} = 0}}{el radio $\mathrm{O}_1\mathrm{P}$ es perpendicular a la tangente, de dirección $(1, 2)$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{5 - \sqrt{5}}{2}$}}
+
+\begin{Discusion}
+\Apartado{Método directo frente a método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · tangentes iguales desde el punto en que la tangente corta al eje}
+\begin{Cuenta}
+\F{La tangente en $\mathrm{P}$ es $y - 2 = 2(x - 2)$, es decir, $y = 2x - 2$, y corta al eje $x$ en $\mathrm{T}(1, 0)$, con \M{\mathrm{TP} = \sqrt{(2 - 1)^2 + 2^2} = \sqrt{5}}}{$y = 0 \Rightarrow x = 1$}
+\F{Desde $\mathrm{T}$ salen dos tangentes a $C$, la recta anterior y el eje $x$, de la misma longitud: $\mathrm{TX} = \mathrm{TP} = \sqrt{5}$, con $\mathrm{X}$ el punto de contacto con el eje. Luego $\mathrm{X}(1 \pm \sqrt{5}, 0)$}{tangentes iguales desde un punto exterior (\VerHerramienta{GEO.TANG})}
+\F{Como $C \subset D$, el punto de contacto $\mathrm{X}$ no tiene abscisa negativa: $\mathrm{X}(1 + \sqrt{5}, 0)$}{$1 - \sqrt{5} < 0$ queda fuera de $D$}
+\F{El centro está en la vertical por $\mathrm{X}$ (el radio $\mathrm{OX}$ es perpendicular al eje) y en la normal $x + 2y = 6$: con $x = 1 + \sqrt{5}$, \M{r = y = \dfrac{6 - (1 + \sqrt{5})}{2} = \dfrac{5 - \sqrt{5}}{2}}}{$r$ es la ordenada del centro}
+\F{La circunferencia está en $D$: la abscisa del centro supera a $r$}{$1 + \sqrt{5} > 3 > \frac{5 - \sqrt{5}}{2}$, pues $\sqrt{5} > 2$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 5 min · normal, distancia y ecuación de segundo grado}
+El método general combina la normal en $\mathrm{P}$ con las condiciones de distancia. Si la tangente es horizontal, la normal es vertical y fija la abscisa del centro. Hay que comprobar cuántos radios determinan las condiciones. Por ejemplo, si $\mathrm{P}$ está en el eje $x$ y la tangente coincide con él, las dos tangencias imponen la misma condición. En este problema, el método directo ahorra resolver la cuadrática. Aprovecha que la tangente en $\mathrm{P}$ corta al eje en un punto distinto de $\mathrm{P}$ y que $D$ descarta el contacto de abscisa negativa.
+
+\Apartado{Generalización a un punto de contacto cualquiera}
+Si la circunferencia toca la parábola $y = \frac{1}{2}x^2$ en $\mathrm{P}(t, \frac{1}{2}t^2)$ con $t > 0$ y toca el eje $x$, sea $s = \sqrt{1 + t^2}$. El método directo da, sin ecuaciones de segundo grado:
+% verif: limpiar
+% verif dato: s = sqrt(1 + t**2)
+\begin{Cuenta}
+\F{La tangente $y = tx - \dfrac{t^2}{2}$ corta al eje $x$ en $\mathrm{T}\left(\dfrac{t}{2}, 0\right)$, con\newline
+   \M{\mathrm{TP}^2 = \dfrac{t^2}{4} + \dfrac{t^4}{4} = \dfrac{t^2 s^2}{4}}}{$\mathrm{TP} = \dfrac{ts}{2}$}
+\F{Contacto con el eje en $\mathrm{X}\left(\dfrac{t}{2} + \dfrac{ts}{2}, 0\right)$; el otro candidato, $\dfrac{t}{2} - \dfrac{ts}{2}$, es negativo}{$s > 1$: queda fuera de $D$}
+\F{La normal en $\mathrm{P}$ es $y - \dfrac{t^2}{2} = -\dfrac{1}{t}(x - t)$; en $x = \dfrac{t(1 + s)}{2}$:\newline
+   \M{r = \dfrac{t^2}{2} - \dfrac{s - 1}{2} = \dfrac{t^2 + 1 - s}{2} = \dfrac{s^2 - s}{2}}}{$x - t = \dfrac{t(s - 1)}{2}$ y $t^2 + 1 = s^2$}
+\F{Con $t = 2$ es $s = \sqrt{5}$ y $r = \dfrac{5 - \sqrt{5}}{2}$}{es la respuesta de este problema}
+\F{La circunferencia está en $D$ para todo $t > 0$: $h - r > 0 \iff s(t + 1) > t^2 - t + 1$, y\newline
+   \M{s^2 (t + 1)^2 - (t^2 - t + 1)^2 = t(4t^2 - t + 4) > 0}}{$h = \dfrac{t(1 + s)}{2}$; el discriminante de $4t^2 - t + 4$ es $-63$}
+\end{Cuenta}
+Con $t = 2$ se recupera el problema y, para todo $t > 0$, la circunferencia de contacto a la izquierda de $\mathrm{T}$ queda fuera de $D$. El radio crece sin cota con $t$ y tiende a $0$ cuando $t \to 0^+$, como es natural: cerca del vértice la parábola casi coincide con su tangente, el eje $x$.
+
+\Apartado{La matemática detrás}
+El método general da exactamente dos radios positivos en esta configuración porque la normal fija $h$ en función de $r$ y la condición de pasar por $\mathrm{P}$ reduce el problema a la ecuación cuadrática del Paso 3. Para ver de dónde sale cada radio, consideremos las dos rectas tangentes a $C$, que se cortan en $\mathrm{T}$: la tangente en $\mathrm{P}$, que llamamos $\ell$, y el eje $x$. El centro está en la \idea{bisectriz} del ángulo $\varphi = \angle\mathrm{PTX}$ que contiene la circunferencia. En el triángulo rectángulo $\mathrm{TPO}$, $\mathrm{TP}$ es el cateto adyacente a $\varphi/2$ y el radio es el opuesto. Así reaparecen las dos raíces.
+% verif: limpiar
+% verif dato: theta = atan(2)
+\begin{Cuenta}
+\F{El ángulo agudo $\theta$ entre $\ell$ y el eje cumple $\tan\theta = 2$ (pendiente de $\ell$), y su suplemento es $\pi - \theta$}{$\varphi = \theta$ o $\varphi = \pi - \theta$}
+\F{\M{\tan\dfrac{\theta}{2} = \dfrac{\sqrt{1 + \tan^2\theta} - 1}{\tan\theta} = \dfrac{\sqrt{5} - 1}{2}}}{$0 < \theta < \dfrac{\pi}{2}$}
+\F{\M{r_1 = \mathrm{TP}\,\tan\dfrac{\theta}{2} = \sqrt{5} \cdot \dfrac{\sqrt{5} - 1}{2} = \dfrac{5 - \sqrt{5}}{2}}}{$\mathrm{X}$ a la derecha de $\mathrm{T}$: ángulo agudo}
+\F{\Ini{r_2}{= \mathrm{TP}\,\tan\dfrac{\pi - \theta}{2} = \dfrac{\sqrt{5}}{\tan(\theta/2)}}}{$\mathrm{X}$ a la izquierda de $\mathrm{T}$: suplemento, y $\tan\frac{\pi - \theta}{2} = 1/\tan\frac{\theta}{2}$}
+\F{\Sig{= \sqrt{5} \cdot \dfrac{\sqrt{5} + 1}{2} = \dfrac{5 + \sqrt{5}}{2}}}{$\dfrac{2}{\sqrt{5} - 1} = \dfrac{\sqrt{5} + 1}{2}$}
+\end{Cuenta}
+La condición «contenida en $D$» escoge el ángulo agudo, con el punto de contacto sobre el semieje positivo.
+
+\Apartado{Problemas con el mismo esquema}
+\VerProblema{B2018-2} pide una circunferencia tangente a una parábola: otra vez el centro está en la normal en el punto de contacto y el radio es la distancia del centro a ese punto. La longitud de la tangente desde un punto exterior, en que se apoya el método directo, decide \VerProblema{B2008-1-4}. Y en \VerProblema{B2014-2} la perpendicularidad entre tangente y radio traslada el ángulo entre las tangentes al ángulo entre los radios.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{La ecuación $r^2 - 5r + 5 = 0$ da $r = \frac{5 \pm \sqrt{5}}{2}$, y las dos raíces son positivas. Se admiten las dos porque se comprueba que los radios son positivos y las circunferencias satisfacen las dos tangencias. Entre ellas figura la de radio $r = \frac{5 + \sqrt{5}}{2} \approx 3.62$.}
+\DondeError{Que $r > 0$ solo asegura que la circunferencia exista. La condición «contenida en $D$» exige $h \ge r$ para el centro $(h, r)$, y con $h = 6 - 2r$ eso significa $r \le 2$. La raíz $\frac{5 + \sqrt{5}}{2}$ da el centro $(1 - \sqrt{5}, \frac{5 + \sqrt{5}}{2})$, de abscisa negativa: la circunferencia cruza el eje $y$, toca el eje $x$ en $x = 1 - \sqrt{5} < 0$ y no está en $D$.}
+\Comprobacion{Comparar cada raíz con $2$, pues $r \le 2$ equivale a $h \ge r$: como $2 < \sqrt{5} < 3$, es $r_1 = \frac{5 - \sqrt{5}}{2} < 2 < \frac{5 + \sqrt{5}}{2} = r_2$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si una circunferencia toca a una curva derivable en un punto $\mathrm{P}$, su centro está en la normal en $\mathrm{P}$ y su radio es la distancia del centro a $\mathrm{P}$; si además toca una recta, el radio es también la distancia del centro a esa recta. La normal tiene pendiente $-1/f'(a)$ si $f'(a) \ne 0$ y es vertical si $f'(a) = 0$.
+\Regla Desde un punto exterior $\mathrm{T}$ las dos tangentes a una circunferencia miden lo mismo. Si la tangente en $\mathrm{P}$ corta en $\mathrm{T}$ a otra recta tangente a la circunferencia, el contacto $\mathrm{X}$ sobre esa recta cumple $\mathrm{TX} = \mathrm{TP}$: hay dos candidatos, a distancia $\mathrm{TP}$ de $\mathrm{T}$ a uno y otro lado, y después se comprueba cuáles de las circunferencias correspondientes satisfacen el dominio.
+\Regla Las tangencias pueden dar dos circunferencias y solo una cumplir la condición del enunciado (aquí, estar contenida en $D$): antes de responder, comprobar cada raíz con ella. Una circunferencia de centro $(h, k)$ y radio $r$ está en el primer cuadrante si y solo si $h \ge r$ y $k \ge r$.
+\end{LoQueTeLlevas}

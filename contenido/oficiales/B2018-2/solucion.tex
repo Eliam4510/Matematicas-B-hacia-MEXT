@@ -1,0 +1,124 @@
+% =====================================================================
+%  Cara B · MEXT 2018 · Sección 2 (B2018-2)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Circunferencia (azul) tangente a la parábola $y = x^2$ en $\mathrm{P}(t, t^2)$ y $\mathrm{Q}(-t, t^2)$, con $t = 0.8$. Los radios $\mathrm{CP}$ y $\mathrm{CQ}$ (discontinuos) son normales a la parábola y se cortan en el centro $\mathrm{C}(0, b)$, sobre el eje $y$.]{solucion}
+\begin{Estrategia}
+Una circunferencia toca en dos puntos distintos a la parábola $y = x^2$. En (1) se piden su centro $(a, b)$ y su radio $r$ en función de la abscisa $t$ de uno de los contactos; en (2), con $t = \frac{1}{2}$, el área de la región acotada que dejan entre sí las dos curvas. MEXT evalúa traducir «tangente en dos puntos» a álgebra: al sustituir $y = x^2$ en la ecuación de la circunferencia queda un polinomio mónico $F$ de grado $4$, y cada tangencia es una \idea{raíz doble} de $F$ (\VerHerramienta{ALG.RESTO}; la circunferencia y la parábola comparten tangente, \VerHerramienta{GEO.TANG}). Dos raíces dobles agotan las cuatro raíces, de modo que $F = (x - t)^2(x - u)^2$ y la comparación de coeficientes da $a$, $b$ y $r$. En (2) se decide qué arco de la circunferencia queda arriba, evaluando en un punto intermedio, y se integra con el arco como sector más dos triángulos (\VerHerramienta{CAL.AREA}). La Discusión da la vía corta, por la normal y por la fórmula de $\frac{1}{6}$ con un segmento circular.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Centro y radio en función de $t$}
+% verif dato: F(x) = (x - a)**2 + (x**2 - b)**2 - r**2
+\begin{Cuenta}
+\F{El punto $(x, x^2)$ de la parábola está en la circunferencia si y solo si $F(x) = 0$, con\newline
+   \M{F(x) = (x - a)^2 + (x^2 - b)^2 - r^2}}{se sustituye $y = x^2$ en $(x - a)^2 + (y - b)^2 = r^2$}
+\F{\M{F(x) = x^4 + (1 - 2b)\,x^2 - 2a\,x + a^2 + b^2 - r^2}}{polinomio mónico de grado $4$}
+\F{Sea $\mathrm{P}(t, t^2)$ un punto de la circunferencia. Como $F'(x) = 2(x - a) + 4x\,(x^2 - b)$,\newline
+   \M{F'(t) = 2\bigl[(t - a)\cdot 1 + (t^2 - b)\cdot 2t\bigr]}}{producto escalar de $\overrightarrow{\mathrm{CP}}$ por $(1, 2t)$, dirección de la tangente a la parábola en $\mathrm{P}$}
+\F{Así, $F(t) = F'(t) = 0$ equivale a que $\mathrm{P}$ esté en la circunferencia y a que el radio $\mathrm{CP}$ sea perpendicular a la tangente de la parábola: las dos curvas tienen en $\mathrm{P}$ la misma tangente. Es decir, $(x - t)^2$ divide a $F$}{tangencia $\iff$ raíz doble de $F$ (\VerHerramienta{GEO.TANG}, \VerHerramienta{ALG.RESTO})}
+\F{Sean $t$ y $u \neq t$ las abscisas de los dos contactos. $F$ es mónico de grado $4$ y $(x - t)^2$ y $(x - u)^2$ lo dividen, sin raíz común:\newline
+   \M{F(x) = (x - t)^2(x - u)^2}}{el producto divide a $F$ y tiene su grado y su coeficiente principal}
+\F{\Ini{(x - t)^2(x - u)^2}{= \bigl(x^2 - (t + u)\,x + tu\bigr)^2}}{producto de los dos binomios}
+\F{\Sig{= x^4 - 2(t + u)\,x^3 + \cdots}}{el coeficiente de $x^3$ es $-2(t + u)$}
+\F{$F$ no tiene término en $x^3$: $-2(t + u) = 0$, luego $u = -t$, con $t \neq 0$ porque $u \neq t$}{coeficiente de $x^3$}
+\F{\M{F(x) = (x^2 - t^2)^2 = x^4 - 2t^2x^2 + t^4}}{$(x - t)(x + t) = x^2 - t^2$}
+\F{Comparando con $F(x) = x^4 + (1 - 2b)\,x^2 - 2a\,x + a^2 + b^2 - r^2$:\newline
+   \M{-2a = 0},\qquad \M{1 - 2b = -2t^2},\qquad \M{a^2 + b^2 - r^2 = t^4}}{coeficientes de $x$, de $x^2$ y de $x^0$}
+\F{\M{a = 0},\qquad \M{b = t^2 + \dfrac{1}{2}}}{se despejan $a$ y $b$}
+\F{\M{r^2 = b^2 - t^4 = \left(t^2 + \dfrac{1}{2}\right)^2 - t^4 = t^2 + \dfrac{1}{4}}}{con $a = 0$; $\left(t^2 + \frac{1}{2}\right)^2 = t^4 + t^2 + \frac{1}{4}$}
+\F{\M{r = \sqrt{t^2 + \dfrac{1}{4}}}}{raíz positiva}
+\F{Recíprocamente, con esos valores $F(x) = (x^2 - t^2)^2$: raíces dobles en $t$ y en $-t$, distintas si $t \neq 0$. La circunferencia toca a la parábola en $(\pm t, t^2)$, y como $F \ge 0$, nunca la cruza}{$F(x)$ es el cuadrado de la distancia de $(x, x^2)$ al centro, menos $r^2$}
+\end{Cuenta}
+
+\Parte{(2)}{Área de la región acotada}
+% verif: limpiar
+% verif dato: F(x) = (x**2 - 1/4)**2
+\begin{Cuenta}
+\F{Con $t = \dfrac{1}{2}$, el resultado de (1) da\newline
+   \M{a = 0,\qquad b = \dfrac{1}{4} + \dfrac{1}{2} = \dfrac{3}{4},\qquad r^2 = \dfrac{1}{4} + \dfrac{1}{4} = \dfrac{1}{2}}\newline
+   es decir, $x^2 + \left(y - \frac{3}{4}\right)^2 = \frac{1}{2}$, con contactos en $\left(\pm\frac{1}{2}, \frac{1}{4}\right)$}{$r = \frac{\sqrt{2}}{2}$}
+\F{Por (1), para todo $x$:\newline
+   \M{F(x) = \left(x^2 - \dfrac{1}{4}\right)^2 \ge 0}\newline
+   con igualdad solo en $x = \pm\frac{1}{2}$: la parábola queda fuera de la circunferencia salvo en los dos contactos}{$F \ge 0$ y raíces dobles en $\pm\frac{1}{2}$}
+\F{Los puntos de la circunferencia con $y \le \dfrac{1}{4}$ son los del arco inferior\newline
+   \M{y = \dfrac{3}{4} - \sqrt{\dfrac{1}{2} - x^2},\qquad -\dfrac{1}{2} \le x \le \dfrac{1}{2}}}{$y = \frac{1}{4}$ da $x^2 = \frac{1}{2} - \left(\frac{1}{4} - \frac{3}{4}\right)^2 = \frac{1}{4}$}
+\end{Cuenta}
+\Figura[Caso $t = \frac{1}{2}$: la circunferencia de centro $\mathrm{C}\bigl(0, \frac{3}{4}\bigr)$ y radio $\frac{\sqrt{2}}{2}$ toca a la parábola en $\bigl(\pm\frac{1}{2}, \frac{1}{4}\bigr)$. En rosa, la región acotada, de área $S$; en discontinuo, la cuerda $y = \frac{1}{4}$ y los radios a los contactos.]{region}
+\begin{Cuenta}
+\F{En $-\frac{1}{2} < x < \frac{1}{2}$ la diferencia entre el arco y la parábola no se anula, porque un cero sería un punto común distinto de los contactos. Basta evaluar en $x = 0$:\newline
+   \M{\dfrac{3}{4} - \sqrt{\dfrac{1}{2}} - 0 > 0 \iff \dfrac{9}{16} > \dfrac{1}{2}}}{valor intermedio: el arco queda arriba (\VerHerramienta{CAL.AREA})}
+\F{La región acotada está entre la parábola (abajo) y el arco (arriba):\newline
+   \M{S = \int_{-1/2}^{1/2} \left(\dfrac{3}{4} - \sqrt{\dfrac{1}{2} - x^2} - x^2\right)dx}}{curva de arriba menos curva de abajo}
+\F{\Ini[Parte polinómica:]{\int_{-1/2}^{1/2} \left(\dfrac{3}{4} - x^2\right)dx}{= \left[\dfrac{3x}{4} - \dfrac{x^3}{3}\right]_{-1/2}^{1/2}}}{primitiva elemental}
+\F{\Sig{= 2\left(\dfrac{3}{8} - \dfrac{1}{24}\right) = \dfrac{2}{3}}}{el integrando es par}
+\F{La parte circular es el área bajo $y = \sqrt{\frac{1}{2} - x^2}$ entre $x = \pm\frac{1}{2}$, la semicircunferencia superior de $x^2 + y^2 = \frac{1}{2}$ (la circunferencia dada, trasladada al origen): un sector y dos triángulos. Los radios a $\bigl(\pm\frac{1}{2}, \frac{1}{2}\bigr)$ forman con el eje $y$ un ángulo de $\frac{\pi}{4}$, luego el sector tiene ángulo $\frac{\pi}{2}$:\newline
+   \M{\dfrac{1}{2}\,r^2\theta = \dfrac{1}{2}\cdot\dfrac{1}{2}\cdot\dfrac{\pi}{2} = \dfrac{\pi}{8}}}{área del sector: $\frac{1}{2}r^2\theta$}
+\F{Cada triángulo tiene catetos $\frac{1}{2}$ y $\frac{1}{2}$:\newline
+   \M{2\cdot\dfrac{1}{2}\cdot\dfrac{1}{2}\cdot\dfrac{1}{2} = \dfrac{1}{4}}}{dos triángulos rectángulos}
+\F{\M{\int_{-1/2}^{1/2} \sqrt{\dfrac{1}{2} - x^2}\,dx = \dfrac{\pi}{8} + \dfrac{1}{4}}}{coincide con $r^2\arcsin\frac{w}{r} + w\sqrt{r^2 - w^2}$ para $r^2 = \frac{1}{2}$ y $w = \frac{1}{2}$}
+\F{\Ini{S}{= \dfrac{2}{3} - \left(\dfrac{\pi}{8} + \dfrac{1}{4}\right)}}{parte polinómica menos parte circular}
+\F{\Sig{= \dfrac{5}{12} - \dfrac{\pi}{8}}}{$\frac{2}{3} - \frac{1}{4} = \frac{5}{12}$}
+\F{Comprobación: $S \approx 0.024$ es positiva y menor que $\dfrac{1}{6} = \displaystyle\int_{-1/2}^{1/2} \left(\dfrac{1}{4} - x^2\right)dx$, el área entre la parábola y la cuerda $y = \dfrac{1}{4}$, que contiene a la región}{la región está bajo la cuerda}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[Con $t \neq 0$, porque los dos puntos de tangencia son distintos. La clave oficial asigna 5 puntos a cada casilla.]{\Valor{1}{0}\Valor{2}{$t^2 + \dfrac{1}{2}$}\Valor{3}{$\sqrt{t^2 + \dfrac{1}{4}}$}\Valor{4}{$\dfrac{5}{12} - \dfrac{\pi}{8}$}}
+
+\begin{Discusion}
+\Apartado{Una familia de circunferencias con un parámetro}
+Para cada $t > 0$ hay exactamente una circunferencia con dos contactos en $(\pm t, t^2)$, y su centro sube por el eje $y$ al crecer $t$. La relación $b = t^2 + \frac{1}{2}$ dice que el centro queda siempre a $\frac{1}{2}$ de altura sobre los contactos, y $r^2 = t^2 + \frac{1}{4}$ es el teorema de Pitágoras con catetos $t$ y $\frac{1}{2}$. Si $t \to 0$ los dos contactos se funden en el vértice:
+% verif: limpiar
+\begin{Cuenta}
+\F{Con $a = 0$ y $b = r = \dfrac{1}{2}$: \M{F(x) = x^4 + (1 - 2b)\,x^2 + b^2 - r^2 = x^4}}{raíz cuádruple en $x = 0$}
+\F{La circunferencia $x^2 + \left(y - \dfrac{1}{2}\right)^2 = \dfrac{1}{4}$ es la osculatriz de la parábola en el vértice}{radio de curvatura $\frac{1}{2}$ en $x = 0$}
+\end{Cuenta}
+Esa circunferencia es el límite de la familia: pasa por el vértice y toca la parábola con un contacto de orden más alto, no en dos puntos.
+
+\Apartado{Por qué dos tangencias agotan las raíces}
+La Solución emplea el teorema del factor para raíces dobles: si $F(c) = F'(c) = 0$, entonces $(x - c)^2$ divide a $F$ (\VerHerramienta{ALG.RESTO}). Geométricamente, la circunferencia y la parábola son cónicas y se cortan, contadas con multiplicidad, en a lo sumo $4$ puntos: cada tangencia cuenta dos. El paso de dos factores al producto va renglón a renglón:
+% verif: limpiar
+\begin{Cuenta}
+\F{Como $(x - t)^2$ divide a $F$: $F(x) = (x - t)^2\,G(x)$}{con $G$ polinomio de grado $2$}
+\F{Como $(x - u)^2$ divide a $F$ y $(x - t)^2$ no se anula en $x = u \neq t$, $(x - u)^2$ divide a $G$: $G(x) = (x - u)^2H(x)$}{$(x - u)^2$ y $(x - t)^2$ no tienen raíz común}
+\F{$F(x) = (x - t)^2(x - u)^2H(x)$ y los grados dan $\deg H = 0$: $H$ es constante, igual al coeficiente principal de $F$, que vale $1$}{$4 = 2 + 2 + \deg H$}
+\end{Cuenta}
+Por eso no queda ningún factor libre y basta comparar coeficientes. Con un solo contacto, $F = (x - t)^2(x^2 + 2tx + s)$ (el coeficiente de $x^3$ es nulo) deja libre $s$: una familia de circunferencias con un parámetro, de centros sobre la normal en $(t, t^2)$. Además, $F(x) = (x^2 - t^2)^2 \ge 0$ prueba que la parábola nunca entra en el disco: la circunferencia está inscrita en la parábola.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo en (1)}{≈ 1 min · parábola de eje vertical y circunferencia con centro en el eje}
+\begin{Cuenta}
+\F{Los contactos son $\mathrm{P}(t, t^2)$ y $\mathrm{Q}(-t, t^2)$ y el centro está en el eje $y$: $a = 0$}{simetría respecto del eje $y$; la Solución la demuestra con los coeficientes de $x^3$ y de $x$}
+\F{La normal en $\mathrm{P}$ tiene pendiente $-\dfrac{1}{2t}$ ($t \neq 0$) y corta el eje $y$ en\newline
+   \M{b = t^2 + \left(-\dfrac{1}{2t}\right)(0 - t) = t^2 + \dfrac{1}{2}}}{recta por $\mathrm{P}$ con la pendiente perpendicular a $2t$}
+\F{\M{r^2 = \mathrm{CP}^2 = t^2 + \left(t^2 - b\right)^2 = t^2 + \dfrac{1}{4}}}{distancia de $\mathrm{C}(0, b)$ a $\mathrm{P}(t, t^2)$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\begin{MetodoDirecto}{Método directo en (2)}{≈ 2 min · fórmula de $\frac{1}{6}$ y un segmento circular}
+\begin{Cuenta}
+\F{El área entre la parábola y la cuerda $y = \dfrac{1}{4}$, de abscisas $\pm\dfrac{1}{2}$, es\newline
+   \M{\dfrac{1}{6}\,(q - p)^3 = \dfrac{1}{6}\cdot 1^3 = \dfrac{1}{6}}}{fórmula de $\frac{1}{6}$ con coeficiente $1$ y raíces $p = -\frac{1}{2}$, $q = \frac{1}{2}$ (\VerProfundizar{B2019-1-3})}
+\F{La distancia del centro a la cuerda es $\dfrac{3}{4} - \dfrac{1}{4} = \dfrac{1}{2}$ y $r = \dfrac{\sqrt{2}}{2}$, luego el ángulo central $\theta$ del segmento circular bajo la cuerda cumple\newline
+   \M{\cos\dfrac{\theta}{2} = \dfrac{1/2}{\sqrt{2}/2} = \dfrac{\sqrt{2}}{2},\qquad \theta = \dfrac{\pi}{2}}}{triángulo rectángulo con hipotenusa $r$}
+\F{\M{\text{segmento} = \dfrac{r^2}{2}(\theta - \sin\theta) = \dfrac{1}{4}\left(\dfrac{\pi}{2} - 1\right) = \dfrac{\pi}{8} - \dfrac{1}{4}}}{sector menos triángulo, como en \VerProblema{B2014-2}}
+\F{\M{S = \dfrac{1}{6} - \left(\dfrac{\pi}{8} - \dfrac{1}{4}\right) = \dfrac{5}{12} - \dfrac{\pi}{8}}}{el segmento está dentro del área entre cuerda y parábola}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 8 min en los dos incisos · sin suponer simetría ni figura}
+Es el de la Solución. Demuestra que $a = 0$, que los contactos son simétricos y que la circunferencia es realmente tangente, y no depende de ninguna figura. El atajo de la normal parte de $a = 0$: con $y = x^2 + x$, cuyo eje es $x = -\frac{1}{2}$, el centro está en ese eje desplazado. La vía de la normal sigue siendo válida si la intersección se busca en el eje de la parábola. La comparación de coeficientes permite deducir la simetría sin suponerla en la figura. En (2), la integral con sector y triángulos tarda más que «un área $\frac{1}{6}$ menos un segmento»; el atajo exige, además, haber visto que el segmento circular queda dentro del área entre cuerda y parábola, es decir, que el arco inferior queda sobre la parábola.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{En $\mathrm{P}(t, t^2)$ la tangente tiene pendiente $2t$; el centro está en la perpendicular por $\mathrm{P}$, que se toma con pendiente $\frac{1}{2t}$. Con $a = 0$ resulta $b = t^2 - t\cdot\frac{1}{2t} = t^2 - \frac{1}{2}$ y $r^2 = t^2 + \left(t^2 - b\right)^2 = t^2 + \frac{1}{4}$.}
+\DondeError{Dos rectas son perpendiculares cuando el producto de sus pendientes es $-1$, no $+1$: con las pendientes $2t$ y $\frac{1}{2t}$ el producto es $+1$ y las rectas no son perpendiculares; en $t = \frac{1}{2}$, la recta obtenida es la propia tangente $y = x - \frac{1}{4}$. El error de signo no cambia $r$ y sí $b$: el centro queda $\frac{1}{2}$ por debajo de los contactos, y todas las cifras salen igual de limpias.}
+\Comprobacion{Verificar que el radio es perpendicular a la tangente de dirección $(1, 2t)$. Con $b = t^2 + \frac{1}{2}$, $\overrightarrow{\mathrm{CP}} = \left(t, -\frac{1}{2}\right)$ y el producto escalar vale $t - t = 0$; con $b = t^2 - \frac{1}{2}$, $\overrightarrow{\mathrm{CP}} = \left(t, \frac{1}{2}\right)$ y vale $2t \neq 0$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si la gráfica $y = f(x)$, con $f$ derivable, y la circunferencia $(x - a)^2 + (y - b)^2 = r^2$ son tangentes en el punto de abscisa $t$, entonces $F(x) = (x - a)^2 + \bigl(f(x) - b\bigr)^2 - r^2$ cumple $F(t) = F'(t) = 0$. Para $f(x) = x^2$, $F$ es mónico de grado $4$, y dos contactos distintos obligan a $F = (x - t)^2(x - u)^2$; el coeficiente de $x^3$ da $u = -t$. Es la lectura de tangencia como raíz doble de \VerProblema{B2015-3}, con una cúbica y el eje $x$.
+\Regla El centro de una circunferencia que toca una curva en $\mathrm{P}$ está en la normal en $\mathrm{P}$ y $r = \mathrm{CP}$. Para $y = x^2$ y $t \neq 0$, la normal en $(t, t^2)$ tiene pendiente $-\frac{1}{2t}$ y corta el eje $y$ en $t^2 + \frac{1}{2}$; en $t = 0$ la normal es el propio eje $y$. Es el punto de partida de \VerProblema{B2009-2}, donde un segundo dato fija el centro sobre la normal.
+\Regla Si una frontera es un arco de circunferencia, para $0 < w \le r$ el área bajo $y = \sqrt{r^2 - x^2}$ entre $-w$ y $w$ es $r^2\arcsin\frac{w}{r} + w\sqrt{r^2 - w^2}$ (sector más dos triángulos). Entre cortes consecutivos de las fronteras, qué arco o qué curva va arriba se decide evaluando en un punto intermedio. Los segmentos circulares, de área $\frac{r^2}{2}(\theta - \sin\theta)$ para un ángulo central $\theta$ en radianes, dan el área de una lente en \VerProblema{B2014-2}.
+\end{LoQueTeLlevas}

@@ -1,0 +1,25 @@
+{
+  "id": "B2023-1-5",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "ALG.MONO"
+  ],
+  "problemas_citados": [
+    "B2013-1-1",
+    "B2013-3",
+    "B2018-1-1",
+    "B2014-3",
+    "B2019-1-5"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 2,
+  "nivel_transferencia": 2,
+  "notas": "",
+  "nivel_combinada": 2,
+  "nivel_inversa": 3
+}

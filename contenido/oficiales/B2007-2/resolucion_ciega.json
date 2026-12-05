@@ -1,0 +1,8 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\sqrt{\\dfrac{h}{h - 2}}",
+    "\\dfrac{8}{3}\\pi"
+  ],
+  "notas": "Seccion axial: inradio 1 => r = sqrt(h/(h-2)) (equiv. h/sqrt(h^2-2h) para h>2). V = (pi/3)h^2/(h-2) >= 8pi/3 en h=4."
+}

@@ -1,0 +1,33 @@
+% =====================================================================
+%  Práctica · MEXT 2018 · Sección 1 · Pregunta 5 (B2018-1-5)
+%  Los rótulos los genera la clase. Las soluciones van en respuestas.tex.
+%  Gemela: otra raíz primitiva de la unidad (n = 8, ángulo notable) y la suma hasta z^(n-1),
+%          más una constante para que la respuesta no sea -1, clave del oficial.
+%  Variación: suma de un periodo incompleto, resultado a + bi.
+%  Transferencia (en inglés desde la semana 6): cos(2π/5) a partir de raíces quintas de la unidad.
+%  Combinada (ALG.BINOM): suma de binomiales con z = cis(π/3), (1 + z)^12.
+%  Intención: para qué k vale z_k + ... + z_k^5 = -1 con z_k = cis(kπ/6) (z^6 = 1 y z ≠ 1: k par, salvo k = 12).
+% =====================================================================
+\begin{Practica}
+\Gemela
+\begin{VozExamen}
+For the complex number $z = \cos\dfrac{1}{4}\pi + \sqrt{-1}\sin\dfrac{1}{4}\pi$, the following equality holds: $z + z^{2} + z^{3} + z^{4} + z^{5} + z^{6} + z^{7} + 10 = \casilla{1}$.
+\end{VozExamen}
+
+\Variacion
+Sea $z = \cos\frac{\pi}{3} + i\sin\frac{\pi}{3}$, el número complejo del problema. Hallar $z + z^2 + z^3 + z^4$ y escribir el resultado en la forma $a + bi$, con $a$ y $b$ reales.
+
+\Transferencia
+\begin{VozExamen}
+Let $\alpha = \cos\dfrac{2}{5}\pi + \sqrt{-1}\sin\dfrac{2}{5}\pi$ and $t = \alpha + \alpha^{4}$. Then $t$ is a real number and satisfies $t^{2} + t - \casilla{1} = 0$. Consequently, $\cos\dfrac{2}{5}\pi = \dfrac{\sqrt{\casilla{2}} - 1}{\casilla{3}}$.
+\end{VozExamen}
+
+\Combinada
+Sea $z = \cos\frac{\pi}{3} + i\sin\frac{\pi}{3}$. Calcular
+\[ S = \sum_{k=0}^{12} \binom{12}{k}\, z^k. \]
+
+\Intencion
+Para cada entero $k$ con $1 \le k \le 12$ se consideran $z_k = \cos\dfrac{k\pi}{6} + i\sin\dfrac{k\pi}{6}$ y la suma $U_k = z_k + z_k^2 + z_k^3 + z_k^4 + z_k^5$. El problema corresponde a $k = 2$.
+\Inciso{(1)}Hallar todos los $k$ para los que $U_k = -1$.
+\Inciso{(2)}Calcular $U_1$.
+\end{Practica}

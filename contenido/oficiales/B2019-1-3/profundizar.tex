@@ -1,0 +1,64 @@
+% =====================================================================
+%  Para profundizar · MEXT 2019 · Sección 1 · Pregunta 3 (B2019-1-3)
+%  Opcional: solo si aporta una herramienta de nivel real. Empieza
+%  SIEMPRE con \Puente{…}: la frase que une el problema con el tema.
+% =====================================================================
+\begin{ParaProfundizar}{Área entre una parábola y una cuerda: la fórmula de 1/6}
+\Puente{La configuración del problema, una parábola y una cuerda, reaparece en los problemas largos de áreas. Cuando lo que se pide es el área entre la parábola y la cuerda, la fórmula de 1/6 convierte la integral en una multiplicación.}
+Al trazar la tangente paralela a una cuerda aparece el segmento parabólico, cuya área tiene una expresión cerrada que \idea{reduce la integral a una línea}.
+
+\FiguraLateral{profundizar}
+\begin{Formula}
+\Entrada{Fórmula.}Para $p < q$,
+\[ \int_p^q a(x - p)(x - q)\,dx = -\frac{a\,(q - p)^3}{6}. \]
+Por tanto, si la parábola $y = ax^2 + bx + c$ y la recta $y = mx + n$ se cortan en $x = p$ y $x = q$, el área de la región que limitan es
+\[ S = \frac{\lvert a \rvert\,(q - p)^3}{6}. \]
+\end{Formula}
+
+\Subtema{Demostración}
+% verif dato: f(x) = a*x**2 + b*x + c
+\begin{Cuenta}
+\F{\Ini{(x - p)(x - q)}{= (x - p)\{(x - p) - (q - p)\}}}{$x - q = (x - p) - (q - p)$}
+\F{\Sig{= (x - p)^2 - (q - p)(x - p)}}{}
+\F{\M{\int_p^q a(x - p)(x - q)\,dx}}{}
+\F{\SigA{= a\left[\dfrac{(x - p)^3}{3} - (q - p)\,\dfrac{(x - p)^2}{2}\right]_p^q}}{primitiva de $(x - p)^n$: $\frac{(x - p)^{n+1}}{n + 1}$}
+\F{\SigA{= a\left\{\dfrac{(q - p)^3}{3} - \dfrac{(q - p)^3}{2}\right\} - 0}}{en $x = p$ ambos términos se anulan}
+\F{\SigA{= -\dfrac{a\,(q - p)^3}{6}}}{}
+\F{\M{ax^2 + bx + c - (mx + n) = a(x - p)(x - q)}}{mismo coeficiente principal y raíces $p, q$}
+\F{\Ini{S}{= \int_p^q \lvert a(x - p)(x - q) \rvert\,dx}}{en $(p, q)$, $(x - p)(x - q) < 0$: signo fijo}
+\F{\Sig{= \lvert a \rvert \int_p^q (x - p)(q - x)\,dx = \dfrac{\lvert a \rvert\,(q - p)^3}{6}}}{}
+\end{Cuenta}
+
+\Subtema{Aplicación a la configuración del problema}
+% verif: limpiar
+\begin{Cuenta}
+\F{Recta secante por $(-1, 1)$ y $(3, 9)$: $y = 2x + 3$}{pendiente 2 y pasa por $(-1, 1)$}
+\F{\M{(2x + 3) - x^2 = -(x^2 - 2x - 3) = -(x + 1)(x - 3)}}{coeficiente principal $-1$; raíces $-1$ y $3$}
+\F{\M{S = \dfrac{1 \cdot \{3 - (-1)\}^3}{6} = \dfrac{64}{6} = \dfrac{32}{3}}}{fórmula de 1/6}
+\end{Cuenta}
+
+\Subtema{Comprobación con la integral directa}
+\begin{Cuenta}
+\F{\Ini{S}{= \int_{-1}^{3} (2x + 3 - x^2)\,dx = \left[x^2 + 3x - \dfrac{x^3}{3}\right]_{-1}^{3}}}{entre $-1$ y $3$ la secante queda por encima}
+\F{\Sig{= (9 + 9 - 9) - \left(1 - 3 + \dfrac{1}{3}\right) = 9 - \left(-\dfrac{5}{3}\right) = \dfrac{32}{3}}}{coincide}
+\end{Cuenta}
+
+\Subtema{La cuadratura de Arquímedes}
+El triángulo formado por los extremos de la cuerda y el punto de tangencia paralelo ocupa exactamente $\frac{3}{4}$ del segmento parabólico.
+\begin{Cuenta}
+\F{$\mathrm{A}(-1, 1)$, $\mathrm{B}(3, 9)$, $\mathrm{T}(1, 1)$; $\overrightarrow{\mathrm{AB}} = (4, 8)$, $\overrightarrow{\mathrm{AT}} = (2, 0)$}{T: punto de tangencia}
+\F{\M{\triangle\mathrm{ABT} = \dfrac{1}{2}\,\lvert 4 \cdot 0 - 8 \cdot 2 \rvert = 8},\qquad \M{8 \div \dfrac{32}{3} = \dfrac{3}{4}}}{$\frac{1}{2}\lvert x_1 y_2 - x_2 y_1 \rvert$}
+\F{En general, en $x_0 = \dfrac{p + q}{2}$ la distancia vertical cuerda--parábola es $\lvert a \rvert \cdot \dfrac{q - p}{2} \cdot \dfrac{q - p}{2} = \dfrac{\lvert a \rvert (q - p)^2}{4}$}{$\lvert a(x_0 - p)(x_0 - q) \rvert$}
+\F{\M{\triangle = \dfrac{1}{2} \cdot \dfrac{\lvert a \rvert (q - p)^2}{4} \cdot (q - p) = \dfrac{\lvert a \rvert (q - p)^3}{8}},\qquad \M{\dfrac{\lvert a \rvert (q - p)^3}{8} \div \dfrac{\lvert a \rvert (q - p)^3}{6} = \dfrac{3}{4}}}{base por altura, entre 2}
+\end{Cuenta}
+Arquímedes lo obtuvo sin integrales: inscribió otros dos triángulos en los dos segmentos restantes (que suman $\frac{1}{4}$ del primero; aquí $1 + 1 = \frac{8}{4}$) y, al iterar el proceso, obtuvo la serie geométrica $S = \triangle\left(1 + \frac{1}{4} + \frac{1}{16} + \cdots\right) = \frac{4}{3}\,\triangle$.
+
+\Subtema{Dónde ahorra tiempo en el examen}
+\begin{Lista}
+\item \VerProblema{B2017-2}: área entre $y = x^2$ y una recta secante, en función de las abscisas de corte.
+\item \VerProblema{B2025-2}: área entre una parábola y una recta tangente a otra curva.
+\item \VerProblema{B2018-2}: área pedida como segmento parabólico menos segmento circular.
+\item \VerProblema{B2015-3}: área entre una cúbica y una tangente; allí se usa la fórmula hermana $\frac{1}{12}\lvert a \rvert\,(q - p)^4$ (demostrada en su Discusión).
+\end{Lista}
+En los cuatro casos reduce la integral a una multiplicación: basta identificar el coeficiente principal $a$ de la diferencia y las abscisas de corte.
+\end{ParaProfundizar}

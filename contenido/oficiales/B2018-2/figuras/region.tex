@@ -1,0 +1,46 @@
+% Figura centrada · MEXT 2018 · Sección 2 (B2018-2), inciso (2)
+% t = 1/2: parábola y = x^2, circunferencia x^2 + (y - 3/4)^2 = 1/2 (centro C(0, 3/4),
+% radio sqrt(2)/2 = 0.70711), tangente en (-1/2, 1/4) y (1/2, 1/4). En rosa, la región acotada:
+% entre la parábola y el arco inferior y = 3/4 - sqrt(1/2 - x^2), para -1/2 <= x <= 1/2.
+% La cuerda y = 1/4 (referencia) y los radios a los contactos (referencia) son discontinuos.
+% Ventana x en [-1.1, 1.1], y en [-0.2, 1.6]. Escala x = y = 30 mm por unidad
+% (ancho 66 mm <= 87.9 mm); radio en pantalla 0.70711 * 30 mm = 21.213 mm.
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=30mm, y=30mm,
+  xmin=-1.1, xmax=1.1, ymin=-0.2, ymax=1.6,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.04)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% Región: entre el arco inferior de la circunferencia y la parábola
+\addplot[name path=arco, draw=none, domain=-0.5:0.5, samples=100] {0.75 - sqrt(0.5 - x^2)};
+\addplot[name path=par, draw=none, domain=-0.5:0.5, samples=100] {x^2};
+\addplot[fill=rosa, draw=none] fill between[of=arco and par];
+% Cuerda y = 1/4 y radios a los contactos (referencia)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (axis cs:-0.5,0.25) -- (axis cs:0.5,0.25);
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt]
+  (axis cs:-0.5,0.25) -- (axis cs:0,0.75) -- (axis cs:0.5,0.25);
+% Parábola (curva principal) y circunferencia (elemento buscado)
+\addplot[line width=.7pt, color=tinta, domain=-1.0:1.0, samples=80, smooth] {x^2};
+\draw[line width=.9pt, color=azul] (axis cs:0,0.75) circle[radius=21.213mm];
+% Puntos: (1/2, 1/4) dato (hueco); (-1/2, 1/4) y centro, resultados (azul)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:0.5,0.25) circle[radius=.6mm];
+\fill[color=azul] (axis cs:-0.5,0.25) circle[radius=.65mm];
+\fill[color=azul] (axis cs:0,0.75) circle[radius=.65mm];
+% Rótulos
+\node[anchor=north west, inner sep=1.6pt, xshift=.2mm, yshift=-.6mm] at (axis cs:0.5,0.25) {$\left(\frac{1}{2}, \frac{1}{4}\right)$};
+\node[anchor=north east, inner sep=1.6pt, xshift=-.2mm, yshift=-.6mm] at (axis cs:-0.5,0.25) {$\left(-\frac{1}{2}, \frac{1}{4}\right)$};
+\node[anchor=south west, inner sep=1.4pt, xshift=.2mm] at (axis cs:0,0.75) {$\mathrm{C}$};
+\node[anchor=north east, inner sep=1pt] at (axis cs:0,0) {O};
+\node[anchor=east, inner sep=1.2pt] at (axis cs:-1.07,1.12) {$y = x^2$};
+% Rótulo del área con línea guía a la región (es estrecha)
+\node[anchor=north west, inner sep=1pt, font=\fontsize{8}{9}\selectfont] (S) at (axis cs:0.30,-0.07) {$S$};
+\draw[line width=.35pt, color=gris60] (S.north west) -- (axis cs:0.25,0.075);
+\fill[color=gris60] (axis cs:0.25,0.075) circle[radius=.28mm];
+\end{axis}
+\end{tikzpicture}%

@@ -1,0 +1,39 @@
+% =====================================================================
+%  Herramienta · Composición e inversa de funciones (ALG.COMP)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2012 · Sección 1 · Pregunta 3). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[La gráfica de $f$ (negro) y la de $f^{-1}$ (azul) son simétricas respecto de $y = x$: el punto $(a, b)$ de una corresponde al $(b, a)$ de la otra.]{herramienta}
+\begin{Resultado}
+La composición $f(g(x))$ se obtiene escribiendo $g(x)$, entero y entre paréntesis, en el lugar de la variable de $f$, y está definida solo donde $g(x)$ pertenece al dominio de $f$. Una función inyectiva $f$ tiene inversa $f^{-1}$, que se halla despejando $x$ en $y = f(x)$; su gráfica es la reflexión de la de $f$ en la recta $y = x$. Además, si $f$ es inyectiva, \idea{$f(g(x)) = x$ para todo $x$ de un conjunto $D$ obliga a que $g$ sea la inversa de $f$}: $g(x) = f^{-1}(x)$ en $D$. Para $f(x) = (ax + b)/(cx + d)$ con $ad - bc \neq 0$,
+\[ f^{-1}(x) = \frac{dx - b}{-cx + a}, \]
+es decir, se intercambian $a$ y $d$ y cambian de signo $b$ y $c$; vale para $x \neq a/c$ cuando $c \neq 0$.
+\end{Resultado}
+
+% verif dato: f(x) = (a*x + b)/(c*x + d)
+\begin{Demostracion}
+\begin{Cuenta}
+\F{$(u, v)$ está en la gráfica de $f$ $\iff$ $v = f(u)$ $\iff$ $u = f^{-1}(v)$ $\iff$ $(v, u)$ está en la de $f^{-1}$}{intercambiar abscisa y ordenada es reflejar en $y = x$}
+\F{Si $f(g(x)) = x$, entonces $f(g(x)) = f\bigl(f^{-1}(x)\bigr)$}{$x = f(g(x))$ está en la imagen de $f$, luego $f\bigl(f^{-1}(x)\bigr) = x$}
+\F{Como $f$ es inyectiva, $g(x) = f^{-1}(x)$}{valores iguales de una inyectiva: argumentos iguales}
+\F{\M{y = \dfrac{ax + b}{cx + d} \iff y\,(cx + d) = ax + b}}{quitar el denominador ($cx + d \neq 0$)}
+\F{\M{y\,(cx + d) = ax + b \iff x\,(cy - a) = b - dy}}{agrupar los términos en $x$}
+\F{\M{x = \dfrac{b - dy}{cy - a}}}{$cy \neq a$: si $cy = a$, sería $b - dy = 0$ y $ad - bc = 0$}
+\F{Para ese $x$, $cx + d = \dfrac{bc - ad}{cy - a} \neq 0$}{el $x$ hallado está en el dominio de $f$}
+\F{$f^{-1}(x) = \dfrac{dx - b}{-cx + a}$\FinDemostracion}{renombrar $y$ como $x$; multiplicar arriba y abajo por $-1$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Una igualdad entre composiciones con un parámetro, como $f(g(x)) = g(f(x))$ en \VerProblema{B2012-1-3}: es una igualdad entre funciones y no entre dos valores; se componen en los dos órdenes y se igualan los coeficientes. Si $f$ y $g$ son de primer grado, ambas composiciones tienen la misma pendiente y basta igualar $f(g(0)) = g(f(0))$; en general, una identidad en $x$ se cumple en cada valor, pero un valor da solo una condición necesaria, que la composición completa debe confirmar.
+\item Una relación $f(g(x)) = x$ con un parámetro en $g$, como en \VerProblema{B2014-1-3}: $g$ es la inversa de $f$, que se calcula despejando. Una fracción lineal solo queda determinada salvo un factor común: antes de comparar coeficientes se multiplican numerador y denominador de $f^{-1}$ por la constante que iguala su denominador al de $g$. Comprobación: $f\bigl(f^{-1}(x)\bigr) = x$ en un valor numérico.
+\item Una ecuación donde $f$ aparece dentro de sí misma, como $f(f(x)) = f(x)$: con el cambio $y = f(x)$, la ecuación queda $f(y) = y$, que se resuelve en $y$; después se resuelve $f(x) = y$ para cada raíz y se descartan las que salgan del dominio, como en \VerProblema{B2020-1-2}. Si $f$ es inyectiva (como toda fracción lineal con $ad - bc \neq 0$), se abrevia a $f(x) = x$; si no lo es, la sustitución es el método general.
+\item Una función de primer grado aplicada una y otra vez, como $f^n$ en \VerProblema{B2016-3}: el punto fijo, solución de $f(y) = y$, reaparece al iterar.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si $f$ no es inyectiva, no hay inversa en todo su dominio: con $f(x) = x^2$, tanto $g(x) = \sqrt{x}$ como $g(x) = -\sqrt{x}$ cumplen $f(g(x)) = x$ para $x \ge 0$, y la implicación pierde su unicidad; hay que restringir antes el dominio, por ejemplo a $x \ge 0$. Si $ad - bc = 0$, la fracción $\frac{ax + b}{cx + d}$ se reduce a una constante y tampoco hay inversa. Por último, $f^{-1}$ no es el recíproco $1/f$, ni las composiciones conmutan sin más: con $f(x) = x + 1$ y $g(x) = 2x$, $f(g(x)) = 2x + 1$, pero $g(f(x)) = 2x + 2$.
+\end{CuandoNoSirve}
+\end{Herramienta}

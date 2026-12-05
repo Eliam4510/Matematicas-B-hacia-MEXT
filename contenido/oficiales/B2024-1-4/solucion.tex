@@ -1,0 +1,51 @@
+\FiguraLateral[Tras alinear los centros: arriba, contacto exterior ($d=6$); abajo, contacto interior ($d=4$).]{solucion}
+\begin{Estrategia}
+Las dos igualdades de módulo fijan distancias. La palabra «unique» indica qué evalúa MEXT: reconocer cuándo dos circunferencias tienen exactamente un punto común. Con \VerHerramienta{CPX.MOD}, basta calcular la distancia entre los centros y distinguir las dos tangencias.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{$|z|=1$ y $|z-\beta|=5$}{circunferencias de centros $0$ y $\beta$, respectivamente}
+\F{$d=|\beta|=\sqrt{a^{2}+a^{2}}=a\sqrt{2}$}{centros distintos porque $a>0$}
+\F{$d=5-1=4$ o $d=5+1=6$}{tangencia interior o exterior, respectivamente}
+\F{\M{a=\dfrac{4}{\sqrt2}=2\sqrt2\quad\text{o}\quad a=\dfrac{6}{\sqrt2}=3\sqrt2}}{se despeja de $d=a\sqrt2$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave admite ambos órdenes y asigna 5 puntos por casilla.]{\Valor{1}{$2\sqrt2$}\Valor{2}{$3\sqrt2$}}
+
+\begin{Discusion}
+\Apartado{Cuando se desplaza el centro}
+Al variar $a>0$, el centro $\beta$ recorre la semirrecta de dirección $1+i$ y la distancia $d=a\sqrt{2}$ crece. Antes del contacto interior, la circunferencia menor está enteramente dentro de la otra. Entre los dos contactos, la recta de centros separa los dos puntos de intersección. Más allá del contacto exterior, las circunferencias quedan separadas.
+\begin{Cuenta}
+\F{$0<d<4$ o $d>6$: ningún punto común}{la distancia queda fuera del intervalo de contacto}
+\F{$4<d<6$: dos puntos comunes}{las desigualdades del triángulo son estrictas}
+\end{Cuenta}
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Suma y diferencia de radios}{aprox. 1 min · para contar puntos comunes}
+Tomar $|\beta|$ como distancia entre los centros e igualarlo a la suma y a la diferencia positiva de los radios.
+\end{MetodoDirecto}
+\TituloMetodo{Eliminar una coordenada}{aprox. 3 min · también localiza los puntos}
+Girar los ejes para que $\beta$ quede en $(d,0)$, con $d>0$, y escribir $z$ en los nuevos ejes como $(X,Y)$. Restar las ecuaciones de las circunferencias da la recta que contiene los puntos comunes. Sus cortes con la primera circunferencia son simétricos respecto de la recta de centros.
+\begin{Cuenta}
+\F{$X^{2}+Y^{2}=1$ y $(X-d)^{2}+Y^{2}=25$}{se elevan al cuadrado las distancias}
+\F{$d^{2}-2dX=24$}{se resta la primera ecuación de la segunda}
+\F{$X=(d^{2}-24)/(2d)$}{los centros son distintos}
+\F{$Y^{2}=1-X^{2}$}{la primera ecuación fija la altura}
+\F{$Y=0$ y $X=\pm1$}{la intersección es única exactamente cuando colapsan las dos alturas opuestas}
+\F{$(d-1)^2=25$ o $(d+1)^2=25$}{se sustituye cada valor de $X$}
+\F{$d=6$ o $d=4$, respectivamente}{se descartan las raíces negativas de $d$}
+\end{Cuenta}
+\end{Discusion}
+
+\begin{Trampa}
+\Error{«Tangentes» significa que los radios se suman: $a\sqrt2=1+5=6$, así que solo se obtiene $a=3\sqrt2$.}
+\DondeError{También puede haber contacto si la circunferencia menor queda dentro de la mayor.}
+\Comprobacion{Con centros separados $4$, el punto de la menor más alejado del otro centro dista $4+1=5$. El contacto interior también cabe.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla El término que se resta de $z$ es el centro del lugar geométrico de módulo constante.
+\Regla Con centros distintos y radios positivos $r$ y $R$, dos circunferencias tienen un único punto común exactamente cuando la distancia $d$ entre los centros vale $r+R$ (tangencia exterior) o $|r-R|$ (tangencia interior): para una intersección única se prueban siempre los dos valores.
+\end{LoQueTeLlevas}

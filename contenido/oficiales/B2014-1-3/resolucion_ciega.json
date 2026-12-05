@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "-1"
+ ],
+ "notas": "Sustituir g en f: f(g(x)) = (3p+2)x/((2p+2)x-1) = x para todo x exige 2p+2=0; entonces 3p+2=-1 y -x/(-1)... verifica; p=-1 (g es la inversa de f). Comprobado con sympy."
+}

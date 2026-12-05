@@ -1,0 +1,36 @@
+% Figura de la Solución · MEXT 2025 · Sección 1 · Pregunta 3
+% Parábola 4y = x^2 (referencia, discontinua) y su imagen por la traslación
+% (-1, 1): (x + 1)^2 = 4(y - 1) (curva principal). Foco (0, 1) -> (-1, 2).
+% Ventana x en [-3.8, 2.6], y en [-0.5, 3]. Escala: 5.2 mm por unidad en x y
+% 5 mm en y (cabe en las 4 columnas, 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=5.2mm, y=5mm,
+  xmin=-3.8, xmax=2.6, ymin=-0.5, ymax=3,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-2mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% parábola original 4y = x^2 (referencia: discontinua)
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-2.7:2.5, samples=80, smooth] {x^2/4};
+% parábola trasladada (x + 1)^2 = 4(y - 1) (curva principal)
+\addplot[line width=.7pt, color=tinta, domain=-3.6:1.6, samples=100, smooth] {(x+1)^2/4 + 1};
+% vector de traslación del foco: de (0, 1) a (-1, 2)
+\draw[line width=.5pt, color=gris35, -{Stealth[length=1.3mm, width=1mm]}]
+  (axis cs:-0.1,1.1) -- (axis cs:-0.88,1.88);
+% vértices (datos: círculo hueco)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:0,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:-1,1) circle[radius=.6mm];
+% foco original (dato) y foco trasladado (resultado)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:0,1) circle[radius=.6mm];
+\fill[color=azul] (axis cs:-1,2) circle[radius=.65mm];
+% rótulos
+\node[anchor=north east, inner sep=1.2pt] at (axis cs:0,0) {O};
+\node[anchor=west, inner sep=1.5pt] at (axis cs:0.1,1.0) {$\mathrm{F}$};
+\node[anchor=south, inner sep=1.5pt] at (axis cs:-1,2.12) {$\mathrm{F}'$};
+\end{axis}
+\end{tikzpicture}%

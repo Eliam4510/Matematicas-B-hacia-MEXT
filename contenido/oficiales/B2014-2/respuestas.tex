@@ -1,0 +1,93 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2014 · Sección 2 (B2014-2)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{El ángulo de la lente es el suplemento del ángulo entre los radios al punto común: aquí, $\varphi = 180^\circ - 135^\circ$.}
+\Pista{Ley de cosenos en el triángulo de los dos centros y un punto común; después, completar el cuadrado en $r$ y comprobar que el valor hallado cumple $r > 0$.}
+\Pista{En el mínimo, comprobar si el triángulo es rectángulo en $\mathrm{O}_2$: la lente es entonces un semidisco de $C_r$ más un segmento circular de $C$.}
+\Respuesta{\Valor{1}{$\sqrt{r^2 - 4\sqrt{2}\,r + 16}$}\Valor{2}{$2\sqrt{2}$}\Valor{3}{$8\pi - 8$}}
+% verif dato: d = sqrt(r**2 - 4*sqrt(2)*r + 16)
+% verif: S = 8*pi - 8
+\begin{Cuenta}
+\F{Ángulo entre los radios en un punto común $\mathrm{P}$:\newline
+   \M{\varphi = 180^\circ - 135^\circ = 45^\circ}}{$\psi + \varphi = 180^\circ$}
+\F{Ley de cosenos, con lados $4$ y $r$ y ángulo comprendido $45^\circ$:\newline
+   \M{d^2 = 4^2 + r^2 - 2 \cdot 4 \cdot r \cos 45^\circ = r^2 - 4\sqrt{2}\,r + 16}}{$\cos 45^\circ = \frac{\sqrt{2}}{2}$}
+\F{\M{d^2 = (r - 2\sqrt{2})^2 + 8,\qquad d = \sqrt{r^2 - 4\sqrt{2}\,r + 16}}}{completar el cuadrado}
+\F{El cuadrado se anula solo en $r = 2\sqrt{2} > 0$: $d_{\min} = \sqrt{8} = 2\sqrt{2}$}{mínimo global en $r > 0$}
+\F{Con $r = 2\sqrt{2}$ y $d = 2\sqrt{2}$, los lados son $4$, $2\sqrt{2}$, $2\sqrt{2}$ y\newline
+   \M{(2\sqrt{2})^2 + (2\sqrt{2})^2 = 16 = 4^2}}{ángulo recto en $\mathrm{O}_2$; $\beta_1 = 45^\circ$, $\beta_2 = 90^\circ$}
+\F{Segmento de $C$, de ángulo central $2\beta_1 = \frac{\pi}{2}$:\newline
+   \M{\dfrac{1}{2}\cdot 4^2\left(\dfrac{\pi}{2} - \sin\dfrac{\pi}{2}\right) = 4\pi - 8}}{sector menos triángulo}
+\F{Semidisco de $C_r$:\newline
+   \M{\dfrac{1}{2}\pi\,(2\sqrt{2})^2 = 4\pi}}{$\beta_2 = 90^\circ$: $\mathrm{PQ}$ es un diámetro de $C_r$}
+\F{\Ini[Lente:]{S}{= (4\pi - 8) + 4\pi = 8\pi - 8}}{suma de las dos partes}
+\end{Cuenta}
+\SiSeObtuvo{$\sqrt{r^2 + 4\sqrt{2}\,r + 16}$}{se tomó $135^\circ$ como ángulo entre los radios; entonces $d$ solo crece con $r > 0$ y el inciso (2) no tendría mínimo.}
+\SiSeObtuvo{$4\pi$ en el inciso (3)}{es solo el semidisco de $C_r$; falta el segmento de $C$ al otro lado de la cuerda $\mathrm{PQ}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{El triángulo de los dos centros y un punto común tiene lados $1$, $1$ y $\sqrt{3}$: la ley de cosenos despejada da el ángulo $\varphi$ entre los radios.}
+\Pista{El ángulo entre las tangentes dentro de la lente es el suplemento de $\varphi$. La cuerda común es el doble de la altura del triángulo isósceles sobre $\mathrm{O}_1\mathrm{O}_2$.}
+\Pista{Con $\beta$ el ángulo en $\mathrm{O}_1$ entre $\mathrm{O}_1\mathrm{O}_2$ y $\mathrm{O}_1\mathrm{P}$, la lente son dos segmentos circulares iguales de ángulo central $2\beta$.}
+\Respuesta{Ángulo $\psi = 60^\circ$; cuerda $\mathrm{PQ} = 1$; área $\dfrac{\pi}{3} - \dfrac{\sqrt{3}}{2}$.}
+% verif: S = pi/3 - sqrt(3)/2
+\begin{Cuenta}
+\F{Ley de cosenos despejada en $\triangle\mathrm{O}_1\mathrm{P}\mathrm{O}_2$, con lados $1$, $1$ y $\sqrt{3}$:\newline
+   \M{\cos\varphi = \dfrac{1^2 + 1^2 - (\sqrt{3})^2}{2 \cdot 1 \cdot 1} = -\dfrac{1}{2} \iff \varphi = 120^\circ}}{$\varphi \in (0^\circ, 180^\circ)$}
+\F{Ángulo de la lente:\newline
+   \M{\psi = 180^\circ - \varphi = 60^\circ}}{suplemento de $\varphi$}
+\F{Sea $\mathrm{M}$ el punto medio de $\mathrm{O}_1\mathrm{O}_2$: $\mathrm{O}_1\mathrm{M} = \dfrac{\sqrt{3}}{2}$ y\newline
+   \M{\mathrm{PM} = \sqrt{1 - \dfrac{3}{4}} = \dfrac{1}{2},\qquad \mathrm{PQ} = 2\,\mathrm{PM} = 1}}{Pitágoras en $\triangle\mathrm{O}_1\mathrm{M}\mathrm{P}$; $\mathrm{M}$ es el punto medio de $\mathrm{PQ}$}
+\F{\M{\cos\beta = \dfrac{\mathrm{O}_1\mathrm{M}}{\mathrm{O}_1\mathrm{P}} = \dfrac{\sqrt{3}}{2} \iff \beta = 30^\circ}}{ángulo de $\triangle\mathrm{O}_1\mathrm{M}\mathrm{P}$ en $\mathrm{O}_1$}
+\F{Cada segmento circular tiene ángulo central $2\beta = \frac{\pi}{3}$:\newline
+   \M{\dfrac{1}{2}\cdot 1^2\left(\dfrac{\pi}{3} - \sin\dfrac{\pi}{3}\right) = \dfrac{\pi}{6} - \dfrac{\sqrt{3}}{4}}}{sector menos triángulo}
+\F{\Ini[Lente:]{S}{= 2\left(\dfrac{\pi}{6} - \dfrac{\sqrt{3}}{4}\right) = \dfrac{\pi}{3} - \dfrac{\sqrt{3}}{2}}}{dos segmentos iguales}
+\end{Cuenta}
+\SiSeObtuvo{$120^\circ$}{es el ángulo $\varphi$ entre los radios; el de la lente es su suplemento.}
+\SiSeObtuvo{$\dfrac{\pi}{3}$ como área}{suma los dos sectores de $60^\circ$ sin restar los triángulos $\mathrm{O}_1\mathrm{P}\mathrm{Q}$ y $\mathrm{O}_2\mathrm{P}\mathrm{Q}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Dos tangentes perpendiculares equivalen, por ser cada una perpendicular a su radio, a radios perpendiculares en el punto común: el triángulo de los dos centros y ese punto es rectángulo en él.}
+\Pista{Pitágoras en ese triángulo da $a$. Los puntos comunes salen de restar las ecuaciones de las dos circunferencias, que da la recta que los contiene.}
+\Pista{La región cubierta por los dos discos tiene área $\pi R_1^2 + \pi R_2^2 - S$, con $S$ el área de la lente (contada dos veces en la suma). Para $S$: los ángulos $\beta_1$ y $\beta_2$ por la ley de cosenos y la fórmula de dos segmentos circulares.}
+\Respuesta{$a = 2$; puntos comunes $\bigl(\frac{3}{2}, \pm\frac{\sqrt{3}}{2}\bigr)$; área $\dfrac{19\pi}{6} + \sqrt{3}$.}
+% verif: a = 2; S = 5*pi/6 - sqrt(3)
+\begin{Cuenta}
+\F{Los centros son $\mathrm{O}_1(0, 0)$ y $\mathrm{O}_2(a, 0)$, y los radios, $\sqrt{3}$ y $1$. Radios perpendiculares en el punto común:\newline
+   \M{a^2 = (\sqrt{3})^2 + 1^2 = 4,\qquad a = 2}}{Pitágoras; $a > 0$}
+\F{Sustituyendo $x^2 + y^2 = 3$ en $(x - 2)^2 + y^2 = 1$, es decir, en $x^2 + y^2 - 4x + 4 = 1$:\newline
+   \M{3 - 4x + 4 = 1 \iff x = \dfrac{3}{2}}}{resta de las ecuaciones: recta que contiene a los puntos comunes}
+\F{En $C$:\newline
+   \M{y^2 = 3 - \dfrac{9}{4} = \dfrac{3}{4},\qquad y = \pm\dfrac{\sqrt{3}}{2}}}{en $C_a$: $\left(\frac{3}{2} - 2\right)^2 + \frac{3}{4} = 1$}
+\F{Con $R_1 = \sqrt{3}$, $R_2 = 1$ y $d = 2$:\newline
+   \M{\cos\beta_1 = \dfrac{3 + 4 - 1}{2\sqrt{3} \cdot 2} = \dfrac{\sqrt{3}}{2}}\newline
+   \M{\cos\beta_2 = \dfrac{1 + 4 - 3}{2 \cdot 1 \cdot 2} = \dfrac{1}{2}}}{ley de cosenos; $\beta_1 = \frac{\pi}{6}$, $\beta_2 = \frac{\pi}{3}$}
+\F{\Ini[Lente:]{S}{= 3\left(\dfrac{\pi}{6} - \dfrac{1}{2} \cdot \dfrac{\sqrt{3}}{2}\right) + 1\left(\dfrac{\pi}{3} - \dfrac{\sqrt{3}}{2} \cdot \dfrac{1}{2}\right)}}{$R^2(\beta - \sin\beta\cos\beta)$ en cada disco}
+\F{\Sig{= \dfrac{5\pi}{6} - \sqrt{3}}}{$\frac{\pi}{2} + \frac{\pi}{3}$ y $\frac{3\sqrt{3}}{4} + \frac{\sqrt{3}}{4}$}
+\F{Área cubierta por los dos discos:\newline
+   \M{3\pi + \pi - S = 4\pi - \dfrac{5\pi}{6} + \sqrt{3} = \dfrac{19\pi}{6} + \sqrt{3}}}{suma de los discos menos la lente, que se cuenta dos veces}
+\end{Cuenta}
+\SiSeObtuvo{$4\pi$ como área}{es la suma de las áreas de los dos discos: no descuenta la lente, contada dos veces.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Pasar del ángulo de la lente al ángulo entre los radios en $\mathrm{P}$. La ley de cosenos relaciona $d$ con los radios.}
+\Pista{Restar las dos ecuaciones de circunferencia para hallar la abscisa común de $\mathrm{P}$ y $\mathrm{Q}$. Esa abscisa, con signo, da la posición de la cuerda respecto al centro de $C_1$.}
+\Pista{Una cuerda alcanza la longitud de un diámetro justo cuando su recta pasa por el centro. Comprobar si puede ocurrir aquí.}
+\Respuesta{(1) $\mathrm{PQ} = \dfrac{\sqrt{3}\,Rr}{\sqrt{R^2 + r^2 - Rr}}$. (2) El máximo es $2R$ y se alcanza solo con $r = 2R$.}
+\begin{Cuenta}
+\F{El ángulo entre los radios en $\mathrm{P}$ es $60^\circ$, y
+   \M{d^2 = R^2 + r^2 - Rr}}{ángulos suplementarios y ley de cosenos}
+\F{\M{(R - r)^2 < d^2 < (R + r)^2} para todo $r > 0$}{las diferencias son $Rr$ y $3Rr$; hay dos puntos comunes}
+\F{Al restar las ecuaciones se obtiene \M{2dx = R^2 + d^2 - r^2}}{la recta de la cuerda común de \VerHerramienta{GEO.CIRREC}}
+\F{La abscisa común es \M{x_0 = \dfrac{R(2R - r)}{2d}}}{reemplazar $d^2 = R^2 + r^2 - Rr$}
+\F{\M{\mathrm{PQ} = 2\sqrt{R^2 - x_0^2}}}{ordenadas opuestas al sustituir $x_0$ en $C_1$}
+\F{\M{4d^2 - (2R - r)^2 = 3r^2}, luego \M{\mathrm{PQ} = \dfrac{\sqrt{3}\,Rr}{d}}}{reducir el radicando y usar $d, r > 0$}
+\F{Comprobación: con $R_1 = R$, $R_2 = r$ y $\varphi = 60^\circ$, la fórmula de la cuerda común da $\dfrac{2Rr\sin 60^\circ}{d} = \dfrac{\sqrt{3}\,Rr}{d}$}{\VerHerramienta{GEO.SECANT}}
+\F{\M{\mathrm{PQ} \le 2R}, con igualdad si y solo si $x_0 = 0$, es decir, $r = 2R$}{radicando máximo cuando la cuerda es un diámetro}
+\F{Con $r = 2R$: $d = R\sqrt{3}$ y \M{\mathrm{PQ}_{\max} = \dfrac{\sqrt{3}\,R \cdot 2R}{R\sqrt{3}} = 2R}}{todo $r > 0$ cumple las desigualdades de intersección: $r = 2R$ es admisible}
+\end{Cuenta}
+\end{SolucionPractica}

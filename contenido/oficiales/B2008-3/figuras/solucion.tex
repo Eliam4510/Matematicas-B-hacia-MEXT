@@ -1,0 +1,36 @@
+% Figura lateral · MEXT 2008 · Sección 3 (B2008-3)
+% Gráfica de F(x) = x^4/4 + x^2/2 - 3/4 (desarrollo de la Discusión):
+% mínimo global en (0, -3/4); F(1) = 0 (límite inferior de la integral) y F(-1) = 0 (F es par).
+% Escala 8.4 mm/u en x y 6.2 mm/u en y; ventana x en [-1.7, 1.7], y en [-1.5, 3].
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=8.4mm, y=6.2mm,
+  xmin=-1.7, xmax=1.7, ymin=-1.5, ymax=3,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-2mm},
+  xtick={-1,1}, ytick=\empty,
+  xticklabels={,},
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.06)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.04)}, anchor=south, inner sep=1pt},
+]
+% referencia: horizontal del mínimo (discontinua), con su ordenada a la derecha
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt]
+  (axis cs:0,-0.75) -- (axis cs:1.7,-0.75);
+\node[anchor=west, inner sep=1.2pt] at (axis cs:1.7,-0.75) {$-\frac{3}{4}$};
+% curva principal y = F(x)
+\addplot[line width=.7pt, color=tinta, domain=-1.7:1.7, samples=90, smooth] {x^4/4 + x^2/2 - 0.75};
+% ceros (datos de la definición): círculo hueco
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:1,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:-1,0) circle[radius=.6mm];
+% resultado: el mínimo, azul relleno
+\fill[color=azul] (axis cs:0,-0.75) circle[radius=.65mm];
+% rótulos (fuera de la curva y de los ejes)
+\node[anchor=north west, inner sep=1pt] at (axis cs:1.06,-0.06) {$1$};
+\node[anchor=north east, inner sep=1pt] at (axis cs:-1.06,-0.06) {$-1$};
+\node[anchor=west, inner sep=1pt] at (axis cs:0.14,2.0) {$F(x)$};
+\node[anchor=north west, inner sep=1.2pt, text=azul, font=\sffamily\fontsize{8}{9}\selectfont] at (axis cs:0.08,-0.88) {mínimo};
+\end{axis}
+\end{tikzpicture}%

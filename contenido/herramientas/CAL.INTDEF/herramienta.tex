@@ -1,0 +1,35 @@
+% =====================================================================
+%  Herramienta · Integral definida e integración por partes (CAL.INTDEF)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2006 · Sección 1 · Pregunta 5). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Con $u$ y $v$ crecientes y $u(a) = v(a) = 0$, las dos regiones llenan el rectángulo de lados $v(b)$ y $u(b)$.]{herramienta}
+\begin{Resultado}
+Sean $f$ y $g$ continuas en $[a, b]$ y $F$ una primitiva de $f$. Entonces $\int_a^b f(x)\,dx = F(b) - F(a)$, que se escribe $\bigl[F(x)\bigr]_a^b$. Si $a < b$ y $f \le g$ en $[a, b]$, se tiene $\int_a^b f\,dx \le \int_a^b g\,dx$; en particular, $f \ge 0$ da $\int_a^b f\,dx \ge 0$. Si $u$ y $v$ tienen derivada continua en $[a, b]$:
+\[ \int_a^b u\,v'\,dx = \bigl[u\,v\bigr]_a^b - \int_a^b u'\,v\,dx. \]
+\idea{El término $\bigl[u\,v\bigr]_a^b$ se evalúa en los dos extremos.} Conviene tomar como $u$ el factor que se simplifica al derivar (un polinomio, $\ln x$) y como $v'$ el que se integra sin complicarse ($\sin x$, $\cos x$, $e^x$).
+\end{Resultado}
+
+% verif dato: u(x) = x**2; v(x) = x**3; a = 0; b = 2
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Regla del producto: $(u\,v)' = u'\,v + u\,v'$, continua en $[a, b]$}{$u'$ y $v'$ son continuas}
+\F{\Ini{\int_a^b (u\,v)'\,dx}{= \bigl[u\,v\bigr]_a^b}}{Barrow: $u\,v$ es primitiva de $(u\,v)'$}
+\F{\Sig{= \int_a^b u'\,v\,dx + \int_a^b u\,v'\,dx}}{integrar la regla del producto}
+\F{\M{\int_a^b u\,v'\,dx = \bigl[u\,v\bigr]_a^b - \int_a^b u'\,v\,dx}\FinDemostracion}{despejar la segunda integral}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El integrando es el producto de un polinomio por $\sin x$, $\cos x$ o $e^x$ y no tiene primitiva inmediata: se deriva el polinomio, que baja de grado, y se integra el otro factor.
+\item El integrando es $\ln x$ o es el producto de un polinomio por $\ln x$: se toma $u = \ln x$, que al derivar da $1/x$, y como $v$ la primitiva del polinomio sin término constante, que es divisible por $x$: así $u'\,v$ vuelve a ser un polinomio y la integral que queda es inmediata. El área total incluye una contribución bajo $y = 2\ln x$ en \VerProblema{B2010-7}.
+\item La primitiva es elemental y solo falta el cálculo: se aplica la regla de Barrow y se decide el signo del integrando antes de quitar un valor absoluto, como en el inciso (3) de \VerProblema{B2019-3}.
+\item Como comprobación de un valor ya obtenido, con $a < b$: si $f \ge 0$ el resultado no puede ser negativo, y si $f \le g$ no puede superar a $\int_a^b g\,dx$.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si el integrando tiene la forma $\varphi'(x)\,h(\varphi(x))$, la herramienta es la sustitución: $\int_0^1 x\,e^{x^2}\,dx = \frac{1}{2}\int_0^1 e^t\,dt = \frac{e - 1}{2}$, con $t = x^2$; por partes, con $u = e^{x^2}$ y $v' = x$, queda $\int x^3 e^{x^2}\,dx$, peor que la de partida. Tampoco quita el valor absoluto: $\int_{-1}^{1} \lvert x \rvert\,dx = 1$, mientras que $\bigl[x^2/2\bigr]_{-1}^{1} = 0$; hay que partir el intervalo donde cambia el signo y aplicar Barrow en cada trozo, como en la \VerHerramienta{CAL.INTABS} y en \VerProblema{B2009-1-4}. Y Barrow exige una primitiva continua en todo $[a, b]$: para $f(x) = 1/x^2$, positiva en $[-1, 1]$ salvo en $0$, $\bigl[-1/x\bigr]_{-1}^{1} = -2$ no puede ser una integral: $f$ no está acotada en $0$ y la integral es impropia y diverge.
+\end{CuandoNoSirve}
+\end{Herramienta}

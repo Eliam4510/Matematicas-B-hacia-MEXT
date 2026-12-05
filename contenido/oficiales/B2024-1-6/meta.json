@@ -1,0 +1,17 @@
+{
+  "id": "B2024-1-6",
+  "tipo": "oficial",
+  "estado": "verificado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "EST.MEDIA"
+  ],
+  "problemas_citados": [],
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_combinada": 3,
+  "nivel_inversa": 3,
+  "nivel_variacion": 2,
+  "nivel_transferencia": 2
+}

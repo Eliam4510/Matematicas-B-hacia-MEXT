@@ -1,0 +1,38 @@
+% =====================================================================
+%  Herramienta · Ángulo entre dos rectas (TRI.ANGREC)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2020 · Sección 1 · Pregunta 5).
+%  Anatomía: Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral{herramienta}
+\begin{Resultado}
+Sean $\ell_1$ y $\ell_2$ dos rectas no verticales en el plano $xy$, de pendientes $m_1$ y $m_2$, respectivamente. Si $m_1 m_2 \neq -1$, el ángulo agudo (o nulo) $\theta \in [0, \frac{\pi}{2})$ que forman $\ell_1$ y $\ell_2$ satisface
+\[ \tan\theta = \left|\frac{m_1 - m_2}{1 + m_1 m_2}\right|. \]
+\idea{Si $m_1 m_2 = -1$, las rectas son perpendiculares} ($\theta = \frac{\pi}{2}$). Si una recta es vertical y la otra tiene pendiente $m$, forman un ángulo $\theta$ con $\tan\theta = \frac{1}{\lvert m \rvert}$ si $m \neq 0$, y $\theta = \frac{\pi}{2}$ si $m = 0$.
+\end{Resultado}
+
+% verif dato: m_1 = tan(alpha); m_2 = tan(beta)
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Sean $\alpha, \beta \in [0, \pi)$ los ángulos de inclinación de $\ell_1$ y $\ell_2$ ($\alpha, \beta \neq \frac{\pi}{2}$): $m_1 = \tan\alpha$, $m_2 = \tan\beta$}{rectas no verticales}
+\F{\Ini{\cos(\alpha - \beta)}{= \cos\alpha\cos\beta + \sin\alpha\sin\beta}}{coseno de la diferencia}
+\F{\Sig{= \cos\alpha\cos\beta \cdot (1 + \tan\alpha\tan\beta)}}{factor común $\cos\alpha\cos\beta \neq 0$}
+\F{Así, $m_1 m_2 = -1 \iff \cos(\alpha - \beta) = 0 \iff \lvert \alpha - \beta \rvert = \frac{\pi}{2}$: las rectas son perpendiculares y $\theta = \frac{\pi}{2}$}{$\lvert \alpha - \beta \rvert < \pi$; caso excluido del Resultado}
+\F{El ángulo agudo (o nulo) $\theta$ es $\lvert \alpha - \beta \rvert$ o $\pi - \lvert \alpha - \beta \rvert$, el menor que $\frac{\pi}{2}$, y $\theta = 0$ si $\alpha = \beta$ (rectas paralelas o coincidentes, $m_1 = m_2$); luego $\tan\theta = \lvert \tan(\alpha - \beta) \rvert$}{$\tan(\pi - \phi) = -\tan\phi$; $\lvert \alpha - \beta \rvert \neq \frac{\pi}{2}$}
+\F{\M{\tan(\alpha - \beta) = \dfrac{\tan\alpha - \tan\beta}{1 + \tan\alpha\tan\beta} = \dfrac{m_1 - m_2}{1 + m_1 m_2}}}{tangente de la diferencia; $1 + m_1 m_2 \neq 0$}
+\F{Tomando valor absoluto: \M{\tan\theta = \left|\dfrac{m_1 - m_2}{1 + m_1 m_2}\right|}}{$\tan\theta \ge 0$ para $\theta \in [0, \frac{\pi}{2})$}
+\F{Si $\ell_1$ es vertical ($\alpha = \frac{\pi}{2}$) y $\ell_2$ tiene pendiente $m = \tan\beta$, entonces $\theta = \left|\frac{\pi}{2} - \beta\right|$, de donde $\tan\theta = \lvert \cot\beta \rvert = \dfrac{1}{\lvert m \rvert}$ si $m \neq 0$, y $\theta = \dfrac{\pi}{2}$ si $m = 0$.\FinDemostracion}{$\tan(\frac{\pi}{2} - \beta) = \cot\beta$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado da las ecuaciones o las pendientes de dos rectas y pide el ángulo agudo $\theta$ entre ellas, o directamente $\tan\theta$. Las pendientes pueden venir de derivadas: en \VerProblema{B2006-3} las dos rectas son tangentes a una cúbica y $\tan\theta$ queda en función de un parámetro que después se optimiza. Si se conocen los signos de $m_1 - m_2$ y de $1 + m_1 m_2$, el valor absoluto se elimina desde el principio.
+\item Se busca la pendiente $m$ de una recta que forme un ángulo dado $\theta$ con otra de pendiente $m_1$: se resuelve $\lvert m - m_1 \rvert = \tan\theta\,\lvert 1 + m\,m_1 \rvert$ y, por el valor absoluto, salen en general dos rectas simétricas respecto de la dada. Si $m_1 \tan\theta = \pm 1$, una de las dos ecuaciones $m - m_1 = \pm\tan\theta\,(1 + m\,m_1)$ no tiene solución: la segunda recta es vertical y se añade a mano (con $m_1 = 1$ y $\theta = \frac{\pi}{4}$ se obtiene $m = 0$ y la vertical).
+\item Los casos extremos se leen en la propia fórmula: el numerador se anula si las rectas son paralelas ($\theta = 0$) y el denominador, si son perpendiculares ($\theta = \frac{\pi}{2}$), caso en que la fórmula no se usa. El criterio $m_1 m_2 = -1$ sirve también para construir normales y rectas perpendiculares, como en \VerProblema{B2017-2} y \VerProblema{B2010-7}.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si las pendientes son tangentes de ángulos notables o de sumas y restas de ellos ($\pm 1$, $\pm\sqrt{3}$, $\pm\frac{1}{\sqrt{3}}$, $\tan(\frac{\pi}{4} \mp \frac{\pi}{6})$), es más rápido leer las inclinaciones $\alpha$ y $\beta$ de $\ell_1$ y $\ell_2$ y restarlas. Lo mismo ocurre con las pendientes opuestas, $m_2 = -m_1 \neq 0$, sean o no notables: las rectas son simétricas respecto del eje $x$ y, con $\alpha$ la inclinación de la de pendiente positiva, el ángulo agudo es $2\alpha$ si $2\alpha < \frac{\pi}{2}$ y $\pi - 2\alpha$ si $2\alpha > \frac{\pi}{2}$ (si $2\alpha = \frac{\pi}{2}$, son perpendiculares). La fórmula da el ángulo entre rectas, agudo o nulo; el ángulo entre semirrectas o entre segmentos (por ejemplo, el de un triángulo) puede ser obtuso y el valor absoluto lo sustituye por su suplemento: con vectores directores $\vec{u}$ y $\vec{v}$ de las semirrectas, el ángulo $\varphi \in [0, \pi]$ que forman cumple $\cos\varphi = \frac{\vec{u} \cdot \vec{v}}{\lVert \vec{u} \rVert \lVert \vec{v} \rVert}$, sin valor absoluto, y es obtuso si y solo si $\vec{u} \cdot \vec{v} < 0$ (con las direcciones $(1, m_1)$ y $(1, m_2)$, si y solo si $1 + m_1 m_2 < 0$). Con valor absoluto, $\cos\theta = \frac{\lvert \vec{u} \cdot \vec{v} \rvert}{\lVert \vec{u} \rVert \lVert \vec{v} \rVert}$ da el ángulo entre rectas dadas por vectores directores, también en el espacio; y si el ángulo pedido se obtiene de otros ángulos de la figura, como en \VerProblema{B2010-5}, donde el ángulo pedido es el suplemento de la suma de otros dos, se usa la tangente de esa suma cambiada de signo.
+\end{CuandoNoSirve}
+\end{Herramienta}

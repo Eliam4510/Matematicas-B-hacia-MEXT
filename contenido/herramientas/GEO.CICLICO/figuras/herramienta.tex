@@ -1,0 +1,26 @@
+% Figura lateral de la Herramienta GEO.CICLICO
+% Circunferencia de radio R = 1.4 (escala 11 mm) con centro en el origen y cuadrilátero ABCD inscrito:
+% A en 100°, B en 200°, C en 320°, D en 20° (arcos AB = 100°, BC = 120°, CD = 60°, DA = 80°).
+% Ángulo en B = 70° (abarca el arco CDA de 140°), ángulo en D = 110° (abarca el arco ABC de 220°): B + D = 180°.
+\begin{tikzpicture}[x=11mm, y=11mm, font=\fontsize{8.5}{10}\selectfont]
+% circunferencia (curva principal)
+\draw[line width=.7pt, color=tinta] (0,0) circle[radius=1.4];
+% cuadrilátero ABCD
+\draw[line width=.7pt, color=tinta] (-0.2431,1.3787) -- (-1.3156,-0.4788) -- (1.0725,-0.8999) -- (1.3156,0.4788) -- cycle;
+% diagonal AC: cuerda común (referencia discontinua)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (-0.2431,1.3787) -- (1.0725,-0.8999);
+% ángulos opuestos B y D (en azul)
+\draw[line width=.8pt, color=azul] (-1.3156,-0.4788) ++(-10:0.34) arc[start angle=-10, end angle=60, radius=0.34];
+\node[text=azul, inner sep=0pt] at (-0.80,-0.25) {$B$};
+\draw[line width=.8pt, color=azul] (1.3156,0.4788) ++(150:0.28) arc[start angle=150, end angle=260, radius=0.28];
+\node[text=azul, inner sep=0pt] at (0.86,0.27) {$D$};
+% vértices (datos: círculos huecos rellenos de papel)
+\draw[line width=.5pt, color=tinta, fill=papel] (-0.2431,1.3787) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (-1.3156,-0.4788) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (1.0725,-0.8999) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (1.3156,0.4788) circle[radius=.6mm];
+\node[anchor=south, inner sep=1.6pt] at (-0.2431,1.3787) {$\mathrm{A}$};
+\node[anchor=east, inner sep=1.6pt] at (-1.3156,-0.4788) {$\mathrm{B}$};
+\node[anchor=north west, inner sep=1.4pt] at (1.0725,-0.8999) {$\mathrm{C}$};
+\node[anchor=west, inner sep=1.6pt] at (1.3156,0.4788) {$\mathrm{D}$};
+\end{tikzpicture}%

@@ -1,0 +1,8 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\sqrt{3}",
+    "\\dfrac{\\sqrt{3}}{2}"
+  ],
+  "notas": "sqrt(3)cos((x-y)/2) con (x-y)/2 en [-pi/3, pi/3] => max sqrt(3), min sqrt(3)/2."
+}

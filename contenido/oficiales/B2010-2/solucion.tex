@@ -1,0 +1,82 @@
+% =====================================================================
+%  Solución · MEXT 2010 · Problema 2 (B2010-2)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+% verif dato: P(x) = x**3 + x**2 + a*x + 1
+\begin{Estrategia}
+La condición «$P$ racional para todo $x$ que cumpla $x^2 + 2x - 2 = 0$» pide reducir $P$ módulo esa cuadrática (\VerHerramienta{ALG.PMIN}): el resto de dividir $P$ entre $x^2 + 2x - 2$ es de la forma $ux + v$ y vale lo mismo que $P$ en cada raíz. En la práctica se sustituye $x^2 = 2 - 2x$ en lugar de dividir. Las raíces son irracionales y, con $u$ y $v$ racionales, $ux + v$ es racional solo si $u = 0$. MEXT evalúa ese razonamiento: \idea{el coeficiente de $x$ en el resto debe anularse}, y de ahí salen $a$ y $P$.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif dato: x = -1 + sqrt(3)
+\begin{Cuenta}
+\F{\M{x = \dfrac{-2 \pm \sqrt{4 + 8}}{2} = -1 \pm \sqrt{3}}}{discriminante $12$, no cuadrado: raíces irracionales}
+\F{\M{x^2 = 2 - 2x}}{despejar $x^2$ de la ecuación}
+\F{\M{x^3 = x \cdot x^2 = 2x - 2x^2 = 2x - 2(2 - 2x) = 6x - 4}}{sustituir $x^2$ otra vez}
+\F{\M{P = (6x - 4) + (2 - 2x) + ax + 1 = (a + 4)x - 1}}{sustituir $x^3$ y $x^2$}
+\F{En cada raíz, $P = (a + 4)x - 1$. Si $a + 4 \neq 0$, $x = (P + 1)/(a + 4)$ sería racional: absurdo, luego $a + 4 = 0$}{$x$ irracional; $a$ y $P$ racionales}
+\F{\M{a = -4, \qquad P = -1}}{el resto queda en el término constante}
+\F{\Ini[Comprobación por división:]{x^3 + x^2 - 4x + 1}{= (x^2 + 2x - 2)(x - 1) - 1}}{cociente $x - 1$ y resto $-1$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 4 puntos a cada casilla.]{\Valor{A}{$-4$}\Valor{B}{$-1$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Si la ecuación es $x^2 + bx + c = 0$, con $b$ y $c$ racionales y $b^2 - 4c$ que no es un cuadrado racional (raíces no racionales), reducir con $x^2 = -bx - c$ da:
+% verif: limpiar
+% verif dato: P(x) = x**3 + x**2 + a*x + 1
+% verif dato: x = (-b + sqrt(b**2 - 4*c))/2
+\begin{Cuenta}
+\F{\M{x^3 = x \cdot x^2 = -bx^2 - cx = (b^2 - c)x + bc}}{sustituir $x^2$ dos veces}
+\F{\M{P = (a + b^2 - b - c)x + bc - c + 1}}{sustituir $x^3$ y $x^2$}
+\F{\M{a = b + c - b^2, \qquad P = c(b - 1) + 1}}{anular el coeficiente de $x$}
+\end{Cuenta}
+Con $b = 2$ y $c = -2$ se recuperan $a = -4$ y $P = -1$. Estas fórmulas son propias de este $P$: se generaliza el procedimiento, no el resultado. Si $b^2 - 4c$ es un cuadrado racional, como en $x^2 + x - 2 = 0$ (raíces $1$ y $-2$), todo $a$ racional sirve.
+
+\Apartado{Método directo y método general}Tres caminos, del más corto al más largo.
+% verif: limpiar
+% verif dato: P(x) = x**3 + x**2 + a*x + 1
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · reducir con $x^2 = 2 - 2x$}
+Es el de la Solución: tres sustituciones, sin dividir ni sustituir las raíces en $P$.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · dividir $P$ entre $x^2 + 2x - 2$}
+\begin{Cuenta}
+\F{\M{P = (x^2 + 2x - 2)(x - 1) + (a + 4)x - 1}}{división larga: cociente $x - 1$ y resto $(a + 4)x - 1$}
+\end{Cuenta}
+Con un exponente grande, elevar al cuadrado y reducir en cada paso ($x^2$, $x^4$, $x^8$, \ldots, y multiplicar, reduciendo, los que forman el exponente) evita recorrer las potencias una a una; la división da el mismo resto, pero paso a paso. Antes se mira si las raíces son raíces de la unidad, es decir, si alguna potencia vale $\pm 1$, como con $x^2 = x - 1$; aquí no, porque $\lvert -1 + \sqrt{3} \rvert \neq 1$.
+\TituloMetodo{Sustitución de la raíz}{≈ 3 min · solo como comprobación}
+% verif dato: x = -1 + sqrt(3)
+\begin{Cuenta}
+\F{\M{x^2 = 4 - 2\sqrt{3}, \qquad x^3 = -10 + 6\sqrt{3}}}{potencias de $-1 + \sqrt{3}$}
+\F{\M{P = (-5 - a) + (4 + a)\sqrt{3}}}{reunir la parte racional y la parte en $\sqrt{3}$}
+\end{Cuenta}
+
+\Apartado{La matemática detrás: por qué el coeficiente debe anularse}El resto $ux + v$ es el valor de $P$ en las raíces, porque el divisor $x^2 + 2x - 2$ se anula en ellas y, con él, el producto divisor por cociente (\VerHerramienta{ALG.PMIN}). Con $x$ irracional, $ux + v$ es racional solo si $u = 0$: $1$ y $x$ son linealmente independientes sobre los racionales, la misma unicidad que permite igualar coeficientes en $a + b\sqrt{6}$ (\VerProblema{B2013-1-4}). Con un mínimo de grado $n$ se anulan los $n - 1$ coeficientes de $x, \ldots, x^{n-1}$: aquí $n = 2$ y es uno solo; en \VerProblema{B2024-1-2}, el anterior del sub-tema, el mínimo es de cuarto grado y serían tres. Es además la reducción de \VerProblema{B2008-1-2}, con $x^2 = x - 1$, y la que vuelve en \VerProblema{B2009-1-1}. La condición en las dos raíces, $x_1 = -1 + \sqrt{3}$ y $x_2 = -1 - \sqrt{3}$, basta aun sin suponer $a$ racional:
+% verif: limpiar
+% verif dato: P(x) = (a + 4)*x - 1
+% verif dato: x_1 = -1 + sqrt(3)
+% verif dato: x_2 = -1 - sqrt(3)
+\begin{Cuenta}
+\F{\Ini{P(x_1) + P(x_2)}{= (a + 4)(x_1 + x_2) - 2}}{suma de los dos valores}
+\F{\Sig{= -2(a + 4) - 2 = -2a - 10}}{$x_1 + x_2 = -2$}
+\F{Si $P(x_1)$ y $P(x_2)$ son racionales, $-2a - 10$ y $a$ también}{despejar $a$}
+\F{Si $a + 4 \neq 0$, $x_1 = (P(x_1) + 1)/(a + 4)$ sería racional}{absurdo: $x_1 = -1 + \sqrt{3}$}
+\end{Cuenta}
+Así, «$a$ racional» sobra en el enunciado; haría falta si se pidiera solo en una raíz.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Despejar $x^2 = 2x - 2$ en lugar de $x^2 = 2 - 2x$. Entonces $x^3 = 2(2x - 2) - 2x = 2x - 4$ y $P = (2x - 4) + (2x - 2) + ax + 1 = (a + 4)x - 5$, de donde $a = -4$ y $P = -5$.}
+\DondeError{Al pasar $2x$ y $-2$ al otro miembro no se cambiaron los signos: $x^2 = -2x + 2$. Así $a$ sale bien y solo $P$ sale mal, sin aviso. Otro descuido es igualar a cero el resto y anotar $\mathrm{B} = 0$: solo se anula el coeficiente de $x$.}
+\Comprobacion{Devolver el despeje a la ecuación: $x^2 = 2x - 2$ da $4x - 4 \neq 0$, y $x^2 = 2 - 2x$ da $0$. La división de la Solución deja $-1$, no $-5$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $x$ cumple $x^2 + bx + c = 0$, cada potencia se reduce con $x^2 = -bx - c$, y $P(x)$ es el resto de dividir $P$ entre $x^2 + bx + c$: de la forma $ux + v$.
+\Regla Con $x$ irracional y $u$ y $v$ racionales, $ux + v$ es racional si y solo si $u = 0$; el valor racional es entonces $v$, que no tiene por qué ser cero.
+\Regla Con exponentes grandes, si $x$ es raíz de la unidad ($x^k = \pm 1$ para algún $k$) se reduce el exponente módulo su período; si no, se reduce con la ecuación o se divide entre $x^2 + bx + c$.
+\end{LoQueTeLlevas}

@@ -1,0 +1,110 @@
+% =====================================================================
+%  Pistas y respuestas · Día 7 · Semana 5 (Mixto cronometrado)
+%  Soluciones de los cuatro problemas intercalados de dia7.tex.
+% =====================================================================
+\begin{SolucionIntercalado}{1}
+\Pista{En un cuadrilátero inscrito, $\angle\mathrm{ABC} + \angle\mathrm{CDA} = \pi$: la ley de cosenos en $\triangle\mathrm{ABC}$ y en $\triangle\mathrm{ACD}$ da dos expresiones de $\mathrm{AC}^2$ con la misma incógnita, $\cos\angle\mathrm{ABC}$ (\VerHerramienta{GEO.CICLICO}). Los ángulos opuestos suplementarios se usan también en \VerProblema{B2008-2}.}
+\Pista{La otra diagonal sale de la relación de Ptolomeo, sin calcular más ángulos. El área del cuadrilátero y el radio salen de $\sin\angle\mathrm{ABC}$.}
+\Pista{Si las cuatro aristas laterales son iguales, el pie de la altura equidista de los cuatro vértices de la base: es el centro de la circunferencia (\VerHerramienta{GEO.G3D}). El uso de la proyección del vértice reaparece en \VerProblema{B2018-1-6} y su práctica combinada trata el caso de aristas laterales iguales.}
+\Respuesta{(a) $\cos\angle\mathrm{ABC} = -\dfrac{4}{5}$, $\mathrm{AC} = 3\sqrt{5}$ y $\mathrm{BD} = 5\sqrt{5}$. (b) $R = \dfrac{5\sqrt{5}}{2}$, área $36$ y volumen $60$.}
+\begin{Cuenta}
+\F{(a) Sea $B = \angle\mathrm{ABC}$. Al estar inscrito, $\angle\mathrm{CDA} = \pi - B$ y $\cos\angle\mathrm{CDA} = -\cos B$}{ángulos opuestos suplementarios}
+\F{\Ini[En $\triangle\mathrm{ABC}$:]{\mathrm{AC}^2}{= 2^2 + 5^2 - 2 \cdot 2 \cdot 5\cos B = 29 - 20\cos B}}{ley de cosenos (\VerHerramienta{GEO.TRIANG})}
+\F{\Ini[En $\triangle\mathrm{ACD}$:]{\mathrm{AC}^2}{= 10^2 + 11^2 + 2 \cdot 10 \cdot 11\cos B = 221 + 220\cos B}}{ley de cosenos con $\cos\angle\mathrm{CDA} = -\cos B$}
+\F{\M{29 - 20\cos B = 221 + 220\cos B \iff \cos B = -\dfrac{4}{5}}}{$240\cos B = -192$}
+\F{\Ini{\mathrm{AC}^2}{= 29 - 20 \cdot \left(-\dfrac{4}{5}\right) = 45}}{se sustituye en la primera expresión}
+\F{Por tanto, $\mathrm{AC} = 3\sqrt{5}$ y $\sin B = \sqrt{1 - \dfrac{16}{25}} = \dfrac{3}{5}$}{$\mathrm{AC} > 0$ y $\sin B > 0$ para $0 < B < \pi$}
+\F{\Ini[Ptolomeo:]{\mathrm{AC}\cdot\mathrm{BD}}{= \mathrm{AB}\cdot\mathrm{CD} + \mathrm{BC}\cdot\mathrm{DA} = 2 \cdot 10 + 5 \cdot 11 = 75}}{cuadrilátero inscrito}
+\F{\M{\mathrm{BD} = \dfrac{75}{3\sqrt{5}} = \dfrac{25}{\sqrt{5}} = 5\sqrt{5}}}{}
+\end{Cuenta}
+Para (b) se necesitan el área de la base, el circunradio y la altura.
+\begin{Cuenta}
+\F{(b) \Ini[Área:]{S}{= \dfrac{1}{2}\,(\mathrm{AB}\cdot\mathrm{BC} + \mathrm{CD}\cdot\mathrm{DA})\sin B = \dfrac{1}{2}\,(10 + 110)\cdot\dfrac{3}{5} = 36}}{fórmula del cuadrilátero inscrito}
+\F{\Ini[Radio:]{2R}{= \dfrac{\mathrm{AC}}{\sin B} = \dfrac{3\sqrt{5}}{3/5} = 5\sqrt{5}}}{$\mathrm{AC} = 2R\sin B$}
+\F{Por tanto, $R = \dfrac{5\sqrt{5}}{2}$}{}
+\F{Sea $\mathrm{H}$ el pie de la perpendicular desde $\mathrm{P}$ al plano de la base y $h = \mathrm{PH}$. Para cada vértice $\mathrm{X}$ de la base, $\mathrm{HX}^2 = \mathrm{PX}^2 - h^2$, con $\mathrm{PX} = \frac{15}{2}$}{Pitágoras en el triángulo rectángulo $\mathrm{PHX}$}
+\F{Las cuatro distancias $\mathrm{HA}$, $\mathrm{HB}$, $\mathrm{HC}$, $\mathrm{HD}$ son iguales: $\mathrm{H}$ está en el plano de la base y equidista de los vértices, luego es el centro de la circunferencia y $\mathrm{HX} = R$}{la circunferencia por tres vértices no alineados es única}
+\F{\M{h^2 = \mathrm{PA}^2 - R^2 = \dfrac{225}{4} - \dfrac{125}{4} = 25}}{Pitágoras en $\triangle\mathrm{PHA}$}
+\F{Por tanto, $h = 5$ y\newline
+   \M{V = \dfrac{1}{3}\,S\,h = \dfrac{1}{3} \cdot 36 \cdot 5 = 60}}{$V = \frac{1}{3}\sigma h$ con $h$ perpendicular a la base}
+\end{Cuenta}
+\SiSeObtuvo{$\cos\angle\mathrm{ABC} = \frac{24}{25}$}{se tomó $\cos\angle\mathrm{CDA} = \cos B$, que solo vale si $\mathrm{B}$ y $\mathrm{D}$ ven $\mathrm{AC}$ desde el mismo lado; en el cuadrilátero inscrito están en lados opuestos y los ángulos son suplementarios.}
+\SiSeObtuvo{$V = 90$}{se tomó la arista $\mathrm{PA} = \frac{15}{2}$ como altura; solo lo sería si $\mathrm{PA}$ fuera perpendicular a la base, y aquí la altura es $5$.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{2}
+\Pista{El centro de una circunferencia tangente a dos rectas que se cortan está en la bisectriz del ángulo que la contiene, y el radio es la distancia a cada recta (\VerHerramienta{GEO.BISEC}). La bisectriz de un ángulo entre rectas por el origen es el tema de \VerProblema{B2019-1-2}.}
+\Pista{Con el centro en la bisectriz, un solo parámetro $t$ fija centro y radio; imponer que la circunferencia pase por $\mathrm{P}$ da una ecuación de segundo grado en $t$.}
+\Pista{Para (b), buscar una reflexión que deje fijas las dos circunferencias. Así se puede hallar la longitud de la cuerda sin calcular las coordenadas de $\mathrm{Q}$.}
+\Respuesta{(a) Centro $(15, 5)$ y radio $5$; centro $(27, 9)$ y radio $9$. (b) $\mathrm{PQ} = \dfrac{9\sqrt{10}}{5}$.}
+\begin{Cuenta}
+\F{(a) Para $\mathrm{P}(18, 9)$: $y = 9 > 0$ y $3 \cdot 18 - 4 \cdot 9 = 18 > 0$. Por tanto $\mathrm{P}$ está en el interior del ángulo agudo que forman $\ell_1$ y $\ell_2$}{signo de cada recta en $\mathrm{P}$}
+\F{Una circunferencia tangente a las dos rectas queda en una de las cuatro regiones que forman; como pasa por $\mathrm{P}$, queda en ese ángulo y su centro está en la bisectriz interior}{la circunferencia no cruza ninguna de las rectas}
+\F{Sea $\theta$ el ángulo agudo entre $\ell_1$ y $\ell_2$: $\tan\theta = \dfrac{3}{4}$, de donde $\cos\theta = \dfrac{4}{5}$ y $\sin\theta = \dfrac{3}{5}$}{$\ell_2$ es $y = \frac{3}{4}x$}
+\F{\M{\tan\dfrac{\theta}{2} = \dfrac{\sin\theta}{1 + \cos\theta} = \dfrac{3/5}{9/5} = \dfrac{1}{3}}}{pendiente de la bisectriz}
+\F{El centro es $(3t, t)$ con $t > 0$, y el radio es su distancia a $\ell_1$: $r = t$}{distancia al eje $x$}
+\F{Comprobación con $\ell_2$:\newline
+   \M{\dfrac{\lvert 3 \cdot 3t - 4t \rvert}{\sqrt{3^2 + 4^2}} = \dfrac{5t}{5} = t}}{el centro equidista de las dos rectas}
+\F{\M{(18 - 3t)^2 + (9 - t)^2 = t^2 \iff t^2 - 14t + 45 = 0}}{$\mathrm{P}$ dista $r = t$ del centro; se divide entre $9$}
+\F{\M{(t - 5)(t - 9) = 0 \iff t = 5 \text{ o } t = 9}}{factorización}
+\F{Circunferencias: centro $(15, 5)$ y radio $5$; centro $(27, 9)$ y radio $9$}{$t = 5$ y $t = 9$}
+\end{Cuenta}
+Para (b), la misma bisectriz que localizó los centros es un eje de simetría de las dos circunferencias.
+\begin{Cuenta}
+\F{(b) Reflejar $\mathrm{P}$ en la recta $x - 3y = 0$ da $\mathrm{Q}$}{la reflexión conserva la distancia a cada centro. Como $\mathrm{P}$ está fuera del eje, su imagen es el otro punto común}
+\F{Por tanto,\newline
+   \M{\mathrm{PQ} = 2\cdot\dfrac{\lvert 18 - 3\cdot9 \rvert}{\sqrt{1+3^2}} = \dfrac{9\sqrt{10}}{5}}}{la longitud es el doble de la distancia de $\mathrm{P}$ al eje}
+\end{Cuenta}
+Si se conocen los radios y la distancia entre los centros, también se puede usar la fórmula de la cuerda común de \VerHerramienta{GEO.SECANT}. El ángulo entre los radios se obtiene con la ley de cosenos, como en \VerProblema{B2014-2}.
+\SiSeObtuvo{centro sobre la recta $y = \frac{3}{8}x$}{se tomó la mitad de la pendiente $\frac{3}{4}$ de $\ell_2$ en lugar de $\tan\frac{\theta}{2} = \frac{1}{3}$; la tangente del ángulo mitad no es la mitad de la tangente.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{3}
+\Pista{El signo de $f'$ da la monotonía y, con ella, el signo de $f$ a cada lado de su único cero.}
+\Pista{Para (b), integrar por partes con $u = x - 1$ y $v' = e^x$; el término $\bigl[u\,v\bigr]$ se evalúa en los dos extremos (\VerHerramienta{CAL.INTDEF}); ver también \VerProblema{B2006-1-5}.}
+\Pista{Para (c), partir el intervalo en el cero de $f$ e integrar $-f$ donde $f < 0$ y $f$ donde $f > 0$ (\VerHerramienta{CAL.INTABS}); ver también \VerProblema{B2009-1-4}.}
+\Respuesta{(a) $f$ es estrictamente creciente y se anula solo en $x = 1$. (b) $e^3 + 2$. (c) $e^3 + 2e - 2$.}
+% verif dato: f(x) = (x - 1)*exp(x)
+\begin{Cuenta}
+\F{(a) \Ini{f'(x)}{= e^x + (x - 1)\,e^x = x\,e^x}}{regla del producto}
+\F{En $(0, 3]$: $f'(x) = x\,e^x > 0$}{$x > 0$ y $e^x > 0$}
+\F{Por tanto, $f$ es estrictamente creciente en $[0, 3]$}{$f' > 0$ salvo en el extremo $x = 0$}
+\F{\M{f(x) = 0 \iff x - 1 = 0 \iff x = 1}}{$e^x \neq 0$}
+\F{Por la monotonía, $f < 0$ en $[0, 1)$ y $f > 0$ en $(1, 3]$}{$f(1) = 0$ y $f$ estrictamente creciente}
+\F{(b) Por partes, con $u = x - 1$ y $v' = e^x$, es decir, $u' = 1$ y $v = e^x$:\newline
+   \M{\int_0^3 (x - 1)\,e^x\,dx = \bigl[(x - 1)\,e^x\bigr]_0^3 - \int_0^3 e^x\,dx}}{$\int u\,v' = \bigl[u\,v\bigr] - \int u'\,v$}
+\F{\Ini{\bigl[(x - 1)\,e^x\bigr]_0^3}{= 2e^3 - (-1) = 2e^3 + 1}}{se evalúa en $x = 3$ y en $x = 0$}
+\F{\Ini{\int_0^3 f(x)\,dx}{= (2e^3 + 1) - (e^3 - 1) = e^3 + 2}}{$\int_0^3 e^x\,dx = e^3 - 1$}
+\end{Cuenta}
+\begin{Cuenta}
+\F{(c) Sea $F(x) = (x - 2)\,e^x$. Entonces $F'(x) = e^x + (x - 2)\,e^x = f(x)$}{primitiva de $f$}
+\F{Por (a), $\lvert f \rvert = -f$ en $[0, 1]$ y $\lvert f \rvert = f$ en $[1, 3]$}{se parte en el cero de $f$}
+\F{\Ini{\int_0^3 \lvert f(x) \rvert\,dx}{= -\bigl[F(x)\bigr]_0^1 + \bigl[F(x)\bigr]_1^3}}{integrar $-f$ y luego $f$}
+\F{\Sig{= -\bigl(-e - (-2)\bigr) + \bigl(e^3 - (-e)\bigr)}}{$F(0) = -2$, $F(1) = -e$ y $F(3) = e^3$}
+\F{\Sig{= e^3 + 2e - 2}}{}
+\end{Cuenta}
+\SiSeObtuvo{$e^3 + 2$ en (c)}{se integró $f$ en todo $[0, 3]$ sin partir en $x = 1$; como $f < 0$ en $[0, 1)$, esa parte resta en lugar de sumar, y la integral del valor absoluto es estrictamente mayor.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{4}
+\Pista{Completar cuadrados lleva la ecuación a la forma $\frac{(x - h)^2}{a^2} + \frac{(y - k)^2}{b^2} = 1$; el eje mayor está del lado del mayor denominador (\VerHerramienta{GEO.CONICA}).}
+\Pista{En toda la elipse, $\mathrm{PF}_1 + \mathrm{PF}_2$ es constante: el producto de dos números positivos de suma fija se acota con la desigualdad entre las medias (\VerHerramienta{ALG.AMGM}). La suma constante de las distancias a los focos es la propiedad que emplea \VerProblema{B2024-3}.}
+\Pista{Para (c), desarrollar $(\mathrm{PF}_1 + \mathrm{PF}_2)^2$ y usar el resultado de (b).}
+\Respuesta{(a) Semiejes $4$ (horizontal) y $5$ (vertical); $\mathrm{F}_1(-2, 0)$ y $\mathrm{F}_2(-2, 6)$. (b) Máximo $25$ en $(2, 3)$ y en $(-6, 3)$. (c) Mínimo $50$.}
+\begin{Cuenta}
+\F{(a) \Ini{25x^2 + 100x}{= 25(x + 2)^2 - 100}}{completar el cuadrado en $x$}
+\F{\Ini{16y^2 - 96y}{= 16(y - 3)^2 - 144}}{completar el cuadrado en $y$}
+\F{\M{25(x + 2)^2 + 16(y - 3)^2 = 400}}{$100 + 144 + 156 = 400$}
+\F{\M{\dfrac{(x + 2)^2}{16} + \dfrac{(y - 3)^2}{25} = 1}}{se divide entre $400$}
+\F{Centro $(-2, 3)$. Como $25 > 16$, el eje mayor es vertical, de semieje $5$; el semieje horizontal es $4$}{el mayor denominador está en $y$}
+\F{\Ini{c}{= \sqrt{5^2 - 4^2} = 3}}{$c^2 = a^2 - b^2$}
+\F{Focos: $\mathrm{F}_1(-2, 3 - 3) = (-2, 0)$ y $\mathrm{F}_2(-2, 3 + 3) = (-2, 6)$}{eje mayor vertical: $(h, k \pm c)$}
+\F{(b) Para todo $\mathrm{P}$ de la elipse, $\mathrm{PF}_1 + \mathrm{PF}_2 = 2 \cdot 5 = 10$}{propiedad de la elipse}
+\F{\M{\mathrm{PF}_1\cdot\mathrm{PF}_2 \le \left(\dfrac{\mathrm{PF}_1 + \mathrm{PF}_2}{2}\right)^2 = 25}}{desigualdad entre las medias}
+\F{La igualdad exige $\mathrm{PF}_1 = \mathrm{PF}_2 = 5$, es decir, $\mathrm{P}$ en la mediatriz $y = 3$ de $\mathrm{F}_1\mathrm{F}_2$}{caso de igualdad}
+\F{Con $y = 3$, $\dfrac{(x + 2)^2}{16} = 1$ da $x = 2$ o $x = -6$. El máximo se alcanza en $(2, 3)$ y $(-6, 3)$}{son los dos puntos de la elipse en la mediatriz}
+\F{(c) \Ini{\mathrm{PF}_1^2 + \mathrm{PF}_2^2}{= (\mathrm{PF}_1 + \mathrm{PF}_2)^2 - 2\,\mathrm{PF}_1\cdot\mathrm{PF}_2}}{desarrollo del cuadrado de la suma}
+\F{\Sig{= 100 - 2\,\mathrm{PF}_1\cdot\mathrm{PF}_2 \ge 50}}{la suma vale $10$ y el producto no supera $25$. El mínimo se alcanza en los puntos de (b)}
+\end{Cuenta}
+\SiSeObtuvo{focos $(1, 3)$ y $(-5, 3)$}{se leyó el coeficiente $25$ de $x^2$ como $a^2$ (eje mayor horizontal); el mayor denominador, $25$, queda bajo $(y - 3)^2$.}
+\end{SolucionIntercalado}

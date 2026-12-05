@@ -1,0 +1,10 @@
+{
+  "codigo": "CAL.INFLEX",
+  "tipo": "herramienta",
+  "nombre": "Cúbica trasladada a su punto de inflexión",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

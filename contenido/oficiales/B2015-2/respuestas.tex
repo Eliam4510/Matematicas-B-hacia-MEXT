@@ -1,0 +1,71 @@
+\begin{SolucionPractica}{gemela}
+\Pista{Un par de extremos determina una cuerda. ¿Cuántos extremos hacen falta para determinar un cruce interior?}
+\Pista{Para pasar de cuerdas y cruces a regiones, contar los tramos de cada cuerda cuando se añade.}
+\Respuesta{\Valor{1}{36}\Valor{2}{126}\Valor{3}{163}\Valor{4}{45}\Valor{5}{210}\Valor{6}{256}}
+\begin{Cuenta}
+\F{$c_9=\binom{9}{2}=36$}{pares de extremos}
+\F{$i_9=\binom{9}{4}=126$}{una intersección por grupo de cuatro}
+\F{$r_9=1+36+126=163$}{región inicial, cuerdas y cruces}
+\F{$c_{10}=\binom{10}{2}=45$}{pares de extremos}
+\F{$i_{10}=\binom{10}{4}=210$}{una intersección por grupo de cuatro}
+\F{$r_{10}=1+45+210=256$}{región inicial, cuerdas y cruces}
+\F{La predicción daría $256$ y $512$ regiones, respectivamente.}{cuatro y cinco duplicaciones a partir de $r_5=16$}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Examinar las tres diagonales que pasan por el centro.}
+\Pista{En una concurrencia triple se necesitan seis extremos distintos. En orden circular, cada cuerda debe dejar dos de esos extremos a cada lado.}
+\Respuesta{Hay $30$ regiones.}
+\begin{Cuenta}
+\F{$c=\binom{6}{2}=15$ cuerdas}{pares de vértices}
+\F{$\binom{6}{4}=15$ pares de cuerdas que se cortan}{un par de diagonales por cada grupo de cuatro}
+\F{En una concurrencia triple, cada una de las otras dos cuerdas tiene un extremo en cada arco de la primera.}{alternancia de extremos}
+\F{Cada cuerda deja dos vértices de los seis en cada arco. Por tanto, es un diámetro.}{los seis extremos son distintos y agotan los vértices}
+\F{Hay $15-\binom{3}{2}+1=13$ puntos de cruce}{los tres pares de diámetros aportan un solo punto}
+\F{$r=1+15+(13-1)+2=30$ regiones}{cada cruce simple aporta uno y el triple aporta dos}
+\end{Cuenta}
+\SiSeObtuvo{$29$ regiones}{sumar una por cada punto cuenta el centro una sola vez. El segundo y el tercer diámetro encuentran un corte allí al trazarse.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Ordenar los puntos de arriba abajo en cada lado.}
+\Pista{Una vez elegidos dos puntos de cada lado, solo se cruzan dos segmentos si se unen en orden opuesto.}
+\Respuesta{\Valor{1}{81}}
+\begin{Cuenta}
+\F{$4\cdot 5=20$ segmentos}{se elige un extremo de cada lado}
+\F{$\binom{4}{2}=6$ y $\binom{5}{2}=10$}{pares de puntos disponibles en cada lado}
+\F{$6\cdot 10=60$ cruces interiores}{un emparejamiento cruzado por elección de pares, sin concurrencias triples}
+\F{$1+20+60=81$ regiones}{rectángulo convexo y segmentos de borde a borde, como cuerdas: cada uno suma una región más una por cruce nuevo}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Calcular cuántas regiones añade una cuerda $QP_i$ y en cuántos dibujos aparece.}
+\Pista{Al fijar el índice $i$, quedan dos listas de índices disponibles. Repartir los otros dos índices entre esas listas.}
+\Pista{Para contar elecciones sin vecinos en una lista, separar como en la identidad de Pascal según si se elige o no la última posición.}
+\Respuesta{$440$ regiones adicionales en total.}
+Sea $a_i$ el número de regiones que aporta $QP_i$ cada vez que aparece, y $f_i$ el número de ternas que contienen $i$.
+\begin{Cuenta}
+\F{La cuerda $QP_i$ deja $i-1$ puntos en un arco y $8-i$ en el otro.}{orden de los extremos}
+\F{$a_i=1+(i-1)(8-i)$}{una cuerda anterior por par de extremos alternados; los cortes son distintos}
+\F{El aporte $a_i$ es igual en todos los dibujos que incluyen $QP_i$.}{las tres cuerdas nuevas se encuentran solo en $Q$}
+\end{Cuenta}
+
+Sea $U(m,h)$ el número de maneras de elegir $h$ posiciones no consecutivas en una lista de longitud $m\geq0$. Se tiene $U(m,0)=1$, $U(0,h)=0$ para $h\geq1$ y $U(1,1)=1$, con $U(1,h)=0$ si $h\geq2$. Para $m\geq2$ y $h\geq1$, separar por la última posición, como en la identidad de Pascal de la \VerHerramienta{CMB.PASCAL}.
+\begin{Cuenta}
+\F{\M{U(m,h)=U(m-1,h)+U(m-2,h-1)}}{si se elige la última posición, la penúltima queda excluida}
+\F{$U(m,1)=m$}{se elige una sola posición}
+\F{$U(m,2)=\binom{m-1}{2}$ para $m\geq1$}{se suman los incrementos $U(m-2,1)=m-2$ desde $U(1,2)=0$}
+\end{Cuenta}
+
+Al fijar $i$, se eliminan sus vecinos. Quedan $L=\max(0,i-2)$ posiciones a la izquierda y $R=\max(0,7-i)$ a la derecha.
+\begin{Cuenta}
+\F{\M{f_i=U(L,2)+LR+U(R,2)}}{dos a la izquierda, uno a cada lado, o dos a la derecha}
+\F{$(f_1,f_2,f_3,f_4)=(10,6,7,7)$}{los pares $(L,R)$ son $(0,6)$, $(0,5)$, $(1,4)$ y $(2,3)$}
+\F{$(a_1,a_2,a_3,a_4)=(1,7,11,13)$}{evaluación del aporte por cuerda}
+\F{\Ini{\sum_{i=1}^8 f_i a_i}{=2(10\cdot1+6\cdot7+7\cdot11+7\cdot13)}}{invertir los índices conserva $f_i$ y $a_i$}
+\F{\Sig{=440}}{}
+\end{Cuenta}
+\SiSeObtuvo{$20$}{se contó una vez cada terna admisible. Cada dibujo aporta tres cuerdas y tantos cortes como indiquen sus extremos.}
+\end{SolucionPractica}

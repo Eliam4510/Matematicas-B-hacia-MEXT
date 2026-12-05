@@ -1,0 +1,76 @@
+\begin{SolucionPractica}{gemela}
+\Pista{Usar el denominador de la segunda casilla para elegir una nueva escala.}
+\Pista{Multiplicar la ecuación por $5^k$ y contar cuántas veces aumenta la nueva sucesión.}
+\Respuesta{\Valor{1}{$\frac{21}{625}$}\Valor{2}{$3n+12$}}
+\begin{Cuenta}
+\F{\M{5^{k+1}a_k-5^ka_{k-1}=3}}{multiplicar por $5^k$}
+\F{Con $b_k=5^{k+1}a_k$, se tiene $b_k-b_{k-1}=3$ y $b_1=25\cdot\frac35=15$.}{progresión aritmética}
+\F{\M{b_n=15+3(n-1)=3n+12}}{incrementos desde el término inicial}
+\F{\M{a_n=\dfrac{3n+12}{5^{n+1}},\qquad a_3=\dfrac{21}{625}}}{deshacer el cambio}
+\end{Cuenta}
+\end{SolucionPractica}
+\begin{SolucionPractica}{variacion}
+\Pista{El cambio de escala aún elimina el multiplicador del término anterior.}
+\Pista{Sumar los incrementos desde $k=2$, dejando fuera $k=1$.}
+\Respuesta{$u_n=\dfrac{8+n(n+1)/2}{3^{n+1}}$.}
+\begin{Cuenta}
+\F{\M{3^{k+1}u_k-3^ku_{k-1}=k}}{multiplicar por $3^k$}
+\F{Si $v_k=3^{k+1}u_k$, entonces $v_k-v_{k-1}=k$ y $v_1=9$.}{dato inicial en escala nueva}
+\F{\M{v_n=9+\sum_{k=2}^n k=8+\dfrac{n(n+1)}2}}{la suma empieza en $2$}
+\F{\M{u_n=\dfrac{8+n(n+1)/2}{3^{n+1}}}}{dividir por la potencia de escala}
+\end{Cuenta}
+\SiSeObtuvo{$9+n(n+1)/2$ en el numerador}{la suma incluyó un incremento ficticio con $k=1$.}
+\end{SolucionPractica}
+\begin{SolucionPractica}{transferencia}
+\Pista{Expresar la masa al final de cada minuto en función de la del minuto previo.}
+\Pista{Medir la masa en la escala multiplicada por $2^{k-1}$ en el minuto $k$.}
+\Respuesta{\Valor{1}{$\frac{21}{16}$}}
+\begin{Cuenta}
+\F{\M{m_k=\dfrac12m_{k-1}+\dfrac{14}{2^{k-1}},\qquad m_1=70}}{retirar primero y añadir después}
+\F{\M{2^{k-1}m_k-2^{k-2}m_{k-1}=14}}{multiplicar por $2^{k-1}$}
+\F{\M{2^7m_8=70+7\cdot14=168}}{siete incrementos a partir del minuto $1$}
+\F{\M{m_8=\dfrac{168}{128}=\dfrac{21}{16}}}{masa en gramos}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Multiplicar la ecuación por una potencia de tres para que ambos términos tengan el mismo coeficiente en la escala nueva.}
+\Pista{Acotar $a_n$ por abajo con un término sencillo y pasar a $\log_{10}$: con base mayor que $1$ se conserva el sentido (\VerHerramienta{LOG.INEC}). Resulta una condición necesaria sobre el índice.}
+\Pista{Decidir con los logaritmos dados los términos vecinos al umbral; si un numerador no se descompone en $2$ y $3$, acotarlo por otro que sí. La monotonía da el menor índice.}
+\Respuesta{$a_n=\dfrac{2n+4}{3^{n+1}}$. El menor índice es $N=15$.}
+\begin{Cuenta}
+\F{$b_k=3^k a_k$, de modo que $b_1=2$ y $b_k-b_{k-1}=2/3$ para $k\ge2$}{se multiplica la recurrencia por $3^{k-1}$}
+\F{\M{a_n=\dfrac{b_n}{3^n}=\dfrac{2+2(n-1)/3}{3^n}=\dfrac{2n+4}{3^{n+1}}}}{se suman los incrementos constantes y se vuelve a la escala inicial}
+\F{$a_n\ge 2/3^n$ para todo $n\ge1$}{en la escala normalizada los incrementos son positivos}
+\F{Si un índice $p$ cumple $a_p<10^{-6}$, entonces $\dfrac2{3^p}<10^{-6}$ y $\log_{10}2-p\log_{10}3<-6$}{la base $10>1$ conserva el sentido de la desigualdad (\VerHerramienta{LOG.INEC}); logaritmo de un cociente y de una potencia}
+\F{\M{p\log_{10}3>6+\log_{10}2\approx6.3010}}{pasar $\log_{10}2$ y $-6$ al otro miembro y los términos con $p$ al primero}
+\F{\M{p>\dfrac{6.3010}{0.4771}\approx13.2}, de modo que todo $p$ con $a_p<10^{-6}$ cumple $p\ge14$}{dividir entre $\log_{10}3>0$ conserva el sentido; $p$ es entero}
+\F{\M{a_{14}=\dfrac{32}{3^{15}}=\dfrac{2^5}{3^{15}}}}{término de índice $14$; $32=2^5$}
+\F{\Ini{\log_{10}a_{14}}{=5\log_{10}2-15\log_{10}3}}{logaritmo de un cociente y de potencias}
+\F{\Sig{\approx1.5050-7.1565=-5.6515>-6}}{sustituir los datos; con base $10>1$, $\log_{10}a_{14}>-6$ equivale a $a_{14}>10^{-6}$}
+\F{\M{a_{15}=\dfrac{34}{3^{16}}<\dfrac{36}{3^{16}}=\dfrac4{3^{14}}}}{$34=2\cdot17$ no se descompone con los datos; se acota por $36=4\cdot9$}
+\F{\Ini{\log_{10}\dfrac4{3^{14}}}{=2\log_{10}2-14\log_{10}3}}{logaritmo de un cociente y de potencias}
+\F{\Sig{\approx0.6020-6.6794=-6.0774<-6}}{sustituir los datos; con base $10>1$, $\dfrac4{3^{14}}<10^{-6}$ y por tanto $a_{15}<10^{-6}$}
+\F{Cada dato tiene error $\le0.00005$}{redondeo a cuatro decimales (\VerHerramienta{LOG.DIG})}
+\F{\M{0.0987>(1+13)\cdot0.00005=0.0007}}{margen $6.3010-13\cdot0.4771$ frente al error acumulado: $p=13$ sigue sin cumplir la cota}
+\F{\M{0.3485>(5+15)\cdot0.00005=0.001}}{margen $-5.6515-(-6)$ frente al error acumulado: $a_{14}$ sigue siendo mayor que $10^{-6}$}
+\F{\M{0.0774>(2+14)\cdot0.00005=0.0008}}{margen $-6-(-6.0774)$ frente al error acumulado: $4/3^{14}$ sigue siendo menor que $10^{-6}$}
+\F{\M{\dfrac{a_{n+1}}{a_n}=\dfrac{n+3}{3(n+2)}<1}}{los términos son positivos y $n+3<3n+6$: la sucesión es estrictamente decreciente}
+\F{$a_n\ge a_{14}>10^{-6}$ si $n\le14$ y $a_n\le a_{15}<10^{-6}$ si $n\ge15$}{por la monotonía el único cruce está entre $14$ y $15$: $N=15$}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{En ambos casos, multiplicar el término de índice $n$ por $2^n$. Comparar qué incremento queda tras cancelar la parte homogénea.}
+\Pista{Al normalizar, la razón de los incrementos se obtiene al dividir la razón del sumando de la derecha entre $\frac12$. Con incrementos geométricos, sumar desde el índice $2$.}
+\Respuesta{$u_n=\dfrac{6n-1}{2^{n+1}}$ y $v_n=\dfrac{13}{2^{n+1}}-\dfrac6{3^n}$. La coincidencia de razones en la primera recurrencia produce incrementos constantes.}
+\begin{Cuenta}
+\F{$U_n=2^n u_n$, $V_n=2^n v_n$ y $U_1=V_1=5/2$}{ambas sucesiones se dividen por $(1/2)^n$}
+\F{Un término añadido de la forma $Cq^n$ pasa a ser $C(2q)^n$}{al multiplicar por $2^n$ se transforma en el incremento de la sucesión normalizada}
+\F{$U_n-U_{n-1}=3$ y $V_n-V_{n-1}=3(2/3)^n$}{la razón $q=1/2$ da un incremento constante; $q=1/3$ da razón $2/3$ entre incrementos}
+\F{\M{U_n=5/2+3(n-1)=3n-1/2}}{se suman $n-1$ incrementos iguales}
+\F{\M{V_n=5/2+3\sum_{j=2}^n(2/3)^j}}{se acumulan los incrementos desde el segundo término}
+\F{\M{V_n=5/2+4\bigl(1-(2/3)^{n-1}\bigr)}}{suma geométrica, que también vale para la suma vacía en $n=1$}
+\F{\M{u_n=\dfrac{6n-1}{2^{n+1}},\qquad v_n=\dfrac{13}{2^{n+1}}-\dfrac6{3^n}}}{se divide cada expresión por $2^n$}
+\end{Cuenta}
+\end{SolucionPractica}

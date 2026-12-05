@@ -1,0 +1,12 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "4",
+  "-\\frac{3}{2}",
+  "-15",
+  "4",
+  "19",
+  "15"
+ ],
+ "notas": "Sustituir a_n=a_1+(n-1)d; la condicion cuadratica da d=4 o d=-3/2 (con a_11=25). Para d=4: a_1=-15, a_n=4n-19, S_n=195 con n=15."
+}

@@ -1,0 +1,93 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2009 · Sección 1 · Pregunta 5 (B2009-1-5)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Comprobar primero que $1 \pm \sin\theta \neq 0$ en $(0, \frac{\pi}{2})$ y sumar las dos fracciones con denominador común.}
+\Pista{Sustituir $1 - \sin^2\theta = \cos^2\theta$ y aplicar la identidad que relaciona $\tan^2\theta$ con $\frac{1}{\cos^2\theta}$.}
+\Pista{Elegir el signo de $\tan\theta$ según el cuadrante dado.}
+\Respuesta{\Valor{1}{2}}
+\begin{Cuenta}
+\F{En $0 < \theta < \dfrac{\pi}{2}$ vale $0 < \sin\theta < 1$ y $\cos\theta > 0$, luego $1 \pm \sin\theta > 0$ y $\cos\theta \neq 0$}{denominadores distintos de cero}
+\F{\M{\dfrac{1}{1 - \sin\theta} + \dfrac{1}{1 + \sin\theta} = \dfrac{2}{1 - \sin^2\theta} = \dfrac{2}{\cos^2\theta}}}{identidad pitagórica}
+\F{En el dominio $\cos\theta \neq 0$: $\dfrac{2}{\cos^2\theta} = 10 \iff \dfrac{1}{\cos^2\theta} = 5$}{}
+\F{$1 + \tan^2\theta = 5 \iff \tan^2\theta = 4$}{$1 + \tan^2\theta = \frac{1}{\cos^2\theta}$ (\VerHerramienta{TRI.PIT})}
+\F{Como $0 < \theta < \dfrac{\pi}{2}$, $\tan\theta > 0$, luego $\tan\theta = 2$}{comprobación: $\cos^2\theta = \frac{1}{5}$, $\frac{2}{1/5} = 10$}
+\end{Cuenta}
+\SiSeObtuvo{$\sqrt{5}$}{se omitió restar $1$ en $1 + \tan^2\theta = 5$: corresponde a $\tan^2\theta = 5$ en lugar de $4$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Sumar las fracciones: ahora el denominador común es $1 - \cos^2\theta$, que se simplifica con la identidad pitagórica.}
+\Pista{Usar $1 + \frac{1}{\tan^2\theta} = \frac{1}{\sin^2\theta}$ (o despejar $\sin^2\theta$ y $\cos^2\theta$ directamente).}
+\Pista{Vigilar el cuadrante: para $\frac{\pi}{2} < \theta < \pi$, $\sin\theta$ y $\cos\theta$ tienen signos opuestos.}
+\Respuesta{$\tan\theta = -\dfrac{\sqrt{3}}{3}$ (equivalente a $-\dfrac{1}{\sqrt{3}}$).}
+\begin{Cuenta}
+\F{En $\dfrac{\pi}{2} < \theta < \pi$ se tiene $-1 < \cos\theta < 0$ y $0 < \sin\theta < 1$, por lo que $1 \pm \cos\theta > 0$ y $\sin\theta, \cos\theta \neq 0$}{denominadores bien definidos}
+\F{\M{\dfrac{1}{1 - \cos\theta} + \dfrac{1}{1 + \cos\theta} = \dfrac{2}{1 - \cos^2\theta} = \dfrac{2}{\sin^2\theta}}}{$1 - \cos^2\theta = \sin^2\theta$}
+\F{Con $\sin\theta \neq 0$: $\dfrac{2}{\sin^2\theta} = 8 \iff \dfrac{1}{\sin^2\theta} = 4$}{dividimos entre $2$}
+\F{Con $\sin\theta, \cos\theta \neq 0$: $1 + \dfrac{1}{\tan^2\theta} = 4 \iff \dfrac{1}{\tan^2\theta} = 3 \iff \tan^2\theta = \dfrac{1}{3}$}{\VerHerramienta{TRI.PIT}}
+\F{Como $\dfrac{\pi}{2} < \theta < \pi$ (segundo cuadrante), $\tan\theta < 0$, luego $\tan\theta = -\dfrac{1}{\sqrt{3}} = -\dfrac{\sqrt{3}}{3}$}{en efecto $\theta = \frac{5\pi}{6}$, $\sin^2\theta = \frac{1}{4}$, $\frac{2}{1/4} = 8$}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{\sqrt{3}}{3}$}{se ignoró el signo del segundo cuadrante: para $\frac{\pi}{2} < \theta < \pi$ se cumple $\sin\theta > 0$ y $\cos\theta < 0$, por lo que $\tan\theta < 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Elevar al cuadrado la ecuación dada y simplificar con $\sin^2\theta + \cos^2\theta = 1$ para despejar el producto $\sin\theta\cos\theta$.}
+\Pista{Una vez conocido $\sin\theta\cos\theta$, calcular $(\sin\theta + \cos\theta)^2 = 1 + 2\sin\theta\cos\theta$.}
+\Pista{Usar el intervalo $0 < \theta < \frac{\pi}{2}$ para decidir el signo de $\sin\theta + \cos\theta$.}
+\Respuesta{$\sin\theta\cos\theta = \dfrac{12}{25}$ y $\sin\theta + \cos\theta = \dfrac{7}{5}$.}
+\begin{Cuenta}
+\F{Elevamos al cuadrado $\sin\theta - \cos\theta = \dfrac{1}{5}$:\newline
+   \M{(\sin\theta - \cos\theta)^2 = \dfrac{1}{25} \iff 1 - 2\sin\theta\cos\theta = \dfrac{1}{25}}}{cuadrado de la diferencia (\VerHerramienta{TRI.PIT})}
+\F{\M{2\sin\theta\cos\theta = 1 - \dfrac{1}{25} = \dfrac{24}{25}},\quad de donde \M{\sin\theta\cos\theta = \dfrac{12}{25}}}{dividimos entre $2$}
+\F{Calculamos el cuadrado de la suma:\newline
+   \M{(\sin\theta + \cos\theta)^2 = 1 + 2\sin\theta\cos\theta = 1 + \dfrac{24}{25} = \dfrac{49}{25}}}{\VerHerramienta{TRI.PIT}; en un paso, $2 - \frac{1}{25} = \frac{49}{25}$ (suma de cuadrados igual a $2$)}
+\F{Como $0 < \theta < \dfrac{\pi}{2}$, se tiene $\sin\theta > 0$ y $\cos\theta > 0$, luego $\sin\theta + \cos\theta > 0$ y\newline
+   \M{\sin\theta + \cos\theta = \sqrt{\dfrac{49}{25}} = \dfrac{7}{5}}}{comprobación: $\sin\theta = \frac{4}{5}$, $\cos\theta = \frac{3}{5}$}
+\end{Cuenta}
+\SiSeObtuvo{$\sin\theta\cos\theta = -\frac{12}{25}$}{error de signo al desarrollar $(\sin\theta - \cos\theta)^2 = 1 - 2\sin\theta\cos\theta$: en $(0, \frac{\pi}{2})$ tanto $\sin\theta$ como $\cos\theta$ son positivos, luego su producto debe ser positivo.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Dos logaritmos de la misma base se reúnen en uno solo (\VerHerramienta{LOG.PROP}); antes hay que fijar que los dos argumentos son positivos.}
+\Pista{El producto de los argumentos es una diferencia de cuadrados, que la identidad pitagórica convierte en una sola potencia de $\cos\theta$ (\VerHerramienta{TRI.PIT}).}
+\Pista{Pasar de $\log_2 u = -4$ a $u = 2^{-4}$ y elegir el signo de $\cos\theta$ con el cuadrante; $\tan\theta$ sale del cociente de seno y coseno.}
+\Respuesta{$\cos\theta = \dfrac{1}{4}$ y $\tan\theta = \sqrt{15}$.}
+\begin{Cuenta}
+\F{En $0 < \theta < \dfrac{\pi}{2}$ es $0 < \sin\theta < 1$, luego $1 - \sin\theta > 0$ y $1 + \sin\theta > 0$: los dos logaritmos están definidos}{argumentos positivos}
+\F{Sean $u = 1 - \sin\theta$ y $v = 1 + \sin\theta$, ambos positivos: \M{\log_2 u + \log_2 v = \log_2(uv)}}{suma de logaritmos de la misma base: logaritmo del producto (\VerHerramienta{LOG.PROP})}
+\F{\M{uv = (1 - \sin\theta)(1 + \sin\theta) = 1 - \sin^2\theta = \cos^2\theta}}{diferencia de cuadrados e identidad pitagórica (\VerHerramienta{TRI.PIT})}
+\F{La ecuación queda $\log_2\bigl(\cos^2\theta\bigr) = -4$}{sustitución del producto}
+\F{\M{\cos^2\theta = 2^{-4} = \dfrac{1}{16}}}{$\log_2 u = c \iff u = 2^c$}
+\F{En $0 < \theta < \dfrac{\pi}{2}$ es $\cos\theta > 0$, luego $\cos\theta = \dfrac{1}{4}$}{se descarta $-\frac{1}{4}$}
+\F{\M{\sin^2\theta = 1 - \dfrac{1}{16} = \dfrac{15}{16}}, y como $\sin\theta > 0$, $\sin\theta = \dfrac{\sqrt{15}}{4}$}{identidad pitagórica}
+\F{\M{\tan\theta = \dfrac{\sin\theta}{\cos\theta} = \dfrac{\sqrt{15}/4}{1/4} = \sqrt{15}}}{cociente}
+\F{Comprobación: \M{\left(1 - \dfrac{\sqrt{15}}{4}\right)\left(1 + \dfrac{\sqrt{15}}{4}\right) = 1 - \dfrac{15}{16} = \dfrac{1}{16}}, y $\log_2\dfrac{1}{16} = -4$}{coincide con el segundo miembro}
+\end{Cuenta}
+\SiSeObtuvo{$\cos\theta = \frac{1}{16}$}{se tomó $\cos^2\theta = \frac{1}{16}$ como si fuera $\cos\theta$; con ese valor, $\log_2\bigl(\cos^2\theta\bigr)$ sería $\log_2\frac{1}{256} = -8$, no $-4$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Sumar las dos fracciones, como en el problema: el primer miembro es $\frac{2}{\cos^2\theta}$, que se escribe con $\tan\theta$ mediante $1 + \tan^2\theta = \frac{1}{\cos^2\theta}$ (\VerHerramienta{TRI.PIT}).}
+\Pista{Con $t = \tan\theta > 0$ queda una ecuación de segundo grado en $t$ con el parámetro $k$: el discriminante decide cuántas raíces reales hay (\VerHerramienta{CUA.DISC}) y el producto de las raíces no depende de $k$ (\VerHerramienta{CUA.VIETA}).}
+\Pista{Para contar soluciones, exigir además $t > 0$: cada $t > 0$ corresponde a un único $\theta$ en $(0, \frac{\pi}{2})$. En (2), sustituir $\tan\theta = 5$ en la ecuación para hallar $k$.}
+\Respuesta{(1) Hay solución si y solo si $k \ge 4$: una, $\theta = \frac{\pi}{4}$, si $k = 4$, y dos si $k > 4$. (2) $k = \dfrac{52}{5}$; la otra solución tiene $\tan\theta = \dfrac{1}{5}$.}
+\begin{Cuenta}
+\F{(1) En $0 < \theta < \dfrac{\pi}{2}$ es $0 < \sin\theta < 1$ y $\cos\theta > 0$: los denominadores son positivos y $\tan\theta > 0$}{dominio}
+\F{\Ini{\dfrac{1}{1 - \sin\theta} + \dfrac{1}{1 + \sin\theta}}{= \dfrac{2}{1 - \sin^2\theta}}}{denominador común: producto de conjugados}
+\F{\Sig{= \dfrac{2}{\cos^2\theta} = 2\bigl(1 + \tan^2\theta\bigr)}}{$1 - \sin^2\theta = \cos^2\theta$; $1 + \tan^2\theta = \frac{1}{\cos^2\theta}$ (\VerHerramienta{TRI.PIT})}
+\F{Con $t = \tan\theta$, la ecuación es $2(1 + t^2) = kt$, es decir, \M{2t^2 - kt + 2 = 0}, con $t > 0$}{cada $t > 0$ da un único $\theta \in (0, \frac{\pi}{2})$}
+\F{Discriminante: $\Delta = k^2 - 4 \cdot 2 \cdot 2 = k^2 - 16$}{$b^2 - 4ac$ (\VerHerramienta{CUA.DISC})}
+\F{Suma y producto de las raíces: $t_1 + t_2 = \dfrac{k}{2}$ y $t_1 t_2 = \dfrac{2}{2} = 1$}{relaciones de Vieta (\VerHerramienta{CUA.VIETA})}
+\F{Si $-4 < k < 4$, es $\Delta < 0$; si $k \le -4$, las raíces son reales pero de suma negativa y producto positivo, es decir, negativas. En ambos casos no hay $t > 0$: sin solución}{raíces del mismo signo, el de su suma}
+\F{Si $k = 4$, es $\Delta = 0$ y $2t^2 - 4t + 2 = 2(t - 1)^2$: $t = 1$ y $\theta = \dfrac{\pi}{4}$, una única solución}{raíz doble}
+\F{Si $k > 4$, es $\Delta > 0$: dos raíces reales distintas, de suma $\dfrac{k}{2} > 0$ y producto $1 > 0$, luego las dos son positivas y dan dos ángulos distintos}{dos soluciones}
+\F{(2) Con $\tan\theta = 5$: $2(1 + 5^2) = 5k$, es decir, $52 = 5k$ y $k = \dfrac{52}{5}$}{sustituir $t = 5$ en $2(1 + t^2) = kt$}
+\F{Como $\dfrac{52}{5} > 4$ hay dos soluciones. Con ese $k$: \M{2t^2 - \dfrac{52}{5}t + 2 = 0 \iff 5t^2 - 26t + 5 = 0}}{multiplicar por $\frac{5}{2}$}
+\F{$5t^2 - 26t + 5 = (5t - 1)(t - 5) = 0$, de donde $t = 5$ o $t = \dfrac{1}{5}$}{producto nulo; el producto de las raíces es $1$}
+\F{La otra solución tiene $\tan\theta = \dfrac{1}{5}$, positiva: es válida}{$\tan\theta > 0$ en $(0, \frac{\pi}{2})$}
+\F{Comprobación con $\tan\theta = \dfrac{1}{5}$: \M{2\left(1 + \dfrac{1}{25}\right) = \dfrac{52}{25} = \dfrac{52}{5} \cdot \dfrac{1}{5}}}{ambos miembros valen $\frac{52}{25}$}
+\end{Cuenta}
+Como el producto de las dos raíces es $1$, las dos soluciones cumplen $\tan\theta_2 = \dfrac{1}{\tan\theta_1}$, es decir, $\theta_2 = \dfrac{\pi}{2} - \theta_1$: ángulos complementarios.
+\SiSeObtuvo{(1) $k \le -4$ o $k \ge 4$}{se exigió solo $\Delta \ge 0$. Para $k \le -4$ las raíces de la cuadrática son negativas y no corresponden a ningún ángulo de $\bigl(0, \frac{\pi}{2}\bigr)$, donde $\tan\theta > 0$.}
+\end{SolucionPractica}

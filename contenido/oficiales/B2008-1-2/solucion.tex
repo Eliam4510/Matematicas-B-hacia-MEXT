@@ -1,0 +1,81 @@
+% =====================================================================
+%  Cara B · MEXT 2008 · Sección 1 · Pregunta 2 (B2008-1-2)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+El resto de dividir entre $x^2 - x + 1$ tiene grado menor que 2, y MEXT evalúa si se reconoce un múltiplo del divisor de la forma $x^k \pm 1$. El enunciado da la señal: pide primero el resto de $x^3$, y un resto constante $\pm 1$ convierte la segunda casilla en una potencia de $\pm 1$. Aquí \idea{$x^3 + 1$ es múltiplo de $x^2 - x + 1$} (suma de cubos), y $x^3$ deja resto $-1$ (\VerHerramienta{ALG.RESTO}); sin la identidad, la división de $x^3$ ocupa dos pasos y da lo mismo. Lo inviable es dividir $x^{2007}$: procedemos con $x^{2007} = (x^3)^{669}$, pues $u^{669} + 1$ es múltiplo de $u + 1$ por ser 669 impar.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif dato: D(x) = x**2 - x + 1; S(x) = (x**2007 + 1)/(x**3 + 1)
+\begin{Cuenta}
+\F{Divisor: $D(x) = x^2 - x + 1$. El resto de dividir entre $D$ tiene grado menor que 2}{algoritmo de la división}
+\F{\M{x^3 + 1 = (x + 1)(x^2 - x + 1)}}{suma de cubos}
+\F{\Ini{x^3}{= (x + 1)\,D(x) - 1}}{despejar $x^3$}
+\F{El cociente es $x + 1$ y el resto, $-1$, de grado $0 < 2$}{el resto es único}
+\F{$2007 = 3 \times 669$, de modo que $x^{2007} = (x^3)^{669}$}{potencia de una potencia}
+\F{Con $u = x^3$, el polinomio $u^{669} + 1$ es divisible por $u + 1$}{$u = -1$ lo anula, pues $(-1)^{669} + 1 = 0$}
+\F{\Ini{x^{2007} + 1}{= (x^3 + 1)\,S(x)}, con $S$ un polinomio}{$S$ es el cociente de dividir entre $u + 1$}
+\F{\Ini{x^{2007}}{= (x + 1)\,D(x)\,S(x) - 1}}{$x^3 + 1 = (x + 1)\,D(x)$}
+\F{El resto de $x^{2007}$ es $-1$, de grado $0 < 2$}{el resto es único}
+\F{Comprobación con $x = 2$: $D(2) = 3$ y $2^3 - (-1) = 9 = 3 \times 3$}{$D(m)$ divide a $P(m) - r(m)$ para $m$ entero}
+\F{Segunda casilla: $2^{2007} - (-1) = 2^{2007} + 1$ es múltiplo de $2 + 1 = 3$}{$u^n + 1$ es múltiplo de $u + 1$ si $n$ es impar}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$-1$}\Valor{2}{$-1$}}
+
+\begin{Discusion}
+\Apartado{Generalización: el resto de $x^n$}Sea $D(x) = x^2 - x + 1$. Escribimos $A \equiv B$ cuando $D$ divide a $A - B$, es decir, cuando $A$ y $B$ dejan el mismo resto. Las congruencias se suman y se multiplican como las igualdades: si $A \equiv B$ y $C \equiv E$, entonces $AC - BE = A(C - E) + E(A - B)$ es múltiplo de $D$. Con ellas, cada potencia se reduce a partir de la anterior:
+% verif: limpiar
+% verif dato: D(x) = x**2 - x + 1
+\begin{Cuenta}
+\F{$x^2 = D(x) + (x - 1)$, es decir, $x^2 \equiv x - 1$}{el resto de $x^2$}
+\F{$x^3 = x \cdot x^2 \equiv x(x - 1) = x^2 - x \equiv (x - 1) - x = -1$}{multiplicar por $x$ y reducir $x^2$}
+\F{$x^4 = x \cdot x^3 \equiv -x$}{}
+\F{$x^5 = x \cdot x^4 \equiv -x^2 \equiv -(x - 1) = 1 - x$}{}
+\F{$x^6 = x \cdot x^5 \equiv x(1 - x) = x - x^2 \equiv x - (x - 1) = 1$}{la sucesión vuelve a 1}
+\F{$2007 = 6 \times 334 + 3$, de donde $x^{2007} = (x^6)^{334}\,x^3 \equiv 1^{334} \cdot (-1) = -1$}{periodo 6; coincide con la Solución}
+\end{Cuenta}
+Los restos de $x^0, x^1, \dots, x^5$ son $1,\ x,\ x - 1,\ -1,\ -x,\ 1 - x$, y se repiten con periodo 6: el resto de $x^n$ depende solo del resto de $n$ entre 6. Como $x^3 \equiv -1$, un exponente $3m$ deja resto $(-1)^m$, que es el caso del problema.
+
+\Apartado{La matemática detrás: el resto se lee en las raíces}Si $P = Q\,D + r$ con $\deg r < 2$ y $\alpha$ es una raíz de $D$, real o compleja, entonces $P(\alpha) = r(\alpha)$, porque $D(\alpha) = 0$. Dos raíces distintas determinan el resto, pues una recta $r(x) = px + q$ queda fijada por dos valores; con una raíz doble haría falta también $P'(\alpha)$, como en \VerProblema{B2018-1-3}. Las raíces de $D$ son $\omega = e^{i\pi/3}$ y su conjugada: multiplicar por $\omega$ gira 60° en el plano complejo, y por eso $\omega^6 = 1$ y las potencias se repiten con periodo 6. Es el número $z$ de \VerProblema{B2018-1-5}; con el divisor $x^2 + x + 1$, cuyas raíces cumplen $x^3 = 1$, el periodo es 3, como en \VerProblema{B2009-1-1}. Paso a paso, con $P(x) = x^{2007}$:
+% verif: limpiar
+% verif dato: omega = exp(I*pi/3); i = I; D(x) = x**2 - x + 1
+\begin{Cuenta}
+\F{\M{x^2 - x + 1 = 0 \iff x = \dfrac{1 \pm i\sqrt{3}}{2}}}{discriminante $1 - 4 = -3$}
+\F{$\omega = \dfrac{1 + i\sqrt{3}}{2}$ cumple $\omega^2 = \omega - 1$}{$D(\omega) = 0$}
+\F{$\omega^3 = \omega \cdot \omega^2 = \omega(\omega - 1) = \omega^2 - \omega = -1$}{reducir $\omega^2$ como antes}
+\F{$\omega^{2007} = (\omega^3)^{669} = (-1)^{669} = -1$}{}
+\F{Resto de $x^{2007}$: $r(x) = px + q$, con $p$ y $q$ reales, y $r(\omega) = \omega^{2007} = -1$}{$P(\omega) = r(\omega)$; los coeficientes de $P$ y de $D$ son reales}
+\F{$p\omega + q = \left(q + \dfrac{p}{2}\right) + \dfrac{p\sqrt{3}}{2}\,i = -1$}{separar parte real e imaginaria}
+\F{Parte imaginaria: $\dfrac{p\sqrt{3}}{2} = 0$, de donde $p = 0$. Parte real: $q + \dfrac{p}{2} = -1$, de donde $q = -1$}{un complejo vale $-1$ solo si su parte imaginaria es 0 y su parte real, $-1$}
+\end{Cuenta}
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif dato: D(x) = x**2 - x + 1
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · si el divisor es factor de $x^k \pm 1$}
+\begin{Cuenta}
+\F{$x^3 + 1 = (x + 1)\,D(x)$, de donde $x^3 \equiv -1$}{el resto de $x^3$ es $-1$}
+\F{$x^{2007} = (x^3)^{669} \equiv (-1)^{669} = -1$}{las congruencias se elevan a una potencia}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · reducción con $x^2 \equiv x - 1$ o evaluación en las raíces}
+La reducción sucesiva del primer apartado sirve con cualquier divisor de grado 2, aunque no se reconozca ningún $x^k \pm 1$: basta multiplicar por $x$ y sustituir $x^2$ hasta que la sucesión se repita. La evaluación en las raíces conviene cuando son reales y sencillas, como con $x^2 - 1$; con raíces complejas, como aquí, la reducción es más corta y evita la aritmética compleja, y la evaluación en $\omega$ explica por qué el periodo es 6. En el examen conviene el método directo y, como comprobación, el valor de $x = 2$ de la Solución.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Recordar $x^3 - 1 = (x - 1)(x^2 + x + 1)$ y concluir que $x^3$ deja resto $1$; entonces $x^{2007} = (x^3)^{669}$ deja resto $1^{669} = 1$, y las dos casillas valen $1$.}
+\DondeError{Esa factorización corresponde a $x^2 + x + 1$, no a $x^2 - x + 1$. El divisor del problema es factor de la suma de cubos, $x^3 + 1 = (x + 1)(x^2 - x + 1)$, de modo que el resto de $x^3$ es $-1$, y el signo pasa a la potencia: $(-1)^{669} = -1$.}
+\Comprobacion{Sustituir $x = 2$: el divisor vale $3$ y debe dividir a $2^3 - r$. Con $r = 1$, $2^3 - 1 = 7$ no es múltiplo de 3; con $r = -1$, $2^3 + 1 = 9$ sí lo es. En la segunda casilla, $2^{2007} + 1$ es múltiplo de 3 y $2^{2007} - 1$ no, porque 2007 es impar: el mismo control detecta también un error de signo en $(-1)^{669}$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si el divisor es factor de $x^k + 1$, entonces $x^k \equiv -1$ y $x^{km}$ deja resto $(-1)^m$; si lo es de $x^k - 1$, $x^k \equiv 1$. Con $x^2 - x + 1$: $x^3 \equiv -1$, $x^6 \equiv 1$, y el resto de $x^n$ depende solo de $n$ módulo 6.
+\Regla El resto de dividir entre un divisor de grado 2 tiene grado $\le 1$ y queda determinado por los valores de $P$ en las dos raíces del divisor si son distintas, complejas incluidas; si la raíz $c$ es doble, por $P(c)$ y $P^{\prime}(c)$.
+\Regla Comprobación con enteros: si $P = Q\,D + r$ con coeficientes enteros, $D(m)$ divide a $P(m) - r(m)$ para todo entero $m$. Es una condición necesaria: descarta errores, pero no demuestra el resultado.
+\end{LoQueTeLlevas}

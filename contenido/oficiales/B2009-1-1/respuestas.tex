@@ -1,0 +1,99 @@
+% Pistas y soluciones de las prácticas base de B2009-1-1
+\begin{SolucionPractica}{gemela}
+\Pista{Buscar una potencia de $\omega$ que se pueda sustituir por $1$ gracias a la ecuación que satisface.}
+\Pista{Reducir los dos exponentes entre $3$. La ecuación original permite sumar las dos potencias que quedan.}
+\Respuesta{\Valor{1}{7}}
+% verif dato: omega = -1/2 + sqrt(3)*I/2
+\begin{Cuenta}
+\F{\M{(\omega - 1)(\omega^2 + \omega + 1) = \omega^3 - 1 = 0}, de donde $\omega^3 = 1$}{se multiplica la ecuación por $\omega - 1$}
+\F{$\omega^{23} = (\omega^3)^7\,\omega^2 = \omega^2$}{$23 = 7 \cdot 3 + 2$; $\omega^3 = 1$}
+\F{$\omega^{16} = (\omega^3)^5\,\omega = \omega$}{$16 = 5 \cdot 3 + 1$; $\omega^3 = 1$}
+\F{\Ini{\omega^{23} + \omega^{16} + 8}{= \omega^2 + \omega + 8}}{exponentes reducidos}
+\F{\Sig{= (\omega^2 + \omega + 1) + 7 = 0 + 7 = 7}}{$8 = 1 + 7$; $\omega^2 + \omega + 1 = 0$}
+\F{Comprobación con $\omega = -\dfrac{1}{2} + \dfrac{\sqrt{3}}{2}i$: $\omega^2 = -\dfrac{1}{2} - \dfrac{\sqrt{3}}{2}i$, de modo que $\omega^2 + \omega + 8 = -1 + 8 = 7$}{las partes imaginarias son opuestas}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Estudiar qué restos se repiten al dividir los tres exponentes entre $3$.}
+\Pista{Eliminar la potencia cuadrática con la ecuación original. Para la unicidad, comparar las partes imaginarias de dos escrituras.}
+\Respuesta{$a=-2$ y $b=-3$.}
+% verif dato: omega = -1/2 + sqrt(3)*I/2
+\begin{Cuenta}
+\F{\M{(\omega - 1)(\omega^2 + \omega + 1) = \omega^3 - 1 = 0}, de donde $\omega^3 = 1$}{se multiplica la ecuación por $\omega - 1$}
+\F{$\omega^{14} = (\omega^3)^4\,\omega^2 = \omega^2$}{$14 = 4 \cdot 3 + 2$; $\omega^3 = 1$}
+\F{$\omega^8 = (\omega^3)^2\,\omega^2 = \omega^2$}{$8 = 2 \cdot 3 + 2$; $\omega^3 = 1$}
+\F{$\omega^9 = (\omega^3)^3 = 1$}{$9 = 3 \cdot 3$; $\omega^3 = 1$}
+\F{\M{\omega^{14} + 2\omega^8 + \omega^9 = \omega^2 + 2\omega^2 + 1 = 3\omega^2 + 1}}{restos $2$, $2$ y $0$}
+\F{\M{3\omega^2 + 1 = 3(-\omega - 1) + 1 = -2 - 3\omega}, es decir, $a = -2$ y $b = -3$}{$\omega^2 = -\omega - 1$, por la ecuación $\omega^2 + \omega + 1 = 0$}
+\F{Si $a + b\,\omega = a' + b'\,\omega$, con $a$, $b$, $a'$ y $b'$ reales, entonces $\Delta a + \Delta b\,\omega = 0$, con $\Delta a = a - a'$ y $\Delta b = b - b'$}{se pasan todos los términos a un miembro}
+\F{El discriminante de $x^2 + x + 1$ es $1 - 4 = -3 < 0$, de modo que $\omega$ no es real: $\operatorname{Im}\omega \neq 0$}{fórmula de segundo grado}
+\F{La parte imaginaria de $\Delta a + \Delta b\,\omega$ es $\Delta b\,\operatorname{Im}\omega = 0$, de donde $\Delta b = 0$}{$\Delta a$ y $\Delta b$ son reales; $\operatorname{Im}\omega \neq 0$}
+\F{Con $\Delta b = 0$ queda $\Delta a = 0$, de modo que $a = a'$ y $b = b'$: los coeficientes son únicos}{se sustituye $\Delta b = 0$ en $\Delta a + \Delta b\,\omega = 0$}
+\F{Comprobación con $\omega = -\dfrac{1}{2} + \dfrac{\sqrt{3}}{2}i$: $-2 - 3\omega = -\dfrac{1}{2} - \dfrac{3\sqrt{3}}{2}i$ y $3\omega^2 + 1 = -\dfrac{1}{2} - \dfrac{3\sqrt{3}}{2}i$}{los dos valores coinciden}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Aplicar la fórmula de De Moivre y buscar el primer múltiplo positivo de $2\pi$ alcanzado por el argumento (\VerHerramienta{CPX.OPER}).}
+\Pista{Los dos exponentes de la suma se diferencian en $7$. Calcular $z^7$.}
+\Respuesta{\Valor{1}{14}\Valor{2}{$\dfrac{17}{5}$}}
+% verif dato: z = cos(pi/7) + I*sin(pi/7)
+\begin{Cuenta}
+\F{$z^n = \cos\dfrac{n}{7}\pi + i\sin\dfrac{n}{7}\pi$}{De Moivre}
+\F{$z^n = 1$ exige $\cos\dfrac{n}{7}\pi = 1$ y $\sin\dfrac{n}{7}\pi = 0$}{parte real $1$ y parte imaginaria $0$}
+\F{$\cos\dfrac{n}{7}\pi = 1 \iff \dfrac{n}{7}\pi = 2\pi m$, con $m$ entero, y entonces $\sin\dfrac{n}{7}\pi = 0$}{el coseno vale $1$ solo en los múltiplos enteros de $2\pi$}
+\F{$\dfrac{n}{7}\pi = 2\pi m \iff n = 14m$}{se multiplica por $\dfrac{7}{\pi}$}
+\F{El menor entero positivo de la forma $14m$ es $14$, con $m = 1$}{$m = 0$ da $n = 0$, que no es positivo}
+\F{Comprobación: $z^{14} = \cos 2\pi + i\sin 2\pi = 1$}{De Moivre, con $\dfrac{14}{7}\pi = 2\pi$}
+\F{$z^7 = \cos\pi + i\sin\pi = -1$}{De Moivre, con $\dfrac{7}{7}\pi = \pi$}
+\F{$z^{37} = z^{30}\,z^7 = -z^{30}$}{$37 = 30 + 7$; $z^7 = -1$}
+\F{$z^{30} + z^{37} = z^{30} - z^{30} = 0$}{las dos potencias son opuestas}
+\F{$z^{30} + z^{37} + \dfrac{17}{5} = 0 + \dfrac{17}{5} = \dfrac{17}{5}$}{se suma la constante}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Un polinomio es divisible entre $x^2 + x + 1$ si y solo si su resto es nulo, y ese resto toma en las dos raíces del divisor los mismos valores que el polinomio (\VerHerramienta{ALG.RESTO}). Esas raíces son complejas.}
+\Pista{Si $\omega$ es raíz de $x^2 + x + 1$, entonces $\omega^3 = 1$ (\VerHerramienta{CPX.OPER}): los exponentes se reducen entre $3$. Hay tres casos, $n = 3q$, $n = 3q + 1$ y $n = 3q + 2$.}
+\Pista{Para el recuento de (2), contar cuántos números de $1$ a $100$ son múltiplos de $3$ y restarlos del total.}
+\Respuesta{(1) $P_n$ es divisible entre $x^2 + x + 1$ si y solo si $n$ no es múltiplo de $3$. (2) $67$ valores de $n$.}
+\begin{Cuenta}
+\F{(1) $D(x) = x^2 + x + 1$ tiene discriminante $1 - 4 = -3 < 0$: dos raíces complejas conjugadas y distintas, $\omega$ y $\bar\omega$}{fórmula de la ecuación de segundo grado}
+\F{$P_n = D\,Q + R$, con $R(x) = ax + b$ de grado menor que $2$}{división con resto}
+\F{$P_n(\omega) = a\omega + b$ y $P_n(\bar\omega) = a\bar\omega + b$}{$D(\omega) = D(\bar\omega) = 0$: se anula el sumando $D\,Q$}
+\F{$D \mid P_n \iff R = 0 \iff P_n(\omega) = P_n(\bar\omega) = 0$}{si $a\omega + b = a\bar\omega + b = 0$, restando, $a(\omega - \bar\omega) = 0$, de donde $a = 0$ y $b = 0$}
+\F{$P_n$ tiene coeficientes reales: $P_n(\bar\omega) = \overline{P_n(\omega)}$, de modo que basta estudiar $P_n(\omega)$}{el conjugado de una suma y de un producto}
+\F{\M{(\omega - 1)(\omega^2 + \omega + 1) = \omega^3 - 1 = 0}, de donde $\omega^3 = 1$}{se multiplica la ecuación por $\omega - 1$}
+\F{$n = 3q$: $\omega^n = (\omega^3)^q = 1$ y $\omega^{2n} = 1$, de modo que $P_n(\omega) = 1 + 1 + 1 = 3 \neq 0$}{$\omega^3 = 1$}
+\F{$n = 3q + 1$: $\omega^n = \omega$ y $\omega^{2n} = \omega^{6q + 2} = \omega^2$, de modo que $P_n(\omega) = \omega^2 + \omega + 1 = 0$}{$6q + 2 = 3 \cdot 2q + 2$; ecuación de $\omega$}
+\F{$n = 3q + 2$: $\omega^n = \omega^2$ y $\omega^{2n} = \omega^{6q + 4} = \omega$, de modo que $P_n(\omega) = \omega + \omega^2 + 1 = 0$}{$6q + 4 = 3(2q + 1) + 1$; ecuación de $\omega$}
+\F{\M{D \mid P_n \iff n \text{ no es múltiplo de } 3}}{se anula con $n = 3q + 1$ y con $n = 3q + 2$, y no con $n = 3q$}
+\F{Comprobación: $P_1 = x^2 + x + 1 = D$ y $P_2 = x^4 + x^2 + 1 = (x^2 + x + 1)(x^2 - x + 1)$; en cambio, $P_3 = x^6 + x^3 + 1$ deja resto $3$ entre $D$}{$x^3 \equiv 1$ módulo $D$, de modo que $x^6 + x^3 + 1 \equiv 3$}
+\F{(2) Entre $1$ y $100$ hay $33$ múltiplos de $3$, pues $3 \cdot 33 = 99 \le 100 < 102 = 3 \cdot 34$; cumplen la condición $100 - 33 = 67$ valores de $n$}{total menos múltiplos de $3$}
+\end{Cuenta}
+\SiSeObtuvo{$33$}{se contaron los múltiplos de $3$, que son justamente los $n$ para los que $P_n$ no es divisible entre $x^2 + x + 1$ (el resto es $3$).}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{Con $\omega^3 = 1$, cada potencia $\omega^m$ es igual a $\omega^r$, donde $r$ es el resto de $m$ entre $3$. En (1), calcular los restos de $31$, $20$ y $25$.}
+\Pista{La ecuación da $\omega^2 + \omega + 1 = 0$: la suma $\omega + \omega^2$ vale $-1$, pero $\omega + \omega$ no se simplifica así.}
+\Pista{En (2), tomar $\omega = -\frac{1}{2} + \frac{\sqrt{3}}{2}i$ y mirar la parte imaginaria de cada potencia $\omega^r$; un número es real si y solo si su parte imaginaria es nula.}
+\Respuesta{(1) $E = 3$ y $F = 4 + 2\omega$. (2) $(0, 0)$ y $(1, 2)$.}
+\begin{Cuenta}
+\F{(1) $\omega^3 = 1$ (se multiplica la ecuación por $\omega - 1$), de modo que $\omega^{3q + r} = (\omega^3)^q\,\omega^r = \omega^r$}{los exponentes se reducen módulo $3$}
+\F{$31 = 3 \cdot 10 + 1$, $20 = 3 \cdot 6 + 2$ y $25 = 3 \cdot 8 + 1$: $\omega^{31} = \omega$, $\omega^{20} = \omega^2$ y $\omega^{25} = \omega$}{restos $1$, $2$ y $1$}
+\F{\Ini{E}{= \omega + \omega^2 + 4}}{exponentes reducidos}
+\F{\Sig{= (\omega^2 + \omega + 1) + 3 = 0 + 3 = 3}}{$4 = 1 + 3$; ecuación de $\omega$}
+\F{\Ini{F}{= \omega + \omega + 4 = 4 + 2\omega}}{restos $1$ y $1$: no aparece $\omega + \omega^2$}
+\F{(2) Con la otra solución, $\bar\omega$: $\bar\omega^a + \bar\omega^b = \overline{\omega^a + \omega^b}$, de modo que el valor no depende de la solución si y solo si $\omega^a + \omega^b$ es real}{un número es igual a su conjugado si y solo si es real}
+\F{$\omega = \cos\dfrac{2\pi}{3} + i\sin\dfrac{2\pi}{3} = -\dfrac{1}{2} + \dfrac{\sqrt{3}}{2}\,i$}{fórmula de segundo grado; De Moivre}
+\F{$\omega^2 = \cos\dfrac{4\pi}{3} + i\sin\dfrac{4\pi}{3} = -\dfrac{1}{2} - \dfrac{\sqrt{3}}{2}\,i$}{De Moivre; $\omega^2 = \bar\omega$}
+\F{Partes imaginarias de $\omega^r$, con $r = 0, 1, 2$: $0$, $\dfrac{\sqrt{3}}{2}$ y $-\dfrac{\sqrt{3}}{2}$}{$\omega^0 = 1$ es real; $\omega^a = \omega^r$}
+\F{La suma de dos de esos tres números es nula solo si ambos son $0$ o si son los opuestos $\dfrac{\sqrt{3}}{2}$ y $-\dfrac{\sqrt{3}}{2}$}{las otras cuatro sumas valen $\pm\dfrac{\sqrt{3}}{2}$ o $\pm\sqrt{3}$}
+\F{\M{\omega^a + \omega^b \text{ es real} \iff (r, s) = (0, 0) \text{ o } (r, s) = (1, 2)}}{parte imaginaria nula}
+\F{Valores: con $(0, 0)$, $1 + 1 = 2$; con $(1, 2)$, $\omega + \omega^2 = -1$}{ecuación de $\omega$}
+\Fsolo{La propiedad que aprovecha el problema es que los restos de $10$ y $5$ entre $3$ sean $1$ y $2$: así $\omega^{10} + \omega^5 = \omega + \omega^2 = -1$ es real y el resultado no depende de la solución elegida. Con restos iguales, como $1$ y $1$ en $F$, queda $2\omega$, que cambia con la solución.}
+\end{Cuenta}
+\SiSeObtuvo{$F = 3$}{se aplicó $\omega + \omega^2 = -1$ sin comprobar los restos: $25$ deja resto $1$ y no $2$, de modo que $\omega^{25} = \omega$ y la suma es $2\omega$.}
+\end{SolucionPractica}

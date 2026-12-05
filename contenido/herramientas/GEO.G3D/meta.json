@@ -1,0 +1,10 @@
+{
+  "codigo": "GEO.G3D",
+  "tipo": "herramienta",
+  "nombre": "Poliedros y volúmenes en el espacio",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

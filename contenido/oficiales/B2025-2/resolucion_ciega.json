@@ -1,0 +1,11 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "2",
+  "\\dfrac{3}{2}",
+  "\\dfrac{8}{3}",
+  "\\sqrt{e}",
+  "2"
+ ],
+ "notas": "(1) l: pendiente 1/x=2 en x=1/2, y=5/2 => y=2x+3/2; con a=3 las abscisas de corte son -3/2 y 1/2 y el area es 2*(2)^3/6=8/3. (2) Tangencia en t (C1) y s=-1/(4t) (C2): ln(2t)+3/2=1/(8t^2)+a; con a=2-1/(2e) la unica solucion es t=sqrt(e)/2 (f estrictamente creciente), pendiente 2/sqrt(e), ordenada 2."
+}

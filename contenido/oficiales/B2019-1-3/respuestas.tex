@@ -1,0 +1,116 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2019 · Sección 1 · Pregunta 3 (B2019-1-3)
+%  Van al final de la semana. El rótulo de cada entrada («55 a · Práctica
+%  gemela (p. N)») lo pone la clase. Cada práctica: 2–3 pistas
+%  graduadas, Respuesta, Solución completa (Cuenta) y, si conviene,
+%  «Si se obtuvo…» con el error típico.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{La tangente buscada tiene la pendiente de la cuerda que une $(-2, 4)$ y $(6, 36)$.}
+\Pista{En $y = x^2$, la pendiente en $x = a$ es $2a$: resolver $2a = m$.}
+\Pista{Por la Herramienta, $a$ es el punto medio de $-2$ y $6$.}
+\Respuesta{\Valor{1}{4}\Valor{2}{$-4$}\Valor{3}{2}\Valor{4}{4}}
+% verif dato: f(x) = x**2
+% verif: m = 4; a = 2; y = 4*x - 4
+\begin{Cuenta}
+\F{\M{m = \dfrac{36 - 4}{6 - (-2)} = \dfrac{32}{8} = 4}}{pendiente de la cuerda}
+\F{\M{f'(x) = 2x;\quad 2a = 4}, de donde $a = 2$}{tangente paralela: $f'(a) = m$}
+\F{\M{\dfrac{-2 + 6}{2} = 2}}{coincide con la Herramienta}
+\F{\M{f(2) = 4}: punto de tangencia $(2, 4)$}{}
+\F{\M{y = 4(x - 2) + 4 = 4x - 4}}{$y = f'(a)(x - a) + f(a)$}
+\F{\M{x^2 - (4x - 4) = (x - 2)^2}}{raíz doble en $x = 2$}
+\end{Cuenta}
+\SiSeObtuvo{$y = 4x + 12$}{es la propia recta secante. Se tomó el punto medio del segmento, $(2, 20)$, que no pertenece a la parábola.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Los puntos de corte tienen abscisas irracionales: no conviene calcularlos.}
+\Pista{Solo hace falta $p + q$, la suma de las raíces de la ecuación de intersección.}
+\Pista{$x_0 = (p + q)/2$; después, el punto de la parábola y la recta de pendiente 3 que pasa por él.}
+\Respuesta{Punto de tangencia $(2, 0)$; tangente $y = 3x - 6$.}
+% verif dato: f(x) = x**2 - x - 2
+% verif: x_0 = 2; y = 3*x - 6
+\begin{Cuenta}
+\F{\M{x^2 - x - 2 = 3x + 1 \iff x^2 - 4x - 3 = 0}}{ecuación de intersección}
+\F{\M{\dfrac{D}{4} = (-2)^2 - 1 \cdot (-3) = 7 > 0}}{hay dos puntos de corte, de abscisas $p$ y $q$}
+\F{\M{p + q = 4}}{suma de raíces (Vieta); no hace falta calcular $2 - \sqrt{7}$ ni $2 + \sqrt{7}$}
+\F{\M{x_0 = \dfrac{p + q}{2} = 2}}{Herramienta (\VerHerramienta{CAL.TANGEN})}
+\F{\M{f(2) = 4 - 2 - 2 = 0}: punto de tangencia $(2, 0)$}{}
+\F{\M{f'(x) = 2x - 1,\quad f'(2) = 3}}{comprobación: igual a la pendiente de la recta}
+\F{\M{y = 3(x - 2) + 0 = 3x - 6}}{}
+\F{\M{(x^2 - x - 2) - (3x - 6) = x^2 - 4x + 4 = (x - 2)^2}}{raíz doble en $x = 2$}
+\end{Cuenta}
+La Herramienta suele presentarse así en el examen: la cuerda viene dada por una recta, y $p + q$ se lee en los coeficientes de la ecuación de intersección.
+\SiSeObtuvo{$x_0 = -2$}{error de signo en la suma de raíces. En $x^2 - 4x - 3 = 0$, $p + q = 4$. La comprobación lo detecta: $f'(-2) = -5 \neq 3$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{PQ es la diferencia de ordenadas de dos puntos con la misma abscisa: escribirla en función de $x$.}
+\Pista{Es una cuadrática con coeficiente principal negativo: su máximo está en el vértice, si cae dentro de $(2, 8)$.}
+\Pista{Para el área, cortar el triángulo ABP por el segmento vertical PQ: quedan dos triángulos con el lado común PQ.}
+\Respuesta{(1) Máximo $\mathrm{PQ} = 9$, en $\mathrm{P}(5, 3)$. (2) Área máxima 27.}
+% verif dato: f(x) = x**2 - 6*x + 8
+% verif: PQ = -x**2 + 10*x - 16
+\begin{Cuenta}
+\F{\Ini[(1)]{\mathrm{PQ}}{= (4x - 8) - (x^2 - 6x + 8)}}{entre A y B, $\ell$ queda encima de la parábola}
+\F{\Sig{= -x^2 + 10x - 16}}{}
+\F{\Sig{= -(x - 5)^2 + 9}}{completar el cuadrado}
+\F{\M{2 < 5 < 8}: el máximo es 9, en $x = 5$}{el vértice está en el intervalo}
+\F{\M{f(5) = 25 - 30 + 8 = 3}: $\mathrm{P}(5, 3)$}{}
+\F{\M{f'(5) = 2 \cdot 5 - 6 = 4}}{la tangente en P es paralela a $\ell$, y $5 = \dfrac{2 + 8}{2}$: es la Herramienta}
+\F{\Ini[(2)]{\triangle\mathrm{ABP}}{= \triangle\mathrm{APQ} + \triangle\mathrm{BPQ}}}{lado común PQ, alturas horizontales}
+\F{\Sig{= \dfrac{1}{2}\,\mathrm{PQ}\,(x - 2) + \dfrac{1}{2}\,\mathrm{PQ}\,(8 - x)}}{}
+\F{\Sig{= \dfrac{1}{2}\,\mathrm{PQ} \cdot 6 = 3\,\mathrm{PQ}}}{}
+\F{Máximo: $3 \cdot 9 = 27$, en $\mathrm{P}(5, 3)$}{máximo cuando PQ es máximo}
+\end{Cuenta}
+El área del segmento parabólico entre $\ell$ y la parábola es $(8 - 2)^3/6 = 36$, y $27 = \frac{3}{4} \cdot 36$: el triángulo máximo es el de Arquímedes (\VerProfundizar{B2019-1-3}).
+\SiSeObtuvo{$\mathrm{P}(5, 12)$}{ese punto es Q, que está sobre $\ell$ ($4 \cdot 5 - 8 = 12$). P pertenece a la parábola: $f(5) = 3$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Una recta por $\mathrm{A}$ con pendiente $m$ es $y = m(x + 2)$. Es tangente a la parábola si la ecuación de intersección tiene raíz doble, es decir, si $D = 0$ (\VerHerramienta{CUA.DISC}).}
+\Pista{$D = 0$ es una ecuación de segundo grado en $m$: no dividir entre $m$, porque podría perderse una solución. El punto de tangencia es la raíz doble, $x = -\frac{b}{2a}$.}
+\Pista{En (2), la tangente paralela a una cuerda toca la parábola en el punto medio de las abscisas de sus extremos (\VerHerramienta{CAL.TANGEN}). Compararlo con la abscisa de $\mathrm{A}$.}
+\Respuesta{(1) Las tangentes son $y = 0$, que toca en $\mathrm{B}(0, 0)$, e $y = -8x - 16$, que toca en $\mathrm{C}(-4, 16)$. (2) La tangente paralela a $\mathrm{BC}$ es $y = -4x - 4$, con punto de tangencia $(-2, 4)$, que está sobre la vertical $x = -2$ de $\mathrm{A}$.}
+% verif dato: f(x) = x**2
+\begin{Cuenta}
+\F{(1) La recta por $\mathrm{A}(-2, 0)$ de pendiente $m$ es $y = m(x + 2)$}{la vertical $x = -2$ corta la parábola en un solo punto, pero no es tangente}
+\F{Intersección: \M{x^2 = m(x + 2) \iff x^2 - mx - 2m = 0}}{ecuación de segundo grado en $x$}
+\F{\M{D = (-m)^2 - 4 \cdot 1 \cdot (-2m) = m^2 + 8m = m(m + 8)}}{discriminante}
+\F{Tangente: raíz doble, $D = 0$, de donde $m = 0$ o $m = -8$}{las dos soluciones cuentan: $m = 0$ no se pierde si no se divide entre $m$}
+\F{La raíz doble es $x = \dfrac{m}{2}$: con $m = 0$ resulta $x = 0$, $y = 0$; con $m = -8$, $x = -4$, $y = 16$}{$x = -\frac{b}{2a}$ con $b = -m$; $y = x^2$}
+\F{Tangentes: \M{y = 0} en $\mathrm{B}(0, 0)$ e \M{y = -8(x + 2) = -8x - 16} en $\mathrm{C}(-4, 16)$}{$y = m(x + 2)$}
+\F{Comprobación: con $m = -8$, \M{x^2 + 8x + 16 = (x + 4)^2}; con $m = 0$, $x^2 = 0$}{raíz doble en $x = -4$ y en $x = 0$}
+\F{(2) Pendiente de la cuerda $\mathrm{BC}$: \M{\dfrac{16 - 0}{-4 - 0} = -4}}{cuerda de extremos $(0, 0)$ y $(-4, 16)$}
+\F{La tangente paralela a la cuerda toca en \M{x_0 = \dfrac{0 + (-4)}{2} = -2}}{punto medio de las abscisas de los extremos}
+\F{$f(-2) = 4$: punto de tangencia $(-2, 4)$ y \M{y = -4(x + 2) + 4 = -4x - 4}}{$y = m(x - x_0) + f(x_0)$ con $m = -4$}
+\F{Comprobación: $f'(-2) = 2 \cdot (-2) = -4$, la pendiente de la cuerda}{$f'(x) = 2x$}
+\F{La abscisa de $\mathrm{A}$ es $-2 = x_0$: $\mathrm{A}$ está en la vertical que pasa por $(-2, 4)$, a $4$ unidades por debajo}{$4 - 0 = 4$}
+\F{Razón: de $m^2 + 8m = 0$, $m_1 + m_2 = -8$, y las abscisas de tangencia $\frac{m_1}{2}$ y $\frac{m_2}{2}$ suman $-4$: su punto medio es $-2$}{relaciones de Vieta (\VerHerramienta{CUA.VIETA}); con $\mathrm{A}(p, q)$, $D = m^2 - 4pm + 4q$ y el punto medio es $p$}
+\end{Cuenta}
+\SiSeObtuvo{solo $y = -8x - 16$ en (1)}{se dividió $m^2 + 8m = 0$ entre $m$ y se perdió la solución $m = 0$. La recta $y = 0$, el eje $x$, también es tangente a la parábola, en el vértice $(0, 0)$.}
+\SiSeObtuvo{punto de tangencia $(-2, 0)$ en (2)}{se tomó el punto medio de las abscisas con la ordenada de $\mathrm{A}$. El punto de tangencia está sobre la parábola: $(-2)^2 = 4$, no $0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{La tangente en $x = 3$ y la cuerda $\mathrm{AB}$ son paralelas: tienen la misma pendiente. Calcular primero la de la tangente.}
+\Pista{Si $\mathrm{B}$ tiene abscisa $q$, la pendiente de $\mathrm{AB}$ es $\frac{q^2 - 1}{q + 1}$. También puede usarse que el punto de tangencia es el punto medio de las abscisas (\VerHerramienta{CAL.TANGEN}).}
+\Pista{En (2), la cuerda de abscisas $p$ y $q$ tiene pendiente $p + q$: escribir las dos condiciones como un sistema de ecuaciones.}
+\Respuesta{(1) $\mathrm{B}(7, 49)$, y es el único punto que cumple la condición. (2) La cuerda de extremos $(1, 1)$ y $(5, 25)$, y es la única.}
+% verif dato: f(x) = x**2
+\begin{Cuenta}
+\F{(1) $f'(x) = 2x$, de donde $f'(3) = 6$}{pendiente de la tangente en $x = 3$}
+\F{Sea $\mathrm{B}(q, q^2)$, con $q \neq -1$. Pendiente de $\mathrm{AB}$:\newline
+   \M{\dfrac{q^2 - 1}{q - (-1)} = \dfrac{(q - 1)(q + 1)}{q + 1} = q - 1}}{$q^2 - 1 = (q - 1)(q + 1)$; se cancela $q + 1 \neq 0$}
+\F{Paralelas: $q - 1 = 6$, de donde $q = 7$ y $\mathrm{B}(7, 49)$}{misma pendiente; $f(7) = 49$}
+\F{Comprobación: $\dfrac{-1 + 7}{2} = 3$, la abscisa del punto de tangencia}{punto medio de las abscisas}
+\F{La pendiente $q - 1$ crece con $q$, de modo que cada pendiente se alcanza una sola vez: solo hay un punto $\mathrm{B}$}{$q - 1 = 6$ tiene una única solución}
+\F{(2) Cuerda de extremos $(p, p^2)$ y $(q, q^2)$, con $p < q$: pendiente $p + q$}{$q^2 - p^2 = (q - p)(q + p)$}
+\F{Paralela a la tangente: $p + q = 6$; extremos a distancia $4$ en abscisa: $q - p = 4$}{el sistema tiene una sola solución}
+\F{Sumando, $2q = 10$, de donde $q = 5$ y $p = 1$}{$p + q = 6$ y $q - p = 4$}
+\F{Extremos $(1, 1)$ y $(5, 25)$. Comprobación: $\dfrac{25 - 1}{5 - 1} = 6$ y $\dfrac{1 + 5}{2} = 3$}{misma pendiente que la tangente; punto medio de abscisa $3$}
+\F{Es la única: con $p < q$ el sistema fija $p$ y $q$, y el caso $q - p = -4$ es la misma cuerda con los extremos intercambiados}{todas las cuerdas paralelas a la tangente tienen $p + q = 6$, y su longitud en abscisa las distingue}
+\end{Cuenta}
+\SiSeObtuvo{$\mathrm{B}(7, 33)$ en (1)}{la ordenada se calculó sobre la tangente, $6 \cdot 7 - 9 = 33$, y no sobre la parábola, $7^2 = 49$. $\mathrm{B}$ es un punto de la parábola.}
+\SiSeObtuvo{dos cuerdas en (2)}{los pares de abscisas $(1, 5)$ y $(5, 1)$ corresponden a la misma cuerda, con los extremos en otro orden.}
+\end{SolucionPractica}

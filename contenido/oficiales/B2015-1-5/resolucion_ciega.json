@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "24"
+ ],
+ "notas": "Fuerza bruta sobre las 9! permutaciones de 1..9 (cada digito una vez): ABCDE-FGHI=11111 da 24 casos."
+}

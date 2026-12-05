@@ -1,0 +1,80 @@
+% =====================================================================
+%  Pistas y respuestas · Día 7 · Semana 4 (Mixto cronometrado)
+%  Soluciones de los cuatro problemas intercalados de dia7.tex.
+% =====================================================================
+\begin{SolucionIntercalado}{1}
+\Pista{Evaluar $f(0)$ y $f^{\prime}(0)$, y estudiar el signo de $f^{\prime\prime}(x)$ para $x > 0$.}
+\Pista{Como $f^{\prime\prime} < 0$ en $(0, \infty)$ y $f^{\prime}(0) = 0$, la derivada $f^{\prime}$ es decreciente; repetir el paso para pasar de $f^{\prime}$ a $f$.}
+\Pista{El signo de $f(x)$ obtenido en (a) determina cómo quitar el valor absoluto dentro de la integral de (b).}
+\Respuesta{(a) $f(x) < 0$ para todo $x > 0$. (b) $\dfrac{1}{3} + \dfrac{1}{e^2}$.}
+% verif dato: f(x) = exp(-x) - 1 + x - x**2/2
+\begin{Cuenta}
+\F{(a) $f'(x) = -e^{-x} + 1 - x$ y $f''(x) = e^{-x} - 1$}{derivadas sucesivas}
+\F{En $x > 0$: $e^{-x} < 1$, luego $f''(x) = e^{-x} - 1 < 0$}{$e^{-x}$ es decreciente y $e^0 = 1$}
+\F{Como $f'(0) = 0$ y $f'' < 0$ en $(0, \infty)$, $f'$ es estrictamente decreciente en $[0, \infty)$}{\VerHerramienta{CAL.COMPF}}
+\F{Por tanto, $f'(x) < f'(0) = 0$ para todo $x > 0$}{en $x > 0$ se conserva el sentido al crecer $x$}
+\F{Como $f(0) = 0$ y $f' < 0$ en $(0, \infty)$, resulta $f(x) < f(0) = 0$ para todo $x > 0$}{es decir, $e^{-x} < 1 - x + \frac{1}{2}x^2$}
+\F{(b) Como $e^{-x} - (1 - x + \frac{1}{2}x^2) = f(x) < 0$ en $(0, 2]$, el integrando es $-f(x)$}{quitar valor absoluto}
+\F{\Ini{I}{= \int_0^2 \left(1 - x + \dfrac{1}{2}x^2 - e^{-x}\right)\,dx}}{integración término a término}
+\F{\Sig{= \left[x - \dfrac{x^2}{2} + \dfrac{x^3}{6} + e^{-x}\right]_0^2}}{primitiva de $-e^{-x}$ es $+e^{-x}$}
+\F{\Sig{= \left(2 - 2 + \dfrac{4}{3} + \dfrac{1}{e^2}\right) - (0 + 1) = \dfrac{1}{3} + \dfrac{1}{e^2}}}{comprobación: $\frac{1}{3} + e^{-2} > 0$}
+\end{Cuenta}
+\SiSeObtuvo{$-\frac{1}{3} - \frac{1}{e^2}$}{se integró $f(x)$ sin cambiar el signo del valor absoluto; al ser $f(x) < 0$, una integral de valor absoluto debe ser positiva.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{2}
+\Pista{Para (a), aplicar la fórmula de la tangente del ángulo agudo entre dos rectas con sus pendientes $m_1$ y $m_2$.}
+\Pista{Para (b), elevar al cuadrado $\sin\alpha - \cos\alpha$ y usar la identidad pitagórica junto con la fórmula de $\sin 2\alpha$.}
+\Pista{Factorizar la diferencia de cubos $\sin^3\alpha - \cos^3\alpha$ en términos de $\sin\alpha - \cos\alpha$ y $\sin\alpha\cos\alpha$.}
+\Respuesta{(a) $\theta = \dfrac{\pi}{4}$. (b) $\sin 2\alpha = \dfrac{8}{9}$ y $\sin^3\alpha - \cos^3\alpha = \dfrac{13}{27}$.}
+\begin{Cuenta}
+\F{(a) Con $m_1 = 3$ y $m_2 = \dfrac{1}{2}$, $m_1 m_2 = \dfrac{3}{2} \neq -1$}{no son perpendiculares}
+\F{\Ini{\tan\theta}{= \left\lvert \dfrac{3 - \frac{1}{2}}{1 + 3 \cdot \frac{1}{2}} \right\rvert = \dfrac{\frac{5}{2}}{\frac{5}{2}} = 1}}{\VerHerramienta{TRI.ANGREC}}
+\F{Como $\theta \in \left(0, \dfrac{\pi}{2}\right)$, resulta $\theta = \dfrac{\pi}{4}$}{único ángulo agudo con $\tan\theta = 1$}
+\F{(b) Elevando al cuadrado:\newline
+   \Ini{(\sin\alpha - \cos\alpha)^2}{= \sin^2\alpha + \cos^2\alpha - 2\sin\alpha\cos\alpha}}{\VerHerramienta{TRI.PIT}}
+\F{\Sig{= 1 - \sin 2\alpha}}{\VerHerramienta{TRI.DOBLE}}
+\F{\M{\dfrac{1}{9} = 1 - \sin 2\alpha \iff \sin 2\alpha = \dfrac{8}{9}}}{y $\sin\alpha\cos\alpha = \frac{4}{9} > 0$}
+\F{Existencia en $(0, \frac{\pi}{2})$: $0 < \sin 2\alpha = \dfrac{8}{9} < 1$ y $\sin\alpha > \cos\alpha$}{existe único $\alpha \in (\frac{\pi}{4}, \frac{\pi}{2})$}
+\F{\Ini{\sin^3\alpha - \cos^3\alpha}{= (\sin\alpha - \cos\alpha)(1 + \sin\alpha\cos\alpha)}}{diferencia de cubos; $\sin^2 + \cos^2 = 1$}
+\F{\Sig{= \dfrac{1}{3}\left(1 + \dfrac{4}{9}\right) = \dfrac{1}{3} \cdot \dfrac{13}{9} = \dfrac{13}{27}}}{}
+\end{Cuenta}
+\SiSeObtuvo{$\sin^3\alpha - \cos^3\alpha = \frac{17}{27}$}{se usó $\sin 2\alpha = \frac{8}{9}$ en lugar de $\sin\alpha\cos\alpha = \frac{4}{9}$ dentro del segundo factor.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{3}
+\Pista{Escribir $g(x) = \sqrt{3}\sin x - \cos x$ como un solo seno de la forma $R\sin(x + \phi)$, con $R = \sqrt{(\sqrt{3})^2 + (-1)^2}$, $\cos\phi = \frac{\sqrt{3}}{R}$ y $\sin\phi = -\frac{1}{R}$ (\VerHerramienta{TRI.MAXMIN}).}
+\Pista{Transformar primero el dominio $0 \le x \le \pi$ al intervalo del nuevo argumento $u = x + \phi$ antes de resolver la inecuación y leer los extremos.}
+\Pista{Vigilar los extremos del arco en la circunferencia unitaria: la desigualdad de (a) es estricta y el mínimo de (b) cae en una frontera.}
+\Respuesta{(a) $\dfrac{\pi}{3} < x < \pi$. (b) Máximo global $2$ en $x = \dfrac{2\pi}{3}$; mínimo global $-1$ en $x = 0$.}
+% verif dato: g(x) = sqrt(3)*sin(x) - cos(x)
+\begin{Cuenta}
+\F{\Ini{g(x)}{= 2\left(\dfrac{\sqrt{3}}{2}\sin x - \dfrac{1}{2}\cos x\right) = 2\sin\left(x - \dfrac{\pi}{6}\right)}}{síntesis armónica con $\cos\phi = \frac{\sqrt{3}}{2}$, $\sin\phi = -\frac{1}{2}$, es decir, $\phi = -\frac{\pi}{6}$ (\VerHerramienta{TRI.MAXMIN})}
+\F{Sea $u = x - \dfrac{\pi}{6}$. Con $0 \le x \le \pi$, resulta $-\dfrac{\pi}{6} \le u \le \dfrac{5\pi}{6}$}{transformación del dominio}
+\F{(a) En $[-\frac{\pi}{6}, \frac{5\pi}{6}]$: $g(x) > 1 \iff \sin u > \dfrac{1}{2}$}{dividir por $2 > 0$}
+\F{\M{\dfrac{\pi}{6} < u < \dfrac{5\pi}{6} \iff \dfrac{\pi}{3} < x < \pi}}{\VerHerramienta{TRI.ECTRI}; en $u = \frac{5\pi}{6}$ vale $\sin u = \frac{1}{2}$}
+\F{(b) En el arco $[-\frac{\pi}{6}, \frac{5\pi}{6}]$, $\sin u$ alcanza el máximo $1$ en $u = \dfrac{\pi}{2}$}{$x = \frac{\pi}{2} + \frac{\pi}{6} = \frac{2\pi}{3}$}
+\F{El mínimo de $\sin u$ en ese arco ocurre en la frontera $u = -\dfrac{\pi}{6}$, con valor $-\dfrac{1}{2}$}{$x = 0$; $u = -\frac{\pi}{2}$ queda fuera}
+\F{Máximo global: $2 \cdot 1 = 2$ en $x = \dfrac{2\pi}{3}$; mínimo global: $2\left(-\dfrac{1}{2}\right) = -1$ en $x = 0$}{comprobación: $g(0) = -1$, $g(\frac{2\pi}{3}) = 2$, $g(\pi) = 1$}
+\end{Cuenta}
+\SiSeObtuvo{mínimo $-2$}{se olvidó restringir el argumento $u$ a $[-\frac{\pi}{6}, \frac{5\pi}{6}]$, donde $u = -\frac{\pi}{2}$ no pertenece al arco.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{4}
+\Pista{Para (a), aplicar la ley de cosenos en el vértice $\mathrm{A}$, obtener $\sin A > 0$ con la identidad pitagórica y calcular el área y el circunradio $R$ con la ley de senos.}
+\Pista{El signo de $\cos A$ decide si el ángulo $A$ es agudo, recto u obtuso y, con ello, si el ángulo central interior $\angle\mathrm{BOC}$ es $2A$, $\pi$ o $2(\pi - A)$ (\VerHerramienta{GEO.CIRCUNS}).}
+\Pista{Para (b), usar $\frac{1}{2}R^2\sin(\angle\mathrm{BOC})$ y comprobar con la altura del triángulo isósceles $\mathrm{OBC}$.}
+\Respuesta{(a) $\cos A = \dfrac{1}{7}$, área $10\sqrt{3}$ y $R = \dfrac{7\sqrt{3}}{3}$. (b) Área de $\triangle\mathrm{OBC} = \dfrac{4\sqrt{3}}{3}$.}
+\begin{Cuenta}
+\F{(a) Desigualdad triangular: $5 + 7 = 12 > 8$, luego $\triangle\mathrm{ABC}$ existe}{comprobación de datos}
+\F{\Ini{\cos A}{= \dfrac{5^2 + 7^2 - 8^2}{2 \cdot 5 \cdot 7} = \dfrac{25 + 49 - 64}{70} = \dfrac{10}{70} = \dfrac{1}{7}}}{ley de cosenos (\VerHerramienta{GEO.TRIANG})}
+\F{Como $0 < A < \pi$, $\sin A = \sqrt{1 - \dfrac{1}{49}} = \dfrac{\sqrt{48}}{7} = \dfrac{4\sqrt{3}}{7}$}{$\sin A > 0$}
+\F{Área de $\triangle\mathrm{ABC}$: \M{S = \dfrac{1}{2} \cdot 5 \cdot 7 \cdot \dfrac{4\sqrt{3}}{7} = 10\sqrt{3}}}{$S = \frac{1}{2}bc\sin A$}
+\F{Ley de senos: \M{2R = \dfrac{8}{\sin A} = \dfrac{8}{4\sqrt{3}/7} = \dfrac{14}{\sqrt{3}}}, de donde $R = \dfrac{7\sqrt{3}}{3}$}{$2R = a/\sin A$}
+\F{(b) Como $\cos A = \dfrac{1}{7} > 0$, el ángulo $A$ es agudo, luego $\angle\mathrm{BOC} = 2A$}{\VerHerramienta{GEO.CIRCUNS}}
+\F{\M{\sin 2A = 2\sin A\cos A = 2 \cdot \dfrac{4\sqrt{3}}{7} \cdot \dfrac{1}{7} = \dfrac{8\sqrt{3}}{49}}}{\VerHerramienta{TRI.DOBLE}}
+\F{Área de $\triangle\mathrm{OBC}$: \M{\dfrac{1}{2}R^2\sin 2A = \dfrac{1}{2} \cdot \dfrac{49}{3} \cdot \dfrac{8\sqrt{3}}{49} = \dfrac{4\sqrt{3}}{3}}}{$\mathrm{OB} = \mathrm{OC} = R$}
+\F{Comprobación por altura de $\triangle\mathrm{OBC}$: $h = \sqrt{R^2 - 4^2} = \sqrt{\dfrac{49}{3} - 16} = \dfrac{1}{\sqrt{3}}$ y $\dfrac{1}{2} \cdot 8 \cdot \dfrac{1}{\sqrt{3}} = \dfrac{4\sqrt{3}}{3}$}{coinciden ambos métodos}
+\end{Cuenta}
+\SiSeObtuvo{$R = \frac{14\sqrt{3}}{3}$}{se omitió dividir entre $2$ en la ley de senos $2R = \frac{a}{\sin A}$.}
+\end{SolucionIntercalado}

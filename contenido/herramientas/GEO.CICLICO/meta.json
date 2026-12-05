@@ -1,0 +1,10 @@
+{
+  "codigo": "GEO.CICLICO",
+  "tipo": "herramienta",
+  "nombre": "Cuadriláteros inscritos en una circunferencia",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

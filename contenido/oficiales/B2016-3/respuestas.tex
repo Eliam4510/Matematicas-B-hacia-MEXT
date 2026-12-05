@@ -1,0 +1,54 @@
+\begin{SolucionPractica}{gemela}
+\Pista{Buscar el valor que se conserva al aplicar $f$.}
+\Pista{Restar ese valor antes de componer y antes de calcular la diferencia.}
+\Pista{Una vez cancelada la potencia, igualar el cociente a $-x/2+35$.}
+\Respuesta{\Valor{1}{$\frac{70}{3}+(-\frac12)^n(x-\frac{70}{3})$}\Valor{2}{$3x-70$}\Valor{3}{30}\Valor{4}{20}\Valor{5}{$\frac{70}{3}$}}
+\begin{Cuenta}
+\F{\M{p=-\frac12 p+35\ \iff\ p=\dfrac{70}{3}}}{punto fijo}
+\F{\M{f(x)-p=-\dfrac12(x-p)}}{centrar la función}
+\F{\M{f^n(x)=p+\left(-\dfrac12\right)^n(x-p)}}{aplicar la escala $n$ veces}
+\F{\Ini{\dfrac{f^n(x)-f^{n-1}(x)}{(-1/2)^n}}{=\dfrac{-1/2-1}{-1/2}(x-p)}}{factorizar y cancelar una potencia}
+\F{\Sig{=3(x-p)=3x-70}}{sustituir $p$}
+\F{\M{3x-70=-\dfrac x2+35\ \iff\ \dfrac72x=105}}{ecuación de cruce}
+\F{\M{x=30,\qquad y=-\dfrac{30}2+35=20}}{coordenadas}
+\F{\M{\lim_{n\to\infty}f^n(x)=p=\dfrac{70}3}}{la razón tiene módulo $\frac12$}
+\end{Cuenta}
+\end{SolucionPractica}
+\begin{SolucionPractica}{variacion}
+\Pista{Calcular $g(g(x))$ para ver cuándo se repite el dato inicial.}
+\Pista{Para que exista un límite, las dos subsucesiones constantes deben tener el mismo valor.}
+\Respuesta{Las iteraciones pares son $x$ y las impares $9-x$. Hay límite solo para $x=9/2$, y vale $9/2$.}
+\begin{Cuenta}
+\F{\M{g(g(x))=9-(9-x)=x}}{dos aplicaciones devuelven el dato inicial}
+\F{\M{g^{2j}(x)=x,\qquad g^{2j-1}(x)=9-x}}{$j\ge1$, según la paridad del índice}
+\F{\M{x=9-x\ \iff\ x=\dfrac92}}{único caso en que ambas subsucesiones tienen igual límite}
+\end{Cuenta}
+\end{SolucionPractica}
+\begin{SolucionPractica}{transferencia}
+\Pista{Buscar la lectura que permanece constante tras una calibración.}
+\Pista{La diferencia inicial se divide entre tres cada vez. Comprobar dos potencias consecutivas de tres.}
+\Respuesta{\Valor{1}{27}\Valor{2}{4}}
+\begin{Cuenta}
+\F{\M{p=p/3+18\ \iff\ p=27}}{lectura fija y límite porque $\frac13<1$}
+\F{\M{|x_0-p|=|25-27|=2}}{desviación inicial}
+\F{\M{|x_j-p|=\dfrac{2}{3^j}}}{cada calibración divide la distancia entre tres}
+\F{\M{\dfrac{2}{81}\le\dfrac1{27}<\dfrac2{27}}}{el cuarto paso cumple la cota y el tercero falla}
+\F{El mínimo es $4$.}{las desviaciones disminuyen estrictamente}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Centrar la iteración en su punto fijo. En la variable trasladada queda solo una multiplicación.}
+\Pista{Calcular cuándo $\omega^n=1$. Distinguir el caso en que la distancia compleja al punto fijo ya es cero.}
+\Respuesta{Si $p=b/(1-\omega)$, entonces $f^n(z)=p+\omega^n(z-p)$. El punto $p$ tiene período uno y todo otro punto tiene período tres. La primera potencia de $f$ que es la identidad es $f^3$.}
+\begin{Cuenta}
+\F{\M{\omega=-\tfrac12+i\tfrac{\sqrt3}{2},\quad \omega^2=-\tfrac12-i\tfrac{\sqrt3}{2}}}{al elevar al cuadrado se duplica el ángulo}
+\F{$\omega^3=1$, mientras que $\omega\ne1$ y $\omega^2\ne1$}{tres giros de $2\pi/3$ completan $2\pi$; los dos primeros dejan parte imaginaria no nula}
+\F{\M{(1-\omega)p=b,\quad p=\dfrac b{1-\omega}}}{se resuelve $f(p)=p$ y $1-\omega\ne0$}
+\F{\M{f(z)-p=\omega(z-p)}}{se resta $f(p)=p$}
+\F{\M{f^n(z)=p+\omega^n(z-p)}}{cada iteración multiplica la diferencia respecto de $p$ por $\omega$}
+\F{Si $z=p$, el primer retorno ocurre con $n=1$}{la diferencia inicial y las sucesivas son cero}
+\F{Si $z\ne p$, el retorno exige $\omega^n=1$ y su primer índice es $n=3$}{se puede dividir por $z-p$}
+\F{$f^3$ es la identidad y ninguna potencia positiva menor lo es}{para $z=p+1$ las dos primeras iteraciones desplazan el punto}
+\end{Cuenta}
+\end{SolucionPractica}

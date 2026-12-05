@@ -1,0 +1,21 @@
+\begin{Practica}
+\Gemela
+\begin{VozExamen}
+Place $n$ distinct points on a circle and draw the chord joining every pair. No three chords meet at a point strictly inside the circle. Let $c_n$ be the number of chords, $i_n$ the number of interior intersections, and $r_n$ the number of regions inside the circle. The sequence of region counts begins $1,2,4,8,16$. A student predicts that it will keep doubling. Fill in the blanks to test the prediction.
+
+For $n=9$, $(c_9,i_9,r_9)$ is $(\casilla{1},\ \casilla{2},\ \casilla{3})$.
+
+For $n=10$, $(c_{10},i_{10},r_{10})$ is $(\casilla{4},\ \casilla{5},\ \casilla{6})$.
+\end{VozExamen}
+
+\Variacion
+Unir todos los pares de vértices de un hexágono regular inscrito en una circunferencia. Hallar el número de regiones en que las cuerdas dividen el disco.
+
+\Transferencia
+\begin{VozExamen}
+Mark four distinct points on the left side of a rectangle and five distinct points on the right side, all away from the corners. Draw the segment joining each left point to each right point. No three segments meet at a point strictly inside the rectangle. The number of regions inside the rectangle is \casilla{1}.
+\end{VozExamen}
+
+\Combinada
+Nueve puntos distintos se sitúan en una circunferencia en el orden $Q,P_1,\ldots,P_8$. Si se trazaran todas las cuerdas entre ellos, no habría tres concurrentes en el interior. Para cada terna de índices $i<j<k$ con $j-i\geq2$ y $k-j\geq2$, se prepara un dibujo nuevo. En él se unen todos los pares entre $P_1,\ldots,P_8$ y luego se añaden solo las cuerdas $QP_i$, $QP_j$ y $QP_k$. Hallar la suma de las regiones adicionales de todos los dibujos.
+\end{Practica}

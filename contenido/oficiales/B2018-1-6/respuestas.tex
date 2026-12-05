@@ -1,0 +1,100 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2018 · Sección 1 · Pregunta 6 (B2018-1-6)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Cada cara lateral contiene un lado de la base, de longitud $3$: hallar qué pares de aristas laterales corresponden a $T$ y a $R$.}
+\Pista{Las cuatro aristas laterales alternan: dos opuestas son iguales y las otras dos difieren entre sí. El conteo «dos $T$ y dos $R$» decide cuáles son.}
+\Pista{Con el recíproco de Pitágoras, comprobar que una arista lateral es perpendicular a los dos lados de la base que concurren en su vértice.}
+\Respuesta{\Valor{1}{12}}
+% verif dato: sigma = 9
+% verif: h = 4; V = 12
+\begin{Cuenta}
+\F{En $T$ (lados $3, 4, 5$), quitado el lado $3$ de la base, quedan las aristas $\{4, 5\}$; en $R$ (lados $3, 5, \sqrt{34}$), las aristas $\{5, \sqrt{34}\}$.}{el lado de la base mide $3$}
+\F{Las aristas alternan: dos opuestas valen $5$ y las otras, $4$ y $\sqrt{34}$ (con dos aristas $4$ habría cuatro $T$). Rotulando $\mathrm{A}$ en el vértice de la arista $4$:\newline
+   \M{\mathrm{PA} = 4, \qquad \mathrm{PB} = \mathrm{PD} = 5, \qquad \mathrm{PC} = \sqrt{34}}}{conteo de caras}
+\F{\M{\mathrm{PA}^2 + \mathrm{AB}^2 = 16 + 9 = 25 = \mathrm{PB}^2}, y del mismo modo \M{\mathrm{PA}^2 + \mathrm{AD}^2 = 16 + 9 = 25 = \mathrm{PD}^2}}{$\mathrm{PA} \perp \mathrm{AB}$ y $\mathrm{PA} \perp \mathrm{AD}$}
+\F{$\mathrm{PA}$ es perpendicular al plano de la base y $h = \mathrm{PA} = 4$}{herramienta, segundo punto}
+\F{\M{\mathrm{PC}^2 = \mathrm{PA}^2 + \mathrm{AC}^2 = 16 + 18 = 34}}{$\mathrm{AC} = 3\sqrt{2}$; la pirámide existe}
+\F{\Ini[Volumen:]{V}{= \dfrac{1}{3}\sigma h = \dfrac{1}{3} \cdot 3^2 \cdot 4 = 12}}{$\sigma = 3^2 = 9$}
+\end{Cuenta}
+\SiSeObtuvo{$V = 15$}{se tomó la arista $5$ como altura. $\mathrm{PB}$ es perpendicular a $\mathrm{BC}$, pues $\mathrm{PB}^2 + \mathrm{BC}^2 = 34$ y $\mathrm{PC}^2 = 34$; pero $\mathrm{PB}^2 + \mathrm{AB}^2 = 34$ y $\mathrm{PA}^2 = 16$ no coinciden, luego no lo es a $\mathrm{AB}$ ni a la base.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Comprobar con el recíproco de Pitágoras si $\mathrm{PA}$ es perpendicular a la base; si no lo es, la altura no es una arista.}
+\Pista{Colocar $\mathrm{A}(0, 0, 0)$, $\mathrm{B}(3, 0, 0)$, $\mathrm{D}(0, 4, 0)$ y $\mathrm{P}(x, y, z)$, y restar las ecuaciones de las esferas de centros $\mathrm{A}$, $\mathrm{B}$ y $\mathrm{D}$.}
+\Pista{La altura es $\lvert z \rvert$, y la cuarta arista cumple $\mathrm{PC}^2 = \mathrm{PB}^2 + \mathrm{PD}^2 - \mathrm{PA}^2$.}
+\Respuesta{Volumen $8$; $\mathrm{PC} = 2\sqrt{3}$.}
+% verif dato: a = 3; b = 4; p = 3; q = 2*sqrt(3); s = 3
+% verif: x = 1; y = 2; z2 = 4; h = 2; PC = 2*sqrt(3)
+\begin{Cuenta}
+\F{Con $\mathrm{A}(0, 0, 0)$, $\mathrm{B}(a, 0, 0)$, $\mathrm{D}(0, b, 0)$ y $\mathrm{P}(x, y, z)$:\newline
+   \M{a = 3, \qquad b = 4, \qquad p = 3, \qquad q = 2\sqrt{3}, \qquad s = 3}}{$a = \mathrm{AB}$, $b = \mathrm{AD}$, $p = \mathrm{PA}$, $q = \mathrm{PB}$, $s = \mathrm{PD}$}
+\F{\M{\mathrm{PA}^2 + \mathrm{AB}^2 = 9 + 9 = 18 \neq 12 = \mathrm{PB}^2}}{$\mathrm{PA}$ no es perpendicular a la base: hacen falta coordenadas}
+\F{\M{x = \dfrac{a^2 + p^2 - q^2}{2a} = \dfrac{9 + 9 - 12}{6} = 1}}{herramienta, tercer punto}
+\F{\M{y = \dfrac{b^2 + p^2 - s^2}{2b} = \dfrac{16 + 9 - 9}{8} = 2}}{$b = \mathrm{AD} = 4$}
+\F{\M{z^2 = p^2 - x^2 - y^2 = 9 - 1 - 4 = 4}, de donde $h = \lvert z \rvert = 2$}{$z^2 > 0$; el pie $(1, 2, 0)$ cae dentro del rectángulo}
+\F{\Ini[Volumen:]{V}{= \dfrac{1}{3}ab\,h = \dfrac{1}{3} \cdot 12 \cdot 2 = 8}}{$\sigma = 3 \cdot 4 = 12$}
+\F{\M{\mathrm{PC}^2 = q^2 + s^2 - p^2 = 12 + 9 - 9 = 12}, es decir, $\mathrm{PC} = 2\sqrt{3}$}{base rectangular}
+\end{Cuenta}
+\SiSeObtuvo{$V = 12$}{se tomó $\mathrm{PA} = 3$ como altura sin comprobar la perpendicularidad ($\mathrm{PA}^2 + \mathrm{AB}^2 = 18 \neq 12 = \mathrm{PB}^2$): $\frac{1}{3} \cdot 12 \cdot 3 = 12$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Elegir una cara como base y buscar un vértice desde el cual las aristas cumplan igualdades pitagóricas.}
+\Pista{Comprobar con Pitágoras los triángulos $\mathrm{ABC}$, $\mathrm{ABD}$ y $\mathrm{ACD}$, que comparten el vértice $\mathrm{A}$.}
+\Pista{Si $\mathrm{AD}$ es perpendicular a $\mathrm{AB}$ y a $\mathrm{AC}$, es la altura sobre la base $\mathrm{ABC}$.}
+\Respuesta{Volumen $6$.}
+% verif dato: sigma = 6
+% verif: h = 3; V = 6
+\begin{Cuenta}
+\F{\M{\mathrm{AB}^2 + \mathrm{AC}^2 = 9 + 16 = 25 = \mathrm{BC}^2}}{$\angle\mathrm{BAC} = \frac{\pi}{2}$: la base $\mathrm{ABC}$ es un triángulo rectángulo en $\mathrm{A}$}
+\F{\M{\mathrm{AD}^2 + \mathrm{AB}^2 = 9 + 9 = 18 = (3\sqrt{2})^2 = \mathrm{BD}^2}}{$\mathrm{AD} \perp \mathrm{AB}$}
+\F{\M{\mathrm{AD}^2 + \mathrm{AC}^2 = 9 + 16 = 25 = \mathrm{CD}^2}}{$\mathrm{AD} \perp \mathrm{AC}$}
+\F{$\mathrm{AD}$ es perpendicular al plano $\mathrm{ABC}$ y $h = \mathrm{AD} = 3$}{$\mathrm{AB}$ y $\mathrm{AC}$ no son paralelas}
+\F{\M{\sigma = \dfrac{1}{2}\,\mathrm{AB} \cdot \mathrm{AC} = \dfrac{1}{2} \cdot 3 \cdot 4 = 6}}{triángulo rectángulo en $\mathrm{A}$}
+\F{\Ini[Volumen:]{V}{= \dfrac{1}{3}\sigma h = \dfrac{1}{3} \cdot 6 \cdot 3 = 6}}{}
+\end{Cuenta}
+\SiSeObtuvo{$V = 10$}{se tomó $\mathrm{CD} = 5$ como altura. $\mathrm{CD}$ no es perpendicular a la base, pues el ángulo recto de $\triangle\mathrm{ACD}$ está en $\mathrm{A}$ y no en $\mathrm{C}$: $\mathrm{CD}^2 + \mathrm{AC}^2$ vale $41$, no $\mathrm{AD}^2 = 9$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Con las cuatro aristas laterales iguales, el pie de la altura equidista de los cuatro vértices de la base. ¿Qué punto del cuadrado es ese?}
+\Pista{Escribir la altura con Pitágoras en función del lado $s$ de la base y llamar $u = s^2$. Maximizar el cuadrado del volumen, que es un polinomio en $u$ y evita la raíz (\VerHerramienta{CAL.EXTR}).}
+\Pista{Estudiar el signo de la derivada en el intervalo de valores posibles de $u$, y comprobar qué ocurre en sus extremos.}
+\Respuesta{El lado es $\dfrac{10\sqrt{3}}{3}$ y el volumen máximo es $\dfrac{500\sqrt{3}}{27}$.}
+\begin{Cuenta}
+\F{El pie $\mathrm{H}$ de la altura cumple $\mathrm{HA}^2 = 5^2 - h^2$ para cada vértice $\mathrm{A}$ de la base: está a igual distancia de los cuatro. En un cuadrado, ese punto es el centro}{las mediatrices de dos lados contiguos solo se cortan en el centro}
+\F{Con lado $s$, la distancia del centro a cada vértice es $\dfrac{s}{\sqrt{2}}$}{semidiagonal del cuadrado}
+\F{Con $u = s^2$:\newline
+   \M{h^2 = 5^2 - \dfrac{s^2}{2} = 25 - \dfrac{u}{2},\qquad 0 < u < 50}}{Pitágoras en el triángulo de vértice, centro y esquina; $h^2 > 0$}
+\F{\M{V = \dfrac{1}{3}\,u\,h \implies W(u) = V^2 = \dfrac{u^2}{9}\left(25 - \dfrac{u}{2}\right)}}{$V > 0$: $V$ y $V^2$ tienen los mismos extremos}
+\F{\M{W'(u) = \dfrac{1}{9}\left(50u - \dfrac{3u^2}{2}\right) = \dfrac{u}{18}\,(100 - 3u)}}{derivada de un polinomio}
+\F{En $(0, 50)$: $W' > 0$ si $u < \dfrac{100}{3}$ y $W' < 0$ si $u > \dfrac{100}{3}$}{$u > 0$ y signo de $100 - 3u$}
+\F{El máximo está en $u = \dfrac{100}{3}$, es decir, $s = \dfrac{10}{\sqrt{3}} = \dfrac{10\sqrt{3}}{3}$}{único cero de $W'$ en el intervalo; $W'$ pasa de $+$ a $-$}
+\F{\M{h^2 = 25 - \dfrac{50}{3} = \dfrac{25}{3},\qquad h = \dfrac{5\sqrt{3}}{3}}}{se sustituye $u = \frac{100}{3}$}
+\F{\M{V_{\max} = \dfrac{1}{3} \cdot \dfrac{100}{3} \cdot \dfrac{5\sqrt{3}}{3} = \dfrac{500\sqrt{3}}{27}}}{$V = \frac{1}{3}\,u\,h$}
+\end{Cuenta}
+Cuando $u \to 0$ o $u \to 50$, el volumen tiende a $0$ (la pirámide se aplana o la base se vuelve demasiado grande para aristas de longitud $5$): el máximo del interior es el máximo absoluto, y la respuesta es única.
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{Como $\mathrm{PA}$ es perpendicular a la base, forma ángulo recto con $\mathrm{AB}$, $\mathrm{AD}$ y $\mathrm{AC}$: tres aplicaciones de Pitágoras dan las aristas (\VerHerramienta{GEO.G3D}).}
+\Pista{Para los ángulos rectos de $\mathrm{PBC}$ y $\mathrm{PCD}$, comprobar que $\mathrm{PB}^2 + \mathrm{BC}^2 = \mathrm{PC}^2$.}
+\Pista{En (2), igualar los dos catetos de $\mathrm{PAB}$. En (3), sustituir $h = 7$ en los lados de (1) y comparar los cuadrados de los catetos.}
+\Respuesta{(1) $\mathrm{PA} = h$, $\mathrm{PB} = \mathrm{PD} = \sqrt{h^2 + 16}$ y $\mathrm{PC} = \sqrt{h^2 + 32}$. (2) $h = 4$: las caras $\mathrm{PAB}$ y $\mathrm{PAD}$ tienen lados $4, 4, 4\sqrt{2}$, y las caras $\mathrm{PBC}$ y $\mathrm{PCD}$, lados $4, 4\sqrt{2}, 4\sqrt{3}$. (3) Con $h = 7$ los lados son $4, 7, \sqrt{65}$ y $4, \sqrt{65}, 9$: ninguna cara es isósceles ni tiene la proporción $1 : \sqrt{2} : \sqrt{3}$.}
+\begin{Cuenta}
+\F{(1) $\mathrm{AC} = 4\sqrt{2}$, y $\mathrm{PA}$ es perpendicular a $\mathrm{AB}$, $\mathrm{AD}$ y $\mathrm{AC}$}{diagonal de un cuadrado de lado $4$; $\mathrm{PA} \perp$ base}
+\F{\Ini[Aristas laterales:]{\mathrm{PB}^2}{= \mathrm{PA}^2 + \mathrm{AB}^2 = h^2 + 16}}{Pitágoras en $\triangle\mathrm{PAB}$}
+\F{\M{\mathrm{PD}^2 = h^2 + 16,\qquad \mathrm{PC}^2 = \mathrm{PA}^2 + \mathrm{AC}^2 = h^2 + 32}}{Pitágoras en $\triangle\mathrm{PAD}$ y en $\triangle\mathrm{PAC}$}
+\F{$\mathrm{PAB}$ y $\mathrm{PAD}$ son rectángulos en $\mathrm{A}$, con catetos $h$ y $4$}{$\mathrm{PA} \perp \mathrm{AB}$ y $\mathrm{PA} \perp \mathrm{AD}$}
+\F{\M{\mathrm{PB}^2 + \mathrm{BC}^2 = (h^2 + 16) + 16 = h^2 + 32 = \mathrm{PC}^2}}{recíproco de Pitágoras: $\mathrm{PBC}$ es rectángulo en $\mathrm{B}$; del mismo modo, $\mathrm{PCD}$ lo es en $\mathrm{D}$}
+\F{(2) \M{\mathrm{PA} = \mathrm{AB} \iff h = 4}}{los catetos de $\mathrm{PAB}$ y de $\mathrm{PAD}$ son $h$ y $4$}
+\F{Con $h = 4$: $\mathrm{PB} = \mathrm{PD} = \sqrt{32} = 4\sqrt{2}$ y $\mathrm{PC} = \sqrt{48} = 4\sqrt{3}$}{sustituir en (1)}
+\F{Caras $\mathrm{PAB}$ y $\mathrm{PAD}$: $4, 4, 4\sqrt{2}$. Caras $\mathrm{PBC}$ y $\mathrm{PCD}$: $4, 4\sqrt{2}, 4\sqrt{3}$}{son $1, 1, \sqrt{2}$ y $1, \sqrt{2}, \sqrt{3}$ multiplicados por $4$}
+\F{(3) Con $h = 7$: $\mathrm{PB} = \mathrm{PD} = \sqrt{65}$ y $\mathrm{PC} = \sqrt{81} = 9$}{sustituir en (1)}
+\F{Caras $\mathrm{PAB}$ y $\mathrm{PAD}$: $4, 7, \sqrt{65}$. Caras $\mathrm{PBC}$ y $\mathrm{PCD}$: $4, \sqrt{65}, 9$}{lados de cada cara}
+\F{Catetos $4$ y $7$: $7^2 = 49 \ne 4^2 = 16$ y $49 \ne 2 \cdot 16$. Catetos $4$ y $\sqrt{65}$: $65 \ne 16$ y $65 \ne 2 \cdot 16$}{con catetos $p \le q$, isósceles exige $q^2 = p^2$ y la proporción $1 : \sqrt{2} : \sqrt{3}$ exige $q^2 = 2p^2$}
+\end{Cuenta}
+La propiedad de los números del problema es que la altura es igual al lado de la base. Entonces $\mathrm{PB}$ es la diagonal de una cara de un cubo de arista $4$ y $\mathrm{PC}$ es su diagonal espacial, lo que produce los triángulos $1, 1, \sqrt{2}$ y $1, \sqrt{2}, \sqrt{3}$. Con otra altura, las cuatro caras siguen siendo rectángulas, porque eso solo depende de que $\mathrm{PA}$ sea perpendicular a la base, pero las proporciones se pierden.
+\end{SolucionPractica}

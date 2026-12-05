@@ -1,0 +1,15 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "X^{3} - 9X^{2} + 15X",
+    "7",
+    "1",
+    "-25",
+    "5",
+    "7",
+    "0 or \\log_{2} 7",
+    "-25",
+    "\\log_{2} 5"
+  ],
+  "notas": "Resolucion ciega: X=2^x>0, y=X^3-9X^2+15X; max local 7 en X=1, min local -25 en X=5; en X en [1,7], y(7)=7=y(1), max global 7 en dos puntos x=0 y x=log_2 7, min global -25 en x=log_2 5."
+}

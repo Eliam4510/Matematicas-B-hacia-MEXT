@@ -1,0 +1,26 @@
+{
+  "id": "B2023-1-4",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "ALG.VIETA3",
+    "CUA.DISC"
+  ],
+  "problemas_citados": [
+    "B2006-3",
+    "B2010-6",
+    "B2015-3",
+    "B2017-1-4",
+    "B2024-2"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "notas": "",
+  "nivel_combinada": 3,
+  "nivel_inversa": 2
+}

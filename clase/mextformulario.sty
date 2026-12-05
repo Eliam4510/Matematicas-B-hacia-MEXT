@@ -1,0 +1,260 @@
+% =====================================================================
+%  mextformulario.sty · Formulario del libro (hojas de fórmulas por tema)
+%
+%  Modelo: las hojas de fórmulas del Chart (チャート式): dos columnas con filete vertical, un bloque por tema con
+%  una banda gris numerada, apartados con casilla □ para marcar lo que ya
+%  se domina, subapartados con ▶ azul, solo fórmulas y condiciones.
+%
+%  Se carga DESPUÉS de la clase:
+%     \documentclass{mextlibro}
+%     \usepackage{mextformulario}
+%  y el contenido vive en contenido/preliminares/formulario.tex
+%  (\input{…/formulario} donde vaya en la Parte 0).
+%  Depende de mextlibro.cls/mextestilo.sty (colores, fuentes, \est@tipo,
+%  \est@lados, \TituloPreliminar, \VerHerramienta, \remite, \fDatos); no
+%  redefine nada de ellas: solo añade el tipo de página «formulario» y sus
+%  piezas.
+%
+%  API (ningún argumento lleva medidas, colores ni páginas):
+%   \begin{Formulario} … \end{Formulario}
+%        Página nueva, título «Formulario» (etiqueta «formulario» para el
+%        índice: \PaginasDe{formulario}), entrada breve y dos columnas con
+%        filete vertical. Las páginas llevan el marco propio del formulario:
+%        folio y cornisa con los temas de la página («Formulario · 3 … – 4 …»);
+%        la primera página, que lleva el título, solo el folio.
+%   \FTema{título}            banda gris numerada (1, 2, 3…) a lo ancho de la columna
+%   \FApartado{título}        □ + título en negrita: una unidad que se repasa
+%   \FSub{título}             ▶ azul: caso o variante dentro del apartado
+%   \FFormula[condición]{fórmula}
+%                             fórmula en estilo display, sangrada; la condición va
+%                             en cursiva gris alineada a la derecha (o en el renglón
+%                             siguiente, también a la derecha, si no cabe).
+%                             Varias fórmulas de un renglón se separan con \FY:
+%                             quedan juntas si caben y pasan al renglón siguiente
+%                             si no (la columna nunca se desborda por eso).
+%   \FTexto[condición]{texto} renglón con texto y fórmulas en línea;
+%   \FTexto*[…]{…}            el mismo renglón cuando presenta lo que sigue («…:»):
+%                             no se separa de él por un salto de columna
+%   \FNota{texto}             aclaración breve en gris
+%   \FAtencion{texto}         condición que se olvida con facilidad (punto rojo);
+%                             \FAtencion* como \FTexto*
+%   \FRemite{COD} o \FRemite{COD1,COD2}
+%                             remisión a la(s) Herramienta(s) del libro, a la derecha
+%                             («▸ Herramienta, p. 45» o «▸ Herramienta del día 3.4»)
+%   \begin{FTabla}{columnas} … \end{FTabla}
+%                             tabla de valores (filas con & y \\), filetes finos
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mextformulario}[2026/11/28 Formulario por temas]
+
+\RequirePackage{multicol}
+\RequirePackage{array}
+
+% ---------------------------------------------------------------------
+% 1. Medidas y letra
+% ---------------------------------------------------------------------
+\newlength\fm@sep      \setlength\fm@sep{5.2mm}    % medianil entre columnas
+\newlength\fm@sangria  \setlength\fm@sangria{3.6mm} % sangría de fórmulas bajo □
+\newlength\fm@colgante \setlength\fm@colgante{4mm}  % sangría de los renglones que siguen
+\newlength\fm@flechaAncho \setlength\fm@flechaAncho{2.9mm}
+% Cuerpo a 9 pt (el texto no baja de 9 pt)
+\newcommand\fm@cuerpo{\rmfamily\mdseries\upshape\fontsize{9}{11.4}\selectfont\color{tinta}}
+\newcommand\fm@fcond{\rmfamily\itshape\fontsize{9}{11.4}\selectfont\color{gris60}}
+\newcommand\fm@fnota{\rmfamily\upshape\fontsize{9}{11.2}\selectfont\color{gris60}}
+\newcommand\fm@fapartado{\sffamily\bfseries\fontsize{9.6}{11.5}\selectfont\color{tinta}}
+\newcommand\fm@fsub{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{azul}}
+\newcommand\fm@ftema{\sffamily\bfseries\fontsize{10.5}{12}\selectfont}
+
+% ---------------------------------------------------------------------
+% 2. Marco de página del formulario: folio en azul y cornisa
+%    «Formulario · 3 Exponentes y logaritmos – 4 Trigonometría».
+%    Se dibuja sobre el papel crema que pone mextestilo.sty.
+% ---------------------------------------------------------------------
+\def\fm@t@formulario{formulario}
+\NewMarkClass{fmtema}
+\newcounter{fmtema}
+% Un tema que empieza arriba del todo en la columna izquierda no «continúa»
+% el anterior en esa página (lo sabe la pasada anterior, por \savepos).
+\edef\fm@umbral{\number\dimexpr 214mm\relax}
+\edef\fm@mitad{\number\dimexpr 88.9mm\relax}
+\newcommand\fm@ini[3]{% página, x, y
+  \ifnum#3>\fm@umbral\relax\ifnum#2<\fm@mitad\relax\global\@namedef{fm@arriba@#1}{}\fi\fi}
+\newcommand\fm@posicion{\savepos
+  \protected@write\@auxout{}{\string\fm@ini{\thepage}{\the\lastxpos}{\the\lastypos}}}
+\AtBeginDocument{\immediate\write\@auxout{\string\providecommand\string\fm@ini[3]{}}}
+\newcommand\fm@nombreTema[1]{\ifcsname fm@tema@#1\endcsname\csname fm@tema@#1\endcsname\fi}
+\newcommand\fm@cornisa{%
+  \edef\fm@a{\TopMark{fmtema}}%
+  \ifcsname fm@arriba@\thepage\endcsname\edef\fm@a{\FirstMark{fmtema}}\fi
+  \ifx\fm@a\@empty\edef\fm@a{\FirstMark{fmtema}}\fi
+  \edef\fm@b{\LastMark{fmtema}}%
+  \textbf{Formulario}%
+  \ifx\fm@a\@empty\else
+    \enspace·\enspace\fm@nombreTema{\fm@a}%
+    \ifx\fm@a\fm@b\else\ifx\fm@b\@empty\else\enspace–\enspace\fm@nombreTema{\fm@b}\fi\fi
+  \fi}
+% La página del título lleva solo el folio
+\newcommand\fm@cornisaSiToca{%
+  \ifnum\getpagerefnumber{formulario}=\value{page}\else\fm@cornisa\fi}
+\newcommand\fm@fondo{%
+  \ifx\est@tipo\fm@t@formulario
+    \begingroup\normalfont\est@lados
+    \begin{tikzpicture}[overlay, x=1mm, y=1mm]
+    \ifnum\est@lado=0
+      \node[anchor=base west, inner sep=0pt, font=\est@ffolio, text=azul] (f) at (24,-14) {\thepage};
+      \node[anchor=base west, inner sep=0pt, font=\est@fcornisa, text=azul] at ([xshift=3mm]f.base east) {\fm@cornisaSiToca};
+      \draw[gris15, line width=.4pt] (24,-16.6) -- ++(133.8,0);
+    \else
+      \node[anchor=base east, inner sep=0pt, font=\est@ffolio, text=azul] (f) at (153.8,-14) {\thepage};
+      \node[anchor=base east, inner sep=0pt, font=\est@fcornisa, text=azul] at ([xshift=-3mm]f.base west) {\fm@cornisaSiToca};
+      \draw[gris15, line width=.4pt] (20,-16.6) -- ++(133.8,0);
+    \fi
+    \end{tikzpicture}\endgroup
+  \fi}
+\AddToHook{shipout/background}{\put(0,0){\fm@fondo}}
+
+% ---------------------------------------------------------------------
+% 3. Entorno Formulario
+% ---------------------------------------------------------------------
+\newcommand\fm@entrada{Fórmulas y condiciones de Matemáticas~B, por temas. La
+  casilla~\fm@casilla{} sirve para marcar lo que ya se domina y \fm@flecha{} separa casos;
+  la condición de cada fórmula va a la derecha, en cursiva, y la remisión final de un
+  apartado lleva a la Herramienta que lo demuestra y lo aplica.}
+\NewDocumentEnvironment{Formulario}{}{%
+  \TituloPreliminar{formulario}{Formulario}%
+  \gdef\est@tipo{formulario}%
+  \setcounter{fmtema}{0}%
+  {\fm@fnota\bandera\fm@entrada\par}%
+  \vspace{3.6mm}%
+  \setlength\columnsep{\fm@sep}%
+  \setlength\columnseprule{.4pt}%
+  \renewcommand\columnseprulecolor{\color{gris15}}%
+  \setlength\multicolsep{0pt}%
+  \begin{multicols}{2}\raggedcolumns
+  \fm@cuerpo\setlength\parskip{0pt}\setlength\parindent{0pt}%
+  \lineskiplimit=1.2pt \lineskip=2.4pt
+  \hyphenpenalty=600 \exhyphenpenalty=600
+  % Una igualdad que no cabe en la columna se parte tras «=» (nunca tras «+»);
+  % solo cuando hace falta: la penalización la hace más cara que no partir.
+  \relpenalty=900 \binoppenalty=10000
+  % Antes de partir, el blanco de «=» puede ceder un poco (solo si no cabe)
+  \thickmuskip=5mu plus 5mu minus 2.5mu\relax}
+ {\end{multicols}\clearpage\gdef\est@tipo{leyenda}}
+
+% ---------------------------------------------------------------------
+% 4. Piezas
+% ---------------------------------------------------------------------
+% Casilla □ (para marcar) y triángulo ▶ (subapartado), dibujados con TikZ
+\newcommand\fm@casilla{\mbox{\tikz[baseline=0pt]\draw[azul, line width=.55pt]
+  (0,.1mm) rectangle (2.3mm,2.4mm);}}
+\newcommand\fm@flecha{\mbox{\tikz[baseline=0pt]\fill[azul]
+  (0,.15mm) -- (0,2.05mm) -- (1.65mm,1.1mm) -- cycle;}}
+\newcommand\fm@puntoRojo{\mbox{\tikz[baseline=0pt]{\fill[rojo] (.95mm,.95mm) circle[radius=.95mm];
+  \node[text=white, font=\sffamily\bfseries\fontsize{6.5}{6.5}\selectfont, inner sep=0pt]
+    at (.95mm,.95mm) {!};}}}
+
+% Banda del tema: número en blanco sobre azul, título sobre gris.
+% El nombre que usa la cornisa se guarda ya expandido (con su número fijo).
+\newif\iffm@trasTema
+\newcommand\FTema[1]{%
+  \par\addvspace{3.6mm}%
+  \penalty-100
+  \refstepcounter{fmtema}%
+  \expandafter\xdef\csname fm@tema@\arabic{fmtema}\endcsname
+    {\arabic{fmtema}\noexpand\hspace{.45em}\unexpanded{#1}}%
+  \noindent\fm@posicion\phantomsection\label{formulario:tema:\arabic{fmtema}}%
+  \pdfbookmark[1]{\arabic{fmtema}. #1}{formulario-tema-\arabic{fmtema}}%
+  \InsertMark{fmtema}{\arabic{fmtema}}%
+  \begin{tikzpicture}[x=1mm, y=1mm, baseline=(t.base)]
+    \fill[gris15] (0,-1.75) rectangle (\linewidth,4.25);
+    \fill[azul] (0,-1.75) rectangle (6.2,4.25);
+    \node[anchor=base, text=white, font=\fm@ftema, inner sep=0pt] at (3.1,0) {\arabic{fmtema}};
+    \node[anchor=base west, text=tinta, font=\fm@ftema, inner sep=0pt] (t) at (8.4,0) {#1};
+  \end{tikzpicture}\par
+  \nobreak\vspace{.6mm}\nobreak
+  \global\fm@trasTematrue}
+
+% Apartado: □ + título (si no cabe, el segundo renglón se alinea con el título)
+\newcommand\FApartado[1]{%
+  \par\addvspace{1.6mm}%
+  \iffm@trasTema\global\fm@trasTemafalse\else\penalty-30\fi
+  {\fm@fapartado\bandera\hangindent=\fm@sangria\hangafter=1\relax
+   \noindent\hbox to\fm@sangria{\fm@casilla\hss}#1\par}%
+  \nobreak\vspace{.15mm}\nobreak}
+
+% Subapartado: ▶ azul + título (mismo criterio para el segundo renglón)
+\newcommand\FSub[1]{%
+  \par\addvspace{.7mm}%
+  {\fm@fsub\bandera\leftskip=\fm@sangria\relax
+   \hangindent=\fm@flechaAncho\hangafter=1\relax
+   \noindent\hbox to\fm@flechaAncho{\fm@flecha\hss}#1\par}%
+  \nobreak\vspace{.1mm}\nobreak}
+
+% Renglón con condición alineada a la derecha (o en el renglón siguiente,
+% también a la derecha, si no cabe): truco de \signed (TeXbook, p. 106)
+\newcommand\fm@cond[1]{%
+  \if\relax\detokenize{#1}\relax\else
+    \unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfill
+    \mbox{\fm@fcond #1}%
+  \fi}
+\newcommand\fm@renglon[2]{% condición, contenido
+  \par\addvspace{.3mm}%
+  {\leftskip=\fm@sangria\relax\rightskip=0pt plus 1fil\relax
+   \parfillskip=0pt\relax\finalhyphendemerits=0\relax
+   \interlinepenalty=10000\relax% un renglón partido no se reparte entre columnas
+   \hangindent=\fm@colgante\hangafter=1\relax
+   \noindent#2\fm@cond{#1}%
+   \if\relax\detokenize{#1}\relax\hfill\fi\par}}
+% \FY: corte entre dos fórmulas de un mismo renglón. Cierra la fórmula, deja un
+% blanco por el que se puede partir y abre otra en estilo display; si se parte,
+% la fórmula siguiente empieza en el margen de las fórmulas (sin la sangría de
+% continuación, que queda para una igualdad partida tras «=»). El corte vale
+% \exhyphenpenalty (600): se prefiere a partir una igualdad (\relpenalty, 900).
+\newcommand\FY{$\nobreak\hskip 1.6em plus .4em\discretionary{}{\kern-\fm@colgante}{}\nobreak\hskip 0pt$\displaystyle}
+\NewDocumentCommand\FFormula{O{}m}{\fm@renglon{#1}{$\displaystyle #2$}}
+% \FTexto* (y \FAtencion*): renglón que presenta lo que sigue («…:»); no se
+% separa del renglón siguiente por un cambio de columna o de página.
+\NewDocumentCommand\FTexto{sO{}m}{\fm@renglon{#2}{#3}\IfBooleanT{#1}{\nobreak}}
+
+\newcommand\FNota[1]{%
+  \par\addvspace{.4mm}%
+  {\leftskip=\fm@sangria\relax\fm@fnota\bandera\noindent #1\par}}
+
+\NewDocumentCommand\FAtencion{sm}{%
+  \par\addvspace{.6mm}%
+  {\leftskip=\fm@sangria\relax\bandera\hangindent=3.3mm\hangafter=0\relax
+   \interlinepenalty=10000\relax
+   \noindent\llap{\fm@puntoRojo\hspace{1.3mm}}#2\par}\IfBooleanT{#1}{\nobreak}}
+
+% Remisión a la derecha. Una Herramienta: \VerHerramienta tal cual
+% («▸ Herramienta, p. 45» o «▸ Herramienta del día 3.4»). Varias: un solo rótulo,
+% «▸ Herramientas: p. 31 · p. 35 · día 7.2», con el mismo enlace y el mismo
+% criterio (página si está en el PDF; si no, día) que \VerHerramienta.
+\newcommand\fm@lugarHerr[1]{\ifcsdef{mx@h@#1@dia}%
+  {\mx@siEtiqueta{herr:#1}{\mx@enlace{herr:#1}{p.~}}{día~\csuse{mx@h@#1@dia}}}%
+  {\mx@faltaid{#1}}}
+\newcommand\FRemite[1]{%
+  \par\nobreak\vspace{.25mm}%
+  {\fDatos\color{gris60}%
+   \leftskip=\dimexpr\fm@sangria\relax plus 1fil\relax\rightskip=0pt\relax\parfillskip=0pt\relax
+   \noindent
+   \def\fm@n{0}\@for\fm@c:=#1\do{\edef\fm@n{\the\numexpr\fm@n+1}}%
+   \ifnum\fm@n=1
+     \mbox{\remite\hspace{.9mm}\VerHerramienta{#1}}%
+   \else
+     \mbox{\remite\hspace{.9mm}Herramientas:}%
+     \def\fm@sepR{\nobreak\hskip .9mm\relax}%
+     \@for\fm@c:=#1\do{\fm@sepR\mbox{\expandafter\fm@lugarHerr\expandafter{\fm@c}}%
+       \def\fm@sepR{\hskip 1.2mm plus .3mm\penalty0\hskip 0pt·\nobreak\hskip 1.2mm\relax}}%
+   \fi
+   \par}}
+
+% Tabla de valores
+\newenvironment{FTabla}[1]
+ {\par\nobreak\addvspace{1mm}\noindent\hspace*{\fm@sangria}%
+  \begingroup\arrayrulecolor{gris35}\setlength\arrayrulewidth{.4pt}%
+  \renewcommand\arraystretch{1.5}\setlength\tabcolsep{1.3mm}%
+  \begin{tabular}{#1}}
+ {\end{tabular}\endgroup\par\addvspace{1mm}}
+
+\endinput

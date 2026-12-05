@@ -1,0 +1,32 @@
+% =====================================================================
+%  Día 7 · Semana 7 (repaso, 80 min, sin oficiales nuevos)
+%  La cabecera del día, el plan, los dos oficiales en frío (MEXT 2006 · Sección 1 · Pregunta 4, MEXT 2024 · Sección 1 · Pregunta 2),
+%  la corrección, los reintentos, la hoja de fórmulas de memoria y
+%  «Registro de trampas» los pone la clase. Aquí solo van:
+%    · Lo esencial de la semana: 8–12 fórmulas o reglas (la clase añade
+%      «la sé / la repaso»), tomadas de los «Lo que te llevas» de la semana;
+%    · el mixto: 4 problemas de intercalado que obligan a ELEGIR entre
+%      las Herramientas de la semana: Volúmenes por secciones; Curvas paramétricas: área y volumen; Vectores paralelos y perpendiculares; Raíces de la unidad y potencias de complejos; Vectores de posición y razones de áreas; Módulo de un número complejo; Permutaciones de cifras; Conteo de caminos en una red; Recurrencias tipo Pascal y combinaciones; Regiones determinadas por cuerdas.
+%  Soluciones en respuestas_dia7.tex; verificación en verificar.py.
+% =====================================================================
+\begin{LoEsencial}
+\Esencial{Si las secciones por planos perpendiculares al eje $x$ tienen área continua $A(x)$ para $a \le x \le b$, el volumen del sólido comprendido entre los planos extremos es $\int_a^b A(x)\,dx$.}
+\Esencial{Si las coordenadas son diferenciables y $x'\ne 0$, la pendiente es $y'/x'$. Para medir el área entre la gráfica y el eje $x$ en una rama con $x$ de clase $C^1$ y estrictamente monótona e $y$ continua, se integra $\lvert y\rvert\,\lvert x'\rvert$ en el parámetro. Si las regiones se solapan y se pide su unión, la parte común se cuenta una vez. Si se pide la región entre dos ramas no negativas, se integra la altura superior menos la inferior en el tramo común.}
+\Esencial{Dos vectores no nulos del plano son paralelos si y solo si su determinante es nulo, y perpendiculares si y solo si su producto escalar es nulo.}
+\Esencial{Para puntos distintos $\mathrm{A}$ y $\mathrm{B}$, $\mathrm{C}$ está en la recta $\mathrm{AB}$ si y solo si $\overrightarrow{\mathrm{AC}}=t\,\overrightarrow{\mathrm{AB}}$ para algún real $t$, también en el espacio. Una componente no nula de $\overrightarrow{\mathrm{AB}}$ fija $t$ a partir de la misma componente de $\overrightarrow{\mathrm{AC}}$; las otras verifican la igualdad.}
+\Esencial{Si $z^n = 1$ para un entero $n \ge 1$, entonces $z^{k+n} = z^k$ para todo entero $k$. Si además $z \ne 1$, la suma de $n$ potencias consecutivas es cero.}
+\Esencial{Si $\mathrm{P}$ es interior a un triángulo no degenerado $\mathrm{ABC}$, su vector de posición es la suma ponderada de los de los vértices. El peso de cada vértice es el área del triángulo formado por $\mathrm{P}$ y el lado opuesto, dividida por el área de $\mathrm{ABC}$.}
+\Esencial{Si $z$ y $u$ representan dos puntos del plano complejo, su distancia es $\lvert z - u\rvert$. Para $r > 0$, la ecuación $\lvert z - u\rvert = r$ describe la circunferencia de centro $u$ y radio $r$.}
+\Esencial{Dos circunferencias de centros distintos, a distancia $d$, y de radios positivos $r$ y $R$ tienen un único punto común si y solo si $d = r + R$ (tangencia exterior) o $d = \lvert r - R\rvert$ (tangencia interior). Tienen dos puntos comunes si $\lvert r - R\rvert < d < r + R$ y ninguno en los demás casos.}
+\Esencial{Al reconstruir una resta de enteros positivos con cifras prescritas, puede sumarse la diferencia al sustraendo por columnas, desde las unidades. En cada columna se conservan las cifras ya usadas y el acarreo. Para enteros de longitud fija se excluye el cero inicial.}
+\Esencial{Con inicio fijo y repeticiones permitidas, se cuentan secuencias de aristas. Para llegar en $k\geq1$ pasos, sumar por cada arista entrante los recorridos de $k-1$ pasos que llegan a su origen. Si se prohíbe repetir vértices y el avance de la red no lo impide por sí solo, registrar también los vértices visitados. Un cruce sin vértice no permite cambiar de arista.}
+\Esencial{Si $T_{i,0}=T_{0,j}=1$ para $i,j\ge 0$ y $T_{i,j}=T_{i-1,j}+T_{i,j-1}$ para $i,j\ge 1$, entonces $T_{i,j}=\binom{i+j}{i}$. En una retícula sin obstáculos cuenta los caminos con $i$ pasos al este y $j$ al norte.}
+\Esencial{Al añadir una cuerda nueva a un disco ya dividido por cuerdas, aparecen $k+1$ regiones adicionales si la cuerda tiene $k$ puntos de corte interiores distintos con las anteriores. Dos cuerdas con cuatro extremos distintos se cruzan si y solo si sus extremos se alternan en la circunferencia.}
+\end{LoEsencial}
+
+\begin{Mixto}
+\Intercalado{Una curva del plano $xy$ está dada por $x=3t$, $y=4-t^2$, con $-2\le t\le 2$. La base de un sólido es la región limitada por esta curva y el eje $x$. Cada sección perpendicular al eje $x$ es un cuadrado con un lado en la base. (a) Hallar la pendiente de la tangente a la curva en $x=3$. (b) Hallar el volumen del sólido.}
+\Intercalado{Los vértices $\mathrm{A}$, $\mathrm{B}$ y $\mathrm{C}$ representan los complejos $1+i$, $7+i$ y $1+7i$, respectivamente. Un punto interior $\mathrm{P}$ cumple $[\mathrm{PBC}]:[\mathrm{PCA}]:[\mathrm{PAB}]=2:3:1$, donde los corchetes indican áreas. Sea $\mathrm{Q}$ la intersección de la recta $\mathrm{AP}$ con el lado $\mathrm{BC}$. (a) Hallar los complejos de $\mathrm{P}$ y $\mathrm{Q}$. (b) Hallar la razón $\mathrm{AP}:\mathrm{PQ}$ y la longitud $\mathrm{PQ}$.}
+\Intercalado{Para ir de $(0,0)$ a $(8,4)$ en una retícula solo se permiten pasos unitarios al este y al norte. Después de cada paso al norte, si queda otro paso al norte, hay que dar al menos un paso al este antes de darlo. (a) Hallar cuántos caminos cumplen esta condición. (b) Hallar cuántos de ellos terminan con un paso al norte.}
+\Intercalado{Hay siete puntos distintos $\mathrm{P}_1,\ldots,\mathrm{P}_7$ dispuestos en ese orden alrededor de una circunferencia. Entre las cuerdas que los unen no habría tres concurrentes en un mismo punto interior, incluso si se trazaran todas. Se trazan todas las cuerdas salvo $\mathrm{P}_1\mathrm{P}_4$. Hallar en cuántas regiones queda dividido el disco.}
+\end{Mixto}

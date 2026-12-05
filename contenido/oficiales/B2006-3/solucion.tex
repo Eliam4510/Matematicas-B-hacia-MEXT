@@ -1,0 +1,131 @@
+% =====================================================================
+%  Cara B · MEXT 2006 · Sección 3 (B2006-3)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+% verif dato: f(x) = 2*x**3
+\FiguraLateral[Caso $p = \frac{1}{2}$: la tangente $l_1$ en $\mathrm{P}\bigl(\frac{1}{2}, \frac{1}{4}\bigr)$ (discontinua) y la otra tangente $l_2$ (continua), que toca la cúbica en $\mathrm{Q}\bigl(-\frac{1}{4}, -\frac{1}{32}\bigr)$ y pasa por $\mathrm{P}$. El ángulo agudo $\theta$ es el que forman ambas.]{solucion}
+\begin{Estrategia}
+Se piden la pendiente de la segunda tangente a $y = 2x^3$ que pasa por un punto $\mathrm{P}$ de la propia curva, $\tan\theta$ para el ángulo agudo que forma con la tangente en $\mathrm{P}$ y el máximo de $\tan\theta$ al variar $p$. MEXT evalúa tres técnicas encadenadas. La tangente en un punto de contacto $t$ debe pasar por $\mathrm{P}$ (\VerHerramienta{CAL.TANGEN}): la ecuación en $t$ es cúbica y ya tiene la \idea{raíz doble $t = p$}, de modo que la otra raíz sale por factorización. El ángulo entre las dos rectas sale de sus pendientes (\VerHerramienta{TRI.ANGREC}). El cociente resultante se acota con MA--MG, con la condición de que la igualdad sea alcanzable (\VerHerramienta{ALG.AMGM}).
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{La pendiente de $l_2$}
+% verif: y = 6*t**2*x - 4*t**3
+\begin{Cuenta}
+\F{$f(x) = 2x^3$, de donde $f'(x) = 6x^2$}{pendiente de la tangente en cada punto}
+\F{\Ini[Tangente en el punto de abscisa $t$:]{y}{= 6t^2(x - t) + 2t^3}}{$y = f'(t)(x - t) + f(t)$}
+\F{\Sig{= 6t^2x - 4t^3}}{}
+\F{Con $t = p$ se obtiene $l_1$, de pendiente $f'(p) = 6p^2$}{la tangente en $\mathrm{P}$}
+\F{La tangente en $t$ pasa por $\mathrm{P}(p, 2p^3)$ si $2p^3 = 6t^2p - 4t^3$, es decir, si\newline
+   \M{2t^3 - 3p\,t^2 + p^3 = 0}}{sustituir $x = p$, $y = 2p^3$ y dividir entre $2$}
+\F{$t = p$ es raíz ($l_1$ pasa por $\mathrm{P}$) y también lo es de la derivada $6t^2 - 6p\,t$: raíz doble}{$2p^3 - 3p^3 + p^3 = 0$ y $6p^2 - 6p^2 = 0$}
+\F{\M{2t^3 - 3p\,t^2 + p^3 = (t - p)^2(2t + p)}}{$(t^2 - 2p\,t + p^2)(2t + p)$, al desarrollar}
+\F{Las raíces son $t = p$ (doble) y $t = -\dfrac{p}{2}$, que es distinta de $p$ porque $p > 0$}{$2t + p = 0$: hay una sola segunda tangente}
+% verif: m_2 = 3*p**2/2
+\F{\M{m_2 = f'\!\left(-\dfrac{p}{2}\right) = 6 \cdot \dfrac{p^2}{4} = \dfrac{3}{2}\,p^2}}{pendiente de $l_2$}
+\F{$f\!\left(-\dfrac{p}{2}\right) = 2\left(-\dfrac{p}{2}\right)^3 = -\dfrac{p^3}{4}$}{ordenada del punto de contacto}
+\F{$l_2$ toca la cúbica en $\mathrm{Q}\!\left(-\dfrac{p}{2}, -\dfrac{p^3}{4}\right)$}{punto de contacto de $l_2$}
+% verif: y = 3*p**2*x/2 + p**3/2
+\F{\Ini[$l_2$:]{y}{= \dfrac{3}{2}p^2\left(x + \dfrac{p}{2}\right) - \dfrac{p^3}{4}}}{$y = m_2(x - t) + f(t)$, con $t = -\frac{p}{2}$}
+\F{\Sig{= \dfrac{3}{2}p^2\,x + \dfrac{p^3}{2}}}{$\frac{3}{4}p^3 - \frac{1}{4}p^3 = \frac{1}{2}p^3$}
+\F{Comprobación: en $x = p$, $\dfrac{3}{2}p^2 \cdot p + \dfrac{p^3}{2} = 2p^3$}{$l_2$ pasa por $\mathrm{P}$}
+\end{Cuenta}
+
+\Parte{(2)}{$\tan\theta$ entre $l_1$ y $l_2$}
+% verif: limpiar
+% verif dato: f(x) = 2*x**3
+% verif: m_1 = 6*p**2; m_2 = 3*p**2/2
+\begin{Cuenta}
+\F{$m_1 = 6p^2$ y $m_2 = \dfrac{3}{2}p^2$: ambas son positivas y $m_1 > m_2$}{pendientes de $l_1$ y $l_2$, con $p > 0$}
+\F{Sean $\alpha$ y $\beta$ las inclinaciones de $l_1$ y $l_2$, con $m_1 = \tan\alpha$ y $m_2 = \tan\beta$: $0 < \beta < \alpha < \dfrac{\pi}{2}$}{la tangente es creciente en $\left(0, \frac{\pi}{2}\right)$}
+\F{El ángulo agudo entre las rectas es $\theta = \alpha - \beta$, con $0 < \theta < \dfrac{\pi}{2}$}{ambas inclinaciones son agudas}
+\F{$1 + m_1 m_2 = 1 + 6p^2 \cdot \dfrac{3}{2}p^2 = 1 + 9p^4 > 0$}{las rectas no son perpendiculares}
+\F{\Ini{\tan\theta}{= \dfrac{m_1 - m_2}{1 + m_1 m_2}}}{tangente de la diferencia, sin valor absoluto: $\tan\theta > 0$}
+\F{\Sig{= \dfrac{6p^2 - \frac{3}{2}p^2}{1 + 9p^4} = \dfrac{\frac{9}{2}p^2}{1 + 9p^4}}}{sustituir $m_1$ y $m_2$}
+\F{\Sig{= \dfrac{9p^2}{2\,(9p^4 + 1)}}}{multiplicar numerador y denominador por $2$}
+\end{Cuenta}
+
+\Parte{(3)}{El valor máximo de $\tan\theta$}
+% verif: limpiar
+\begin{Cuenta}
+\F{Como $p > 0$, dividimos numerador y denominador entre $p^2$:\newline
+   \M{\tan\theta = \dfrac{9p^2}{2(9p^4 + 1)} = \dfrac{9}{2\left(9p^2 + \dfrac{1}{p^2}\right)}}}{$\tan\theta$ es máxima donde el denominador es mínimo}
+\F{$9p^2 > 0$ y $\dfrac{1}{p^2} > 0$ tienen producto constante $9$: \M{9p^2 + \dfrac{1}{p^2} \ge 2\sqrt{9p^2 \cdot \dfrac{1}{p^2}} = 6}}{MA--MG con producto constante}
+\F{Igualdad si y solo si $9p^2 = \dfrac{1}{p^2}$, es decir, $p^4 = \dfrac{1}{9}$}{$p^2 = \frac{1}{3}$ y, con $p > 0$, $p = \frac{1}{\sqrt{3}}$: valor admisible}
+\F{\M{\tan\theta \le \dfrac{9}{2 \cdot 6} = \dfrac{3}{4}}}{el denominador es al menos $2 \cdot 6$}
+\F{La igualdad se alcanza, de modo que $\dfrac{3}{4}$ es el máximo. Con $p^2 = \dfrac{1}{3}$: $m_1 = 2$, $m_2 = \dfrac{1}{2}$ y \M{\tan\theta = \dfrac{2 - \frac{1}{2}}{1 + 2 \cdot \frac{1}{2}} = \dfrac{3}{4}}}{comprobación con el resultado del inciso (2)}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{3}{2}p^2$}\Valor{2}{$\dfrac{9p^2}{2(9p^4 + 1)}$}\Valor{3}{$\dfrac{3}{4}$}}
+
+\begin{Discusion}
+\Apartado{Generalización: el coeficiente de la cúbica}Para $y = kx^3$ con $k > 0$ y $\mathrm{P}(p, kp^3)$ con $p \neq 0$, la tangente en $t$ pasa por $\mathrm{P}$ si y solo si $k\,(2t^3 - 3p\,t^2 + p^3) = 0$: el coeficiente $k$ se cancela y la segunda tangente toca siempre en $t = -p/2$. Lo único que cambia es la escala de las pendientes:
+% verif: limpiar
+% verif dato: f(x) = k*x**3
+% verif: m_1 = 3*k*p**2; m_2 = 3*k*p**2/4
+\begin{Cuenta}
+\F{\M{m_1 = f'(p) = 3kp^2,\qquad m_2 = f'\!\left(-\dfrac{p}{2}\right) = \dfrac{3kp^2}{4}}}{$f'(x) = 3kx^2$}
+\F{$m_1 = \rho\,m_2$ con $\rho = 4$ para todo $k > 0$ y $p \neq 0$}{la razón de las pendientes es fija}
+\end{Cuenta}
+Basta entonces saber cuánto vale el ángulo máximo entre dos rectas de pendientes positivas con razón $\rho > 1$ dada:
+% verif: limpiar
+\begin{Cuenta}
+\F{Si $m_1 = \rho\,m_2$ y $m_2 > 0$: \M{\tan\theta = \dfrac{(\rho - 1)\,m_2}{1 + \rho\,m_2^2} = \dfrac{\rho - 1}{\frac{1}{m_2} + \rho\,m_2}}}{dividir numerador y denominador entre $m_2$}
+\F{\M{\dfrac{1}{m_2} + \rho\,m_2 \ge 2\sqrt{\rho}}, con igualdad si y solo si $m_2 = \dfrac{1}{\sqrt{\rho}}$}{MA--MG: producto constante $\rho$}
+\F{\M{\tan\theta \le \dfrac{\rho - 1}{2\sqrt{\rho}}}, y en la igualdad $m_1 m_2 = \rho\,m_2^2 = 1$}{con $\rho = 4$: $\dfrac{3}{2 \cdot 2} = \dfrac{3}{4}$}
+\end{Cuenta}
+El máximo $\frac{3}{4}$ no depende de $k$ (el ángulo máximo es $\arctan\frac{3}{4}$, aproximadamente $36.9^\circ$), y se alcanza siempre con pendientes $m_2 = \frac{1}{2}$ y $m_1 = 2$ (en el problema, $k = 2$ y $p = 1/\sqrt{3}$). La condición $m_1 m_2 = 1$ significa que las inclinaciones son complementarias, $\alpha + \beta = \frac{\pi}{2}$: las dos tangentes son simétricas respecto de la recta de pendiente $1$.
+
+\Apartado{La matemática detrás: la raíz doble y las tangentes por un punto de la curva}Sea $f$ dos veces derivable y $\mathrm{P}(p, f(p))$ un punto de su gráfica. La tangente en el punto de abscisa $t$ pasa por $\mathrm{P}$ si y solo si $\Phi(t) = 0$. En $t=p$ se anulan tanto $\Phi$ como su derivada.
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\Phi(t) = f(t) + f'(t)\,(p - t) - f(p)}}{altura, en $x = p$, de la tangente en $t$, menos $f(p)$}
+\F{$\Phi(p) = f(p) + f'(p) \cdot 0 - f(p) = 0$}{la tangente en $\mathrm{P}$ pasa por $\mathrm{P}$}
+\F{\M{\Phi'(t) = f'(t) + f''(t)\,(p - t) - f'(t) = f''(t)\,(p - t)}}{derivada del producto $f'(t)\,(p - t)$}
+\F{$\Phi'(p) = f''(p) \cdot 0 = 0$}{cuando $\Phi$ es un polinomio, la raíz es al menos doble}
+% verif dato: f(x) = 2*x**3
+\F{Para $f(x) = 2x^3$: \M{\Phi(t) = 2t^3 + 6t^2(p - t) - 2p^3 = -2\,(2t^3 - 3p\,t^2 + p^3)}}{la ecuación de la Solución, multiplicada por $-2$}
+\end{Cuenta}
+Para una cúbica, el factor $(t-p)^2$ ya se conoce y la tercera raíz sale del cociente. Si $f''$ es continua en $p$, el cociente $\bigl(\Phi'(t)-\Phi'(p)\bigr)/(t-p)=-f''(t)$ tiende a $-f''(p)$. En una cúbica, si $f''(p)=0$, también se anula $\Phi''(p)$ y la raíz es triple. Aquí $f''(x) = 12x$ se anula en $p = 0$, donde $\Phi(t) = -4t^3$ solo tiene la raíz triple $t = 0$ y no hay segunda tangente: por eso el enunciado exige $p > 0$. Para $p < 0$ la simetría $f(-x) = -f(x)$ de la cúbica da las mismas pendientes $6p^2$ y $\frac{3}{2}p^2$, de modo que $\tan\theta$ solo depende de $p^2$.
+
+Dos rectas que se cortan forman dos ángulos, $\theta$ y $\pi - \theta$, con $\tan(\pi - \theta) = -\tan\theta$. La condición $0 < \theta < \frac{\pi}{2}$ del enunciado elige el agudo, cuya tangente es positiva: en general $\tan\theta = \left\lvert \frac{m_1 - m_2}{1 + m_1 m_2} \right\rvert$ (\VerHerramienta{TRI.ANGREC}). Aquí el valor absoluto no hace falta, porque $m_1 - m_2 > 0$ y $1 + m_1 m_2 > 0$.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif dato: f(x) = 2*x**3
+\begin{MetodoDirecto}{Método directo}{≈ 1 min para el inciso (1) · suma de raíces (Vieta)}
+\begin{Cuenta}
+\F{La tangente en $t$, $y = 6t^2x - 4t^3$, corta la cúbica donde $2x^3 - 6t^2x + 4t^3 = 0$, ecuación sin término en $x^2$}{igualar $2x^3 = 6t^2x - 4t^3$}
+\F{Sus raíces son $t$ (doble, por la tangencia) y una tercera $x_3$ que cumple $2t + x_3 = 0$}{la suma de las raíces es $0$ (\VerHerramienta{ALG.VIETA3})}
+\F{Si esa tangente pasa por $\mathrm{P}$ y no es $l_1$ ($t \neq p$), $\mathrm{P}$ es el tercer punto común: $x_3 = p$ y $t = -\dfrac{p}{2}$}{$2t + p = 0$}
+\F{$m_2 = 6t^2 = 6 \cdot \dfrac{p^2}{4} = \dfrac{3}{2}\,p^2$}{$f'(t) = 6t^2$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · la Solución: $\Phi(t) = 0$ y factorización con la raíz doble conocida}
+La ecuación de contacto se plantea para cualquier gráfica derivable. Con una cúbica es seguro, aunque obliga a factorizar; el atajo de Vieta exige que la tangente vuelva a cortar la cúbica y que falte el término en $x^2$. En $2t+x_3=0$, $t$ es la abscisa de contacto de $l_2$ y $x_3=p$, porque $l_2$ pasa por $\mathrm{P}$. Si se aplica esa relación a $l_1$, con contacto en $p$, se obtiene su otro corte, $x_3=-2p$. La tangente en $x=-2p$ tiene pendiente $24p^2$ y en $x=p$ vale $56p^3$, distinto de la ordenada $2p^3$ de $\mathrm{P}$ para $p>0$. Si se olvida el atajo, la factorización sigue disponible, pues la raíz doble $t=p$ se conoce desde el principio.
+\TituloMetodo{Inciso (3) con la derivada}{≈ 3 min · siempre válido; MA--MG ahorra el cociente y toma 1 min}
+% verif: limpiar
+\begin{Cuenta}
+\F{Con $v = p^2 > 0$: \M{T(v) = \dfrac{9v}{2(9v^2 + 1)},\qquad T'(v) = \dfrac{9\,(1 - 9v^2)}{2\,(9v^2 + 1)^2}}}{regla del cociente}
+\F{Numerador de $T'$: $9(9v^2 + 1) - 9v \cdot 18v = 9(1 - 9v^2)$}{$(9v)'(9v^2 + 1) - 9v\,(9v^2 + 1)'$, sin el factor $\frac{1}{2}$}
+\F{$T'(v) > 0$ en $\left(0, \dfrac{1}{3}\right)$, $T'\!\left(\dfrac{1}{3}\right) = 0$ y $T'(v) < 0$ en $\left(\dfrac{1}{3}, \infty\right)$: máximo global $T\!\left(\dfrac{1}{3}\right) = \dfrac{3}{4}$}{único crítico, de $+$ a $-$, en $(0, \infty)$ (\VerHerramienta{CAL.EXTR})}
+\end{Cuenta}
+
+\Apartado{Problemas con la misma idea}Imponer una condición sobre la abscisa de contacto de una tangente que debe pasar por un punto dado es también el planteamiento de \VerProblema{B2010-7}, con una curva logarítmica y un punto que no está en la curva. \VerProblema{B2025-2} también pregunta por tangentes, en ese caso comunes a dos curvas. La tercera intersección de una cúbica con una recta, hallada por la suma de raíces, es la idea de \VerProblema{B2023-1-4}. La tangente en un punto de abscisa paramétrica y el extremo de una magnitud que depende de esa abscisa son el esquema de \VerProblema{B2012-2}. El máximo de la tangente de un ángulo que depende de un parámetro aparece en \VerProblema{B2010-5}, y la minimización de una suma de dos términos positivos de producto constante, en el último inciso de \VerProblema{B2017-2}.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Con $m_1 = 6p^2$ y $m_2 = \frac{3}{2}p^2$, la tangente del ángulo es la diferencia de pendientes: $\tan\theta = m_1 - m_2 = \frac{9}{2}\,p^2$. Esta expresión crece sin cota con $p$, de modo que (3) no tendría máximo.}
+\DondeError{La diferencia de pendientes es solo el numerador de $\tan(\alpha - \beta)$: falta el denominador $1 + m_1 m_2 = 1 + 9p^4$, que no es despreciable cuando las pendientes son grandes. Que la pregunta (3) pida un máximo y la expresión no lo tenga es ya una señal de error.}
+\Comprobacion{Con $p = 1$ las pendientes son $6$ y $\frac{3}{2}$, ambas mayores que $1$: las dos inclinaciones están entre $45^\circ$ y $90^\circ$, de modo que el ángulo entre las rectas es menor que $45^\circ$ y $\tan\theta < 1$. La fórmula errónea da $\frac{9}{2}$; la correcta, $\frac{9}{20}$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Las tangentes a $y = f(x)$ que pasan por un punto $\mathrm{P}(p, f(p))$ de la curva se hallan con $f(t) + f'(t)(p - t) = f(p)$; si $f$ es dos veces derivable, $\Phi(p)=\Phi'(p)=0$ para $\Phi(t)=f(t)+f'(t)(p-t)-f(p)$. Si $f$ es un polinomio, $(t-p)^2$ divide a $\Phi$. En una cúbica de términos $ax^3 + bx^2 + \dots$, la otra tangente toca en $t = \frac{1}{2}\left(-\frac{b}{a} - p\right)$, distinto de $p$ salvo si $p = -\frac{b}{3a}$ (punto de inflexión).
+\Regla El ángulo agudo $\theta$ entre rectas de pendientes $m_1$ y $m_2$, con $m_1 m_2 \neq -1$, cumple $\tan\theta = \left\lvert \frac{m_1 - m_2}{1 + m_1 m_2} \right\rvert$: la diferencia de pendientes sola no es la tangente del ángulo. El valor absoluto se elimina si se conocen los signos de $m_1 - m_2$ y de $1 + m_1 m_2$.
+\Regla Para $\lambda, \mu, \nu, u > 0$, $\frac{\lambda\,u}{\mu u^2 + \nu} = \frac{\lambda}{\mu u + \nu/u} \le \frac{\lambda}{2\sqrt{\mu\nu}}$, con igualdad en $u = \sqrt{\nu/\mu}$; esa cota es el máximo solo si ese valor de $u$ es admisible.
+\end{LoQueTeLlevas}

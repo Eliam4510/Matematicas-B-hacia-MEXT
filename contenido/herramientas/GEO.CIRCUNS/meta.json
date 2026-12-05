@@ -1,0 +1,10 @@
+{
+  "codigo": "GEO.CIRCUNS",
+  "tipo": "herramienta",
+  "nombre": "Circunferencia circunscrita y ángulo central",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

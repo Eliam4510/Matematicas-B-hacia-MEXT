@@ -1,0 +1,17 @@
+{
+  "id": "B2015-1-5",
+  "tipo": "oficial",
+  "estado": "verificado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "CMB.PERM"
+  ],
+  "problemas_citados": [],
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_variacion": 4,
+  "nivel_transferencia": 2,
+  "nivel_combinada": 3,
+  "nivel_intencion": 4
+}

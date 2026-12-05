@@ -1,0 +1,48 @@
+% Figura de la solución · MEXT 2009 · Sección 1 · Pregunta 3
+% y = x^2 entre las rectas y = -x y y = 2x + 1. Cortes con y = -x: x = -1 y x = 0;
+% con y = 2x + 1: x = 1 - sqrt(2) = -0.4142 y x = 1 + sqrt(2) = 2.4142.
+% La solución 0 < x < 1 + sqrt(2) (azul, sobre el eje x) es el tramo en que la parábola
+% queda por encima de y = -x y por debajo de y = 2x + 1.
+% Ventana x en [-1.4, 2.8], y en [-1.0, 6.6]. Escala 6.6 mm por unidad en x y 4.2 mm en y,
+% para que los tres cortes próximos al origen se distingan. y = 2x + 1 lleva su rótulo
+% inclinado sobre su trazo; y = x^2 e y = -x, junto a su extremo izquierdo (la parábola
+% encima del suyo y la recta debajo del suyo). Marcas en x = -1 y en 1 + sqrt(2).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=6.6mm, y=4.2mm,
+  xmin=-1.4, xmax=2.8, ymin=-1.0, ymax=6.6,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick={-1, 2.41421}, ytick=\empty,
+  xticklabels={$-1$, $1 + \sqrt{2}$},
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south, yshift=1.8mm, inner sep=1.2pt},
+]
+% guías punteadas desde los cortes en x = -1 y x = 1 + sqrt(2) hasta el eje x
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:-1,1) -- (axis cs:-1,0)
+  (axis cs:2.41421,5.82843) -- (axis cs:2.41421,0);
+% referencias: las dos rectas (discontinuas), cada una con su rótulo sobre el trazo
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-1.4:0.7, samples=2] {-x};
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-0.45:2.75, samples=2] {2*x + 1}
+  node[pos=.62, sloped, above, inner sep=2pt, text=gris60, font=\sffamily\fontsize{8}{9}\selectfont] {$y = 2x + 1$};
+% parábola y = x^2 (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=-1.4:2.55, samples=100, smooth] {x^2};
+% la solución sobre el eje x (elemento buscado)
+\draw[line width=1.6pt, color=azul] (axis cs:0,0) -- (axis cs:2.41421,0);
+% cortes de la parábola con las rectas (resultados)
+\fill[color=azul] (axis cs:-1,1) circle[radius=.65mm];
+\fill[color=azul] (axis cs:0,0) circle[radius=.65mm];
+\fill[color=azul] (axis cs:-0.41421,0.17157) circle[radius=.65mm];
+\fill[color=azul] (axis cs:2.41421,5.82843) circle[radius=.65mm];
+% rótulos: la parábola y la recta y = -x junto a sus extremos izquierdos (la parábola por
+% encima, la recta por debajo); el 0, abajo a la izquierda del origen
+\node[anchor=south east, inner sep=1.2pt] at (axis cs:-1.4,1.96) {$y = x^2$};
+\node[anchor=north east, inner sep=1.2pt, text=gris60, font=\sffamily\fontsize{8}{9}\selectfont] at (axis cs:-1.4,1.4) {$y = -x$};
+\node[anchor=north east, inner sep=1pt] at (axis cs:-0.12,-0.12) {$0$};
+\end{axis}
+\end{tikzpicture}%

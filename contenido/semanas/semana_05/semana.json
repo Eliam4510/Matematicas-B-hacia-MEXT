@@ -1,0 +1,15 @@
+{
+  "semana": 5,
+  "titulo": "Geometría, cónicas e integral definida",
+  "lema": "Un ángulo inscrito, una distancia al centro, un cero del integrando: cada caso se decide antes de calcular.",
+  "presentacion": "La semana recorre la geometría de la circunferencia: cuadriláteros y polígonos inscritos, rectas concurrentes y bisectrices, intersecciones y tangencias, circunferencias secantes y focos de la parábola y de la elipse, además del volumen de pirámides. Cierra con la integral definida, por partes y con valor absoluto. Estos temas aparecen cada año en el examen y casi siempre exigen decidir un caso antes de calcular: de qué lado queda un vértice o un centro, qué signo tiene una función, si un punto es exterior o interior. El día 7 mezcla las herramientas de la semana con otras de las semanas anteriores bajo reloj.",
+  "dias": {
+    "1": "Cuadrilátero cíclico",
+    "2": "Polígonos inscritos y geometría 3D",
+    "3": "Concurrencia, bisectriz y circunferencia con recta",
+    "4": "Tangencia",
+    "5": "Circunferencias secantes y cónicas",
+    "6": "Elipses e integrales definidas"
+  },
+  "estado": "terminado"
+}

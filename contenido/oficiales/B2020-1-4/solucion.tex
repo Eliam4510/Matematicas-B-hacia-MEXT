@@ -1,0 +1,71 @@
+% =====================================================================
+%  Cara B · MEXT 2020 · Sección 1 · Pregunta 4 (B2020-1-4)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Modelo: contenido/oficiales/B2019-1-3/.
+% =====================================================================
+\begin{Estrategia}
+El divisor $x^2(x - 1)$ tiene grado 3, así que el resto es $r(x) = px^2 + qx + s$: tres incógnitas. Según el teorema del resto (\VerHerramienta{ALG.RESTO}), $r$ y $f$ toman los mismos valores en las raíces del divisor, y en una raíz doble también las mismas derivadas: aquí, $x = 0$ es raíz doble y $x = 1$ es simple, tres condiciones. MEXT evalúa además un detalle fino: el primer dato da también $f^{\prime}(1)$, pero \idea{ese valor sobra}, porque $(x - 1)^2$ no divide a $x^2(x - 1)$. En cambio, $x^2$ sí lo divide: de ahí salen $q$ y $s$, y $f(1)$ da $p$.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif dato: f(x) = 5*x**3 - 8*x**2 + 2*x + 3
+% verif: p = -3; q = 2; s = 3; r(x) = p*x**2 + q*x + s
+\begin{Cuenta}
+\F{Sea $r(x) = px^2 + qx + s$ el resto: $f(x) = x^2(x - 1)\,Q(x) + r(x)$}{división: el resto tiene grado menor que 3}
+\F{Primer dato: $f(x) = (x - 1)^2 A(x) + x + 1$, de donde $f(1) = 1 + 1 = 2$}{el sumando con $(x - 1)^2$ se anula}
+\F{Al dividir $f(x) = x^2\bigl((x - 1)\,Q(x) + p\bigr) + qx + s$ entre $x^2$, el resto es $qx + s$}{los dos primeros sumandos son múltiplos de $x^2$ y $qx + s$ tiene grado menor que 2}
+\F{Segundo dato: ese resto es $2x + 3$, de donde $q = 2$ y $s = 3$}{unicidad del resto}
+\F{$f(1) = r(1) = p + q + s = p + 5 = 2$, de donde $p = -3$ y $r(x) = -3x^2 + 2x + 3$}{teorema del resto con divisor $x - 1$: $x^2(x - 1)Q$ se anula en $1$; primer dato}
+\F{Comprobación: $r(0) = 3$, $r'(0) = 2$ y $r(1) = -3 + 2 + 3 = 2$}{coinciden con $f(0) = 3$, $f'(0) = 2$ y $f(1) = 2$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$-3$}\Valor{2}{2}\Valor{3}{3}}
+
+\begin{Discusion}
+\Apartado{Generalización}Con $\gamma x + \delta$ como resto entre $(x - 1)^2$ y $\alpha x + \beta$ como resto entre $x^2$, la misma cuenta da el resto entre $x^2(x - 1)$:
+% verif: limpiar
+% verif: p = 1 + 1 - 2 - 3
+\begin{Cuenta}
+\F{$r(x) = px^2 + \alpha x + \beta$ y $r(1) = p + \alpha + \beta = \gamma + \delta$, de donde $p = \gamma + \delta - \alpha - \beta$}{mismo resto entre $x^2$; $f(1)$ es el valor en $1$ del resto entre $(x - 1)^2$}
+\F{Con $\gamma = 1$, $\delta = 1$, $\alpha = 2$ y $\beta = 3$: $p = 1 + 1 - 2 - 3 = -3$}{la respuesta del problema}
+\end{Cuenta}
+Del primer resto solo cuenta la suma $\gamma + \delta = f(1)$; el coeficiente $\gamma = f^{\prime}(1)$ no interviene por separado.
+
+\Apartado{La matemática detrás: el teorema chino del resto}Si $D_1$ y $D_2$ no tienen factor común (ni raíces comunes, reales o complejas), los restos de $f$ entre $D_1$ y $D_2$ determinan el resto entre $D_1 D_2$. Aquí, $D_1 = x^2$ y $D_2 = x - 1$:
+% verif: limpiar
+% verif: u = 5; v = -8
+\begin{Cuenta}
+\F{El resto de $f$ entre $x - 1$ es $f(1) = 2$, el que deja $x + 1$, resto entre $(x - 1)^2$}{$x - 1$ divide a $(x - 1)^2$; el dato $f^{\prime}(1)$ se pierde}
+\F{Dos polinomios de grado menor que 3 con el mismo resto entre $x^2$ y el mismo valor en $1$ difieren en $x^2 h(x)$, que se anula en $1$; como $x^2$ vale $1$ en $1$, $h(1) = 0$ y $x - 1$ divide a $h$}{misma división entre $x^2$; teorema del resto aplicado a $h$}
+\F{La diferencia es entonces un múltiplo de $x^2(x - 1)$ de grado menor que 3, es decir, $0$}{un múltiplo no nulo de $x^2(x - 1)$ tiene grado $\ge 3$}
+\F{Con $D_2 = (x - 1)^2$, los cuatro datos $f(0)$, $f^{\prime}(0)$, $f(1)$ y $f^{\prime}(1)$ determinan el resto $R_4$ de $f$ entre $x^2(x - 1)^2$, de grado menor que 4: dos restos difieren en un polinomio con las raíces dobles $0$ y $1$, luego nulo}{un polinomio no nulo de grado menor que 4 no tiene cuatro raíces}
+\F{$R_4 = ux^3 + vx^2 + 2x + 3$; $R_4(1) = u + v + 5 = 2$ y $R_4'(1) = 3u + 2v + 2 = 1$ dan $u = 5$ y $v = -8$}{segundo dato; valor y derivada en $1$}
+\F{\Ini{R_4(x)}{= 5x^3 - 8x^2 + 2x + 3}}{}
+\F{\Sig{= 5x^2(x - 1) + \bigl(-3x^2 + 2x + 3\bigr)}}{$x^2(x - 1)$ divide a $x^2(x - 1)^2$: el resto de $f$ entre $x^2(x - 1)$ es $-3x^2 + 2x + 3$}
+\end{Cuenta}
+
+\Apartado{Método directo y método general}El método de la Solución es el directo, de unos 2 min: copia el resto entre $x^2$, pero exige que un factor del divisor nuevo tenga ya su resto. El general, de unos 3 min, impone valores y derivadas en las raíces:
+\TituloMetodo{Método general}{≈ 3 min · valor y derivada en las raíces del divisor}
+% verif: limpiar
+% verif dato: f(x) = 5*x**3 - 8*x**2 + 2*x + 3
+% verif: p = -3; q = 2; s = 3; r(x) = p*x**2 + q*x + s
+\begin{Cuenta}
+\F{$f(x) = x^2 B(x) + 2x + 3$ da $f(0) = 3$ y $f^{\prime}(0) = 2$; con $r(x) = px^2 + qx + s$: $r(0) = s = 3$ y $r^{\prime}(0) = q = 2$}{raíz doble $0$: valor y derivada}
+\F{$r(1) = f(1) = 2$: $p + 2 + 3 = 2$, de donde $p = -3$}{raíz simple $1$: solo el valor}
+\end{Cuenta}
+«Valor y derivada en la raíz doble» es la lectura de \VerProblema{B2018-1-3} y \VerProblema{B2015-3}; reducir módulo un divisor, la de \VerProblema{B2008-1-2} y \VerProblema{B2010-2}.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $f$ y $r$ deben dar el mismo resto entre $(x - 1)^2$, exigir $r(1) = 2$ y $r^{\prime}(1) = 1$. Con $q = 2$ y $s = 3$: $r(1) = p + 5 = 2$ da $p = -3$, y $r^{\prime}(1) = 2p + 2 = 1$ da $p = -1/2$. Dos valores de $p$ distintos.}
+\DondeError{El divisor $x^2(x - 1)$ contiene el factor $x - 1$ una sola vez: $r$ y $f$ coinciden en el valor en $x = 1$, no en la derivada. Las derivadas se igualan solo en una raíz doble del divisor, aquí $x = 0$. Con $p = -3$, $r^{\prime}(1) = -4 \neq 1 = f^{\prime}(1)$.}
+\Comprobacion{Contar las condiciones por raíz: bastan $f(0)$ y $f^{\prime}(0)$ por la raíz doble y $f(1)$ por la simple. Sobra la que excede la multiplicidad de la raíz en el divisor nuevo, aquí $f^{\prime}(1)$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla El resto de dividir $f$ entre $D$ toma, en cada raíz de $D$, el valor de $f$, y en una raíz doble también el de $f^{\prime}$. Si las raíces de $D$, reales o complejas, son simples o dobles, son tantas condiciones como el grado de $D$; la que un dato aporta de más, como $f^{\prime}$ en una raíz simple, no se impone.
+\Regla Si $D_1$ divide a $D$, el resto de $f$ entre $D$ deja, entre $D_1$, el mismo resto que $f$.
+\end{LoQueTeLlevas}

@@ -1,0 +1,51 @@
+% =====================================================================
+%  Herramienta · Bisectriz de un ángulo (GEO.BISEC)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2019 · Sección 1 · Pregunta 2). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[La bisectriz $\mathrm{OD}$ forma con $\mathrm{OA}$ y con $\mathrm{OB}$ los dos ángulos iguales marcados, y $\mathrm{AD} : \mathrm{DB} = a : b$.]{herramienta}
+\begin{Resultado}
+Sean $\mathrm{O}$, $\mathrm{A}$ y $\mathrm{B}$ tres puntos, con $\mathrm{A}$ y $\mathrm{B}$ distintos de $\mathrm{O}$ y $\mathrm{O}$ fuera de la recta $\mathrm{AB}$, de modo que $\theta = \angle\mathrm{AOB} \in (0, \pi)$. Sean $a = \mathrm{OA}$, $b = \mathrm{OB}$, $\vec{u} = \overrightarrow{\mathrm{OA}}/a$ y $\vec{v} = \overrightarrow{\mathrm{OB}}/b$ los vectores unitarios de los dos lados. La bisectriz interior de $\theta$ cumple:
+\begin{Lista}
+\item \Entrada{Dirección:} es la de \idea{la suma de los vectores unitarios}, $\vec{u} + \vec{v} \neq \vec{0}$. Si $\mathrm{OA}$ está sobre el semieje $x > 0$ y $\mathrm{B}$ en el semiplano $y > 0$, su pendiente es $\tan\frac{\theta}{2} = \frac{\sin\theta}{1 + \cos\theta} = \frac{1 - \cos\theta}{\sin\theta}$.
+\item \Entrada{Razón:} corta al segmento $\mathrm{AB}$ en el punto $\mathrm{D} = \frac{b\,\mathrm{A} + a\,\mathrm{B}}{a + b}$, y $\frac{\mathrm{AD}}{\mathrm{DB}} = \frac{a}{b}$: $\mathrm{D}$ queda más cerca del vértice del lado menor.
+\item \Entrada{Equidistancia:} un punto interior al ángulo está en la bisectriz si y solo si equidista de las rectas $\mathrm{OA}$ y $\mathrm{OB}$. Los puntos que equidistan de las dos rectas forman la bisectriz interior y la exterior, perpendiculares entre sí.
+\end{Lista}
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Con $\vec{u}$ y $\vec{v}$ unitarios, $\vec{u}\cdot\vec{v} = \cos\theta$. Para $\vec{w} = \vec{u} + \vec{v}$:\newline
+   \M{\lvert\vec{w}\rvert^2 = 1 + 2\cos\theta + 1 = 2(1 + \cos\theta) > 0}}{$\theta \in (0, \pi)$ da $\cos\theta > -1$: $\vec{w} \neq \vec{0}$}
+\F{Producto escalar con $\vec{w}$:\newline
+   \M{\vec{u}\cdot\vec{w} = 1 + \cos\theta = \vec{v}\cdot\vec{w}}\newline
+   Los cosenos de los ángulos de $\vec{w}$ con $\vec{u}$ y con $\vec{v}$ coinciden, y $\vec{w}$ apunta al interior de $\theta$.}{$\cos$ inyectivo en $[0, \pi]$; coeficientes positivos en $\vec{u}$ y $\vec{v}$}
+\F{Con $\mathrm{OA}$ sobre el eje $x$: $\vec{u} = (1, 0)$ y $\vec{v} = (\cos\theta, \sin\theta)$, luego $\vec{w} = (1 + \cos\theta,\ \sin\theta)$.}{$\vec{v}$ forma el ángulo $\theta$ con el eje $x$}
+\F{\M{\dfrac{\sin\theta}{1 + \cos\theta} = \dfrac{2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}{2\cos^2\frac{\theta}{2}} = \tan\dfrac{\theta}{2}}}{ángulo doble, con $\cos\frac{\theta}{2} > 0$}
+\F{\M{\dfrac{\sin\theta}{1 + \cos\theta} = \dfrac{1 - \cos\theta}{\sin\theta}}}{$\sin^2\theta = 1 - \cos^2\theta$}
+\F{Como $\vec{u}$ y $\vec{v}$ no son paralelos, todo punto es $\mathrm{P} = \mathrm{O} + s\,\vec{u} + t\,\vec{v}$, y está dentro del ángulo si y solo si $s, t > 0$. Entonces\newline
+   \M{d(\mathrm{P}, \mathrm{OA}) = \lvert t\rvert\sin\theta, \qquad d(\mathrm{P}, \mathrm{OB}) = \lvert s\rvert\sin\theta}}{$d(\mathrm{P}, \mathrm{OA}) = \lvert\det(\vec{u}, \overrightarrow{\mathrm{OP}})\rvert$, con $\lvert\det(\vec{u}, \vec{v})\rvert = \sin\theta$}
+\F{\M{d(\mathrm{P}, \mathrm{OA}) = d(\mathrm{P}, \mathrm{OB}) \iff \lvert t\rvert = \lvert s\rvert \iff t = \pm s}}{$t = s$: dirección $\vec{u} + \vec{v}$ (interior); $t = -s$: dirección $\vec{u} - \vec{v}$ (exterior), perpendicular a la otra}
+\F{Sea $\mathrm{D} = \dfrac{b\,\mathrm{A} + a\,\mathrm{B}}{a + b}$, combinación convexa de $\mathrm{A}$ y $\mathrm{B}$ y por tanto punto de $\mathrm{AB}$. Con $\mathrm{O}$ de origen, $\mathrm{A} = a\,\vec{u}$ y $\mathrm{B} = b\,\vec{v}$:\newline
+   \M{\mathrm{D} = \dfrac{ab\,\vec{u} + ab\,\vec{v}}{a + b} = \dfrac{ab}{a + b}\,(\vec{u} + \vec{v})}}{múltiplo de $\vec{w}$: $\mathrm{D}$ está en la bisectriz}
+\F{\M{\mathrm{D} - \mathrm{A} = \dfrac{a}{a + b}\,(\mathrm{B} - \mathrm{A})}\newline
+   \M{\mathrm{B} - \mathrm{D} = \dfrac{b}{a + b}\,(\mathrm{B} - \mathrm{A})}}{$\mathrm{D}$ es el único punto común de la bisectriz y la recta $\mathrm{AB}$}
+\F{Por tanto\newline
+   \M{\dfrac{\mathrm{AD}}{\mathrm{DB}} = \dfrac{a}{b}}\FinDemostracion}{cociente de los dos coeficientes}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Se pide la ecuación, la pendiente o la dirección de la bisectriz de un ángulo dado por tres puntos o por dos rectas que se cortan: se normalizan los dos lados y se suman o, si un lado está sobre el semieje $x > 0$ y el otro en el semiplano $y > 0$, la pendiente es $\tan\frac{\theta}{2}$ (con el otro lado en $y < 0$, es $-\tan\frac{\theta}{2}$). Si las rectas vienen dadas por sus ecuaciones $p_1 x + q_1 y + r_1 = 0$ y $p_2 x + q_2 y + r_2 = 0$, la equidistancia
+\[ \frac{\lvert p_1 x + q_1 y + r_1\rvert}{\sqrt{p_1^2 + q_1^2}} = \frac{\lvert p_2 x + q_2 y + r_2\rvert}{\sqrt{p_2^2 + q_2^2}} \]
+da las dos bisectrices (un signo para cada una) y se conserva la que pasa entre las semirrectas del ángulo.
+\item Se pide el punto en que la bisectriz corta al lado opuesto, o una longitud que depende de la razón $\mathrm{AD} : \mathrm{DB} = a : b$: el teorema de la bisectriz la da sin trigonometría.
+\item Dos tangentes trazadas desde un punto exterior a una circunferencia son simétricas respecto de la recta que une ese punto con el centro, que es la bisectriz de su ángulo (el centro equidista de ambas, a la distancia del radio). Esa simetría da una tangente a partir de la otra, como en \VerProblema{B2019-1-4}.
+\item El ángulo mitad de uno notable da valores como $\tan 15^\circ = \frac{1 - \cos 30^\circ}{\sin 30^\circ} = 2 - \sqrt{3}$, el que sostiene \VerProblema{B2020-1-5}. La recta que une $(-1, 0)$ con el punto $\mathrm{P}(\cos\varphi, \sin\varphi)$ de la circunferencia unidad tiene la dirección de $(1, 0) + (\cos\varphi, \sin\varphi)$, suma de dos vectores unitarios, y pendiente $\tan\frac{\varphi}{2}$: es paralela a la bisectriz del ángulo que forman el eje $x$ positivo y $\overrightarrow{\mathrm{OP}}$, lectura geométrica de la pendiente en \VerProblema{B2017-1-4}.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+La bisectriz no es en general la mediana ni la altura: $\overrightarrow{\mathrm{OA}} + \overrightarrow{\mathrm{OB}}$, sin normalizar, apunta al punto medio de $\mathrm{AB}$ y solo da la bisectriz si $\mathrm{OA} = \mathrm{OB}$ (rombo); con $\mathrm{A}(4, 0)$ y $\mathrm{B}(0, 3)$, la bisectriz es $y = x$ y esa suma apunta a $(4, 3)$. Si $\theta = \pi$ ($\mathrm{O}$ entre $\mathrm{A}$ y $\mathrm{B}$, alineados), $\vec{u} + \vec{v} = \vec{0}$ y la bisectriz es la perpendicular a la recta por $\mathrm{O}$. Además, la equidistancia sola no distingue la bisectriz interior de la exterior: entre las dos rectas que resultan se elige la que pasa entre las semirrectas $\mathrm{OA}$ y $\mathrm{OB}$.
+\end{CuandoNoSirve}
+\end{Herramienta}

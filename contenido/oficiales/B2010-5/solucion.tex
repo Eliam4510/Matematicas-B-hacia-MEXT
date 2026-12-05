@@ -1,0 +1,142 @@
+% =====================================================================
+%  Cara B · MEXT 2010 · Problema 5 (B2010-5)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Los comentarios «% verif» declaran los
+%  valores con los que verificar.py comprueba cada renglón.
+% =====================================================================
+% verif dato: f(t) = (t + 3)/(t**2 + 1)
+\FiguraLateral[Los puntos $\mathrm{A}$, $\mathrm{B}$, $\mathrm{C}$ y $\mathrm{D}$, y el punto $\mathrm{P}$ de abscisa $\sqrt{10} - 3$, donde $\theta$ (en azul) es máximo. Los ángulos $\alpha$ y $\beta$ son los que forman con el eje $x$ los rayos $\mathrm{PA}$ y $\mathrm{PB}$.]{solucion}
+\begin{Estrategia}
+El enunciado guía el problema en cuatro tramos: expresar $\tan\alpha$ y $\tan\beta$ con triángulos rectángulos, obtener $\tan\theta$ como función de $t$, derivarla y resolver $f'(t) = 0$ dentro del segmento. MEXT evalúa tres decisiones. La primera es ver que $\alpha$, $\theta$ y $\beta$ llenan el ángulo llano en $\mathrm{P}$, de modo que \idea{$\theta = \pi - (\alpha + \beta)$} y $\tan\theta = -\tan(\alpha + \beta)$ (\VerHerramienta{TRI.TANSUM}). La segunda es justificar que maximizar $\theta$ equivale a maximizar $\tan\theta$. Aquí se comprueba que $\theta$ permanece en la rama $0 < \theta < \frac{\pi}{2}$ (\VerHerramienta{CAL.EXTR}). La tercera es descartar la raíz de la derivada que cae fuera del segmento y reconocer, por el cambio de signo, que la otra es un máximo. La Solución sigue ese camino con la derivada; la Discusión da dos atajos que no derivan: la circunferencia tangente al eje, que sitúa el punto en dos minutos, y la desigualdad MA--MG.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Las tangentes de $\alpha$ y $\beta$ (casillas \cnum{A} a \cnum{D})}
+% verif: AC = 2; PC = 1 - t; BD = 1; PD = t + 1
+\begin{Cuenta}
+\F{Sea $\mathrm{P}(t, 0)$ con $-1 < t < 1$. Como $\mathrm{A}$ y $\mathrm{C}$ tienen abscisa $1$, y $\mathrm{B}$ y $\mathrm{D}$ abscisa $-1$, los triángulos $\triangle\mathrm{APC}$ y $\triangle\mathrm{BPD}$ son rectángulos en $\mathrm{C}$ y en $\mathrm{D}$}{$\mathrm{AC}$ y $\mathrm{BD}$ son perpendiculares al eje $x$}
+\F{En $\triangle\mathrm{APC}$: $\mathrm{AC} = 2$ y $\mathrm{PC} = 1 - t > 0$, de donde\newline
+   \M{\tan\alpha = \dfrac{\mathrm{AC}}{\mathrm{PC}} = \dfrac{2}{1 - t}}}{cateto opuesto sobre cateto adyacente}
+\F{En $\triangle\mathrm{BPD}$: $\mathrm{BD} = 1$ y $\mathrm{PD} = t + 1 > 0$, de donde\newline
+   \M{\tan\beta = \dfrac{\mathrm{BD}}{\mathrm{PD}} = \dfrac{1}{1 + t}}}{cateto opuesto sobre cateto adyacente}
+\end{Cuenta}
+Los ángulos $\alpha$ y $\beta$ son agudos, por ser ángulos de triángulos rectángulos. Las casillas \cnum{A} a \cnum{D} valen $2$, $1$, $1$ y $1$.
+
+\Parte{(2)}{La tangente de $\theta$ (casillas \cnum{E} y \cnum{F})}
+% verif: alpha = atan(2/(1 - t)); beta = atan(1/(1 + t)); theta = pi - alpha - beta
+\begin{Cuenta}
+\F{Los rayos $\mathrm{PC}$ y $\mathrm{PD}$ son opuestos; $\mathrm{A}$ queda a la derecha de $\mathrm{P}$ ($1 > t$) y $\mathrm{B}$ a la izquierda ($-1 < t$), ambos por encima del eje. Los ángulos $\alpha$, $\theta$ y $\beta$ se suceden y llenan el ángulo llano:\newline
+   \M{\theta = \pi - (\alpha + \beta)}}{ángulo llano en $\mathrm{P}$}
+\F{\Ini[Tangente:]{\tan\theta}{= -\tan(\alpha + \beta)}}{$\tan(\pi - \gamma) = -\tan\gamma$}
+\F{\Sig{= -\dfrac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta}}}{tangente de la suma (\VerHerramienta{TRI.TANSUM})}
+\F{Hipótesis: $\tan\alpha\tan\beta = \dfrac{2}{1 - t}\cdot\dfrac{1}{1 + t} = \dfrac{2}{1 - t^2} \ge 2$, luego $1 - \tan\alpha\tan\beta \neq 0$}{$0 < 1 - t^2 \le 1$ si $-1 < t < 1$}
+\F{\Ini{\tan\alpha + \tan\beta}{= \dfrac{2}{1 - t} + \dfrac{1}{1 + t}}}{}
+\F{\Sig{= \dfrac{2(1 + t) + (1 - t)}{1 - t^2} = \dfrac{t + 3}{1 - t^2}}}{denominador común $(1 - t)(1 + t) = 1 - t^2$}
+\F{\M{1 - \tan\alpha\tan\beta = 1 - \dfrac{2}{1 - t^2} = -\dfrac{t^2 + 1}{1 - t^2}}}{denominador común $1 - t^2$}
+\F{\Ini{\tan\theta}{= -\dfrac{(t + 3)/(1 - t^2)}{-(t^2 + 1)/(1 - t^2)}}}{se sustituyen las dos expresiones}
+\F{\Sig{= \dfrac{t + 3}{t^2 + 1}}}{se simplifica el factor $1 - t^2 \neq 0$}
+\end{Cuenta}
+Las casillas \cnum{E} y \cnum{F} valen $3$ y $1$.
+
+\Parte{(3)}{La derivada (casillas \cnum{G} y \cnum{H})}
+\begin{Cuenta}
+\F{\Ini{f'(t)}{= \dfrac{1\cdot(t^2 + 1) - (t + 3)\cdot 2t}{(t^2 + 1)^2}}}{regla del cociente}
+\F{\Sig{= \dfrac{-t^2 - 6t + 1}{(t^2 + 1)^2}}}{se desarrolla el numerador}
+\F{\Sig{= -\dfrac{t^2 + 6t - 1}{(t^2 + 1)^2}}}{se extrae el signo menos}
+\end{Cuenta}
+Las casillas \cnum{G} y \cnum{H} valen $6$ y $1$.
+
+\Parte{(4)}{El punto $\mathrm{P}$ (casilla \cnum{I})}
+% verif: t_1 = -3 - sqrt(10); t_2 = sqrt(10) - 3
+\begin{Cuenta}
+\F{Como $0 < \theta < \pi$ y $\tan\theta = f(t) > 0$ (pues $t + 3 > 2$), $\theta$ es agudo: $0 < \theta < \dfrac{\pi}{2}$}{en $\left(\frac{\pi}{2}, \pi\right)$ la tangente es negativa}
+\F{En $\left(0, \dfrac{\pi}{2}\right)$ la tangente es estrictamente creciente: $\theta$ es máximo si y solo si $f(t) = \tan\theta$ es máximo}{composición exterior monótona (\VerHerramienta{CAL.EXTR})}
+\F{\M{f'(t) = 0 \iff t^2 + 6t - 1 = 0 \iff (t + 3)^2 = 10}}{$t^2 + 6t + 9 = (t + 3)^2$}
+\F{Raíces: $t_1 = -3 - \sqrt{10}$ y $t_2 = -3 + \sqrt{10}$}{$t + 3 = \pm\sqrt{10}$}
+\F{Como $3 < \sqrt{10} < 4$, se tiene $t_1 < -6 < -1$ y $0 < t_2 < 1$: solo $t_2$ está en $(-1, 1)$}{$9 < 10 < 16$}
+\F{En $(-1, 1)$: $t - t_1 > 0$, luego $f'(t) = -\dfrac{(t - t_1)(t - t_2)}{(t^2 + 1)^2}$ tiene el signo de $t_2 - t$}{$t^2 + 6t - 1 = (t - t_1)(t - t_2)$}
+\F{$f' > 0$ en $(-1, t_2)$, $f'(t_2) = 0$ y $f' < 0$ en $(t_2, 1)$: $f$ tiene un máximo global en $(-1, 1)$, en $t_2$}{único crítico, con cambio de $+$ a $-$ (\VerHerramienta{CAL.EXTR})}
+\F{\M{\mathrm{P}(t_2, 0) = \mathrm{P}\bigl(\sqrt{10} - 3,\ 0\bigr)}}{casilla \cnum{I}}
+\F{\M{f(t_2) = \dfrac{\sqrt{10}}{(\sqrt{10} - 3)^2 + 1} = \dfrac{3 + \sqrt{10}}{2} \approx 3.08}}{$\theta_{\max} = \arctan 3.08 \approx 72.0^\circ$}
+\F{Comprobación: $f(0) = 3 < 3.08$; en los extremos, $f(-1) = 1$ y $f(1) = 2$}{el máximo supera a los valores próximos y a los de la frontera}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[Las casillas \cnum{E} y \cnum{F} reaparecen en la derivada con los mismos valores.]{\Valor{A}{2}\Valor{B}{1}\Valor{C}{1}\Valor{D}{1}\Valor{E}{3}\Valor{F}{1}\Valor{G}{6}\Valor{H}{1}\Valor{I}{$\sqrt{10} - 3$}}
+
+\begin{Discusion}
+\Apartado{Generalización: la circunferencia tangente al eje}El numerador de la derivada tiene una forma que conviene reconocer. La recta $\mathrm{AB}$ corta al eje $x$ en un punto $\mathrm{E}$, y las distancias de $\mathrm{E}$ a $\mathrm{A}$ y a $\mathrm{B}$ explican el $10$ de $(t + 3)^2 = 10$:
+% verif: limpiar
+\begin{Cuenta}
+\F{Recta $\mathrm{AB}$: pendiente $\dfrac{2 - 1}{1 - (-1)} = \dfrac{1}{2}$, de donde $y = \dfrac{x + 3}{2}$}{pasa por $(-1, 1)$ y $(1, 2)$}
+\F{Con $y = 0$ resulta $x = -3$, es decir, $\mathrm{E}(-3, 0)$}{corte con el eje $x$}
+\F{\M{\mathrm{EA} = \sqrt{4^2 + 2^2} = 2\sqrt{5},\qquad \mathrm{EB} = \sqrt{2^2 + 1^2} = \sqrt{5}}}{distancia entre dos puntos}
+\F{\M{\mathrm{EA}\cdot\mathrm{EB} = 2\sqrt{5}\cdot\sqrt{5} = 10}}{producto de las distancias de $\mathrm{E}$ a los dos puntos}
+\F{\M{t^2 + 6t - 1 = (t + 3)^2 - \mathrm{EA}\cdot\mathrm{EB}}}{$(t + 3)^2 = \mathrm{EP}^2$, con $\mathrm{P}(t, 0)$}
+\end{Cuenta}
+Por tanto, $f'(t) = 0$ cuando $\mathrm{EP}^2 = \mathrm{EA}\cdot\mathrm{EB}$. No es una casualidad de estos números: si $\mathrm{A}$ y $\mathrm{B}$ están del mismo lado de una recta $\ell$, con $\mathrm{AB}$ no paralela a $\ell$ y $\mathrm{E}$ el punto en que $\mathrm{AB}$ corta a $\ell$, el ángulo $\angle\mathrm{APB}$ con $\mathrm{P}$ en $\ell$ alcanza, a cada lado de $\mathrm{E}$, su máximo en el único punto con $\mathrm{EP}^2 = \mathrm{EA}\cdot\mathrm{EB}$. Si $\mathrm{AB}$ es paralela a $\ell$, el máximo está sobre la mediatriz de $\mathrm{AB}$. Aquí, el máximo del lado de $\mathrm{E}$ que contiene al segmento $\mathrm{CD}$ es $t_2$, y el del otro lado, $t_1$, cae fuera.
+
+\Figura[La recta $\mathrm{AB}$ corta al eje en $\mathrm{E}(-3, 0)$. La circunferencia que pasa por $\mathrm{A}$ y $\mathrm{B}$ y es tangente al eje lo toca en $\mathrm{P}$, con $\mathrm{EP}^2 = \mathrm{EA}\cdot\mathrm{EB} = 10$.]{circulo}
+
+\Apartado{La matemática detrás}El problema es un caso del problema de Regiomontano: el punto de una recta desde el cual se ve un segmento bajo el mayor ángulo. Su solución geométrica descansa en el teorema del ángulo inscrito: todos los puntos de un mismo arco determinado por $\mathrm{A}$ y $\mathrm{B}$ en una circunferencia ven el segmento $\mathrm{AB}$ bajo el mismo ángulo. Paso a paso, con $\mathrm{P}_0(\sqrt{10} - 3,\ 0)$, el punto del eje a la derecha de $\mathrm{E}$ con $\mathrm{EP}_0^2 = 10$:
+% verif: limpiar
+\begin{Cuenta}
+\F{Sea $\Gamma$ la circunferencia por $\mathrm{A}$, $\mathrm{B}$ y $\mathrm{P}_0$, y $\mathrm{P}_1$ el segundo corte con el eje, contado con multiplicidad: $\mathrm{EP}_0\cdot\mathrm{EP}_1 = \mathrm{EA}\cdot\mathrm{EB} = 10 = \mathrm{EP}_0^2$}{potencia de $\mathrm{E}$ respecto de $\Gamma$, calculada con dos secantes}
+\F{Luego $\mathrm{EP}_1 = \mathrm{EP}_0$ y $\mathrm{P}_1 = \mathrm{P}_0$: el eje toca a $\Gamma$ en $\mathrm{P}_0$ y no la corta en otro punto}{ambos puntos están del mismo lado de $\mathrm{E}$}
+\F{Todo punto $\mathrm{X} \neq \mathrm{P}_0$ del eje cumple $\mathrm{OX}^2 = r^2 + \mathrm{P}_0\mathrm{X}^2 > r^2$, con $\mathrm{O}$ el centro y $r$ el radio de $\Gamma$: $\mathrm{X}$ está fuera de $\Gamma$}{Pitágoras, pues $\mathrm{OP}_0$ es perpendicular al eje}
+\F{Sea $\mathrm{P} \neq \mathrm{P}_0$ en el eje, a la derecha de $\mathrm{E}$, y $\mathrm{M}$ el punto medio de $\mathrm{AB}$. El segmento $\mathrm{PM}$ corta a $\Gamma$ en un punto $\mathrm{Q}$ interior al segmento}{$\mathrm{P}$ está fuera del disco y $\mathrm{M}$ dentro}
+\F{\M{\angle\mathrm{AQB} = \angle\mathrm{AP}_0\mathrm{B}}}{$\mathrm{Q}$, $\mathrm{P}$ y $\mathrm{P}_0$ están del mismo lado de la cuerda $\mathrm{AB}$}
+\F{\M{\angle\mathrm{AQM} = \angle\mathrm{APQ} + \angle\mathrm{QAP}}}{ángulo exterior del triángulo $\mathrm{PQA}$}
+\F{\M{\angle\mathrm{MQB} = \angle\mathrm{QPB} + \angle\mathrm{QBP}}}{ángulo exterior del triángulo $\mathrm{PQB}$}
+\F{\M{\angle\mathrm{AQB} = \angle\mathrm{APB} + \angle\mathrm{QAP} + \angle\mathrm{QBP}}}{$\mathrm{Q}$ está dentro del triángulo $\mathrm{PAB}$; se suman los dos ángulos}
+\F{\M{\angle\mathrm{APB} < \angle\mathrm{AP}_0\mathrm{B}}}{$\angle\mathrm{QAP}$ y $\angle\mathrm{QBP}$ son positivos}
+\end{Cuenta}
+Los puntos del eje a la izquierda de $\mathrm{E}$ se tratan igual con $\mathrm{P}_2(-3 - \sqrt{10},\ 0)$, que es la otra raíz $t_1$ de la derivada: la derivada y la circunferencia llegan al mismo punto por caminos distintos.
+
+Maximizar $\tan\theta$ es legítimo porque $\theta$ es agudo. La tangente crece en $\left(0, \frac{\pi}{2}\right)$ y en $\left(\frac{\pi}{2}, \pi\right)$, pero no en $(0, \pi)$, pues salta de $+\infty$ a $-\infty$ en $\frac{\pi}{2}$: si $\theta$ pudiera cruzar $\frac{\pi}{2}$, la equivalencia dejaría de valer. El mismo esquema, expresar una magnitud con un parámetro y hallar su extremo con un único crítico en un intervalo abierto, decide \VerProblema{B2007-2} y \VerProblema{B2012-2}. \VerProblema{B2006-3} también pide maximizar la tangente de un ángulo.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · circunferencia tangente, sin derivar y sin $\tan\theta$}
+\begin{Cuenta}
+\F{\M{\mathrm{E}(-3, 0),\qquad \mathrm{EA}\cdot\mathrm{EB} = 10}}{recta $\mathrm{AB}$ y distancias (Generalización)}
+\F{\M{\mathrm{EP}^2 = \mathrm{EA}\cdot\mathrm{EB} = 10, \quad \mathrm{EP} = \sqrt{10}}}{tangente y secante desde $\mathrm{E}$}
+\F{\M{t = -3 + \sqrt{10} \approx 0.16}}{$\mathrm{P}$ queda a la derecha de $\mathrm{E}$, pues $t > -1$ en el segmento $\mathrm{CD}$}
+\end{Cuenta}
+\end{MetodoDirecto}
+Este camino da la casilla \cnum{I} sin expresar $\tan\theta$ y sin derivar, pero no da las casillas \cnum{A} a \cnum{H}: el examen las pide, de modo que se usa como comprobación de la Solución, o como única vía si solo se pidiera el punto. Exige reconocer la configuración: dos puntos fijos del mismo lado de una recta y un punto móvil sobre ella.
+\TituloMetodo{Método general}{≈ 6 min · derivada de $\tan\theta$, como en la Solución}
+Si cambia la trayectoria de $\mathrm{P}$, se empieza por expresar $\theta$ o una función estrictamente monótona de $\theta$ en términos del parámetro. En la Solución se usan los ángulos auxiliares que pide el enunciado y se comprueba que $\theta$ es agudo antes de maximizar $\tan\theta$. Solo se comparan candidatos del dominio. Si el ángulo puede ser recto u obtuso, se puede minimizar $\cos\theta$, que decrece en $[0,\pi]$, para $\mathrm{P}$ distinta de ambos extremos del segmento fijo.
+\TituloMetodo{Variante para $\tan\theta$: vectores}{≈ 2 min · sin sumar ángulos}
+Con $\overrightarrow{\mathrm{PA}} = (1 - t,\ 2)$ y $\overrightarrow{\mathrm{PB}} = (-1 - t,\ 1)$, el producto escalar y el producto vectorial dan $\cos\theta$ y $\sin\theta$ salvo el factor $\lvert\mathrm{PA}\rvert\lvert\mathrm{PB}\rvert > 0$:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\overrightarrow{\mathrm{PA}}\cdot\overrightarrow{\mathrm{PB}} = (1 - t)(-1 - t) + 2\cdot 1 = t^2 + 1}}{$= \lvert\mathrm{PA}\rvert\lvert\mathrm{PB}\rvert\cos\theta$}
+\F{\M{(1 - t)\cdot 1 - 2\cdot(-1 - t) = t + 3}}{determinante de las componentes de los dos vectores}
+\F{\M{\tan\theta = \dfrac{\sin\theta}{\cos\theta} = \dfrac{\lvert t + 3\rvert}{t^2 + 1}}}{el valor absoluto del determinante es $\lvert\mathrm{PA}\rvert\lvert\mathrm{PB}\rvert\sin\theta$}
+\end{Cuenta}
+El producto escalar es positivo para todo $t$. En $\mathrm{CD}$, $t + 3 > 0$ y se obtiene la misma expresión que en la Solución. A la izquierda de $\mathrm{E}$ hace falta el valor absoluto y en $\mathrm{E}$ el ángulo es cero.
+\TituloMetodo{Variante sin derivar: MA--MG}{≈ 3 min · cambio $u = t + 3$ y desigualdad entre medias}
+% verif: limpiar
+\begin{Cuenta}
+\F{Con $u = t + 3$, $2 < u < 4$: \M{\tan\theta = \dfrac{u}{u^2 - 6u + 10}}}{$t^2 + 1 = (u - 3)^2 + 1$}
+\F{\M{\dfrac{1}{\tan\theta} = u + \dfrac{10}{u} - 6}}{dividir cada término entre $u > 0$}
+\F{\M{u + \dfrac{10}{u} \ge 2\sqrt{u\cdot\dfrac{10}{u}} = 2\sqrt{10}}}{MA--MG, con igualdad si y solo si $u = \sqrt{10}$ (\VerHerramienta{ALG.AMGM})}
+\F{$2 < \sqrt{10} < 4$: el valor $u = \sqrt{10}$ es admisible}{$4 < 10 < 16$}
+\F{\M{\tan\theta \le \dfrac{1}{2\sqrt{10} - 6} = \dfrac{3 + \sqrt{10}}{2}}}{$\tan\theta > 0$: el inverso invierte la desigualdad; igualdad en $t = \sqrt{10} - 3$}
+\end{Cuenta}
+Al invertir, la expresión queda en la forma $m\,u + k/u$ más una constante (aquí $m = 1$ y $k = 10$), que, si $m,k>0$, MA--MG minimiza cuando $\sqrt{k/m}$ es un valor admisible de $u$, como aquí ($\sqrt{10} \in (2, 4)$).
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{La ecuación $t^2 + 6t - 1 = 0$ da $t = \frac{6 \pm \sqrt{36 + 4}}{2} = 3 \pm \sqrt{10}$. Como $3 - \sqrt{10} \approx -0.16$ está en $(-1, 1)$ y $3 + \sqrt{10} > 1$ no, el punto es $\mathrm{P}(3 - \sqrt{10},\ 0)$.}
+\DondeError{La fórmula de segundo grado es $t = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$, con $b = 6$: falta el signo de $-b$. Las raíces son $-3 \pm \sqrt{10}$. El valor obtenido, $3 - \sqrt{10}$, es el opuesto de la raíz correcta y también cae en $(-1, 1)$, de modo que el filtro del intervalo no delata el error. No es un crítico: allí $f' > 0$ y $f$ sigue creciendo.}
+\Comprobacion{Las raíces de $t^2 + 6t - 1$ suman $-6$, pero $3 + \sqrt{10}$ y $3 - \sqrt{10}$ suman $6$. Otra comprobación: $f(0) = 3$ ya supera a $f(3 - \sqrt{10}) \approx 2.76$, y un máximo no puede ser menor que el valor en un punto cualquiera.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $\mathrm{P}$ recorre una recta y $\mathrm{A}$, $\mathrm{B}$ están en un mismo semiplano, a lados opuestos de la perpendicular por $\mathrm{P}$, entonces $\theta = \angle\mathrm{APB} = \pi - (\alpha + \beta)$, con $\alpha$ y $\beta$ los ángulos de $\mathrm{PA}$ y $\mathrm{PB}$ con la recta, y $\tan\theta = -\tan(\alpha + \beta)$ si $1 - \tan\alpha\tan\beta \neq 0$. Con vectores, si $\overrightarrow{\mathrm{PA}}\cdot\overrightarrow{\mathrm{PB}} > 0$, $\tan\theta = \lvert\overrightarrow{\mathrm{PA}} \times \overrightarrow{\mathrm{PB}}\rvert / (\overrightarrow{\mathrm{PA}}\cdot\overrightarrow{\mathrm{PB}})$.
+\Regla Maximizar $\theta$ equivale a maximizar $\tan\theta$ cuando todos los ángulos están en el mismo intervalo de crecimiento de la tangente. Aquí se comprueba que $\theta$ es siempre agudo. Si la derivada es positiva en todo el tramo anterior al crítico y negativa en todo el posterior, el crítico da el máximo global.
+\Regla Si $\mathrm{A}$ y $\mathrm{B}$ están del mismo lado de una recta $\ell$ y $\mathrm{AB}$ la corta en $\mathrm{E}$, el ángulo $\angle\mathrm{APB}$ con $\mathrm{P}$ en $\ell$ es máximo, a cada lado de $\mathrm{E}$, donde $\mathrm{EP}^2 = \mathrm{EA}\cdot\mathrm{EB}$.
+\end{LoQueTeLlevas}

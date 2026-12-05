@@ -1,0 +1,39 @@
+% =====================================================================
+%  Herramienta · Racionalización y conjugados (ALG.RACI)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2013 · Sección 1 · Pregunta 4). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Sean $A, B \ge 0$ con $A \neq B$. Cada una de las sumas $\sqrt{A} \pm \sqrt{B}$ es el \idea{conjugado} de la otra, y
+\[ \bigl(\sqrt{A} + \sqrt{B}\bigr)\bigl(\sqrt{A} - \sqrt{B}\bigr) = A - B, \qquad \frac{1}{\sqrt{A} - \sqrt{B}} = \frac{\sqrt{A} + \sqrt{B}}{A - B}. \]
+Si $A - B = 1$, el conjugado es el inverso. Del mismo modo, si $p, q, d$ son racionales, $d > 0$ y $\sqrt{d}$ es irracional, y $p$ y $q$ no son ambos nulos, entonces
+\[ \frac{1}{p + q\sqrt{d}} = \frac{p - q\sqrt{d}}{p^2 - q^2 d}, \]
+y la escritura $a + b\sqrt{d}$ con $a, b$ racionales es única. Si además $p^2 - q^2 d = 1$, también aquí el conjugado es el inverso.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Producto de conjugados:\newline
+   \Ini{\bigl(\sqrt{A} + \sqrt{B}\bigr)\bigl(\sqrt{A} - \sqrt{B}\bigr)}{= \bigl(\sqrt{A}\bigr)^2 - \bigl(\sqrt{B}\bigr)^2 = A - B}}{suma por diferencia; $\bigl(\sqrt{A}\bigr)^2 = A$ si $A \ge 0$}
+\F{$\sqrt{A} - \sqrt{B} \neq 0$, porque $\sqrt{A} = \sqrt{B}$ daría $A = B$}{elevar al cuadrado}
+\F{\Ini{\dfrac{1}{\sqrt{A} - \sqrt{B}}}{= \dfrac{\sqrt{A} + \sqrt{B}}{\bigl(\sqrt{A} - \sqrt{B}\bigr)\bigl(\sqrt{A} + \sqrt{B}\bigr)} = \dfrac{\sqrt{A} + \sqrt{B}}{A - B}}}{numerador y denominador por el conjugado}
+\F{$\bigl(p + q\sqrt{d}\bigr)\bigl(p - q\sqrt{d}\bigr) = p^2 - q^2 d$}{suma por diferencia; $\bigl(\sqrt{d}\bigr)^2 = d$}
+\F{$p^2 - q^2 d \neq 0$: si $q \neq 0$, $p^2 = q^2 d$ daría $\sqrt{d} = \lvert p/q \rvert$, racional; si $q = 0$, vale $p^2 > 0$}{$\sqrt{d}$ es irracional}
+\F{Si $a + b\sqrt{d} = a' + b'\sqrt{d}$, entonces $(b - b')\sqrt{d} = a' - a$}{pasar términos}
+\F{Si $b \neq b'$, $\sqrt{d} = \dfrac{a' - a}{b - b'}$ sería racional: absurdo. Luego $b = b'$ y $a = a'$\FinDemostracion}{$\sqrt{d}$ es irracional}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Un cociente con una suma o una diferencia de radicales, o con $p + q\sqrt{d}$, en el denominador: se multiplica por el conjugado y el denominador queda racional. Si el enunciado pide la forma $a + b\sqrt{d}$ con $a, b$ racionales, la unicidad permite leer $a$ y $b$ sin más comprobación; basta que $d$ sea un entero positivo que no sea cuadrado perfecto, como $d = 6$, para que $\sqrt{d}$ sea irracional. Un argumento análogo, en el que debe anularse el coeficiente de la parte irracional, aparece en \VerProblema{B2010-2}.
+\item Radicandos que difieren en 1, como $\sqrt{3} - \sqrt{2}$ o $\sqrt{k + 1} - \sqrt{k}$: el conjugado es el inverso, de modo que un factor así se cancela o se convierte en una potencia. La señal toma otras formas con el mismo fondo: $p^2 - q^2 d = 1$, como en $5 \pm 2\sqrt{6} = \bigl(\sqrt{3} \pm \sqrt{2}\bigr)^2$, y, con variable, $\bigl(\sqrt{x^2 + 1} + x\bigr)\bigl(\sqrt{x^2 + 1} - x\bigr) = 1$ para todo $x$ real (\VerProblema{B2015-1-3}), porque $(u + v)(u - v) = u^2 - v^2$ vale para reales cualesquiera.
+\item Una suma como $\sum_{k=1}^{n} 1/\bigl(\sqrt{k + 1} + \sqrt{k}\bigr)$: cada sumando es $\sqrt{k + 1} - \sqrt{k}$, la suma es telescópica y vale $\sqrt{n + 1} - 1$. Del mismo modo, $\sqrt{n + 1} - \sqrt{n} = 1/\bigl(\sqrt{n + 1} + \sqrt{n}\bigr)$ convierte una diferencia en un inverso, y el orden se lee en el denominador, que crece con $n$.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+El conjugado es el inverso solo si $A - B = 1$; con $A - B = -1$ es su opuesto, $1/(\sqrt{2} - \sqrt{3}) = -(\sqrt{2} + \sqrt{3})$, y en general hay que dividir entre $A - B$. La lectura de $a$ y $b$ exige que sean racionales y que $\sqrt{d}$ sea irracional: con $\sqrt{4}$, por ejemplo, $3 + \sqrt{4} = 5 + 0\cdot\sqrt{4}$ y la escritura no es única. El conjugado tampoco reemplaza a elevar al cuadrado en una ecuación con radicales (\VerHerramienta{ALG.RAD}), donde el producto de conjugados entra, a lo sumo, en el doble producto, como $\sqrt{6 + \sqrt{a}}\,\sqrt{6 - \sqrt{a}} = \sqrt{36 - a}$ en \VerProblema{B2008-1-1}; con raíces cúbicas el conjugado binomial no elimina el radical y se usa $x^3 - y^3 = (x - y)(x^2 + xy + y^2)$: con $x = \sqrt[3]{2}$ e $y = 1$, como $2 - 1 = 1$,
+\[ \frac{1}{\sqrt[3]{2} - 1} = \sqrt[3]{4} + \sqrt[3]{2} + 1. \]
+\end{CuandoNoSirve}
+\end{Herramienta}

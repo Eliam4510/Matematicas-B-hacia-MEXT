@@ -1,0 +1,15 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "3",
+    "2",
+    "6",
+    "2",
+    "2",
+    "4",
+    "4",
+    "4",
+    "-4"
+  ],
+  "notas": "f'(alpha)=3alpha^2+2a*alpha+b, f''(alpha)=6alpha+2a, f(x+alpha)-f(alpha)=x^3+(f''(alpha)/2)x^2+f'(alpha)x; para (4) f(x)=(x-4)^3-4, punto (4,-4)."
+}

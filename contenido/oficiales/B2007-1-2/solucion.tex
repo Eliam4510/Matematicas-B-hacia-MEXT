@@ -1,0 +1,78 @@
+% =====================================================================
+%  Solución · MEXT 2007 · Sección 1 · Pregunta 2 (B2007-1-2)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: es álgebra pura (ESTANDAR §9).
+% =====================================================================
+% verif dato: a = 1 + sqrt(2); d = a - 1/a
+\begin{Estrategia}
+El dato es solo $a - 1/a = 2$, y la expresión pedida tiene potencias de $a$ y de $1/a$ hasta el cubo. MEXT evalúa si se reconoce que \idea{no hace falta hallar $a$}. Con $d = a - 1/a$, la expresión no cambia al sustituir $a$ por $-1/a$: las potencias impares aparecen restadas y las pares sumadas (\VerHerramienta{ALG.SIM}). Por eso agrupamos en los pares $a^3 - 1/a^3$ y $a^2 + 1/a^2$ y los calculamos con $d^3$ y $d^2$, sin despejar $a = 1 \pm \sqrt{2}$, que obligaría a elevar al cubo radicales; con $a^3 + 1/a^3$ el dato no bastaría, pues falta el signo de $a$.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{Sea $d = a - 1/a$. Por el enunciado, $d = 2$}{dato}
+\F{\Ini[Agrupar:]{a^3 - 2a^2 - \dfrac{2}{a^2} - \dfrac{1}{a^3}}{= \left(a^3 - \dfrac{1}{a^3}\right) - 2\left(a^2 + \dfrac{1}{a^2}\right)}}{un par de cubos y otro de cuadrados}
+\F{\M{d^2 = \left(a - \dfrac{1}{a}\right)^2 = a^2 - 2 + \dfrac{1}{a^2}}}{cuadrado de un binomio; $a \cdot \frac{1}{a} = 1$}
+\F{\M{a^2 + \dfrac{1}{a^2} = d^2 + 2 = 2^2 + 2 = 6}}{despejar el par de cuadrados}
+\F{\M{d^3 = a^3 - 3a + \dfrac{3}{a} - \dfrac{1}{a^3} = \left(a^3 - \dfrac{1}{a^3}\right) - 3d}}{cubo de un binomio; $-3a + \frac{3}{a} = -3d$}
+\F{\M{a^3 - \dfrac{1}{a^3} = d^3 + 3d = 2^3 + 3 \cdot 2 = 14}}{despejar el par de cubos}
+\F{\M{14 - 2 \cdot 6 = 14 - 12 = 2}}{sustituir en la agrupación}
+\end{Cuenta}
+Comprobación de estudio, no de examen, con la raíz $a = 1 + \sqrt{2}$ de $a^2 - 2a - 1 = 0$:
+\begin{Cuenta}
+\F{$a^3 - \frac{1}{a^3} = (7 + 5\sqrt{2}) - (5\sqrt{2} - 7) = 14$ y $a^2 + \frac{1}{a^2} = (3 + 2\sqrt{2}) + (3 - 2\sqrt{2}) = 6$}{$\frac{1}{a} = \sqrt{2} - 1$, $a^2 = 3 + 2\sqrt{2}$, $a^3 = 7 + 5\sqrt{2}$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna los 10 puntos a la única casilla.]{\Valor{1}{2}}
+
+\begin{Discusion}
+\Apartado{Generalización}Con $d$ cualquiera, los mismos pasos dan el valor de la expresión como polinomio en $d$:
+% verif: limpiar
+% verif dato: d = a - 1/a
+\begin{Cuenta}
+\F{\Ini[Valor:]{\left(a^3 - \dfrac{1}{a^3}\right) - 2\left(a^2 + \dfrac{1}{a^2}\right)}{= (d^3 + 3d) - 2(d^2 + 2)}}{pares calculados en la Solución}
+\F{\Sig{= d^3 - 2d^2 + 3d - 4}}{desarrollar}
+\end{Cuenta}
+Con $d = 2$ vale $8 - 8 + 6 - 4 = 2$. El valor depende solo de $d$: por eso es único aunque $a - 1/a = 2$ tenga dos raíces reales, $1 + \sqrt{2}$ y $1 - \sqrt{2}$.
+
+\Apartado{La matemática detrás}Multiplicar el dato por $a$ da $a^2 - da - 1 = 0$, cuyas dos raíces son $a$ y $b = -1/a$, porque su producto es $-1$. Los dos pares de la Solución son $a^2 + b^2$ y $a^3 + b^3$, simétricos en las raíces, y todo polinomio simétrico en dos variables se escribe con su suma y su producto:
+% verif: limpiar
+% verif dato: a = 1 + sqrt(2); b = -1/a
+\begin{Cuenta}
+\F{$a + b = a - \dfrac{1}{a} = 2$ y $ab = -1$}{suma y producto de las raíces (\VerHerramienta{CUA.VIETA})}
+\F{$a^2 + b^2 = (a + b)^2 - 2ab = 4 + 2 = 6$}{$a^2 + b^2 = a^2 + \dfrac{1}{a^2}$}
+\F{$a^3 + b^3 = (a + b)^3 - 3ab\,(a + b) = 8 + 6 = 14$}{$a^3 + b^3 = a^3 - \dfrac{1}{a^3}$}
+\end{Cuenta}
+Las dos raíces, $1 \pm \sqrt{2}$, son $a$ y $b$ la una de la otra, de modo que da igual cuál se tome como $a$: ninguna expresión simétrica en $a$ y $b$ cambia. La misma idea, con dos raíces cualesquiera, es la de \VerProblema{B2007-1-5} y, con $\sin\theta$ y $\cos\theta$ como raíces, la de \VerProblema{B2014-1-1}.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif dato: a = 1 + sqrt(2)
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · si el coeficiente es $-d$ · comprobación independiente en el examen}
+\begin{Cuenta}
+\F{Del dato, $a - 2 = \dfrac{1}{a}$ y $2 + \dfrac{1}{a} = a$}{despejar en $a - \dfrac{1}{a} = 2$}
+\F{$a^3 - 2a^2 = a^2(a - 2) = a^2 \cdot \dfrac{1}{a} = a$}{factor común $a^2$}
+\F{$-\dfrac{2}{a^2} - \dfrac{1}{a^3} = -\dfrac{1}{a^2}\left(2 + \dfrac{1}{a}\right) = -\dfrac{1}{a^2} \cdot a = -\dfrac{1}{a}$}{factor común $\dfrac{1}{a^2}$}
+\F{La expresión vale $a - \dfrac{1}{a} = 2$}{suma de los dos resultados}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · la Solución, con cualquier coeficiente}
+En general, $a^3 - d\,a^2 - d/a^2 - 1/a^3 = d$: el atajo existe porque el coeficiente de $a^2$ y de $1/a^2$, $-2$, es el dato cambiado de signo. La señal, que se busca en medio minuto, es esa; con otro coeficiente, como en $a^3 - 3a^2 - 3/a^2 - 1/a^3$, o con el signo contrario, como en $a^3 + 2a^2 + 2/a^2 - 1/a^3$, se usa la Solución. Hallar $a$ y sustituir toma unos 5 min; reducir con $a^2 = 2a + 1$ (\VerHerramienta{ALG.PMIN}, \VerProblema{B2010-2}) lleva también a 2, en unos 4 min.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Confundir las fórmulas de $s = a + \frac{1}{a}$ con las de $d = a - \frac{1}{a}$ y escribir $a^3 - a^{-3} = d^3 - 3d = 2^3 - 6 = 2$ y $a^2 + a^{-2} = d^2 - 2 = 2^2 - 2 = 2$, llegando a $2 - 2 \cdot 2 = -2$.}
+\DondeError{Los signos menos corresponden a $s = a + \frac{1}{a}$ ($s^2 - 2$ y $s^3 - 3s$). En los desarrollos de $d = a - \frac{1}{a}$, los términos cruzados $-2$ y $-3d$ llevan signo menos, así que al despejar pasan sumando: $a^2 + a^{-2} = d^2 + 2 = 6$ y $a^3 - a^{-3} = d^3 + 3d = 14$.}
+\Comprobacion{Dos controles sin hallar $a$. El primero: el término cruzado de $d^2 = a^2 + a^{-2} - 2$ lleva signo menos, así que $a^2 + a^{-2} = d^2 + 2$ supera a $d^2 = 4$: vale 6, y no $4 - 2$. El segundo es una factorización,
+\[ a^3 - a^{-3} = \Bigl(a - \frac{1}{a}\Bigr)\Bigl(a^2 + 1 + \frac{1}{a^2}\Bigr) = 2 \cdot 7 = 14, \]
+sin término cruzado que confundir.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Con $d = a - \frac{1}{a}$: $a^2 + \frac{1}{a^2} = d^2 + 2$ y $a^3 - \frac{1}{a^3} = d^3 + 3d$. Con $s = a + \frac{1}{a}$: $a^2 + \frac{1}{a^2} = s^2 - 2$ y $a^3 + \frac{1}{a^3} = s^3 - 3s$.
+\Regla Agrupar la expresión en pares $a^n \pm a^{-n}$ y sustituir, sin hallar $a$. Al despejar, el cubo queda $a^3 \pm a^{-3} = \bigl(a \pm \frac{1}{a}\bigr)^3 \mp 3\bigl(a \pm \frac{1}{a}\bigr)$: $-3s$ con suma y $+3d$ con resta. El dato $d$ basta si en cada par $a^n \pm a^{-n}$ las dos potencias llevan el mismo coeficiente, con resta si $n$ es impar y con suma si es par.
+\Regla Si el coeficiente de $a^2$ y de $1/a^2$ es $-d$, la expresión $a^3 - d\,a^2 - \frac{d}{a^2} - \frac{1}{a^3}$ vale $d$.
+\end{LoQueTeLlevas}

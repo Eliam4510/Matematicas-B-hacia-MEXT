@@ -1,0 +1,34 @@
+% Figura de la Solución · MEXT 2006 · Sección 1 · Pregunta 2.
+% y = (x + 1)^2 (a = 2) e y = (x - 1)^2 (a = -2), tangentes al eje x en
+% (-1, 0) y (1, 0); referencia discontinua: y = x^2 + 1 (a = 0, sin puntos comunes).
+% Ventana x en [-2.5, 2.5], y en [-0.5, 4.3]. Escala: 7.2 mm por unidad en x,
+% 3.3 mm en y (cabe en las 4 columnas, 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=7.2mm, y=3.3mm,
+  xmin=-2.5, xmax=2.5, ymin=-0.5, ymax=4.3,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick={-1,1}, ytick=\empty,
+  xticklabels={$-1$,$1$},
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm},
+  yticklabel style={inner sep=1pt, xshift=-.2mm},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.06)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south, yshift=1.8mm, inner sep=1.2pt},
+]
+% referencia: a = 0, la parábola queda sobre el eje (discontinua)
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-1.75:1.75, samples=60, smooth] {x^2 + 1};
+% a = 2 y a = -2: tangentes al eje x
+\addplot[line width=.7pt, color=tinta, domain=-2.5:1.05, samples=80, smooth] {(x + 1)^2};
+\addplot[line width=.7pt, color=tinta, domain=-1.05:2.5, samples=80, smooth] {(x - 1)^2};
+% puntos de tangencia (resultado: azul relleno)
+\fill[color=azul] (axis cs:-1,0) circle[radius=.65mm] (axis cs:1,0) circle[radius=.65mm];
+% rótulos: bajo los números del eje, y el de la discontinua en su extremo derecho
+\node[anchor=north, inner sep=1pt] at (axis cs:-1,-1.55) {$a = 2$};
+\node[anchor=north, inner sep=1pt] at (axis cs:1,-1.55) {$a = -2$};
+\node[anchor=west, inner sep=1.2pt, text=gris60] at (axis cs:1.8,4.0) {$a = 0$};
+\end{axis}
+\end{tikzpicture}%

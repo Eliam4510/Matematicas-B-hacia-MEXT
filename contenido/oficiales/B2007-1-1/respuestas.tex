@@ -1,0 +1,98 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2007 · Sección 1 · Pregunta 1 (B2007-1-1)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Reescribir cada ecuación con una sola base: $8 = 2^3$ y $9 = 3^2$.}
+\Pista{Igualar los exponentes: queda un sistema lineal en $x$ e $y$.}
+\Pista{Lo pedido es $5^{x - 3y}$.}
+\Respuesta{\Valor{1}{5}}
+% verif: x = 4; y = 1
+\begin{Cuenta}
+\F{\Ini{2^x \cdot 8^y}{= 2^x \cdot 2^{3y} = 2^{x + 3y}}}{$8 = 2^3$}
+\F{\M{2^{x + 3y} = 128 = 2^7 \iff x + 3y = 7}}{$128 = 2^7$}
+\F{\Ini{\dfrac{3^x}{9^y}}{= \dfrac{3^x}{3^{2y}} = 3^{x - 2y}}}{$9 = 3^2$}
+\F{\M{3^{x - 2y} = 9 = 3^2 \iff x - 2y = 2}}{igual base, igual exponente}
+\F{Restando: $5y = 5$, de donde $y = 1$ y $x = 7 - 3 = 4$}{sistema lineal}
+\F{\Ini{\dfrac{5^x}{125^y}}{= 5^{x - 3y}}}{$125 = 5^3$}
+\F{\Sig{= 5^{4 - 3} = 5}}{sustituir $x = 4$, $y = 1$}
+\F{Comprobación: $2^4 \cdot 8 = 128$ y $\dfrac{3^4}{9} = 9$}{las dos ecuaciones}
+\end{Cuenta}
+\SiSeObtuvo{$78125$}{se sumaron los exponentes en el cociente: $5^{x + 3y} = 5^7$. Un cociente de potencias de igual base resta los exponentes: $5^{x - 3y}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Llamar $t = 2^x$ y $s = 2^y$: ambos son positivos y $4^x = t^2$.}
+\Pista{Se conocen $ts$ y $t^2 + s^2$: calcular $(t + s)^2$.}
+\Pista{$t$ y $s$ son las raíces de $z^2 - (t + s)\,z + ts = 0$.}
+\Respuesta{$(x, y) = (1, 2)$ y $(x, y) = (2, 1)$.}
+\begin{Cuenta}
+\F{Con $t = 2^x > 0$ y $s = 2^y > 0$: \M{ts = 2^{x + y} = 8, \qquad t^2 + s^2 = 4^x + 4^y = 20}}{$2^x \cdot 2^y = 2^{x + y}$; $4^x = (2^x)^2$}
+\F{\M{(t + s)^2 = t^2 + s^2 + 2ts = 20 + 16 = 36}}{cuadrado de una suma}
+\F{\M{t + s = 6}}{$t + s > 0$: se descarta $-6$}
+\F{\M{z^2 - 6z + 8 = (z - 2)(z - 4) = 0}}{$t$ y $s$ son raíces de $z^2 - (t + s)\,z + ts$}
+\F{$\{t, s\} = \{2, 4\}$}{las dos raíces, en algún orden}
+\F{Si $2^x = 2$ y $2^y = 4$: $x = 1$, $y = 2$. Si $2^x = 4$ y $2^y = 2$: $x = 2$, $y = 1$}{igual base, igual exponente}
+\F{Comprobación: $2^1 \cdot 2^2 = 8$ y $4^1 + 4^2 = 4 + 16 = 20$}{las dos ecuaciones}
+\end{Cuenta}
+\SiSeObtuvo{$t + s = \pm 6$}{se olvidó que $t$ y $s$ son positivos. La raíz $t + s = -6$ es imposible: ninguna potencia de 2 es negativa.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Tras $t$ horas, con vida media $h$, la masa es la inicial por $2^{-t/h}$.}
+\Pista{Escribir $96 = 3 \cdot 2^5$ y $12 = 3 \cdot 2^2$: todo queda en base 2.}
+\Pista{Igualar los exponentes y despejar $t$.}
+\Respuesta{(1) A las 18 horas. (2) $\frac{3}{16}$ g.}
+% verif: t = 18
+\begin{Cuenta}
+\F{Masa de A: $96 \cdot 2^{-t/2}$; masa de B: $12 \cdot 2^{-t/3}$}{la masa se divide entre 2 cada vida media}
+\F{\M{96 = 3 \cdot 2^5, \qquad 12 = 3 \cdot 2^2}}{$32 = 2^5$, $4 = 2^2$}
+\F{\Ini[(1)]{3 \cdot 2^{5 - t/2}}{= 3 \cdot 2^{2 - t/3}}}{masas iguales; $2^5 \cdot 2^{-t/2} = 2^{5 - t/2}$}
+\F{\M{5 - \dfrac{t}{2} = 2 - \dfrac{t}{3}}}{igual base, igual exponente}
+\F{\M{3 = \dfrac{t}{2} - \dfrac{t}{3} = \dfrac{t}{6}}, de donde $t = 18$}{}
+\F{\Ini[(2)]{96 \cdot 2^{-18/2}}{= 96 \cdot 2^{-9} = \dfrac{96}{512}}}{$2^9 = 512$}
+\F{\Sig{= \dfrac{3}{16}}}{simplificar entre 32}
+\F{Comprobación: $12 \cdot 2^{-18/3} = 12 \cdot 2^{-6} = \dfrac{12}{64} = \dfrac{3}{16}$}{la masa de B coincide}
+\end{Cuenta}
+\SiSeObtuvo{$t = -18$}{se usó $2^{t/2}$ en lugar de $2^{-t/2}$, es decir, masas que crecen. Un instante negativo es anterior al inicial, y el problema cuenta el tiempo desde el instante inicial.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Escribir $4^x = (2^x)^2$ y llamar $t = 2^x$: queda una desigualdad de segundo grado en $t$ (\VerHerramienta{CUA.DESIG}).}
+\Pista{Resolverla en $t$ factorizando el trinomio. Después se deshace el cambio: $2^x$ es creciente, de modo que conserva el sentido de las desigualdades (\VerHerramienta{EXP.ECEXP}).}
+\Pista{La desigualdad no es estricta: los extremos del intervalo cuentan.}
+\Respuesta{$1 \le x \le 3$; tres enteros: 1, 2 y 3.}
+\begin{Cuenta}
+\F{Con $t = 2^x > 0$: $4^x = (2^x)^2 = t^2$}{$(a^u)^v = a^{uv}$}
+\F{\M{4^x - 10 \cdot 2^x + 16 \le 0 \iff t^2 - 10t + 16 \le 0}}{sustituir $t = 2^x$}
+\F{\M{t^2 - 10t + 16 = (t - 2)(t - 8)}}{$D = 100 - 64 = 36$; raíces $(10 \pm 6)/2$}
+\F{\M{(t - 2)(t - 8) \le 0 \iff 2 \le t \le 8}}{parábola abierta hacia arriba: no es positiva entre sus raíces}
+\F{\M{2 \le 2^x \le 8 \iff 2^1 \le 2^x \le 2^3}}{$2 = 2^1$ y $8 = 2^3$}
+\F{\M{1 \le x \le 3}}{$a^x$ es creciente para $a = 2 > 1$: conserva el sentido}
+\F{Enteros: 1, 2 y 3, es decir, tres}{los extremos cuentan, porque la desigualdad no es estricta}
+\F{Comprobación: $x = 1$ da $4 - 20 + 16 = 0$ y $x = 3$ da $64 - 80 + 16 = 0$; $x = 0$ da $1 - 10 + 16 = 7 > 0$}{extremos y un valor fuera del intervalo}
+\end{Cuenta}
+\SiSeObtuvo{un solo entero, el 2}{se trató la desigualdad como estricta, $1 < x < 3$. Con $\le$ entran los extremos: en $x = 1$ y en $x = 3$ la expresión vale 0.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Igualar los exponentes en cada ecuación, como en el problema: queda un sistema lineal en $x$ e $y$ con $c$ como parámetro.}
+\Pista{Resolver el sistema en función de $c$: $x$ e $y$ son expresiones lineales en $c$. Imponer $x > 0$ e $y > 0$.}
+\Pista{Para (2), $x$ e $y$ enteros positivos con $x + 2y$ fijo: son pocos pares, y de cada uno sale $c = x - 2y$.}
+\Respuesta{(1) $-8 < c < 8$. (2) $c = 4$ (con $x = 6$, $y = 1$), $c = 0$ (con $x = 4$, $y = 2$) y $c = -4$ (con $x = 2$, $y = 3$).}
+\begin{Cuenta}
+\F{\Ini{2^x \cdot 4^y}{= 2^x \cdot 2^{2y} = 2^{x + 2y}}}{$4 = 2^2$; $(a^u)^v = a^{uv}$}
+\F{\M{2^{x + 2y} = 256 = 2^8 \iff x + 2y = 8}}{$256 = 2^8$; igual base, igual exponente}
+\F{\M{\dfrac{3^x}{9^y} = 3^{x - 2y} = 3^c \iff x - 2y = c}}{$9 = 3^2$; igual base, igual exponente}
+\F{Sumando y restando: $2x = 8 + c$ y $4y = 8 - c$}{$(x + 2y) \pm (x - 2y)$}
+\F{\M{x = \dfrac{8 + c}{2}, \qquad y = \dfrac{8 - c}{4}}}{una sola solución para cada $c$: el sistema lineal tiene determinante $-4 \neq 0$}
+\F{(1) $x > 0 \iff c > -8$, e $y > 0 \iff c < 8$}{despejar $c$}
+\F{Las dos a la vez: $-8 < c < 8$}{intersección de $c > -8$ y $c < 8$}
+\F{(2) $x$ e $y$ enteros positivos con $x + 2y = 8$: $(x, y) = (6, 1)$, $(4, 2)$ y $(2, 3)$}{$x = 8 - 2y > 0$ exige $y \le 3$}
+\F{$c = x - 2y$: $6 - 2 = 4$, $4 - 4 = 0$ y $2 - 6 = -4$}{los tres están en $(-8, 8)$}
+\F{Comprobación: $2^6 \cdot 4^1 = 256$ y $\dfrac{3^6}{9^1} = 81 = 3^4$; $2^2 \cdot 4^3 = 256$ y $\dfrac{3^2}{9^3} = \dfrac{1}{81} = 3^{-4}$}{las dos ecuaciones, para $c = 4$ y para $c = -4$}
+\end{Cuenta}
+Para cada $c$ hay una única solución $(x, y)$, y es positiva justo en el intervalo $(-8, 8)$.
+\SiSeObtuvo{(1) $-8 \le c \le 8$}{se incluyeron los extremos. Con $c = 8$ resulta $y = 0$ y con $c = -8$, $x = 0$: ninguno es positivo.}
+\end{SolucionPractica}

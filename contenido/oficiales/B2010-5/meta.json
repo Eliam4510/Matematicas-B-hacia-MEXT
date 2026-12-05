@@ -1,0 +1,14 @@
+{
+  "id": "B2010-5",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 4,
+  "profundizar": false,
+  "figuras": ["solucion", "circulo"],
+  "herramientas_citadas": ["TRI.TANSUM", "CAL.EXTR", "ALG.AMGM"],
+  "problemas_citados": ["B2007-2", "B2012-2", "B2006-3"],
+  "dificultad_propuesta": null,
+  "notas": ""
+}

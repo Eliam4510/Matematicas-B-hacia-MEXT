@@ -1,0 +1,70 @@
+% =====================================================================
+%  Cara B · MEXT 2010 · Problema 3 (B2010-3)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Con $a = 4$ (arriba), $P = (-2, 6)$ contiene a $Q = (-2, 5)$: «necesaria». Con $a = 3$ (abajo), $P = (-1, 5)$ queda dentro de $Q$: «suficiente».]{solucion}
+\begin{Estrategia}
+Cada condición define un conjunto de valores de $x$: $Q$, el intervalo de $x^2 - 3x - 10 < 0$, y $P$, el de $|x - 2| < a$, de centro $2$ y radio $a$ (\VerHerramienta{ALG.VABS}). MEXT evalúa el sentido de las palabras: $|x - 2| < a$ es \idea{suficiente si $P \subseteq Q$ y necesaria si $Q \subseteq P$}, y el error típico es intercambiarlas (\VerHerramienta{ALG.LOGICA}). Resolvemos la cuadrática, escribimos $P$ como intervalo y, en cada caso, comparamos los extremos de los dos intervalos.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{\M{x^2 - 3x - 10 = (x + 2)(x - 5)}}{raíces $-2$ y $5$: suma $3$, producto $-10$}
+\F{\M{(x + 2)(x - 5) < 0 \iff -2 < x < 5}}{producto negativo: entre las raíces}
+\F{Luego $Q = (-2, 5)$: A vale $-2$ y B vale $5$}{extremos de la condición (i)}
+\F{\M{|x - 2| < a \iff 2 - a < x < 2 + a}}{intervalo de centro $2$ y radio $a$ (\VerHerramienta{ALG.VABS})}
+\F{(ii) Necesaria: $Q \subseteq P$, es decir, \M{(-2, 5) \subseteq (2 - a, 2 + a)}}{si se cumple $x^2 - 3x - 10 < 0$, se cumple $|x - 2| < a$}
+\F{\M{2 - a \le -2 \quad\text{y}\quad 5 \le 2 + a}, es decir, \M{a \ge 4 \quad\text{y}\quad a \ge 3}: vale \M{a \ge 4}}{extremos comparados con $\le$; la condición más exigente}
+\F{(iii) Suficiente: $P \subseteq Q$, es decir, \M{(2 - a, 2 + a) \subseteq (-2, 5)}}{si se cumple $|x - 2| < a$, se cumple $x^2 - 3x - 10 < 0$}
+\F{\M{-2 \le 2 - a \quad\text{y}\quad 2 + a \le 5}, es decir, \M{a \le 4 \quad\text{y}\quad a \le 3}: con $a > 0$, \M{0 < a \le 3}}{los mismos extremos, en sentido contrario; la más exigente}
+\F{Comprobación: con $a = 4$, $(-2, 6) \supseteq (-2, 5)$; con $a = 3$, $(-1, 5) \subseteq (-2, 5)$}{las dos inclusiones valen; el extremo $-2$, o $5$, coincide}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[Las opciones que se marcan son \cnum{2} para A, \cnum{1} para B, \cnum{6} para C y \cnum{8} para D.]{\Valor{A}{$-2$}\Valor{B}{$5$}\Valor{C}{$a \ge 4$}\Valor{D}{$0 < a \le 3$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Sean $Q = (u, v)$ y $P$ el intervalo $|x - x_0| < a$, con $u < x_0 < v$ (la hipótesis solo hace falta para la condición suficiente). Las dos inclusiones comparan $a$ con las distancias de $x_0$ a los extremos:
+% verif: limpiar
+\begin{Cuenta}
+\F{Necesaria: \M{x_0 - a \le u \quad\text{y}\quad v \le x_0 + a}, es decir, \M{a \ge \max(x_0 - u,\ v - x_0)}}{$Q \subseteq P$: extremos con $\le$; la mayor de las dos distancias}
+\F{Suficiente: \M{u \le x_0 - a \quad\text{y}\quad x_0 + a \le v}, es decir, \M{0 < a \le \min(x_0 - u,\ v - x_0)}}{$P \subseteq Q$: sentido contrario; la menor de las dos distancias}
+\end{Cuenta}
+Si, en cambio, el centro no está en el intervalo, la fórmula de la necesaria sigue valiendo, pero una de las distancias no es positiva y «suficiente» no tiene solución con $a > 0$. «Necesaria y suficiente» exige $P = Q$, es decir, las dos distancias iguales: el centro debe ser el punto medio de $Q$. Aquí el punto medio es $3/2$, no $2$, y por eso los dos rangos, $a \ge 4$ y $a \le 3$, no se tocan: ningún $a$ hace $P = Q$, y con $3 < a < 4$ la condición no es ni necesaria ni suficiente.
+
+Con una sola distancia se cae en un distractor: la opción \cnum{5}, $a \ge 3$, cubre el extremo $5$ y no el $-2$, pues con $a = 3$ el punto $x = -1.5$ de $Q$ no está en $P = (-1, 5)$. Un «si y solo si» es una igualdad de conjuntos. Aquí es $P = Q$, entre conjuntos de valores de $x$; en \VerProblema{B2019-1-4} es entre el conjunto de valores de $m$ para los que una recta corta a un círculo y un intervalo dado, y de ella se determina el radio $r$ del círculo. Las premisas de \VerProblema{B2016-1-4} se manejan con la misma relación entre una implicación y su contrapositiva, con proposiciones en lugar de intervalos.
+
+\Apartado{La matemática detrás: monotonía en $a$ y extremos con «$\le$»}Un $a$ mayor da un $P$ mayor. Por eso la condición necesaria, que pide un $P$ grande, tiene la forma $a \ge \ldots$, y la suficiente, la forma $0 < a \le \ldots$. Esto sirve de control sobre el resultado: si la necesaria sale como $0 < a \le \ldots$, la inclusión está invertida, que es el error de la Trampa. Las opciones ofrecen las dos formas, de modo que no confirman el sentido por sí solas.
+
+El valor límite sí sirve, porque los intervalos son abiertos y el extremo no pertenece a ninguno. Con un extremo cerrado ya no: si $P$ fuera $|x - 2| \le a$, «suficiente» pediría $0 < a < 3$, pues con $a = 3$ el punto $x = 5$ está en $P$ y no en $Q$, mientras que «necesaria» seguiría siendo $a \ge 4$. Los valores límite $a = 4$ y $a = 3$ ya están comprobados en la Solución; justo más allá, la inclusión falla:
+% verif: limpiar
+\begin{Cuenta}
+\F{Con $a = 3.9$: $P = (-1.9,\ 5.9)$ y $-1.95 \in Q \setminus P$}{$-2 < -1.95 < -1.9$: $Q \not\subseteq P$}
+\F{Con $a = 3.1$: $P = (-1.1,\ 5.1)$ y $5.05 \in P \setminus Q$}{$5 < 5.05 < 5.1$: $P \not\subseteq Q$}
+\end{Cuenta}
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · intervalos abiertos, con el centro dentro del otro intervalo}
+\begin{Cuenta}
+\F{Distancias de $2$ a los extremos $-2$ y $5$: $4$ y $3$}{$2 - (-2) = 4$; $5 - 2 = 3$}
+\F{Necesaria: $a \ge 4$ (la mayor). Suficiente: $0 < a \le 3$ (la menor)}{distancia mayor o menor, según la inclusión}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · inclusión con desigualdades, vale con cualquier par de intervalos}
+Es el camino de la Solución: las dos desigualdades de los extremos. Abrir un valor absoluto en dos desigualdades es el paso de \VerProblema{B2006-1-1}. Resolver por separado varias desigualdades y intersecar sus soluciones, como aquí con $a \ge 4$ y $a \ge 3$, es el paso de \VerProblema{B2009-1-3}, allí con cuadráticas en $x$.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{«Necesaria» significa que $|x - 2| < a$ implica $x^2 - 3x - 10 < 0$, es decir, $P \subseteq Q$. Luego $2 - a \ge -2$ y $2 + a \le 5$: $0 < a \le 3$ para C, y $a \ge 4$ para D.}
+\DondeError{«$p$ es necesaria para $q$» es $q \Rightarrow p$, no $p \Rightarrow q$: la necesaria es la consecuencia, de conjunto mayor, $Q \subseteq P$.}
+\Comprobacion{Tomar un valor de la respuesta obtenida para C, como $a = 1$ (cumple $0 < a \le 3$), y un $x$ de $Q$ fuera de $P = (1, 3)$, por ejemplo $x = 0$: cumple $x^2 - 3x - 10 < 0$ y no $|x - 2| < 1$. Una condición necesaria no puede fallar en un $x$ que cumple la otra.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla «$p$ es necesaria para $q$» es $q \Rightarrow p$, es decir, $Q \subseteq P$; «suficiente», $P \subseteq Q$. La necesaria tiene el conjunto mayor.
+\Regla $|x - x_0| < a$ es el intervalo $(x_0 - a, x_0 + a)$. En una inclusión entre intervalos abiertos se comparan los extremos con $\le$; si un extremo pertenece al intervalo contenido y no al otro, esa comparación es estricta: $|x - x_0| \le a$ dentro de $(u, v)$ exige $x_0 - a > u$ y $x_0 + a < v$.
+\Regla Con intervalos abiertos y $x_0 \in (u, v)$, la condición necesaria es $a \ge \max(x_0 - u, v - x_0)$ y la suficiente, $0 < a \le \min(x_0 - u, v - x_0)$.
+\end{LoQueTeLlevas}

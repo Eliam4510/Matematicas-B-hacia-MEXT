@@ -1,0 +1,10 @@
+{
+  "codigo": "ALG.RESTO",
+  "tipo": "herramienta",
+  "nombre": "Teorema del resto y raíces dobles",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

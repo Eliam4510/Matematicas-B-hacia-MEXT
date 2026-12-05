@@ -1,0 +1,48 @@
+% =====================================================================
+%  Herramienta · Rectas concurrentes y haces de rectas (GEO.CONC)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2013 · Sección 1 · Pregunta 3). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Las rectas $L_1 = 0$ y $L_2 = 0$ se cortan en $\mathrm{P}$. La recta $L_3 = 0$ (azul) pasa por $\mathrm{P}$, como toda recta del haz $\lambda L_1 + \mu L_2 = 0$ (discontinua).]{herramienta}
+\begin{Resultado}
+Sea $L_i = 0$ la ecuación de cada recta. Se toma
+\[ L_i(x, y) = a_i x + b_i y + c_i. \]
+En cada recta, $(a_i, b_i) \neq (0, 0)$.
+Sea $\delta = a_1 b_2 - a_2 b_1$. Tres rectas $L_i = 0$ son concurrentes si existe un punto que pertenece a las tres. Si $\delta \neq 0$, las rectas $L_1 = 0$ y $L_2 = 0$ no son paralelas y se cortan en un único punto $\mathrm{P}$; entonces:
+\begin{Lista}
+\item \Entrada{Concurrencia.} La tercera recta pasa por $\mathrm{P}$ si y solo si
+\[ L_3(\mathrm{P}) = 0 \iff \begin{vmatrix} a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \\ a_3 & b_3 & c_3 \end{vmatrix} = 0. \]
+\item \Entrada{Rectas por un punto (haz).} Las rectas que pasan por $\mathrm{P}$ son exactamente $\lambda L_1 + \mu L_2 = 0$, con $(\lambda, \mu) \neq (0, 0)$. Con $\mu = 1$, la familia $k L_1 + L_2 = 0$ contiene todas salvo $L_1 = 0$.
+\item \Entrada{Parámetro.} Si $k\,L_1(x, y) + L_2(x, y) = 0$ se cumple para todo $k$, entonces \idea{$L_1(x, y) = 0$ y $L_2(x, y) = 0$}: el punto $(x, y)$ es $\mathrm{P}$. En general, un polinomio en $k$ que se anula para todo $k$ tiene nulos todos sus coeficientes.
+\end{Lista}
+\end{Resultado}
+
+% verif dato: dd = a1*b2 - a2*b1
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Con $\delta \neq 0$, el sistema $L_1 = 0$, $L_2 = 0$ tiene una única solución:\newline
+   \M{x_{\mathrm{P}} = \dfrac{b_1 c_2 - b_2 c_1}{\delta}, \qquad y_{\mathrm{P}} = \dfrac{a_2 c_1 - a_1 c_2}{\delta}}}{regla de Cramer}
+\F{$L_3(\mathrm{P}) = 0$, multiplicando por $\delta \neq 0$:\newline
+   \M{a_3 (b_1 c_2 - b_2 c_1) + b_3 (a_2 c_1 - a_1 c_2) + c_3\,\delta = 0}}{sustitución de $x_{\mathrm{P}}$ e $y_{\mathrm{P}}$}
+\F{Con $\delta = a_1 b_2 - a_2 b_1$, el primer miembro es el desarrollo por la tercera fila del determinante: $L_3(\mathrm{P}) = 0 \iff \det = 0$}{con $\delta \neq 0$ la equivalencia vale en ambos sentidos}
+\F{$\lambda L_1 + \mu L_2$ se anula en $\mathrm{P}$, y sus coeficientes $\lambda a_1 + \mu a_2$ y $\lambda b_1 + \mu b_2$ no se anulan a la vez si $(\lambda, \mu) \neq (0, 0)$}{sistema homogéneo de determinante $\delta \neq 0$: solo tiene la solución nula}
+\F{Recíproco: si $L_3(\mathrm{P}) = 0$, se buscan $\lambda$ y $\mu$ tales que $L_3 = \lambda L_1 + \mu L_2$. Los coeficientes de $x$ y de $y$ (las dos primeras columnas del determinante) dan\newline
+   \M{\lambda = \dfrac{a_3 b_2 - a_2 b_3}{\delta}, \qquad \mu = \dfrac{a_1 b_3 - a_3 b_1}{\delta}}}{$a_3 = \lambda a_1 + \mu a_2$ y $b_3 = \lambda b_1 + \mu b_2$ (regla de Cramer)}
+\F{En la tercera columna:\newline
+   \M{\lambda c_1 + \mu c_2 - c_3 = -\dfrac{\det}{\delta} = 0}}{$L_3 = \lambda L_1 + \mu L_2$: toda recta por $\mathrm{P}$ es del haz}
+\F{Con $k = 0$ queda $L_2 = 0$; con $k = 1$, $L_1 + L_2 = 0$, de donde $L_1 = 0$. Recíprocamente, si $L_1 = L_2 = 0$, la ecuación vale para todo $k$.\FinDemostracion}{dos valores bastan: $kL_1 + L_2$ es de primer grado en $k$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Tres rectas «se cortan en un punto» y alguna lleva un coeficiente desconocido: se halla $\mathrm{P}$ con las dos que están completas y se impone $L_3(\mathrm{P}) = 0$, ecuación lineal en la incógnita, como en \VerProblema{B2013-1-3}. Si la incógnita figura en dos de las rectas o en las tres, el determinante da la ecuación sin resolver ningún sistema; hay que comprobar después que $L_1$ y $L_2$ no son paralelas (que $\delta \neq 0$) para cada valor hallado.
+\item Una ecuación con parámetro que debe cumplirse «para todo $k$»: se agrupa en $k\,L_1 + L_2$ y se anulan $L_1$ y $L_2$ (el coeficiente de $k$ y el término independiente); la solución es el punto por el que pasan todas las rectas de la familia, como en \VerProblema{B2013-1-2}.
+\item Recta que pasa por la intersección de $L_1 = 0$ y $L_2 = 0$ y por un punto $\mathrm{Q}$: sin calcular $\mathrm{P}$, se toma $L_1 + \lambda L_2 = 0$ y $\lambda = -L_1(\mathrm{Q})/L_2(\mathrm{Q})$ sale de imponer $\mathrm{Q}$ (siempre que $L_2(\mathrm{Q}) \neq 0$).
+\item Una recta móvil dada por un punto fijo y una pendiente variable, $y = m(x - x_0) + y_0$, pertenece a un haz de centro $(x_0, y_0)$: la recta $y = m(x - 5) + 3$ de \VerProblema{B2019-1-4} y la que une $(-1, 0)$ con $(0, t)$ en \VerProblema{B2017-1-4} son de esta clase, con la pendiente como parámetro. La forma punto-pendiente deja fuera la vertical por el centro.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+El determinante nulo por sí solo no basta: tres rectas paralelas distintas, como $x + y = 1$, $x + y = 2$ y $x + y = 3$, lo anulan y no tienen ningún punto común; por eso se exige $\delta \neq 0$. Si $L_1 = 0$ y $L_2 = 0$ son paralelas y distintas, los miembros de $k L_1 + L_2 = 0$ que son rectas resultan paralelos y carecen de un punto fijo común. Por ejemplo, en $k(x + 2y - 1) + (2x + 4y - 3) = 0$, al tomar $k=-2$, el primer miembro queda en $-1$ y el conjunto solución es vacío. Si aparecen potencias superiores de $k$, se iguala cada coeficiente a cero. El sistema resultante puede ser incompatible.
+\end{CuandoNoSirve}
+\end{Herramienta}

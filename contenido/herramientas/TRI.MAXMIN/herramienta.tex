@@ -1,0 +1,42 @@
+% =====================================================================
+%  Herramienta · Máximos y mínimos trigonométricos (TRI.MAXMIN)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2019 · Sección 1 · Pregunta 5).
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Arco restringido $u \in [u_1, u_2]$ en azul. En el caso dibujado, el polo norte $(0, 1)$ pertenece al arco y da el máximo $1$; el polo sur $(0, -1)$ queda fuera y el mínimo cae en el borde $u = u_1$.]{herramienta}
+\begin{Resultado}
+Para hallar extremos trigonométricos, el principio rector es \idea{transformar primero el dominio al argumento nuevo} antes de leer cotas: el extremo se busca en el intervalo que recorre la variable nueva, nunca en $[-1, 1]$ sin comprobar qué parte es alcanzable (como en $t = \log_2 x$, \VerProblema{B2006-1-3}, o en $X = 2^x$, \VerProblema{B2014-3}). Árbol de decisión:
+\begin{Lista}
+\item \Entrada{Lectura en el arco.}Si $u$ recorre $[u_1, u_2]$ con $u_1 < u_2$, el máximo de $\sin u$ es $1$ cuando el arco contiene algún polo norte $\frac{\pi}{2} + 2n\pi$ ($n \in \mathbb{Z}$) y, si no, es $\max\{\sin u_1, \sin u_2\}$; el mínimo es $-1$ cuando contiene algún polo sur $-\frac{\pi}{2} + 2n\pi$ y, si no, es $\min\{\sin u_1, \sin u_2\}$. Para $\cos u$, los polos son $2n\pi$ (máximo) y $\pi + 2n\pi$ (mínimo).
+\item \Entrada{Síntesis armónica.}Escribir $a\sin x + b\cos x$, con $(a, b) \neq (0, 0)$, como $r\sin(x + \phi)$ ($r = \sqrt{a^2 + b^2}$, $\cos\phi = \frac{a}{r}$, $\sin\phi = \frac{b}{r}$) y leer extremos en el arco de $u = x + \phi$. Los bordes se evalúan en la expresión original, sin pasar por $\phi$.
+\item \Entrada{Sustitución cuadrática.}Reducir a una sola variable, $t = \sin x$ o $t = \cos x$ (\VerHerramienta{TRI.DOBLE}), o bien $t = \sin x + \cos x$, con $\sin x\cos x = \frac{t^2 - 1}{2}$, y hallar el intervalo $[t_1, t_2]$ que recorre $t$ cuando $x$ recorre su dominio: está contenido en $[-1, 1]$ para $\sin x$ o $\cos x$, y para $\sin x + \cos x$ sale de la síntesis armónica. Si $g(t) = k(t - p)^2 + q$ con $k \neq 0$ (\VerHerramienta{CUA.VERT}) y $p \in [t_1, t_2]$, el vértice da el mínimo ($k > 0$) o el máximo ($k < 0$), y el extremo contrario cae en el borde más alejado de $p$; si $p \notin [t_1, t_2]$, $g$ es monótona y ambos extremos están en $t_1$ y $t_2$.
+\item \Entrada{De suma a producto.}Con $x + y = S$ fijo, la suma de senos y la de cosenos se factorizan en $2\sin\frac{S}{2}\cos\frac{x - y}{2}$ y $2\cos\frac{S}{2}\cos\frac{x - y}{2}$, respectivamente. Con $y = S - x$, las cotas sobre $x$ e $y$ dan un intervalo de $x$, y de él sale el de $\frac{x - y}{2} = x - \frac{S}{2}$: se lee el coseno en ese arco y se atiende al signo del factor constante ($2\sin\frac{S}{2}$ o $2\cos\frac{S}{2}$), porque si es negativo el máximo y el mínimo se intercambian. Sustituir $y = S - x$ y sintetizar sirve de control.
+\end{Lista}
+\end{Resultado}
+
+% verif dato: r = sqrt(a**2 + b**2); g(t) = k*(t - p)**2 + q
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Con $r = \sqrt{a^2 + b^2} > 0$, la igualdad $\left(\frac{a}{r}\right)^2 + \left(\frac{b}{r}\right)^2 = 1$ garantiza\newline
+   un ángulo $\phi$ con $\cos\phi = \frac{a}{r}$ y $\sin\phi = \frac{b}{r}$}{punto en la circunferencia unitaria}
+\F{\Ini{a\sin x + b\cos x}{= r\bigl(\sin x \cos\phi + \cos x \sin\phi\bigr)}}{fórmula de adición del seno}
+\F{\Sig{= r\sin(x + \phi)}}{síntesis armónica}
+\F{Un extremo de $\sin u$ en $[u_1, u_2]$ está en un borde o en un polo $\frac{\pi}{2} + n\pi$ ($n \in \mathbb{Z}$), donde $(\sin u)' = \cos u$ se anula; en un polo norte $\sin u$ vale $1$ y en un polo sur vale $-1$. Sin polo norte en el arco, el máximo no está en un polo sur y queda en un borde; con él, es $1$. El mínimo, igual con los polos sur}{candidatos: bordes y polos; $-1 \le \sin u \le 1$}
+\F{Sea $g(t) = k(t - p)^2 + q$ con $k \neq 0$: $g'(t) = 2k(t - p)$ solo cambia de signo en $t = p$. Si $p \notin [t_1, t_2]$, $g$ es monótona y sus extremos están en $t_1$ y $t_2$}{signo de $t - p$}
+\F{Si $p \in [t_1, t_2]$, $g(t) = q + k\,(t - p)^2$ ordena los valores de $t$ por $\lvert t - p \rvert$: para $k > 0$ el mínimo está en $p$ y el máximo donde $\lvert t - p \rvert$ es mayor, y para $k < 0$ ocurre lo contrario}{$(t - p)^2 = \lvert t - p \rvert^2$}
+\F{Con $\alpha = \dfrac{x + y}{2}$ y $\beta = \dfrac{x - y}{2}$ ($x = \alpha + \beta$, $y = \alpha - \beta$):\newline
+   \Ini{\sin x + \sin y}{= \sin(\alpha + \beta) + \sin(\alpha - \beta)}}{cambio de ángulos}
+\F{\Sig{= 2\sin\alpha\cos\beta = 2\sin\dfrac{x + y}{2}\cos\dfrac{x - y}{2}}\FinDemostracion}{adición: $\cos\alpha\sin\beta$ se cancela; la de $\cos x + \cos y$ sale igual de $\cos(\alpha \pm \beta)$ (\VerProfundizar{B2016-1-3})}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado pide el máximo o el mínimo de $a\sin x + b\cos x$ o de $\sin(\omega x + \theta)$ sobre un intervalo acotado de $x$ (\VerProblema{B2019-1-5}, \VerProblema{B2018-1-4}).
+\item Aparece un producto o polinomio cuadrático en $\sin x$ y $\cos x$ reducible a una sola variable $t \in [-1, 1]$ (o un subintervalo suyo) (\VerProblema{B2013-1-1}), o a $t = \sin x + \cos x$.
+\item Aparece $\sin x + \sin y$ o $\cos x + \cos y$ sujeta a una relación lineal como $x + y = S$ y cotas sobre $x$ e $y$ (\VerProblema{B2016-1-3}).
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si la expresión mezcla la variable algebraica $x$ con razones trigonométricas (como $x\sin x$) o combina armónicos de distinta frecuencia que no se reducen a una sola razón mediante identidades estándar, conviene derivar y estudiar el signo de la derivada (\VerHerramienta{CAL.EXTR}).
+\end{CuandoNoSirve}
+\end{Herramienta}

@@ -1,0 +1,27 @@
+{
+  "id": "B2019-3",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": true,
+  "figuras": [
+    "solucion",
+    "profundizar"
+  ],
+  "herramientas_citadas": [
+    "CAL.COMPF",
+    "CAL.EXTR",
+    "CAL.TANGEN"
+  ],
+  "problemas_citados": [
+    "B2012-2",
+    "B2010-7",
+    "B2025-2",
+    "B2018-3",
+    "B2009-1-4"
+  ],
+  "nivel_variacion": 4,
+  "nivel_transferencia": 4,
+  "nivel_combinada": 4,
+  "dificultad_propuesta": null,
+  "notas": ""
+}

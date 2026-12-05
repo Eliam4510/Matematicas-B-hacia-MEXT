@@ -1,0 +1,41 @@
+% =====================================================================
+%  Herramienta · Fórmulas del ángulo doble (TRI.DOBLE)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2012 · Sección 1 · Pregunta 4). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Para todo $\theta \in \mathbb{R}$,
+\[ \sin 2\theta = 2\sin\theta\cos\theta, \qquad \cos 2\theta = \cos^2\theta - \sin^2\theta = 2\cos^2\theta - 1 = 1 - 2\sin^2\theta. \]
+Si además $\cos\theta \neq 0$ y $\cos 2\theta \neq 0$ (es decir, $\theta \neq \frac{\pi}{2} + n\pi$ y $\theta \neq \frac{\pi}{4} + \frac{n\pi}{2}$ con $n \in \mathbb{Z}$; con $\tan\theta$ definida, la segunda condición equivale a $\tan^2\theta \neq 1$), entonces
+\[ \tan 2\theta = \frac{2\tan\theta}{1 - \tan^2\theta}. \]
+Despejando los cuadrados en $\cos 2\theta$ resultan las identidades de reducción de grado: $\cos^2\theta = \frac{1 + \cos 2\theta}{2}$ y $\sin^2\theta = \frac{1 - \cos 2\theta}{2}$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{\Ini{\sin 2\theta}{= \sin(\theta + \theta)}}{fórmula de adición del seno}
+\F{\Sig{= \sin\theta\cos\theta + \cos\theta\sin\theta = 2\sin\theta\cos\theta}}{}
+\F{\Ini{\cos 2\theta}{= \cos(\theta + \theta) = \cos\theta\cos\theta - \sin\theta\sin\theta}}{fórmula de adición del coseno}
+\F{\Sig{= \cos^2\theta - \sin^2\theta}}{}
+\F{\Sig{= \cos^2\theta - (1 - \cos^2\theta) = 2\cos^2\theta - 1}}{$\sin^2\theta = 1 - \cos^2\theta$}
+\F{\Sig{= (1 - \sin^2\theta) - \sin^2\theta = 1 - 2\sin^2\theta}}{$\cos^2\theta = 1 - \sin^2\theta$}
+\F{Con $\cos\theta \neq 0$ y $\cos 2\theta \neq 0$:\newline
+   \M{\tan 2\theta = \tan(\theta + \theta) = \dfrac{\tan\theta + \tan\theta}{1 - \tan\theta\tan\theta} = \dfrac{2\tan\theta}{1 - \tan^2\theta}}}{tangente de la suma (\VerHerramienta{TRI.TANSUM})}
+\F{De $\cos 2\theta = 2\cos^2\theta - 1$ y $\cos 2\theta = 1 - 2\sin^2\theta$:\newline
+   \M{\cos^2\theta = \dfrac{1 + \cos 2\theta}{2}, \qquad \sin^2\theta = \dfrac{1 - \cos 2\theta}{2}}\FinDemostracion}{fórmulas de reducción de grado}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Ecuación con $\cos 2x$ junto a $\cos x$ (o a $\sin x$): sustituir $\cos 2x = 2\cos^2 x - 1$ (o $1 - 2\sin^2 x$) para obtener una cuadrática en una sola incógnita; se descartan las raíces fuera de $[-1, 1]$ y se lee el ángulo en el intervalo del enunciado (\VerProblema{B2012-1-4}).
+\item Aparece el producto $\sin x\cos x$: reemplazarlo por $\frac{1}{2}\sin 2x$ para \idea{unificar en una sola función de $2x$} (\VerProblema{B2024-1-3}); si va junto con $\sin x + \cos x$, conviene más $(\sin x + \cos x)^2 = 1 + 2\sin x\cos x$ (\VerProblema{B2014-1-1}).
+\item Aparecen cuadrados de seno o coseno: la reducción de grado los baja, como en las integrales de $\sin^2 x$ o $\cos^2 x$ (\VerProblema{B2020-3}). Leída al revés, si $\cos\theta$ y $\sin\theta$ se dan como $\sqrt{\frac{1}{2} \pm \frac{c}{2}}$, al elevar al cuadrado resulta $\cos 2\theta = \pm c$, y el cuadrante de $\theta$ decide cuál es $2\theta$ (\VerProblema{B2015-1-2}).
+\item Un ángulo es el doble de otro, o el suplementario del doble, y se conoce una razón del menor: con la tangente, $\tan 2\theta = \frac{2\tan\theta}{1 - \tan^2\theta}$ da la de $2\theta$ o la de $\pi - 2\theta$, o el ángulo $2\varphi$ entre las rectas $y = \pm mx$ con $\tan\varphi = m$ (\VerProblema{B2025-1-4}, \VerProblema{B2020-1-5}); con el seno, $\alpha = \pi - 2\beta$ da $\sin\alpha = \sin 2\beta = 2\sin\beta\cos\beta$, que convierte una razón de senos en un coseno (\VerProblema{B2006-2}).
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si la ecuación combina linealmente $\sin x$ y $\cos x$ sin productos ni cuadrados ($a\sin x + b\cos x = c$), conviene el ángulo auxiliar $R\sin(x + \phi)$ (\VerHerramienta{TRI.MAXMIN}). Al duplicar el ángulo se duplica el intervalo ($-\frac{\pi}{2} \le x \le \frac{\pi}{2}$ da $-\pi \le 2x \le \pi$) y las fórmulas determinan $2\theta$ solo salvo múltiplos de $2\pi$: hay que transformar el intervalo y fijar el cuadrante de $\theta$ antes de leer el ángulo; la reducción de grado, además, da $\cos^2\theta$ y $\sin^2\theta$ sin signo. Tras desarrollar no se divide entre un factor que puede anularse (en $\sin 2x = \sin x$ se factoriza $\sin x\,(2\cos x - 1) = 0$, pues dividir entre $\sin x$ pierde las soluciones de $\sin x = 0$), y la fórmula de $\tan 2\theta$ falla si $\cos 2\theta = 0$ ($\tan 2\theta$ no existe) o si $\cos\theta = 0$ ($\tan\theta$ no existe, pero $\tan 2\theta = 0$).
+\end{CuandoNoSirve}
+\end{Herramienta}

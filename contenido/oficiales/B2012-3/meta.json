@@ -1,0 +1,16 @@
+{
+  "id": "B2012-3",
+  "tipo": "oficial",
+  "estado": "verificado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "SUC.BLOQ"
+  ],
+  "problemas_citados": [],
+  "dificultad_propuesta": null,
+  "nivel_combinada": 4,
+  "nivel_variacion": 2,
+  "nivel_transferencia": 2,
+  "notas": ""
+}

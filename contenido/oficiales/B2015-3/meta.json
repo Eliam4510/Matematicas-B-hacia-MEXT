@@ -1,0 +1,27 @@
+{
+  "id": "B2015-3",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "ALG.RESTO",
+    "ALG.VIETA3",
+    "CAL.INTABS",
+    "CAL.AREA"
+  ],
+  "problemas_citados": [
+    "B2018-1-3",
+    "B2023-2",
+    "B2013-2",
+    "B2014-3",
+    "B2019-1-3"
+  ],
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "dificultad_propuesta": null,
+  "notas": ""
+}

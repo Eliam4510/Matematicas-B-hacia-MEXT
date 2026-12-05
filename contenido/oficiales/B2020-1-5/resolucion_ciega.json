@@ -1,0 +1,7 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\dfrac{\\pi}{6}"
+  ],
+  "notas": "tan(pi/12)=2-sqrt(3), rectas a +-pi/12 del eje x => angulo agudo pi/6."
+}

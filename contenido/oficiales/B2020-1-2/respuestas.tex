@@ -1,0 +1,102 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2020 · Sección 1 · Pregunta 2 (B2020-1-2)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Con $y = f(x)$, la ecuación es $f(y) = y$: una ecuación sin composición.}
+\Pista{$3 + 4/(y - 3) = y$ equivale a $(y - 3)^2 = 4$. Para cada $y$ hay que resolver después $f(x) = y$.}
+\Respuesta{\Valor{1}{1}\Valor{2}{5}}
+% verif dato: f(x) = 3 + 4/(x - 3)
+\begin{Cuenta}
+\F{$f(x) = 3 + \dfrac{4}{x - 3} = \dfrac{3x - 5}{x - 3}$, con $x \neq 3$}{común denominador}
+\F{$f(x) = 3$ no tiene solución: $\dfrac{4}{x - 3} = 0$ es imposible}{así $y = f(x) \neq 3$}
+\F{Con $y = f(x)$:\newline \M{3 + \dfrac{4}{y - 3} = y \iff (y - 3)^2 = 4}}{$f(y) = y$; restar 3 y multiplicar por $y - 3$}
+\F{$y - 3 = 2$ o $y - 3 = -2$, de donde $y = 5$ o $y = 1$}{raíces de $t^2 = 4$}
+\F{\M{\dfrac{3x - 5}{x - 3} = y \iff x = \dfrac{3y - 5}{y - 3}}}{despejar $x$ en $f(x) = y$}
+\F{$y = 5$: $x = \dfrac{15 - 5}{5 - 3} = 5$}{una solución por cada $y$}
+\F{$y = 1$: $x = \dfrac{3 - 5}{1 - 3} = 1$}{}
+\F{Comprobación: $f(5) = \dfrac{15 - 5}{5 - 3} = 5$ y $f(1) = \dfrac{3 - 5}{1 - 3} = 1$}{$f(f(x)) = f(x)$ en los dos casos}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Con $y = f(x)$, la ecuación es $f(y) = y$: resolverla en $y$.}
+\Pista{$f$ no es inyectiva: cada valor de $y$ puede salir de dos valores de $x$. Resolver $f(x) = y$ como una cuadrática en $x$.}
+\Respuesta{$x = -2,\ -1,\ 2,\ 3$. Cumplen además $f(x) = x$: $x = -1$ y $x = 3$.}
+% verif dato: f(x) = x**2 - x - 3
+\begin{Cuenta}
+\F{Con $y = f(x)$:\newline \M{y^2 - y - 3 = y \iff y^2 - 2y - 3 = 0}}{$f(y) = y$}
+\F{\M{y^2 - 2y - 3 = (y - 3)(y + 1) = 0}}{factorización: $y = 3$ o $y = -1$}
+\F{$f(x) = 3$:\newline \M{x^2 - x - 6 = (x - 3)(x + 2) = 0}}{$x = 3$ o $x = -2$}
+\F{$f(x) = -1$:\newline \M{x^2 - x - 2 = (x - 2)(x + 1) = 0}}{$x = 2$ o $x = -1$}
+\F{Soluciones: $x \in \{-2, -1, 2, 3\}$}{cuatro, como corresponde a una ecuación de grado 4}
+\F{$f(3) = 3$ y $f(-1) = -1$; en cambio $f(-2) = 3$ y $f(2) = -1$}{solo $-1$ y $3$ cumplen $f(x) = x$}
+\F{Comprobación: $f(f(-2)) = f(3) = 3 = f(-2)$ y $f(f(2)) = f(-1) = -1 = f(2)$}{}
+\end{Cuenta}
+\SiSeObtuvo{$x = -1$ y $x = 3$}{se canceló $f$ en $f(f(x)) = f(x)$ y se resolvió solo $f(x) = x$; como $f$ no es inyectiva ($f(-2) = f(3) = 3$), se pierden $x = -2$ y $x = 2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Con $y = f(x)$, queda $\sqrt{y + 6} = y$. El lado izquierdo es una raíz cuadrada, así que el derecho cumple $y \ge 0$.}
+\Pista{La cuadrática en $y$ tiene dos raíces y una no cumple $y \ge 0$. Con la otra, resolver $\sqrt{x + 6} = y$.}
+\Respuesta{$x = 3$.}
+% verif dato: f(x) = sqrt(x + 6)
+\begin{Cuenta}
+\F{Dominio: $x + 6 \ge 0$, es decir, $x \ge -6$; además, $y = f(x) \ge 0$}{la raíz cuadrada no es negativa}
+\F{Con $y = f(x)$:\newline \M{\sqrt{y + 6} = y \iff y + 6 = y^2 \ \text{y}\ y \ge 0}}{$\sqrt{A} = B \iff A = B^2$ y $B \ge 0$}
+\F{\M{y^2 - y - 6 = (y - 3)(y + 2) = 0}}{factorización: $y = 3$ o $y = -2$}
+\F{$y = -2 < 0$: se descarta}{raíz extraña}
+\F{$f(x) = 3$:\newline \M{\sqrt{x + 6} = 3 \iff x + 6 = 9 \iff x = 3}}{$3 > 0$: elevar al cuadrado es reversible}
+\F{Comprobación: $f(3) = \sqrt{9} = 3$ y $f(f(3)) = f(3) = 3$}{}
+\F{Con $f$ creciente, y por tanto inyectiva, vale también cancelar: $\sqrt{x + 6} = x$, con $x \ge 0$, da $x^2 - x - 6 = 0$ y $x = 3$}{cancelar $f$, que es inyectiva}
+\end{Cuenta}
+\SiSeObtuvo{$x = 3$ y $x = -2$}{se aceptó $y = -2$, que no cumple $y \ge 0$. Con $x = -2$: $f(-2) = 2$ y $f(f(-2)) = \sqrt{8} \neq 2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Como en el problema, con $y = f(x)$ la desigualdad queda $f(y) > y$, sin composición (\VerHerramienta{ALG.COMP}).}
+\Pista{Con $u = y - 1$ queda $\frac{9}{u} > u$. No se multiplica por $u$, porque no se conoce su signo: se pasa todo a un lado y se estudia el signo del cociente $\frac{9 - u^2}{u}$ (\VerHerramienta{CUA.DESIG}).}
+\Pista{Hay que deshacer los dos cambios, con $u = \frac{9}{x - 1}$. Al resolver $0 < u < 3$ y $u < -3$ en $x$, el signo de $x - 1$ decide si la desigualdad se invierte al multiplicar.}
+\Respuesta{$-2 < x < 1$ o $x > 4$.}
+% verif dato: f(x) = 1 + 9/(x - 1)
+\begin{Cuenta}
+\F{$f(x) = 1 + \dfrac{9}{x - 1}$ nunca vale $1$}{$\frac{9}{x - 1} = 0$ es imposible: $y = f(x) \neq 1$ y $f(y)$ está definida}
+\F{Con $y = f(x)$: \M{f(f(x)) > f(x) \iff f(y) > y \iff 1 + \dfrac{9}{y - 1} > y}}{se sustituye $y = f(x)$}
+\F{Con $u = y - 1 \neq 0$: \M{\dfrac{9}{u} > u \iff \dfrac{9 - u^2}{u} > 0}}{restar $1$, pasar todo a un lado y sacar común denominador}
+\F{Si $u > 0$, el cociente es positivo cuando $9 - u^2 > 0$, es decir, cuando $0 < u < 3$}{denominador positivo; $9 - u^2 > 0 \iff -3 < u < 3$ (\VerHerramienta{CUA.DESIG})}
+\F{Si $u < 0$, el cociente es positivo cuando $9 - u^2 < 0$, es decir, cuando $u < -3$}{denominador negativo; $9 - u^2 < 0 \iff u < -3$ o $u > 3$}
+\F{En $u$: $0 < u < 3$ o $u < -3$}{unión de los dos casos}
+\F{\M{u = y - 1 = f(x) - 1 = \dfrac{9}{x - 1}}}{se deshacen los cambios}
+\F{Si $0 < \frac{9}{x - 1} < 3$: $x - 1 > 0$ y $9 < 3\,(x - 1)$, de donde $x > 4$}{multiplicar por $x - 1 > 0$ conserva el sentido}
+\F{Si $\frac{9}{x - 1} < -3$: $x - 1 < 0$ y $9 > -3\,(x - 1)$, de donde $-2 < x < 1$}{multiplicar por $x - 1 < 0$ invierte el sentido; $9 > -3x + 3 \iff x > -2$}
+\F{Solución: $-2 < x < 1$ o $x > 4$}{unión; ninguno de los dos intervalos contiene a $x = 1$}
+\F{Comprobación: $f(0) = -8$ y $f(f(0)) = f(-8) = 0 > -8$; $f(5) = \frac{13}{4}$ y $f(f(5)) = f\bigl(\frac{13}{4}\bigr) = 5 > \frac{13}{4}$}{$x = 0$ y $x = 5$ están en la solución}
+\F{En cambio, $f(2) = 10$ y $f(f(2)) = f(10) = 2 < 10$}{$x = 2$ queda fuera}
+\end{Cuenta}
+Los extremos $-2$ y $4$ son justo las soluciones de $f(f(x)) = f(x)$, la ecuación del problema con $9$ en lugar de $1$: la desigualdad solo puede cambiar de sentido en ellas y en el valor excluido $x = 1$.
+\SiSeObtuvo{$x < -2$ o $x > 4$}{se multiplicó $\frac{9}{x - 1} < -3$ por $x - 1$ sin invertir el sentido, olvidando que $x - 1 < 0$: de $9 < -3\,(x - 1)$ sale $x < -2$. Con $x = -3$ resulta $f(-3) = -\frac{5}{4}$ y $f(f(-3)) = f\bigl(-\frac{5}{4}\bigr) = -3 < -\frac{5}{4}$: no cumple la desigualdad.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Como en el problema, la ecuación se reduce a un punto fijo: con $y = f(x)$ queda $f(y) = y$ (\VerHerramienta{ALG.COMP}).}
+\Pista{Si $k \neq 0$, $f$ es inyectiva y $f(f(x)) = f(x)$ equivale a $f(x) = x$, es decir, a $(x - 1)^2 = k$: una ecuación en $x$ con $k$ como parámetro.}
+\Pista{En (1), sustituir $x = 6$ en esa ecuación da $k$. En (2), contar las soluciones de $(x - 1)^2 = k$ según el signo de $k$ y examinar aparte el caso $k = 0$.}
+\Respuesta{(1) $k = 25$; la otra solución es $x = -4$. (2) Dos soluciones si $k > 0$; ninguna si $k \le 0$; nunca una sola.}
+% verif dato: f(x) = 1 + k/(x - 1)
+\begin{Cuenta}
+\F{Si $k \neq 0$, $f(x) \neq 1$ para todo $x \neq 1$}{$\frac{k}{x - 1} = 0$ es imposible: $f(f(x))$ está definida}
+\F{$f$ es inyectiva: $f(u) = f(v) \iff \dfrac{k}{u - 1} = \dfrac{k}{v - 1} \iff u = v$}{$k \neq 0$; productos cruzados y cancelar $k$}
+\F{Por tanto, $f(f(x)) = f(x) \iff f(x) = x$}{cancelar $f$, que es inyectiva}
+\F{\M{f(x) = x \iff 1 + \dfrac{k}{x - 1} = x \iff (x - 1)^2 = k}}{restar $1$ y multiplicar por $x - 1 \neq 0$}
+\F{(1) Con $x = 6$: $(6 - 1)^2 = k$, de donde $k = 25$}{sustituir $x = 6$; $k \neq 0$}
+\F{\M{(x - 1)^2 = 25}, de donde $x - 1 = 5$ o $x - 1 = -5$: $x = 6$ o $x = -4$}{raíces de $t^2 = 25$}
+\F{La otra solución es $x = -4$}{ya se tenía $x = 6$; las dos son distintas de $1$}
+\F{Comprobación: \M{f(6) = 1 + \dfrac{25}{5} = 6} y \M{f(-4) = 1 + \dfrac{25}{-5} = -4}}{$f(x) = x$ en las dos}
+\F{(2) Si $k > 0$: $x = 1 + \sqrt{k}$ o $x = 1 - \sqrt{k}$}{raíces de $(x - 1)^2 = k$, distintas entre sí y de $1$}
+\F{Si $k < 0$: $(x - 1)^2 = k$ no tiene solución real}{un cuadrado real no es negativo}
+\F{Si $k = 0$: $f(x) = 1$ para todo $x \neq 1$, y $f(f(x)) = f(1)$ no está definida}{no hay ninguna solución}
+\end{Cuenta}
+La respuesta de (1) es única porque $(6 - 1)^2$ determina $k$. En (2) nunca hay una sola solución: la raíz doble de $(x - 1)^2 = k$ ocurriría con $k = 0$, y entonces $x = 1$ queda fuera del dominio.
+\SiSeObtuvo{(2) una sola solución con $k = 0$}{de $(x - 1)^2 = 0$ sale $x = 1$, que no pertenece al dominio de $f$. Con $k = 0$ la función es constante, $f(x) = 1$, y $f(f(x)) = f(1)$ no existe.}
+\end{SolucionPractica}

@@ -1,0 +1,43 @@
+% =====================================================================
+%  Herramienta · Tangente de la suma de dos ángulos (TRI.TANSUM)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2016 · Sección 1 · Pregunta 2). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Sean $\alpha, \beta \in \mathbb{R}$ con $\cos\alpha \neq 0$ y $\cos\beta \neq 0$ (es decir, ni $\alpha$ ni $\beta$ son de la forma $\frac{\pi}{2} + n\pi$ con $n \in \mathbb{Z}$). La primera fórmula vale si $\cos(\alpha + \beta) \neq 0$, es decir, si $1 - \tan\alpha\tan\beta \neq 0$; la segunda, si $\cos(\alpha - \beta) \neq 0$, es decir, si $1 + \tan\alpha\tan\beta \neq 0$:
+\[ \tan(\alpha + \beta) = \frac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta}, \qquad \tan(\alpha - \beta) = \frac{\tan\alpha - \tan\beta}{1 + \tan\alpha\tan\beta}. \]
+Tres formas útiles en el examen. La general, que liga la suma y el producto de las tangentes cuando se conoce $\alpha + \beta$ y rige en las condiciones de la primera fórmula:
+\[ \idea{\tan\alpha + \tan\beta = \tan(\alpha + \beta)\,(1 - \tan\alpha\tan\beta)}. \]
+El caso $\beta = \alpha$, si además $1 - \tan^2\alpha \neq 0$ (\VerHerramienta{TRI.DOBLE}):
+\[ \tan 2\alpha = \frac{2\tan\alpha}{1 - \tan^2\alpha}. \]
+Y, para ángulos suplementarios, $\tan(\pi - \beta) = -\tan\beta$; en particular, si $\alpha$, $\beta$ y $\gamma$ son los ángulos de un triángulo y $\gamma \neq \frac{\pi}{2}$, entonces $\tan(\alpha + \beta) = -\tan\gamma$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{\Ini{\tan(\alpha + \beta)}{= \dfrac{\sin(\alpha + \beta)}{\cos(\alpha + \beta)} = \dfrac{\sin\alpha\cos\beta + \cos\alpha\sin\beta}{\cos\alpha\cos\beta - \sin\alpha\sin\beta}}}{definición de tangente y adición}
+\F{\Sig{= \dfrac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta}}}{dividir numerador y denominador entre $\cos\alpha\cos\beta \neq 0$}
+\F{Al factorizar $\cos\alpha\cos\beta$ en el denominador: $\cos(\alpha + \beta) = \cos\alpha\cos\beta\,(1 - \tan\alpha\tan\beta)$, y análogamente $\cos(\alpha - \beta) = \cos\alpha\cos\beta\,(1 + \tan\alpha\tan\beta)$}{equivalencia de las hipótesis}
+\F{\Ini{\tan(\alpha - \beta)}{= \tan\bigl(\alpha + (-\beta)\bigr) = \dfrac{\tan\alpha + \tan(-\beta)}{1 - \tan\alpha\tan(-\beta)}}}{sustituir $\beta$ por $-\beta$; $\cos(-\beta) = \cos\beta \neq 0$}
+\F{\Sig{= \dfrac{\tan\alpha - \tan\beta}{1 + \tan\alpha\tan\beta}}}{$\tan(-\beta) = -\tan\beta$}
+\F{Como $1 - \tan\alpha\tan\beta \neq 0$, multiplicar la fórmula de la suma por ese factor:\newline
+   \M{\tan\alpha + \tan\beta = \tan(\alpha + \beta)\,(1 - \tan\alpha\tan\beta)}}{forma general de la suma}
+\F{\Ini{\tan 2\alpha}{= \tan(\alpha + \alpha) = \dfrac{\tan\alpha + \tan\alpha}{1 - \tan\alpha\tan\alpha} = \dfrac{2\tan\alpha}{1 - \tan^2\alpha}}}{caso $\beta = \alpha$, con $1 - \tan^2\alpha \neq 0$}
+\F{Con $\alpha = \pi$: $\tan(\pi - \beta) = \dfrac{\tan\pi - \tan\beta}{1 + \tan\pi\tan\beta} = -\tan\beta$\newline
+   Si $\alpha + \beta + \gamma = \pi$ y $\cos\gamma \neq 0$: $\tan(\alpha + \beta) = \tan(\pi - \gamma) = -\tan\gamma$\FinDemostracion}{suplementarios; $\cos\pi = -1 \neq 0$ y $\tan\pi = 0$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado pide $\tan(\alpha \pm \beta)$ conocidas $\tan\alpha$ y $\tan\beta$, o la tangente de un ángulo expresable como suma o diferencia de ángulos notables (como $\frac{\pi}{12} = \frac{\pi}{3} - \frac{\pi}{4}$ o $\frac{5\pi}{12} = \frac{\pi}{4} + \frac{\pi}{6}$).
+\item Aparecen $\tan\alpha + \tan\beta$ y $\tan\alpha\tan\beta$ en una misma expresión simétrica con $\alpha + \beta$ conocido (suma constante), como en \VerProblema{B2016-1-2}. Si además el enunciado afirma que la expresión toma un único valor para todo par admisible, ese valor puede anticiparse o comprobarse en el caso simétrico $\alpha = \beta = \frac{c}{2}$ (con $\cos\frac{c}{2} \neq 0$) o en el límite $\alpha \to 0^+$, $\beta \to c^-$ (con $\cos c \neq 0$): es una comprobación, no una demostración, porque no detecta si la expresión depende de $\alpha$.
+\item Los ángulos son los de un triángulo: $\alpha + \beta = \pi - \gamma$, luego $\tan(\alpha + \beta) = -\tan\gamma$ (\VerProblema{B2025-1-4}; también $\theta = \pi - (\alpha + \beta)$ en \VerProblema{B2010-5}).
+\item Se busca el ángulo entre dos rectas a partir de sus pendientes $m_1 = \tan\alpha$ y $m_2 = \tan\beta$ (\VerHerramienta{TRI.ANGREC}; \VerProblema{B2020-1-5}, \VerProblema{B2006-3}).
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si $\alpha$ o $\beta$ es de la forma $\frac{\pi}{2} + n\pi$ ($n \in \mathbb{Z}$), su tangente no existe, y si lo es $\alpha \pm \beta$, con $\alpha$ y $\beta$ admisibles, el denominador $1 \mp \tan\alpha\tan\beta$ se anula (por ejemplo, $\tan\alpha\tan\beta = 1$ cuando $\alpha + \beta = \frac{\pi}{2}$): en ambos casos debe trabajarse con $\sin(\alpha \pm \beta)$ y $\cos(\alpha \pm \beta)$, o pasar a cotangentes. Además, la tangente tiene período $\pi$, de modo que conocer $\tan\theta$ determina $\theta$ solo salvo múltiplos de $\pi$: si se pide el ángulo y no su tangente, hay que fijar el cuadrante con el intervalo del enunciado o con los signos de $\sin\theta$ y $\cos\theta$, y si el problema ya da ambos con su signo, es más seguro trabajar con ellos (\VerProblema{B2015-1-2}). Del mismo modo, maximizar $\theta$ maximizando $\tan\theta$ solo es válido si $\theta$ queda en un intervalo donde la tangente es creciente, como $(0, \frac{\pi}{2})$.
+\end{CuandoNoSirve}
+\end{Herramienta}

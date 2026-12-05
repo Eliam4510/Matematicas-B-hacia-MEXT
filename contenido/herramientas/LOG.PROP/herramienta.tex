@@ -1,0 +1,36 @@
+% =====================================================================
+%  Herramienta · Propiedades de los logaritmos (LOG.PROP)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2017 · Sección 1 · Pregunta 1). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Sean $b > 0$ con $b \neq 1$, $x > 0$, $y > 0$ y $r$ real. Entonces
+\[ \log_b(xy) = \log_b x + \log_b y, \qquad \log_b\frac{x}{y} = \log_b x - \log_b y, \qquad \log_b x^r = r\log_b x, \]
+y además $\log_b b = 1$, $\log_b 1 = 0$, $b^{\log_b x} = x$ y, para $k \neq 0$, $\log_{b^k} x = \frac{1}{k}\log_b x$. \idea{El logaritmo convierte productos en sumas y potencias en productos.} La hipótesis $x, y > 0$ es esencial: si $x$ e $y$ son negativos, $\log_b(xy)$ existe pero $\log_b x$ y $\log_b y$ no, y para $x \neq 0$ se tiene $\log_b x^2 = 2\log_b\lvert x \rvert$, que coincide con $2\log_b x$ solo si $x > 0$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Sean $u = \log_b x$ y $v = \log_b y$: $x = b^u$ y $y = b^v$}{definición de logaritmo, con $x, y > 0$}
+\F{$xy = b^u b^v = b^{u + v}$, de donde $\log_b(xy) = u + v$}{$b^u b^v = b^{u + v}$; $\log_b b^t = t$ porque $t \mapsto b^t$ es inyectiva}
+\F{$\dfrac{x}{y} = \dfrac{b^u}{b^v} = b^{u - v}$, de donde $\log_b\dfrac{x}{y} = u - v$}{$b^u / b^v = b^{u - v}$}
+\F{$x^r = (b^u)^r = b^{ur}$, de donde $\log_b x^r = ru$}{$(b^u)^r = b^{ur}$}
+\F{Si $w = \log_{b^k} x$, entonces $x = (b^k)^w = b^{kw}$, de donde $\log_b x = kw$}{$b^k > 0$ y $b^k \neq 1$ porque $k \neq 0$}
+\F{$\log_b b = 1$ y $\log_b 1 = 0$}{$b^1 = b$ y $b^0 = 1$}
+\F{$b^{\log_b x} = b^u = x$\FinDemostracion}{definición de $u$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Una suma o diferencia de logaritmos de la misma base, con coeficientes y raíces en los argumentos: el coeficiente pasa al exponente, los argumentos se reúnen en un solo logaritmo y se busca que el argumento final sea una potencia de la base.
+\item Argumentos que solo contienen los primos de la base: se descompone cada argumento en primos y se suman por separado los exponentes de cada primo; en base 10 todo se reduce a $\log_{10} 2$ y $\log_{10} 5$, que suman $\log_{10} 10 = 1$. Si además aparece un primo ajeno que se repite, como el 3 en base 2 de \VerProblema{B2007-1-3}, el procedimiento es el mismo y ese primo suele estar puesto para cancelarse.
+\item Un exponente que contiene un logaritmo de la misma base de la potencia: $b^{\log_b u} = u$ y $b^{-\log_b u} = 1/u$ eliminan el logaritmo, como en \VerProblema{B2015-1-3}.
+\item Una expresión en que $\log_b x$ aparece varias veces, al cuadrado o con base $b^k$: con $\log_{b^k} x = \frac{1}{k}\log_b x$ todo se escribe con $t = \log_b x$, que recorre todos los reales cuando $x > 0$, y el problema pasa a ser un polinomio o una ecuación en $t$, como en \VerProblema{B2006-1-3} y \VerProblema{B2016-1-1}.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+No hay propiedad para la suma dentro del argumento, $\log_2(1 + 3) = 2$ pero $\log_2 1 + \log_2 3 = \log_2 3 \approx 1.58$, ni para operar logaritmos entre sí: el producto $\log_b x \cdot \log_b y$ no es $\log_b(xy)$, el cociente $\log_b x / \log_b y$ no es $\log_b(x/y)$ (es $\log_y x$, \VerHerramienta{LOG.BASE}) y el cuadrado $(\log_b x)^2$ no es $\log_b x^2$: $(\log_2 8)^2 = 9$, pero $\log_2 8^2 = 6$. Las propiedades exigen una sola base: en $\log_2 x + \log_3 x$ se pasa primero a una misma base con el cambio de base. Al resolver ecuaciones o inecuaciones, reunir logaritmos amplía el dominio: $\log_2 x + \log_2(x - 3) = 2$ exige $x > 3$ y solo admite $x = 4$, pero la forma reunida $\log_2\bigl(x(x - 3)\bigr) = 2$ admite además $x = -1$; por eso se fija primero el dominio de la expresión original, cada argumento positivo, y al final se descartan las raíces que quedan fuera, como en \VerProblema{B2014-1-4}. Escribir $\log_b\lvert x \rvert + \log_b\lvert y \rvert$ para evitar el dominio tampoco es una equivalencia, porque coincide con $\log_b(xy)$ solo si $xy > 0$: $\log_2\lvert x \rvert + \log_2\lvert x - 3 \rvert = 1$ admite $x = 1$ y $x = 2$, que no son soluciones de $\log_2\bigl(x(x - 3)\bigr) = 1$; cada candidato se comprueba en la ecuación original.
+\end{CuandoNoSirve}
+\end{Herramienta}

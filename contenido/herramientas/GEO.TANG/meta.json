@@ -1,0 +1,10 @@
+{
+  "codigo": "GEO.TANG",
+  "tipo": "herramienta",
+  "nombre": "Rectas tangentes a una circunferencia",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

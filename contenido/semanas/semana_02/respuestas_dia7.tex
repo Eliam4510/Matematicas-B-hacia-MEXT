@@ -1,0 +1,95 @@
+% =====================================================================
+%  Pistas y respuestas del mixto · Día 7 · Semana 2
+%  Igual que respuestas.tex de un oficial: 1–3 pistas (la primera dice
+%  QUÉ herramienta de la semana reconocer y por qué), Respuesta y
+%  solución completa en Cuenta. Cada SolucionIntercalado empieza con el
+%  contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionIntercalado}{1}
+% verif dato: alpha = 2 + sqrt(5)
+\Pista{La abscisa $\alpha = 2 + \sqrt{5}$ es irracional y anula la cúbica de coeficientes racionales $P(x) = x^3 - 7x^2 + (p - 3)x + (5 - k)$: buscar el polinomio mínimo $m(x)$ de $\alpha$ y reducir $P(\alpha)$ (\VerHerramienta{ALG.PMIN}).}
+\Pista{Al igualar a cero la parte irracional y la parte racional de $P(\alpha)$ salen $p$ y $k$; luego, la suma de las tres abscisas de corte vale $7$ cualquiera que sea la recta (\VerHerramienta{ALG.VIETA3}).}
+\Respuesta{$p = 14$, abscisa racional $3$.}
+\begin{Cuenta}
+\F{La ecuación de corte es $P(x) = x^3 - 7x^2 + (p - 3)x + (5 - k) = 0$}{cúbica igualada a la recta}
+\F{$\alpha = 2 + \sqrt{5} \implies (\alpha - 2)^2 = 5 \implies \alpha^2 - 4\alpha - 1 = 0$}{polinomio mínimo $m(x) = x^2 - 4x - 1$}
+\F{\Ini{\alpha^2}{= 4\alpha + 1}}{reducción de $\alpha^2$}
+\F{\Ini{\alpha^3}{= \alpha(4\alpha + 1) = 4(4\alpha + 1) + \alpha = 17\alpha + 4}}{multiplicar por $\alpha$ y reducir}
+% verif dato: P(x) = x**3 - 7*x**2 + (p - 3)*x + (5 - k)
+\F{\Ini{P(\alpha)}{= (17\alpha + 4) - 7(4\alpha + 1) + (p - 3)\alpha + (5 - k)}}{sustituir $\alpha^3$ y $\alpha^2$}
+\F{\Sig{= (p - 14)\alpha + (2 - k) = 0}}{agrupar términos en $\alpha$ y constantes}
+% verif: p = 14; k = 2; x_3 = 3
+\F{Como $\alpha$ es irracional y $p, k$ son racionales, $p - 14 = 0$ y $2 - k = 0$}{unicidad de $u\alpha + v = 0$ con $u, v \in \mathbb{Q}$}
+\F{De aquí $p = 14$ y $k = 2$, luego $P(x) = (x^2 - 4x - 1)(x - 3)$}{división de $P(x)$ entre $x^2 - 4x - 1$}
+\F{Las raíces irracionales $2 \pm \sqrt{5}$ suman $4$; por Vieta, $4 + x_3 = 7$}{suma de abscisas $-b/a = 7$}
+\F{Luego la abscisa racional de corte es $x_3 = 3$}{$x_1 + x_2 + x_3 = 7$}
+\F{Comprobación: en $x = 3$, la cúbica da $27 - 63 + 42 + 5 = 11$ y la recta, $9 + 2 = 11$}{$y = 3x + 2$ pasa por $(3, 11)$}
+\end{Cuenta}
+% verif: limpiar
+\SiSeObtuvo{$p = 11$}{se olvidó restar $3x$ al igualar la cúbica y la recta $y = 3x + k$; al reducir $\alpha^3 - 7\alpha^2 + p\alpha + 5 - k = 0$ queda $(p - 11)\alpha + (2 - k) = 0$, que da $p = 11$ en lugar de $p = 14$.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{2}
+\Pista{El sistema lineal ya es homogéneo y cuadrado: admite solución no nula si y solo si el determinante de su matriz de coeficientes es nulo (\VerHerramienta{ALG.SISH}).}
+\Pista{Antes de desarrollar el determinante de orden $3$, restar la segunda fila de la primera crea ceros y saca el factor $(a - 3)$; luego descartar las raíces con $a \le 0$.}
+\Pista{Con ese valor de $a$, escribir el término general $T_{k+1}$ de $\bigl(x^2 + \frac{a}{x}\bigr)^4$ y recordar que $a$ también queda elevado a la potencia $k$ (\VerHerramienta{ALG.BINOM}).}
+\Respuesta{$a = 3$, coeficiente $54$.}
+\begin{Cuenta}
+% verif dato: A = Matrix([[a - 2, 1, -1], [1, a - 2, -1], [2, 2, a + 3]])
+\F{El sistema tiene solución $(x, y, z) \neq (0, 0, 0) \iff \det A = 0$, con\newline
+   \M{A = \begin{pmatrix} a - 2 & 1 & -1 \\ 1 & a - 2 & -1 \\ 2 & 2 & a + 3 \end{pmatrix}}}{criterio de sistema homogéneo}
+\F{Restando la fila 2 de la fila 1 queda $(a - 3,\ -(a - 3),\ 0)$}{operación elemental $F_1 - F_2$}
+\F{\M{\det A = (a - 3)\det\begin{pmatrix} 1 & -1 & 0 \\ 1 & a - 2 & -1 \\ 2 & 2 & a + 3 \end{pmatrix}}}{extraer $(a - 3)$ de la fila 1}
+\F{\SigA{= (a - 3)\bigl[(a - 2)(a + 3) + 2 + (a + 3) + 2\bigr]}}{desarrollo por la fila 1}
+\F{\SigA{= (a - 3)(a^2 + 2a + 1) = (a - 3)(a + 1)^2}}{simplificar el factor cuadrático}
+\F{$\det A = 0 \iff a = 3$ o $a = -1$; como $a > 0$, la única solución es $a = 3$}{descartar $a = -1 \le 0$}
+% verif: a = 3; k_exp = 2; coef = 54
+\F{En $\bigl(x^2 + \frac{3}{x}\bigr)^4$, el término general es\newline
+   \M{T_{k+1} = \binom{4}{k}\,(x^2)^{4 - k}\left(\dfrac{3}{x}\right)^k = \binom{4}{k}\,3^k\,x^{8 - 3k}}}{$0 \le k \le 4$ entero}
+\F{Exponente $2$: $8 - 3k = 2 \iff k = 2$, que es entero en $[0, 4]$}{igualar el exponente de $x$ a $2$}
+\F{El coeficiente de $x^2$ es $\binom{4}{2}\,3^2 = 6 \cdot 9 = 54$}{evaluar $T_3$}
+\end{Cuenta}
+% verif: limpiar
+\SiSeObtuvo{$18$ para el coeficiente de $x^2$}{se calculó $\binom{4}{2} \cdot 3 = 18$ olvidando elevar $a = 3$ a la potencia $k = 2$: la fracción completa $\frac{3}{x}$ queda elevada a $k$, por lo que el factor numérico es $3^2 = 9$.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{3}
+\Pista{La ecuación $ab - 3a + 2b = 42$ es lineal en cada incógnita por separado: sumar una constante para completar el producto $(a + 2)(b - 3) = k$ (\VerHerramienta{ALG.ENT}).}
+\Pista{Factorizar $k$ en primos para obtener de golpe el número de divisores positivos $\tau(k)$ y su suma $\sigma(k)$ (\VerHerramienta{ALG.DIV}); los pares enteros recorren los divisores de ambos signos, mientras que $b > 3$ exige $b - 3 > 0$.}
+\Respuesta{$18$ pares; suma $118$.}
+\begin{Cuenta}
+\F{\M{ab - 3a + 2b = 42 \iff a(b - 3) + 2(b - 3) = 42 - 6}}{sumar $-6$ a ambos miembros}
+\F{\M{(a + 2)(b - 3) = 36}}{$(a - p)(b - q) = k$ con $p = -2$, $q = 3$, $k = 42 + pq$}
+\F{\M{36 = 2^2 \cdot 3^2}}{factorización en primos}
+% verif: tau_36 = 9; n_pares = 18; sigma_36 = 91; suma_b = 118
+\F{Número de divisores positivos: $\tau(36) = (2 + 1)(2 + 1) = 9$}{producto de exponentes más uno}
+\F{Cada divisor $d \mid 36$ (positivo o negativo) da $b - 3 = d$ y $a = \frac{36}{d} - 2$}{divisores de ambos signos}
+\F{En total hay $2\tau(36) = 18$ pares enteros $(a, b)$}{9 con $b - 3 > 0$ y 9 con $b - 3 < 0$}
+\F{Para $b > 3$, $d = b - 3 > 0$; suma de estos divisores:\newline
+   \M{\sigma(36) = (1 + 2 + 4)(1 + 3 + 9) = 7 \cdot 13 = 91}}{suma de divisores positivos}
+\F{La suma de los $9$ valores de $b = d + 3$ es $\sigma(36) + 3\,\tau(36) = 91 + 27 = 118$}{sumar $3$ por cada uno de los $9$ divisores}
+\F{Comprobación: $d \in \{1, 2, 3, 4, 6, 9, 12, 18, 36\}$ da $b \in \{4, 5, 6, 7, 9, 12, 15, 21, 39\}$}{suma $4 + 5 + \dots + 39 = 118$}
+\end{Cuenta}
+% verif: limpiar
+\SiSeObtuvo{$9$ pares en lugar de $18$}{se contaron solo los divisores positivos de $36$ y se omitieron los negativos; sin embargo $a$ y $b$ son enteros cualesquiera, de modo que $(a + 2)(b - 3) = (-1)(-36)$ aporta el par válido $(a, b) = (-3, -33)$.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{4}
+\Pista{En $4^x - 2^{x+2} - 12 = 0$ todas las potencias son de base $2$: sustituir $t = 2^x$ con $t > 0$ convierte la ecuación en una cuadrática y descarta la raíz no positiva (\VerHerramienta{EXP.ECEXP}).}
+\Pista{El valor de $2^x$ no es una potencia entera de $2$, de modo que $x$ queda como logaritmo; pasar los coeficientes a exponentes dentro de $\log_2$ y reunir las sumas como producto (\VerHerramienta{LOG.PROP}).}
+\Respuesta{$7$.}
+\begin{Cuenta}
+\F{\M{4^x - 2^{x+2} - 12 = (2^x)^2 - 4 \cdot 2^x - 12 = 0}}{reescribir en base $2$}
+\F{Sea $t = 2^x > 0$: $t^2 - 4t - 12 = (t - 6)(t + 2) = 0$}{sustitución $t = 2^x > 0$}
+\F{Como $t > 0$, se descarta $t = -2$, luego $2^x = 6$ y $x = \log_2 6$}{$t \le 0$ no da solución real}
+% verif: t = 6; x_sol = log(6, 2)
+\F{\Ini{3x + 2\log_2 \dfrac{4}{3\sqrt{3}}}{= 3\log_2 6 + 2\log_2 \dfrac{4}{3\sqrt{3}}}}{sustituir $x = \log_2 6$}
+\F{\Sig{= \log_2 6^3 + \log_2\!\left[\left(\dfrac{4}{3\sqrt{3}}\right)^2\right]}}{$r\log_2 u = \log_2 u^r$ ($u > 0$)}
+\F{\Sig{= \log_2 216 + \log_2 \dfrac{16}{27}}}{$6^3 = 216$, $(3\sqrt{3})^2 = 27$}
+\F{\Sig{= \log_2\left(216 \cdot \dfrac{16}{27}\right) = \log_2(8 \cdot 16)}}{$\log_2 u + \log_2 v = \log_2(uv)$}
+\F{\Sig{= \log_2 128 = \log_2 2^7 = 7}}{$216/27 = 8$ y $8 \cdot 16 = 2^7$}
+\F{Comprobación: $x = 1 + \log_2 3$ y $2\log_2 \frac{4}{3\sqrt{3}} = 4 - 3\log_2 3$, suma $3 + 4 = 7$}{se cancela $\log_2 3$}
+\end{Cuenta}
+% verif: limpiar
+\SiSeObtuvo{$4$}{se separó mal $\log_2 6 = \log_2(2 \cdot 3)$ como $\log_2 2 \cdot \log_2 3 = \log_2 3$ en lugar de $\log_2 2 + \log_2 3 = 1 + \log_2 3$, lo que pierde el término $3 \cdot 1 = 3$ y reduce $7$ a $4$.}
+\end{SolucionIntercalado}

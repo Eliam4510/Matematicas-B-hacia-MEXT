@@ -1,0 +1,47 @@
+% =====================================================================
+%  Herramienta · Funciones definidas por una integral (CAL.TFC)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2013 · Sección 2). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Rosa: $F(x)$. Franja azul: $F(x + h) - F(x)$, de altura casi $f(x)$ si $h$ es pequeña.]{herramienta}
+\begin{Resultado}
+Sea $f$ continua en un intervalo $I$ y sea $a \in I$. La función $F(x) = \int_a^x f(t)\,dt$ cumple $F(a) = 0$ y es derivable en $I$ (con derivada lateral en un extremo de $I$ que pertenezca a $I$), con
+\[ F'(x) = f(x). \]
+\idea{La derivada de la integral es el integrando evaluado en el límite superior.} Si los límites son funciones $u(x)$ y $v(x)$ derivables y con valores en $I$, entonces
+\[ \frac{d}{dx}\int_{u(x)}^{v(x)} f(t)\,dt = f\bigl(v(x)\bigr)\,v'(x) - f\bigl(u(x)\bigr)\,u'(x). \]
+En consecuencia, $F$ crece donde $f > 0$ y decrece donde $f < 0$, y sus candidatos a extremo en el interior de $I$ son los ceros de $f$ (hay extremo donde $f$ cambia de signo).
+\end{Resultado}
+
+% verif dato: f(t) = t**2 - t
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Para $x$ y $x + h$ en $I$, con $h \neq 0$:\newline
+   \Ini{F(x + h) - F(x)}{= \int_a^{x+h} f(t)\,dt - \int_a^x f(t)\,dt}}{definición de $F$}
+\F{\Sig{= \int_x^{x+h} f(t)\,dt}}{aditividad de la integral respecto del intervalo}
+\F{Sean $m_h$ y $M_h$ el mínimo y el máximo de $f$ en el intervalo de extremos $x$ y $x + h$. El cociente es el valor medio de $f$ en él (también si $h < 0$), luego\newline
+   \M{m_h \le \dfrac{F(x + h) - F(x)}{h} \le M_h}}{$f$ continua alcanza mínimo y máximo; monotonía de la integral}
+\F{Si $h \to 0$, tanto $m_h$ como $M_h$ tienden a $f(x)$}{$f$ continua en $x$}
+\F{\M{F'(x) = \lim_{h \to 0}\dfrac{F(x + h) - F(x)}{h} = f(x)}}{criterio del sándwich}
+\F{$F(a) = \int_a^a f(t)\,dt = 0$}{intervalo de longitud cero}
+\F{Sea $G(x) = \int_{u(x)}^{v(x)} f(t)\,dt$ y sea $F$ la función de base $a \in I$:\newline
+   \M{G(x) = F\bigl(v(x)\bigr) - F\bigl(u(x)\bigr)}}{aditividad: $\int_u^v = \int_a^v - \int_a^u$}
+\F{\Ini{G'(x)}{= F'\bigl(v(x)\bigr)\,v'(x) - F'\bigl(u(x)\bigr)\,u'(x)}}{regla de la cadena}
+\F{\Sig{= f\bigl(v(x)\bigr)\,v'(x) - f\bigl(u(x)\bigr)\,u'(x)}\FinDemostracion}{$F' = f$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado define $F(x) = \int_a^x f(t)\,dt$ y pide $F'$, el signo de $F'$ o los candidatos a extremo interior de $F$: se empieza derivando, porque $F'(x) = f(x)$ y los candidatos a extremo interior son los ceros de $f$ (\VerHerramienta{CAL.EXTR}). Si el límite superior es una función de $x$, como $1/x$ o $x^2$, lo que suele olvidarse es el factor $v'(x)$ de la regla de la cadena: el enunciado de \VerProblema{B2018-3} presenta una función definida con la integral evaluada en $1/x$.
+\item Si $F$ se da a la vez como integral y como expresión conocida, $\int_a^x f(t)\,dt = P(x)$, con $P$ derivable y de derivada continua, derivar ambos miembros da $f = P'$ sin integrar, y $x = a$ da $P(a) = 0$, la condición que determina el límite inferior (si la ecuación tiene más de una raíz, una condición del enunciado puede descartar las que sobran). Con $f = P'$ fijada por la derivada, $P(a)=0$ es también suficiente, pues $\int_a^x P'(t)\,dt = P(x) - P(a)$.
+\item Si se pide probar que una combinación de funciones es constante en un intervalo, se comprueba que su derivada es nula (\VerHerramienta{CAL.TVM}) y se evalúa en un punto del intervalo. Para hallar un límite $\lim_{x\to\infty}F(x)$, se puede usar la integral impropia $\int_a^\infty f(t)\,dt$ cuando converge (\VerHerramienta{CAL.INTDEF}).
+\item Como comprobación: $F(a)$ tiene que ser nula, y si $f \ge 0$ en $[a, x]$ con $x > a$, $F(x) \ge 0$ y $F$ crece. Un $F(a) \neq 0$ o una $F$ decreciente donde $f > 0$ delatan un error en la primitiva o en el límite de integración.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si $f$ es integrable y continua en $x$, se garantiza $F'(x) = f(x)$. En un punto de discontinuidad la igualdad puede fallar o incluso puede no existir $F'(x)$: si $f(t) = 0$ para $t < 0$, $f(t) = 1$ para $t \ge 0$ y $a = -1$, entonces $F(x) = \max(x, 0)$ no es derivable en $0$, porque sus derivadas laterales son $0$ y $1$. Tampoco basta evaluar el integrando en $t = x$ cuando $x$ aparece también dentro de él: en $F(x) = \int_0^x (x - t)\,dt$ el integrando vale $0$ en $t = x$, pero $F(x) = \frac{x^2}{2}$ y $F'(x) = x$. En ese caso se saca de la integral lo que depende solo de $x$ y se deriva el producto (aquí, $F(x) = x\int_0^x dt - \int_0^x t\,dt$), o se usa la regla de Leibniz. En general,
+\[ \frac{d}{dx}\int_a^x k(x, t)\,dt = k(x, x) + \int_a^x \frac{\partial k}{\partial x}(x, t)\,dt, \]
+válida si $k$ y $\partial k/\partial x$ son continuas en un entorno de los puntos $(x, t)$ con $t$ entre $a$ y $x$, y que en el ejemplo da $0 + \int_0^x dt = x$. Por último, la herramienta da $F'$, no el valor de $F$: para calcular $F(1)$ con la regla de Barrow hace falta una primitiva, y $\int_0^x e^{-t^2}\,dt$ no la tiene elemental, de modo que de ella solo se obtienen $F'(x) = e^{-x^2} > 0$ y, con ello, que $F$ es creciente.
+\end{CuandoNoSirve}
+\end{Herramienta}

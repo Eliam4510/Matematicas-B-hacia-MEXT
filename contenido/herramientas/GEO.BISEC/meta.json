@@ -1,0 +1,10 @@
+{
+  "codigo": "GEO.BISEC",
+  "tipo": "herramienta",
+  "nombre": "Bisectriz de un ángulo",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

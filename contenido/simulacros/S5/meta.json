@@ -1,0 +1,113 @@
+{
+  "simulacro": 5,
+  "era": "2021–2023",
+  "estado": "terminado",
+  "tiempo_min": 60,
+  "puntos_total": 100,
+  "instrucciones_extra": [
+    "Answer the following questions and fill in your responses in the corresponding boxes.",
+    "Each numbered box is worth 4 points. In Problem 1 the numbering restarts in every question; in Problems 2 and 3 it runs consecutively.",
+    "In Problem 2, answer boxes 3 and 4 with ``positive'' or ``negative'', and boxes~9, 10 and~11 with ``increasing'' or ``decreasing''. Where the text refers to the number in an earlier box, that box is indicated by its number."
+  ],
+  "preguntas": [
+    {
+      "pregunta": "1 (1)",
+      "problema": 1,
+      "tipo": "corta",
+      "puntos": 4,
+      "casillas": ["1"],
+      "clave_tex": ["21"],
+      "clave_py": ["21"],
+      "fuente_adn": "R2021-1-5",
+      "tema": "Inecuación logarítmica",
+      "t_estimado_min": 3
+    },
+    {
+      "pregunta": "1 (2)",
+      "problema": 1,
+      "tipo": "corta",
+      "puntos": 4,
+      "casillas": ["1"],
+      "clave_tex": ["2\\sqrt{13}"],
+      "clave_py": ["2*sqrt(13)"],
+      "fuente_adn": "R2022-1-1",
+      "tema": "Camino mínimo por reflexión",
+      "t_estimado_min": 3
+    },
+    {
+      "pregunta": "1 (3)",
+      "problema": 1,
+      "tipo": "corta",
+      "puntos": 8,
+      "casillas": ["1", "2"],
+      "clave_tex": ["-1", "-6"],
+      "clave_py": ["-1", "-6"],
+      "fuente_adn": "B2023-1-6",
+      "tema": "Colinealidad y ortogonalidad",
+      "t_estimado_min": 4
+    },
+    {
+      "pregunta": "1 (4)",
+      "problema": 1,
+      "tipo": "corta",
+      "puntos": 4,
+      "casillas": ["1"],
+      "clave_tex": ["\\frac{4\\sqrt{5}}{9}"],
+      "clave_py": ["4*sqrt(5)/9"],
+      "fuente_adn": "R2022-1-2",
+      "tema": "Ángulo doble",
+      "t_estimado_min": 3
+    },
+    {
+      "pregunta": "1 (5)",
+      "problema": 1,
+      "tipo": "corta",
+      "puntos": 4,
+      "casillas": ["1"],
+      "clave_tex": ["107"],
+      "clave_py": ["107"],
+      "fuente_adn": "R2022-1-4",
+      "tema": "Conteo de puntos enteros",
+      "t_estimado_min": 3
+    },
+    {
+      "pregunta": "1 (6)",
+      "problema": 1,
+      "tipo": "corta",
+      "puntos": 8,
+      "casillas": ["1", "2"],
+      "clave_tex": ["-5", "4"],
+      "clave_py": ["-5", "4"],
+      "fuente_adn": "R2021-1-1",
+      "tema": "Recta tangente a una cúbica",
+      "t_estimado_min": 4
+    },
+    {
+      "pregunta": "2",
+      "problema": 2,
+      "tipo": "larga",
+      "puntos": 44,
+      "casillas": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"],
+      "clave_tex": ["-9", "15", "\\text{negative}", "\\text{positive}", "8", "33", "-3", "11",
+                    "\\text{decreasing}", "\\text{increasing}", "\\text{decreasing}"],
+      "clave_py": ["-9", "15", "Symbol('negative')", "Symbol('positive')", "8", "33", "-3", "11",
+                   "Symbol('decreasing')", "Symbol('increasing')", "Symbol('decreasing')"],
+      "fuente_adn": "B2023-2",
+      "tema": "Estudio de una cúbica",
+      "t_estimado_min": 10
+    },
+    {
+      "pregunta": "3",
+      "problema": 3,
+      "tipo": "larga",
+      "puntos": 24,
+      "casillas": ["1", "2", "3", "4", "5", "6"],
+      "clave_tex": ["\\frac{1}{10}", "652", "\\frac{4}{15}", "\\frac{1}{2}", "\\frac{1}{5}", "1218"],
+      "clave_py": ["1/10", "652", "4/15", "1/2", "1/5", "1218"],
+      "fuente_adn": "B2023-3",
+      "tema": "Probabilidad sin reposición con cifras",
+      "t_estimado_min": 12
+    }
+  ],
+  "notas": ""
+}

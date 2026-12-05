@@ -1,0 +1,48 @@
+% =====================================================================
+%  Herramienta · Vectores de posición y razones de áreas (VEC.AREAS)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2009 · Sección 3). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Un punto $\mathrm{P}$ interior al triángulo $\mathrm{ABC}$ y las áreas $\alpha = [\mathrm{PBC}]$, $\beta = [\mathrm{PCA}]$ (que $\mathrm{BP}$ parte en dos) y $\gamma = [\mathrm{PAB}]$. La recta $\mathrm{BP}$ (azul) corta el lado $\mathrm{AC}$ en $\mathrm{Q}$.]{herramienta}
+\begin{Resultado}
+Sea $\mathrm{ABC}$ un triángulo, $\mathrm{O}$ un punto cualquiera del plano, $\vec{a} = \overrightarrow{\mathrm{OA}}$, $\vec{b} = \overrightarrow{\mathrm{OB}}$, $\vec{c} = \overrightarrow{\mathrm{OC}}$, y $\mathrm{P}$ un punto interior al triángulo. Con $[\mathrm{XYZ}]$ para el área del triángulo $\mathrm{XYZ}$, sean $\alpha = [\mathrm{PBC}]$, $\beta = [\mathrm{PCA}]$ y $\gamma = [\mathrm{PAB}]$: \idea{cada vértice pesa el área del triángulo opuesto}. Entonces
+\[ \overrightarrow{\mathrm{OP}} = \frac{\alpha\,\vec{a} + \beta\,\vec{b} + \gamma\,\vec{c}}{\alpha + \beta + \gamma}, \qquad \alpha + \beta + \gamma = [\mathrm{ABC}]. \]
+La recta $\mathrm{BP}$ corta el lado $\mathrm{AC}$ en $\mathrm{Q}$, con $\mathrm{AQ} : \mathrm{QC} = \gamma : \alpha$ y $\mathrm{BP} : \mathrm{PQ} = (\alpha + \gamma) : \beta$. Análogamente, $\mathrm{CP}$ corta $\mathrm{AB}$ en un punto $\mathrm{R}$ con $\mathrm{AR} : \mathrm{RB} = \beta : \alpha$, y $\mathrm{AP}$ corta $\mathrm{BC}$ en un punto $\mathrm{S}$ con $\mathrm{BS} : \mathrm{SC} = \gamma : \beta$. Recíprocamente, si $\overrightarrow{\mathrm{OP}} = p\,\vec{a} + q\,\vec{b} + r\,\vec{c}$ con $p, q, r > 0$ y $p + q + r = 1$, entonces $\mathrm{P}$ es interior y $\alpha : \beta : \gamma = p : q : r$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Sea $\mathrm{Q}$ el punto en que $\mathrm{BP}$ corta $\mathrm{AC}$; cae dentro del lado porque $\mathrm{P}$ es interior. Los triángulos $\mathrm{PAB}$ y $\mathrm{PBC}$ tienen la base común $\mathrm{BP}$; si $d_{\mathrm{A}}$ y $d_{\mathrm{C}}$ son las distancias de $\mathrm{A}$ y $\mathrm{C}$ a la recta $\mathrm{BP}$,\newline
+   \M{\gamma : \alpha = d_{\mathrm{A}} : d_{\mathrm{C}}}}{misma base: las áreas son proporcionales a las alturas}
+\F{Con $\varphi$ el ángulo entre $\mathrm{AC}$ y $\mathrm{BP}$, $d_{\mathrm{A}} = \mathrm{AQ}\sin\varphi$ y $d_{\mathrm{C}} = \mathrm{QC}\sin\varphi$, de modo que\newline
+   \M{\mathrm{AQ} : \mathrm{QC} = d_{\mathrm{A}} : d_{\mathrm{C}} = \gamma : \alpha}}{$\mathrm{A}$ y $\mathrm{C}$ quedan a lados opuestos de $\mathrm{BP}$: el ángulo en $\mathrm{Q}$ es $\varphi$ en los dos triángulos rectángulos}
+\F{$\mathrm{Q}$ divide a $\mathrm{AC}$ en esa razón:\newline
+   \Ini{\overrightarrow{\mathrm{OQ}}}{= \vec{a} + \dfrac{\mathrm{AQ}}{\mathrm{AC}}\,(\vec{c} - \vec{a}) = \dfrac{\alpha\,\vec{a} + \gamma\,\vec{c}}{\alpha + \gamma}}}{$\dfrac{\mathrm{AQ}}{\mathrm{AC}} = \dfrac{\gamma}{\alpha + \gamma}$, porque $\mathrm{AQ} : \mathrm{QC} = \gamma : \alpha$}
+\F{Los triángulos $\mathrm{APB}$ y $\mathrm{APQ}$ tienen el vértice $\mathrm{A}$ y sus bases $\mathrm{PB}$ y $\mathrm{PQ}$ sobre la misma recta; igual con $\mathrm{C}$:\newline
+   \M{\gamma : [\mathrm{APQ}] = \mathrm{BP} : \mathrm{PQ} = \alpha : [\mathrm{CPQ}]}}{mismo vértice y bases alineadas: las áreas son proporcionales a las bases}
+\F{Sumando antecedentes y consecuentes de las razones iguales,\newline
+   \M{\mathrm{BP} : \mathrm{PQ} = (\gamma + \alpha) : \bigl([\mathrm{APQ}] + [\mathrm{CPQ}]\bigr) = (\alpha + \gamma) : \beta}}{$\mathrm{Q}$ está en $\mathrm{AC}$: $\mathrm{APQ}$ y $\mathrm{CPQ}$ forman $\mathrm{APC}$, de área $\beta$}
+\F{$\mathrm{P}$ divide a $\mathrm{BQ}$ en esa razón:\newline
+   \Ini{\overrightarrow{\mathrm{OP}}}{= \dfrac{\mathrm{PQ}\,\vec{b} + \mathrm{BP}\,\overrightarrow{\mathrm{OQ}}}{\mathrm{BQ}} = \dfrac{\beta\,\vec{b} + (\alpha + \gamma)\,\overrightarrow{\mathrm{OQ}}}{\alpha + \beta + \gamma}}}{misma fórmula de división, con $\mathrm{BQ} = \mathrm{BP} + \mathrm{PQ}$}
+\F{Como $(\alpha + \gamma)\,\overrightarrow{\mathrm{OQ}} = \alpha\,\vec{a} + \gamma\,\vec{c}$,\newline
+   \M{\overrightarrow{\mathrm{OP}} = \dfrac{\alpha\,\vec{a} + \beta\,\vec{b} + \gamma\,\vec{c}}{\alpha + \beta + \gamma}, \qquad \alpha + \beta + \gamma = [\mathrm{ABC}]}}{los tres triángulos de vértice $\mathrm{P}$ descomponen $\mathrm{ABC}$ sin superponerse}
+\F{Recíproco: si $\overrightarrow{\mathrm{OP}} = p\,\vec{a} + q\,\vec{b} + r\,\vec{c}$ con $p, q, r > 0$ y $p + q + r = 1$, sea $\mathrm{T}$ el punto con $\overrightarrow{\mathrm{OT}} = \dfrac{q\,\vec{b} + r\,\vec{c}}{q + r}$. Entonces $\mathrm{P}$ es interior:\newline
+   \M{\overrightarrow{\mathrm{OP}} = p\,\vec{a} + (q + r)\,\overrightarrow{\mathrm{OT}}}}{$\mathrm{T}$ es interior a $\mathrm{BC}$ y $0 < p < 1$: $\mathrm{P}$ queda entre $\mathrm{A}$ y $\mathrm{T}$}
+\F{Sean $\alpha$, $\beta$ y $\gamma$ las áreas de $\mathrm{P}$ y $s = \alpha + \beta + \gamma = [\mathrm{ABC}]$; por lo ya probado, también $\overrightarrow{\mathrm{OP}} = \dfrac{\alpha}{s}\,\vec{a} + \dfrac{\beta}{s}\,\vec{b} + \dfrac{\gamma}{s}\,\vec{c}$. Restando las dos expresiones, con $\delta_2 = q - \dfrac{\beta}{s}$ y $\delta_3 = r - \dfrac{\gamma}{s}$,\newline
+   \M{\delta_2\,\overrightarrow{\mathrm{AB}} + \delta_3\,\overrightarrow{\mathrm{AC}} = \vec{0}}}{coeficientes de suma $1$: $\overrightarrow{\mathrm{OP}} = \vec{a} + q\,\overrightarrow{\mathrm{AB}} + r\,\overrightarrow{\mathrm{AC}}$, y lo mismo con $\beta/s$ y $\gamma/s$}
+\F{$\overrightarrow{\mathrm{AB}}$ y $\overrightarrow{\mathrm{AC}}$ no son paralelos: $\delta_2 = \delta_3 = 0$, es decir, $q = \dfrac{\beta}{s}$ y $r = \dfrac{\gamma}{s}$, y también $p = \dfrac{\alpha}{s}$. Así, $\alpha : \beta : \gamma = p : q : r$\FinDemostracion}{una combinación nula de dos vectores no paralelos tiene coeficientes nulos (\VerHerramienta{VEC.PARAL})}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado da la razón de las áreas de los tres triángulos que un punto interior $\mathrm{P}$ forma con los lados y pide $\overrightarrow{\mathrm{OP}}$, o la razón en que una recta por un vértice y $\mathrm{P}$ parte el lado opuesto: las áreas son los pesos de los vértices, sin coordenadas ni sistemas de ecuaciones, como en \VerProblema{B2009-3}.
+\item Al revés, cuando $\mathrm{P}$ viene dado por $\overrightarrow{\mathrm{AP}} = x\,\overrightarrow{\mathrm{AB}} + y\,\overrightarrow{\mathrm{AC}}$, con $x, y > 0$ y $x + y < 1$, y se piden razones de áreas: $\overrightarrow{\mathrm{OP}} = (1 - x - y)\,\vec{a} + x\,\vec{b} + y\,\vec{c}$ da $\alpha : \beta : \gamma = (1 - x - y) : x : y$, y $[\mathrm{PAB}] = y\,[\mathrm{ABC}]$.
+\item Como comprobación de un vector hallado: los coeficientes de $\vec{a}$, $\vec{b}$ y $\vec{c}$ deben ser positivos y sumar $1$. Con tres áreas iguales, $\mathrm{P}$ es el baricentro, $\overrightarrow{\mathrm{OP}} = \frac{1}{3}(\vec{a} + \vec{b} + \vec{c})$, y $\mathrm{BP} : \mathrm{PQ} = 2 : 1$ con $\mathrm{Q}$ en el punto medio de $\mathrm{AC}$.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Fuera del triángulo, la fórmula de posición requiere áreas con signo. Con $\mathrm{A}(0, 0)$, $\mathrm{B}(4, 0)$, $\mathrm{C}(0, 4)$ y $\mathrm{P}(3, 3)$, que queda más allá del lado $\mathrm{BC}$, las áreas son $[\mathrm{PBC}] = 4$, $[\mathrm{PCA}] = 6$ y $[\mathrm{PAB}] = 6$, que suman $16$ y no $[\mathrm{ABC}] = 8$, y la fórmula daría $\bigl(\frac{3}{2}, \frac{3}{2}\bigr)$ en lugar de $(3, 3)$. Con el área de $\mathrm{PBC}$ contada como $-4$, porque $\mathrm{P}$ y $\mathrm{A}$ quedan a lados opuestos de $\mathrm{BC}$, sí resulta $(3, 3)$. En la frontera sigue valiendo la fórmula del vector de posición. En el interior de un lado se anula el peso del vértice opuesto, y en un vértice se anulan los otros dos pesos. Las razones sobre las cevianas requieren segmentos no degenerados. Por ejemplo, para $\mathrm{P}=\mathrm{B}$ la recta $\mathrm{BP}$ no está determinada, y para $\mathrm{P}$ en el interior de $\mathrm{AC}$ se tiene $\mathrm{Q}=\mathrm{P}$ y $\mathrm{PQ}=0$. Si los datos son, en lugar de áreas, las razones en que dos rectas trazadas desde dos vértices parten los lados opuestos, el Resultado sirve leído al revés: las dos rectas se cortan en un punto interior $\mathrm{P}$ y las razones dan sus pesos. Por ejemplo, con $\mathrm{BQ}$ y $\mathrm{CR}$, de $\mathrm{AR} : \mathrm{RB} = \beta : \alpha$ y $\mathrm{AQ} : \mathrm{QC} = \gamma : \alpha$ sale $\alpha : \beta : \gamma$. Si los datos corresponden a un cuadrilátero o a rectas que no pasan por un vértice, se puede dividir la figura en triángulos o usar coordenadas.
+\end{CuandoNoSirve}
+\end{Herramienta}

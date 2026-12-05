@@ -1,0 +1,9 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "0<m<3-2\\sqrt{2}",
+  "s(m)=\\dfrac{m^{2}+5}{2}",
+  "\\dfrac{5}{2}<s(m)<11-6\\sqrt{2}"
+ ],
+ "notas": "x=0 no es solucion; para m>0 la recta y=mx corta 4 veces |x^2-3x+2| sii x^2+(m-3)x+2=0 tiene dos raices (m<3-2sqrt2); m<=0 da a lo mas 2. Raices de x^2-(3+m)x+2 y x^2-(3-m)x+2; suma de 1/x^2 por cuadratica = S^2/4-1, total (m^2+5)/2, creciente en m>0. Comprobado numericamente."
+}

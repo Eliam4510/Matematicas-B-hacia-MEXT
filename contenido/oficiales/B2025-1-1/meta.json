@@ -1,0 +1,22 @@
+{
+  "id": "B2025-1-1",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 4,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "nivel_inversa": 3,
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "LOG.COMPAR",
+    "LOG.BASE"
+  ],
+  "problemas_citados": [
+    "B2016-1-1",
+    "B2023-1-1",
+    "B2020-1-1"
+  ],
+  "dificultad_propuesta": null,
+  "notas": ""
+}

@@ -1,0 +1,49 @@
+% Figura de la solución · MEXT 2020 · Sección 1 · Pregunta 2
+% Gráfica de f(x) = 1 + 1/(x - 1) = x/(x - 1): la hipérbola (x - 1)(y - 1) = 1
+% (trazo principal, dos ramas), simétrica respecto de y = x. La recta y = x
+% (referencia, discontinua) la corta en (0, 0) y (2, 2): los puntos de las
+% soluciones (azul). Asíntotas x = 1 e y = 1 (referencia, discontinua).
+% Escala 6.2 mm por unidad en los dos ejes; x, y en [-1.6, 4.2]
+% (36 mm de ancho). Las ramas llegan al borde: rama derecha de
+% x = 4.2/3.2 a 4.2; rama izquierda de x = -1.6 a 1.6/2.6.
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=6.2mm, y=6.2mm,
+  xmin=-1.6, xmax=4.2, ymin=-1.6, ymax=4.2,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-2mm},
+  xtick={1,2}, ytick={1,2},
+  % las asíntotas pasan por las marcas 1: sus rótulos van aparte, junto a la asíntota (abajo)
+  xticklabels={,$2$}, yticklabels={,$2$},
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm},
+  yticklabel style={inner sep=1pt, xshift=-.2mm},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.06)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south, yshift=2.3mm, inner sep=1.2pt},
+]
+% asíntotas x = 1 e y = 1 (referencia)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt]
+  (axis cs:1,-1.6) -- (axis cs:1,4.2)
+  (axis cs:-1.6,1) -- (axis cs:4.2,1);
+% recta y = x (referencia)
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-1.6:4.2, samples=2] {x}
+  node[pos=.9, sloped, above, inner sep=1.2pt, text=gris60, font=\sffamily\fontsize{8}{9}\selectfont] {$y = x$};
+% hipérbola y = x/(x - 1): rama derecha y rama izquierda (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=1.3125:4.2, samples=80, smooth] {x/(x - 1)};
+\addplot[line width=.7pt, color=tinta, domain=-1.6:0.6154, samples=80, smooth] {x/(x - 1)};
+% puntos: resultados (azul)
+\fill[color=azul] (axis cs:0,0) circle[radius=.65mm];
+\fill[color=azul] (axis cs:2,2) circle[radius=.65mm];
+% guías punteadas de (2, 2) a los ejes
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:2,2) -- (axis cs:2,0) (axis cs:2,2) -- (axis cs:0,2);
+% rótulos
+\node[anchor=south, inner sep=1pt] at (axis cs:3.4,1.5) {$f$};
+% rótulos de las marcas 1, fuera de las asíntotas: el del eje x a la izquierda de x = 1,
+% el del eje y encima de y = 1 (así la discontinua no los atraviesa)
+\node[anchor=north east, inner sep=1pt, xshift=-.5mm, yshift=-1.3mm] at (axis cs:1,0) {$1$};
+\node[anchor=south east, inner sep=1pt, xshift=-1.3mm, yshift=.5mm] at (axis cs:0,1) {$1$};
+\end{axis}
+\end{tikzpicture}%

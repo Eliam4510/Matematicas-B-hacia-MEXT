@@ -1,0 +1,23 @@
+{
+  "id": "B2024-1-1",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "CAL.LIM"
+  ],
+  "problemas_citados": [
+    "B2025-1-2",
+    "B2018-1-3",
+    "B2018-3",
+    "B2016-3"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 2,
+  "nivel_transferencia": 2,
+  "nivel_combinada": 3,
+  "nivel_inversa": 2,
+  "nivel_intencion": 1,
+  "notas": ""
+}

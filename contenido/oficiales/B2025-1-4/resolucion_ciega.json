@@ -1,0 +1,7 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\dfrac{40}{9}"
+  ],
+  "notas": "AB=AC => alpha+2beta=pi => tan(alpha+beta)=-tan beta=-5/4 => tan beta=5/4; tan alpha=-tan(2beta)=40/9."
+}

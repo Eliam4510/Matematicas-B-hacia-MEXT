@@ -1,0 +1,102 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2006 · Sección 1 · Pregunta 5 (B2006-1-5)
+%  Van al final de la semana. El rótulo de cada entrada («92 a · Práctica
+%  gemela (p. N)») lo pone la clase. Cada práctica: 1–3 pistas
+%  graduadas, Respuesta, Solución completa (Cuenta) y, si conviene,
+%  «Si se obtuvo…» con el error típico.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Producto de $x$ por una función trigonométrica sin primitiva inmediata: integración por partes con $u = x$.}
+\Pista{La primitiva de $\sin 3x$ es $-\frac{1}{3}\cos 3x$: no olvidar ni el signo ni el factor $\frac{1}{3}$.}
+\Pista{Evaluar $\bigl[u\,v\bigr]$ en $\frac{\pi}{2}$ y en $0$: aquí $\cos\frac{3\pi}{2} = 0$.}
+\Respuesta{\Valor{1}{$-\frac{1}{9}$}}
+% verif dato: f(x) = x*sin(3*x); u(x) = x; v(x) = -cos(3*x)/3
+% verif: F(x) = -x*cos(3*x)/3 + sin(3*x)/9; I = -1/9
+\begin{Cuenta}
+\F{Sea $I = \int_0^{\pi/2} x\sin 3x\,dx$. Se toma $u = x$ y $v' = \sin 3x$, de donde $u' = 1$ y $v = -\frac{\cos 3x}{3}$}{$\left(-\frac{\cos 3x}{3}\right)' = \sin 3x$}
+\F{\Ini{I}{= \left[-\dfrac{x\cos 3x}{3}\right]_0^{\pi/2} + \dfrac{1}{3}\int_0^{\pi/2} \cos 3x\,dx}}{$\bigl[u\,v\bigr] - \int u'\,v\,dx$, con $u'\,v = -\frac{1}{3}\cos 3x$}
+\F{Término evaluado: $\left[-\frac{x\cos 3x}{3}\right]_0^{\pi/2} = -\frac{\pi}{6}\cos\frac{3\pi}{2} - 0 = 0$}{$\cos\frac{3\pi}{2} = 0$}
+\F{\Ini{\dfrac{1}{3}\int_0^{\pi/2} \cos 3x\,dx}{= \dfrac{1}{3}\left[\dfrac{\sin 3x}{3}\right]_0^{\pi/2}}}{primitiva de $\cos 3x$}
+\F{\Sig{= \dfrac{1}{9}\Bigl(\sin\dfrac{3\pi}{2} - 0\Bigr) = -\dfrac{1}{9}}}{$\sin\frac{3\pi}{2} = -1$}
+\F{$I = 0 - \frac{1}{9} = -\frac{1}{9}$}{}
+\F{Comprobación: $F(x) = -\frac{x\cos 3x}{3} + \frac{\sin 3x}{9}$ cumple $F'(x) = x\sin 3x$}{derivar $F$: $-\frac{\cos 3x}{3} + x\sin 3x + \frac{\cos 3x}{3}$}
+\end{Cuenta}
+Aquí el integrando cambia de signo en $x = \frac{\pi}{3}$, de modo que el signo del resultado no se deduce del integrando: la comprobación es derivar la primitiva.
+\SiSeObtuvo{$\frac{1}{9}$}{se tomó $v = \frac{1}{3}\cos 3x$ como primitiva de $\sin 3x$. La derivada de $\frac{x\cos 3x}{3} - \frac{\sin 3x}{9}$ es $-x\sin 3x$, no el integrando.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Ahora el factor que se simplifica al derivar es $\ln x$, cuya derivada es $1/x$; el otro factor, $x$, se integra sin complicarse.}
+\Pista{Tomar $u = \ln x$ y $v' = x$, de donde $v = \frac{x^2}{2}$.}
+\Pista{En $u'\,v = \frac{1}{x}\cdot\frac{x^2}{2}$ queda $\frac{x}{2}$. Evaluar $\bigl[u\,v\bigr]$ con $\ln 1 = 0$ y $\ln e = 1$.}
+\Respuesta{$\frac{e^2 + 1}{4}$.}
+% verif dato: f(x) = x*log(x); u(x) = log(x); v(x) = x**2/2
+\begin{Cuenta}
+\F{Se toma $u = \ln x$ y $v' = x$, de donde $u' = \frac{1}{x}$ y $v = \frac{x^2}{2}$}{$\ln x$ baja a $1/x$; $x$ se integra sin complicarse}
+\F{\Ini{\int_1^e x\ln x\,dx}{= \left[\dfrac{x^2}{2}\ln x\right]_1^e - \int_1^e \dfrac{1}{x}\cdot\dfrac{x^2}{2}\,dx}}{$\bigl[u\,v\bigr] - \int u'\,v\,dx$}
+\F{Término evaluado: $\left[\frac{x^2}{2}\ln x\right]_1^e = \frac{e^2}{2}\cdot 1 - \frac{1}{2}\cdot 0 = \frac{e^2}{2}$}{$\ln e = 1$, $\ln 1 = 0$}
+\F{\M{\int_1^e \dfrac{x}{2}\,dx = \left[\dfrac{x^2}{4}\right]_1^e = \dfrac{e^2 - 1}{4}}}{}
+\F{\M{\int_1^e x\ln x\,dx = \dfrac{e^2}{2} - \dfrac{e^2 - 1}{4} = \dfrac{2e^2 - e^2 + 1}{4} = \dfrac{e^2 + 1}{4}}}{}
+\F{Comprobación: $\ln x \le 1$ en $[1, e]$, de donde $x\ln x \le x$ y \M{\dfrac{e^2 + 1}{4} \approx 2.10 \le \int_1^e x\,dx = \dfrac{e^2 - 1}{2} \approx 3.19}}{comparación con la integral de $x$}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{3e^2 - 1}{4}$}{se sumó $\int u'\,v\,dx$ en lugar de restarlo: $\frac{e^2}{2} + \frac{e^2 - 1}{4}$. Supera la cota $\frac{e^2 - 1}{2} \approx 3.19$, porque $\frac{3e^2 - 1}{4} \approx 5.29$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{(1) Derivar $f$ con la regla del producto y estudiar el signo de $f'$ en $[0, 2]$.}
+\Pista{(2) Como $f \ge 0$ en $[0, 2]$, el área es $\int_0^2 f(x)\,dx$. Integrar por partes con $u = x$.}
+\Pista{La primitiva de $e^{-x}$ es $-e^{-x}$. Como comprobación, el área no puede superar $2$ veces el máximo del apartado (1).}
+\Respuesta{(1) Máximo $\frac{1}{e}$, en $x = 1$. (2) Área $1 - \frac{3}{e^2}$.}
+% verif dato: f(x) = x*exp(-x); u(x) = x; v(x) = -exp(-x)
+% verif: A = 1 - 3*exp(-2)
+\begin{Cuenta}
+\F{\Ini[(1)]{f'(x)}{= e^{-x} - x\,e^{-x}}}{regla del producto}
+\F{\Sig{= (1 - x)\,e^{-x}}}{}
+\F{$f'(x) > 0$ si $0 \le x < 1$ y $f'(x) < 0$ si $1 < x \le 2$}{$e^{-x} > 0$: el signo es el de $1 - x$}
+\F{Máximo en $x = 1$: $f(1) = e^{-1} = \frac{1}{e}$}{$f$ crece hasta $1$ y luego decrece}
+\F{(2) Como $f \ge 0$ en $[0, 2]$, $A = \int_0^2 x\,e^{-x}\,dx$}{el área es la integral}
+\F{Se toma $u = x$ y $v' = e^{-x}$, de donde $u' = 1$ y $v = -e^{-x}$}{$\left(-e^{-x}\right)' = e^{-x}$}
+\F{\Ini{A}{= \Bigl[-x\,e^{-x}\Bigr]_0^2 + \int_0^2 e^{-x}\,dx}}{$\bigl[u\,v\bigr] - \int u'\,v\,dx$}
+\F{\Sig{= -2e^{-2} + \Bigl[-e^{-x}\Bigr]_0^2}}{se evalúa en los dos extremos}
+\F{\Sig{= -2e^{-2} - e^{-2} + 1 = 1 - \dfrac{3}{e^2}}}{}
+\F{Comprobación: $A \approx 0.594 \le 2f(1) = \frac{2}{e} \approx 0.736$}{$f \le f(1)$ en $[0, 2]$: monotonía de la integral}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{3}{e^2} - 1$}{se usó $v = e^{-x}$ en el término de borde de la fórmula de partes y luego la primitiva correcta en la integral restante. Ese resultado es negativo. Si se repite el error de signo, el valor supera la cota $2f(1) = \frac{2}{e}$, pues $1 + \frac{1}{e^2} > \frac{2}{e}$: el área no excede la del rectángulo de base $2$ y altura máxima $f(1)$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{En (1), derivar el factor $x$ deja una integral inmediata (integración por partes).}
+\Pista{Para $I(k)$, separar $e^{x+k}$ en un producto: uno de los factores sale de la integral. Entonces $I(k) + I(-k)$ es un múltiplo de $I(0)$ y la condición es una ecuación exponencial en $k$.}
+\Pista{Llamar $t = e^k$: la ecuación pasa a ser de segundo grado en $t$ (\VerHerramienta{EXP.ECEXP}). Comprobar que cada raíz es positiva antes de tomar logaritmos.}
+\Respuesta{(1) La integral con $k = 0$ vale $2\ln 2 - 1$. (2) $k = 2\ln 2$ o $k = -2\ln 2$.}
+% verif: A = 2*log(2)-1
+\begin{Cuenta}
+\F{(1) \M{\int xe^x\,dx = xe^x - e^x + C}}{por partes, con $u = x$ y $dv = e^x\,dx$}
+\F{Con $A$ el valor de la integral cuando $k = 0$,\newline
+   \M{A = \bigl[(x - 1)e^x\bigr]_0^{\ln 2} = 2(\ln 2 - 1) + 1 = 2\ln 2 - 1}}{en los extremos $e^{\ln 2} = 2$ y $e^0 = 1$}
+\F{(2) \M{I(k) = e^k A}}{$e^{x+k} = e^k e^x$ y $e^k$ es constante respecto de $x$}
+\F{\M{I(k) + I(-k) = \left(e^k + e^{-k}\right)A}}{lo mismo con $-k$}
+\F{Como $xe^x > 0$ para $0 < x \le \ln 2$, es $A > 0$ y\newline
+   \M{\left(e^k + e^{-k}\right)A = \dfrac{17}{4}A \iff e^k + e^{-k} = \dfrac{17}{4}}}{dividir entre la integral positiva}
+\F{Con $t = e^k > 0$:\newline
+   \M{t + \dfrac{1}{t} = \dfrac{17}{4} \iff 4t^2 - 17t + 4 = 0}}{multiplicar por $4t \neq 0$}
+\F{\M{4t^2 - 17t + 4 = (4t - 1)(t - 4)}}{factorización}
+\F{\M{(4t - 1)(t - 4) = 0 \iff t = \dfrac{1}{4} \ \text{o} \ t = 4}}{las dos raíces son positivas, como exige $t = e^k$}
+\F{\M{e^k = 4 \iff k = \ln 4 = 2\ln 2}, \M{e^k = \dfrac{1}{4} \iff k = -2\ln 2}}{la exponencial es inyectiva y su inversa es el logaritmo}
+\F{Comprobación: \M{e^{2\ln 2} + e^{-2\ln 2} = 4 + \dfrac{1}{4} = \dfrac{17}{4}}}{$e^{2\ln 2} = 2^2$}
+\end{Cuenta}
+Las dos soluciones vienen por parejas $\pm k$ porque la condición es simétrica al cambiar $k$ por $-k$: si $k$ es solución, $-k$ también lo es.
+\SiSeObtuvo{solo $k = 2\ln 2$}{se descartó la raíz $t = \frac{1}{4}$ por ser menor que $1$. Es positiva y da $k = -2\ln 2$: $I(-2\ln 2) + I(2\ln 2)$ es la misma suma.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Separar la integral en dos. El parámetro queda multiplicado por la integral de $\sin x$.}
+\Pista{En la integral de $x\sin x$, integrar el seno y derivar $x$.}
+\Respuesta{$a = \frac{3\pi}{8}$.}
+\begin{Cuenta}
+\F{\M{\int_0^\pi (x+a)\sin x\,dx = \int_0^\pi x\sin x\,dx + a\int_0^\pi\sin x\,dx}}{linealidad de la integral definida}
+\F{\M{\int_0^\pi x\sin x\,dx = \bigl[-x\cos x+\sin x\bigr]_0^\pi = \pi}}{integrar por partes y evaluar los extremos}
+\F{\M{\int_0^\pi\sin x\,dx = \bigl[-\cos x\bigr]_0^\pi = 2}}{primitiva del seno}
+\F{\M{\pi + 2a = \dfrac{7\pi}{4} \iff a = \dfrac{3\pi}{8}}}{el coeficiente de $a$ es $2 \ne 0$; existe una sola solución}
+\end{Cuenta}
+\end{SolucionPractica}

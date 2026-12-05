@@ -1,0 +1,47 @@
+% Figura lateral · MEXT 2025 · Sección 1 · Pregunta 2 (B2025-1-2)
+% Cúbica f(x) = x^3 - x/2 + 2 en [-1, 1].
+% Extremos: (-1, 3/2) y (1, 5/2); secante y = x/2 + 2 (pendiente 1/2).
+% Tangente azul en c = 1/sqrt(3) ≈ 0.577350, f(c) = 2 - sqrt(3)/18 ≈ 1.903775:
+%   y = x/2 + 2 - 2*sqrt(3)/9 ≈ 0.5x + 1.615100.
+% Ventana: x en [-1.35, 1.35], y en [-0.20, 3.25].
+% Escala: x=12.4mm (2.7 u -> 33.5 mm + flecha/rótulo <= 41.9 mm), y=10.6mm (3.45 u -> 36.6 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont,
+  declare function={f(\x)=\x*\x*\x-0.5*\x+2;}]
+\begin{axis}[
+  x=12.4mm, y=10.6mm,
+  xmin=-1.35, xmax=1.35, ymin=-0.20, ymax=3.25,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick={-1,0.577350,1}, ytick={1.5,2.5},
+  xticklabels={$-1$,$c$,$1$}, yticklabels={,$\frac{5}{2}$},
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm},
+  yticklabel style={inner sep=1pt, xshift=-.2mm},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.04)}, anchor=south, inner sep=1pt},
+]
+% guías verticales punteadas en -1, c = 1/sqrt(3) y 1
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:-1,1.5) -- (axis cs:-1,0)
+  (axis cs:0.577350,1.903775) -- (axis cs:0.577350,0)
+  (axis cs:1,2.5) -- (axis cs:1,0);
+% secante y = x/2 + 2 (discontinua gris60)
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-1.25:1.25, samples=2] {0.5*x + 2}
+  node[pos=.68, sloped, above, inner sep=1.2pt, text=gris60, font=\sffamily\fontsize{8}{9}\selectfont] {secante};
+% cúbica f(x) = x^3 - x/2 + 2 (tinta 0.7 pt)
+\addplot[line width=.7pt, color=tinta, domain=-1.26:1.22, samples=120, smooth] {f(x)};
+% tangente paralela en c = 1/sqrt(3) (azul 0.9 pt, continua)
+\addplot[line width=.9pt, color=azul, domain=0.05:1.28, samples=2] {0.5*x + 1.615100}
+  node[pos=.68, sloped, below, inner sep=1.2pt, text=azul, font=\sffamily\fontsize{8}{9}\selectfont] {tangente};
+% puntos extremos (huecos) y punto de tangencia en c (azul relleno)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:-1,1.5) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:1,2.5) circle[radius=.6mm];
+\fill[color=azul] (axis cs:0.577350,1.903775) circle[radius=.65mm];
+% rótulos
+\node[anchor=north east, inner sep=1pt] at (axis cs:0,0) {O};
+\node[anchor=north east, inner sep=1.2pt, xshift=-.2mm, yshift=-1.2pt, fill=papel] at (axis cs:0,1.5) {$\frac{3}{2}$};
+\node[anchor=south east, inner sep=1pt] at (axis cs:1.18,2.92) {$y = f(x)$};
+\end{axis}
+\end{tikzpicture}%

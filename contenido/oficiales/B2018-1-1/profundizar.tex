@@ -1,0 +1,45 @@
+% =====================================================================
+%  Para profundizar · MEXT 2018 · Sección 1 · Pregunta 1 (B2018-1-1)
+%  Opcional: solo si aporta una herramienta de nivel real. Empieza
+%  SIEMPRE con \Puente{…}: la frase que une el problema con el tema.
+% =====================================================================
+\begin{ParaProfundizar}{Mínimos sin derivar: un término más su inverso}
+\Puente{Aquí la ligadura $x + 3y = 2$ fijaba una suma; cuando lo que queda fijo es un producto, como al minimizar la diferencia de las abscisas de corte en un problema largo de áreas, o cuando se pide el máximo de un cociente cuyo denominador es una suma de ese tipo, la misma desigualdad evita la derivada y la tabla de signos.}
+La forma más frecuente es la suma de un término y su inverso, con constantes positivas. Su mínimo y el punto en que se alcanza salen en una línea, y la comprobación del dominio es lo único que queda.
+
+\begin{Formula}
+\Entrada{Fórmula.}Para $a, b > 0$ y $t > 0$,
+\[ a\,t + \frac{b}{t} \ge 2\sqrt{ab}, \quad\text{con igualdad si y solo si } t = \sqrt{\frac{b}{a}}. \]
+Invirtiendo, el cociente $\frac{t}{a\,t^2 + b}$ cumple
+\[ \frac{t}{a\,t^2 + b} \le \frac{1}{2\sqrt{ab}}, \quad\text{con igualdad en el mismo } t. \]
+\end{Formula}
+
+\Subtema{Demostración}
+\begin{Cuenta}
+\F{\M{at \cdot \dfrac{b}{t} = ab}}{el producto no depende de $t$}
+\F{\Ini{\dfrac{1}{2}\left(at + \dfrac{b}{t}\right)}{\ge \sqrt{at \cdot \dfrac{b}{t}} = \sqrt{ab}}}{medias con $at > 0$ y $\dfrac{b}{t} > 0$}
+\F{Igualdad: $at = \dfrac{b}{t} \iff t^2 = \dfrac{b}{a}$, de donde $t = \sqrt{\dfrac{b}{a}}$}{igualdad entre las medias: los dos términos iguales; $t > 0$}
+\F{\M{\dfrac{t}{at^2 + b} = \dfrac{1}{at + b/t} \le \dfrac{1}{2\sqrt{ab}}}}{dividir numerador y denominador entre $t$; el inverso invierte la desigualdad}
+\end{Cuenta}
+
+\Subtema{Dos ejemplos}
+% verif: limpiar
+\begin{Cuenta}
+\F{Mínimo de $3t + \frac{12}{t}$, con $t > 0$:\newline
+   \M{3t + \dfrac{12}{t} \ge 2\sqrt{3 \cdot 12} = 2 \cdot 6 = 12}}{fórmula con $a = 3$, $b = 12$}
+\F{\M{t = \sqrt{\dfrac{12}{3}} = 2,\quad 3 \cdot 2 + \dfrac{12}{2} = 12}}{$t = \sqrt{b/a}$; el valor es alcanzable}
+\F{Máximo de $\frac{t}{t^2 + 4}$, con $t > 0$:\newline
+   \M{\dfrac{t}{t^2 + 4} \le \dfrac{1}{2\sqrt{1 \cdot 4}} = \dfrac{1}{4}}}{fórmula con $a = 1$, $b = 4$}
+\F{\M{t = \sqrt{\dfrac{4}{1}} = 2,\quad \dfrac{2}{2^2 + 4} = \dfrac{1}{4}}}{comprobación}
+\end{Cuenta}
+La derivada da lo mismo, pero exige anularla y justificar después que el punto es un mínimo (o un máximo). La desigualdad lo da con su carácter, porque es una cota.
+
+\Subtema{Dónde ahorra tiempo en el examen}
+\begin{Lista}
+\item \VerProblema{B2017-2}: el área mínima depende de la diferencia de las abscisas de corte, que se minimiza con la Fórmula en lugar de derivar.
+\item \VerProblema{B2006-3}: el máximo de $\tan\theta$ en función de $p > 0$, que la forma invertida de la Fórmula da sin derivar.
+\item \VerProblema{B2007-2}: el volumen mínimo de un cono, que tras un cambio de variable en el denominador toma la forma de la Fórmula más una constante, sin derivar el cociente.
+\item \VerProblema{B2010-5}: la posición que maximiza un ángulo. Las primeras casillas piden tangentes, que salen de la geometría; la de $\theta$, tras un cambio de variable, es el inverso de la forma de la Fórmula más una constante, y la desigualdad da la posición pedida sin la derivada que piden las casillas G y H.
+\end{Lista}
+En todos, a veces tras un cambio de variable, el producto de los términos no depende de la variable y el valor extremo se alcanza cuando los términos son iguales. Solo falta comprobar que ese valor de la variable está en el dominio.
+\end{ParaProfundizar}

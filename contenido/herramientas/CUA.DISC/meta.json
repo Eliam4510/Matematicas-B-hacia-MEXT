@@ -1,0 +1,10 @@
+{
+  "codigo": "CUA.DISC",
+  "tipo": "herramienta",
+  "nombre": "Discriminante y número de raíces reales",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

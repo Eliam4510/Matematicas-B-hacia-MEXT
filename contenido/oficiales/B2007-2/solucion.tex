@@ -1,0 +1,76 @@
+% =====================================================================
+%  Cara B · MEXT 2007 · Sección 2 (B2007-2)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Sección axial del cono: triángulo isósceles ABC de base $2r$ y altura $h$, con circunferencia inscrita de centro O a altura $1$ y radio perpendicular $\mathrm{OT} = 1$ sobre la generatriz AC.]{solucion}
+\begin{Estrategia}
+Se pide $r$ en función de $h$ y el volumen mínimo del cono circunscrito a la esfera. MEXT evalúa reducir el sólido a su \idea{sección axial}, fijar el dominio $h > 2$ que impone el diámetro de la esfera y certificar que el único crítico de $V$ en $(2, \infty)$ es el mínimo global (\VerHerramienta{CAL.EXTR}). En (1) aplicamos semejanza de triángulos rectángulos; en (2), el signo de $V^{\prime}(h)$. La forma $h^2/(h - 2)$ admite además MA--MG con $u = h - 2$ (\VerHerramienta{ALG.AMGM}): vía más corta que sirve de comprobación (Discusión).
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Expresión de $r$ en función de $h$}
+% verif dato: r = h/sqrt(h**2 - 2*h)
+\begin{Cuenta}
+\F{Cortamos por un plano axial: triángulo isósceles $\mathrm{ABC}$ (base $\mathrm{BC} = 2r$, altura $\mathrm{AM} = h$) con circunferencia inscrita de centro $\mathrm{O}$ y radio $1$}{M: centro de la base}
+\F{La esfera de diámetro $2$ cabe dentro del cono, luego $h > 2$ (y $r > 0$)}{dominio: $h^2 - 2h = h(h - 2) > 0$}
+\F{Por simetría, O está en el eje $\mathrm{AM}$, y la base $\mathrm{BC}$ es tangente a la circunferencia en M: $\mathrm{OM} = 1$, luego $\mathrm{AO} = \mathrm{AM} - \mathrm{OM} = h - 1$}{radio perpendicular a la tangente $\mathrm{BC}$}
+\F{Si T es el punto de tangencia en $\mathrm{AC}$, entonces $\mathrm{OT} \perp \mathrm{AC}$ y $\mathrm{OT} = 1$}{radio perpendicular a la tangente $\mathrm{AC}$}
+\F{En $\triangle\mathrm{ATO}$ (recto en T): $\mathrm{AT} = \sqrt{\mathrm{AO}^2 - \mathrm{OT}^2} = \sqrt{(h - 1)^2 - 1^2} = \sqrt{h^2 - 2h}$}{Pitágoras; positivo pues $h > 2$}
+\F{Los triángulos rectángulos $\triangle\mathrm{ATO}$ y $\triangle\mathrm{AMC}$ comparten el ángulo en A ($\triangle\mathrm{ATO} \sim \triangle\mathrm{AMC}$):\newline
+   \M{\dfrac{\mathrm{MC}}{\mathrm{AM}} = \dfrac{\mathrm{OT}}{\mathrm{AT}}},\quad es decir,\quad \M{\dfrac{r}{h} = \dfrac{1}{\sqrt{h^2 - 2h}}}}{semejanza (criterio AA)}
+\F{Despejando $r$ ($h > 2$): \M{r = \dfrac{h}{\sqrt{h^2 - 2h}}}, que por $h = \sqrt{h^2} > 0$ equivale a \M{r = \sqrt{\dfrac{h}{h - 2}}}}{clave oficial y forma útil en (2)}
+\end{Cuenta}
+
+\Parte{(2)}{Volumen mínimo del cono}
+% verif dato: V(h) = pi*h**2/(3*(h - 2))
+% verif: h_0 = 4; V_min = 8*pi/3
+\begin{Cuenta}
+\F{Sustituyendo $r^2 = \frac{h}{h - 2}$ en $V = \frac{1}{3}\pi r^2 h$ ($h > 2$): \M{V(h) = \dfrac{\pi}{3} \cdot \dfrac{h^2}{h - 2}}}{función racional en $(2, \infty)$}
+\F{\Ini{V'(h)}{= \dfrac{\pi}{3} \cdot \dfrac{2h(h - 2) - h^2}{(h - 2)^2} = \dfrac{\pi}{3} \cdot \dfrac{h(h - 4)}{(h - 2)^2}}}{regla del cociente y factorización}
+\F{En $(2, \infty)$ se tiene $\frac{\pi}{3} > 0$, $h > 0$ y $(h - 2)^2 > 0$, luego el signo de $V'(h)$ es el de $h - 4$}{se descarta $h = 0 \notin (2, \infty)$}
+\F{$V'(h) < 0$ en $(2, 4)$, $V'(4) = 0$ y $V'(h) > 0$ en $(4, \infty)$: mínimo global en todo $(2, \infty)$ en $h_0 = 4$}{único crítico, con cambio de $-$ a $+$, en $I = (2, \infty)$ (\VerHerramienta{CAL.EXTR})}
+\F{\M{V_{\min} = V(4) = \dfrac{\pi}{3} \cdot \dfrac{4^2}{4 - 2} = \dfrac{8\pi}{3}}}{en $h = 4$, $r = \sqrt{\frac{4}{4 - 2}} = \sqrt{2}$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{h}{\sqrt{h^2 - 2h}}$}\Valor{2}{$\dfrac{8\pi}{3}$}}
+
+\begin{Discusion}
+\Apartado{Método directo sin derivar (desigualdad MA--MG)}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 2 min para el inciso (2) · cambio $u = h - 2 > 0$ y desigualdad MA--MG}
+\begin{Cuenta}
+\F{Con $u = h - 2 > 0$ ($h = u + 2$):\quad \M{\dfrac{h^2}{h - 2} = \dfrac{(u + 2)^2}{u} = u + 4 + \dfrac{4}{u}}}{división término a término}
+\F{Como $u > 0$ y $4/u > 0$, MA--MG (\VerHerramienta{ALG.AMGM}) da $u + \dfrac{4}{u} \ge 2\sqrt{u \cdot \dfrac{4}{u}} = 4$}{producto constante $4$}
+\F{Luego $V = \dfrac{\pi}{3}\left(u + 4 + \dfrac{4}{u}\right) \ge \dfrac{8\pi}{3}$, con igualdad en $u = \dfrac{4}{u} \iff u = 2$ ($h = 4$)}{$4 \in (2, \infty)$: mínimo global}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min para el inciso (2) · derivada y signo de $V^{\prime}(h)$ en $(2, \infty)$}
+La derivación de la Solución no exige reconocer una forma especial: sirve siempre que $V$ sea derivable en el intervalo y el signo de $V^{\prime}$ se lea en una factorización, como aquí. Cuando aparece $h^2/(h - k)$ con $h > k > 0$, MA--MG evita la regla del cociente y sirve de comprobación inmediata.
+
+\Apartado{Generalización a una esfera de radio $R$ y razón de volúmenes}
+Para una esfera inscrita de radio $R > 0$ ($h > 2R$), la semejanza reproduce por homotecia la misma relación:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{r = \dfrac{Rh}{\sqrt{h^2 - 2Rh}}},\qquad \M{V(h) = \dfrac{\pi R^2}{3} \cdot \dfrac{h^2}{h - 2R}}}{equivale a $r = R\sqrt{\frac{h}{h - 2R}}$ ($h > 2R$)}
+\F{Con $u = h - 2R > 0$: $\dfrac{(u + 2R)^2}{u} = u + 4R + \dfrac{4R^2}{u} \ge 8R$, igualdad en $h = 4R$}{MA--MG ($u = 2R$)}
+\F{Volumen mínimo: $V_{\min} = \dfrac{8\pi R^3}{3} = 2 \cdot \left(\dfrac{4}{3}\pi R^3\right) = 2V_{\text{esfera}}$}{en $h = 4R$, $r = \sqrt{2}\,R$}
+\end{Cuenta}
+Para cualquier radio $R$, el cono circunscrito mínimo tiene altura $h = 4R$ y volumen exactamente igual al doble del de la esfera.
+
+\Apartado{Problemas con el mismo esquema}Reducir la expresión a la forma $m\,u + k/u$ y aplicar MA--MG decide el inciso (3) de \VerProblema{B2017-2} y el de \VerProblema{B2006-3}; la fórmula y su caso de igualdad están en \VerProfundizar{B2018-1-1}. El esquema en dos incisos (expresar una magnitud con un parámetro y optimizarla en un intervalo abierto con crítico único) es el de \VerProblema{B2012-2}. \VerProblema{B2010-5} admite las dos vías: la derivada de un cociente racional con crítico único, o, con $u = t + 3$, el inverso de $\tan\theta$, que tiene la forma $m\,u + k/u$ más una constante.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{En la sección axial, el centro de la esfera está a distancia $h - 1$ del vértice y a distancia $1$ de la generatriz, luego por semejanza $\frac{r}{h} = \frac{1}{h - 1}$, de donde $r = \frac{h}{h - 1}$.}
+\DondeError{El segmento $\mathrm{AO} = h - 1$ es la hipotenusa de $\triangle\mathrm{ATO}$, mientras que $\mathrm{AM} = h$ es un cateto de $\triangle\mathrm{AMC}$: se igualó cateto sobre hipotenusa con cateto sobre cateto. El cateto homólogo a $\mathrm{AM}$ es $\mathrm{AT}$, no $\mathrm{AO}$.}
+\Comprobacion{Probar $h \to 2^+$: al acercarse la altura al diámetro, el cono se ensancha sin límite y $r$ debe tender a $+\infty$. La fórmula correcta $\frac{h}{\sqrt{h^2 - 2h}}$ lo cumple, mientras que $\frac{h}{h - 1}$ da el valor finito $2$, imposible.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En sólidos de revolución inscritos o circunscritos, la sección axial reduce la tangencia a semejanza de triángulos rectángulos y fija el dominio geométrico exacto (aquí $h > 2$).
+\Regla Si $V$ es derivable en un intervalo $I$ (abierto, cerrado, semiabierto o no acotado, como $(2, \infty)$) y $V^{\prime}(h) \neq 0$ para todo $h \neq c$ de $I$, con $c$ interior a $I$, un cambio de signo de $V^{\prime}$ de $-$ a $+$ en $c$ hace de $V(c)$ el mínimo global en $I$, sin evaluar fronteras.
+\Regla Con $h > k > 0$, toda fracción $\frac{h^2}{h - k}$ se minimiza sin derivar. El cambio $u = h - k > 0$ da $\frac{(u + k)^2}{u} = u + 2k + \frac{k^2}{u} \ge 4k$, con igualdad en $h = 2k$.
+\end{LoQueTeLlevas}

@@ -1,0 +1,45 @@
+% Figura lateral de la Herramienta «Circunferencias secantes»
+% C1 de centro O1(0, 0) y radio R1 = 1; C2 de centro O2(1.1, 0) y radio R2 = 0.8 (d = 1.1).
+% Puntos comunes P(0.7136, 0.7005) y Q(0.7136, -0.7005); M(0.7136, 0) es el punto medio de PQ.
+% Ángulo entre radios en P: phi = 74.41° (arco de -135.532° a -61.121°). Las tangentes (discontinuas)
+% forman, en la región exterior a ambos discos, psi = 180° - phi = 105.59° (rayos a 28.879° y 134.468°).
+% Escala 11 mm por unidad: de x = -1 a x = 1.9 (31.9 mm) más los rótulos, menos de 41.9 mm.
+\begin{tikzpicture}[x=11mm, y=11mm, font=\fontsize{8.5}{10}\selectfont]
+% lente (región rosa)
+\begin{scope}
+  \clip (0,0) circle[radius=1];
+  \fill[color=rosa] (1.1,0) circle[radius=0.8];
+\end{scope}
+% referencias (discontinuas): recta de los centros, cuerda común y tangentes en P
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt]
+  (0,0) -- (1.1,0)
+  (0.7136,0.7005) -- (0.7136,-0.7005)
+  (0.3284,1.0930) -- (0.9938,0.4151)
+  (1.1952,0.9661) -- (0.3634,0.5073);
+% circunferencias (trazo principal)
+\draw[line width=.7pt, color=tinta] (0,0) circle[radius=1];
+\draw[line width=.7pt, color=tinta] (1.1,0) circle[radius=0.8];
+% radios O1P y O2P (azul) y ángulo phi
+\draw[line width=.9pt, color=azul] (0,0) -- (0.7136,0.7005) -- (1.1,0);
+\draw[line width=.7pt, color=azul] (0.7136,0.7005) ++(-135.532:0.2) arc[start angle=-135.532, end angle=-61.121, radius=0.2];
+% ángulo exterior psi entre las tangentes
+\draw[line width=.55pt, color=gris60] (0.7136,0.7005) ++(28.879:0.28) arc[start angle=28.879, end angle=134.468, radius=0.28];
+% ángulo recto en M
+\draw[line width=.4pt, color=tinta] (0.8136,0) -- (0.8136,-0.1) -- (0.7136,-0.1);
+% puntos: O1, O2, P, Q, M
+\draw[line width=.5pt, color=tinta, fill=papel] (0,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (1.1,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0.7136,0.7005) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0.7136,-0.7005) circle[radius=.6mm];
+\draw[line width=.5pt, color=gris60, fill=papel] (0.7136,0) circle[radius=.45mm];
+% rótulos
+\node[anchor=east, inner sep=1.6pt] at (0,0) {$\mathrm{O}_1$};
+\node[anchor=west, inner sep=1.6pt] at (1.1,0) {$\mathrm{O}_2$};
+\node[anchor=west, inner sep=1.2pt] at (0.7500,0.6600) {$\mathrm{P}$};
+\node[anchor=west, inner sep=1.2pt] at (0.7600,-0.6200) {$\mathrm{Q}$};
+\node[anchor=north east, inner sep=1.2pt, text=gris60] at (0.7136,0) {$\mathrm{M}$};
+\node[text=azul, inner sep=0pt] at (0.5183,0.2403) {$\varphi$};
+\node[text=gris60, inner sep=0pt] at (0.7745,1.1161) {$\psi$};
+\node[anchor=south east, inner sep=1.2pt] at (-0.7071,0.7071) {$C_1$};
+\node[anchor=south west, inner sep=1.2pt] at (1.7128,0.5142) {$C_2$};
+\end{tikzpicture}%

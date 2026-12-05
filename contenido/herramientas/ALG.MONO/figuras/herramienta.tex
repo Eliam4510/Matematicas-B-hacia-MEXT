@@ -1,0 +1,36 @@
+% Figura genérica de la Herramienta (monotonía y extremos), sin números.
+% f(x) = 1 + 0.6 (x + 2) + 0.1 (x + 2)^2, creciente en [alfa, beta] = [-2, 3]:
+% f(-2) = 1 (mínimo) y f(3) = 6.5 (máximo). Ventana x en [-2.7, 3.7], y en [-0.4, 7.6].
+% Escala: 4.4 mm por unidad en x y en y (con los rótulos del eje y cabe en las 4 columnas, 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont,
+  declare function={f(\x)=1+0.6*(\x+2)+0.1*(\x+2)*(\x+2);}]
+\begin{axis}[
+  x=4.4mm, y=4.4mm,
+  xmin=-2.7, xmax=3.7, ymin=-0.4, ymax=7.6,
+  axis x line=bottom, axis y line=left, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick={-2,3}, xticklabels={$\alpha$,$\beta$},
+  ytick={1,6.5}, yticklabels={$f(\alpha)$,$f(\beta)$},
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1.2pt}, yticklabel style={inner sep=1.2pt},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(rel axis cs:0,1)}, rotate=-90, anchor=south, yshift=1.8mm, inner sep=1.2pt},
+  % eje y a la izquierda: pgfplots gira el rótulo 90 grados; rotate=-90 lo endereza y rel axis cs lo pone sobre la flecha
+]
+% guías punteadas desde los extremos hasta los ejes
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:-2,1) -- (axis cs:-2,-0.4)
+  (axis cs:-2.7,1) -- (axis cs:-2,1)
+  (axis cs:3,6.5) -- (axis cs:3,-0.4)
+  (axis cs:-2.7,6.5) -- (axis cs:3,6.5);
+% la curva: creciente en el intervalo (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=-2:3, samples=60, smooth] {f(x)};
+% extremos: el mínimo y el máximo se alcanzan en los extremos del intervalo
+\fill[color=azul] (axis cs:-2,1) circle[radius=.65mm];
+\fill[color=azul] (axis cs:3,6.5) circle[radius=.65mm];
+\node[anchor=north west, inner sep=1.2pt, text=azul, font=\sffamily\fontsize{8}{9}\selectfont] at (axis cs:-1.85,0.95) {mínimo};
+\node[anchor=south east, inner sep=1.2pt, text=azul, font=\sffamily\fontsize{8}{9}\selectfont] at (axis cs:2.9,6.6) {máximo};
+\end{axis}
+\end{tikzpicture}%

@@ -1,0 +1,16 @@
+{
+  "id": "B2025-1-2",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": ["solucion"],
+  "herramientas_citadas": ["CAL.TVM", "CAL.TANGEN", "ALG.AMGM", "CUA.VIETA"],
+  "problemas_citados": ["B2019-1-3", "B2010-6"],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 2,
+  "nivel_transferencia": 2,
+  "nivel_combinada": 2,
+  "nivel_inversa": 2,
+  "nivel_intencion": 2,
+  "notas": ""
+}

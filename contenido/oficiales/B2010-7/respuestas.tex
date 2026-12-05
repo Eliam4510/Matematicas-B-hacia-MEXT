@@ -1,0 +1,118 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2010 · Problema 7 (B2010-7)
+%  Van al final de la semana. El rótulo de cada entrada («98 a · Práctica
+%  gemela (p. N)») lo pone la clase. Tres SolucionPractica en orden:
+%  gemela, variacion, transferencia.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Escribir la tangente en el punto de abscisa $t$, $y = f'(t)(x - t) + f(t)$, e imponer que pase por $(0, 2)$: la incógnita es $t$.}
+\Pista{La pendiente de $m$ es el recíproco de la de $\ell$ cambiado de signo, y $m$ pasa por $\mathrm{P}$.}
+\Pista{La región tiene dos trozos: bajo la curva, de su corte con el eje $x$ hasta $t$ (con $\int \ln x\,dx = x\ln x - x$), y el triángulo que cierran $m$, el eje $x$ y la vertical por $\mathrm{P}$.}
+\Respuesta{\Valor{A}{2}\Valor{B}{2}\Valor{C}{2}\Valor{D}{2}\Valor{E}{2}\Valor{F}{4}\Valor{G}{2}\Valor{H}{2}\Valor{I}{16}}
+% verif dato: f(x) = 2*log(x)
+% verif: t = exp(2); y = 2*x/exp(2) + 2
+\begin{Cuenta}
+\F{$f'(x) = \dfrac{2}{x}$; tangente en $t > 0$:\newline
+   \M{y = \dfrac{2}{t}(x - t) + 2\ln t = \dfrac{2}{t}\,x - 2 + 2\ln t}}{$y = f'(t)(x - t) + f(t)$}
+\F{Pasa por $(0, 2)$:\newline
+   \M{2 = -2 + 2\ln t \iff \ln t = 2}, de donde $t = e^2$}{casilla \cnum{A} $= 2$}
+\F{$f(e^2) = 2\ln e^2 = 4$: $\mathrm{P}(e^2, 4)$, y la pendiente de $\ell$ es $f'(e^2) = \dfrac{2}{e^2}$}{}
+\F{\Ini[$\ell\colon$]{y}{= \dfrac{2}{e^2}\,x - 2 + 2\ln e^2 = \dfrac{2}{e^2}\,x + 2}}{casillas \cnum{B} $= 2$, \cnum{C} $= 2$; pasa por $(0, 2)$}
+\end{Cuenta}
+% verif: limpiar
+% verif: y = -exp(2)*x/2 + exp(4)/2 + 4
+\begin{Cuenta}
+\F{Pendiente de $m$: $-\dfrac{1}{2/e^2} = -\dfrac{e^2}{2}$}{perpendiculares: $\mu_1 \mu_2 = -1$}
+\F{\Ini[$m\colon$]{y}{= -\dfrac{e^2}{2}(x - e^2) + 4}}{pasa por $\mathrm{P}(e^2, 4)$}
+\F{\Sig{= -\dfrac{e^2}{2}\,x + \dfrac{e^4}{2} + 4}}{casillas \cnum{D} $= 2$, \cnum{E} $= 2$, \cnum{F} $= 4$}
+\F{Cortes con el eje $x$: la curva en $x = 1$ y $m$ en\newline
+   \M{x = \dfrac{2}{e^2}\left(\dfrac{e^4}{2} + 4\right) = e^2 + \dfrac{8}{e^2}}}{$2\ln x = 0$; despejar $x$ en $m$}
+\F{\Ini{\int_1^{e^2} 2\ln x\,dx}{= 2\bigl[x\ln x - x\bigr]_1^{e^2}}}{partes con $u = \ln x$, $v' = 1$}
+\F{\Sig{= 2\bigl[(2e^2 - e^2) - (0 - 1)\bigr] = 2e^2 + 2}}{$e^2\ln e^2 = 2e^2$}
+\F{Triángulo de base $\dfrac{8}{e^2}$ y altura $4$: \M{\dfrac{1}{2}\cdot\dfrac{8}{e^2}\cdot 4 = \dfrac{16}{e^2}}}{vértices $(e^2, 0)$, $\bigl(e^2 + \frac{8}{e^2}, 0\bigr)$ y $\mathrm{P}$}
+\F{\M{S = 2e^2 + 2 + \dfrac{16}{e^2}}}{casillas \cnum{G} $= 2$, \cnum{H} $= 2$, \cnum{I} $= 16$}
+\end{Cuenta}
+\SiSeObtuvo{$\displaystyle\int_1^{e^2} 2\ln x\,dx = 4e^2$ y $S = 4e^2 + \dfrac{16}{e^2}$}{se tomó $x\ln x$ como primitiva de $\ln x$ y falta el término $-x$: la derivada de $x\ln x$ es $\ln x + 1$. La comprobación lo delata: en $[1, e^2]$ la curva no pasa de $4$, y el área bajo ella no supera $4(e^2 - 1) \approx 25.6$, menor que $4e^2 \approx 29.6$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Imponer que la tangente en el punto de abscisa $t$ pase por el origen; la curva es cóncava, de modo que $\ell$ queda por encima de ella.}
+\Pista{Entre $x = 0$ y $x = 1$ la curva está bajo el eje $x$ y no limita la región: la frontera inferior cambia en $x = 1$.}
+\Pista{El área es la del triángulo que $\ell$ forma con el eje $x$ hasta $x = t$, menos el área bajo la curva de $x = 1$ a $x = t$.}
+\Respuesta{$\ell\colon\ y = \dfrac{x}{e}$, con punto de contacto $\mathrm{P}(e, 1)$; $S = \dfrac{e}{2} - 1$.}
+% verif: limpiar
+% verif dato: f(x) = log(x)
+% verif: t = E; y = x/E
+\begin{Cuenta}
+\F{$f'(x) = \dfrac{1}{x}$; tangente en $t > 0$:\newline
+   \M{y = \dfrac{1}{t}(x - t) + \ln t = \dfrac{x}{t} - 1 + \ln t}}{$y = f'(t)(x - t) + f(t)$}
+\F{Pasa por el origen: $0 = -1 + \ln t$, de donde $t = e$}{condición sobre $t$}
+\F{$f(e) = 1$: $\mathrm{P}(e, 1)$; \M{\ell\colon\ y = \dfrac{x}{e}}}{pendiente $f'(e) = \frac{1}{e}$ y ordenada en el origen $-1 + \ln e = 0$}
+\F{$f''(x) = -\dfrac{1}{x^2} < 0$: la curva es cóncava y $\ell$ queda sobre ella, con contacto solo en $\mathrm{P}$}{una tangente a una curva cóncava queda por encima}
+\F{Para $0 \le x \le 1$ la región va del eje $x$ a $\ell$; para $1 \le x \le e$, de la curva a $\ell$}{la curva solo corta el eje en $(1, 0)$}
+\F{\Ini{S}{= \int_0^e \dfrac{x}{e}\,dx - \int_1^e \ln x\,dx}}{triángulo bajo $\ell$ menos área bajo la curva}
+\F{\Sig{= \dfrac{e}{2} - \bigl[x\ln x - x\bigr]_1^e}}{$\int_0^e \frac{x}{e}\,dx = \frac{1}{2}\cdot e \cdot 1$}
+\F{\Sig{= \dfrac{e}{2} - \bigl[0 - (0 - 1)\bigr] = \dfrac{e}{2} - 1 \approx 0.36}}{$e\ln e - e = 0$ y $1\cdot\ln 1 - 1 = -1$}
+\end{Cuenta}
+\SiSeObtuvo{$S = \dfrac{e}{2}$}{se integró desde $0$ la diferencia $\dfrac{x}{e} - \ln x$, que añade el trozo entre el eje y la curva para $0 < x < 1$, de área $\int_0^1 (-\ln x)\,dx = 1$, fuera de la región. La comprobación: la región cabe estrictamente dentro del triángulo de vértices $(0, 0)$, $(e, 0)$ y $(e, 1)$, de área $\frac{e}{2}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Escribir la tangente en el punto de abscisa $t$ a $y = e^x$ e imponer que pase por el origen.}
+\Pista{Con $t$ hallado, la pendiente de $\ell$ es $e^t$; la de $m$ es su recíproco cambiado de signo, y $m$ pasa por $\mathrm{P}$.}
+\Pista{La región queda bajo la curva de $x = 0$ a $x = t$ y bajo $m$ desde $x = t$ hasta el corte de $m$ con el eje $x$, que forma un triángulo.}
+\Respuesta{\Valor{1}{$1$}\Valor{2}{$e$}\Valor{3}{$e$}\Valor{4}{$e + \dfrac{1}{e}$}\Valor{5}{$\dfrac{e^3}{2} + e - 1$}}
+% verif: limpiar
+% verif dato: f(x) = exp(x)
+% verif: t = 1; y = E*x
+\begin{Cuenta}
+\F{$f'(x) = e^x$; tangente en $t$:\newline
+   \M{y = e^t(x - t) + e^t = e^t\,x + e^t(1 - t)}}{$y = f'(t)(x - t) + f(t)$}
+\F{Pasa por el origen: $0 = e^t(1 - t)$, y como $e^t > 0$, $t = 1$}{casilla \cnum{1} $= 1$}
+\F{$f(1) = e$: $\mathrm{P}(1, e)$, y la pendiente de $\ell$ es $f'(1) = e$}{}
+\F{\Ini[$\ell\colon$]{y}{= e\,x}}{ordenada en el origen $e^1(1 - 1) = 0$; casilla \cnum{2} $= e$}
+\end{Cuenta}
+% verif: limpiar
+% verif: y = -x/E + E + 1/E
+\begin{Cuenta}
+\F{Pendiente de $m$: $-\dfrac{1}{e}$}{perpendiculares: $\mu_1 \mu_2 = -1$}
+\F{\Ini[$m\colon$]{y}{= -\dfrac{1}{e}(x - 1) + e}}{pasa por $\mathrm{P}(1, e)$}
+\F{\Sig{= -\dfrac{x}{e} + e + \dfrac{1}{e}}}{casillas \cnum{3} $= e$ y \cnum{4} $= e + \frac{1}{e}$}
+\F{Corte de $m$ con el eje $x$:\newline
+   \M{x = e\left(e + \dfrac{1}{e}\right) = e^2 + 1}}{despejar $x$ en $y = 0$}
+\F{La curva y $m$ solo se cortan en $\mathrm{P}$: $\bigl(-\frac{x-1}{e}+e\bigr)-e^x$ tiene derivada $-\dfrac{1}{e} - e^x < 0$ y vale $0$ en $x = 1$}{la diferencia es decreciente}
+\end{Cuenta}
+La región queda bajo la curva de $x = 0$ a $x = 1$ y bajo $m$ de $x = 1$ a $x = e^2 + 1$:
+% verif: limpiar
+% verif: S = E**3/2 + E - 1
+\begin{Cuenta}
+\F{\M{\int_0^1 e^x\,dx = \bigl[e^x\bigr]_0^1 = e - 1}}{primitiva de $e^x$}
+\F{Triángulo de vértices $(1, 0)$, $(e^2 + 1, 0)$ y $\mathrm{P}(1, e)$: base $e^2$ y altura $e$, con área \M{\dfrac{1}{2}\,e^2\cdot e = \dfrac{e^3}{2}}}{$\frac{1}{2}\,\text{base} \times \text{altura}$}
+\F{\M{S = e - 1 + \dfrac{e^3}{2}}}{casilla \cnum{5}; suma de los dos trozos}
+\end{Cuenta}
+\SiSeObtuvo{$S = e - 1$}{se tomó solo el trozo bajo la curva, de $x = 0$ a $x = 1$. La región no termina en $\mathrm{P}$: su frontera sigue por $m$ hasta el eje $x$, y ese trozo es un triángulo de área $\frac{e^3}{2} > 0$. Basta un croquis para verlo.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{La curva $y = 2\ln x$ y la curva $x = e^{y/2}$ son la misma, porque $\ln$ y $\exp$ son funciones inversas (\VerHerramienta{ALG.COMP}). Con franjas horizontales, el ancho de $R$ a la altura $y$ es el valor de $x$ en la curva.}
+\Pista{Un punto del rectángulo de vértices $(0, 0)$, $(e, 0)$, $(e, 2)$ y $(0, 2)$ se clasifica por su abscisa: compara $x$ con $e^{y/2}$. Las dos regiones tienen una frontera común y sus áreas suman la del rectángulo.}
+\Pista{Para (3), con $u = \ln x$ y $v' = 1$ se obtiene la primitiva de $\ln x$; el resultado debe coincidir con el de (2).}
+\Respuesta{(1) $x = e^{y/2}$ y el área de $R$ es $2e - 2$. (2) El área de $T$ es $2$. (3) $\displaystyle\int_1^e 2\ln x\,dx = 2$.}
+\begin{Cuenta}
+\F{(1) De $y = 2\ln x$ se despeja \M{x = e^{y/2}}}{$\ln$ y $\exp$ son inversas (\VerHerramienta{ALG.COMP})}
+\F{Para $0 \le y \le 2$, la región $R$ va del eje $y$, donde $x = 0$, hasta la curva, donde $x = e^{y/2}$}{franja horizontal: derecha menos izquierda}
+\F{\Ini{A_R}{= \int_0^2 \bigl(e^{y/2} - 0\bigr)\,dy = \left[2e^{y/2}\right]_0^2}}{primitiva: $\left(2e^{y/2}\right)' = e^{y/2}$}
+\F{\Sig{= 2e - 2}}{$2e^1 - 2e^0$}
+\F{(2) Un punto $(x, y)$ del rectángulo $0 \le x \le e$, $0 \le y \le 2$ pertenece a $R$ si $x \le e^{y/2}$ y a $T$ si $x \ge e^{y/2}$. La igualdad da la frontera común}{criterio válido en todo el rectángulo, incluido $x = 0$}
+\F{El rectángulo mide \M{e \cdot 2 = 2e}, de modo que\newline
+   \M{A_R + A_T = 2e \iff A_T = 2e - (2e - 2) = 2}}{áreas de dos regiones sin solapamiento}
+\F{(3) Por partes, con $u = \ln x$ y $v' = 1$: \M{\int \ln x\,dx = x\ln x - x}}{$\bigl(x\ln x - x\bigr)' = \ln x$}
+\F{\Ini{A_T}{= \int_1^e 2\ln x\,dx = 2\bigl[x\ln x - x\bigr]_1^e}}{$2\ln x \ge 0$ si $x \ge 1$: $T$ queda sobre el eje $x$}
+\F{\Sig{= 2\bigl[(e - e) - (0 - 1)\bigr] = 2}}{coincide con (2)}
+\F{Comprobación: \M{\int_1^e 2\ln x\,dx + \int_0^2 e^{y/2}\,dy = 2 + (2e - 2) = 2e}}{las dos regiones suman el rectángulo, de área $2e$}
+\F{En general, si $f$ es estrictamente creciente y continua en $[a,b]$:\newline
+   \M{\int_a^b f + \int_{f(a)}^{f(b)} f^{-1} = b\,f(b) - a\,f(a)}}{aquí $a = 1$, $b = e$ y $f(1) = 0$: $2e - 0$}
+\end{Cuenta}
+\SiSeObtuvo{$A_R = e - 1$ en (1)}{se tomó $e^{y/2}$ como su propia primitiva. La derivada de $e^{y/2}$ es $\frac{1}{2}e^{y/2}$, de modo que la primitiva de $e^{y/2}$ es $2e^{y/2}$, y con ella $A_R = 2e - 2$.}
+\SiSeObtuvo{$A_T = 2e - 2$ en (2)}{se confundió $T$ con $R$: $2e - 2$ es el área de la región a la izquierda de la curva, y $T$ es la región de debajo. Las dos suman el rectángulo, de área $2e$.}
+\end{SolucionPractica}

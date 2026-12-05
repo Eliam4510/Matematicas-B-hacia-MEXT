@@ -1,0 +1,67 @@
+% =====================================================================
+%  Cara B · MEXT 2023 · Sección 1 · Pregunta 6 (B2023-1-6)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Con $x = 6$, el vector $\vec{b} + \vec{c}$ (discontinuo) es $\frac{3}{2}\vec{a}$, y $\vec{d} = \bigl(3, \frac{9}{2}\bigr)$ forma ángulo recto con ambos.]{solucion}
+\begin{Estrategia}
+El problema pide dos cosas sobre vectores del plano: el valor de $x$ que vuelve paralelos $\vec{a}$ y $\vec{b} + \vec{c}$, y la segunda componente de un vector $\vec{d}$ ortogonal a $\vec{a}$. Cada condición tiene su ecuación (\VerHerramienta{VEC.PARAL}): \idea{determinante nulo para el paralelismo y producto escalar nulo para la ortogonalidad}. MEXT evalúa que no se confundan y que se sume antes de aplicar la condición. Se suma, se anula el determinante (ecuación de segundo grado en $x$) y, con $x$ conocido, se anula el producto escalar de $\vec{d}$ y $\vec{a}$.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: x = 6; y = 9/2
+\begin{Cuenta}
+\F{\M{\vec{b} + \vec{c} = (6 + 3,\ (x - 7) + (-5)) = (9,\ x - 12)}}{suma componente a componente}
+\F{$\vec{a} = (x, -4)$ y $\vec{b} + \vec{c} = (9, x - 12)$ son paralelos si y solo si $x\,(x - 12) - (-4) \cdot 9 = 0$}{determinante nulo (\VerHerramienta{VEC.PARAL}); ninguno es nulo, porque $-4 \neq 0$ y $9 \neq 0$}
+\F{$x^2 - 12x + 36 = 0$, es decir, $(x - 6)^2 = 0$, de donde $x = 6$}{cuadrado perfecto: raíz doble}
+\F{Con $x = 6$: $\vec{a} = (6, -4)$ y $\vec{b} + \vec{c} = (9, -6) = \dfrac{3}{2}\,\vec{a}$}{componentes proporcionales: $\frac{9}{6} = \frac{-6}{-4}$}
+\F{$\vec{d} = (3, y)$ es ortogonal a $\vec{a} = (6, -4)$ si y solo si $3 \cdot 6 + y \cdot (-4) = 0$, es decir, $18 - 4y = 0$}{producto escalar nulo}
+\F{$y = \dfrac{18}{4} = \dfrac{9}{2}$}{se despeja $y$}
+\F{Comprobación: $\vec{d} \cdot \vec{a} = 3 \cdot 6 + \dfrac{9}{2} \cdot (-4) = 18 - 18 = 0$}{producto escalar nulo}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 4 puntos a cada casilla y acepta $\frac{9}{2}$ o $4.5$ en la segunda.]{\Valor{1}{6}\Valor{2}{$\frac{9}{2}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}En el plano, ser ortogonal a $\vec{a} = (a_1, a_2)$ equivale a ser paralelo al vector girado $(-a_2, a_1)$: los dos criterios de la Herramienta se reducen a uno. Aquí:
+% verif: limpiar
+\begin{Cuenta}
+\F{Los vectores ortogonales a $\vec{a} = (6, -4)$ son los múltiplos de $(-a_2, a_1) = (4, 6)$}{giro de $90^\circ$ (\VerHerramienta{VEC.PARAL})}
+\F{$\vec{d} = (3, y)$ es paralelo a $(4, 6)$ si y solo si $3 \cdot 6 - y \cdot 4 = 0$}{determinante nulo}
+\F{$18 - 4y = 0$, de donde $y = \dfrac{9}{2}$}{la misma ecuación de la Solución}
+\end{Cuenta}
+En el espacio no basta un determinante $2 \times 2$: el paralelismo se impone con un parámetro, como en \VerProblema{B2006-1-4}.
+
+\Apartado{La matemática detrás}Para dos vectores $\vec{u}$ y $\vec{v}$ del plano que forman un ángulo $\theta$, el determinante vale $\lvert\vec{u}\rvert\,\lvert\vec{v}\rvert \sin\theta$ salvo el signo, y el producto escalar, $\lvert\vec{u}\rvert\,\lvert\vec{v}\rvert \cos\theta$. El primero se anula cuando $\theta = 0$ o $\theta = \pi$ (paralelos) y el segundo cuando $\theta = \frac{\pi}{2}$ (ortogonales): son las dos mitades de $\sin^2\theta + \cos^2\theta = 1$, y juntas dan la identidad $\det{}^2 + (\vec{u} \cdot \vec{v})^2 = \lvert\vec{u}\rvert^2\lvert\vec{v}\rvert^2$. Con los vectores de este problema:
+% verif: limpiar
+\begin{Cuenta}
+\F{$\vec{a} = (6, -4)$ y $\vec{b} + \vec{c} = (9, -6)$: $\det = 6 \cdot (-6) - (-4) \cdot 9 = 0$ y $\vec{a} \cdot (\vec{b} + \vec{c}) = 6 \cdot 9 + (-4)(-6) = 78$}{paralelos y del mismo sentido, $\theta = 0$}
+\F{$0^2 + 78^2 = 6084 = 52 \cdot 117$}{$\lvert\vec{a}\rvert^2 = 36 + 16 = 52$ y $\lvert\vec{b} + \vec{c}\rvert^2 = 81 + 36 = 117$}
+\end{Cuenta}
+Que el discriminante de $x^2 - 12x + 36$ sea cero (raíz doble) explica que el enunciado hable de «$x =$» un solo valor: con otros números la misma condición habría dado dos valores o ninguno.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 15 s · solo para la segunda casilla, en el plano}
+\begin{Cuenta}
+\F{\M{\vec{a} = (6, -4) \to (4, 6);\quad \vec{d} = \dfrac{3}{4}\,(4, 6) = \left(3, \dfrac{9}{2}\right)}}{se gira $\vec{a}$ y se toma el múltiplo con primera componente $3$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · determinante para el paralelismo y producto escalar para la ortogonalidad, como en la Solución}
+También puede plantearse el paralelismo como proporción, $\frac{x}{9} = \frac{-4}{x - 12}$, que da la misma ecuación pero exige $x \neq 12$ para dividir (con $x = 12$, $\vec{a} = (12, -4)$ y $\vec{b} + \vec{c} = (9, 0)$ no son paralelos); el determinante no divide.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Se anula el producto escalar en lugar del determinante: $\vec{a} \cdot (\vec{b} + \vec{c}) = 9x - 4(x - 12) = 5x + 48 = 0$, de donde $x = -\frac{48}{5}$.}
+\DondeError{El producto escalar nulo significa ortogonalidad, no paralelismo. Con $x = -\frac{48}{5}$, $\vec{a} = (-9.6, -4)$ y $\vec{b} + \vec{c} = (9, -21.6)$ son perpendiculares y no paralelos: su producto escalar es nulo y su determinante no.}
+\Comprobacion{Dos vectores paralelos tienen componentes proporcionales, y las primeras de estos tienen signo distinto, $-9.6$ y $9$, mientras que las segundas lo tienen igual, $-4$ y $-21.6$: no pueden serlo. Con $x = 6$, $\frac{9}{6} = \frac{-6}{-4}$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para vectores no nulos del plano, $\vec{u} \parallel \vec{v}$ equivale a $u_1 v_2 - u_2 v_1 = 0$ y $\vec{u} \perp \vec{v}$ equivale a $u_1 v_1 + u_2 v_2 = 0$: determinante para paralelos y producto escalar para perpendiculares.
+\Regla Los vectores no nulos perpendiculares a $(u_1, u_2) \neq (0, 0)$ son los múltiplos no nulos de $(-u_2, u_1)$.
+\Regla Si las componentes de dos vectores no nulos del plano dependen linealmente de $x$ o son constantes, el determinante tiene grado a lo sumo dos. Si es cuadrático, el discriminante da dos, una o ninguna raíz real. Solo cuentan las raíces para las que ninguno de los vectores se anula.
+\end{LoQueTeLlevas}

@@ -1,0 +1,22 @@
+{
+  "id": "B2008-1-4",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "nivel_inversa": 2,
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "GEO.TANG"
+  ],
+  "problemas_citados": [
+    "B2009-2",
+    "B2019-1-4"
+  ],
+  "dificultad_propuesta": null,
+  "notas": ""
+}

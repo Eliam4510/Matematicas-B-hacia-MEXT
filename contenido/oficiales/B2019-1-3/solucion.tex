@@ -1,0 +1,107 @@
+% =====================================================================
+%  Cara B · MEXT 2019 · Sección 1 · Pregunta 3 (B2019-1-3)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Los comentarios «% verif» declaran los
+%  valores con los que verificar.py comprueba cada renglón.
+% =====================================================================
+% verif dato: f(x) = x**2
+\FiguraLateral[La secante (discontinua) y la tangente (continua) tienen pendiente 2. El punto de tangencia está sobre el punto medio de $-1$ y $3$.]{solucion}
+\begin{Estrategia}
+«Paralela» significa «de igual pendiente»: basta la pendiente de la cuerda y la abscisa $a$ en que la parábola tiene esa pendiente, que se obtiene de $f'(a) = m$. MEXT evalúa esa traducción y premia a quien reconoce la señal «parábola de eje vertical y tangente paralela a una cuerda»: \idea{el punto de tangencia está sobre el punto medio de las abscisas} (\VerHerramienta{CAL.TANGEN}), cualesquiera que sean los dos puntos. La Solución emplea la derivada, que vale para cualquier curva; en el examen, el método directo de la Discusión da el punto en un minuto y la derivada queda como comprobación.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: m = 2; a = 1; y = 2*x - 1
+\begin{Cuenta}
+\F{La recta que pasa por $(-1, 1)$ y $(3, 9)$ tiene pendiente\newline
+   \M{m = \dfrac{9 - 1}{3 - (-1)} = \dfrac{8}{4} = 2}}{pendiente de la cuerda}
+\F{$f(x) = x^2$, de donde $f'(x) = 2x$}{pendiente de la tangente en cada punto}
+\F{Sea $a$ la abscisa del punto de tangencia. Como la tangente es paralela a la cuerda, $f'(a) = m$: $2a = 2$, de donde $a = 1$}{paralelas: misma pendiente}
+\F{$f(1) = 1^2 = 1$. El punto de tangencia es $(1, 1)$}{el punto está en la parábola}
+\F{Recta tangente: $y = 2(x - 1) + 1$, es decir, $y = 2x - 1$}{$y = f'(a)(x - a) + f(a)$}
+\F{Comprobación: $x^2 - (2x - 1) = x^2 - 2x + 1 = (x - 1)^2$}{raíz doble en $x = 1$: la recta toca sin cortar}
+\F{Además, $1 = \dfrac{-1 + 3}{2}$}{punto medio de las abscisas (\VerHerramienta{CAL.TANGEN})}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 5 puntos al par \cnum{1}–\cnum{2} y 5 al par \cnum{3}–\cnum{4}; cada par puntúa solo si sus dos casillas son correctas.]{\Valor{1}{2}\Valor{2}{$-1$}\Valor{3}{1}\Valor{4}{1}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para $y = x^2$ y una cuerda de abscisas $p$ y $q$, toda la respuesta se escribe en función de $p + q$:
+% verif: a = (p + q)/2; y = (p + q)*x - (p + q)**2/4
+\begin{Cuenta}
+\F{Pendiente de la cuerda: $\dfrac{q^2 - p^2}{q - p} = p + q$}{$q^2 - p^2 = (q - p)(q + p)$}
+\F{$f'(a) = 2a = p + q$, de donde $a = \dfrac{p + q}{2}$}{}
+\F{\Ini[Tangente:]{y}{= (p + q)\left(x - \dfrac{p + q}{2}\right) + \dfrac{(p + q)^2}{4}}}{$y = f'(a)(x - a) + f(a)$, con $f(a) = a^2$}
+\F{\Sig{= (p + q)\,x - \dfrac{(p + q)^2}{4}}}{}
+\F{Con $p = -1$ y $q = 3$: $y = 2x - 1$}{la respuesta del problema}
+% verif: y = (p + q)*x - p*q
+\F{Secante: $y = (p + q)\,x - pq$}{pasa por $(p, p^2)$ y $(q, q^2)$}
+\F{Secante menos tangente: $\dfrac{(p + q)^2}{4} - pq = \dfrac{(q - p)^2}{4}$}{$(p + q)^2 - 4pq = (q - p)^2$}
+\end{Cuenta}
+La secante queda siempre $(q - p)^2/4$ por encima de la tangente; como la tangente toca la parábola en $x = (p + q)/2$, esa es la altura del segmento parabólico, la región entre la parábola y la cuerda. La misma configuración, parábola y cuerda, reaparece en los problemas largos de áreas, donde la fórmula de 1/6 ahorra la integral (\VerProfundizar{B2019-1-3}).
+
+Para $y = ax^2 + bx + c$ cambian la pendiente y la ordenada, pero no la abscisa del punto de tangencia, que sigue siendo $(p + q)/2$ (\VerHerramienta{CAL.TANGEN}).
+
+\Apartado{Relación con el teorema del valor medio}El teorema dice: si $f$ es continua en $[p, q]$ y derivable en $(p, q)$, existe al menos un $c \in (p, q)$ con
+\[ f'(c) = \frac{f(q) - f(p)}{q - p}. \]
+El lado derecho es la pendiente de la cuerda; el izquierdo, la pendiente de la tangente en $c$. Es decir, entre $p$ y $q$ hay al menos una tangente paralela a la cuerda. Este problema es un caso exacto del teorema: para una cuadrática, $c$ existe, es único y es el punto medio. Para otras funciones, el teorema asegura que $c$ existe, pero no dice dónde está: hay que resolver $f'(c) = m$, y esa ecuación puede tener más de una solución. Lo vemos paso a paso con $y = x^3$ en $[0, 3]$:
+% verif dato: f(x) = x**3
+% verif: m = 9
+\begin{Cuenta}
+\F{Pendiente de la cuerda: $m = \dfrac{f(3) - f(0)}{3 - 0} = \dfrac{27 - 0}{3} = 9$}{el lado derecho del teorema}
+\F{Las hipótesis se cumplen: el teorema asegura algún $c$ en $(0, 3)$ con $f'(c) = 9$}{$x^3$ es continua y derivable en todo $\mathbb{R}$}
+\F{$f'(x) = 3x^2$; la condición $f'(c) = m$ es $3c^2 = 9$}{tangente paralela: misma pendiente}
+\F{$c^2 = 3$, de donde $c = \sqrt{3}$ o $c = -\sqrt{3}$}{ecuación de segundo grado: dos candidatos}
+\F{$-\sqrt{3} \approx -1.73$ no está en $(0, 3)$: se descarta}{el teorema solo habla de puntos entre $p$ y $q$}
+\F{$\sqrt{3} \approx 1.73$ y $0 < 1.73 < 3$: es el punto que asegura el teorema}{}
+\F{El punto medio es $\dfrac{0 + 3}{2} = 1.5 \neq \sqrt{3}$}{en la cúbica, $c$ no es el punto medio}
+\end{Cuenta}
+La tangente en $x = -\sqrt{3}$ también tiene pendiente 9, porque $f'(x) = 3x^2$ toma el mismo valor en $x$ y en $-x$; pero toca la curva fuera del arco que va de $(0, 0)$ a $(3, 27)$, y el teorema no se refiere a ella.
+
+Recíprocamente, entre las funciones dos veces derivables, solo los polinomios de grado $\le 2$ tienen, para toda cuerda, la tangente paralela justo sobre el punto medio de las abscisas. Si una función $g$ cumple esa propiedad, tomamos la cuerda de extremos $u - h$ y $u + h$, cuyo punto medio es $u$:
+% verif: limpiar
+\begin{Cuenta}
+\F{$g(u + h) - g(u - h) = 2h\,g'(u)$ para todo $u$ y todo $h$}{pendiente de la cuerda $=$ pendiente de la tangente en $u$, por $2h$}
+\F{$g'(u + h) + g'(u - h) = 2g'(u)$}{derivamos respecto de $h$, con $u$ fijo}
+\F{$g''(u + h) - g''(u - h) = 0$}{derivamos otra vez respecto de $h$}
+\F{Dados dos puntos $s$ y $t$, con $u = \dfrac{s + t}{2}$ y $h = \dfrac{s - t}{2}$ queda $g''(s) = g''(t)$}{$u + h = s$, $u - h = t$}
+\F{$g''$ es constante; integrando dos veces, $g$ es un polinomio de grado $\le 2$}{}
+\end{Cuenta}
+El teorema del valor medio aparece por sí solo en \VerProblema{B2025-1-2}. Allí la función es cúbica, de modo que el punto se obtiene resolviendo $f'(c) = m$ y no tomando el punto medio.
+
+\Apartado{Método directo y método general}
+% verif dato: f(x) = x**2
+% verif: x_0 = 1; m = 2; y = 2*x - 1
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · solo para parábolas de eje vertical}
+\begin{Cuenta}
+\F{\M{x_0 = \dfrac{-1 + 3}{2} = 1,\quad f(1) = 1}}{Herramienta}
+\F{\M{m = 2;\quad y = 2(x - 1) + 1 = 2x - 1}}{}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · la derivada, como en la Solución}
+La condición $f'(a) = m$ da la abscisa del punto de tangencia; vale para cualquier curva derivable.
+\TituloMetodo{Variante sin derivar: raíz doble}{≈ 2–3 min · solo si la intersección es de segundo grado}
+% verif: k = -1
+\begin{Cuenta}
+\F{Rectas paralelas a la cuerda: $y = 2x + k$}{}
+\F{\M{x^2 = 2x + k \iff x^2 - 2x - k = 0}}{ecuación de intersección}
+\F{\M{\dfrac{D}{4} = 1 + k = 0}, de donde $k = -1$}{tangencia: raíz doble, discriminante nulo}
+\F{\M{x^2 - 2x + 1 = (x - 1)^2}: punto $(1, 1)$}{la raíz doble es la abscisa del punto de tangencia}
+\end{Cuenta}
+El método directo solo vale para parábolas de eje vertical. La raíz doble no necesita derivar y vale siempre que la ecuación de intersección sea de segundo grado (parábolas, circunferencias), como en \VerProblema{B2006-1-2}; con una cúbica, esa ecuación es de tercer grado y el discriminante de segundo grado ya no sirve. En el examen, con una parábola, conviene usar primero el método directo y la derivada como comprobación.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{El punto de tangencia es el punto medio del segmento de extremos $(-1, 1)$ y $(3, 9)$, es decir, $(1, 5)$; la tangente es $y = 2(x - 1) + 5 = 2x + 3$.}
+\DondeError{La Herramienta habla del punto medio de las abscisas, no del segmento. $(1, 5)$ no pertenece a la parábola, pues $1^2 = 1$; y $y = 2x + 3$ es la propia recta secante: pasa por $(-1, 1)$ y por $(3, 9)$.}
+\Comprobacion{Sustituir el punto en $y = x^2$, y los extremos de la cuerda en la recta obtenida. El punto de tangencia satisface $y = x^2$; la tangente no pasa por los extremos.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En $y = ax^2 + bx + c$, la tangente paralela a la cuerda de abscisas $p$ y $q$ toca en $x = \frac{p + q}{2}$, cualesquiera que sean $a$, $b$ y $c$: punto medio de las abscisas, no del segmento.
+\Regla Una recta y una parábola son tangentes si y solo si la ecuación de intersección tiene raíz doble, es decir, discriminante nulo.
+\Regla Para otras curvas, el teorema del valor medio solo asegura que la tangente paralela existe: su abscisa se obtiene resolviendo $f'(c) = m$ y descartando las soluciones que caen fuera del intervalo.
+\end{LoQueTeLlevas}

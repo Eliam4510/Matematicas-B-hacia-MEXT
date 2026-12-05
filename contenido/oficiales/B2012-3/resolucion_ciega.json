@@ -1,0 +1,9 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "\\dfrac{9}{100}",
+  "\\dfrac{37}{4}",
+  "190"
+ ],
+ "notas": "Termino n pertenece al grupo k (denominador k^2, k terminos con numeradores impares); cada grupo suma 1; a_50 es el 5.o del grupo 10; el maximo n con a_n>=1/10 es el ultimo del grupo 19 (37/361>=1/10, 39/400<1/10), n=19*20/2."
+}

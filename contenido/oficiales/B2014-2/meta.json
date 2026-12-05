@@ -1,0 +1,26 @@
+{
+  "id": "B2014-2",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 3,
+  "nivel_transferencia": 4,
+  "profundizar": false,
+  "figuras": [
+    "solucion",
+    "lente"
+  ],
+  "herramientas_citadas": [
+    "GEO.SECANT",
+    "GEO.TRIANG",
+    "CUA.VERT"
+  ],
+  "problemas_citados": [
+    "B2009-2",
+    "B2008-2",
+    "B2023-1-2",
+    "B2006-2"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_combinada": 4
+}

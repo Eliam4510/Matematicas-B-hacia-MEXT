@@ -1,0 +1,103 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2010 · Problema 6 (B2010-6)
+%  Tres SolucionPractica en orden: gemela, variacion, transferencia.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Derivar $f(x) = 2x^3 + ax^2 + bx + c$ dos veces respecto de $x$ y evaluar en $\alpha$.}
+\Pista{Expandir $f(x + \alpha) - f(\alpha)$, agrupar por potencias de $x$ y comparar el coeficiente de $x^2$ con $f''(\alpha)$ para identificar el denominador \cnum{C}.}
+\Pista{En la cúbica concreta, factorizar $f'(x)$ y $f''(x)$ para hallar la raíz común negativa y evaluar $f$ en ella.}
+\Respuesta{\Valor{A}{6}\Valor{B}{12}\Valor{C}{2}\Valor{D}{$-3$}\Valor{E}{$-3$}\Valor{F}{5}}
+% verif dato: f(x) = 2*x**3 + a*x**2 + b*x + c
+\begin{Cuenta}
+\F{$f'(x) = 6x^2 + 2ax + b \implies f'(\alpha) = 6\alpha^2 + 2a\alpha + b$}{casilla \cnum{A} $= 6$}
+\F{$f''(x) = 12x + 2a \implies f''(\alpha) = 12\alpha + 2a$}{casilla \cnum{B} $= 12$}
+\F{\Ini{y}{= f(x + \alpha) - f(\alpha)}}{traslación al origen}
+\F{\Sig{= 2(x + \alpha)^3 + a(x + \alpha)^2 + b(x + \alpha) + c - f(\alpha)}}{}
+\F{\Sig{= 2x^3 + (6\alpha + a)\,x^2 + (6\alpha^2 + 2a\alpha + b)\,x}}{}
+\F{\Sig{= 2x^3 + \dfrac{f''(\alpha)}{2}\,x^2 + f'(\alpha)\,x}}{$6\alpha + a = \dfrac{12\alpha + 2a}{2}$; \cnum{C} $= 2$}
+% verif: limpiar
+% verif dato: f(x) = 2*x**3 + 18*x**2 + 54*x + 59
+\F{En $f(x) = 2x^3 + 18x^2 + 54x + 59$: $f'(x) = 6x^2 + 36x + 54 = 6(x + 3)^2$}{}
+\F{$f''(x) = 12x + 36 = 12(x + 3)$, luego $f'(-3) = f''(-3) = 0$}{casilla \cnum{D} $= -3$}
+\F{\Ini{f(-3)}{= 2(-27) + 18(9) + 54(-3) + 59}}{punto $(-3, 5)$}
+\F{\Sig{= -54 + 162 - 162 + 59 = 5}}{casillas \cnum{E} $= -3$, \cnum{F} $= 5$}
+\F{Comprobación: $2(x + 3)^3 + 5 = 2x^3 + 18x^2 + 54x + 54 + 5 = f(x)$}{trasladada $y = 2x^3$}
+\end{Cuenta}
+\SiSeObtuvo{\cnum{C} $= 4$ o punto $(3, 5)$}{el divisor de $f''(\alpha)$ en Taylor siempre es $2! = 2$ (no depende del coeficiente principal $2$), y en $2(x + 3)^3 + 5$ el centro está en $x = -3$, no en $x = 3$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Hallar $\alpha$ resolviendo $f^{\prime\prime}(\alpha) = 0$ y evaluar $f(\alpha)$ y $f'(\alpha)$.}
+\Pista{Por la Herramienta, al trasladar $(\alpha, f(\alpha))$ al origen se obtiene la cúbica impar $Y = X^3 + f'(\alpha)X$.}
+\Pista{Determinar los extremos de $Y(X)$ (simétricos respecto del origen) y volver a $(x, y) = (X + \alpha, Y + f(\alpha))$.}
+\Respuesta{(1) Punto de inflexión $(2, 7)$; curva trasladada $Y = X^3 - 3X$. (2) Máximo local $9$ en $x = 1$, mínimo local $5$ en $x = 3$; media $(9 + 5)/2 = 7 = f(2)$.}
+% verif dato: f(x) = x**3 - 6*x**2 + 9*x + 5
+% verif: alpha = 2; beta = 7; p = -3
+\begin{Cuenta}
+\F{(1) $f'(x) = 3x^2 - 12x + 9$, $f''(x) = 6x - 12 = 0 \iff \alpha = 2$}{punto de inflexión}
+\F{\M{f(2) = 8 - 24 + 18 + 5 = 7};\quad \M{f'(2) = 12 - 24 + 9 = -3}}{punto $(2, 7)$ y pendiente $-3$}
+\F{Al trasladar $(2, 7)$ al origen ($x = X + 2$, $y = Y + 7$), resulta\newline
+   \M{Y = X^3 + f'(2)\,X = X^3 - 3X}}{\VerHerramienta{CAL.INFLEX}}
+\F{(2) En $Y(X) = X^3 - 3X$: $Y'(X) = 3X^2 - 3 = 3(X + 1)(X - 1)$}{ceros simétricos $X = -1$ y $X = 1$}
+\F{Signo de $Y'$: $+$ en $(-\infty, -1)$, $-$ en $(-1, 1)$, $+$ en $(1, \infty)$}{máximo en $-1$, mínimo en $1$}
+\F{Máximo en $X = -1$: $Y(-1) = 2$, luego $x = 2 - 1 = 1$ y $f(1) = 7 + 2 = 9$}{vuelta a $(x, y)$}
+\F{Mínimo en $X = 1$: $Y(1) = -2$, luego $x = 2 + 1 = 3$ y $f(3) = 7 - 2 = 5$}{$Y(1) = -Y(-1)$ por imparidad}
+\F{Media aritmética: $\dfrac{9 + 5}{2} = 7 = f(2)$, y $\dfrac{1 + 3}{2} = 2 = \alpha$}{simetría central en $(2, 7)$}
+\end{Cuenta}
+\SiSeObtuvo{$Y = X^3 + 3X$}{se calculó mal $f'(2) = 12 - 24 + 9 = -3$; con $+3X$ la derivada $3X^2 + 3 > 0$ no tendría extremos.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{El centro de simetría de toda cúbica es su punto de inflexión $(\alpha, f(\alpha))$, donde $f^{\prime\prime}(\alpha) = 0$.}
+\Pista{Usar la forma centrada $f(\alpha + t) - \beta = t^3 + f'(\alpha)t$, que es impar en $t$.}
+\Pista{Los nueve argumentos $-1, 0, \dots, 7$ están centrados en $x = \alpha$: agrupar los términos en pares simétricos.}
+\Respuesta{(1) Centro de simetría $(3, 8)$; $f(3 + t) + f(3 - t) = 16$. (2) $S = 72$.}
+% verif dato: f(x) = x**3 - 9*x**2 + 24*x - 10
+% verif: alpha = 3; beta = 8; S = 72
+\begin{Cuenta}
+\F{(1) $f'(x) = 3x^2 - 18x + 24$, $f''(x) = 6x - 18 = 0 \iff \alpha = 3$}{punto de inflexión}
+\F{\M{\beta = f(3) = 27 - 81 + 72 - 10 = 8};\quad \M{f'(3) = 27 - 54 + 24 = -3}}{centro de simetría $(3, 8)$}
+\F{\M{f(3 + t) - 8 = t^3 - 3t}}{traslación al origen (\VerHerramienta{CAL.INFLEX})}
+\F{\Ini{f(3 + t) + f(3 - t)}{= (8 + t^3 - 3t) + (8 - t^3 + 3t)}}{sustituyendo $t$ y $-t$}
+\F{\Sig{= 16 = 2\beta}}{los términos impares se cancelan}
+\F{(2) Agrupamos alrededor de $3$: $-1 = 3 - 4$ y $7 = 3 + 4$; $0 = 3 - 3$ y $6 = 3 + 3$; $1 = 3 - 2$ y $5 = 3 + 2$; $2 = 3 - 1$ y $4 = 3 + 1$}{cuatro pares simétricos y el centro}
+\F{\Ini{S}{= \sum_{s=1}^{4}\bigl(f(3 - s) + f(3 + s)\bigr) + f(3)}}{reordenación de la suma}
+\F{\Sig{= 4 \cdot 16 + 8 = 72}}{cada par vale $2\beta = 16$ y $f(3) = \beta = 8$}
+\F{Comprobación: $-44 - 10 + 6 + 10 + 8 + 6 + 10 + 26 + 60 = 72$}{evaluación directa de los nueve términos}
+\end{Cuenta}
+\SiSeObtuvo{$S = 64$}{se olvidó el término central $f(3) = 8$ tras emparejar los cuatro pares de extremos.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Si las raíces son $r - d$, $r$ y $r + d$, su suma vale $3r$; la suma de las raíces de una cúbica sale de sus coeficientes (\VerHerramienta{ALG.VIETA3}, con la recta $y = 0$).}
+\Pista{La raíz media es el centro de simetría de la gráfica, es decir, el punto de inflexión (\VerHerramienta{CAL.INFLEX}): ahí $f$ se anula.}
+\Pista{Al trasladar el punto de inflexión al origen queda una cúbica impar, $Y = X^3 + pX$; sus raíces se leen sacando $X$ como factor. En (2), el coeficiente $p$ decide si hay tres raíces reales.}
+\Respuesta{(1) $k = -16$; las raíces son $4 - 2\sqrt{3}$, $4$ y $4 + 2\sqrt{3}$, de razón $2\sqrt{3}$. (2) $m < 48$, con $k = 128 - 4m$.}
+% verif dato: f(x) = x**3 - 12*x**2 + 36*x + k
+\begin{Cuenta}
+\F{(1) Sean $r - d$, $r$ y $r + d$ las raíces, con $d > 0$. La suma de las tres raíces es $12$, el coeficiente de $x^2$ con signo contrario}{\VerHerramienta{ALG.VIETA3} con $y = 0$: $-b/a$}
+\F{\Ini{(r - d) + r + (r + d)}{= 3r}}{la razón $d$ se cancela}
+\F{\Sig{= 12}}{suma de las raíces}
+\F{De $3r = 12$ resulta $r = 4$: la raíz media es $4$}{no depende de $k$}
+\F{Como $4$ es raíz, $f(4) = 4^3 - 12 \cdot 4^2 + 36 \cdot 4 + k = 16 + k = 0$}{la raíz media anula $f$}
+\F{\M{k = -16}}{valor que anula $f(4)$}
+\F{$f''(x) = 6x - 24 = 0 \iff x = 4$: el punto de inflexión tiene abscisa $4$, la de la raíz media}{la media de las raíces es $-b/(3a) = 4$ (\VerHerramienta{CAL.INFLEX})}
+\F{$f'(x) = 3x^2 - 24x + 36$, luego $f'(4) = 48 - 96 + 36 = -12$}{pendiente en el punto de inflexión}
+\F{Al trasladar $(4, 0)$ al origen: \M{f(4 + X) = X^3 + f'(4)\,X = X^3 - 12X = X(X^2 - 12)}}{$f''(4) = 0$ y $f(4) = 0$}
+\F{$X(X^2 - 12) = 0 \iff X = 0$ o $X = \pm 2\sqrt{3}$}{$\sqrt{12} = 2\sqrt{3}$}
+\F{Raíces: $4 - 2\sqrt{3} \approx 0.54$, $\;4$ y $4 + 2\sqrt{3} \approx 7.46$; razón $2\sqrt{3}$}{$x = 4 + X$: tres reales distintas, simétricas respecto de $4$}
+\F{Comprobación: \M{(x - 4)(x^2 - 8x + 4) = x^3 - 12x^2 + 36x - 16}}{las raíces de $x^2 - 8x + 4$ son $4 \pm 2\sqrt{3}$}
+% verif: limpiar
+% verif dato: f(x) = x**3 - 12*x**2 + m*x + k
+\F{(2) Con $m$ en lugar de $36$ la suma de las raíces sigue siendo $12$ y $f''(x) = 6x - 24$ no cambia: de nuevo $r = 4$, y el punto de inflexión tiene abscisa $4$}{no cambian los coeficientes de $x^3$ ni de $x^2$}
+\F{$f'(4) = 48 - 96 + m = m - 48$ y $f(4) = 64 - 192 + 4m + k = 4m - 128 + k$}{evaluar en la raíz media}
+\F{\M{f(4 + X) = X^3 + (m - 48)\,X + (4m - 128 + k)}}{$f''(4) = 0$ (\VerHerramienta{CAL.INFLEX})}
+\F{Si las raíces son $4 - d$, $4$ y $4 + d$, entonces $f(4) = 0$, es decir, \M{k = 128 - 4m}}{la raíz media anula $f$}
+\F{Entonces $f(4 + X) = X^3 - (48 - m)\,X = X\bigl(X^2 - (48 - m)\bigr)$}{desaparece el término independiente}
+\F{Las otras dos raíces, $X = \pm\sqrt{48 - m}$, son reales y distintas de $0$ si y solo si $48 - m > 0$}{es decir, $m < 48$}
+\F{Recíprocamente, con $m < 48$ y $k = 128 - 4m$ las raíces $4$ y $4 \pm \sqrt{48 - m}$ son tres números reales distintos en progresión aritmética}{razón $\sqrt{48 - m}$}
+\F{Con $m = 36$: $k = 128 - 4 \cdot 36 = -16$ y razón $\sqrt{48 - 36} = 2\sqrt{3}$}{coincide con (1)}
+\end{Cuenta}
+La respuesta de (1) es única: la suma de las raíces obliga a que la raíz media sea $4$, y entonces $k$ queda determinado por $f(4) = 0$. En (2), con $m = 48$ (y $k = -64$) resulta $f(4 + X) = X^3$ y las tres raíces coinciden en $4$; con $m > 48$ la derivada $3x^2 - 24x + m$ no tiene raíces reales, $f$ es estrictamente creciente y solo corta el eje una vez. En ambos casos no hay tres raíces distintas.
+\SiSeObtuvo{(2) $m \le 48$}{se admitió $m = 48$: con $k = -64$ es $f(x) = (x - 4)^3$ y las tres raíces son iguales, no distintas.}
+\end{SolucionPractica}

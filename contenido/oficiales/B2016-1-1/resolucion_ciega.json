@@ -1,0 +1,7 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "12"
+  ],
+  "notas": "Dominio x > 0. log_9 x = (1/2) log_3 x = log_3(sqrt(x)); entonces log_3(6/sqrt(x)) = 1/2 = log_3(sqrt(3)), luego sqrt(x) = 6/sqrt(3) = 2*sqrt(3) y x = 12."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "B2010-7",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "CAL.TANGEN",
+    "CAL.AREA",
+    "CAL.INTDEF",
+    "CAL.EXTR"
+  ],
+  "problemas_citados": [
+    "B2017-2",
+    "B2012-2",
+    "B2006-3",
+    "B2025-2"
+  ],
+  "dificultad_propuesta": null,
+  "notas": ""
+}

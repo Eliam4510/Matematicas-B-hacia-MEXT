@@ -1,0 +1,7 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "10"
+  ],
+  "notas": "Producto telescopico por cambio de base: log_2 2020. Como 2^10 = 1024 < 2020 < 2048 = 2^11, el mayor natural menor que log_2 2020 es 10."
+}

@@ -1,0 +1,10 @@
+{
+  "codigo": "LOG.INEC",
+  "tipo": "herramienta",
+  "nombre": "Inecuaciones logarítmicas y dominio",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

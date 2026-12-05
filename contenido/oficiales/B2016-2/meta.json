@@ -1,0 +1,22 @@
+{
+  "id": "B2016-2",
+  "tipo": "oficial",
+  "estado": "verificado",
+  "profundizar": false,
+  "figuras": [
+    "solucion",
+    "seccion",
+    "desarrollo"
+  ],
+  "herramientas_citadas": [
+    "CAL.VOLSEC"
+  ],
+  "problemas_citados": [
+    "B2017-3"
+  ],
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_combinada": 3
+}

@@ -1,0 +1,21 @@
+{
+  "id": "B2009-1-1",
+  "tipo": "oficial",
+  "estado": "verificado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "CPX.OPER",
+    "ALG.RESTO"
+  ],
+  "problemas_citados": [
+    "B2008-1-2",
+    "B2018-1-5"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_variacion": 2,
+  "nivel_transferencia": 2,
+  "nivel_combinada": 3,
+  "nivel_intencion": 2
+}

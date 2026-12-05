@@ -1,0 +1,100 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2014 · Sección 1 · Pregunta 2 (B2014-1-2)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Escribir el término general de la potencia, con $n = 4$, y hallar el exponente de $x$ en función de $k$.}
+\Pista{El término constante es el de exponente $0$; despejar $k$ y calcular su coeficiente, con $a^k$ incluido.}
+\Respuesta{\Valor{1}{$-5$}}
+\begin{Cuenta}
+\F{\Ini[$n = 4$:]{T_{k+1}}{= \binom{4}{k}\,(x^3)^{4-k}\left(\dfrac{a}{x}\right)^{k}}}{término general, $0 \le k \le 4$}
+\F{\Sig{= \binom{4}{k}\,a^k\,x^{12-4k}}}{$3(4 - k) - k = 12 - 4k$}
+\F{Término constante: $12 - 4k = 0$, de donde $k = 3$}{exponente nulo; $0 \le 3 \le 4$}
+\F{\M{\binom{4}{3}\,a^3 = 4a^3}}{coeficiente con $k = 3$}
+\F{\M{4a^3 = -500 \iff a^3 = -125}}{dato del enunciado}
+\F{\M{a = -5}}{$(-5)^3 = -125$; única raíz real}
+\F{Comprobación: \M{4\cdot(-5)^3 = 4 \cdot (-125) = -500}}{coincide con el dato}
+\end{Cuenta}
+\SiSeObtuvo{$a = -125$}{se igualó $4a = -500$: se olvidó elevar $a$ a la potencia $k = 3$. El coeficiente es $4a^3$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{El término general lleva $2^{6-k}$ y $(-1)^k$: escribir el exponente de $x$ en función de $k$.}
+\Pista{Para cada exponente pedido, despejar $k$; si no sale entero entre $0$ y $6$, no hay tal término.}
+\Pista{En (2), el término constante lleva una potencia par de $a$: la ecuación $a^2 = c$ tiene dos soluciones reales si $c > 0$.}
+\Respuesta{(1) Coeficiente de $x^3$: $-160$; término constante: $60$; no hay término en $x^2$. (2) $a = 2$ o $a = -2$.}
+\begin{Cuenta}
+\F{\Ini[Término general:]{T_{k+1}}{= \binom{6}{k}\,(2x^2)^{6-k}\left(-\dfrac{1}{x}\right)^{k}}}{$0 \le k \le 6$}
+\F{\Sig{= \binom{6}{k}\,2^{6-k}\,(-1)^k\,x^{12-3k}}}{$2(6 - k) - k = 12 - 3k$}
+\F{Exponentes: $12, 9, 6, 3, 0, -3, -6$}{$k = 0, 1, \dots, 6$}
+\F{Coeficiente de $x^3$: $12 - 3k = 3$, de donde $k = 3$}{exponente pedido}
+\F{\M{\binom{6}{3}\,2^3\,(-1)^3 = 20 \cdot 8 \cdot (-1) = -160}}{}
+\F{Término constante: $12 - 3k = 0$, de donde $k = 4$}{}
+\F{\M{\binom{6}{4}\,2^2\,(-1)^4 = 15 \cdot 4 \cdot 1 = 60}}{}
+\F{Término en $x^2$: $12 - 3k = 2$, de donde $k = \dfrac{10}{3}$}{no es entero: no existe ese término (coeficiente $0$)}
+\F{(2) Término general:\newline
+   \M{T_{k+1} = \binom{5}{k}\,(x^2)^{5-k}\left(\dfrac{a}{x^3}\right)^{k} = \binom{5}{k}\,a^k\,x^{10-5k}}}{$2(5 - k) - 3k = 10 - 5k$}
+\F{Término constante: $10 - 5k = 0$, de donde $k = 2$}{exponente nulo; $0 \le 2 \le 5$}
+\F{\M{\binom{5}{2}\,a^2 = 10a^2 = 40 \iff a^2 = 4}}{dato del enunciado}
+\F{\M{a = \pm 2}}{dos raíces reales, porque el exponente de $a$ es par; ambas cumplen $10\,(\pm 2)^2 = 40$}
+\end{Cuenta}
+\SiSeObtuvo{$160$}{se perdió el signo de $(-1)^3 = -1$. Con $k$ impar el segundo sumando, $-1/x$, aporta un factor negativo.}
+\SiSeObtuvo{$a = 2$}{se descartó la raíz negativa. Con $k = 2$ par, $a^2 = 4$ tiene dos raíces reales, y $(-2)^2 = 4$ cumple igual que $2^2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Desarrollar $(1 + x)^2$ y ver de qué productos de dos términos sale $x^3$.}
+\Pista{El coeficiente de $x^m$ en $(1 + 2x)^5$ es $\binom{5}{m}\,2^m$, por el término general con $a = 1$ y $b = 2x$.}
+\Respuesta{$170$.}
+\begin{Cuenta}
+\F{\M{(1 + x)^2 = 1 + 2x + x^2}}{binomio con $n = 2$}
+\F{Coeficiente de $x^m$ en $(1 + 2x)^5$: $c_m = \binom{5}{m}\,2^m$}{término general con $a = 1$, $b = 2x$}
+\F{\M{c_1 = 5 \cdot 2 = 10,\quad c_2 = 10 \cdot 4 = 40,\quad c_3 = 10 \cdot 8 = 80}}{$\binom{5}{1} = 5$ y $\binom{5}{2} = \binom{5}{3} = 10$}
+\F{Comprobación de los $c_m$:\newline
+   \M{1 + 10 + 40 + 80 + 80 + 32 = 243}}{suma de los $c_m$: debe valer $(1 + 2)^5 = 3^5 = 243$}
+\F{Coeficiente de $x^3$ del producto: $1 \cdot c_3 + 2 \cdot c_2 + 1 \cdot c_1$}{se toma $1$, $2x$ o $x^2$ del primer factor y el término complementario del segundo}
+\F{\M{1 \cdot 80 + 2 \cdot 40 + 1 \cdot 10 = 170}}{}
+\end{Cuenta}
+\SiSeObtuvo{$80$}{se tomó solo el coeficiente de $x^3$ de $(1 + 2x)^5$. Faltan los productos de $2x$ por el término en $x^2$ y de $x^2$ por el término en $x$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Desarrollar las dos potencias con el término general del binomio (\VerHerramienta{ALG.BINOM}): los términos con $\sqrt{3}$ elevado a un exponente impar cambian de signo al pasar de $2 + \sqrt{3}$ a $2 - \sqrt{3}$.}
+\Pista{Racionalizar (\VerHerramienta{ALG.RACI}): $2 + \sqrt{3}$ y $2 - \sqrt{3}$ son conjugados y su producto vale $1$, de modo que cada uno es el inverso del otro.}
+\Pista{Si $N$ es entero y $0 < (2 - \sqrt{3})^5 < 1$, entonces $(2 + \sqrt{3})^5 = N - (2 - \sqrt{3})^5$ queda entre $N - 1$ y $N$.}
+\Respuesta{(1) $N = 724$. (2) La parte entera es $723$.}
+\begin{Cuenta}
+\F{(1) Términos de $(2 + \sqrt{3})^5$ con $k$ par, sin $\sqrt{3}$:\newline
+   \M{\binom{5}{0}\,2^5 + \binom{5}{2}\,2^3 \cdot 3 + \binom{5}{4}\,2 \cdot 3^2}}{$(\sqrt{3})^k$ vale $1$, $3$ y $9$ para $k = 0, 2, 4$}
+\F{\M{32 + 240 + 90 = 362}}{suma de los términos con $k$ par}
+\F{Términos con $k$ impar, múltiplos de $\sqrt{3}$:\newline
+   \M{\binom{5}{1}\,2^4 + \binom{5}{3}\,2^2 \cdot 3 + \binom{5}{5}\,3^2 = 80 + 120 + 9 = 209}}{$(\sqrt{3})^k = 3^{(k-1)/2}\sqrt{3}$ para $k$ impar}
+\F{\M{(2 + \sqrt{3})^5 = 362 + 209\sqrt{3}}}{suma de los dos grupos de términos}
+\F{\M{(2 - \sqrt{3})^5 = 362 - 209\sqrt{3}}}{$(-\sqrt{3})^k$ cambia de signo solo con $k$ impar}
+\F{\M{N = (362 + 209\sqrt{3}) + (362 - 209\sqrt{3}) = 724}}{los términos con $\sqrt{3}$ se cancelan: $N$ es entero}
+\F{(2) \M{2 - \sqrt{3} = \dfrac{(2 - \sqrt{3})(2 + \sqrt{3})}{2 + \sqrt{3}} = \dfrac{1}{2 + \sqrt{3}}}}{multiplicar y dividir por el conjugado; su producto es $4 - 3 = 1$}
+\F{\M{(2 - \sqrt{3})^5 = \dfrac{1}{(2 + \sqrt{3})^5}},\ y por tanto\ \M{0 < (2 - \sqrt{3})^5 < 1}}{$2 + \sqrt{3} > 1$, luego $(2 + \sqrt{3})^5 > 1$ y su inverso está entre $0$ y $1$}
+\F{\M{(2 + \sqrt{3})^5 = 724 - (2 - \sqrt{3})^5}, entre $723$ y $724$}{de $N = 724$ y $0 < (2 - \sqrt{3})^5 < 1$}
+\F{La parte entera es $723$}{comprobación: $209\sqrt{3} \approx 361.9986$ y $362 + 361.9986 = 723.9986$}
+\end{Cuenta}
+\SiSeObtuvo{$724$ en (2)}{se tomó la suma $N$ como parte entera de $(2 + \sqrt{3})^5$. Falta restar $(2 - \sqrt{3})^5$, que es positivo y menor que $1$: la parte entera es $723$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Con el término general (\VerHerramienta{ALG.BINOM}), el exponente de $x$ es $15 - 5k$ y el coeficiente es $\binom{5}{k}\,a^k$.}
+\Pista{El término en $x^{5}$ corresponde a $k = 2$ y el de $x^{-5}$, a $k = 4$: igualar sus coeficientes da una ecuación en $a$ que se factoriza.}
+\Pista{Hay que excluir $a = 0$, para el que los dos coeficientes valen $0$.}
+\Respuesta{(1) $a = \sqrt{2}$ o $a = -\sqrt{2}$. (2) $20$, con cualquiera de los dos valores de $a$.}
+\begin{Cuenta}
+\F{\Ini{T_{k+1}}{= \binom{5}{k}\,(x^3)^{5-k}\left(\dfrac{a}{x^2}\right)^{k}}}{término general del binomio}
+\F{\Sig{= \binom{5}{k}\,a^k\,x^{15 - 5k}}}{$3(5 - k) - 2k = 15 - 5k$}
+\F{Término en $x^{5}$: \M{15 - 5k = 5 \iff k = 2}, de coeficiente \M{\binom{5}{2}\,a^2 = 10a^2}}{exponente $5$}
+\F{Término en $x^{-5}$: \M{15 - 5k = -5 \iff k = 4}, de coeficiente \M{\binom{5}{4}\,a^4 = 5a^4}}{exponente $-5$}
+\F{(1) \M{5a^4 = 10a^2 \iff 5a^2\,(a^2 - 2) = 0}}{igualar los coeficientes y factorizar}
+\F{Con $a \neq 0$: \M{a^2 = 2}, es decir, $a = \sqrt{2}$ o $a = -\sqrt{2}$}{dos valores reales; $a = 0$ anula los dos coeficientes y está excluido}
+\F{(2) Con $a^2 = 2$: \M{10a^2 = 10 \cdot 2 = 20}, y \M{5a^4 = 5 \cdot 4 = 20}}{$a^4 = (a^2)^2 = 4$}
+\F{El valor común es $20$ con $a = \sqrt{2}$ y con $a = -\sqrt{2}$}{los dos coeficientes llevan potencias pares de $a$: el signo de $a$ no influye}
+\end{Cuenta}
+\SiSeObtuvo{$a = \pm\dfrac{1}{\sqrt{2}}$ en (1)}{se intercambiaron los coeficientes binomiales: el término en $x^{5}$ lleva $\binom{5}{2} = 10$ y el de $x^{-5}$, $\binom{5}{4} = 5$. La ecuación $10a^4 = 5a^2$ da $a^2 = \dfrac{1}{2}$; la correcta, $5a^4 = 10a^2$, da $a^2 = 2$.}
+\end{SolucionPractica}

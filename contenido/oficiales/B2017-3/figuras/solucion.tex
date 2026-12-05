@@ -1,0 +1,34 @@
+% Figura lateral · MEXT 2017 · Sección 3 (B2017-3)
+% Plano y = 0 del sólido: la circunferencia x^2 + z^2 = r^2 con r = 1 (unidad 13 mm), la recta
+% z = t con t = 3/5 y la cuerda de extremos (-4/5, 3/5) y (4/5, 3/5): a = sqrt(1 - 9/25) = 4/5.
+% Trazos: circunferencia 0.7 pt tinta; cuerda buscada 0.9 pt azul; referencia discontinua gris60.
+% Ancho total: de x = -1.25 a x = 1.65 (con rótulos) = 2.9 u * 13 mm = 37.7 mm <= 41.9 mm.
+\begin{tikzpicture}[x=13mm, y=13mm, font=\fontsize{8.5}{10}\selectfont]
+% ejes
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (-1.25,0) -- (1.35,0);
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (0,-1.25) -- (0,1.35);
+\node[anchor=west, inner sep=1pt] at (1.35,0) {$x$};
+\node[anchor=south, inner sep=1pt] at (0,1.35) {$z$};
+% circunferencia x^2 + z^2 = r^2 (trazo principal)
+\draw[line width=.7pt, color=tinta] (0,0) circle[radius=1];
+% recta z = t fuera de la circunferencia (referencia)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (-1.15,0.6) -- (-0.8,0.6);
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0.8,0.6) -- (1.15,0.6);
+\node[anchor=west, inner sep=1.2pt, text=gris60, font=\sffamily\fontsize{8}{9}\selectfont] at (1.15,0.6) {$z = t$};
+% cuerda de x = -a a x = a (elemento buscado)
+\draw[line width=.9pt, color=azul] (-0.8,0.6) -- (0.8,0.6);
+\fill[color=azul] (-0.8,0.6) circle[radius=.65mm];
+\fill[color=azul] (0.8,0.6) circle[radius=.65mm];
+% llaves bajo cada mitad de la cuerda: a = sqrt(r^2 - t^2)
+\draw[line width=.45pt, color=gris60, decorate, decoration={brace, mirror, amplitude=1mm}]
+  (0.04,0.52) -- (0.78,0.52) node[midway, below=1.2mm, inner sep=.5pt, text=azul] {$a$};
+\draw[line width=.45pt, color=gris60, decorate, decoration={brace, mirror, amplitude=1mm}]
+  (-0.78,0.52) -- (-0.04,0.52) node[midway, below=1.2mm, inner sep=.5pt, text=azul] {$a$};
+% marcas sobre los ejes
+\draw[line width=.4pt, color=tinta] (1,-0.05) -- (1,0.05) (-1,-0.05) -- (-1,0.05) (-0.05,1) -- (0.05,1) (-0.05,0.6) -- (0.05,0.6);
+\node[anchor=north, inner sep=1.4pt] at (1,0) {$r$};
+\node[anchor=north, inner sep=1.4pt] at (-1,0) {$-r$};
+\node[anchor=south west, inner sep=1.2pt, xshift=.3mm] at (0,0.97) {$r$};
+\node[anchor=south east, inner sep=1.2pt, yshift=.2mm] at (-0.02,0.6) {$t$};
+\node[anchor=north east, inner sep=1pt] at (0,0) {O};
+\end{tikzpicture}%

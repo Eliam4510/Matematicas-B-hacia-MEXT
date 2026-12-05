@@ -1,0 +1,75 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2024 · Sección 3 (B2024-3)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Los datos $30$, $70$, $16$ y $24$ son longitudes completas: dividir entre $2$ para obtener $b_1$, $b_2$, $c_1$ y $c_2$.}
+\Pista{El extremo del eje menor dista $a = \sqrt{b^2 + c^2}$ de cada foco, y el eje mayor mide $2a$.}
+\Pista{Para (3), escribir la suma de las distancias de $\mathrm{P}$ a los focos en cada elipse y restar: $\mathrm{FP}$ se cancela.}
+\Respuesta{\Valor{1}{17}\Valor{2}{37}\Valor{3}{34}\Valor{4}{74}\Valor{5}{40}}
+% verif dato: b_1 = 15; c_1 = 8; b_2 = 35; c_2 = 12; a_1 = 17; a_2 = 37
+\begin{Cuenta}
+\F{\M{b_1 = \dfrac{30}{2} = 15,\qquad c_1 = \dfrac{16}{2} = 8}}{mitades de los datos de $E_1$}
+\F{\M{b_2 = \dfrac{70}{2} = 35,\qquad c_2 = \dfrac{24}{2} = 12}}{mitades de los datos de $E_2$}
+\F{\M{\mathrm{Q_1F} = a_1 = \sqrt{15^2 + 8^2} = \sqrt{289} = 17}}{terna $8$-$15$-$17$}
+\F{\M{\mathrm{Q_2F} = a_2 = \sqrt{35^2 + 12^2} = \sqrt{1369} = 37}}{terna $12$-$35$-$37$}
+\F{\M{2a_1 = 2 \cdot 17 = 34,\qquad 2a_2 = 2 \cdot 37 = 74}}{ejes mayores}
+\F{\M{\lvert\mathrm{F_1P} - \mathrm{F_2P}\rvert = 2(a_2 - a_1) = 2(37 - 17) = 40}}{$\mathrm{F_1P} + \mathrm{FP} = 34$ y $\mathrm{F_2P} + \mathrm{FP} = 74$}
+\end{Cuenta}
+\SiSeObtuvo{$34$ en (1)}{se tomaron $30$ y $16$ como semiejes ($\sqrt{30^2 + 16^2} = 34$): el valor sale multiplicado por $2$, y con él el resto ($74$, $68$, $148$ y $80$).}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{La propiedad focal da $\lvert\mathrm{F_1P} - \mathrm{F_2P}\rvert = 2\lvert a_2 - a_1\rvert$: con $a_1$ calculado a partir del eje menor y de $\mathrm{F_1F}$, se despeja $a_2$.}
+\Pista{Con $a_2$ y $b_2$ se obtiene $c_2 = \sqrt{a_2^2 - b_2^2}$, y la distancia entre los focos es $2c_2$.}
+\Pista{Para $\mathrm{F_1F_2}$, acotarla por la desigualdad triangular: $\lvert\mathrm{F_1P} - \mathrm{F_2P}\rvert \le \mathrm{F_1F_2} \le \mathrm{F_1F} + \mathrm{FF_2}$.}
+\Respuesta{$\mathrm{F_2F} = 14$ y $\mathrm{F_1F_2} = 30$.}
+% verif dato: b_1 = 6; c_1 = 8; b_2 = 24; a_1 = 10; c_2 = 7
+\begin{Cuenta}
+\F{\M{a_1 = \sqrt{b_1^2 + c_1^2} = \sqrt{6^2 + 8^2} = 10}}{con $b_1 = \frac{12}{2}$ y $c_1 = \frac{16}{2}$}
+\F{\M{2\lvert a_2 - 10\rvert = 30 \iff a_2 = 25\ \text{ o }\ a_2 = -5}}{propiedad focal; $a_2 > 0$ descarta $-5$}
+\F{\M{c_2 = \sqrt{a_2^2 - b_2^2} = \sqrt{25^2 - 24^2} = \sqrt{49} = 7}}{$b_2 = \frac{48}{2} = 24$}
+\F{\M{\mathrm{F_2F} = 2c_2 = 14}}{distancia entre focos}
+\F{\M{30 = \lvert\mathrm{F_1P} - \mathrm{F_2P}\rvert \le \mathrm{F_1F_2} \le \mathrm{F_1F} + \mathrm{FF_2} = 16 + 14 = 30}}{desigualdad triangular en $\triangle\mathrm{PF_1F_2}$ y en $\triangle\mathrm{F_1FF_2}$}
+\F{Ambas cotas coinciden: $\mathrm{F_1F_2} = 30$, con $\mathrm{F}$ entre $\mathrm{F_1}$ y $\mathrm{F_2}$}{igualdad en la desigualdad triangular}
+\end{Cuenta}
+\SiSeObtuvo{$\mathrm{F_2F} = 7$}{se calculó $c_2$ pero se olvidó que la distancia entre los focos es $2c_2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{De cada ecuación salen el centro, $a^2$ y $b^2$; los focos están sobre el eje $x$, a distancia $c = \sqrt{a^2 - b^2}$ del centro. De los cuatro focos obtenidos, dos coinciden: ese es $\mathrm{F}$.}
+\Pista{Para (2) no hace falta $\mathrm{P}$: la propiedad focal en cada elipse, restada, da $2\lvert a_2 - a_1\rvert$.}
+\Pista{Para (3), despejar $y^2$ en cada ecuación y factorizar las diferencias de cuadrados $25 - x^2$ y $36 - (x - 1)^2$. Buscar el factor común de primer grado y filtrar las raíces según el recorrido de $E_1$.}
+\Respuesta{$\mathrm{F}(4, 0)$, $\mathrm{F_1}(-4, 0)$, $\mathrm{F_2}(-2, 0)$; $\lvert\mathrm{F_1P} - \mathrm{F_2P}\rvert = 2$; $\mathrm{P}(-5, 0)$.}
+% verif dato: a_1 = 5; b_1 = 3; a_2 = 6; b_2 = 3*sqrt(3)
+\begin{Cuenta}
+\F{\M{c_1 = \sqrt{25 - 9} = 4,\qquad c_2 = \sqrt{36 - 27} = 3}}{$c^2 = a^2 - b^2$}
+\F{$E_1$ (centro $(0, 0)$): focos $(\pm 4, 0)$. $E_2$ (centro $(1, 0)$): focos $(1 \pm 3, 0) = (4, 0)$ y $(-2, 0)$}{centro $\pm\, c$ sobre el eje $x$}
+\F{$\mathrm{F} = (4, 0)$ es común; $\mathrm{F_1} = (-4, 0)$ y $\mathrm{F_2} = (-2, 0)$}{los otros focos}
+\F{\M{\lvert\mathrm{F_1P} - \mathrm{F_2P}\rvert = 2(a_2 - a_1) = 2(6 - 5) = 2}}{$a_1 = 5$, $a_2 = 6$}
+\F{Como $25 - x^2 = (5 - x)(5 + x)$: \M{E_1\colon\ y^2 = 9\left(1 - \dfrac{x^2}{25}\right) = \dfrac{9}{25}(5 - x)(5 + x)}}{diferencia de cuadrados}
+\F{Como $36 - (x - 1)^2 = (7 - x)(5 + x)$: \M{E_2\colon\ y^2 = 27\left(1 - \dfrac{(x - 1)^2}{36}\right) = \dfrac{3}{4}(7 - x)(5 + x)}}{diferencia de cuadrados}
+\F{\M{(x + 5)\left[\dfrac{9}{25}(5 - x) - \dfrac{3}{4}(7 - x)\right] = 0}}{igualar $y^2$}
+\F{El corchete se anula en $x = \dfrac{115}{13} > 5$, donde $y^2 < 0$ en $E_1$: sin puntos reales. Queda $x = -5$, $y = 0$}{$E_1$ exige $\lvert x\rvert \le 5$}
+\F{\M{\mathrm{P} = (-5, 0),\quad \mathrm{F_1P} = 1,\quad \mathrm{F_2P} = 3,\quad \lvert 1 - 3\rvert = 2}}{coincide con (2)}
+\end{Cuenta}
+\SiSeObtuvo{$x = \frac{115}{13}$ como abscisa de $\mathrm{P}$}{es la raíz del segundo factor, pero no corresponde a ningún punto: fuera de $[-5, 5]$ se tiene $y^2 < 0$ en $E_1$. El único punto común es $(-5, 0)$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{En un extremo del eje mayor, los dos focos se ven en la misma dirección. Comparar ese ángulo con el que se obtiene en un extremo del eje menor.}
+\Pista{Para el ángulo recto, buscar dos relaciones entre las distancias a los focos. Una procede de la elipse y la otra de la ley de cosenos.}
+\Pista{Al restar el cuadrado de la distancia focal del cuadrado de la suma, queda el doble del producto de las distancias a los focos.}
+\Respuesta{El ángulo recto se alcanza y todos los triángulos que lo cumplen tienen área $64$.}
+\begin{Cuenta}
+\F{Los semiejes son $a = 17$ y $b = 8$. Para la semidistancia focal,
+   \M{c^2 = 17^2 - 8^2 = 225}, luego $c = 15$}{forma canónica de la elipse}
+\F{Desde $(17, 0)$, los focos están en la misma dirección: el ángulo es cero}{ambos focos tienen abscisa menor que $17$}
+\F{Desde $(0, 8)$, las dos distancias focales son $17$. Para el ángulo $\theta$ en ese punto,
+   \M{30^2 = 2\cdot17^2 - 2\cdot17^2\cos\theta}, luego $\cos\theta < 0$}{ley de cosenos de \VerHerramienta{GEO.TRIANG}; $30^2 > 2\cdot17^2$}
+\F{En el arco entre esos puntos, el coseno del ángulo varía de $1$ a un valor negativo. Por continuidad, vale $0$ en algún punto}{el arco no contiene los focos, así que las dos distancias son positivas}
+\F{Si $u = \mathrm{PF}_1$ y $v = \mathrm{PF}_2$ para cualquier punto con ángulo recto, se tiene
+   \M{u + v = 34,\qquad u^2 + v^2 = 30^2}}{definición focal de la elipse y ley de cosenos con ángulo recto}
+\F{\M{2uv = 34^2 - 30^2 = 256}, así que
+   \M{\dfrac{uv}{2} = 64}}{los lados de longitudes $u$ y $v$ son perpendiculares}
+\end{Cuenta}
+\end{SolucionPractica}

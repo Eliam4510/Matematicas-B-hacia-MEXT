@@ -1,0 +1,38 @@
+% =====================================================================
+%  Herramienta · Área entre curvas (CAL.AREA)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2017 · Sección 2). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[La región entre $f$ (arriba) y $g$ (abajo) va del corte $a$ al corte $b$. El segmento azul, de longitud $f(x) - g(x)$, es una franja de la región.]{herramienta}
+\begin{Resultado}
+Sean $f$ y $g$ continuas en $[a, b]$, con $a < b$. La región de los puntos $(x, y)$ con $a \le x \le b$ y $y$ entre $f(x)$ y $g(x)$ tiene área
+\[ A = \int_a^b \lvert f(x) - g(x) \rvert\,dx. \]
+Si $f \ge g$ en $[a, b]$, entonces $A = \int_a^b \bigl(f(x) - g(x)\bigr)\,dx$: \idea{curva de arriba menos curva de abajo}, aunque $f$ o $g$ tomen valores negativos; el eje $x$ es la curva $g(x) = 0$. En una región acotada entre dos cortes consecutivos, $a$ y $b$ son sus abscisas ($f(a) = g(a)$, $f(b) = g(b)$ y $f \neq g$ entre ambos): allí $f - g$ no cambia de signo y basta evaluarla en un punto intermedio para saber cuál va encima. Si la curva de arriba (o la de abajo) cambia dentro de la región, se parte la integral donde cambia.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Sea $f \ge g$. La función $g$ tiene un mínimo $m$ en $[a, b]$; con $s = \lvert m \rvert$, $g + s \ge 0$}{continua en un cerrado: Weierstrass}
+\F{Subir la región $s$ unidades la deja entre $g + s$ y $f + s$, con la misma área}{las traslaciones conservan el área}
+\F{Es la región bajo $f + s$ menos la región bajo $g + s$, con $f + s \ge g + s \ge 0$}{el área es aditiva}
+\F{\Ini{A}{= \int_a^b (f + s)\,dx - \int_a^b (g + s)\,dx}}{área bajo una gráfica no negativa}
+\F{\Sig{= \int_a^b f\,dx + s(b - a) - \int_a^b g\,dx - s(b - a)}}{linealidad; $\int_a^b s\,dx = s(b - a)$}
+\F{\Sig{= \int_a^b (f - g)\,dx}}{se cancelan los términos en $s$}
+\F{Entre dos cortes consecutivos $f - g$ es continua y no se anula: no cambia de signo}{valor intermedio: un cambio de signo exigiría un cero}
+\F{Para $f$ y $g$ cualesquiera, lo anterior se aplica a $\max(f, g) \ge \min(f, g)$, continuas, con $\max(f, g) - \min(f, g) = \lvert f - g \rvert$\FinDemostracion}{da $A = \int_a^b \lvert f - g \rvert\,dx$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado pide «el área de la región limitada por» una recta y una parábola, por dos curvas o por una curva y el eje $x$: se igualan las ecuaciones para hallar los cortes, se evalúa $f - g$ en un punto intermedio y se integra. Si $f - g = k(x - a)(x - b)$, con $k \neq 0$ y $a < b$, el área vale $\frac{\lvert k \rvert}{6}(b - a)^3$ sin hallar primitivas (la fórmula de $\frac{1}{6}$; véase \VerProfundizar{B2019-1-3}). Si el enunciado trae $\int \lvert f - g \rvert\,dx$, como en el inciso (3) de \VerProblema{B2019-3}, es esta área.
+\item Una curva y el eje $x$ limitan una región entre dos ceros consecutivos de $f$. Si $f \le 0$ entre ellos, el área es $-\int f\,dx$. En una cúbica con un cero doble y uno simple, el cero doble no cambia el signo y la región acotada queda entre ambos ceros.
+\item La frontera de arriba o la de abajo cambia de curva: se parte en esa abscisa, y el trozo entre una recta y el eje $x$, cerrado por las verticales de sus extremos y sin cortes en el interior, es un triángulo si una altura es cero, o un trapecio si ambas son positivas. El enunciado de \VerProblema{B2010-7} combina el eje, una curva y una recta. Si una frontera es un arco de circunferencia, el área bajo $y = \sqrt{r^2 - x^2}$ entre $-w$ y $w$, con $0 < w \le r$, es un sector más dos triángulos: $r^2 \arcsin\frac{w}{r} + w\sqrt{r^2 - w^2}$. La circunferencia es una frontera en \VerProblema{B2018-2}.
+\item La región se describe mejor con $x$ entre dos funciones de $y$: el mismo resultado vale con los ejes intercambiados, $A = \int_{y_1}^{y_2} \bigl(h_2(y) - h_1(y)\bigr)\,dy$, con $y_1<y_2$ y $h_2\ge h_1$ continuas: derecha menos izquierda. Entre $x = y^2$ y $x = 2 - y$ basta una integral, $\int_{-2}^{1} (2 - y - y^2)\,dy = \frac{9}{2}$, mientras que con franjas verticales hay que partir en $x = 1$. Un área negativa delata que se restó al revés.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Cuando la diferencia cambia de signo, integrar la diferencia sin cambiar el orden de la resta da el área neta: entre $y = x$ y $y = x^3$, de $-1$ a $1$, $\int_{-1}^1 (x - x^3)\,dx = 0$, mientras que las dos regiones suman $\frac{1}{2}$; con más de dos cortes hay varias regiones, y el enunciado dice cuál se pide. La fórmula de $\frac{1}{6}$ exige que $f - g$ sea cuadrática con raíces $a$ y $b$: entre $y = x^2$ e $y = x^3$, de $0$ a $1$, la diferencia $x^2(1 - x)$ tiene un cero doble y el área es $\frac{1}{12}$, no $\frac{1}{6}$. Si la curva se da por $(x(\theta),y(\theta))$, con $y$ continua y $x$ de clase $C^1$ estrictamente creciente en $[\alpha,\beta]$, se puede aplicar el Resultado entre $x(\alpha)$ y $x(\beta)$. El cambio $x=x(\theta)$ da el área entre la curva y el eje $x$: $\int_\alpha^\beta \lvert y(\theta)\rvert\,x'(\theta)\,d\theta$, con $x'\ge 0$. Si $y\ge0$, se puede omitir el valor absoluto. El cálculo con parámetros se retoma en \VerHerramienta{CAL.PARAM}.
+\end{CuandoNoSirve}
+\end{Herramienta}

@@ -1,0 +1,24 @@
+{
+  "id": "B2024-2",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "ALG.RESTO",
+    "CUA.DISC",
+    "CUA.VIETA",
+    "ALG.PMIN"
+  ],
+  "problemas_citados": [
+    "B2010-2",
+    "B2024-1-2",
+    "B2023-1-4",
+    "B2008-1-2"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 4,
+  "nivel_combinada": 3,
+  "notas": ""
+}

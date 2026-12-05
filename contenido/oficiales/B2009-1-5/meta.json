@@ -1,0 +1,24 @@
+{
+  "id": "B2009-1-5",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "TRI.PIT",
+    "LOG.PROP",
+    "CUA.DISC",
+    "CUA.VIETA"
+  ],
+  "problemas_citados": [
+    "B2008-1-1",
+    "B2014-1-1",
+    "B2015-1-2"
+  ],
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 2,
+  "nivel_inversa": 3,
+  "dificultad_propuesta": null,
+  "notas": ""
+}

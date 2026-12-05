@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "0",
+  "1+\\sqrt{2}"
+ ],
+ "notas": "-x<x^2 da x<-1 o x>0; x^2<2x+1 da 1-sqrt2<x<1+sqrt2; interseccion: 0<x<1+sqrt2."
+}

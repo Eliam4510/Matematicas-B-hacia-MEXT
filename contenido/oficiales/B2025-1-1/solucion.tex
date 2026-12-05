@@ -1,0 +1,58 @@
+% =====================================================================
+%  Cara B · MEXT 2025 · Sección 1 · Pregunta 1 (B2025-1-1)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+El problema pide el menor y el mayor de cuatro números positivos de distinta naturaleza —una fracción, una raíz cuarta, un seno y un logaritmo— sin calculadora, escritos en su forma original. MEXT evalúa la simplificación exacta de expresiones elementales y el ordenamiento por pares mediante potencias limpias (\VerHerramienta{LOG.COMPAR}), en un intervalo tan estrecho que una estimación decimal orienta, pero no basta para decidir. Primero \idea{simplificamos el logaritmo y el seno} a sus valores exactos. Los decimales conocidos ($\frac{5}{6} \approx 0.833$, $\frac{\sqrt{3}}{2} \approx 0.866$, $\frac{7}{8} = 0.875$) sugieren la cadena $\frac{5}{6} < \frac{\sqrt{3}}{2} < \frac{7}{8}$, y solo queda situar la raíz cuarta. Cada eslabón se demuestra con potencias enteras; como solo se piden el menor y el mayor, bastan tres comparaciones.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{Logaritmo ($8 = 2^3$, $4\sqrt{2} = 2^{5/2}$):\newline
+   \M{\log_{8}\left(4\sqrt{2}\right) = \log_{2^3} 2^{5/2} = \dfrac{5/2}{3} = \dfrac{5}{6}}}{\VerHerramienta{LOG.BASE}}
+\F{Seno notable: $\sin\dfrac{\pi}{3} = \dfrac{\sqrt{3}}{2}$; los cuatro valores $\dfrac{5}{6}$, $\dfrac{\sqrt{3}}{2}$, $\dfrac{7}{8}$ y $\dfrac{\sqrt[4]{10}}{2}$ son positivos}{elevar a $n \ge 1$ conserva el orden (\VerHerramienta{LOG.COMPAR})}
+\F{Cuadrados de los tres primeros:\newline
+   \M{\left(\dfrac{5}{6}\right)^2 = \dfrac{25}{36}, \qquad \left(\dfrac{\sqrt{3}}{2}\right)^2 = \dfrac{3}{4} = \dfrac{27}{36} = \dfrac{48}{64}}\newline
+   \M{\left(\dfrac{7}{8}\right)^2 = \dfrac{49}{64}}}{cuadrados con denominador común}
+\F{Como $\dfrac{25}{36} < \dfrac{27}{36}$ y $\dfrac{48}{64} < \dfrac{49}{64}$, resulta \M{\dfrac{5}{6} < \dfrac{\sqrt{3}}{2} < \dfrac{7}{8}}}{orden de los tres primeros}
+\F{Desempate entre $\dfrac{7}{8}$ y $\dfrac{\sqrt[4]{10}}{2}$ a la cuarta potencia:\newline
+   \M{\left(\dfrac{7}{8}\right)^4 = \dfrac{2401}{4096}, \qquad \left(\dfrac{\sqrt[4]{10}}{2}\right)^4 = \dfrac{10}{16} = \dfrac{2560}{4096}}}{$7^4 = 49^2 = 2401$, $8^4 = 4096$}
+\F{Como $2401 < 2560$, se tiene $\dfrac{7}{8} < \dfrac{\sqrt[4]{10}}{2}$, luego\newline
+   \M{\log_{8}\left(4\sqrt{2}\right) < \sin\dfrac{\pi}{3} < \dfrac{7}{8} < \dfrac{\sqrt[4]{10}}{2}}}{transitividad del orden}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 5 puntos a cada casilla (marcas (i) y (ii) en el examen) y da como respuesta las expresiones originales; copiarlas tal como aparecen en el enunciado es lo seguro.]{\Valor{1}{$\log_{8}\left(4\sqrt{2}\right)$}\Valor{2}{$\dfrac{\sqrt[4]{10}}{2}$}}
+
+\begin{Discusion}
+\Apartado{Por qué el ordenamiento por pares ahorra cálculo}Elevar los cuatro valores a la cuarta de una vez obligaría a comparar $\frac{625}{1296}$, $\frac{9}{16}$, $\frac{2401}{4096}$ y $\frac{10}{16}$. Ordenar primero al cuadrado los tres de índice $\le 2$ descarta $\frac{5}{6}$ y $\frac{\sqrt{3}}{2}$ como máximos con denominadores $36$ y $64$, y al resultar $\frac{7}{8} < \frac{\sqrt[4]{10}}{2}$ la transitividad cierra el orden. En general, comparar $\frac{p}{q}$ y $\frac{\sqrt[n]{M}}{r}$ ($p, q, r, M > 0$) equivale a comparar los enteros $(pr)^n$ y $M q^n$.
+
+\Apartado{Método directo por escalado frente a aproximación decimal}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo por escalado}{≈ 2 min · solo enteros, sin fracciones}
+Multiplicar cada par por el mínimo común denominador antes de elevar:
+\begin{Cuenta}
+\F{$6 \cdot \dfrac{5}{6} = 5$ y $6 \cdot \dfrac{\sqrt{3}}{2} = 3\sqrt{3}$: $5^2 = 25 < 27 = (3\sqrt{3})^2$}{$\frac{5}{6} < \frac{\sqrt{3}}{2}$}
+\F{$8 \cdot \dfrac{\sqrt{3}}{2} = 4\sqrt{3}$ y $8 \cdot \dfrac{7}{8} = 7$: $(4\sqrt{3})^2 = 48 < 49 = 7^2$}{$\frac{\sqrt{3}}{2} < \frac{7}{8}$}
+\F{$8 \cdot \dfrac{7}{8} = 7$ y $8 \cdot \dfrac{\sqrt[4]{10}}{2} = 4\sqrt[4]{10}$: $7^4 = 2401 < 2560 = 4^4 \cdot 10$}{$\frac{7}{8} < \frac{\sqrt[4]{10}}{2}$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Aproximación decimal}{≈ 3 min · útil para orientar, insuficiente para decidir}
+Los cuatro valores caen en $[0.833, 0.889]$ y $\frac{\sqrt{3}}{2} \approx 0.866$ dista menos de $0.01$ de $\frac{7}{8} = 0.875$; además, $\sqrt[4]{10}$ exige dos raíces cuadradas encadenadas. Los decimales indican qué pares comparar, como en la Estrategia; las potencias enteras deciden cada par de forma exacta.
+
+\Apartado{Dónde reaparece}Reducir un logaritmo cuya base es potencia de otro número, $\log_{c^p} u = \frac{1}{p}\log_c u$, es el primer paso de \VerProblema{B2016-1-1} y de \VerProblema{B2023-1-1}. Decidir una desigualdad ajustada con potencias enteras exactas, en lugar de decimales, es el recurso de \VerProblema{B2020-1-1}, que sitúa un logaritmo entre dos enteros consecutivos; la variación de la Práctica lo repite con un racional intermedio.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Se estima $\sqrt{10} \approx 3.16$ y $\sqrt{3.16} \approx 1.7$, de modo que $\frac{\sqrt[4]{10}}{2} \approx 0.85 < 0.875 = \frac{7}{8}$, y se responde $\frac{7}{8}$ como mayor.}
+\DondeError{La segunda raíz se truncó demasiado: $1.7^2 = 2.89$, lejos de $3.16$. El valor correcto es $\frac{\sqrt[4]{10}}{2} \approx 0.889$; el truncamiento le resta casi $0.04$, y la diferencia real con $\frac{7}{8}$ es solo $0.014$.}
+\Comprobacion{En enteros, $7^4 = 2401 < 2560 = 4^4 \cdot 10$, luego $\frac{7}{8} < \frac{\sqrt[4]{10}}{2}$: el par dudoso queda decidido sin decimales. Además, en las casillas se copian las expresiones originales ($\log_8(4\sqrt{2})$, no $\frac{5}{6}$).}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Antes de comparar valores heterogéneos, reducir a forma exacta los logaritmos ($\log_{c^p} c^q = \frac{q}{p}$) y las razones trigonométricas de ángulos notables.
+\Regla Para comparar dos números positivos con radicales, multiplicarlos por el mínimo común denominador y elevar ambos a la menor potencia entera que elimine sus raíces: la desigualdad se decide solo con enteros.
+\Regla Cuando el enunciado pide elegir un valor de una lista, copiar en la casilla la expresión original del enunciado, no su forma simplificada.
+\end{LoQueTeLlevas}

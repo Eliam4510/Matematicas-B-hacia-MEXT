@@ -1,0 +1,30 @@
+\begin{Herramienta}
+\begin{Resultado}
+Sean $x_i$ valores numéricos con frecuencias absolutas $f_i$ enteras no negativas y total $N=\sum_i f_i>0$. La media poblacional es $\mu=\sum_i f_i x_i/N$. La varianza poblacional es $\sigma^2=\sum_i f_i(x_i-\mu)^2/N$ y la desviación estándar es $\sigma=\sqrt{\sigma^2}$.
+
+Si $x_i=c+h u_i$, con origen $c$ y escala $h>0$, entonces $\mu=c+h\bar u$ y
+\[
+  \sigma^2=h^2\left(\frac{\sum_i f_i u_i^2}{N}-\bar u^2\right),
+  \qquad \bar u=\frac{\sum_i f_i u_i}{N}.
+\]
+\end{Resultado}
+\begin{Demostracion}
+\begin{Cuenta}
+\F{$\displaystyle\sum_i f_i x_i=cN+h\sum_i f_i u_i$}{distribución de la suma}
+\F{$\mu=c+h\bar u$}{se divide entre $N$}
+\F{$x_i-\mu=h(u_i-\bar u)$}{el origen se cancela al centrar}
+\F{$\displaystyle\sum_i f_i(u_i-\bar u)^2$}{se desarrolla el cuadrado}
+\F{$\displaystyle=\sum_i f_i u_i^2-2\bar u\sum_i f_i u_i+N\bar u^2$}{}
+\F{$\displaystyle=\sum_i f_i u_i^2-N\bar u^2$}{$\sum_i f_i u_i=N\bar u$}
+\F{$\sigma^2=h^2\left(\dfrac{\sum_i f_i u_i^2}{N}-\bar u^2\right)$}{se divide entre $N$ y se restaura la escala}
+\end{Cuenta}
+\end{Demostracion}
+\begin{CuandoSirve}
+\item «Frequency»: cada valor interviene tantas veces como indica su frecuencia. El denominador es el total de observaciones.
+\item «Population standard deviation»: después de obtener la varianza se extrae la raíz. Si la raíz ya está impresa en la casilla, se pide su radicando.
+\item Cuando los valores están igualmente espaciados, utilizar un valor central como origen y la separación como escala para simplificar cuadrados y productos.
+\end{CuandoSirve}
+\begin{CuandoNoSirve}
+Si los datos se presentan por intervalos, sustituir cada valor por su marca de clase permite aproximar la media y la varianza. Si todos los valores coinciden con sus marcas de clase, se recuperan los estadísticos exactos. Para estimar sin sesgo la varianza poblacional a partir de una muestra de $n>1$ observaciones independientes con la misma distribución de varianza finita, se divide la suma de cuadrados respecto de la media muestral entre $n-1$. Si el enunciado indica «population», los datos se tratan como población y el denominador es el total $N$.
+\end{CuandoNoSirve}
+\end{Herramienta}

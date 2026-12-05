@@ -1,0 +1,21 @@
+{
+  "id": "B2006-1-5",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "CAL.INTDEF"
+  ],
+  "problemas_citados": [
+    "B2010-7"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_combinada": 3,
+  "nivel_inversa": 2
+}

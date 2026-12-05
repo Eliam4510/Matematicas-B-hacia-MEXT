@@ -1,0 +1,21 @@
+{
+  "id": "B2009-1-4",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "CAL.INTABS"
+  ],
+  "problemas_citados": [
+    "B2019-1-3"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_combinada": 3,
+  "nivel_inversa": 3
+}

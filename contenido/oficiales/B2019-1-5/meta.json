@@ -1,0 +1,15 @@
+{
+  "id": "B2019-1-5",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 2,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "nivel_inversa": 3,
+  "profundizar": false,
+  "figuras": ["solucion"],
+  "herramientas_citadas": ["TRI.MAXMIN", "CAL.EXTR"],
+  "problemas_citados": ["B2018-1-4", "B2023-1-5"],
+  "dificultad_propuesta": null,
+  "notas": ""
+}

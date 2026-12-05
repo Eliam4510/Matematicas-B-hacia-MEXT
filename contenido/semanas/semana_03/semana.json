@@ -1,0 +1,15 @@
+{
+  "semana": 3,
+  "titulo": "Logaritmos y la primera derivada",
+  "lema": "Fijar el dominio antes de operar y leer el signo de la derivada ordenan logaritmos, tangentes y extremos.",
+  "presentacion": "La semana enlaza el cierre de los logaritmos con el arranque del cálculo diferencial: ecuaciones e inecuaciones logarítmicas, cambio de base y productos telescópicos, conteo de cifras, comparación de valores sin calculadora, límites, rectas tangentes, teorema del valor medio, estudio de cúbicas, extremos globales y traslación al punto de inflexión. En la primera mitad dominan los ejercicios cortos de Sección 1; en la segunda se concentran los problemas largos de cálculo con apoyo gráfico. El día 7 mezcla las once herramientas para entrenar la elección del método bajo reloj.",
+  "dias": {
+    "1": "Ecuaciones e inecuaciones logarítmicas",
+    "2": "Cambio de base y cifras",
+    "3": "Logaritmos y comparación de valores",
+    "4": "Límites y recta tangente",
+    "5": "Valor medio y estudio de cúbicas",
+    "6": "Extremos e inflexión de cúbicas"
+  },
+  "estado": "terminado"
+}

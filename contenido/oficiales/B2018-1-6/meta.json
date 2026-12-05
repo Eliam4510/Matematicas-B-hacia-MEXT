@@ -1,0 +1,23 @@
+{
+  "id": "B2018-1-6",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 4,
+  "nivel_transferencia": 3,
+  "profundizar": false,
+  "figuras": [
+    "solucion",
+    "cubo"
+  ],
+  "herramientas_citadas": [
+    "GEO.G3D"
+  ],
+  "problemas_citados": [
+    "B2017-3",
+    "B2016-2"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_combinada": 4,
+  "nivel_intencion": 3
+}

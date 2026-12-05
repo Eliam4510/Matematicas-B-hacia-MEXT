@@ -1,0 +1,37 @@
+% =====================================================================
+%  Herramienta · Máximos y mínimos por monotonía (ALG.MONO)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2023 · Sección 1 · Pregunta 5).
+%  Anatomía: Resultado · Demostración · Cuándo sirve en el examen ·
+%  Cuándo no sirve.  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral{herramienta}
+\begin{Resultado}
+Si $f$ es continua y monótona en $[\alpha, \beta]$, \idea{los extremos se alcanzan en los extremos del intervalo} y $f$ toma todos los valores entre $f(\alpha)$ y $f(\beta)$. En un intervalo abierto, si $f$ es estrictamente monótona, no hay extremos. Por piezas: la suma de crecientes es creciente; $-u$ invierte el sentido, y $1/u$ también si $u$ es continua y no se anula; $g \circ u$ crece si $u$ y $g$ (en el recorrido de $u$) tienen igual sentido, y decrece si no.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Si $f$ es creciente y $\alpha \le x \le \beta$, entonces $f(\alpha) \le f(x) \le f(\beta)$}{definición de función creciente}
+\F{Como $f$ es continua, toma todos los valores entre $f(\alpha)$ y $f(\beta)$: su recorrido es $[f(\alpha), f(\beta)]$}{teorema del valor intermedio}
+\F{Si el intervalo es abierto y $f$ es estrictamente creciente, cada $x$ tiene a los dos lados puntos $x' < x < x''$ del intervalo con $f(x') < f(x) < f(x'')$: ningún valor es máximo ni mínimo, y el recorrido es el intervalo abierto entre los límites de $f$ en los bordes}{monotonía estricta y valor intermedio}
+\F{Si $u$ y $v$ son crecientes y $s < t$: $u(t) - u(s) > 0$ y $v(t) - v(s) > 0$. Al sumar,\newline
+   \M{(u + v)(t) - (u + v)(s) > 0}}{suma de dos diferencias positivas}
+\F{Si $u$ y $g$ son crecientes y $s < t$: $u(s) < u(t)$ y $g(u(s)) < g(u(t))$. Si una de las dos decrece, la desigualdad correspondiente se invierte; si decrecen las dos, se invierten ambas y el orden final es el de partida}{composición de monótonas; $g$ solo ha de ser monótona donde $u$ toma valores}
+\F{\M{(-u(s)) - (-u(t)) = u(t) - u(s) > 0}: $-u$ es decreciente}{cambiar de signo invierte el orden}
+\F{Si $0 < p < q$ o $p < q < 0$: \M{\dfrac{1}{p} - \dfrac{1}{q} = \dfrac{q - p}{pq} > 0}}{$q - p > 0$ y $pq > 0$: $1/x$ decrece en cada semirrecta}
+\F{Si $p < 0 < q$: $\dfrac{1}{p} < 0 < \dfrac{1}{q}$, el orden no se invierte. Luego, si $u$ no se anula, conserva un signo estricto (es continua) y $1/u$, composición de $u$ con una decreciente, invierte su sentido; si se anula, $1/u$ no está definida allí\FinDemostracion}{$u$ monótona y continua no se anula si $u(\alpha)\,u(\beta) > 0$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado da un intervalo cerrado y la expresión encadena operaciones monótonas (potencia impar, raíz, exponencial, logaritmo, cambio de signo, inverso, suma de una constante) o suma piezas del mismo sentido. Se fija el sentido eslabón por eslabón; si hay un inverso, se comprueba, con $u$ monótona, que $u(\alpha)\,u(\beta) > 0$; y se evalúa solo el extremo que corresponde, el izquierdo para el mínimo de una creciente y el derecho para el de una decreciente. El otro extremo sirve de comprobación.
+\item Una cuadrática cuyo vértice queda fuera del intervalo es monótona en él. Por ejemplo, $t^2 - 4t + 1$ con $t = \cos x \in [-1, 1]$ tiene el vértice en $t = 2$: decrece en todo el rango de $t$, y su mínimo es el valor en $t = 1$, es decir, $-2$. Si el recorrido de una función es un intervalo cerrado y el vértice de una cuadrática queda fuera de él, la cuadrática en esa función admite la misma lectura (\VerProblema{B2013-1-1}). Una sustitución monótona ($X = 2^x$, $t = \log_2 x$) lleva el recorrido de $x$ al de la nueva variable sin perder ni añadir valores (\VerProblema{B2014-3}, inciso (3); \VerProblema{B2006-1-3}).
+\item Para acotar el recorrido de una expresión cuando el parámetro recorre un intervalo abierto: la cota no se alcanza, y si la respuesta es un recorrido, lleva desigualdades estrictas (\VerProblema{B2013-3}, inciso (3); \VerProblema{B2020-1-3}).
+\item Como comprobación de un resultado hallado con la derivada: si $f' \ge 0$ en el intervalo, el mínimo ha de estar en $\alpha$.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si $f$ no es monótona en el intervalo, el extremo puede estar en el interior: en $\sin 2x$ sobre $\left[0, \frac{\pi}{2}\right]$, los dos extremos dan $0$ y el máximo, $1$, se alcanza en $x = \frac{\pi}{4}$; en $e^x - x$ sobre $[-1, 1]$ (creciente más decreciente), el mínimo, $1$, está en $x = 0$. Tampoco son monótonos en general una potencia par con el $0$ dentro del intervalo ni un producto de crecientes ($x \cdot x = x^2$ en $[-1, 1]$; con las dos positivas, el producto sí crece): hay que comparar entonces los puntos críticos con los extremos (\VerHerramienta{TRI.MAXMIN}; \VerProblema{B2019-1-5}). Y si $u$ se anula en algún punto del intervalo, $1/u$ ni siquiera es continua: $1/(4 - a^3)$ sobre $\left[-\frac{3}{2}, 2\right]$ no tiene máximo ni mínimo, porque $4 - a^3$ se anula en $a = \sqrt[3]{4} \approx 1.59$.
+\end{CuandoNoSirve}
+\end{Herramienta}

@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "-3",
+  "11"
+ ],
+ "notas": "Condicion de raiz doble en 1: p(1)=0 y p'(1)=0; sistema 2a+b=5, 5a+b=-4."
+}

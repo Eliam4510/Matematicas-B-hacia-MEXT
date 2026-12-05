@@ -1,0 +1,9 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\sqrt{21}",
+    "\\sqrt{7}",
+    "\\frac{27\\sqrt{3}}{4}"
+  ],
+  "notas": "Ley de cosenos: AC^2=21; R=AC/(2 sen 60)=sqrt7; area de ABC=5sqrt3 fija y area de ACD maxima con D en el punto medio del arco (AD=DC, angulo D=120, AD^2=7): 7sqrt3/4; total 27sqrt3/4."
+}

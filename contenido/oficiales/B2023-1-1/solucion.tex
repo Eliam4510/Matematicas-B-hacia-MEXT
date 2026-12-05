@@ -1,0 +1,56 @@
+% =====================================================================
+%  Cara B · MEXT 2023 · Sección 1 · Pregunta 1 (B2023-1-1)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+La ecuación iguala un único logaritmo a una constante racional, y la base es una potencia perfecta ($81 = 3^4$) cuyo exponente $4$ comparte factor con el denominador $8$: señal de que el exponente se simplificará. MEXT evalúa la equivalencia directa entre forma logarítmica y forma exponencial ($\log_b u = c \iff u = b^c$, \VerHerramienta{LOG.ECLOG}) junto con las leyes de los exponentes racionales. Al reconocer \idea{$81 = 3^4$}, el exponente se reduce en un paso y deja un radical elemental.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: X = 9*sqrt(3)
+\begin{Cuenta}
+\F{Dominio: $X > 0$}{el argumento de $\log_{81} X$ debe ser positivo}
+\F{\M{\log_{81} X = \dfrac{5}{8} \iff X = 81^{5/8}}}{definición de logaritmo (\VerHerramienta{LOG.ECLOG})}
+\F{\Ini{X}{= \bigl(3^4\bigr)^{5/8} = 3^{4 \cdot (5/8)} = 3^{5/2}}}{$81 = 3^4$; $(a^m)^n = a^{mn}$}
+\F{\Sig{= 3^2 \cdot 3^{1/2} = 9\sqrt{3}}}{$5/2 = 2 + 1/2$; $X > 0$ cumple el dominio}
+\F{Comprobación: $\log_{81}\bigl(9\sqrt{3}\bigr) = \log_{3^4}\bigl(3^{5/2}\bigr) = \dfrac{5/2}{4} = \dfrac{5}{8}$}{$\log_{b^k} b^r = r/k$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 4 puntos a esta casilla y acepta también $3^{5/2}$ y $3^{2.5}$.]{\Valor{1}{$9\sqrt{3}$}}
+
+\begin{Discusion}
+\Apartado{Generalización: exponente racional sobre una base potencia}Para $b > 0$ con $b \neq 1$, $k$ entero positivo y $p/q$ racional, la ecuación $\log_{b^k} X = p/q$ exige $X > 0$ y tiene solución única. Si $kp/q = s/t$ es irreducible con $t \ge 1$ y $s = mt + r$ con $0 \le r < t$ ($m$ entero):
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{X = \bigl(b^k\bigr)^{p/q} = b^{s/t} = b^m\sqrt[t]{b^r}}}{definición de logaritmo; $b^{s/t} > 0$ siempre}
+\F{Aquí $b = 3$, $k = 4$ y $p/q = 5/8$: $kp/q = 20/8 = 5/2 = 2 + 1/2$, luego $X = 3^2\sqrt{3} = 9\sqrt{3}$}{la solución del problema}
+\end{Cuenta}
+Si $t = 1$ no queda radical, y si $t = 2$ queda $\sqrt{b}$. Leída al revés, $\log_{b^k} b^r = r/k$ (la Comprobación de la Solución) evalúa de un golpe logaritmos como los de \VerProblema{B2014-1-4} y \VerProblema{B2025-1-1}; la conversión de bases que son potencias de un primo reaparece en \VerProblema{B2012-1-1}.
+
+\Apartado{Definición directa frente a cambio a base $3$}
+% verif: X = 9*sqrt(3)
+\begin{MetodoDirecto}{Definición directa}{≈ 30 s · un solo logaritmo}
+Pasar directamente a $X = 81^{5/8} = (3^4)^{5/8} = 3^{5/2} = 9\sqrt{3}$, como en la Solución.
+\end{MetodoDirecto}
+\TituloMetodo{Cambio a base $3$}{≈ 1 min · útil cuando coexisten varias bases}
+\begin{Cuenta}
+\F{\M{\log_{81} X = \dfrac{1}{4}\log_3 X = \dfrac{5}{8}}}{$81 = 3^4$ y $\log_{b^k} u = \frac{1}{k}\log_b u$}
+\F{\M{\log_3 X = 4 \cdot \dfrac{5}{8} = \dfrac{5}{2} \iff X = 3^{5/2} = 9\sqrt{3}}}{definición de $\log_3$; $X > 0$}
+\end{Cuenta}
+Con un único logaritmo basta la definición directa; pasar a la base prima común cobra ventaja cuando aparecen dos bases distintas en la misma ecuación, como en \VerProblema{B2016-1-1}.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{De $\log_{81} X = \frac{5}{8}$ se llega a $X = 3^{5/2}$ y se separa $\frac{5}{2} = 3 + \frac{1}{2}$, de donde $X = 3^3\sqrt{3} = 27\sqrt{3}$; otro error frecuente es invertir el exponente y escribir $X = 81^{8/5}$.}
+\DondeError{El logaritmo $\log_b X = c$ significa $X = b^c$ con el exponente $c$ tal cual, no su inverso; y $\frac{5}{2} = 2 + \frac{1}{2}$, de modo que $3^{5/2} = 3^2\sqrt{3}$, mientras que $27\sqrt{3} = 3^{7/2}$.}
+\Comprobacion{Acotar con potencias sencillas de $81 = 3^4$: como $\frac{1}{2} < \frac{5}{8} < \frac{3}{4}$, la monotonía creciente da $81^{1/2} < X < 81^{3/4}$, es decir, $9 < X < 27$. En efecto, $9\sqrt{3} \approx 15.59$ está en $(9, 27)$, mientras que $27\sqrt{3} \approx 46.77 > 27$ y $81^{8/5} > 81$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para $b > 0$ con $b \neq 1$, la ecuación $\log_b X = c$ equivale a $X = b^c$ (automáticamente positivo); factorizar la base como potencia prima ($81 = 3^4$) simplifica el exponente racional al instante.
+\Regla Para comprobar el orden de magnitud de $b^c$ sin calcular decimales, encuadrar $c$ entre dos fracciones con potencias exactas de $b$ (aquí $\frac{1}{2} < \frac{5}{8} < \frac{3}{4}$ da $9 < X < 27$).
+\Regla Si base y argumento son potencias del mismo número, $\log_{b^k} b^r = r/k$: sirve para evaluar de memoria y para comprobar el resultado.
+\end{LoQueTeLlevas}

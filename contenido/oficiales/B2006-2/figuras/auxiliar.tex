@@ -1,0 +1,22 @@
+% Figura centrada · MEXT 2006 · Sección 2 (B2006-2)
+% Triángulo auxiliar de lados 1, 2, 2: U(0, 0), W(1, 0), Z(1/2, sqrt(15)/2) = (0.5, 1.936492).
+% Ángulos: en Z, alfa (opuesto al lado 1); en U, beta; en W, gamma (opuestos a los lados 2).
+% Escala: x=13mm, y=13mm (ancho 13 mm, alto 25 mm).
+\begin{tikzpicture}[x=13mm, y=13mm, font=\fontsize{8.5}{10}\selectfont]
+\draw[line width=.7pt, color=tinta] (0,0) -- (1,0) -- (0.5,1.936492) -- cycle;
+% ángulos (arcos)
+\draw[line width=.65pt, color=azul] (0.5,1.936492) ++(-104.478:0.40) arc[start angle=-104.478, end angle=-75.522, radius=0.40];
+\draw[line width=.65pt, color=azul] (0,0) ++(0:0.30) arc[start angle=0, end angle=75.522, radius=0.30];
+\draw[line width=.65pt, color=azul] (1,0) ++(104.478:0.30) arc[start angle=104.478, end angle=180, radius=0.30];
+\node[text=azul, inner sep=0pt] at (0.5,1.46) {$\alpha$};
+\node[text=azul, inner sep=0pt] at (0.42,0.17) {$\beta$};
+\node[text=azul, inner sep=0pt] at (0.58,0.17) {$\gamma$};
+% lados
+\node[anchor=north, inner sep=1.6pt, text=gris80] at (0.5,0) {$1$};
+\node[anchor=east, inner sep=1.6pt, text=gris80] at (0.22,1.00) {$2$};
+\node[anchor=west, inner sep=1.6pt, text=gris80] at (0.78,1.00) {$2$};
+% vértices
+\draw[line width=.5pt, color=tinta, fill=papel] (0,0) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (1,0) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0.5,1.936492) circle[radius=.55mm];
+\end{tikzpicture}%

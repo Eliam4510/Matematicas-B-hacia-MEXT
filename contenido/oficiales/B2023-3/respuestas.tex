@@ -1,0 +1,56 @@
+\begin{SolucionPractica}{gemela}
+\Pista{El número de caras de cada lanzamiento cambia el espacio muestral, pero el orden estricto sigue correspondiendo a una selección sin repeticiones.}
+\Pista{Como $25$ divide a $100$, se pueden contar las terminaciones válidas sin mirar la cifra de centenas.}
+\Pista{Para la igualdad, la diferencia prescrita y el máximo, usar $X-Y=99(a-c)$.}
+\Respuesta{\Valor{1}{$\dfrac{7}{64}$}\Valor{2}{225}\Valor{3}{$\dfrac{1}{32}$}\Valor{4}{$\dfrac{1}{8}$}\Valor{5}{$\dfrac{5}{64}$}\Valor{6}{693}}
+\begin{Cuenta}
+\F{(1) \M{\dfrac{\binom{8}{3}}{8^3}=\dfrac{56}{512}=\dfrac{7}{64}}}{una terna creciente por selección}
+\F{(2) Solo sirven $25$ y $75$}{de las terminaciones posibles, solo esas dos son múltiplos de $25$}
+\F{El mínimo es $225$. La probabilidad es $\dfrac{2}{8^2}=\dfrac{1}{32}$}{la centena se puede elegir libremente, y la menor es $2$}
+\F{(3) $X-Y=99(a-c)$; para la igualdad hay $8$ pares}{se cancela la decena y se exige $a=c$}
+\F{\M{\dfrac{8}{8^2}=\dfrac{1}{8}}}{probabilidad de igualdad}
+\F{$99(a-c)=297$ exige $a-c=3$: $c\in\{2,3,4,5,6\}$}{$a=c+3\le 9$}
+\F{\M{\dfrac{5}{8^2}=\dfrac{5}{64}}}{probabilidad de esa diferencia}
+\F{(4) Máximo: \M{99(9-2)=693}}{se alcanza con $(a,c)=(9,2)$}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Reescribir tanto la condición como el suceso pedido en términos de $a-c$.}
+\Pista{Contar por diferencia positiva: para $a-c=k$, se puede elegir $c$ desde $1$ hasta $6-k$.}
+\Respuesta{$\dfrac{2}{5}$.}
+\begin{Cuenta}
+\F{$X>Y$ equivale a $a-c>0$; $X-Y\ge 297$ exige $a-c\ge 3$}{$X-Y=99(a-c)$}
+\F{\M{5+4+3+2+1=15}}{pares con diferencia positiva}
+\F{\M{3+2+1=6}}{pares en que $a-c$ vale $3$, $4$ o $5$}
+\F{\M{\dfrac{6}{15}=\dfrac{2}{5}}}{se condiciona a los pares con diferencia positiva}
+\end{Cuenta}
+\SiSeObtuvo{$\dfrac{1}{6}$}{se dividió entre todos los pares, aunque solo cuentan los que satisfacen $X>Y$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Conservar el orden de los sensores. Una lectura puede exceder en dos a la otra en ambos sentidos.}
+\Pista{Si se fija primero la lectura menor, puede ser cualquier entero de $0$ a $4$.}
+\Respuesta{\Valor{1}{$\dfrac{10}{49}$}}
+\begin{Cuenta}
+\F{\M{7^2=49}}{pares ordenados equiprobables}
+\F{\M{2\cdot 5=10}}{cinco lecturas menores y dos posibles órdenes}
+\F{$P=\dfrac{10}{49}$}{favorables entre posibles}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Elegir las posiciones de los seises. Para la segunda pregunta, separar las dos últimas posiciones de las dos primeras.}
+\Pista{Examinar el resto de $10c+d$ módulo $4$. Agrupar las terminaciones válidas por su número de seises.}
+\Respuesta{(1) $\dfrac{25}{216}$. (2) $\dfrac{3}{10}$.}
+\begin{Cuenta}
+\F{\M{\binom{4}{2}\,5^2=150}}{dos posiciones para el seis y cinco opciones en cada posición restante}
+\F{\M{\dfrac{150}{6^4}=\dfrac{25}{216}}}{todos los resultados ordenados son equiprobables}
+\F{Como $100$ es múltiplo de $4$, basta examinar $10c+d$}{las dos primeras cifras no afectan al resto}
+\F{Si $c$ es par, $d=4$. Si $c$ es impar, $d\in\{2,6\}$}{el resto de $10c$ es cero o dos, respectivamente}
+\F{Sin seises sirven $12,24,32,44,52$}{en cada caso las dos primeras caras deben ser seises}
+\F{Con un seis sirven $16,36,56,64$}{dos posiciones para el seis restante y cinco opciones para la otra cara}
+\F{Con dos seises, $66$ queda fuera}{no es múltiplo de cuatro}
+\F{\M{\dfrac{5+4\cdot 2\cdot 5}{150}=\dfrac{3}{10}}}{el denominador cuenta los resultados con dos seises}
+\end{Cuenta}
+\end{SolucionPractica}

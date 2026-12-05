@@ -1,0 +1,55 @@
+% Figura lateral · Herramienta «Identidad pitagórica y suma de seno y coseno» (TRI.PIT)
+% Circunferencia unitaria x^2 + y^2 = 1 con triángulo rectángulo de catetos (cos θ, sin θ)
+% en el primer cuadrante (θ = 36°) y signos de sin, cos, tan en los cuatro cuadrantes.
+% Ventana [-1.68, 1.68] × [-1.58, 1.62], escala 11.2 mm/u: ancho ~40.5 mm (<= 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=11.2mm, y=11.2mm,
+  xmin=-1.68, xmax=1.68, ymin=-1.58, ymax=1.62,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.03)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% Circunferencia unitaria (trazo principal)
+\draw[line width=.7pt, color=tinta] (axis cs:0,0) circle[radius=1];
+
+% Guía horizontal punteada desde P hasta el eje y (sin θ)
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:0.80902,0.58779) -- (axis cs:0,0.58779);
+
+% Triángulo rectángulo (0,0)-(cos θ,0)-(cos θ,sin θ) para θ = 36° (azul)
+\draw[line width=.9pt, color=azul]
+  (axis cs:0,0) -- (axis cs:0.80902,0) -- (axis cs:0.80902,0.58779) -- cycle;
+
+% Ángulo recto en (cos θ, 0)
+\draw[line width=.45pt, color=azul]
+  (axis cs:0.66902,0) -- (axis cs:0.66902,0.14) -- (axis cs:0.80902,0.14);
+
+% Arco del ángulo θ
+\draw[line width=.55pt, color=azul] (axis cs:0.28,0) arc[start angle=0, end angle=36, radius=0.28];
+\node[anchor=west, inner sep=0pt, text=azul, font=\fontsize{8}{9}\selectfont] at (axis cs:0.31,0.115) {$\theta$};
+
+% Punto P(cos θ, sin θ)
+\fill[color=azul] (axis cs:0.80902,0.58779) circle[radius=.6mm];
+
+% Rótulos del triángulo (todos en espacio libre)
+\node[anchor=south east, inner sep=1pt, text=azul, font=\fontsize{8}{9}\selectfont] at (axis cs:0.39,0.31) {$1$};
+\node[anchor=north, inner sep=1.4pt, text=azul, font=\fontsize{7.8}{9}\selectfont] at (axis cs:0.42,-0.04) {$\cos\theta$};
+\node[anchor=east, inner sep=1.4pt, text=azul, font=\fontsize{7.8}{9}\selectfont] at (axis cs:-0.03,0.588) {$\sin\theta$};
+\node[anchor=north east, inner sep=1.2pt, font=\fontsize{8}{9}\selectfont] at (axis cs:0,0) {O};
+
+% Signos de sin, cos, tan en los 4 cuadrantes (bloques compactos en las esquinas exteriores)
+\node[anchor=north east, align=left, inner sep=1pt, font=\fontsize{7}{8.2}\selectfont] at (axis cs:1.68,1.58) {%
+  {\color{azul}$\sin +$}\\{\color{azul}$\cos +$}\\{\color{azul}$\tan +$}};
+\node[anchor=north west, align=left, inner sep=1pt, font=\fontsize{7}{8.2}\selectfont] at (axis cs:-1.68,1.58) {%
+  {\color{azul}$\sin +$}\\{\color{gris60}$\cos -$}\\{\color{gris60}$\tan -$}};
+\node[anchor=south west, align=left, inner sep=1pt, font=\fontsize{7}{8.2}\selectfont] at (axis cs:-1.68,-1.56) {%
+  {\color{gris60}$\sin -$}\\{\color{gris60}$\cos -$}\\{\color{azul}$\tan +$}};
+\node[anchor=south east, align=left, inner sep=1pt, font=\fontsize{7}{8.2}\selectfont] at (axis cs:1.68,-1.56) {%
+  {\color{gris60}$\sin -$}\\{\color{azul}$\cos +$}\\{\color{gris60}$\tan -$}};
+\end{axis}
+\end{tikzpicture}%

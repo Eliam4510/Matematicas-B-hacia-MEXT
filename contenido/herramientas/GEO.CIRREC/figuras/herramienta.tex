@@ -1,0 +1,31 @@
+% Figura lateral de la Herramienta GEO.CIRREC
+% Circunferencia de radio 1 (centro en el origen de la figura) y tres rectas de pendiente 1/2, y = x/2 + k,
+% a distancias d = 1/2, 1 y 3/2 del centro (k = d*sqrt(5)/2 = 0.559017, 1.118034, 1.677051):
+%   secante (azul): corta en (-0.998203, 0.059915) y (0.550990, 0.834512); pie de la perpendicular (-0.2236, 0.4472);
+%   tangente (discontinua): toca en (-0.4472, 0.8944); exterior (discontinua): no corta.
+% Escala: 12.5 mm por unidad (ancho con rótulos <= 41.9 mm).
+\begin{tikzpicture}[x=12.5mm, y=12.5mm, font=\fontsize{8.5}{10}\selectfont]
+% circunferencia
+\draw[line width=.7pt, color=tinta] (0,0) circle[radius=1];
+% rectas exterior y tangente (referencias)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (-1.2,1.0771) -- (0.5,1.9271);
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (-1.35,0.4430) -- (0.7,1.4680);
+% secante (elemento buscado)
+\draw[line width=.9pt, color=azul] (-1.45,-0.1660) -- (1.1,1.1090);
+% distancia d del centro a la secante (azul) y radio r (gris)
+\draw[line width=.6pt, color=azul] (0,0) -- (-0.2236,0.4472);
+\draw[line width=.45pt, color=azul] (-0.2236,0.4472) ++(296.57:0.1) -- ++(26.57:0.1) -- ++(116.57:0.1);
+\draw[line width=.6pt, color=gris60] (0,0) -- (0.8660,-0.5);
+% rótulos d y r
+\node[text=azul, inner sep=1pt, anchor=east] at (-0.115,0.22) {$d$};
+\node[text=gris80, inner sep=1pt, anchor=north west] at (0.43,-0.25) {$r$};
+% puntos: centro, intersecciones y tangencia
+\fill[color=tinta] (0,0) circle[radius=.45mm];
+\fill[color=azul] (-0.9982,0.0599) circle[radius=.65mm];
+\fill[color=azul] (0.5510,0.8345) circle[radius=.65mm];
+\fill[color=azul] (-0.4472,0.8944) circle[radius=.65mm];
+% rótulos de las rectas
+\node[text=azul, font=\sffamily\fontsize{8}{9}\selectfont, anchor=west, inner sep=1.2pt] at (1.1,1.109) {$d < r$};
+\node[text=gris80, font=\sffamily\fontsize{8}{9}\selectfont, anchor=west, inner sep=1.2pt] at (0.7,1.468) {$d = r$};
+\node[text=gris80, font=\sffamily\fontsize{8}{9}\selectfont, anchor=west, inner sep=1.2pt] at (0.5,1.927) {$d > r$};
+\end{tikzpicture}%

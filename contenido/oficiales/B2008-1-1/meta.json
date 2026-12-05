@@ -1,0 +1,23 @@
+{
+  "id": "B2008-1-1",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "ALG.RAD"
+  ],
+  "problemas_citados": [
+    "B2017-1-3",
+    "B2014-1-1",
+    "B2007-1-2",
+    "B2013-1-4",
+    "B2015-1-3"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 2,
+  "notas": "",
+  "nivel_inversa": 3,
+  "nivel_intencion": 3
+}

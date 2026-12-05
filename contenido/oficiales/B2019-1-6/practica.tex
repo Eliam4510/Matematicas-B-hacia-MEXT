@@ -1,0 +1,25 @@
+% =====================================================================
+%  Práctica · MEXT 2019 · Sección 1 · Pregunta 6 (B2019-1-6)
+% =====================================================================
+\begin{Practica}
+\Gemela
+\begin{VozExamen}
+By $\log_{10}2 \approx 0.3010$ and $\log_{10}3 \approx 0.4771$, the number of digits of $18^{50}$ is $\casilla{1}$, and its leading digit is $\casilla{2}$.
+\end{VozExamen}
+
+\Variacion
+Usando únicamente $\log_{10} 2 \approx 0.3010$ y $\log_{10} 3 \approx 0.4771$, determinar en qué lugar decimal aparece la primera cifra no nula de $\left(\frac{1}{6}\right)^{40}$ y cuál es dicha cifra.
+
+\Transferencia
+Una cantidad positiva comienza en $1$ y en cada ciclo se multiplica por $\frac{3}{2}$. Usando únicamente $\log_{10} 2 \approx 0.3010$ y $\log_{10} 3 \approx 0.4771$:
+\Inciso{(1)}Hallar el menor entero positivo $n$ de ciclos tras el cual la cantidad supera $10^{10}$.
+\Inciso{(2)}Determinar la primera cifra de la cantidad obtenida al cabo de $60$ ciclos.
+
+\Combinada
+Se considera la suma
+\[ S = \sum_{j=0}^{50} \binom{100}{2j}\, 2^{2j} = \binom{100}{0} + \binom{100}{2}\, 2^{2} + \binom{100}{4}\, 2^{4} + \cdots + \binom{100}{100}\, 2^{100}. \]
+Usando únicamente $\log_{10} 2 \approx 0.3010$ y $\log_{10} 3 \approx 0.4771$, hallar el número de cifras de $S$ y su primera cifra.
+
+\Inversa
+Usando únicamente $\log_{10} 2 \approx 0.3010$ y $\log_{10} 3 \approx 0.4771$, hallar el entero positivo $n$ para el que $12^{n}$ tiene exactamente $30$ cifras, y justificar que es el único.
+\end{Practica}

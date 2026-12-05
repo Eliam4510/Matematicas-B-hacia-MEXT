@@ -1,0 +1,10 @@
+{
+  "codigo": "CAL.CUBICA",
+  "tipo": "herramienta",
+  "nombre": "Estudio de una cúbica: signo y crecimiento",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

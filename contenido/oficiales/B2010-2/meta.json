@@ -1,0 +1,22 @@
+{
+  "id": "B2010-2",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "ALG.PMIN"
+  ],
+  "problemas_citados": [
+    "B2013-1-4",
+    "B2008-1-2",
+    "B2009-1-1",
+    "B2024-1-2"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 2,
+  "nivel_combinada": 2,
+  "nivel_inversa": 3,
+  "notas": ""
+}

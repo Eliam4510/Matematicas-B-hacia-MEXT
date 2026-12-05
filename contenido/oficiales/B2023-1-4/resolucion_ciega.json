@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "(1,-1)"
+ ],
+ "notas": "Recta por los dos puntos: y=x-2; x^3-3x^2-x+3=(x-3)(x-1)(x+1), tercera raiz x=1, y=-1."
+}

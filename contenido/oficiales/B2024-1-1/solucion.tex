@@ -1,0 +1,57 @@
+% =====================================================================
+%  Cara B · MEXT 2024 · Sección 1 · Pregunta 1 (B2024-1-1)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+El enunciado pide calcular el límite cuando $t \to 5$ de una función racional y anotar solo el denominador de la fracción de la forma $1/\cnum{1}$. MEXT evalúa reconocer la indeterminación $0/0$, factorizar el denominador sabiendo de antemano que $(t - 5)$ es uno de sus factores (\VerHerramienta{CAL.LIM}) y leer con cuidado qué parte del resultado ocupa la casilla. Comprobamos la forma $0/0$, factorizamos $t^2 - 2t - 15$, cancelamos $(t - 5)$ apoyados en $t \neq 5$ y evaluamos por continuidad.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif dato: g(t) = t**2 - 2*t - 15
+\begin{Cuenta}
+\F{Al sustituir $t = 5$:\newline
+   numerador $5 - 5 = 0$ y denominador $5^2 - 2 \cdot 5 - 15 = 25 - 10 - 15 = 0$}{forma indeterminada $0/0$: $(t - 5)$ es factor}
+\F{\M{t^2 - 2t - 15 = (t - 5)(t + 3)}}{factor conocido $(t - 5)$; el otro, $t + 3$, pues $(-5) \cdot 3 = -15$}
+\F{Para todo $t \neq 5$ (y $t \neq -3$),\newline
+   \M{\dfrac{t - 5}{t^2 - 2t - 15} = \dfrac{t - 5}{(t - 5)(t + 3)} = \dfrac{1}{t + 3}}}{en el límite $t \to 5$ se tiene $t \neq 5$: se cancela $(t - 5)$}
+\F{\Ini{\lim_{t \to 5} \dfrac{t - 5}{t^2 - 2t - 15}}{= \lim_{t \to 5} \dfrac{1}{t + 3}}}{funciones iguales para $t \neq 5$}
+\F{\Sig{= \dfrac{1}{5 + 3} = \dfrac{1}{8}}}{continuidad de $1/(t + 3)$ en $t = 5$}
+\F{Comparando con $\dfrac{1}{\cnum{1}}$, el denominador pedido es $8$}{la casilla pide solo el denominador}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 5 puntos a la casilla \cnum{1}; el límite vale $1/8$, pero la casilla pide únicamente el denominador.]{\Valor{1}{8}}
+
+\begin{Discusion}
+\Apartado{Interpretación como recíproco de una derivada}Si definimos $g(t) = t^2 - 2t - 15$, entonces $g(5) = 0$ y el cociente del problema es el recíproco del cociente incremental de $g$ en $t = 5$:
+% verif dato: g(t) = t**2 - 2*t - 15
+\begin{Cuenta}
+\F{\M{\dfrac{t - 5}{t^2 - 2t - 15} = \dfrac{t - 5}{g(t) - g(5)} = \left(\dfrac{g(t) - g(5)}{t - 5}\right)^{-1}}}{$g(5) = 0$, para $t \neq 5$ y $t \neq -3$}
+\F{$g'(t) = 2t - 2$, de donde $g'(5) = 2 \cdot 5 - 2 = 8 \neq 0$}{pendiente de $g$ en $t = 5$}
+\F{\M{\lim_{t \to 5} \dfrac{t - 5}{g(t) - g(5)} = \dfrac{1}{g'(5)} = \dfrac{1}{8}}}{límite del cociente recíproco}
+\end{Cuenta}
+En general, para cualquier función derivable $g$ con $g(a) = 0$ y $g'(a) \neq 0$, se cumple $\lim_{t \to a} \frac{t - a}{g(t)} = \frac{1}{g'(a)}$. Si además $g'(a)$ se anula (con $g(t) \neq 0$ cerca de $a$, como ocurre en una raíz múltiple de un polinomio), el cociente $\frac{g(t)}{t - a}$ tiende a $0$, por lo que su recíproco no tiene límite finito. El cociente incremental reaparece como pendiente de la secante en el teorema del valor medio (\VerProblema{B2025-1-2}), y la condición «$(x - 1)^2$ divide al polinomio» (raíz de multiplicidad al menos $2$, de modo que este y su derivada se anulan en $1$) es la que fija los parámetros en \VerProblema{B2018-1-3}.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo (factorización)}{≈ 30 s · cociente de polinomios con una raíz común visible}
+Es el camino de la Solución: el factor $(t - 5)$ se conoce de antemano, el otro sale del término independiente y, tras cancelar, se sustituye $t = 5$ en $1/(t + 3)$.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 30 s · derivada en $t = 5$; sirve con cualquier denominador derivable con $g(a) = 0$ y $g'(a) \neq 0$}
+El cociente se interpreta como $1/g'(5)$, con $g'(5) = 8$ (Apartado 1). Coincide con lo que daría la regla de L'Hôpital; aquí queda justificado directamente por la definición de derivada. Es el método que no depende de ver la factorización: con un denominador de grado alto o trascendente, como $e^{t - 5} - 1$, da $\lim_{t \to 5} \frac{t - 5}{e^{t - 5} - 1} = 1$ sin factorizar nada. Si el numerador no es exactamente $t - a$ y ambos polinomios se anulan en $a$, el límite es $P'(a)/Q'(a)$ siempre que $Q'(a) \neq 0$ (\VerHerramienta{CAL.LIM}). En este problema la factorización es igual de rápida, y la derivada sirve como comprobación.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Con la factorización $t^2 - 2t - 15 = (t - 5)(t - 3)$, la cancelación da $\lim_{t \to 5} \frac{1}{t - 3} = \frac{1}{2}$: casilla $2$.}
+\DondeError{$(t - 5)(t - 3)$ tiene término independiente $15$, no $-15$: el otro factor $t + c$ cumple $(-5)\,c = -15$, luego $c = 3$.}
+\Error{Se anota el límite completo, $1/8$, dentro de la casilla.}
+\DondeError{El enunciado ya imprime el «$1/$»: la casilla recibe solo el denominador.}
+\Comprobacion{Expandir $(t - 5)(t + 3)$ y recuperar $-15$ y $-2$; sustituir la respuesta en $\frac{1}{\cnum{1}}$ y comparar con el límite.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En un límite de cociente de polinomios que da $0/0$ cuando $t \to a$, el propio $a$ entrega el factor común $(t - a)$; la cancelación está justificada porque $t \neq a$ en el proceso de límite.
+\Regla Si $g$ es derivable en $a$, $g(a) = 0$ y $g'(a) \neq 0$, entonces $\lim_{t \to a} \frac{t - a}{g(t)} = 1/g'(a)$: funciona como atajo y como comprobación en segundos.
+\end{LoQueTeLlevas}

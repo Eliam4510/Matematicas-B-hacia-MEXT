@@ -1,0 +1,46 @@
+% =====================================================================
+%  Herramienta · Comparación de radicales, logaritmos y senos (LOG.COMPAR)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2025 · Sección 1 · Pregunta 1).
+%  Anatomía: Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Sean $A > 0$, $B > 0$ y $n \in \mathbb{N}$ ($n \ge 1$). Entonces
+\[ A < B \iff A^n < B^n, \qquad A < B \iff \frac{A}{B} < 1. \]
+La segunda equivalencia vale para $A$ real cualquiera: solo exige $B > 0$.
+Para $a > 1$, $b > 0$ y enteros $p$, $q$ con $q > 0$: $\log_a b < \frac{p}{q} \iff b^q < a^p$, y lo mismo con $>$. Por ejemplo, $\log_2 3 < \frac{8}{5}$ porque $3^5 = 243 < 256 = 2^8$.
+
+Para comparar valores heterogéneos (radicales, logaritmos y razones trigonométricas) sin calculadora se sigue el orden en tres pasos.
+\begin{Lista}
+\item \idea{Simplificar primero las expresiones exactas}: logaritmos cuya base y cuyo argumento son potencias de un mismo número, y senos o cosenos de ángulos notables.
+\item Ahorrar comparaciones con la transitividad. Si una estimación decimal gruesa sugiere el orden de los valores, se comprueban solo los pares consecutivos de la cadena: una comparación menos que valores (tres para cuatro). Si no lo sugiere, se elige como pivote uno de los propios valores, el más fácil de comparar con los demás, y se compara con cada uno de los otros: solo quedan por comparar entre sí los que caen del mismo lado. Para hallar el menor y el mayor de cuatro valores, con un pivote intermedio de la lista bastan cuatro comparaciones y con uno extremo hacen falta cinco, frente a los seis pares posibles; un pivote ajeno a la lista (como $\frac{1}{2}$ o $1$) exige seis o siete.
+\item Resolver cada comparación en enteros: escalar por el mínimo común denominador y elevar el par a la menor potencia que elimine sus raíces (cuadrados antes que cuartas potencias; con índices $r$ y $s$ distintos, a la potencia $\operatorname{mcm}(r, s)$: $\sqrt{2} < \sqrt[3]{3}$ porque $2^3 = 8 < 9 = 3^2$), o igualar índices cuando es inmediato ($\sqrt{3} = \sqrt[4]{9} < \sqrt[4]{10}$). Un logaritmo irreducible se compara con un racional mediante el criterio anterior.
+\end{Lista}
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Para $A, B > 0$ y $n \in \mathbb{N}$ ($n \ge 1$):\newline
+   \M{B^n - A^n = (B - A)\bigl(B^{n-1} + B^{n-2}A + \cdots + A^{n-1}\bigr)}}{identidad algebraica}
+\F{Como $A, B > 0$, el segundo factor es positivo y $B^n - A^n$ tiene el signo de $B - A$:\newline
+   \M{A < B \iff A^n < B^n}}{suma de $n$ términos positivos}
+\F{Dividiendo entre $B > 0$: $A < B \iff \frac{A}{B} < 1$}{$B > 0$ conserva el sentido}
+\F{Para $d > 0$: $A < B \iff dA < dB \iff (dA)^n < (dB)^n$}{escalar elimina denominadores}
+\F{Para $a > 1$, $b > 0$ y $q > 0$: $\log_a b < \frac{p}{q} \iff q\log_a b < p$}{multiplicar por $q > 0$}
+\F{$q\log_a b = \log_a b^q$, y $\log_a b^q < p \iff b^q < a^p$}{\VerHerramienta{LOG.PROP}; $t \mapsto a^t$ estrictamente creciente}
+\F{Con índices $r, s \ge 1$ y $m = \operatorname{mcm}(r, s)$: $\sqrt[r]{u} < \sqrt[s]{v} \iff u^{m/r} < v^{m/s}$ ($u, v > 0$)}{elevar a $m$ (primera equivalencia)}
+\F{Si $a = c^k$ y $b = c^l$ ($c > 0$, $c \neq 1$, $k \neq 0$), entonces $\log_a b = \frac{l}{k}$.\FinDemostracion}{\VerHerramienta{LOG.BASE}}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado da tres o cuatro números de distinta naturaleza (fracciones, radicales, logaritmos, razones trigonométricas) y pide hallar el menor y el mayor o ordenarlos sin calculadora: reducir primero los logaritmos y los ángulos notables deja casi todos los candidatos en forma algebraica comparable.
+\item Los radicales tienen índices distintos (por ejemplo, una raíz cuadrada y una raíz cuarta): comparar por pares usando primero cuadrados y reservando la cuarta potencia solo para el par con raíz cuarta evita aritmética innecesaria.
+\item Los candidatos caen en un intervalo tan estrecho que las aproximaciones decimales a mano son poco fiables: escalar por el denominador común y elevar a potencia convierte cada comparación en una desigualdad exacta entre enteros.
+\item Hay que situar un logaritmo respecto de enteros o racionales: se comparan potencias de la base, como en \VerProblema{B2020-1-1}, donde $2^{10} < 2020 < 2^{11}$ da $10 < \log_2 2020 < 11$, o bien, si el argumento no es una potencia de la base, se acota con una desigualdad entera y se aplica el logaritmo, que es creciente, como en \VerProblema{B2019-1-6}, donde $7^2 > 48 = 2^4 \cdot 3$ acota $\log_{10} 7$ por debajo con logaritmos de $2$ y de $3$. A la inversa, si hay que comparar potencias de exponente grande, se aplica el logaritmo a ambos lados: $u^k < v^l \iff k\ln u < l\ln v$ ($u, v > 0$).
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Elevar a una potencia par falla si alguno de los números es negativo: $(-3)^2 > 2^2$, aunque $-3 < 2$; antes de elevar se separan los signos (todo negativo es menor que todo positivo, y entre dos negativos es menor el de mayor valor absoluto). Una suma de radicales no se libera con una sola potencia, sino elevando al cuadrado las veces necesarias, con ambos lados no negativos (\VerHerramienta{ALG.RAD}), de modo que $\sqrt{2} + \sqrt{3} < \sqrt{10}$ equivale a $5 + 2\sqrt{6} < 10$, es decir, a $24 < 25$. Un logaritmo irreducible no desaparece al elevar, sino que se acota con un racional intermedio mediante el criterio del Resultado: $\log_2 3 > \frac{3}{2}$ porque $3^2 > 2^3$ y $\sqrt{2} < \frac{3}{2}$ porque $2 < \frac{9}{4}$, de donde $\sqrt{2} < \log_2 3$. Si los dos lados son funciones de una variable, se estudia la monotonía de su diferencia con la derivada (\VerHerramienta{CAL.COMPF}), como al ordenar $e^x$, $1 + x$ y $1 + x + \frac{1}{2}x^2$ en \VerProblema{B2019-3}.
+\end{CuandoNoSirve}
+\end{Herramienta}

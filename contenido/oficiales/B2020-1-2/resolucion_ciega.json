@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "0",
+  "2"
+ ],
+ "notas": "f(x)=x/(x-1), f(f(x))=x; la ecuacion es x=x/(x-1), x(x-2)=0; ambas validas (x!=1, f(x)!=1)."
+}

@@ -1,0 +1,87 @@
+% =====================================================================
+%  Cara B · MEXT 2010 · Problema 6 (B2010-6)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Trasladar el punto de inflexión $(4, -4)$ de $y = (x - 4)^3 - 4$ al origen lleva la curva \cnum{4} exactamente a la gráfica de $y = x^3$.]{solucion}
+\begin{Estrategia}
+El enunciado da la sustitución $x \mapsto x + \alpha$, $y \mapsto y + f(\alpha)$, que lleva $(\alpha, f(\alpha))$ al origen, deduce con ella la ecuación trasladada de una cúbica mónica y la aplica después a una cúbica concreta. MEXT evalúa seguir esa deducción guiada y reconocer $f'(\alpha)$ y $f''(\alpha)/2$ como coeficientes del desarrollo (\VerHerramienta{CAL.INFLEX}). Para \cnum{A}–\cnum{D} se deriva dos veces; para \cnum{E} basta comparar el coeficiente $3\alpha + a$ de $x^2$ con $f''(\alpha) = 6\alpha + 2a$. Obtener $y = x^3$ exige $f''(\alpha) = 0$ y $f'(\alpha) = 0$ a la vez, de ahí que \cnum{F}, \cnum{G} y \cnum{H} coincidan: $\alpha$ sale de la ecuación lineal $f''(x) = 0$, y $f'$ solo se comprueba.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{Paso 1.}{Derivadas \cnum{2} y \cnum{3}}
+% verif dato: f(x) = x**3 + a*x**2 + b*x + c
+\begin{Cuenta}
+\F{$f(x) = x^3 + ax^2 + bx + c$, de donde $f'(x) = 3x^2 + 2ax + b$}{primera derivada}
+\F{\M{f'(\alpha) = 3\alpha^2 + 2a\alpha + b}}{casillas \cnum{A} y \cnum{B}}
+\F{$f''(x) = 6x + 2a$, de donde $f''(\alpha) = 6\alpha + 2a$}{casillas \cnum{C} y \cnum{D}}
+\end{Cuenta}
+
+\Parte{Paso 2.}{Ecuación trasladada y signo de la sustitución}
+\begin{Cuenta}
+\F{Un punto $(u, v)$ de \cnum{1} se desplaza el vector $(-\alpha, -f(\alpha))$ para que $(\alpha, f(\alpha))$ pase a $(0, 0)$: sus nuevas coordenadas son $x = u - \alpha$, $y = v - f(\alpha)$}{traslación de la gráfica}
+\F{Despejando las coordenadas antiguas: $u = x + \alpha$ y $v = y + f(\alpha)$; como $v = f(u)$, resulta $y + f(\alpha) = f(x + \alpha)$}{\idea{signo opuesto al desplazamiento}; en $(0, 0)$ se recupera $f(\alpha) = f(\alpha)$}
+\F{\Ini{y}{= f(x + \alpha) - f(\alpha)}}{desarrollo en potencias de $x$}
+\F{\Sig{= (x + \alpha)^3 + a(x + \alpha)^2 + b(x + \alpha) + c - f(\alpha)}}{}
+\F{\Sig{= (x^3 + 3\alpha x^2 + 3\alpha^2 x) + a(x^2 + 2\alpha x) + bx}}{se cancela $f(\alpha) = \alpha^3 + a\alpha^2 + b\alpha + c$}
+\F{\Sig{= x^3 + (3\alpha + a)\,x^2 + (3\alpha^2 + 2a\alpha + b)\,x}}{agrupación por grados en $x$}
+\F{De \cnum{3}: $6\alpha + 2a = f''(\alpha)$, luego $3\alpha + a = \dfrac{f''(\alpha)}{2}$; de \cnum{2}: $3\alpha^2 + 2a\alpha + b = f'(\alpha)$}{identificación de coeficientes}
+\F{\M{y = x^3 + \dfrac{f''(\alpha)}{2}\,x^2 + f'(\alpha)\,x}}{casilla \cnum{E} $= 2$}
+\end{Cuenta}
+
+\Parte{Ejemplo \cnum{4}.}{Reducción de $f(x) = x^3 - 12x^2 + 48x - 68$ a $y = x^3$}
+% verif: limpiar
+% verif dato: f(x) = x**3 - 12*x**2 + 48*x - 68
+% verif: alpha = 4; beta = -4
+\begin{Cuenta}
+\F{\M{f''(x) = 6x - 24 = 6(x - 4)}}{lineal: se anula solo en $x = 4$, que fija $\alpha$}
+\F{\Ini{f'(x)}{= 3x^2 - 24x + 48 = 3(x^2 - 8x + 16)}}{derivada de \cnum{4}}
+\F{\Sig{= 3(x - 4)^2}}{también se anula en $x = 4$}
+\F{Así $f''(4) = 0$ y $f'(4) = 0$}{casillas \cnum{G} y \cnum{F}}
+\F{\Ini{f(4)}{= 4^3 - 12 \cdot 4^2 + 48 \cdot 4 - 68}}{ordenada en \cnum{4}}
+\F{\Sig{= 64 - 192 + 192 - 68 = -4}}{}
+\F{Trasladando $(4, -4)$ al origen, la ecuación queda $y = x^3 + \dfrac{0}{2}\,x^2 + 0 \cdot x = x^3$}{casillas \cnum{H} $= 4$, \cnum{I} $= -4$}
+\F{Comprobación: $(x - 4)^3 - 4 = x^3 - 12x^2 + 48x - 64 - 4 = f(x)$}{forma centrada directa}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{A}{3}\Valor{B}{2}\Valor{C}{6}\Valor{D}{2}\Valor{E}{2}\Valor{F}{4}\Valor{G}{4}\Valor{H}{4}\Valor{I}{$-4$}}
+
+\begin{Discusion}
+\Apartado{El desarrollo de Taylor cúbico y la forma directa de \cnum{4}}
+Al reemplazar $x$ por $x - \alpha$ en la ecuación trasladada (y notar que $f^{\prime\prime\prime}(\alpha) = 6 = 3!$), se obtiene el \textbf{polinomio de Taylor} exacto de toda cúbica mónica alrededor de $\alpha$:
+\[ f(x) = f(\alpha) + f'(\alpha)(x - \alpha) + \frac{f''(\alpha)}{2!}(x - \alpha)^2 + \frac{f'''(\alpha)}{3!}(x - \alpha)^3. \]
+En \cnum{4}, como $f(4) = -4$, $f^{\prime}(4) = 0$, $f^{\prime\prime}(4) = 0$ y $f^{\prime\prime\prime}(4) = 6$, esta fórmula reproduce en un paso $f(x) = -4 + (x - 4)^3$.
+
+La misma lectura de un polinomio por su desarrollo en un punto reaparece en otros problemas. «Tangente al eje $x$ en $x = r$» significa que se anulan los coeficientes de orden 0 y 1 del desarrollo en $r$, es decir, $f(r) = f^{\prime}(r) = 0$ (\VerProblema{B2015-3}; \VerHerramienta{ALG.RESTO}). En grado 2, el desarrollo en la abscisa $h$ del vértice, donde $f^{\prime}(h) = 0$, es la forma vértice $f(x) = f(h) + \frac{f''(h)}{2}(x - h)^2$ (\VerProblema{B2010-1}). La regla del signo opuesto del Paso 2 rige igual en una parábola: en la ecuación se sustituye con el signo contrario, mientras que sus puntos, como el foco, se mueven con el vector de la traslación (\VerProblema{B2025-1-3}). Los cortes con una recta y la media de los extremos se tratan en la \VerHerramienta{CAL.INFLEX}.
+
+\Apartado{Simetría central en $\alpha = -a/3$ y familias de cúbicas}
+En toda cúbica mónica $f(x) = x^3 + ax^2 + bx + c$, la ecuación $f^{\prime\prime}(\alpha) = 6\alpha + 2a = 0$ fija un único punto de inflexión $\alpha = -a/3$ (\VerHerramienta{CAL.INFLEX}). Al trasladarlo al origen desaparece el término en $x^2$ y queda la función impar $y = x^3 + px$, con $p = f'(-a/3) = b - a^2/3$:
+\begin{Lista}
+\item si $p < 0$, la cúbica tiene un máximo y un mínimo locales simétricos respecto de $(\alpha, f(\alpha))$;
+\item si $p = 0$ (como en \cnum{4}, donde $48 - (-12)^2/3 = 0$), la trasladada es $y = x^3$, creciente con tangente horizontal en el punto de inflexión;
+\item si $p > 0$, la función es estrictamente creciente sin tangentes horizontales.
+\end{Lista}
+
+\Apartado{Método directo para las casillas \cnum{F}–\cnum{I}}
+\begin{MetodoDirecto}{Completar el cubo}{≈ 30 s · cuando los tres primeros términos forman $(x - \alpha)^3$}
+\begin{Cuenta}
+\F{\M{x^3 - 12x^2 + 48x - 68 = (x - 4)^3 - 4}}{$12 = 3 \cdot 4$, $48 = 3 \cdot 4^2$, $4^3 = 64$}
+\F{De $f(x) = (x - 4)^3 - 4$ se lee al instante $\alpha = 4$, $f(4) = -4$ y $f'(4) = f''(4) = 0$}{}
+\end{Cuenta}
+\end{MetodoDirecto}
+Si $p = b - a^2/3 \neq 0$, el método de derivadas sigue dando el punto de inflexión $\alpha = -a/3$, pero la curva trasladada es $y = x^3 + px$ y no $y = x^3$.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{El coeficiente de $x$ en la ecuación trasladada es $f'(\alpha)$; por analogía, el de $x^2$ sería $f''(\alpha)$ sin dividir, de modo que $y = x^3 + f''(\alpha)\,x^2 + f'(\alpha)\,x$ y \cnum{E} $= 1$.}
+\DondeError{El coeficiente de $x^2$ es $3\alpha + a$, la mitad de $f''(\alpha) = 6\alpha + 2a$: el divisor es $2! = 2$, no $1! = 1$ (el del término en $x$) ni $3! = 6$ (el del término en $x^3$). En general, el coeficiente de $x^k$ es $f^{(k)}(\alpha)/k!$.}
+\Comprobacion{Con $f(x) = x^3$ se tiene $f''(\alpha) = 6\alpha$ y, al desarrollar, $(x + \alpha)^3 - \alpha^3 = x^3 + 3\alpha x^2 + 3\alpha^2 x$: el coeficiente $3\alpha$ es la mitad de $f''(\alpha)$ y \cnum{E} $= 2$. Para \cnum{H} e \cnum{I} basta evaluar $f(4) = 64 - 192 + 192 - 68 = -4$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Trasladar $y = f(x)$ para llevar $(\alpha, f(\alpha))$ al origen equivale a sustituir $x \mapsto x + \alpha$ e $y \mapsto y + f(\alpha)$, obteniendo $y = f(x + \alpha) - f(\alpha)$ (signo contrario al desplazamiento).
+\Regla Toda cúbica mónica cumple $f(x + \alpha) - f(\alpha) = x^3 + \frac{f''(\alpha)}{2}\,x^2 + f'(\alpha)\,x$, equivalente a su desarrollo de Taylor alrededor de $\alpha$.
+\Regla El término cuadrático se anula únicamente en el punto de inflexión $\alpha = -a/3$ ($f^{\prime\prime}(\alpha) = 0$); si además $f^{\prime}(\alpha) = 0$, la curva se escribe $f(x) = (x - \alpha)^3 + f(\alpha)$ y se traslada exactamente a $y = x^3$.
+\end{LoQueTeLlevas}

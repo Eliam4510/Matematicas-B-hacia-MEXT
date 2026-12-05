@@ -1,0 +1,61 @@
+% =====================================================================
+%  Para profundizar · MEXT 2019 · Sección 1 · Pregunta 6 (B2019-1-6)
+%  Empieza SIEMPRE con \Puente{…} y cierra con «Dónde ahorra tiempo».
+% =====================================================================
+\begin{ParaProfundizar}{Cifras de $a^n$, primera cifra y margen de error de las aproximaciones}
+\Puente{En el problema, hallar la primera cifra de $6^{100}$ exigió acotar $\log_{10} 7$ sin tablas y controlar un error de redondeo amplificado cien veces. Las mismas técnicas permiten reconstruir casi toda la tabla decimal a partir de solo $\log_{10} 2$ y $\log_{10} 3$, analizar potencias negativas $a^{-n}$ y saber cuándo cuatro decimales bastan en el examen.}
+Solo con $\log_{10} 2$ y $\log_{10} 3$, las identidades fijan $\log_{10} 4, 5, 6, 8, 9$ de forma exacta y \idea{las potencias de $7$ encierran $\log_{10} 7$ con precisión de milésimas}.
+
+\begin{Formula}
+\Entrada{Regla general y margen de error.}Para todo $N > 0$, sean $k = \lfloor \log_{10} N \rfloor \in \mathbb{Z}$ y $r = \log_{10} N - k \in [0, 1)$.
+Si $k \ge 0$, $N$ tiene $k + 1$ cifras enteras; si $k < 0$, el primer decimal no nulo de $N$ aparece en el $(-k)$.º lugar decimal. En ambos casos, esa primera cifra significativa es el único dígito $d \in \{1, \ldots, 9\}$ tal que
+\[ \log_{10} d \le r < \log_{10}(d + 1). \]
+Si $\log_{10} a = m + p\log_{10} 2 + q\log_{10} 3$ ($m, p, q \in \mathbb{Z}$) se evalúa con aproximaciones redondeadas de error $\le \varepsilon$ cada una (el entero $m$ es exacto y no añade error), para todo $n \in \mathbb{Z}$ el error en $\log_{10} a^n$ cumple
+\[ \lvert \Delta \rvert \le \lvert n \rvert\,(\lvert p \rvert + \lvert q \rvert)\,\varepsilon. \]
+\end{Formula}
+
+\Subtema{Margen de error de los umbrales $\log_{10} d$}
+La tabla de la Herramienta, con $\log_{10} 4, 5, 6, 8, 9$ en función de $\log_{10} 2$ y $\log_{10} 3$, hereda el error de los datos ($\le 0.00005$ cada uno). Por la regla anterior, $\log_{10} 5$ tiene error $\le 0.00005$; $\log_{10} 4$, $\log_{10} 6$ y $\log_{10} 9$, $\le 0.0001$; y $\log_{10} 8$, $\le 0.00015$. Solo el primo $7$ queda fuera del grupo generado por $2$, $3$ y $10$.
+
+\Subtema{Acotación de $\log_{10} 7$ mediante potencias de $7$}
+Para encerrar $\log_{10} 7$ sin tablas, se comparan potencias pequeñas de $7$ con productos cercanos formados solo por $2$, $3$ y $10$. La cota inferior $7^2 > 48$, que da $\log_{10} 7 > 0.840425$, ya se obtuvo en la Solución del problema; aquí se añaden la cota superior y las potencias cuartas:
+\begin{Cuenta}
+\F{$7^2 = 49 < 50 = \dfrac{100}{2}$:\newline
+   \Ini{\log_{10} 7}{< \dfrac{2 - \log_{10} 2}{2} \le \dfrac{2 - 0.30095}{2} = 0.849525}}{cota superior rápida}
+\F{$7^4 = 2401 > 2400 = 2^3 \cdot 3 \cdot 10^2$:\newline
+   \Ini{\log_{10} 7}{> \dfrac{2 + 3\log_{10} 2 + \log_{10} 3}{4}}}{refinamiento inferior}
+\F{\Sig{\ge \dfrac{2 + 3 \cdot 0.30095 + 0.47705}{4} = 0.844975}}{}
+\F{$7^4 = 2401 < 2430 = 3^5 \cdot 10$:\newline
+   \Ini{\log_{10} 7}{< \dfrac{1 + 5\log_{10} 3}{4}}}{refinamiento superior}
+\F{\Sig{\le \dfrac{1 + 5 \cdot 0.47715}{4} = 0.8464375}}{}
+\end{Cuenta}
+Con $48 < 7^2 < 50$ se obtiene ya $0.8404 < \log_{10} 7 < 0.8496$; con $2400 < 7^4 < 2430$, el intervalo se estrecha a menos de $0.0015$ alrededor del valor real $\log_{10} 7 \approx 0.8451$.
+
+\Subtema{Propagación del error de redondeo al multiplicar por $n$}
+Sean $\alpha_2 = 0.3010$ y $\alpha_3 = 0.4771$. Como ambos valores están redondeados a la cuarta cifra decimal, $\lvert \log_{10} 2 - \alpha_2 \rvert \le 0.00005$ y $\lvert \log_{10} 3 - \alpha_3 \rvert \le 0.00005$; además, ambos valores reales quedan estrictamente por debajo de $\alpha_2 + 0.00005$ y $\alpha_3 + 0.00005$ (como en la Solución), de modo que, con $p, q \ge 0$ y $n > 0$, el extremo superior del intervalo resultante se excluye. Al escribir $\log_{10} a = m + p\log_{10} 2 + q\log_{10} 3$ ($m, p, q \in \mathbb{Z}$), el entero $nm$ es exacto y se cancela:
+\begin{Cuenta}
+\F{\M{\lvert \log_{10} a^n - n(m + p\alpha_2 + q\alpha_3) \rvert}}{sustituir $\log_{10} a$}
+\F{\SigA{= \lvert n \rvert\,\lvert p(\log_{10} 2 - \alpha_2) + q(\log_{10} 3 - \alpha_3) \rvert}}{$nm$ exacto; factorizando $\lvert n \rvert$}
+\F{\SigA{\le \lvert n \rvert\,(\lvert p \rvert + \lvert q \rvert) \cdot 0.00005}}{desigualdad triangular}
+\F{Para $6^{100}$ ($p = q = 1$, $n = 100$): \M{\lvert \Delta \rvert \le 0.00005 \cdot 100 \cdot 2 = 0.01}}{intervalo $[77.80, 77.82)$: $\lvert \Delta \rvert \le 0.01$, extremo superior excluido}
+\F{El valor real es $\log_{10} 6^{100} \approx 77.8151$, con desvío $+0.0051 \in [-0.01, 0.01]$}{$6^{100} \approx 6.533 \cdot 10^{77}$}
+\F{Para $6^{1000}$ ($n = 1000$): \M{\lvert \Delta \rvert \le 0.00005 \cdot 1000 \cdot 2 = 0.1}}{ya supera $\log_{10}(7/6) \approx 0.067$}
+\end{Cuenta}
+En $6^{100}$, el intervalo $[0.80, 0.82)$ queda separado de $\log_{10} 6$ (menor que $0.7782$) y de $\log_{10} 7$ (mayor que $0.8404$) por más de $0.02$, de modo que la respuesta queda certificada. En cambio, con $n = 1000$ el margen $\pm 0.1$ es más ancho que el intervalo $(\log_{10} 6, \log_{10} 7)$ (de longitud $\log_{10}\frac{7}{6} \approx 0.067$) y cuatro decimales ya no bastarían si la parte fraccionaria cayera cerca de una frontera. En el propio $6^{1000}$ todavía bastan: el intervalo $[778.0, 778.2)$ (de $\lvert \Delta \rvert \le 0.1$, con el extremo superior excluido por la misma razón) da $779$ cifras y una parte fraccionaria menor que $0.2 < \log_{10} 2$, es decir, primera cifra $1$.
+
+\Subtema{Una prueba exacta sin logaritmos}
+Si se reconoce que $6^9 = 10077696$ queda apenas por encima de $10^7$, el problema se resuelve sin los datos de $\log_{10} 2$ y $\log_{10} 3$. Es una curiosidad de este número: no se extiende a otras potencias y el método logarítmico es más rápido.
+\begin{Cuenta}
+\F{$6^9 = 10077696$: $10^7 < 6^9 < 1.01 \cdot 10^7 \implies 10^{77} < 6^{99} < 1.01^{11} \cdot 10^{77}$}{potencia $11$; $6^9 = 216^3$}
+\F{$1.01 \cdot 0.99 = 0.9999 < 1$, luego $1.01^{11} < \dfrac{1}{0.99^{11}}$}{$1.01 < 1/0.99$}
+\F{Bernoulli, $(1 - x)^n \ge 1 - nx$ con $0 \le x \le 1$: $0.99^{11} \ge 0.89$ y $\dfrac{1}{0.99^{11}} \le \dfrac{100}{89} < \dfrac{7}{6}$}{$600 < 623$}
+\F{\M{6 \cdot 10^{77} < 6^{100} < 7 \cdot 10^{77}}}{multiplicando por $6$: $78$ cifras y dígito $6$}
+\end{Cuenta}
+
+\Subtema{Dónde ahorra tiempo en el examen}
+\begin{Lista}
+\item \VerProblema{B2017-1-1}: reunir factores $2$ y $5$ hasta formar una potencia de $10$, es decir, la identidad $\log_{10} 2 + \log_{10} 5 = 1$ con la que se construye la tabla de $\log_{10} d$.
+\item \VerProblema{B2020-1-1}: acotación de un logaritmo entre dos enteros consecutivos con potencias de la base, como en el número de cifras.
+\item \VerProblema{B2025-1-1}: comparación de valores sin calculadora, encajándolos entre referencias conocidas, la misma destreza que ubicar $r$ entre $\log_{10} d$ y $\log_{10}(d + 1)$.
+\end{Lista}
+\end{ParaProfundizar}

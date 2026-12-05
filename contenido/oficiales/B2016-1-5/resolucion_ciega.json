@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "12"
+ ],
+ "notas": "Leida la figura del enunciado, los 6 pasos minimos van por columnas consecutivas; DP por columnas: 1,(1,1),(2,2,1),(2,3),(2,3,2),(7,5),12; tambien por caminos con sympy/python."
+}

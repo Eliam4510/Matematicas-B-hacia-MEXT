@@ -1,0 +1,112 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2010 · Problema 3 (B2010-3)
+%  Por práctica: 1–3 pistas graduadas, Respuesta, solución completa en
+%  Cuenta y «Si se obtuvo…». Cada SolucionPractica empieza con el
+%  contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Resolver la desigualdad cuadrática y escribir $|x - 1| < a$ como el intervalo $(1 - a, 1 + a)$.}
+\Pista{«Necesaria» es la inclusión $Q \subseteq P$; «suficiente», $P \subseteq Q$.}
+\Pista{Comparar los extremos con $\le$: dos desigualdades para $a$ en cada caso, y vale la más exigente.}
+\Respuesta[Las opciones que se marcan son \cnum{3} para A, \cnum{2} para B, \cnum{6} para C y \cnum{7} para D.]{\Valor{A}{$-2$}\Valor{B}{$3$}\Valor{C}{$a \ge 3$}\Valor{D}{$0 < a \le 2$}}
+\begin{Cuenta}
+\F{\M{x^2 - x - 6 = (x - 3)(x + 2)}}{raíces $-2$ y $3$: suma $1$, producto $-6$}
+\F{\M{(x - 3)(x + 2) < 0 \iff -2 < x < 3}}{producto negativo: entre las raíces; A vale $-2$ y B vale $3$}
+\F{\M{|x - 1| < a \iff 1 - a < x < 1 + a}}{intervalo de centro $1$ y radio $a$}
+\F{Necesaria: \M{(-2, 3) \subseteq (1 - a, 1 + a)}, es decir, \M{1 - a \le -2 \quad\text{y}\quad 3 \le 1 + a}}{$Q \subseteq P$: extremos con $\le$}
+\F{\M{a \ge 3 \quad\text{y}\quad a \ge 2}, es decir, \M{a \ge 3}}{vale la condición más exigente}
+\F{Suficiente: \M{(1 - a, 1 + a) \subseteq (-2, 3)}, es decir, \M{-2 \le 1 - a \quad\text{y}\quad 1 + a \le 3}}{$P \subseteq Q$: sentido contrario}
+\F{\M{a \le 3 \quad\text{y}\quad a \le 2}; con $a > 0$, \M{0 < a \le 2}}{la más exigente; $a$ es positivo}
+\F{Distancias de $1$ a los extremos: $1 - (-2) = 3$ y $3 - 1 = 2$}{necesaria, la mayor; suficiente, la menor}
+\end{Cuenta}
+\SiSeObtuvo{C: $0 < a \le 2$ y D: $a \ge 3$}{se intercambiaron «necesaria» y «suficiente». Con $a = 1$, que cumple $0 < a \le 2$, el número $x = -1.5$ está en $Q$ y no en $P = (0, 2)$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{El intervalo $|x - 1| < 3$ es $(-2, 4)$.}
+\Pista{«Necesaria y suficiente» significa que los dos conjuntos son iguales: los extremos coinciden.}
+\Pista{El conjunto de $x^2 - 2x - k < 0$ es el intervalo entre las raíces del polinomio: deben ser $-2$ y $4$.}
+\Respuesta{$k = 8$.}
+\begin{Cuenta}
+\F{\M{|x - 1| < 3 \iff -2 < x < 4}}{intervalo de centro $1$ y radio $3$}
+\F{Si $k > -1$, $x^2 - 2x - k$ tiene dos raíces y es negativo entre ellas; si $k \le -1$, el conjunto es vacío y no es $(-2, 4)$}{coeficiente principal positivo; discriminante $4 + 4k$}
+\F{Conjuntos iguales: las raíces de $x^2 - 2x - k$ son $-2$ y $4$}{$P = Q$: necesaria y suficiente}
+\F{Suma de las raíces: $-2 + 4 = 2$, la misma que la de $x^2 - 2x - k$}{Vieta: la suma vale $2$ para todo $k$, y la pareja $-2$, $4$ la cumple; con otra suma ningún $k$ serviría}
+\F{Producto de las raíces: \M{-k = (-2) \cdot 4 = -8}, es decir, \M{k = 8}}{Vieta: el producto es $-k$}
+\F{Comprobación: \M{x^2 - 2x - 8 = (x - 4)(x + 2) < 0 \iff -2 < x < 4}}{coincide con $|x - 1| < 3$}
+\end{Cuenta}
+\SiSeObtuvo{$k = -8$}{se igualó $k$, y no $-k$, al producto de las raíces. Con $k = -8$ el polinomio es $x^2 - 2x + 8$, siempre positivo, y el conjunto de $x^2 - 2x - k < 0$ es vacío.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Escribir cada condición como un conjunto: raíces, intervalos o semirrectas.}
+\Pista{«$p$ es necesaria para $q$» es $Q \subseteq P$; «suficiente», $P \subseteq Q$.}
+\Pista{Si no vale ninguna inclusión, la respuesta es «ninguna de las dos»; si valen las dos, «necesaria y suficiente».}
+\Respuesta{(1) Necesaria. (2) Suficiente. (3) Necesaria y suficiente. (4) Ninguna de las dos. (5) Necesaria.}
+\begin{Cuenta}
+\F{(1) \M{x^2 - 4x + 3 = (x - 1)(x - 3)}: $P = \{1, 3\}$ y $Q = \{1\}$}{raíces $1$ y $3$}
+\F{$Q \subseteq P$ y $P \not\subseteq Q$: necesaria, no suficiente}{$x = 3$ cumple $p$ y no $q$}
+\F{(2) \M{x^2 > 1 \iff x < -1 \ \text{o}\ x > 1}: $P = (1, +\infty)$ y $Q = (-\infty, -1) \cup (1, +\infty)$}{$|x| > 1$}
+\F{$P \subseteq Q$ y $Q \not\subseteq P$: suficiente, no necesaria}{$x = -2$ cumple $q$ y no $p$}
+\F{(3) \M{|x - 1| < 2 \iff -1 < x < 3}: $P = (-1, 3)$}{centro $1$, radio $2$}
+\F{\M{x^2 - 2x - 3 = (x + 1)(x - 3) < 0 \iff -1 < x < 3}: $Q = (-1, 3)$}{entre las raíces}
+\F{$P = Q$: necesaria y suficiente}{doble inclusión}
+\F{(4) $P = (-2, 2)$ y $Q = (1, +\infty)$; $x = 3$ está en $Q$ y no en $P$, y $x = -1$ está en $P$ y no en $Q$}{ninguna inclusión: ni necesaria ni suficiente}
+\F{(5) \M{|x - 1| \le 2 \iff -1 \le x \le 3}: $P = [-1, 3]$, y $Q = (-1, 3)$ como en (3)}{ahora los extremos $-1$ y $3$ sí pertenecen a $P$}
+\F{$Q \subseteq P$, pero $P \not\subseteq Q$: necesaria, no suficiente}{$x = -1$ cumple $p$ y no $q$}
+\end{Cuenta}
+\SiSeObtuvo{(2) «necesaria»}{se invirtió el sentido de la implicación. $x^2 > 1$ no obliga a $x > 1$: $x = -2$ la cumple.}
+\SiSeObtuvo{(5) «necesaria y suficiente»}{se trató $P$ como abierto, igual que en (3). Pero $x = -1$ cumple $p$, pues $\lvert -1 - 1 \rvert = 2 \le 2$, y no cumple $q$, pues $(-1)^2 - 2(-1) - 3 = 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Resolver cada ecuación y escribir $P$ y $Q$ como conjuntos de soluciones. La raíz cuadrada es no negativa: al elevar al cuadrado puede aparecer una raíz extraña (\VerHerramienta{ALG.RAD}).}
+\Pista{«$p$ es necesaria para $q$» es $Q \subseteq P$; «suficiente», $P \subseteq Q$. Comparar los dos conjuntos en cada inciso.}
+\Pista{En el inciso (2), la condición $x \ge 0$ que lleva $q$ es la misma que exige la raíz en $p$: ver qué hace con la raíz extraña.}
+\Respuesta{(1) $p$ es suficiente, pero no necesaria, para $q$; la solución de $q$ que no cumple $p$ es $x = -1$. (2) $p$ es necesaria y suficiente para $q$.}
+\begin{Cuenta}
+\F{(1) \M{\sqrt{x + 2} = x \iff x + 2 = x^2 \ \text{y}\ x \ge 0}}{raíz no negativa: se eleva al cuadrado con la condición $x \ge 0$ (\VerHerramienta{ALG.RAD})}
+\F{\M{x^2 - x - 2 = (x - 2)(x + 1) = 0}: $x = 2$ o $x = -1$}{raíces: suma $1$, producto $-2$}
+\F{$x = 2$ cumple $x \ge 0$ y $x = -1$ no: $P = \{2\}$}{$\sqrt{4} = 2$; $\sqrt{1} = 1 \ne -1$: raíz extraña}
+\F{$Q = \{-1,\ 2\}$ y $P = \{2\}$: $P \subseteq Q$ y $Q \not\subseteq P$}{$x = -1$ cumple $q$ y no $p$}
+\F{$p$ es suficiente para $q$, y no es necesaria}{$P \subseteq Q$ sin igualdad}
+\F{(2) \M{\sqrt{x + 6} = x \iff x + 6 = x^2 \ \text{y}\ x \ge 0}}{misma regla}
+\F{\M{x^2 - x - 6 = (x - 3)(x + 2) = 0}: $x = 3$ o $x = -2$}{raíces: suma $1$, producto $-6$}
+\F{$P = \{3\}$, pues $\sqrt{3 + 6} = 3$ y $x = -2$ no cumple $x \ge 0$. $Q = \{3\}$, pues $q$ ya incluye $x \ge 0$}{la condición de $q$ elimina la raíz extraña $-2$}
+\F{$P = Q$: $p$ es necesaria y suficiente para $q$}{doble inclusión}
+\end{Cuenta}
+\SiSeObtuvo{(1) «necesaria y suficiente»}{se resolvió $x^2 - x - 2 = 0$ sin comprobar el signo de $x$. La raíz $x = -1$ no cumple $\sqrt{x + 2} = x$, pues $\sqrt{1} = 1 \neq -1$, y queda fuera de $P$.}
+\SiSeObtuvo{(1) «necesaria»}{se invirtió el sentido de la inclusión. «Necesaria» pide $Q \subseteq P$, y $-1 \in Q$ no está en $P$; lo que vale es $P \subseteq Q$, es decir, «suficiente».}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{Resolver la cuadrática para escribir $Q$ como intervalo, y escribir $|x - c| < a$ como el intervalo $(c - a,\ c + a)$.}
+\Pista{«Necesaria» es $Q \subseteq P$ y «suficiente» es $P \subseteq Q$: cada inclusión da dos desigualdades entre $a$ y las distancias de $c$ a los extremos de $Q$. Calcular esas distancias en (1) y en (2).}
+\Pista{Comparar las dos distancias en cada inciso. En (3), los valores de $a$ sin ninguna inclusión quedan entre la menor y la mayor de las dos distancias: la longitud es su diferencia, que se escribe con un valor absoluto.}
+\Respuesta{(1) Necesaria: $a \ge 5$. Suficiente: $0 < a \le 5$. Necesaria y suficiente: solo $a = 5$. (2) Necesaria: $a \ge 6$. Suficiente: $0 < a \le 4$. Nunca ambas; con $4 < a < 6$ no es ni necesaria ni suficiente. (3) La longitud es $2\,|c - 2|$, el doble de la distancia de $c$ al punto medio $2$ de $Q$ (vale $0$ en (1) y $2$ en (2)); es $6$ si $c = -1$ o $c = 5$.}
+\begin{Cuenta}
+\F{\M{x^2 - 4x - 21 = (x - 7)(x + 3) < 0 \iff -3 < x < 7}: $Q = (-3,\ 7)$}{raíces $-3$ y $7$: suma $4$, producto $-21$; producto negativo, entre las raíces}
+\F{\M{|x - c| < a \iff c - a < x < c + a}}{intervalo de centro $c$ y radio $a$}
+\F{(1) Con $c = 2$, las distancias a los extremos son $2 - (-3) = 5$ y $7 - 2 = 5$}{iguales: el $2$ es el punto medio de $Q$}
+\F{Necesaria: \M{2 - a \le -3 \ \text{y}\ 7 \le 2 + a}, es decir, \M{a \ge 5 \ \text{y}\ a \ge 5}: vale $a \ge 5$}{$Q \subseteq P$: extremos con $\le$}
+\F{Suficiente: \M{-3 \le 2 - a \ \text{y}\ 2 + a \le 7}, es decir, \M{a \le 5 \ \text{y}\ a \le 5}: con $a > 0$, $0 < a \le 5$}{$P \subseteq Q$: sentido contrario}
+\F{Necesaria y suficiente: $a \ge 5$ y $a \le 5$, es decir, $a = 5$, con $P = (-3,\ 7) = Q$}{las dos cotas se tocan en un solo valor}
+\F{(2) Con $c = 1$, las distancias son $1 - (-3) = 4$ y $7 - 1 = 6$}{distintas: el $1$ no es el punto medio de $Q$}
+\F{Necesaria: \M{1 - a \le -3 \ \text{y}\ 7 \le 1 + a}, es decir, \M{a \ge 4 \ \text{y}\ a \ge 6}: vale $a \ge 6$}{$Q \subseteq P$: la mayor distancia}
+\F{Suficiente: \M{-3 \le 1 - a \ \text{y}\ 1 + a \le 7}, es decir, \M{a \le 4 \ \text{y}\ a \le 6}: con $a > 0$, $0 < a \le 4$}{$P \subseteq Q$: la menor distancia}
+\F{No hay $a$ con $a \ge 6$ y $a \le 4$; si $4 < a < 6$, no vale ninguna inclusión}{las cotas no se tocan: queda una franja de valores}
+\F{Con $a = 5$, que en (1) servía: $P = (-4,\ 6)$, y $6.5 \in Q \setminus P$ y $-3.5 \in P \setminus Q$}{$6 < 6.5 < 7$ y $-4 < -3.5 < -3$: ni $Q \subseteq P$ ni $P \subseteq Q$}
+\F{(3) El punto medio de $Q$ es $(-3 + 7)/2 = 2$: en (1) el centro lo es y las dos distancias coinciden; en (2), no}{propiedad: el centro es el punto medio de $Q$}
+\F{Con $-3 < c < 7$, las distancias de $c$ a los extremos de $Q$ son $c - (-3) = c + 3$ y $7 - c$, las dos positivas}{el centro está dentro de $Q$}
+\F{Necesaria: $a \ge \max(c + 3,\ 7 - c)$. Suficiente: $0 < a \le \min(c + 3,\ 7 - c)$}{las desigualdades de (1) y (2) con el centro $c$: la mayor y la menor distancia}
+\F{Ni necesaria ni suficiente: \M{\min(c + 3,\ 7 - c) < a < \max(c + 3,\ 7 - c)}}{no vale ninguna de las dos inclusiones}
+\F{Longitud: \M{\max - \min = \bigl|(c + 3) - (7 - c)\bigr| = |2c - 4| = 2\,|c - 2|}}{el mayor menos el menor de dos números es el valor absoluto de su diferencia}
+\F{$|c - 2|$ es la distancia de $c$ al punto medio $2$: la franja mide el doble de lo que el centro se aparta del punto medio}{con $c = 2$ mide $0$ y solo queda $a = 5$, necesaria y suficiente}
+\F{Comprobación: con $c = 2$, $2 \cdot 0 = 0$, como en (1); con $c = 1$, $2 \cdot 1 = 2$, la longitud de $4 < a < 6$ en (2)}{coincide con los incisos anteriores}
+\F{\M{2\,|c - 2| = 6 \iff |c - 2| = 3 \iff c = -1 \ \text{o}\ c = 5}}{los dos valores están entre $-3$ y $7$}
+\F{Con $c = 5$, las distancias son $8$ y $2$; con $c = -1$, son $2$ y $8$: en los dos casos la franja es $2 < a < 8$}{longitud $8 - 2 = 6$}
+\end{Cuenta}
+\SiSeObtuvo{solo $c = 5$ en el inciso (3)}{se escribió la longitud como $2c - 4$, sin valor absoluto, lo que solo vale para $c \ge 2$. Para $c < 2$ la mayor distancia es $7 - c$ y la longitud es $4 - 2c$, que vale $6$ en $c = -1$.}
+\SiSeObtuvo{(2) «necesaria y suficiente con $a = 5$»}{se copió el resultado de (1) sin recalcular las distancias. Con el centro $1$, $P = (-4,\ 6)$ no contiene a $Q$ ni está contenido en $Q$.}
+\SiSeObtuvo{(1) «necesaria: $0 < a \le 5$; suficiente: $a \ge 5$»}{se intercambiaron «necesaria» y «suficiente». Con $a = 1$, que cumple $0 < a \le 5$, el número $x = 0$ está en $Q$ y no en $P = (1,\ 3)$.}
+\end{SolucionPractica}

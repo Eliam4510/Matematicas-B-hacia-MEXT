@@ -1,0 +1,21 @@
+{
+  "id": "B2014-1-2",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "ALG.BINOM",
+    "ALG.RACI"
+  ],
+  "problemas_citados": [
+    "B2009-1-2",
+    "B2017-1-5"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "notas": "",
+  "nivel_combinada": 2,
+  "nivel_inversa": 2
+}

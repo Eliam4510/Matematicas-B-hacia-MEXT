@@ -1,0 +1,26 @@
+{
+  "id": "B2010-3",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "ALG.LOGICA",
+    "ALG.RAD",
+    "ALG.VABS"
+  ],
+  "problemas_citados": [
+    "B2019-1-4",
+    "B2016-1-4",
+    "B2006-1-1",
+    "B2009-1-3"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 2,
+  "notas": "",
+  "nivel_combinada": 2,
+  "nivel_intencion": 3
+}

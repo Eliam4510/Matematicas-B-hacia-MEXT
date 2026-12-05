@@ -1,0 +1,51 @@
+% Figura de Para profundizar: segmento parabólico y triángulo
+% de Arquímedes. Ventana x en [-2, 4], y en [-3, 10]; misma escala que la
+% figura de la solución (7 mm y 3.5 mm por unidad). Región en rosa (como el
+% Chart); en gris se lee como un gris claro distinto del papel.
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=5.1mm, y=2.85mm,
+  xmin=-2, xmax=4, ymin=-3, ymax=10,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-2mm},
+  xtick={-1,1,3}, ytick=\empty,
+  xticklabels={$-1$,$1$,$3$},
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm, fill=papel},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.06)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.04)}, anchor=south, inner sep=1pt},
+]
+% segmento parabólico entre x = -1 y x = 3
+\addplot[name path=par, draw=none, domain=-1:3, samples=80] {x^2};
+\addplot[name path=sec, draw=none, domain=-1:3, samples=2] {2*x+3};
+\addplot[fill=rosa, draw=none] fill between[of=sec and par];
+% parábola; secante discontinua, como en la figura de la solución (en gris se distingue
+% de la tangente continua sin depender del color)
+\addplot[line width=.7pt, color=tinta, domain=-2:sqrt(10), samples=120, smooth] {x^2};
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-2:3.5, samples=2] {2*x + 3};
+% tangente y = 2x - 1 (fina, azul)
+\addplot[line width=.6pt, color=azul, domain=0.15:4, samples=2] {2*x - 1}
+  node[pos=.88, sloped, below, inner sep=1.2pt, text=azul, font=\sffamily\fontsize{8}{9}\selectfont] {tangente};
+% triángulo ABT: los lados AT y TB en punteado fino (AB es la secante)
+\draw[line width=.6pt, color=gris80, line cap=round, dash pattern=on 0pt off 1.1pt]
+  (axis cs:-1,1) -- (axis cs:1,1) -- (axis cs:3,9);
+% puntos
+\fill[tinta] (axis cs:-1,1) circle[radius=.55mm];
+\fill[tinta] (axis cs:3,9) circle[radius=.55mm];
+\fill[azul] (axis cs:1,1) circle[radius=.6mm];
+% rótulos
+\node[anchor=east, inner sep=1.4pt] at (axis cs:-1.08,1.15) {A};
+\node[anchor=west, inner sep=1.4pt] at (axis cs:3.1,9.1) {B};
+% T debajo y a la derecha de su punto, fuera del eje y de la marca 1
+\node[anchor=west, inner sep=0pt] at (axis cs:1.2,0.58) {T};
+% S fuera de la región, en línea, con una línea de referencia a la parte
+% sombreada que queda fuera del triángulo (no es el área del triángulo)
+\node[anchor=west, inner sep=0pt] (S) at (axis cs:2.05,-2.1) {$S = 32/3$};
+\draw[line width=.35pt, color=gris60] ([xshift=1.2mm, yshift=.6mm]S.north west) -- (axis cs:2.12,4.98);
+\fill[color=gris60] (axis cs:2.12,4.98) circle[radius=.3mm];
+\node[anchor=west, inner sep=1pt] at (axis cs:-1.95,5.7) {$y = x^2$};
+\node[anchor=north east, inner sep=1.2pt] at (axis cs:0,0) {O};
+\end{axis}
+\end{tikzpicture}%

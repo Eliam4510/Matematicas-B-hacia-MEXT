@@ -1,0 +1,8 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "4(r^{2}-t^{2})",
+    "\\dfrac{16}{3}r^{3}"
+  ],
+  "notas": "Seccion z=t: cuadrado |x|,|y|<=sqrt(r^2-t^2), lado 2sqrt(r^2-t^2); V=integral de -r a r de 4(r^2-t^2)dt."
+}

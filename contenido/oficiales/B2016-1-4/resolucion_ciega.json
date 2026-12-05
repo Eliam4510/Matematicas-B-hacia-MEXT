@@ -1,0 +1,9 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "1",
+  "0",
+  "0"
+ ],
+ "notas": "Contrarreciproca de (M=2 => N=2) da la conclusion 1. Contraejemplo: conjunto {211,112} cumple las premisas y refuta las conclusiones 2 y 3."
+}

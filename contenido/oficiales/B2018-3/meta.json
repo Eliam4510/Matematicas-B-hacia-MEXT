@@ -1,0 +1,25 @@
+{
+  "id": "B2018-3",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [
+    "solucion",
+    "triangulo"
+  ],
+  "herramientas_citadas": [
+    "CAL.TFC",
+    "CAL.TVM",
+    "CAL.INTDEF",
+    "TRI.TANSUM"
+  ],
+  "problemas_citados": [
+    "B2013-2",
+    "B2019-3"
+  ],
+  "nivel_variacion": 3,
+  "nivel_transferencia": 4,
+  "nivel_combinada": 3,
+  "dificultad_propuesta": null,
+  "notas": ""
+}

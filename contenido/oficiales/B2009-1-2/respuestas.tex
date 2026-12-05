@@ -1,0 +1,101 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2009 · Sección 1 · Pregunta 2 (B2009-1-2)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+%  Convención de todas las entradas (la de la Herramienta): k cuenta los
+%  factores del segundo sumando, T_{k+1} = C(n, k) a^(n-k) b^k.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Escribir el término general con $k$ factores $1/x$ y $6 - k$ factores $3x^2$.}
+\Pista{El exponente de $x$ es $2(6 - k) - k$: igualarlo a 0.}
+\Pista{El coeficiente lleva $3^{6-k}$, no solo el coeficiente binomial.}
+\Respuesta{\Valor{1}{135}}
+\begin{Cuenta}
+\F{\Ini{T_{k+1}}{= \binom{6}{k}\,(3x^2)^{6-k} \left(\dfrac{1}{x}\right)^{k}}}{término general del binomio}
+\F{\Sig{= \binom{6}{k}\,3^{6-k}\,x^{2(6 - k) - k}}}{$(3x^2)^{6-k} = 3^{6-k} x^{2(6-k)}$ y $1/x = x^{-1}$}
+\F{\Sig{= \binom{6}{k}\,3^{6-k}\,x^{12 - 3k}}}{$12 - 2k - k = 12 - 3k$}
+\F{\M{12 - 3k = 0 \iff k = 4}}{término constante: exponente 0}
+\F{\M{\binom{6}{4}\,3^2 = 15 \cdot 9 = 135}}{$\binom{6}{4} = \binom{6}{2} = \dfrac{6 \cdot 5}{2 \cdot 1} = 15$}
+\F{Los exponentes $12 - 3k$, para $k = 0, 1, \dots, 6$, son $12, 9, 6, 3, 0, -3, -6$}{comprobación: solo $k = 4$ da 0}
+\end{Cuenta}
+\SiSeObtuvo{$1215$}{se elevó el 3 al índice, $3^k = 3^4$: $\binom{6}{4}\,3^4 = 15 \cdot 81$. El 3 figura una vez por cada factor $3x^2$, es decir, $6 - 4 = 2$ veces.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{El exponente buscado ya no es 0: igualar a 6 el exponente del término general.}
+\Pista{El segundo sumando es $-2/x$: el coeficiente lleva $(-2)^k$, con su signo.}
+\Pista{Para (2), observar qué valores puede tomar el exponente cuando $k$ recorre los enteros de 0 a 9.}
+\Respuesta{(1) $2016$. (2) No: los exponentes son $18 - 3k$, todos múltiplos de 3.}
+\begin{Cuenta}
+\F{\Ini[(1)]{T_{k+1}}{= \binom{9}{k}\,(x^2)^{9-k}\left(-\dfrac{2}{x}\right)^k}}{$k$ factores $-2/x$ y $9 - k$ factores $x^2$}
+\F{\Sig{= \binom{9}{k}\,(-2)^k\,x^{2(9 - k) - k}}}{$1/x = x^{-1}$}
+\F{\Sig{= \binom{9}{k}\,(-2)^k\,x^{18 - 3k}}}{$18 - 2k - k = 18 - 3k$}
+\F{\M{18 - 3k = 6 \iff k = 4}}{exponente igual a 6}
+\F{\M{\binom{9}{4}\,(-2)^4 = 126 \cdot 16 = 2016}}{$\binom{9}{4} = \dfrac{9 \cdot 8 \cdot 7 \cdot 6}{4 \cdot 3 \cdot 2 \cdot 1} = 126$}
+\F{(2) \M{18 - 3k = 5 \iff 3k = 13}}{exponente igual a 5}
+\F{13 no es múltiplo de 3: no hay $k$ entero}{$18 - 3k$ es múltiplo de 3 para todo $k$ entero}
+\F{Los exponentes, para $k = 0, 1, \dots, 9$, son $18, 15, 12, 9, 6, 3, 0, -3, -6, -9$}{ninguno es 5}
+\end{Cuenta}
+\SiSeObtuvo{$-4032$}{se tomaron 4 factores $x^2$ y 5 factores $-2/x$: $\binom{9}{5}\,(-2)^5 = 126 \cdot (-32)$. Ese término es el de $x^3$, pues $2 \cdot 4 - 5 = 3$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Escribir las raíces como potencias: $\sqrt{x} = x^{1/2}$ y $1/x^2 = x^{-2}$.}
+\Pista{El exponente del término general es una expresión lineal en $k$ con fracciones: igualarla a 0 en (1).}
+\Pista{En (2), la parte fraccionaria del exponente depende solo de la paridad de $k$.}
+\Respuesta{(1) $180$. (2) $6$ términos.}
+\begin{Cuenta}
+\F{\Ini[(1)]{T_{k+1}}{= \binom{10}{k}\,(x^{1/2})^{10-k}\left(-2x^{-2}\right)^k}}{$k$ factores $-2/x^2$ y $10 - k$ factores $\sqrt{x}$}
+\F{\Sig{= \binom{10}{k}\,(-2)^k\,x^{\frac{10 - k}{2} - 2k}}}{$(x^{1/2})^{10-k} = x^{(10-k)/2}$}
+\F{\Sig{= \binom{10}{k}\,(-2)^k\,x^{5 - \frac{5k}{2}}}}{$\dfrac{10 - k}{2} - 2k = 5 - \dfrac{k}{2} - 2k$}
+\F{\M{5 - \dfrac{5k}{2} = 0 \iff k = 2}}{exponente igual a 0}
+\F{\M{\binom{10}{2}\,(-2)^2 = 45 \cdot 4 = 180}}{$\binom{10}{2} = \dfrac{10 \cdot 9}{2 \cdot 1} = 45$}
+\F{(2) El exponente $5 - \dfrac{5k}{2}$ es entero si y solo si $k$ es par}{5 es impar: $5k/2$ es entero solo si $k$ es par}
+\F{$k \in \{0, 2, 4, 6, 8, 10\}$: 6 términos}{$0 \le k \le 10$}
+\F{Sus exponentes son $5, 0, -5, -10, -15, -20$}{comprobación: el exponente 0 es el de $k = 2$}
+\end{Cuenta}
+\SiSeObtuvo{no hay término independiente}{se tomó $\sqrt{x}$ como $x$. El exponente sería $(10 - k) - 2k$, es decir, $10 - 3k$, que no se anula para ningún entero $k$. Con $\sqrt{x} = x^{1/2}$ el exponente es $5 - 5k/2$, que se anula en $k = 2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{El coeficiente de $x^k$ en $(1 + 2x)^n$ es $\binom{n}{k}\,2^k$. En (1), dividir la desigualdad entre $\binom{n}{2}$, que es positivo.}
+\Pista{Queda una desigualdad de segundo grado en $n$ (\VerHerramienta{CUA.DESIG}): hallar sus raíces con el discriminante y conservar solo los enteros $n \ge 4$.}
+\Pista{En (2), comparar cada coeficiente con el siguiente: el cociente $c_{k+1}/c_k$ es mayor que $1$ mientras los coeficientes crecen.}
+\Respuesta{(1) Todos los enteros $n \ge 7$. (2) El mayor coeficiente es $c_7 = 15360$.}
+\begin{Cuenta}
+\F{\M{c_k = \binom{n}{k}\,2^k,\quad c_4 = 16\binom{n}{4},\quad c_2 = 4\binom{n}{2}}}{coeficiente de $x^k$ en $(1 + 2x)^n$}
+\F{(1) \M{c_4 > 5c_2 \iff 4\binom{n}{4} > 5\binom{n}{2}}}{$16\binom{n}{4} > 20\binom{n}{2}$; dividir entre $4$}
+\F{\M{\binom{n}{4} = \dfrac{(n - 2)(n - 3)}{12}\binom{n}{2}}}{con $n \ge 4$, $\binom{n}{2} > 0$ y se puede dividir}
+\F{\M{\dfrac{(n - 2)(n - 3)}{3} > 5 \iff n^2 - 5n - 9 > 0}}{multiplicar por $3$ y desarrollar}
+\F{\M{D = 25 + 36 = 61,\quad n = \dfrac{5 \pm \sqrt{61}}{2}}}{raíces de $n^2 - 5n - 9$}
+\F{Como $7 < \sqrt{61} < 8$, la raíz positiva está entre $6$ y $6.5$: la desigualdad vale para $n \ge 7$}{$n = 6$: $36 - 30 - 9 = -3 < 0$; $n = 7$: $49 - 35 - 9 = 5 > 0$}
+\F{Comprobación: con $n = 6$, $c_4 = 240 < 300 = 5c_2$; con $n = 7$, $c_4 = 560 > 420 = 5c_2$}{$16 \cdot 15$ y $20 \cdot 15$; $16 \cdot 35$ y $20 \cdot 21$}
+\F{(2) \M{\dfrac{c_{k+1}}{c_k} = \dfrac{2\,(10 - k)}{k + 1}}}{$n = 10$; $\binom{10}{k+1} = \binom{10}{k}\,\dfrac{10 - k}{k + 1}$}
+\F{\M{\dfrac{2\,(10 - k)}{k + 1} > 1 \iff 20 - 2k > k + 1 \iff k < \dfrac{19}{3}}}{desigualdad de primer grado en $k$}
+\F{Los coeficientes crecen hasta $c_7$ ($k \le 6$) y decrecen desde $c_7$ ($k \ge 7$)}{$k < 19/3 \approx 6.33$ compara $c_{k+1}$ con $c_k$}
+\F{\M{c_7 = \binom{10}{7}\,2^7 = 120 \cdot 128 = 15360}}{mayor coeficiente, de índice $k = 7$}
+\F{Comprobación: $c_6 = 210 \cdot 64 = 13440$ y $c_8 = 45 \cdot 256 = 11520$, ambos menores}{vecinos de $c_7$}
+\end{Cuenta}
+\SiSeObtuvo{$c_6 = 13440$ en (2)}{se tomó el mayor entero con $k < \frac{19}{3}$, es decir, $k = 6$, como índice del mayor coeficiente. Esa desigualdad compara $c_{k+1}$ con $c_k$: para $k = 6$ dice $c_7 > c_6$, de modo que el máximo es $c_7$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{Con $k$ contando los factores $1/x^3$, el exponente del término general es lineal en $k$: $4n - 7k$. Igualarlo a $0$.}
+\Pista{La condición $7k = 4n$ se simplifica porque $4$ y $7$ no tienen factores comunes: $7$ divide a $4n$ solo si divide a $n$.}
+\Pista{En (3), el exponente es $4n - 6k$ y el factor $2$, común a $4$ y a $2$, cambia la condición.}
+\Respuesta{(1) $n = 7, 14, 21$ y $28$. (2) $192192$. (3) $n = 3$, que no es múltiplo de $6$.}
+\begin{Cuenta}
+\F{\Ini{T_{k+1}}{= \binom{n}{k}\,(2x^4)^{n-k}\left(\dfrac{1}{x^3}\right)^{k}}}{término general; $k$ cuenta los factores $1/x^3$}
+\F{\Sig{= \binom{n}{k}\,2^{n-k}\,x^{4n - 7k}}}{$4(n - k) - 3k = 4n - 7k$}
+\F{(1) \M{4n - 7k = 0 \iff 7k = 4n}}{término constante}
+\F{Como $7$ no divide a $4$, divide a $4n$ solo si divide a $n$: $n = 7m$ y $k = 4m$}{propiedad: $4$ y $3$ son primos entre sí y $4 + 3 = 7$}
+\F{Para $n \le 30$: $n = 7, 14, 21, 28$, con $k = 4, 8, 12, 16$}{en todos, $0 \le k \le n$}
+\F{(2) Con $n = 14$ y $k = 8$: \M{\binom{14}{8}\,2^{6} = 3003 \cdot 64 = 192192}}{$\binom{14}{8} = \binom{14}{6} = 3003$}
+\F{\Ini[(3)]{T_{k+1}}{= \binom{n}{k}\,2^{n-k}\,x^{4(n - k) - 2k}}}{el segundo sumando es $1/x^2$}
+\F{\Sig{= \binom{n}{k}\,2^{n-k}\,x^{4n - 6k}}}{$4(n - k) - 2k = 4n - 6k$}
+\F{\M{4n - 6k = 0 \iff 3k = 2n}}{término constante; $3$ divide a $2n$ solo si divide a $n$}
+\F{Con $n = 3$ y $k = 2$ el exponente es $12 - 12 = 0$}{menor $n$ con término constante: con $n = 1$ y $n = 2$, $6k = 4$ y $6k = 8$}
+\F{$n = 3$ no es múltiplo de $4 + 2 = 6$}{«$n$ múltiplo de la suma de los valores absolutos de los exponentes» exige que estos sean primos entre sí}
+\end{Cuenta}
+\SiSeObtuvo{$n = 4, 8, 12, \dots, 28$ en (1)}{se tomó $n$ múltiplo del exponente $4$ y no de $7$. Con $n = 4$ los exponentes son $16 - 7k$, es decir, $16, 9, 2, -5, -12$, y ninguno es $0$.}
+\end{SolucionPractica}

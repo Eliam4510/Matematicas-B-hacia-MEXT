@@ -1,0 +1,37 @@
+% =====================================================================
+%  Herramienta · Ecuaciones logarítmicas (LOG.ECLOG)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2016 · Sección 1 · Pregunta 1).
+%  Anatomía: Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Sea $b > 0$ con $b \neq 1$. Toda expresión $\log_b u$ exige $u > 0$. Por la definición de logaritmo y la inyectividad de $u \mapsto \log_b u$ sobre $(0, +\infty)$, para $u, v > 0$, $c \in \mathbb{R}$ y $k \neq 0$:
+\[ \begin{aligned}
+\log_b u = c &\iff u = b^c, \qquad \log_b u = \log_b v \iff u = v, \\
+\log_{b^k} u &= \frac{1}{k}\log_b u = \log_b u^{1/k}.
+\end{aligned} \]
+\idea{Fijar el dominio en la ecuación original antes de operar:} reunir $\log_b A + \log_b B$ en $\log_b(AB)$ o pasar de $\log_b u$ a $\log_{b^2} u^2$ amplía el dominio y puede introducir soluciones extrañas (con $A < 0$ y $B < 0$, o con $u < 0$); bajar un exponente par lo reduce y pierde soluciones: $\log_b x^2 = 2\log_b \lvert x \rvert$, no $2\log_b x$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Con $u > 0$, $\log_b u = c \iff u = b^c$}{definición de logaritmo; $b^c > 0$ es automático}
+\F{Si $\log_b u = \log_b v = t$ con $u, v > 0$, entonces $u = b^t = v$; el recíproco es inmediato}{definición aplicada a $u$ y a $v$: prueba la inyectividad}
+\F{Con $u > 0$ y $k \neq 0$ (la base $b^k$ es válida: $b^k > 0$ y $b^k \neq 1$): $\log_{b^k} u = \frac{1}{k}\log_b u = \log_b u^{1/k}$}{la primera igualdad, en \VerHerramienta{LOG.PROP}; la última, por la potencia}
+\F{$c = \log_b b^c$ y, con la primera igualdad aplicada a $u^k$, $\log_{b^k} u^k = \frac{1}{k}\log_b u^k = \log_b u$}{para unificar bases y constantes}
+\F{Al agrupar $\log_b A + \log_b B$ en $\log_b(AB)$, el producto admite $A < 0$ y $B < 0$: $\log_3\bigl(x(x - 8)\bigr) = 2$ da $x = 9$ y $x = -1$, pero $\log_3 x + \log_3(x - 8) = 2$ solo admite $x = 9$}{el dominio original $x > 8$ descarta $x = -1$}
+\F{Con $k = 2$, $\log_{b^2} u^2$ existe también para $u < 0$: al escribir $\log_3 x = \log_9 x^2$ (cierto solo si $x > 0$), la ecuación $\log_3 x = \log_9 (x + 2)$ pasa a $x^2 = x + 2$, de raíces $x = 2$ y $x = -1$, y solo $x = 2$ cumple $x > 0$}{dominio original: $x > 0$ y $x + 2 > 0$}
+\F{En sentido contrario, $\log_2 x^2 = 4$ da $x = \pm 4$, mientras que $2\log_2 x = 4$ solo da $x = 4$.\FinDemostracion}{$\log_b x^2 = 2\log_b \lvert x \rvert$: bajar el exponente exige $x > 0$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Un solo logaritmo igualado a una constante, $\log_b u = c$ (\VerProblema{B2023-1-1}): se despeja $u = b^c$, y la condición $u > 0$ se cumple sola porque $b^c > 0$. Si el exponente es fraccionario, conviene escribir antes la base como potencia de un primo: $16^{3/8} = (2^4)^{3/8} = 2^{3/2} = 2\sqrt{2}$.
+\item Varios logaritmos cuyas bases son potencias de un mismo número ($9 = 3^2$, $4 = 2^2$, $8 = 2^3$), como en \VerProblema{B2016-1-1}, \VerProblema{B2006-1-3} y \VerProblema{B2012-1-1}: con $\log_{b^k} u = \frac{1}{k}\log_b u$ o $\log_b u = \log_{b^k} u^k$ se pasa a una base común y se igualan los argumentos.
+\item Ecuaciones polinómicas o factorizadas en un logaritmo, como en \VerProblema{B2015-1-1} (base $10$): con $t = \log_{10} x$ queda una ecuación algebraica en $t \in \mathbb{R}$, y cada raíz real da una única solución $x = 10^t > 0$. Hay solución $x > 0$ si y solo si hay raíz real $t$ de cualquier signo (si es cuadrática, $D \ge 0$); a diferencia de $u = 10^x$, que exige $u > 0$, aquí $t$ es libre. Si se restringe $x$ (por ejemplo, $x > 1$, es decir, $t > 0$), hay que localizar las raíces.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si la incógnita aparece a la vez dentro y fuera del logaritmo, como en $x + \log_2 x = 3$, no basta despejar ni igualar argumentos: aquí $x = 2$ sale por inspección y es única porque $x + \log_2 x$ es estrictamente creciente en $x > 0$. Si la incógnita está en la base, como en $\log_x 2$, el dominio exige $x > 0$ y $x \neq 1$, y conviene pasar a una base fija con el cambio de base (\VerHerramienta{LOG.BASE}), igual que cuando las bases no son potencias de un mismo número (como $\log_2 x$ y $\log_3 x$). En una inecuación no basta la inyectividad: el sentido de la desigualdad depende de si $b > 1$ o $0 < b < 1$ (\VerHerramienta{LOG.INEC}), y el dominio original sigue decidiendo qué soluciones valen, como en \VerProblema{B2014-1-4}.
+\end{CuandoNoSirve}
+\end{Herramienta}

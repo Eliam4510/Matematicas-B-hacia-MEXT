@@ -1,0 +1,7 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\sqrt{2}"
+  ],
+  "notas": "2/cos^2(theta)=6 => 1+tan^2(theta)=3 => tan(theta)=sqrt(2) en (0, pi/2)."
+}

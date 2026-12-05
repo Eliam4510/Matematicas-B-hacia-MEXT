@@ -1,0 +1,47 @@
+% =====================================================================
+%  Herramienta · Rectas tangentes a una circunferencia (GEO.TANG)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2008 · Sección 1 · Pregunta 4). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Desde el punto exterior $\mathrm{P}$ salen dos tangentes, de contactos $\mathrm{A}$ y $\mathrm{B}$; los radios son perpendiculares a ellas.]{herramienta}
+\begin{Resultado}
+Sea $\Gamma$ la circunferencia de centro $\mathrm{O}(p, q)$ y radio $r > 0$, y sea $\mathrm{P}(x_1, y_1)$ un punto con $D = \mathrm{OP}$.
+\begin{Lista}
+\item \Entrada{Tangente en un punto.} Dado $\mathrm{T}(x_0, y_0)$ en $\Gamma$, la tangente en $\mathrm{T}$ es la única recta por $\mathrm{T}$ \idea{perpendicular al radio} $\mathrm{OT}$ y su ecuación es $(x_0 - p)(x - p) + (y_0 - q)(y - q) = r^2$. Si $\Gamma$ toca en $\mathrm{T}$ a una recta o a una curva, su centro está en la normal en $\mathrm{T}$.
+\item \Entrada{Desde un punto exterior} ($D > r$). Hay exactamente dos tangentes por $\mathrm{P}$, de contactos $\mathrm{A}$ y $\mathrm{B}$, con \idea{$\mathrm{PA} = \mathrm{PB} = \sqrt{D^2 - r^2}$}; la recta $\mathrm{OP}$ es bisectriz del ángulo $\angle\mathrm{APB}$. Si $\Gamma$ es $x^2 + y^2 + ax + by + c = 0$, entonces $D^2 - r^2 = x_1^2 + y_1^2 + ax_1 + by_1 + c$. Con $D = r$ hay una sola tangente, y con $D < r$ ninguna.
+\item \Entrada{Pendientes.} Con $u = x_1 - p$ y $w = y_1 - q$, si $\lvert u \rvert > r$ (la vertical por $\mathrm{P}$ no corta a $\Gamma$) las dos tangentes tienen pendientes $m_1 < m_2$, raíces de $(u^2 - r^2)\,m^2 - 2uw\,m + w^2 - r^2 = 0$, y la recta $y = m(x - x_1) + y_1$ corta a $\Gamma$ si y solo si $m_1 \le m \le m_2$.
+\end{Lista}
+\end{Resultado}
+
+% verif dato: u = x1 - p; w = y1 - q; D2 = u**2 + w**2
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Si $\ell \perp \mathrm{OT}$ en $\mathrm{T}$ y $\mathrm{X} \neq \mathrm{T}$ está en $\ell$, entonces $\mathrm{OX}^2 = r^2 + \mathrm{TX}^2 > r^2$}{Pitágoras: todo punto de $\ell$ salvo $\mathrm{T}$ queda fuera de $\Gamma$}
+\F{Si $\ell$ pasa por $\mathrm{T}$ sin ser perpendicular a $\mathrm{OT}$, el pie $\mathrm{H}$ de la perpendicular desde $\mathrm{O}$ cumple $\mathrm{OH} < \mathrm{OT} = r$}{cateto menor que hipotenusa: $\ell$ corta a $\Gamma$ en dos puntos (\VerHerramienta{GEO.CIRREC})}
+\F{La tangente es $\perp \mathrm{OT}$:\newline
+   \M{(x_0 - p)(x - x_0) + (y_0 - q)(y - y_0) = 0}}{producto escalar nulo}
+\F{Como $x - x_0 = (x - p) - (x_0 - p)$ (y lo mismo en $y$) y $(x_0 - p)^2 + (y_0 - q)^2 = r^2$, queda\newline
+   \M{(x_0 - p)(x - p) + (y_0 - q)(y - q) = r^2}}{$\mathrm{T}$ está en $\Gamma$}
+\F{En una tangente por $\mathrm{P}$, $\angle\mathrm{OAP} = 90^\circ$: \M{\mathrm{PA}^2 = \mathrm{OP}^2 - \mathrm{OA}^2 = D^2 - r^2}}{Pitágoras en $\triangle\mathrm{OAP}$}
+\F{\Ini{D^2 - r^2}{= (x_1 - p)^2 + (y_1 - q)^2 - r^2}}{distancia de $\mathrm{O}$ a $\mathrm{P}$}
+\F{\Sig{= x_1^2 + y_1^2 - 2px_1 - 2qy_1 + p^2 + q^2 - r^2}}{$a = -2p$, $b = -2q$, $c = p^2 + q^2 - r^2$}
+\F{Los puntos $\mathrm{A}$ de $\Gamma$ con $\angle\mathrm{OAP} = 90^\circ$ están en la circunferencia de diámetro $\mathrm{OP}$, que corta a $\Gamma$ en exactamente dos puntos, $\mathrm{A}$ y $\mathrm{B}$, si $0 < r < D$. Además, $\triangle\mathrm{OAP}$ y $\triangle\mathrm{OBP}$ comparten $\mathrm{OP}$ y tienen $\mathrm{OA} = \mathrm{OB} = r$, luego $\mathrm{PA} = \mathrm{PB}$}{Tales; hipotenusa y cateto iguales, de modo que $\mathrm{OP}$ es bisectriz}
+\F{La recta $y = m(x - x_1) + y_1$ corta a $\Gamma$ si y solo si $\dfrac{\lvert w - mu \rvert}{\sqrt{m^2 + 1}} \le r$, es decir, $(u^2 - r^2)\,m^2 - 2uw\,m + w^2 - r^2 \le 0$}{distancia del centro $\le r$ (\VerHerramienta{GEO.CIRREC}); se eleva al cuadrado}
+\F{\Ini{\dfrac{\Delta'}{4}}{= u^2w^2 - (u^2 - r^2)(w^2 - r^2)}}{discriminante reducido, $B'^2 - AC$}
+\F{\Sig{= r^2\,(u^2 + w^2 - r^2) > 0}\FinDemostracion}{con $u^2 > r^2$ la parábola en $m$ abre hacia arriba y es $\le 0$ entre sus raíces $m_1 < m_2$ (las tangentes); $D > r$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado da un punto exterior y una circunferencia y pide la longitud de la tangente, o la distancia del punto a un punto de contacto: $\sqrt{D^2 - r^2}$, sin hallar el contacto, como en \VerProblema{B2008-1-4}. Con la ecuación general, el valor del polinomio en $\mathrm{P}$ es el cuadrado de esa longitud.
+\item Una recta pasa por un punto fijo cuya separación horizontal respecto del centro supera $r$. Si se pide el intervalo de pendientes con que corta a la circunferencia, los extremos son las pendientes de las dos tangentes, y un extremo conocido da el radio, como en \VerProblema{B2019-1-4}.
+\item Una circunferencia toca a una curva o a una recta en un punto dado: su centro está en la normal en ese punto y $r$ es la distancia del centro al punto de contacto, como en \VerProblema{B2009-2} y \VerProblema{B2018-2}.
+\item Las tangentes a dos circunferencias en un punto común son perpendiculares a sus radios, de modo que los radios forman en ese punto un ángulo igual o suplementario al de las tangentes (cuál de los dos se decide en la figura, según las semirrectas que limitan el ángulo dado), como en \VerProblema{B2014-2}.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+La ecuación de la tangente en $\mathrm{T}$ solo vale si $\mathrm{T}$ está en $\Gamma$: con $\mathrm{P}$ exterior, la misma expresión $(x_1 - p)(x - p) + (y_1 - q)(y - q) = r^2$ no es una tangente, sino la recta que une los dos contactos. Por ejemplo, con $x^2 + y^2 = 25$ y $\mathrm{P}(10, 0)$ da $x = \frac{5}{2}$, que corta a $\Gamma$ en $\bigl(\frac{5}{2}, \pm\frac{5\sqrt{3}}{2}\bigr)$, y desde $\mathrm{P}$ a esos puntos hay $\sqrt{100 - 25} = 5\sqrt{3}$. Si $\lvert u \rvert \le r$, la vertical por $\mathrm{P}$ ya corta a $\Gamma$ y las pendientes que cortan dejan de formar un intervalo acotado: con $x^2 + y^2 = 9$ y $\mathrm{P}(1, 5)$ cortan las rectas con $m \le \frac{-5 - 3\sqrt{17}}{8}$ o $m \ge \frac{-5 + 3\sqrt{17}}{8}$, además de $x = 1$. Y si la curva no es una circunferencia, la normal no pasa por un centro fijo: la tangente se obtiene derivando (\VerHerramienta{CAL.TANGEN}).
+\end{CuandoNoSirve}
+\end{Herramienta}

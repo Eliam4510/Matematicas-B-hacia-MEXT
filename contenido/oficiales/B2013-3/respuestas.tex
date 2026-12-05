@@ -1,0 +1,97 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2013 · Sección 3 (B2013-3)
+%  Por práctica: 1–3 pistas graduadas, Respuesta, solución completa en
+%  Cuenta y, si conviene, «Si se obtuvo…». Cada SolucionPractica empieza
+%  con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Con $m > 0$ las soluciones son positivas: son las raíces positivas de $f(x) = mx$ y de $f(x) = -mx$, con $f(x) = x^2 - 4x + 3$.}
+\Pista{La primera ecuación siempre aporta dos raíces positivas; la segunda, solo si su discriminante es positivo y la suma de sus raíces también.}
+\Pista{Para (2), las dos ecuaciones tienen producto de raíces 3: $\frac{1}{r_1^2} + \frac{1}{r_2^2} = \frac{S^2 - 6}{9}$, con $S$ la suma.}
+\Respuesta{\Valor{1}{$0 < m < 4 - 2\sqrt{3}$}\Valor{2}{$\dfrac{2}{9}(m^2 + 10)$}\Valor{3}{$\dfrac{20}{9} < s(m) < \dfrac{76 - 32\sqrt{3}}{9}$}}
+% verif: s(m) = 2*(m**2 + 10)/9
+\begin{Cuenta}
+\F{Con $m \le 0$ hay a lo sumo dos soluciones; con $m > 0$ son las raíces positivas de\newline
+   (I) $x^2 - (4 + m)x + 3 = 0$, de $f(x) = mx$\newline
+   (II) $x^2 - (4 - m)x + 3 = 0$, de $f(x) = -mx$}{como en el oficial}
+\F{(I): $D_{\,\mathrm{I}} = (4 + m)^2 - 12 > 0$, suma $4 + m > 0$ y producto $3 > 0$: dos raíces positivas}{$4 + m > 4$ y $4^2 = 16 > 12$}
+\F{(II): suma $4 - m$ y producto $3$; hacen falta $D_{\,\mathrm{II}} = (4 - m)^2 - 12 > 0$ y $4 - m > 0$}{raíces positivas y distintas}
+\F{$4 - m > \sqrt{12} = 2\sqrt{3} \iff m < 4 - 2\sqrt{3}$}{$4 - m > 0$ permite extraer raíz cuadrada}
+\F{\Ini[Suma:]{s(m)}{= \dfrac{(4 + m)^2 - 6}{9} + \dfrac{(4 - m)^2 - 6}{9}}}{$\dfrac{S^2 - 2P}{P^2}$ con $P = 3$ y $S = 4 \pm m$}
+\F{\Sig{= \dfrac{32 + 2m^2 - 12}{9} = \dfrac{2m^2 + 20}{9}}}{los productos cruzados se cancelan}
+\F{$s(0) = \dfrac{20}{9}$ y $(4 - 2\sqrt{3})^2 = 16 - 16\sqrt{3} + 12 = 28 - 16\sqrt{3}$}{$(a - b)^2 = a^2 - 2ab + b^2$}
+\F{$s(4 - 2\sqrt{3}) = \dfrac{2(28 - 16\sqrt{3}) + 20}{9} = \dfrac{76 - 32\sqrt{3}}{9}$}{}
+\F{$\dfrac{20}{9} < s(m) < \dfrac{76 - 32\sqrt{3}}{9}$}{creciente en $m > 0$; $2.222 < s < 2.286$}
+\end{Cuenta}
+\SiSeObtuvo{$m < 4 - 2\sqrt{3}$ o $m > 4 + 2\sqrt{3}$}{no se descartaron las raíces negativas de (II). Con $m = 8$, (II) es $x^2 + 4x + 3 = 0$, de raíces $-1$ y $-3$, y $|f(-1)| = 8$ mientras que $m \cdot (-1) = -8$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Separar por el signo de $m$: con $m < 0$ solo valen las $x < 0$, y con $m > 0$ las $x > 0$.}
+\Pista{Para $m < 0$ queda una sola ecuación, $f(x) = mx$; hacen falta dos raíces negativas: producto positivo, suma negativa y discriminante positivo.}
+\Pista{Para $m > 0$, usar el estudio de la ecuación (II): cuántas raíces positivas aporta según $m$.}
+\Respuesta{$m < -3 - 2\sqrt{2}$, $m = 0$ o $m > 3 - 2\sqrt{2}$.}
+\begin{Cuenta}
+\F{Si $m = 0$: $|f(x)| = 0$ da $x = 1$ y $x = 2$}{exactamente dos soluciones}
+\F{Si $m < 0$: $mx \ge 0$ obliga a $x < 0$, donde $f(x) > 0$: solo vale (I), $x^2 - (3 + m)x + 2 = 0$}{$|f| = f$ para $x < 0$}
+\F{Dos raíces negativas distintas $\iff$ suma $3 + m < 0$ y $D_{\,\mathrm{I}} = (3 + m)^2 - 8 > 0$}{producto $2 > 0$: mismo signo; lo da la suma}
+\F{$3 + m < -2\sqrt{2} \iff m < -3 - 2\sqrt{2}$}{$3 + m < 0$ permite comparar con $-\sqrt{8}$}
+\F{En $m = -3 - 2\sqrt{2}$, (I) tiene raíz doble $-\sqrt{2}$: una solución. Si $-3 - 2\sqrt{2} < m < 0$, ninguna}{$D_{\,\mathrm{I}} < 0$ hasta $m = -3 + 2\sqrt{2}$; después, suma $3 + m > 0$}
+\F{Si $m > 0$: (I) aporta siempre dos raíces positivas}{$D_{\,\mathrm{I}} > 0$, suma y producto positivos}
+\F{(II) aporta dos si $m < 3 - 2\sqrt{2}$ (4 en total), una si $m = 3 - 2\sqrt{2}$ (raíz doble $\sqrt{2}$: 3 en total) y ninguna si $m > 3 - 2\sqrt{2}$}{$D_{\,\mathrm{II}} < 0$ hasta $m = 3 + 2\sqrt{2}$; después, suma $3 - m < 0$}
+\F{Exactamente dos: $m < -3 - 2\sqrt{2}$, $m = 0$ o $m > 3 - 2\sqrt{2}$}{unión de los casos}
+\end{Cuenta}
+\SiSeObtuvo{$m > 3 - 2\sqrt{2}$ solamente}{falta el caso $m < 0$: con $m = -6$ la ecuación $|f(x)| = -6x$ tiene dos soluciones negativas, pues $-6 < -3 - 2\sqrt{2} \approx -5.83$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Sustituir $t = 2^x$: como $2^x > 0$, cada solución $t > 0$ corresponde a una sola $x$.}
+\Pista{La ecuación en $t$ es la del oficial con otros números: dos cuadráticas, $t^2 - (5 \pm m)t + 4 = 0$, y raíces positivas.}
+\Pista{Para (2) y (3): el producto de las cuatro raíces en $t$ da $2^{x_1 + x_2 + x_3 + x_4}$, y $2^{-2x_i} = 1/t_i^2$.}
+\Respuesta{(1) $0 < m < 1$. (2) $x_1 + x_2 + x_3 + x_4 = 4$. (3) $\frac{m^2 + 17}{8}$.}
+\begin{Cuenta}
+\F{$t = 2^x > 0$ y $4^x = t^2$: la ecuación es $|t^2 - 5t + 4| = mt$, con $x = \log_2 t$}{sustitución; $x \mapsto t$ es biyectiva}
+\F{Con $m = 0$: $t = 1$ o $t = 4$, dos soluciones. Con $m < 0$, $mt < 0$: ninguna. Con $m > 0$, las raíces positivas de\newline
+   (I) $t^2 - (5 + m)t + 4 = 0$\newline
+   (II) $t^2 - (5 - m)t + 4 = 0$}{$|A| = B$, con $B > 0$: $A = \pm B$}
+\F{(I): $D_{\,\mathrm{I}} = (5 + m)^2 - 16 > 0$, suma y producto positivos: dos raíces positivas}{$5 + m > 5 > 4$}
+\F{(II): $D_{\,\mathrm{II}} = (5 - m)^2 - 16 > 0$ y $5 - m > 0$}{raíces positivas y distintas}
+\F{$5 - m > 4 \iff m < 1$: hay cuatro soluciones $\iff$ $0 < m < 1$}{$5 - m > 0$ permite extraer raíz cuadrada}
+\F{Productos de raíces: $t_1 t_2 = 4$ en (I) y $t_3 t_4 = 4$ en (II), de donde $t_1 t_2 t_3 t_4 = 16$}{$P = \dfrac{c}{a}$}
+\F{$2^{x_1 + x_2 + x_3 + x_4} = t_1 t_2 t_3 t_4 = 16 = 2^4$, de donde $x_1 + x_2 + x_3 + x_4 = 4$}{$2^{x_i} = t_i$; $2^u$ es inyectiva}
+\F{\Ini[Suma:]{\sum_{i=1}^{4} 2^{-2x_i}}{= \dfrac{(5 + m)^2 - 8}{16} + \dfrac{(5 - m)^2 - 8}{16}}}{$2^{-2x_i} = \dfrac{1}{t_i^2}$ y $\dfrac{S^2 - 2P}{P^2}$ con $P = 4$}
+\F{\Sig{= \dfrac{50 + 2m^2 - 16}{16} = \dfrac{m^2 + 17}{8}}}{los productos cruzados se cancelan}
+\end{Cuenta}
+\SiSeObtuvo{$x_1 + x_2 + x_3 + x_4 = 16$}{el producto $t_1 t_2 t_3 t_4 = 16$ se tomó como la suma de las $x_i$. Falta el logaritmo: $x_1 + x_2 + x_3 + x_4 = \log_2 16 = 4$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Con $m > 0$, toda solución es positiva, como en el oficial, y $x = 0$ no es solución. Al dividir entre $x$ queda $|t - 5| = m$, con $t = x^2 + \dfrac{2}{x}$ (\VerHerramienta{ALG.VABS}).}
+\Pista{Hay que saber cuántas $x > 0$ dan cada $t$. La cota de dos términos no sirve, porque $x^2 \cdot \dfrac{2}{x} = 2x$ no es constante: se parte $\dfrac{2}{x}$ en dos sumandos iguales y se usa la desigualdad entre las medias de tres números (\VerHerramienta{ALG.AMGM}).}
+\Pista{Para $t > 3$, el polinomio $x^3 - tx + 2$ cambia de signo en $(-\infty, 0)$, en $(0, 1)$ y en $(1, +\infty)$; la raíz negativa no es solución. Para (2), pasar todo a un miembro en $p^2 + \dfrac{2}{p} = q^2 + \dfrac{2}{q}$ y dividir entre $p - q$.}
+\Respuesta{(1) $0 < m < 2$. (2) $pq(p + q) = 2$, para todo $m > 0$ y toda pareja.}
+% verif dato: f(x) = x**3 - 5*x + 2
+\begin{Cuenta}
+\F{Toda solución cumple $mx = |f(x)| \ge 0$, con $f(x) = x^3 - 5x + 2$, y $x = 0$ no lo es, pues $|f(0)| = 2 \ne 0$. Como $m > 0$, toda solución es positiva}{un valor absoluto no es negativo}
+\F{Para $x > 0$, al dividir entre $x$:\newline
+   \M{\left|x^2 + \dfrac{2}{x} - 5\right| = m}}{$\dfrac{|f(x)|}{x} = \left|\dfrac{f(x)}{x}\right|$ si $x > 0$}
+\F{Con $t = x^2 + \dfrac{2}{x}$, la ecuación es $|t - 5| = m$: $t = 5 + m$ o $t = 5 - m$, dos valores distintos}{$|u| = m \iff u = \pm m$, con $m > 0$ (\VerHerramienta{ALG.VABS})}
+\F{La cota de dos términos no sirve, pues $x^2 \cdot \dfrac{2}{x} = 2x$ depende de $x$. Con $\dfrac{2}{x} = \dfrac{1}{x} + \dfrac{1}{x}$, el producto de los tres sumandos es constante}{$x^2 \cdot \dfrac{1}{x} \cdot \dfrac{1}{x} = 1$}
+\F{\Ini{t}{= x^2 + \dfrac{1}{x} + \dfrac{1}{x} \ge 3\sqrt[3]{x^2 \cdot \dfrac{1}{x} \cdot \dfrac{1}{x}} = 3}}{medias aritmética y geométrica de tres números positivos (\VerHerramienta{ALG.AMGM}); igualdad solo con $x^2 = \dfrac{1}{x}$, es decir, $x = 1$}
+\F{Si $t < 3$, ninguna $x > 0$ da ese $t$, y si $t = 3$, solo $x = 1$}{la cota y su caso de igualdad}
+\F{Dado $t$, las $x$ con $x^2 + \dfrac{2}{x} = t$ son las raíces de \M{g(x) = x^3 - tx + 2 = 0}}{multiplicar por $x \ne 0$}
+\F{Si $t > 3$: $g(0) = 2 > 0$ y $g(1) = 3 - t < 0$, y $g(x)$ es negativo para $x$ muy negativo y positivo para $x$ muy grande. Hay una raíz en cada intervalo $(-\infty, 0)$, $(0, 1)$ y $(1, +\infty)$}{cambio de signo de un polinomio; domina el término $x^3$}
+\F{Una cúbica tiene a lo sumo tres raíces: son esas tres, una negativa y dos positivas. La negativa no es solución, porque allí $mx < 0$: cada $t > 3$ da dos soluciones}{con $m > 0$ solo cuentan las $x > 0$}
+\F{$t = 5 + m > 5 > 3$: da siempre dos soluciones}{$m > 0$}
+\F{$t = 5 - m$ da dos soluciones si $m < 2$, una ($x = 1$) si $m = 2$ y ninguna si $m > 2$}{$5 - m > 3 \iff m < 2$}
+\F{Cada solución da un solo $t$, así que las de $t = 5 + m$ y las de $t = 5 - m$ son distintas. Cuatro soluciones $\iff$ $0 < m < 2$}{con $m = 2$ hay tres, y con $m > 2$, dos}
+\F{Comprobación con $m = 1$: $x^3 - 6x + 2$ vale $2$, $-3$ y $11$ en $x = 0$, $1$ y $3$, y $x^3 - 4x + 2$ vale $2$, $-1$ y $2$ en $x = 0$, $1$ y $2$}{dos raíces positivas en cada cúbica: cuatro soluciones}
+\F{(2) Como $f(x) = \pm mx \ne 0$ en cada solución, $\dfrac{f(x)}{x} = t - 5$ vale $m$ si $f(x) > 0$ y $-m$ si $f(x) < 0$. Si $f(p)$ y $f(q)$ tienen el mismo signo, $p$ y $q$ dan el mismo $t$:\newline
+   \M{p^2 + \dfrac{2}{p} = q^2 + \dfrac{2}{q}}}{$t = 5 + m$ o $t = 5 - m$ en las dos}
+\F{\Ini{p^2 - q^2}{= \dfrac{2}{q} - \dfrac{2}{p} = \dfrac{2(p - q)}{pq}}}{pasar términos; restar fracciones}
+\F{$(p - q)(p + q) = \dfrac{2(p - q)}{pq}$ y, como $p \ne q$, \M{pq(p + q) = 2}}{dividir entre $p - q \ne 0$ y multiplicar por $pq > 0$; no aparecen ni $m$ ni $t$}
+\F{Comprobación con $m = \frac{3}{4}$: $f\bigl(\frac{1}{2}\bigr) = -\frac{3}{8} = -\frac{3}{4} \cdot \frac{1}{2}$, de modo que $x = \frac{1}{2}$ es solución con $t = 5 - m = \frac{17}{4}$}{$\frac{1}{8} - \frac{5}{2} + 2 = -\frac{3}{8}$}
+\F{Su pareja es la otra raíz positiva de $4x^3 - 17x + 8 = (2x - 1)(2x^2 + x - 8)$, $q = \dfrac{\sqrt{65} - 1}{4}$, y \M{\dfrac{1}{2}\, q\left(\dfrac{1}{2} + q\right) = \dfrac{q + 2q^2}{4} = \dfrac{8}{4} = 2}}{$2q^2 + q - 8 = 0$}
+\end{Cuenta}
+\SiSeObtuvo{(1) $0 < m < 5 - 2\sqrt[3]{4}$}{se igualaron $x^2$ y $\dfrac{2}{x}$ como si su producto fuera constante. Así se obtiene $x = \sqrt[3]{2}$ y $t = 2\sqrt[3]{4} \approx 3.17$, que no es el mínimo: en $x = 1$, $t = 3$. Con $m = \frac{19}{10}$, $x^3 - \frac{31}{10}x + 2$ vale $-\frac{1}{10}$ en $x = 1$ y aporta dos soluciones positivas, de modo que hay cuatro.}
+\end{SolucionPractica}

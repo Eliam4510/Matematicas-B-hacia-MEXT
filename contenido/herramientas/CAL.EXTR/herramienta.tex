@@ -1,0 +1,42 @@
+% =====================================================================
+%  Herramienta · Extremos y optimización con la derivada (CAL.EXTR)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2014 · Sección 3).
+%  Anatomía: Resultado · Demostración · Cuándo sirve en el examen ·
+%  Cuándo no sirve. Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[En $[a, b]$, el mínimo global cae en el crítico interior $c_2$, pero el máximo global se alcanza en la frontera $b$, por encima del máximo local en $c_1$.]{herramienta}
+\begin{Resultado}
+Sea $f$ continua en $[a, b]$ y derivable en $(a, b)$.
+\Entrada{Extremo local.}En un punto interior $c \in (a, b)$, todo extremo local cumple $f^{\prime}(c) = 0$, pero esta condición no basta: si \idea{$f^{\prime}$ cambia de signo al cruzar $c$}, hay extremo local (de $+$ a $-$ da máximo y de $-$ a $+$ da mínimo); si $f^{\prime}$ conserva el mismo signo a ambos lados, $c$ no es extremo.
+\Entrada{Extremo global.}Los valores máximo y mínimo globales en $[a, b]$ se obtienen comparando $f(c)$ en todos los puntos críticos interiores ($f^{\prime}(c) = 0$) con los valores en la frontera, $f(a)$ y $f(b)$.
+\Entrada{Crítico único.}Sea $f$ derivable en un intervalo $I$ (abierto, cerrado o no acotado) y $c$ un punto interior de $I$ con $f'(x) \neq 0$ para $x \neq c$. Si $f'$ pasa de $-$ a $+$ al cruzar $c$ (o de $+$ a $-$), $f(c)$ es el mínimo (o el máximo) global de $f$ en $I$, sin evaluar la frontera.
+\Entrada{Cambio de variable monótono.}Si $y = g(X)$ con $g$ derivable y $X = \phi(x)$ derivable con $\phi'(x) > 0$, entonces $\frac{dy}{dx} = g'(X)\,\phi'(x)$ tiene el mismo signo que $g'(X)$: los extremos locales de $y(x)$ coinciden con los de $g(X)$ dentro de la imagen de $\phi$, y el intervalo $[u, v]$ se transforma en $[\phi(u), \phi(v)]$. Si $\phi'(x) < 0$, los extremos conservan su tipo y el intervalo pasa a $[\phi(v), \phi(u)]$.
+\Entrada{Composición exterior monótona.}Si $\psi$ es estrictamente creciente en el recorrido de $f$, $\psi \circ f$ y $f$ tienen los mismos máximos y mínimos (con $\psi$ decreciente, se intercambian). El recorrido de $f$ debe caer en un intervalo donde $\psi$ sea monótona: $\tan$ crece en $(-\pi/2, \pi/2)$ y en $(\pi/2, \pi)$, pero no es monótona en $(0, \pi)$.
+\end{Resultado}
+
+% verif dato: p(x) = x**3
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Si $c \in (a, b)$ es máximo local, para $h > 0$ pequeño $\frac{f(c + h) - f(c)}{h} \le 0$ y para $h < 0$ el cociente es $\ge 0$; tomando $h \to 0$ resulta $f^{\prime}(c) = 0$}{condición necesaria de Fermat (análoga para mínimo)}
+\F{Si $f' > 0$ en $(c - \delta, c)$ y $f' < 0$ en $(c, c + \delta)$, el teorema del valor medio da $f(x) < f(c)$ a ambos lados de $c$: máximo local}{criterio del cambio de signo de $f'$}
+\F{Si $f' > 0$ a ambos lados de $c$, el mismo teorema da $f(x) < f(c)$ a la izquierda y $f(x) > f(c)$ a la derecha: $c$ no es extremo. Ejemplo: $p(x) = x^3$ cumple $p'(0) = 0$ y $p'(x) = 3x^2 \ge 0$ en $\mathbb{R}$, luego $0$ no es extremo}{sin cambio de signo no hay extremo (análogo con $f' < 0$)}
+\F{Por ser $f$ continua en $[a, b]$, alcanza máximo y mínimo globales; si uno cae en $c \in (a, b)$ es extremo local y cumple $f^{\prime}(c) = 0$. Solo quedan los críticos interiores y los extremos $a$ y $b$}{teorema de Weierstrass}
+\F{Si $f' \neq 0$ salvo en $c$, $f'$ no cambia de signo a un mismo lado de $c$: se anularía entre dos puntos de signos opuestos. Luego, con el cambio de signo en $c$, $f' < 0$ en $I \cap (-\infty, c)$ y $f' > 0$ en $I \cap (c, \infty)$}{una derivada no cambia de signo sin anularse (Darboux)}
+\F{Por el teorema del valor medio, $f$ decrece estrictamente en $I \cap (-\infty, c]$ y crece en $I \cap [c, \infty)$: $f(x) > f(c)$ para $x \neq c$ (máximo, con los signos invertidos)}{crítico único: extremo global en $I$}
+\F{Con $y = g(\phi(x))$, $\dfrac{dy}{dx} = g'(\phi(x))\,\phi'(x)$ comparte ceros con $g'(X)$. Si $\phi'(x) > 0$, también el signo, y $u \le x \le v \iff \phi(u) \le X \le \phi(v)$; si $\phi'(x) < 0$, el orden se invierte y el tipo del extremo no cambia}{regla de la cadena y monotonía estricta}
+\F{Si $\psi$ es estrictamente creciente en el recorrido de $f$: $f(x) \le f(c) \iff \psi(f(x)) \le \psi(f(c))$; si es decreciente, la desigualdad se invierte.\FinDemostracion}{definición de función estrictamente monótona}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item En máximos y mínimos sobre un intervalo cerrado $[a, b]$: la tabla de signo de $f'$ localiza los extremos locales y los valores en $a$ y $b$ deciden los globales (con un empate, el extremo se alcanza en ambos; un cero de $f'$ en la frontera cuenta como frontera).
+\item Si una función exponencial o logarítmica se reduce a un polinomio con una sustitución estrictamente creciente (como $X = 2^x > 0$ o $t = \log_2 x$, en \VerProblema{B2006-1-3}): se trabaja sobre la imagen de la sustitución y se traduce el resultado a $x$.
+\item En optimización sobre un intervalo $I$, abierto o no: si $f$ es derivable en $I$ y $f'$ se anula solo en $c$ con cambio de signo, $f(c)$ es el extremo global en $I$ sin examinar la frontera (\VerProblema{B2007-2}, en $(2, \infty)$; \VerProblema{B2012-2}, en $(-1, \infty)$; \VerProblema{B2008-3}, en $\mathbb{R}$). Si $f$ es de la forma $m\,u + k/u$ ($m, k, u > 0$), más una constante o en un inverso, MA–MG da el extremo sin derivar si $\sqrt{k/m}$ es un valor admisible de $u$: $m\,u + k/u \ge 2\sqrt{m k}$, con igualdad en $u = \sqrt{k/m}$ (\VerHerramienta{ALG.AMGM}; \VerProblema{B2007-2} con $u = h - 2$, \VerProblema{B2017-2} y \VerProblema{B2006-3}). Si $\sqrt{k/m}$ queda fuera del dominio (como en $u \ge 3$ con $k = m$), la cota no se alcanza: el mínimo está en el extremo del intervalo más próximo a $\sqrt{k/m}$ si ese extremo pertenece al dominio ($u = 3$); si no, solo hay ínfimo.
+\item Al optimizar una función monótona de la magnitud pedida: maximizar un ángulo $\theta$ derivando $\tan\theta$ vale porque $\tan\theta > 0$ obliga a $\theta \in (0, \pi/2)$ (\VerProblema{B2010-5}).
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+En un intervalo abierto sin crítico único con cambio de signo (como $f(x) = x$ en $(0, 1)$), el extremo puede no alcanzarse: con $f$ derivable, se comparan los valores críticos con los límites en los extremos y, si uno los supera (o queda por debajo), solo hay supremo (o ínfimo), como en \VerProblema{B2020-1-3}. Los saltos y los puntos sin derivada (como $0$ en $\lvert x \rvert$) son candidatos adicionales, con su valor y sus límites laterales. Si la sustitución no es monótona (como $t = \sin x$ en $[0, 2\pi]$), su imagen introduce fronteras nuevas, y una cuadrática en $t$ se resuelve con el vértice y los bordes (\VerProblema{B2013-1-1}).
+\end{CuandoNoSirve}
+\end{Herramienta}

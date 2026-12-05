@@ -1,0 +1,96 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2006 · Sección 1 · Pregunta 2 (B2006-1-2)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Tangente al eje $x$: la ecuación $4x^2 + ax + 9 = 0$ debe tener raíz doble.}
+\Pista{Los coeficientes son $4$, $a$ y $9$: el coeficiente principal ya no es $1$.}
+\Respuesta{\Valor{1}{$-12$}\Valor{2}{12}}
+% verif: D = a**2 - 144
+\begin{Cuenta}
+\F{\M{4x^2 + ax + 9 = 0}}{ecuación de intersección con el eje $x$}
+\F{\M{D = a^2 - 4 \cdot 4 \cdot 9 = a^2 - 144}}{coeficientes $4$, $a$ y $9$}
+\F{\M{D = 0 \iff (a - 12)(a + 12) = 0}, de donde $a = 12$ o $a = -12$}{diferencia de cuadrados}
+\F{Con $a = 12$: $4x^2 + 12x + 9 = (2x + 3)^2$, raíz doble $x = -3/2$}{comprobación}
+\F{Con $a = -12$: $4x^2 - 12x + 9 = (2x - 3)^2$, raíz doble $x = 3/2$}{comprobación}
+\end{Cuenta}
+\SiSeObtuvo{$a = \pm 6$}{se tomó $a^2 = 4 \cdot 9$, olvidando el coeficiente $4$. Con $a = 6$: $D = 36 - 144 < 0$ y la parábola no toca el eje.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Igualar las dos expresiones: la ecuación de intersección debe tener raíz doble.}
+\Pista{Ordenar como $x^2 + (1 - k)x + 4 = 0$ e imponer $D = 0$.}
+\Pista{La raíz doble es la abscisa del punto de tangencia; la ordenada se obtiene en la recta.}
+\Respuesta{$k = 5$, con punto de tangencia $(2, 9)$; $k = -3$, con punto de tangencia $(-2, 5)$.}
+% verif: D = (1 - k)**2 - 16
+\begin{Cuenta}
+\F{\M{x^2 + x + 3 = kx - 1 \iff x^2 + (1 - k)x + 4 = 0}}{ecuación de intersección}
+\F{\M{D = (1 - k)^2 - 4 \cdot 1 \cdot 4 = (1 - k)^2 - 16}}{coeficientes $1$, $1 - k$ y $4$}
+\F{\Ini{D}{= \{(1 - k) - 4\}\{(1 - k) + 4\}}}{diferencia de cuadrados}
+\F{\Sig{= (k + 3)(k - 5)}}{}
+\F{$D = 0$ si y solo si $k = 5$ o $k = -3$}{tangencia: raíz doble}
+\F{Con $k = 5$: $x^2 - 4x + 4 = (x - 2)^2$; $x = 2$ e $y = 5 \cdot 2 - 1 = 9$}{raíz doble y ordenada en la recta}
+\F{Con $k = -3$: $x^2 + 4x + 4 = (x + 2)^2$; $x = -2$ e $y = -3 \cdot (-2) - 1 = 5$}{raíz doble y ordenada en la recta}
+\F{\M{2^2 + 2 + 3 = 9,\quad (-2)^2 + (-2) + 3 = 5}}{los dos puntos están en la parábola}
+\end{Cuenta}
+\SiSeObtuvo{$k = 3$ y $k = -5$}{se ordenó mal la ecuación de intersección, $x^2 + (1 + k)x + 4 = 0$, con el signo de $k$ cambiado. La resta correcta es $(x^2 + x + 3) - (kx - 1) = x^2 + (1 - k)x + 4$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Despejar $y = k - x$ y sustituir en la circunferencia: queda una ecuación de segundo grado en $x$.}
+\Pista{Un único punto común: la ecuación tiene raíz doble, $D = 0$.}
+\Pista{La raíz doble es la abscisa del punto; la ordenada sale de $y = k - x$.}
+\Respuesta{$k = 4$, con punto $(2, 2)$; $k = -4$, con punto $(-2, -2)$.}
+% verif: D4 = 16 - k**2
+\begin{Cuenta}
+\F{\M{x^2 + (k - x)^2 = 8 \iff 2x^2 - 2kx + k^2 - 8 = 0}}{sustituir $y = k - x$ y ordenar}
+\F{\M{\dfrac{D}{4} = (-k)^2 - 2(k^2 - 8) = 16 - k^2}}{$D/4 = b'^2 - ac$, con $b' = -k$}
+\F{\M{16 - k^2 = 0 \iff k = 4 \ \text{o}\ k = -4}}{un único punto común: $D = 0$}
+\F{Con $k = 4$: $2x^2 - 8x + 8 = 2(x - 2)^2$; $x = 2$ e $y = 4 - 2 = 2$}{raíz doble}
+\F{Con $k = -4$: $2x^2 + 8x + 8 = 2(x + 2)^2$; $x = -2$ e $y = -4 + 2 = -2$}{raíz doble}
+\F{\M{2^2 + 2^2 = 8,\quad (-2)^2 + (-2)^2 = 8}}{los dos puntos están en la circunferencia}
+\F{\M{\dfrac{\lvert 4 \rvert}{\sqrt{2}} = 2\sqrt{2} = \sqrt{8}}}{comprobación: la distancia del centro a la recta es el radio}
+\end{Cuenta}
+\SiSeObtuvo{$k = 4$ solamente}{se descartó la raíz negativa de $k^2 = 16$. La recta $x + y = -4$ también es tangente, por el lado opuesto, en $(-2, -2)$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Tangente al eje $x$ es raíz doble de $f(x) = 0$, es decir, $D = 0$ (\VerHerramienta{CUA.DISC}); como el coeficiente de $x$ es par, conviene usar $D/4$.}
+\Pista{El valor mínimo de $f$ es la ordenada del vértice (\VerHerramienta{CUA.VERT}): completar el cuadrado en $x$ deja $m(a)$ como expresión de $a$.}
+\Pista{$m(a)$ es a su vez una cuadrática, ahora en $a$, de coeficiente principal negativo: su máximo está en su vértice. Obsérvese que $m(a) = 0$ describe las parábolas del inciso (1).}
+\Respuesta{(1) $a = 4$ o $a = -1$. (2) $m(a) = -a^2 + 3a + 4$; es máximo para $a = \frac{3}{2}$, y el máximo vale $\frac{25}{4}$.}
+% verif dato: f(x) = x**2 - 2*a*x + 3*a + 4
+\begin{Cuenta}
+\F{(1) \M{\dfrac{D}{4} = (-a)^2 - 1 \cdot (3a + 4) = a^2 - 3a - 4}}{$D/4 = b'^2 - ac$, con $b' = -a$}
+\F{\M{a^2 - 3a - 4 = (a - 4)(a + 1) = 0}, de donde $a = 4$ o $a = -1$}{tangente: raíz doble, $D = 0$}
+\F{Con $a = 4$: $x^2 - 8x + 16 = (x - 4)^2$; con $a = -1$: $x^2 + 2x + 1 = (x + 1)^2$}{comprobación: cuadrados perfectos}
+\F{(2) \M{f(x) = (x - a)^2 - a^2 + 3a + 4}}{$x^2 - 2ax = (x - a)^2 - a^2$}
+\F{El mínimo está en el vértice, $x = a$: \M{m(a) = -a^2 + 3a + 4}}{$(x - a)^2 \ge 0$, y vale 0 en $x = a$}
+\F{\M{m(a) = -\left(a - \dfrac{3}{2}\right)^2 + \dfrac{25}{4}}}{completar el cuadrado en $a$; $\frac{9}{4} + 4 = \frac{25}{4}$}
+\F{Coeficiente principal $-1 < 0$: máximo en el vértice, $a = \dfrac{3}{2}$, con \M{m\left(\dfrac{3}{2}\right) = \dfrac{25}{4}}}{vértice de $m$}
+\F{Comprobación: $m(4) = -16 + 12 + 4 = 0$ y $m(-1) = -1 - 3 + 4 = 0$}{tangente al eje $x$ si y solo si $m(a) = 0$}
+\F{Con $a = \frac{3}{2}$: $f(x) = x^2 - 3x + \dfrac{17}{2}$ y $f\left(\dfrac{3}{2}\right) = \dfrac{9}{4} - \dfrac{9}{2} + \dfrac{17}{2} = \dfrac{25}{4}$}{valor de $f$ en su vértice}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{3}{2}$ como valor máximo}{es el valor de $a$ que lo produce, no el máximo: el máximo de $m$ es $m\left(\frac{3}{2}\right) = \frac{25}{4}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{En (1), una raíz doble en $x = 3$ con coeficiente principal 1: el polinomio es el cuadrado de $x - 3$.}
+\Pista{En (2) hay dos condiciones sobre $a$ y $b$: pasar por $(1, 9)$ y $D = 0$ (\VerHerramienta{CUA.DISC}). Despejar $b$ de la primera y sustituir en la segunda.}
+\Pista{La ecuación que queda es de segundo grado en $a$: cada solución da una parábola.}
+\Respuesta{(1) $a = -6$ y $b = 9$. (2) $a = -8$ y $b = 16$, o $a = 4$ y $b = 4$: hay dos parábolas.}
+% verif: limpiar
+\begin{Cuenta}
+\F{(1) Raíz doble en $x = 3$ y coeficiente principal 1: \M{x^2 + ax + b = (x - 3)^2 = x^2 - 6x + 9}}{una cuadrática de coeficiente principal 1 con raíz doble $r$ es $(x - r)^2$}
+\F{Igualar los coeficientes: $a = -6$ y $b = 9$, y es la única solución}{el polinomio queda determinado}
+\F{Comprobación: $D = (-6)^2 - 4 \cdot 9 = 0$, y la raíz doble es $x = 3$}{$-\frac{-6}{2} = 3$: tangente al eje en $(3, 0)$}
+\F{(2) Pasa por $(1, 9)$: \M{1 + a + b = 9}, de donde $b = 8 - a$}{sustituir $x = 1$ e $y = 9$}
+\F{Tangente al eje $x$: \M{D = a^2 - 4b = 0}}{coeficientes $1$, $a$ y $b$}
+\F{\M{a^2 - 4(8 - a) = a^2 + 4a - 32 = (a + 8)(a - 4) = 0}}{sustituir $b = 8 - a$}
+\F{$a = -8$, con $b = 16$; o $a = 4$, con $b = 4$}{$b = 8 - a$}
+\F{Comprobación: $x^2 - 8x + 16 = (x - 4)^2$ y $x^2 + 4x + 4 = (x + 2)^2$ valen 9 en $x = 1$}{las dos pasan por $(1, 9)$}
+\F{Hay dos parábolas, tangentes al eje en $x = 4$ y en $x = -2$}{$a^2 + 4a - 32 = 0$ tiene dos raíces distintas}
+\end{Cuenta}
+\SiSeObtuvo{una sola parábola en (2)}{se descartó una de las dos raíces de $a^2 + 4a - 32 = 0$. Las dos parábolas, $(x - 4)^2$ y $(x + 2)^2$, son tangentes al eje $x$ y pasan por $(1, 9)$.}
+\end{SolucionPractica}

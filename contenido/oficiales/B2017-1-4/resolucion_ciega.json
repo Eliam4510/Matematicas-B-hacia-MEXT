@@ -1,0 +1,9 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "1",
+  "0",
+  "-1"
+ ],
+ "notas": "Recta y=t(x+1); sustituir en la circunferencia y factorizar (x+1): a=(1-t^2)/(1+t^2). Confianza alta."
+}

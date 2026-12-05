@@ -1,0 +1,61 @@
+% =====================================================================
+%  Cara B · MEXT 2020 · Sección 1 · Pregunta 5 (B2020-1-5)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Modelo: contenido/oficiales/B2019-1-3/.
+% =====================================================================
+% verif dato: m_1 = 2 - sqrt(3); m_2 = sqrt(3) - 2
+\FiguraLateral[Las rectas $y = (2 - \sqrt{3})x$ y $y = (\sqrt{3} - 2)x$ son simétricas respecto del eje $x$: forman $\pm\frac{\pi}{12}$ con él y $\frac{\pi}{6}$ entre sí.]{solucion}
+\begin{Estrategia}
+Se pide el ángulo agudo $\theta$ entre dos rectas por el origen de pendientes opuestas, $m_2 = -m_1$. MEXT evalúa la fórmula del ángulo entre dos rectas (\VerHerramienta{TRI.ANGREC}) y el manejo de radicales cuadráticos. Por la simetría respecto del eje $x$, el ángulo entre ellas es el doble de la inclinación de una (si esta es menor que $\frac{\pi}{4}$), y quien reconoce $2 - \sqrt{3} = \tan\frac{\pi}{12}$ lo obtiene al instante (método directo, en la Discusión). En la Solución se aplica la fórmula general, que no exige reconocer ningún ángulo.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: theta = pi/6
+\begin{Cuenta}
+\F{Pendientes: $m_1 = 2 - \sqrt{3}$ y $m_2 = \sqrt{3} - 2 = -(2 - \sqrt{3})$}{$m_2 = -m_1$}
+\F{\Ini{(2 - \sqrt{3})^2}{= 4 - 4\sqrt{3} + 3 = 7 - 4\sqrt{3}}}{cuadrado del binomio}
+\F{\Ini{1 + m_1 m_2}{= 1 - (2 - \sqrt{3})^2 = 1 - (7 - 4\sqrt{3})}}{$m_1 m_2 = -m_1^2 = -(2 - \sqrt{3})^2$}
+\F{\Sig{= 4\sqrt{3} - 6 = 2(2\sqrt{3} - 3)}}{}
+\F{\Sig{= 2\sqrt{3}(2 - \sqrt{3}) \neq 0}}{$\sqrt{3}(2 - \sqrt{3}) = 2\sqrt{3} - 3$}
+\F{Aplicando la fórmula del ángulo entre dos rectas (\VerHerramienta{TRI.ANGREC}):\newline
+   \Ini{\tan\theta}{= \left|\dfrac{m_1 - m_2}{1 + m_1 m_2}\right| = \left|\dfrac{2(2 - \sqrt{3})}{2\sqrt{3}(2 - \sqrt{3})}\right|}}{$m_1 - m_2 = 2(2 - \sqrt{3})$}
+\F{\Sig{= \dfrac{1}{\sqrt{3}}}}{cancelar $2(2 - \sqrt{3}) > 0$}
+\F{Como $0 < \theta < \dfrac{\pi}{2}$ y $\tan\theta = \dfrac{1}{\sqrt{3}}$, resulta $\theta = \dfrac{\pi}{6}$}{ángulo notable en $(0, \frac{\pi}{2})$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna los 10 puntos a la única casilla.]{\Valor{1}{$\dfrac{\pi}{6}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para dos rectas simétricas respecto del eje $x$, $y = mx$ y $y = -mx$ con $m > 0$ y $m \neq 1$, la fórmula da $\tan\theta = \left|\frac{2m}{1 - m^2}\right|$. Si $m = \tan\alpha$ con $\alpha \in (0, \frac{\pi}{2})$, esto coincide con $\lvert \tan 2\alpha \rvert$: cuando $\alpha < \frac{\pi}{4}$ (como aquí), el ángulo agudo entre las rectas es $2\alpha$; cuando $\alpha > \frac{\pi}{4}$, el ángulo agudo es $\pi - 2\alpha$; y si $m = 1$, entonces $m_1 m_2 = -1$ y las rectas son perpendiculares ($\theta = \frac{\pi}{2}$). La operación inversa, hallar la recta que divide en dos partes iguales el ángulo entre dos rectas, se resuelve con la tangente del ángulo mitad (\VerProblema{B2019-1-2}).
+
+\Apartado{La matemática detrás}Con $m = \tan\alpha$, la expresión $\frac{2m}{1 - m^2}$ es $\tan 2\alpha$. Aquí $\alpha = \frac{\pi}{12}$ es la mitad de un ángulo notable: por eso $\tan 2\alpha = \tan\frac{\pi}{6}$ resulta notable y la cuenta se simplifica. Conviene reconocer el par $2 - \sqrt{3} = \tan\frac{\pi}{12}$ y $2 + \sqrt{3} = \tan\frac{5\pi}{12}$: sus ángulos suman $\frac{\pi}{2}$ y, en consecuencia, las tangentes son inversas, $(2 - \sqrt{3})(2 + \sqrt{3}) = 1$.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · reconociendo $\tan\frac{\pi}{12} = 2 - \sqrt{3}$}
+% verif: limpiar
+% verif dato: alpha = pi/12
+\begin{Cuenta}
+\F{\Ini{\tan\dfrac{\pi}{12}}{= \tan\left(\dfrac{\pi}{4} - \dfrac{\pi}{6}\right) = \dfrac{1 - \frac{1}{\sqrt{3}}}{1 + \frac{1}{\sqrt{3}}}}}{tangente de la diferencia (\VerHerramienta{TRI.TANSUM})}
+\F{\Sig{= \dfrac{\sqrt{3} - 1}{\sqrt{3} + 1} = \dfrac{(\sqrt{3} - 1)^2}{3 - 1}}}{racionalizar multiplicando por $\sqrt{3} - 1$}
+\F{\Sig{= \dfrac{4 - 2\sqrt{3}}{2} = 2 - \sqrt{3}}}{}
+\F{Las rectas forman ángulos $\dfrac{\pi}{12}$ y $-\dfrac{\pi}{12}$ con el eje $x$, luego $\theta = 2 \cdot \dfrac{\pi}{12} = \dfrac{\pi}{6}$}{simetría respecto del eje $x$}
+\end{Cuenta}
+Reconocer un ángulo mitad de uno notable a partir de radicales, y duplicarlo después, es también el esquema de \VerProblema{B2015-1-2}, con $\frac{\pi}{8}$.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · válido para cualquier par de pendientes}
+La fórmula del ángulo entre dos rectas (\VerHerramienta{TRI.ANGREC}), aplicada en la Solución, sirve para cualquier par de pendientes, sin simetría y sin inclinaciones notables, y da directamente $\tan\theta$ cuando solo se pide este valor, como en \VerProblema{B2006-3}, donde $\tan\theta$ entre dos tangentes de pendientes no notables es la respuesta y después se maximiza. Si el ángulo pedido se obtiene a partir de otros ángulos de la figura, como en \VerProblema{B2010-5}, donde es el suplemento de la suma de dos de ellos, se usa en cambio la tangente de esa suma, cambiada de signo.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Tomar $m_1 m_2 = (2 - \sqrt{3})^2 = 7 - 4\sqrt{3}$, sin el signo de $m_2$: $1 + m_1 m_2 = 8 - 4\sqrt{3} = 4(2 - \sqrt{3})$ y $\tan\theta = \frac{2(2 - \sqrt{3})}{4(2 - \sqrt{3})} = \frac{1}{2}$. O bien responder $\frac{\pi}{12}$, el ángulo de una sola recta con el eje $x$.}
+\DondeError{Como $2 - \sqrt{3} > 0$ y $\sqrt{3} - 2 < 0$, las pendientes tienen signos opuestos y $m_1 m_2 < 0$. El ángulo $\frac{\pi}{12}$ es el de cada recta con el eje $x$; el pedido es el que forman entre sí, $2 \cdot \frac{\pi}{12}$.}
+\Comprobacion{Si las pendientes tienen signos opuestos, $m_1 m_2 < 0$ y debe ser $1 + m_1 m_2 < 1$; el valor obtenido, $8 - 4\sqrt{3} \approx 1.07$, no lo cumple. Además, la casilla pide un ángulo exacto y ningún ángulo notable tiene tangente $\frac{1}{2}$, lo que avisa de un error anterior (una señal de alarma, no una prueba). Por último, las rectas quedan a ambos lados del eje $x$ y el ángulo entre ellas suma los dos que forman con él, lo que descarta $\frac{\pi}{12}$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para el ángulo agudo $\theta$ entre rectas de pendientes $m_1$ y $m_2$ ($m_1 m_2 \neq -1$), aplicar $\tan\theta = \left|\frac{m_1 - m_2}{1 + m_1 m_2}\right|$ cuidando el signo del producto $m_1 m_2$.
+\Regla Conviene recordar $\tan\frac{\pi}{12} = 2 - \sqrt{3}$ y $\tan\frac{5\pi}{12} = 2 + \sqrt{3}$, deducibles de inmediato con $\frac{\pi}{4} \mp \frac{\pi}{6}$.
+\Regla En rectas simétricas $y = mx$ y $y = -mx$ ($m > 0$), con $\tan\alpha = m$, el ángulo agudo entre ellas es $2\alpha$ si $m < 1$ y $\pi - 2\alpha$ si $m > 1$; si $m = 1$, son perpendiculares.
+\end{LoQueTeLlevas}

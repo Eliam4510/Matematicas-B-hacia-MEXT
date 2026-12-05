@@ -1,0 +1,54 @@
+% =====================================================================
+%  Herramienta · Número de cifras y primera cifra (LOG.DIG)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2019 · Sección 1 · Pregunta 6). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/LOG.BASE/.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Sea $N$ un entero positivo. Su expresión decimal tiene $k$ cifras ($k \ge 1$ entero) si y solo si
+\[ 10^{k-1} \le N < 10^k \iff k - 1 \le \log_{10} N < k, \]
+es decir, $k = \lfloor \log_{10} N \rfloor + 1$. Además, si $\{\log_{10} N\} = \log_{10} N - \lfloor \log_{10} N \rfloor \in [0, 1)$ es su parte fraccionaria (mantisa), la primera cifra de $N$ es $d \in \{1, 2, \dots, 9\}$ si y solo si
+\[ \log_{10} d \le \{\log_{10} N\} < \log_{10}(d + 1). \]
+La misma demostración vale para todo real $x > 0$: si $m$ es la parte entera $\lfloor \log_{10} x \rfloor$, entonces $10^m \le x < 10^{m+1}$, y la primera cifra significativa de $x$ es $d$ si y solo si
+\[ \log_{10} d \le \{\log_{10} x\} < \log_{10}(d + 1). \]
+En resumen, \idea{la parte entera de $\log_{10} N$ da el número de cifras y la mantisa determina la primera cifra}.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Un entero $N \ge 1$ tiene $k$ cifras en base $10$ si y solo si $10^{k-1} \le N < 10^k$}{menor de $k$ cifras: $10^{k-1}$; mayor: $10^k - 1$}
+\F{Como $\log_{10}$ es estrictamente creciente ($10 > 1$):\newline
+   \M{10^{k-1} \le N < 10^k \iff k - 1 \le \log_{10} N < k}}{$\log_{10}(10^m) = m$}
+\F{Por definición de parte entera, $k - 1 = \lfloor \log_{10} N \rfloor$, luego $k = \lfloor \log_{10} N \rfloor + 1$}{$k - 1 \in \mathbb{Z}$ y $k - 1 \le \log_{10} N < (k - 1) + 1$}
+\F{La primera cifra de $N$ es $d \in \{1, \dots, 9\}$ si y solo si\newline
+   \M{d \cdot 10^{k-1} \le N < (d + 1) \cdot 10^{k-1}}}{primer dígito $d$ con $k$ cifras}
+\F{Tomando $\log_{10}$ a los tres miembros:\newline
+   \M{\log_{10} d + (k - 1) \le \log_{10} N < \log_{10}(d + 1) + (k - 1)}}{$\log_{10}(ab) = \log_{10} a + \log_{10} b$ (\VerHerramienta{LOG.PROP})}
+\F{Restando $k - 1 = \lfloor \log_{10} N \rfloor$ resulta\newline
+   \M{\log_{10} d \le \{\log_{10} N\} < \log_{10}(d + 1)}}{definición de mantisa: $\{\log_{10} N\} \in [0, 1)$}
+\F{Para un real $x > 0$ se repiten los tres últimos pasos con $m = \lfloor \log_{10} x \rfloor$ en lugar de $k - 1$\FinDemostracion}{$10^m \le x < 10^{m+1}$, pues $m \le \log_{10} x < m + 1$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado da aproximaciones de $\log_{10} 2$ y $\log_{10} 3$ (u otros logaritmos decimales) y pide el número de cifras o la primera cifra de una potencia grande $a^n$ (\VerProblema{B2019-1-6}).
+\item Los umbrales $\log_{10} d$ se construyen con los datos:
+\[ \begin{aligned}
+\log_{10} 4 &= 2\log_{10} 2,\\
+\log_{10} 5 &= 1 - \log_{10} 2,\\
+\log_{10} 6 &= \log_{10} 2 + \log_{10} 3,\\
+\log_{10} 8 &= 3\log_{10} 2,\\
+\log_{10} 9 &= 2\log_{10} 3,
+\end{aligned} \]
+que valen $0.6020$, $0.6990$, $0.7781$, $0.9030$ y $0.9542$, respectivamente, con los datos redondeados. Solo $\log_{10} 7$ no sale de $\log_{10} 2$ y $\log_{10} 3$: se acota con $48 < 7^2 < 50$, que da
+\[ \frac{4\log_{10} 2 + \log_{10} 3}{2} < \log_{10} 7 < \frac{2 - \log_{10} 2}{2}, \]
+es decir, $0.840 < \log_{10} 7 < 0.850$.
+\item Aparecen números $0 < x < 1$ (como $a^{-n}$) y se pregunta en qué lugar decimal está la primera cifra no nula: $10^{-m} \le x < 10^{-m+1} \iff -m \le \log_{10} x < -m + 1$, de modo que $m = -\lfloor \log_{10} x \rfloor$ y hay $m - 1$ ceros tras el punto. La primera cifra se lee en la mantisa $\{\log_{10} x\}$, no en los decimales de $\log_{10} x$: para $x = 0.05$, $\log_{10} 0.05 \approx -1.3010 = -2 + 0.6990$, luego $m = 2$ y la mantisa $0.6990 \approx \log_{10} 5$ da la cifra $5$, no la cifra $2$ que sugerirían los decimales $0.3010 \approx \log_{10} 2$.
+\item La idea vale en cualquier base $b > 1$: $\lfloor \log_b N \rfloor = m$ si y solo si $b^m \le N < b^{m+1}$ (\VerProblema{B2020-1-1}). También sirve para comparar dos potencias grandes: basta comparar sus logaritmos decimales (\VerHerramienta{LOG.COMPAR}).
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+No sirve para hallar las últimas cifras ni restos de divisibilidad (para ello se emplea aritmética modular), ni hace falta cuando el número es pequeño y puede calcularse directamente. Con datos de cuatro decimales (error $\le 0.00005$ cada uno), el número de cifras y la primera cifra pueden fallar si $\log_{10} N$ cae cerca de un entero o su mantisa cerca de un umbral $\log_{10} d$, porque el error se multiplica por el exponente. Si $\log_{10} a = m + p\log_{10} 2 + q\log_{10} 3$ ($m, p, q \in \mathbb{Z}$), el error de $n\log_{10} a$ es $\le \lvert n \rvert(\lvert p \rvert + \lvert q \rvert) \cdot 0.00005$ (primer margen). Los umbrales $\log_{10} d$ con $d \ne 7$ también salen de los datos redondeados: $\log_{10} d = m_d + p_d\log_{10} 2 + q_d\log_{10} 3$ con $m_d, p_d, q_d$ enteros, y su error es $\le (\lvert p_d \rvert + \lvert q_d \rvert) \cdot 0.00005$ (segundo margen), la misma fórmula con $n = 1$. El umbral $\log_{10} 7$ se trata con el intervalo $0.840 < \log_{10} 7 < 0.850$ de «Cuándo sirve». Antes de responder se comprueba que $\log_{10} N$ dista de cada entero más que el primer margen, que la mantisa dista de cada umbral con $d \ne 7$ más que la suma de ambos márgenes y que queda fuera de ese intervalo ampliado con el primer margen. Por ejemplo, para $2^{53}$ se obtiene $53 \cdot 0.3010 = 15.953 < 15 + \log_{10} 9$ ($\log_{10} 9 \approx 0.9542$), lo que sugeriría primera cifra $8$, cuando $2^{53} = 9007199254740992$ empieza por $9$: con error $\le 53 \cdot 0.00005 = 0.00265$, la mantisa solo queda entre $0.9503$ y $0.9557$, intervalo que contiene al umbral $\log_{10} 9$ ($0.9542 \pm 0.0001$) y no permite decidir.
+\end{CuandoNoSirve}
+\end{Herramienta}

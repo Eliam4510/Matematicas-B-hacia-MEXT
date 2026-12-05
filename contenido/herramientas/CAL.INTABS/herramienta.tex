@@ -1,0 +1,36 @@
+% =====================================================================
+%  Herramienta · Integrales con valor absoluto (CAL.INTABS)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2009 · Sección 1 · Pregunta 4). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[El área sombreada es $\int_a^b \lvert f \rvert\,dx$. El tramo bajo el eje se refleja hacia arriba (discontinua: $-f$).]{herramienta}
+\begin{Resultado}
+Sea $f$ continua en $[a, b]$, con $a < b$ y un número finito de ceros $c_1 < \dots < c_k$ en $(a, b)$; se escribe $c_0 = a$ y $c_{k+1} = b$. En cada intervalo $(c_{i-1}, c_i)$ la función $f$ tiene signo constante $\varepsilon_i = \pm 1$, y
+\[ \int_a^b \lvert f(x) \rvert\,dx = \sum_{i=1}^{k+1} \varepsilon_i \int_{c_{i-1}}^{c_i} f(x)\,dx. \]
+\idea{Se parte en los ceros de $f$}: se integra $f$ donde es positiva y $-f$ donde es negativa. Un cero en que $f$ no cambia de signo no obliga a partir, como una raíz doble de un polinomio. Además, $\int_a^b \lvert f \rvert\,dx \ge \bigl\lvert \int_a^b f\,dx \bigr\rvert$, con igualdad si y solo si $f$ no cambia de signo en $[a, b]$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{En $(c_{i-1}, c_i)$ la función $f$ es continua y no se anula: tiene signo constante $\varepsilon_i$}{valor intermedio: un cambio de signo exigiría un cero}
+\F{Por continuidad, $\varepsilon_i f \ge 0$ en todo $[c_{i-1}, c_i]$, de donde $\lvert f \rvert = \varepsilon_i f$ ahí}{$\lvert u \rvert = u$ si $u \ge 0$ y $-u$ si $u \le 0$}
+\F{\M{\int_a^b \lvert f \rvert\,dx = \sum_{i=1}^{k+1} \int_{c_{i-1}}^{c_i} \lvert f \rvert\,dx = \sum_{i=1}^{k+1} \varepsilon_i \int_{c_{i-1}}^{c_i} f\,dx}}{aditividad de la integral respecto del intervalo}
+\F{Como $-\lvert f \rvert \le f \le \lvert f \rvert$, resulta $\bigl\lvert \int_a^b f\,dx \bigr\rvert \le \int_a^b \lvert f \rvert\,dx$}{monotonía de la integral}
+\F{Si todos los $\varepsilon_i$ son iguales, $\lvert f \rvert = \pm f$ y se da la igualdad}{$\bigl\lvert \int_a^b f \bigr\rvert = \int_a^b \lvert f \rvert$}
+\F{Si $f$ cambia de signo, $\lvert f \rvert - f$ y $\lvert f \rvert + f$ son continuas, no negativas y positivas en algún subintervalo: sus integrales son $> 0$, es decir, $\bigl\lvert \int_a^b f \bigr\rvert < \int_a^b \lvert f \rvert$\FinDemostracion}{$\lvert f \rvert - f = 2\max(-f, 0)$ y $\lvert f \rvert + f = 2\max(f, 0)$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Una integral definida lleva $\lvert f \rvert$ en el integrando y $f$ se anula dentro del intervalo: se factoriza $f$, se leen sus ceros, se prueba el signo con un punto de cada tramo y se integra tramo a tramo. Con una primitiva $F$ de $f$ y la notación del Resultado, cada tramo aporta $\lvert F(c_i) - F(c_{i-1}) \rvert$, porque $f$ no cambia de signo entre $c_{i-1}$ y $c_i$: basta evaluar $F$ en $a$, en todos los ceros y en $b$ y sumar las diferencias consecutivas en valor absoluto, lo que además comprueba los signos elegidos. Si el integrando es $\lvert x - c \rvert$, la gráfica son dos segmentos y la integral es la suma de dos triángulos: $\int_a^b \lvert x - c \rvert\,dx = \frac{(c - a)^2 + (b - c)^2}{2}$ para $a \le c \le b$.
+\item Un área entre curvas es $\int \lvert f - g \rvert$. Entre dos cruces consecutivos el orden de las curvas es constante. En \VerProblema{B2019-3}, el orden de las funciones obtenido en el inciso (2) permitió quitar el valor absoluto en el (3). La elección de qué función va encima reaparece en \VerProblema{B2017-2}, \VerProblema{B2013-2} y \VerProblema{B2015-3}. Si cambia el orden dentro del intervalo, separar los tramos en los puntos de cambio.
+\item Una distancia recorrida es $\int \lvert v \rvert\,dt$, no $\int v\,dt$ (el desplazamiento): el móvil que retrocede aporta a la distancia lo que resta al desplazamiento.
+\item Como comprobación, con $a < b$, $\int_a^b \lvert f \rvert$ no puede ser negativa ni menor que $\bigl\lvert \int_a^b f \bigr\rvert$; un área negativa o menor que esa cota delata un signo mal tomado.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+El valor absoluto no sale de la integral: $\int_{-1}^{1} \lvert x \rvert\,dx = 1$, pero $\bigl\lvert \int_{-1}^{1} x\,dx \bigr\rvert = 0$. Si $F$ es una primitiva de $f$, en general, $\lvert F \rvert$ no es una primitiva de $\lvert f \rvert$ (con $f(x) = x$, la primitiva de $\lvert x \rvert$ es $x\lvert x \rvert/2$, y $\lvert x^2/2 \rvert = x^2/2$ tiene derivada $x \neq \lvert x \rvert$ si $x < 0$). Para $a > b$, invertir los límites y conservar el signo global: $\int_a^b \lvert f \rvert\,dx = -\int_b^a \lvert f \rvert\,dx$. Si un extremo es un parámetro, la respuesta depende de si el cero cae dentro o fuera del intervalo: $\int_0^t \lvert x - 1 \rvert\,dx$ vale $t - \frac{t^2}{2}$ si $0 \le t \le 1$ y $\frac{1}{2} + \frac{(t - 1)^2}{2}$ si $t \ge 1$, una función definida por tramos.
+\end{CuandoNoSirve}
+\end{Herramienta}

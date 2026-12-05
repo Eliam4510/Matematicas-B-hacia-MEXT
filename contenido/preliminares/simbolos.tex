@@ -1,0 +1,60 @@
+% =====================================================================
+%  Parte 0 · Ficha técnica, niveles y Leyenda de símbolos y notación
+%  Compuesta con las macros de mextestilo.sty.
+% =====================================================================
+\TituloPreliminar{simbolos}{Símbolos y notación}
+
+\Subtitulo{Lectura de la ficha técnica y escala de nivel}
+Cada problema oficial lleva un número único del \textbf{1 al 125} en el orden de estudio del libro; sus tres prácticas lo heredan (\textbf{54~a}, \textbf{54~b} y \textbf{54~c}). La cita completa indica año, sección y pregunta («MEXT~2019~· Sección~1~· Pregunta~3»; en las tablas del plan se abrevia «2019\pmedio 1-(3)»). El \textbf{tiempo objetivo} marca el ritmo del examen (unos 30~segundos por punto, ajustados por nivel) y el \textbf{tiempo límite} es una vez y media el objetivo, redondeado al minuto superior.
+
+\vspace{1.5mm}
+\begin{tcolorbox}[est/base, colback=gris08, frame hidden, left=3mm, right=3mm, top=2.4mm, bottom=2.4mm]
+  {\sffamily\bfseries\fontsize{9.5}{11.5}\selectfont\color{azul}Nivel 1 a 5}\hspace{2mm}{\fDatos\color{gris60}Mide lo que exige la idea principal, no los puntos asignados en el examen.}\par\vspace{1.4mm}
+  \newcommand\EscalaFila[2]{\par\vspace{.4mm}\noindent\hangindent=18mm\hangafter=1\makebox[18mm][l]{\nivelmarcas[1.9mm]{#1}\hspace{2mm}\textbf{#1}}#2\par}%
+  {\fontsize{9}{11.5}\selectfont
+  \EscalaFila{1}{Una fórmula directa o una sustitución inmediata.}%
+  \EscalaFila{2}{Una técnica estándar del temario, sin rodeos.}%
+  \EscalaFila{3}{Una idea no inmediata, o un problema largo guiado por sus incisos.}%
+  \EscalaFila{4}{Varias ideas encadenadas o cálculo exigente de examen de ingreso.}%
+  \EscalaFila{5}{Problema de frontera que pocos aspirantes resuelven dentro del tiempo.}}
+\end{tcolorbox}
+
+\vspace{2.5mm}\Subtitulo{Leyenda de símbolos y marcas}
+\vspace{.6mm}
+\setlength\columnsep{\medianil}\setlength\multicolsep{0pt}
+\begin{multicols}{2}\raggedcolumns
+\LeyFila{\LmDias}{Cuadros de día.}{Los siete días de la semana en la franja superior; el cuadro lleno marca el día en curso.}
+\LeyFila{\LmPestana}{Pestaña.}{En el canto exterior, la semana en curso; la pestaña gris señala las Pistas y respuestas.}
+\LeyFila{\cuadtema{calculo}\hspace{1.2mm}{\fDatos Cálculo}}{Tema.}{Barra vertical de color por familia temática; el nombre del tema va siempre a su lado.}
+\LeyFila{{\sffamily\bfseries\fontsize{10}{10}\selectfont 54}\hspace{1.2mm}{\fDatos·}\hspace{1.2mm}{\sffamily\bfseries\fontsize{10}{10}\selectfont 54~a}}{Número.}{Problema oficial 54 de 125 y su primera práctica (gemela).}
+\LeyFila{{\fDatos día 4.1}}{Día del plan.}{Semana 4, día 1. Las remisiones a piezas dentro del mismo volumen llevan número de página.}
+\LeyFila{{\fDatos\color{azul}p.~17\hspace{1mm}\remite}}{Remisión.}{Hipervínculo activo en el PDF. «Solución al dorso\,\hspace{.6mm}\remite»: pasar la hoja.}
+\LeyFila{{\fDatos\color{gris60}+ 17}}{Gris en el plan.}{Actividades opcionales (prácticas con variación y Para profundizar) y sus minutos.}
+\LeyFila{{\fDatos\color{gris60}Nivel 2 de 5}\hspace{1mm}\nivelmarcas[1.6mm]{2}}{Nivel.}{Dificultad del 1 al 5 según la escala de arriba.}
+\LeyFilaAncha{\chip{Estrategia}\hspace{1.2mm}\chip{Solución}\hspace{1.2mm}\chip{Discusión}}{Piezas del método.}{Aparecen siempre en este orden al dorso de cada problema oficial.}
+\LeyFilaAncha{\chip[contorno]{Herramienta}\hspace{1.2mm}\chip[gris]{Práctica}\hspace{1.2mm}\chip[lavanda]{Para profundizar}}{Otras piezas.}{Herramienta con contorno azul; Práctica en gris; Para profundizar en lavanda.}
+\LeyFila{\LmFileteDoble}{Filete doble.}{Enunciado oficial literal en inglés, tal como apareció en el examen.}
+\LeyFila{\casilla{1}\hspace{1mm}{\fDatos·}\hspace{1mm}\cnum{1}}{Casilla.}{Casilla de respuesta en el enunciado oficial; sin recuadro, \cnum{1} identifica la casilla en traducciones y respuestas.}
+\LeyFila{\idea{idea clave}}{Subrayado ondulado.}{Señala la idea decisiva de una herramienta, estrategia o demostración.}
+\LeyFila{\marcaenlinea\hspace{1.2mm}{\fDatos·}\hspace{1.2mm}$\leftarrow$}{Justificación.}{Razón del renglón en la columna derecha: \marcaenlinea{} en Solución y Herramienta, $\leftarrow$ en Respuestas.}
+\LeyFila{\LmTrampa}{Trampa.}{Marco discontinuo rojo: razonamiento erróneo frecuente, causa y comprobación rápida.}
+\LeyFila{\LmLavanda}{Para profundizar.}{Páginas exclusivas con marco lavanda en los cuatro lados: teoría o atajos opcionales.}
+\LeyFila{{\color{gris60}\faIcon{magnifying-glass}}\hspace{1.6mm}\LmPapel}{Pistas y respuestas.}{Al final del libro: pistas en papel crema y respuestas al dorso en papel blanco.}
+\LeyFila{$\QED$}{Fin de demostración.}{Cierra las demostraciones de Herramientas y de Para profundizar.}
+\end{multicols}
+
+\vspace{4mm}\Subtitulo{Convenios de notación matemática (estilo MEXT)}
+\vspace{1mm}
+{\fontsize{9}{12}\selectfont
+\arrayrulecolor{gris15}\setlength\arrayrulewidth{.4pt}\setlength\tabcolsep{0pt}%
+\noindent\begin{tabularx}{\linewidth}{@{}p{34mm}@{\hspace{3mm}}p{44mm}@{\hspace{3mm}}>{\bandera}X@{}}
+{\fDatos\color{gris60}Concepto} & {\fDatos\color{gris60}Se escribe} & {\fDatos\color{gris60}Observación}\\[1mm]
+\noalign{{\color{azul}\hrule height .6pt}}
+\rule{0pt}{4.2mm}Funciones y límites & $\sin$, $\cos$, $\tan$, $\lim$, $\max$ & En inglés y sin tilde, igual que en los cuadernillos oficiales (nunca «sen»).\\[1.1mm]\hline
+\rule{0pt}{4.2mm}Logaritmos & $\ln x$, $\log_b x$ & $\ln$ para base $e$; $\log_b$ siempre con base explícita (salvo 2010 y 2025 en inglés, con nota).\\[1.1mm]\hline
+\rule{0pt}{4.2mm}Decimales e intervalos & $1.73$, $[a, b]$, $(a, b)$ & Punto decimal y coma separadora de extremos.\\[1.1mm]\hline
+\rule{0pt}{4.2mm}Combinatoria & $\binom{n}{k} = \frac{n!}{(n-k)!\,k!}$ & En los enunciados oficiales en inglés puede aparecer como ${}_{n}\mathrm{C}_{k}$ o $\binom{n}{k}$.\\[1.1mm]\hline
+\rule{0pt}{4.2mm}Puntos y vectores & $\mathrm{A}(2, 0)$, $\overrightarrow{\mathrm{AB}}$, $\vec{a}$ & Puntos en letra recta; vectores con flecha, igual que el examen.\\[1.1mm]\hline
+\rule{0pt}{4.2mm}Producto y signos & $a \cdot b$, $a \times b$, $-1$ & Signo menos matemático ($-$) también dentro del texto; nunca asterisco ($*$).\\[1.1mm]\hline
+\rule{0pt}{4.2mm}Citas y referencias & 2019\pmedio 1-(3) & Año, sección y pregunta: «MEXT 2019 · Sección 1 · Pregunta 3».\\[1.1mm]\hline
+\end{tabularx}\par}

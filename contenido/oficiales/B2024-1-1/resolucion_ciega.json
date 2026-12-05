@@ -1,0 +1,7 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "8"
+  ],
+  "notas": "(t - 5)/(t^2 - 2t - 15) = 1/(t + 3) -> 1/8 cuando t -> 5. Casilla = denominador 8."
+}

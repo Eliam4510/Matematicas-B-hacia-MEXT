@@ -1,0 +1,53 @@
+% =====================================================================
+%  Para profundizar · MEXT 2007 · Sección 1 · Pregunta 5 (B2007-1-5)
+%  Opcional: solo si aporta una herramienta de nivel real. Empieza
+%  SIEMPRE con \Puente{…}: la frase que une el problema con el tema.
+% =====================================================================
+\begin{ParaProfundizar}{Sumas de potencias y un ejemplo de raíz conocida}
+\Puente{El problema reduce una expresión de las raíces de una cuadrática a su suma y su producto. Un atajo de examen va un paso más allá: calcular $\alpha^n + \beta^n$ con una recurrencia, sin desarrollar potencias. Junto a él, un ejemplo recurre a la regla de la raíz conocida que enuncia la \VerHerramienta{CUA.VIETA}: cuando una recta corta una curva en un punto conocido y en otro, la otra intersección sale sin resolver el sistema.}
+La recurrencia sale de que cada raíz cumple la propia ecuación, de modo que \idea{una potencia alta se reduce a las dos anteriores}; la raíz conocida, en cambio, sale de las relaciones de Vieta.
+
+\begin{Formula}
+\Entrada{Fórmula.}Sean $\alpha$ y $\beta$ las raíces de $ax^2 + bx + c = 0$ y $s_n = \alpha^n + \beta^n$. Entonces $s_0 = 2$, $s_1 = -\frac{b}{a}$ y, para $n \ge 2$,
+\[ s_n = -\frac{b}{a}\,s_{n-1} - \frac{c}{a}\,s_{n-2}. \]
+\end{Formula}
+
+\Subtema{Demostración}
+\begin{Cuenta}
+\F{\M{\alpha^2 = -\dfrac{b}{a}\,\alpha - \dfrac{c}{a}}}{$\alpha$ cumple $ax^2 + bx + c = 0$; dividir entre $a$; igual con $\beta$}
+\F{\M{\alpha^n = -\dfrac{b}{a}\,\alpha^{n-1} - \dfrac{c}{a}\,\alpha^{n-2}}}{multiplicar por $\alpha^{n-2}$; igual con $\beta$}
+\F{\M{s_n = -\dfrac{b}{a}\,s_{n-1} - \dfrac{c}{a}\,s_{n-2}}}{sumar las igualdades de $\alpha$ y de $\beta$}
+\end{Cuenta}
+
+\Subtema{Aplicación al problema}
+Para $3x^2 + 6x + 7 = 0$ la recurrencia es $s_n = -2\,s_{n-1} - \frac{7}{3}\,s_{n-2}$, con $s_0 = 2$ y $s_1 = -2$.
+% verif: limpiar
+% verif: alpha = -1 + 2*sqrt(3)/3*I; beta = -1 - 2*sqrt(3)/3*I; s_2 = Rational(-2, 3); s_3 = 6
+\begin{Cuenta}
+\F{\M{s_2 = -2 \cdot (-2) - \dfrac{7}{3} \cdot 2 = 4 - \dfrac{14}{3} = -\dfrac{2}{3}}}{coincide con $\alpha^2 + \beta^2$ de la solución}
+\F{\M{s_3 = -2 \cdot \left(-\dfrac{2}{3}\right) - \dfrac{7}{3} \cdot (-2) = \dfrac{4}{3} + \dfrac{14}{3} = 6}}{}
+\F{\Ini{(\alpha + \beta)^3 - 3\alpha\beta\,(\alpha + \beta)}{= -8 - 3 \cdot \dfrac{7}{3} \cdot (-2)}}{comprobación de $s_3$: $\alpha^3 + \beta^3$ con suma y producto}
+\F{\Sig{= -8 + 14 = 6}}{}
+\end{Cuenta}
+
+\Subtema{Raíz conocida: la segunda intersección}
+La circunferencia $x^2 + y^2 = 5$ y la recta $y = 3x - 5$ pasan por $(2, 1)$. Se busca el otro punto común sin resolver el sistema, con la regla de la raíz conocida.
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{x^2 + (3x - 5)^2 = 5 \iff 10x^2 - 30x + 20 = 0}}{sustituir $y = 3x - 5$}
+\F{$x = 2$ es raíz: $40 - 60 + 20 = 0$}{el punto $(2, 1)$ está en las dos curvas}
+\F{La otra raíz es $-\dfrac{-30}{10} - 2 = 1$}{suma de raíces $-\dfrac{b}{a}$, menos la raíz conocida}
+\F{Comprobación: $\dfrac{20}{10 \cdot 2} = 1$}{producto de raíces $\dfrac{c}{a}$, entre la raíz conocida}
+\F{El punto es $\bigl(1,\ 3 \cdot 1 - 5\bigr) = (1, -2)$}{$y = 3x - 5$}
+\F{$1^2 + (-2)^2 = 5$}{está en la circunferencia}
+\end{Cuenta}
+
+\Subtema{Dónde ahorra tiempo en el examen}
+\begin{Lista}
+\item \VerProblema{B2017-1-4}: la regla de la raíz conocida, con una recta por un punto de la circunferencia unitaria que la corta en otro punto; la abscisa del punto conocido y el producto de las raíces dan la otra abscisa sin resolver.
+\item \VerProblema{B2013-3}: las cuatro soluciones son las raíces de dos cuadráticas, y la suma de los inversos de sus cuadrados se escribe con la suma y el producto de cada una.
+\item \VerProblema{B2023-1-4}: la versión para una cúbica: de las tres abscisas de corte de una recta con la curva se conocen dos, y la tercera sale de la suma de las tres raíces; la relación general se enuncia en la \VerHerramienta{ALG.VIETA3}.
+\item \VerProblema{B2008-1-2}, \VerProblema{B2010-2}, \VerProblema{B2009-1-1} y \VerProblema{B2024-2}: la base de la recurrencia, sin Vieta: como cada raíz cumple su ecuación, sus potencias altas bajan de grado, y así se evalúan potencias grandes, polinomios o restos en una raíz sin calcularla; la \VerHerramienta{ALG.PMIN} recoge esta técnica.
+\end{Lista}
+En todos, la herramienta evita resolver una ecuación y operar con sus raíces: basta leer los coeficientes y usar la relación que los une con las raíces, o la ecuación que cada raíz cumple.
+\end{ParaProfundizar}

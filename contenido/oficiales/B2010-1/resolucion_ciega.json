@@ -1,0 +1,10 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "3",
+  "12",
+  "5",
+  "-7"
+ ],
+ "notas": "y=a(x-2)^2+m con 16a+m=41, 9a+m=20: a=3, m=-7; y=3x^2-12x+5."
+}

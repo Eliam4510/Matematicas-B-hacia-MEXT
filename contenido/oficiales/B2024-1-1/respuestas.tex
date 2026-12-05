@@ -1,0 +1,132 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2024 · Sección 1 · Pregunta 1 (B2024-1-1)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Sustituir $t = 4$ para confirmar la forma $0/0$; entonces $(t - 4)$ divide al denominador.}
+\Pista{Factorizar $t^2 + 2t - 24$, cancelar $(t - 4)$ usando $t \neq 4$ y leer solo el denominador del límite.}
+\Respuesta{\Valor{1}{10}}
+% verif dato: g(t) = t**2 + 2*t - 24
+\begin{Cuenta}
+\F{En $t = 4$: numerador $4 - 4 = 0$ y denominador $4^2 + 2 \cdot 4 - 24 = 0$}{forma $0/0$}
+\F{\M{t^2 + 2t - 24 = (t - 4)(t + 6)}}{factor conocido $(t - 4)$; el otro, $t + 6$, pues $(-4) \cdot 6 = -24$}
+\F{Para $t \neq 4$ (y $t \neq -6$), $\dfrac{t - 4}{(t - 4)(t + 6)} = \dfrac{1}{t + 6}$}{cancelación de $(t - 4) \neq 0$}
+\F{\M{\lim_{t \to 4} \dfrac{t - 4}{t^2 + 2t - 24} = \lim_{t \to 4} \dfrac{1}{t + 6} = \dfrac{1}{4 + 6} = \dfrac{1}{10}}}{sustitución directa; casilla $10$}
+\F{Comprobación: $g'(t) = 2t + 2$,\quad $g'(4) = 10$}{coincide con $1/g'(4) = 1/10$}
+\end{Cuenta}
+\SiSeObtuvo{$-2$}{se factorizó erróneamente como $(t - 4)(t - 6)$, cuyo producto independiente es $+24$, no $-24$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{El numerador es igual al cociente multiplicado por $x - 3$: si el cociente tiende a un número finito y $x - 3 \to 0$, el numerador tiende a $0$ y, por ser un polinomio (continuo), se anula en $x = 3$.}
+\Pista{Al anularse en $x = 3$, el numerador tiene factor $(x - 3)$: expresar $b$ en función de $a$, factorizar y cancelar.}
+\Respuesta{$a = 1$, $b = -12$.}
+% verif: a = 1; b = -12
+\begin{Cuenta}
+\F{El numerador es el cociente por $x - 3$; como el cociente tiende a $7$ y $x - 3 \to 0$, el numerador tiende a $7 \cdot 0 = 0$}{numerador $=$ cociente $\cdot\,(x - 3)$}
+\F{Luego $3^2 + 3a + b = 0$, es decir, $b = -3a - 9$}{numerador continuo: su valor en $3$ es su límite $0$}
+\F{\Ini{x^2 + ax + b}{= x^2 + ax - 3a - 9}}{sustitución de $b$}
+\F{\Sig{= (x^2 - 9) + a(x - 3)}}{agrupación}
+\F{\Sig{= (x - 3)(x + 3 + a)}}{factor común $(x - 3)$}
+\F{Para $x \neq 3$, $\dfrac{x^2 + ax + b}{x - 3} = x + 3 + a$}{cancelación de $(x - 3) \neq 0$}
+\F{\M{\lim_{x \to 3} (x + 3 + a) = 6 + a = 7}, de donde $a = 1$}{valor del límite dado}
+\F{\M{b = -3(1) - 9 = -12}}{sustitución en $b = -3a - 9$}
+\F{Comprobación: $\dfrac{x^2 + x - 12}{x - 3} = \dfrac{(x - 3)(x + 4)}{x - 3} = x + 4 \to 7$}{para $x \neq 3$, al tomar $x \to 3$}
+\F{Con $N(x) = x^2 + x - 12$: $N(3) = 0$ y $N'(3) = 2 \cdot 3 + 1 = 7$}{el denominador $x - 3$ tiene derivada $1$: $\lim = N'(3)/1$}
+\end{Cuenta}
+\SiSeObtuvo{$a = 4$, $b = -21$}{se evaluó $3 + a = 7$ olvidando el sumando $+3$ que proviene de $x^2 - 9 = (x - 3)(x + 3)$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Sustituir $x = 2$ para comprobar que el límite es de la forma $0/0$.}
+\Pista{Multiplicar numerador y denominador por el conjugado $\sqrt{x + 7} + 3$ y factorizar $x^2 - 4$.}
+\Pista{Cancelar el factor común $(x - 2)$ (válido pues $x \neq 2$) y sustituir $x = 2$.}
+\Respuesta{$\dfrac{1}{24}$.}
+\begin{Cuenta}
+\F{En $x = 2$: $\sqrt{2 + 7} - 3 = 3 - 3 = 0$ y $2^2 - 4 = 0$}{forma indeterminada $0/0$}
+\F{\Ini{\dfrac{\sqrt{x + 7} - 3}{x^2 - 4}}{= \dfrac{(\sqrt{x + 7} - 3)(\sqrt{x + 7} + 3)}{(x^2 - 4)(\sqrt{x + 7} + 3)}}}{multiplicación por el conjugado}
+\F{\Sig{= \dfrac{(x + 7) - 9}{(x - 2)(x + 2)(\sqrt{x + 7} + 3)}}}{$(u - v)(u + v) = u^2 - v^2$}
+\F{\Sig{= \dfrac{x - 2}{(x - 2)(x + 2)(\sqrt{x + 7} + 3)}}}{simplificación del numerador}
+\F{\Sig{= \dfrac{1}{(x + 2)(\sqrt{x + 7} + 3)}}}{$x \neq 2$: se cancela $(x - 2)$}
+\F{\Ini{\lim_{x \to 2} \dfrac{1}{(x + 2)(\sqrt{x + 7} + 3)}}{= \dfrac{1}{(2 + 2)(\sqrt{9} + 3)}}}{sustitución directa}
+\F{\Sig{= \dfrac{1}{4 \cdot 6} = \dfrac{1}{24}}}{}
+\end{Cuenta}
+\SiSeObtuvo{$\dfrac{1}{12}$}{se olvidó sumar $+3$ al evaluar $\sqrt{x + 7} + 3$ en $x = 2$ (da $3 + 3 = 6$, no $3$).}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Sustituir $x = 2$ en el numerador y en el denominador: si los dos se anulan, $(x - 2)$ divide a ambos (\VerHerramienta{ALG.RESTO}).}
+\Pista{Comprobar si también se anulan las derivadas en $x = 2$: en ese caso $(x - 2)^2$ divide al polinomio y hay que dividir dos veces entre $x - 2$ (Ruffini) antes de cancelar (\VerHerramienta{CAL.LIM}).}
+\Pista{En (2), sustituir $x = 0$: el denominador se anula, pero ¿y el numerador? Estudiar por separado los límites laterales.}
+\Respuesta{(1) $\frac{3}{2}$. (2) No existe: por la derecha de $0$ la función tiende a $+\infty$ y por la izquierda, a $-\infty$.}
+% verif dato: P(x) = x**3 - 3*x**2 + 4; D(x) = x**3 - 4*x**2 + 4*x
+\begin{Cuenta}
+\F{(1) \M{P(2) = 8 - 12 + 4 = 0 \qquad D(2) = 8 - 16 + 8 = 0}}{forma $0/0$: $(x - 2)$ divide al numerador y al denominador}
+\F{$P'(x) = 3x^2 - 6x$, de donde $P'(2) = 12 - 12 = 0$}{raíz doble del numerador: $(x - 2)^2$ divide a $P$}
+\F{Ruffini de $P$ entre $x - 2$, con coeficientes $1,\ -3,\ 0,\ 4$:\newline
+   $-3 + 1 \cdot 2 = -1$,\quad $0 + (-1) \cdot 2 = -2$,\quad $4 + (-2) \cdot 2 = 0$}{cociente $x^2 - x - 2$ y resto $0$}
+\F{Otra vez con $x^2 - x - 2$, de coeficientes $1,\ -1,\ -2$:\newline
+   $-1 + 1 \cdot 2 = 1$,\quad $-2 + 1 \cdot 2 = 0$}{cociente $x + 1$ y resto $0$}
+\F{\M{P(x) = (x - 2)(x^2 - x - 2) = (x - 2)^2(x + 1)}}{las dos divisiones}
+\F{\M{D(x) = x(x^2 - 4x + 4) = x(x - 2)^2}}{factor común $x$; cuadrado perfecto}
+\F{Para $x \neq 0$ y $x \neq 2$,\newline
+   \M{\dfrac{P(x)}{D(x)} = \dfrac{(x - 2)^2(x + 1)}{x(x - 2)^2} = \dfrac{x + 1}{x}}}{se cancela $(x - 2)^2 \neq 0$}
+\F{\M{\lim_{x \to 2} \dfrac{P(x)}{D(x)} = \lim_{x \to 2} \dfrac{x + 1}{x} = \dfrac{2 + 1}{2} = \dfrac{3}{2}}}{continuidad de $\frac{x + 1}{x}$ en $x = 2$}
+\F{Comprobación: $P''(x) = 6x - 6$ y $D''(x) = 6x - 8$, de donde $\frac{P''(2)}{D''(2)} = \frac{6}{4} = \frac{3}{2}$}{$P$ y $D$ tienen raíz doble en $2$: se deriva dos veces}
+\F{(2) $P(0) = 4 \neq 0$ y $D(0) = 0$}{no hay forma $0/0$: se anula el denominador y no el numerador}
+\F{Para $x \neq 0$ y $x \neq 2$, \M{\dfrac{P(x)}{D(x)} = \dfrac{x + 1}{x} = 1 + \dfrac{1}{x}}}{misma simplificación}
+\F{Si $x \to 0^{+}$, $\frac{1}{x} \to +\infty$ y el cociente tiende a $+\infty$; si $x \to 0^{-}$, tiende a $-\infty$}{signo de $x$ a cada lado}
+\F{Los límites laterales no coinciden y ninguno es finito: $\lim_{x \to 0} \frac{P(x)}{D(x)}$ no existe}{}
+\end{Cuenta}
+\SiSeObtuvo{$0$ en (1)}{se canceló un solo factor $(x - 2)$, de modo que queda $\frac{(x - 2)(x + 1)}{x(x - 2)}$ y, al ver que el numerador $x^2 - x - 2$ se anula en $2$, se concluyó que el cociente vale $0$. El denominador $x^2 - 2x$ también se anula en $2$: hay que cancelar el segundo factor.}
+\SiSeObtuvo{$+\infty$ en (2)}{se estudió solo el lado derecho de $0$. Por la izquierda el cociente tiende a $-\infty$, de modo que no existe límite.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Si $g(a) \neq 0$, el cociente es continuo en $t = a$ y el límite se obtiene sustituyendo: el numerador $t - a$ vale $0$ en $t = a$. ¿Qué valor da entonces $L(a)$?}
+\Pista{Para que $L(a)$ sea distinto de $0$, $g(a)$ debe anularse: factorizar $g$ y estudiar por separado cada raíz como valor de $a$ (\VerHerramienta{CAL.LIM}).}
+\Pista{En (2), reunir tres casos: $a$ igual a cada raíz de $g$ y $a$ distinto de las dos.}
+\Respuesta{(1) $a = -3$, y es el único valor. (2) $L(a)$ toma tres valores: $\frac{1}{7}$ si $a = 4$, $-\frac{1}{7}$ si $a = -3$ y $0$ para todo otro $a$.}
+% verif dato: g(t) = t**2 - t - 12
+\begin{Cuenta}
+\F{(1) \M{g(t) = t^2 - t - 12 = (t - 4)(t + 3)}}{$4 + (-3) = 1$ y $4 \cdot (-3) = -12$}
+\F{Si $g(a) \neq 0$, el cociente es continuo en $t = a$ y\newline
+   \M{L(a) = \dfrac{a - a}{g(a)} = 0}}{sustitución directa}
+\F{Como $-\frac{1}{7} \neq 0$, hace falta $g(a) = 0$, es decir, $a = 4$ o $a = -3$}{raíces de $g$}
+\F{Con $a = 4$: para $t \neq 4$ y $t \neq -3$,\newline
+   \M{\dfrac{t - 4}{(t - 4)(t + 3)} = \dfrac{1}{t + 3}}, y $L(4) = \frac{1}{4 + 3} = \frac{1}{7}$}{se cancela $(t - 4) \neq 0$}
+\F{Con $a = -3$: para $t \neq -3$ y $t \neq 4$,\newline
+   \M{\dfrac{t + 3}{(t - 4)(t + 3)} = \dfrac{1}{t - 4}}, y $L(-3) = \frac{1}{-3 - 4} = -\frac{1}{7}$}{se cancela $(t + 3) \neq 0$}
+\F{Solo $a = -3$ da $-\frac{1}{7}$: es la única solución}{$a = 4$ da $\frac{1}{7}$ y los demás valores de $a$ dan $0$}
+\F{Comprobación: $g'(t) = 2t - 1$, $g'(-3) = -7$ y $\frac{1}{g'(-3)} = -\frac{1}{7}$}{si $g(a) = 0$ y $g'(a) \neq 0$, $\frac{t - a}{g(t)} \to \frac{1}{g'(a)}$}
+\F{(2) $L(a) = 0$ si $a \neq 4$ y $a \neq -3$, $L(4) = \frac{1}{7}$ y $L(-3) = -\frac{1}{7}$}{los tres casos del inciso (1)}
+\F{El conjunto de valores es $\left\{-\frac{1}{7},\ 0,\ \frac{1}{7}\right\}$: el $0$ lo da todo real distinto de $4$ y de $-3$, y cada uno de los otros dos, un único $a$}{infinitos valores de $a$ para el $0$; uno solo para $\pm\frac{1}{7}$}
+\end{Cuenta}
+\SiSeObtuvo{$a = 4$ en (1)}{se tomó la raíz equivocada del denominador. Con $a = 4$ el límite es $+\frac{1}{7}$, no $-\frac{1}{7}$: el signo lo da $g'(a) = 2a - 1$, que es negativa solo en $a = -3$.}
+\SiSeObtuvo{$a = 4$ o $a = -3$ en (1)}{se aceptaron las dos raíces de $g$ sin calcular el límite en cada una. Ambas anulan el denominador, pero solo $a = -3$ da $-\frac{1}{7}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{$R(t)$ tiene la forma $\frac{0}{0}$ en $t = a$ cuando el numerador y el denominador se anulan en el mismo $a$: resolver cada ecuación por separado.}
+\Pista{Factorizar el denominador, $t^2 - 2t - 15 = (t - 5)(t + 3)$, y comparar sus raíces con la del numerador. Para $t \neq 5$ el cociente se reduce a $\frac{1}{t + 3}$, forma que sirve para comprobar el valor de cada límite.}
+\Pista{En (3), sustituir $t = 5$ en el denominador nuevo antes de decidir si hay algo que cancelar.}
+\Respuesta{(1) Solo $a = 5$. (2) $\frac{1}{6}$ en $a = 3$ y $\frac{1}{4}$ en $a = 1$, por sustitución; en $a = -3$ no hay límite finito. (3) El límite vale $0$: el denominador no se anula en $5$. Se ha perdido la raíz común $t = 5$.}
+% verif dato: g(t) = t**2 - 2*t - 15; R(t) = (t - 5)/(t**2 - 2*t - 15); h(t) = t**2 - 3*t - 5
+\begin{Cuenta}
+\F{(1) El numerador $t - 5$ se anula solo en $t = 5$}{raíz del numerador}
+\F{\M{t^2 - 2t - 15 = (t - 5)(t + 3)}, de modo que el denominador se anula en $t = 5$ y en $t = -3$}{$5 + (-3) = 2$ y $5 \cdot (-3) = -15$}
+\F{Los dos se anulan a la vez solo en $a = 5$: allí aparece $\frac{0}{0}$, y el límite es $\frac{1}{8}$}{la raíz $5$ del numerador es también raíz del denominador}
+\F{En $a = -3$ solo se anula el denominador, pues $-3 - 5 = -8 \neq 0$}{no hay $\frac{0}{0}$}
+\Fsolo{Propiedad de los números del problema: la raíz del numerador es también raíz del denominador, y este se descompone en factores enteros, $(t - 5)(t + 3)$. Sin ella no hay $\frac{0}{0}$ ni nada que cancelar.}
+\F{(2) Con $a = 3$: $3^2 - 2 \cdot 3 - 15 = -12 \neq 0$, de modo que\newline
+   \M{R(3) = \dfrac{3 - 5}{-12} = \dfrac{1}{6}}}{el denominador no se anula: sustitución directa}
+\F{Con $a = 1$: $1^2 - 2 \cdot 1 - 15 = -16 \neq 0$, de modo que\newline
+   \M{R(1) = \dfrac{1 - 5}{-16} = \dfrac{1}{4}}}{sustitución directa}
+\F{Comprobación: para $t \neq 5$ y $t \neq -3$, \M{R(t) = \dfrac{1}{t + 3}}, que vale $\frac{1}{3 + 3} = \frac{1}{6}$ en $3$ y $\frac{1}{1 + 3} = \frac{1}{4}$ en $1$}{la simplificación vale para todo $a$, pero solo en $a = 5$ es indispensable}
+\F{Con $a = -3$: $R(t) = \frac{1}{t + 3}$ crece sin cota en valor absoluto, hacia $+\infty$ si $t \to -3^{+}$ y hacia $-\infty$ si $t \to -3^{-}$}{numerador $-8 \neq 0$ y denominador de signo distinto a cada lado}
+\F{(3) Sea $h(t) = t^2 - 3t - 5$: $h(5) = 25 - 15 - 5 = 5 \neq 0$, mientras que el numerador $5 - 5 = 0$}{solo se anula el numerador}
+\F{\M{\lim_{t \to 5} \dfrac{t - 5}{h(t)} = \dfrac{0}{5} = 0}}{sustitución directa: el denominador no es nulo}
+\F{El discriminante de $h$ es $9 + 20 = 29$, que no es un cuadrado: $h$ no se descompone en factores enteros y su raíz no es $5$}{raíces $\frac{3 \pm \sqrt{29}}{2}$}
+\end{Cuenta}
+\SiSeObtuvo{$a = 5$ y $a = -3$ en (1)}{el denominador se anula en los dos, pero el numerador solo en $a = 5$: en $a = -3$ no hay $\frac{0}{0}$, sino $\frac{-8}{0}$.}
+\SiSeObtuvo{forma $\frac{0}{0}$ en (3)}{se anuló el numerador sin comprobar el denominador. Como $h(5) = 5 \neq 0$, el cociente vale $\frac{0}{5} = 0$ y no hay nada que cancelar.}
+\end{SolucionPractica}

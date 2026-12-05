@@ -1,0 +1,109 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2018 · Sección 1 · Pregunta 5 (B2018-1-5)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{El ángulo $\frac{1}{4}\pi = \frac{2\pi}{8}$ indica el periodo: ¿qué potencia de $z$ vale $1$ y cuántos términos tiene un periodo completo?}
+\Pista{La suma de un periodo completo, $1 + z + z^2 + \dots + z^7$, es cero. La suma pedida llega hasta $z^7$, pero no lleva el término $1$.}
+\Pista{$z + z^2 + \dots + z^7 = (1 + z + z^2 + \dots + z^7) - 1$; después se suma $10$.}
+\Respuesta{\Valor{1}{$9$}}
+% verif dato: z = cos(pi/4) + I*sin(pi/4)
+\begin{Cuenta}
+\F{$\dfrac{1}{4}\pi = \dfrac{2\pi}{8}$: $z^8 = \cos 2\pi + i\sin 2\pi = 1$, y $z \neq 1$}{De Moivre con $n = 8$; $\sin\dfrac{\pi}{4} \neq 0$}
+\F{\M{1 + z + z^2 + \dots + z^7 = 0}}{suma de un periodo completo: $(z - 1)(\dots) = z^8 - 1 = 0$ y $z - 1 \neq 0$}
+\F{\Ini{z + z^2 + \dots + z^7 + 10}{= (1 + z + z^2 + \dots + z^7) - 1 + 10}}{se quita el término $1$ del periodo}
+\F{\Sig{= 0 - 1 + 10 = 9}}{suma del periodo completo, nula}
+\F{Comprobación con $z^4 = \cos\pi + i\sin\pi = -1$: $z^5 = -z$, $z^6 = -z^2$ y $z^7 = -z^3$}{De Moivre; $z^{k+4} = z^k z^4 = -z^k$}
+\F{\Ini{z + z^2 + \dots + z^7}{= z + z^2 + z^3 - 1 - z - z^2 - z^3}}{se sustituyen $z^4 = -1$, $z^5 = -z$, $z^6 = -z^2$ y $z^7 = -z^3$}
+\F{\Sig{= -1}}{vértices opuestos: se cancelan y queda $z^4 = -1$}
+\end{Cuenta}
+\SiSeObtuvo{$10$}{se tomó la suma $z + \dots + z^7$ como la de un periodo completo, que es cero. El periodo empieza en $z^0 = 1$: sin ese término la suma vale $-1$ y el resultado es $-1 + 10 = 9$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{La suma de un periodo completo, $1 + z + \dots + z^5$, es cero. ¿Qué términos faltan en la suma pedida?}
+\Pista{$z + z^2 + z^3 + z^4 = -1 - z^5$.}
+\Pista{$z^5 = \cos\frac{5\pi}{3} + i\sin\frac{5\pi}{3}$, con $\frac{5\pi}{3} = 2\pi - \frac{\pi}{3}$.}
+\Respuesta{$-\dfrac{3}{2} + \dfrac{\sqrt{3}}{2}\,i$.}
+% verif dato: z = cos(pi/3) + I*sin(pi/3)
+\begin{Cuenta}
+\F{$z^6 = 1$ y $z \neq 1$, de modo que \M{1 + z + z^2 + z^3 + z^4 + z^5 = 0}}{como en el problema}
+\F{\Ini{z + z^2 + z^3 + z^4}{= (1 + z + z^2 + z^3 + z^4 + z^5) - 1 - z^5}}{se añaden y se quitan los términos que faltan, $1$ y $z^5$}
+\F{\Sig{= -1 - z^5}}{la suma completa es cero}
+\F{$z^5 = \cos\dfrac{5\pi}{3} + i\sin\dfrac{5\pi}{3} = \dfrac{1}{2} - \dfrac{\sqrt{3}}{2}i$}{De Moivre; $\dfrac{5\pi}{3} = 2\pi - \dfrac{\pi}{3}$}
+\F{\M{z + z^2 + z^3 + z^4 = -1 - \dfrac{1}{2} + \dfrac{\sqrt{3}}{2}i = -\dfrac{3}{2} + \dfrac{\sqrt{3}}{2}i}}{}
+\F{Comprobación con las potencias: partes reales, $\dfrac{1}{2} - \dfrac{1}{2} - 1 - \dfrac{1}{2} = -\dfrac{3}{2}$; partes imaginarias, $\dfrac{\sqrt{3}}{2} + \dfrac{\sqrt{3}}{2} + 0 - \dfrac{\sqrt{3}}{2} = \dfrac{\sqrt{3}}{2}$}{valores de $z, \dots, z^4$ de la Solución}
+\end{Cuenta}
+\SiSeObtuvo{$-1$}{se repitió el resultado del problema, como si a la suma solo le faltara el término $1$ del periodo completo; aquí faltan $1$ y $z^5$, y $z^5$ no es cero.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Para $\alpha$ se cumple $\alpha^5 = 1$ y $\alpha \neq 1$: la suma $1 + \alpha + \alpha^2 + \alpha^3 + \alpha^4$ es cero.}
+\Pista{$\alpha^4 = \cos\frac{8\pi}{5} + i\sin\frac{8\pi}{5}$ es el conjugado de $\alpha$: $t = \alpha + \alpha^4$ es el doble de la parte real de $\alpha$.}
+\Pista{Elevar $t$ al cuadrado y reducir los exponentes con $\alpha^5 = 1$; comparar $t^2 + t$ con la suma del periodo.}
+\Respuesta{\Valor{1}{1}\Valor{2}{5}\Valor{3}{4}}
+% verif dato: alpha = cos(2*pi/5) + I*sin(2*pi/5)
+% verif: t = (-1 + sqrt(5))/2
+\begin{Cuenta}
+\F{$\alpha^5 = \cos 2\pi + i\sin 2\pi = 1$ y $\alpha \neq 1$, de modo que \M{1 + \alpha + \alpha^2 + \alpha^3 + \alpha^4 = 0}}{De Moivre y suma de un periodo completo}
+\F{$\alpha^4 = \cos\dfrac{8\pi}{5} + i\sin\dfrac{8\pi}{5} = \cos\dfrac{2\pi}{5} - i\sin\dfrac{2\pi}{5}$}{De Moivre; $\dfrac{8\pi}{5} = 2\pi - \dfrac{2\pi}{5}$}
+\F{\M{t = \alpha + \alpha^4 = 2\cos\dfrac{2\pi}{5}}}{las partes imaginarias se cancelan: $t$ es real}
+\F{\Ini{t^2}{= \alpha^2 + 2\alpha^5 + \alpha^8}}{cuadrado de una suma}
+\F{\Sig{= \alpha^2 + 2 + \alpha^3}}{$\alpha^5 = 1$ y $\alpha^8 = \alpha^5\alpha^3 = \alpha^3$}
+\F{\Ini{t^2 + t}{= (\alpha + \alpha^2 + \alpha^3 + \alpha^4) + 2}}{se suman $t = \alpha + \alpha^4$ y $t^2$}
+\F{\Sig{= -1 + 2 = 1}}{$\alpha + \alpha^2 + \alpha^3 + \alpha^4 = -1$}
+\F{\M{t^2 + t - 1 = 0,\quad t = \dfrac{-1 \pm \sqrt{5}}{2}}}{fórmula de la ecuación de segundo grado}
+\F{$t = 2\cos\dfrac{2\pi}{5} > 0$, de modo que $t = \dfrac{-1 + \sqrt{5}}{2}$}{$0 < \dfrac{2\pi}{5} < \dfrac{\pi}{2}$: el coseno es positivo}
+\F{\M{\cos\dfrac{2\pi}{5} = \dfrac{t}{2} = \dfrac{\sqrt{5} - 1}{4}}}{casillas \cnum{2} y \cnum{3}: $5$ y $4$}
+\end{Cuenta}
+\SiSeObtuvo{$-\frac{1 + \sqrt{5}}{4}$}{se tomó la raíz negativa de $t^2 + t - 1 = 0$, que es $\alpha^2 + \alpha^3 = 2\cos\frac{4\pi}{5}$; pero $\cos\frac{2\pi}{5} > 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{La suma tiene la forma del desarrollo de una potencia de un binomio, con los coeficientes $\binom{12}{k}$ y los términos $1^{12-k}\,z^k$ (\VerHerramienta{ALG.BINOM}): no hay que sumar trece términos.}
+\Pista{El resultado es una potencia de $1 + z$. Escribirlo con sus partes real e imaginaria y pasarlo a forma polar, con módulo y argumento (\VerHerramienta{CPX.OPER}).}
+\Pista{Si el módulo es $r \neq 1$, la fórmula de De Moivre lleva el factor $r^m$: la potencia $m$-ésima de $r(\cos\theta + i\sin\theta)$ es $r^m(\cos m\theta + i\sin m\theta)$.}
+\Respuesta{$S = 729$.}
+% verif dato: z = cos(pi/3) + I*sin(pi/3)
+% verif: S = 729
+\begin{Cuenta}
+\F{\Ini{S}{= \sum_{k=0}^{12} \binom{12}{k}\,1^{12-k} z^k}}{se inserta el factor $1^{12-k} = 1$}
+\F{\Sig{= (1 + z)^{12}}}{teorema del binomio con $a = 1$ y $b = z$; vale con complejos, cuyo producto conmuta}
+\F{\M{1 + z = \dfrac{3}{2} + \dfrac{\sqrt{3}}{2}\,i}}{$z = \dfrac{1}{2} + \dfrac{\sqrt{3}}{2}i$, valores notables}
+\F{\M{r = \sqrt{\dfrac{9}{4} + \dfrac{3}{4}} = \sqrt{3}}}{módulo: $\sqrt{a^2 + b^2}$}
+\F{\M{\cos\theta = \dfrac{3/2}{\sqrt{3}} = \dfrac{\sqrt{3}}{2},\quad \sin\theta = \dfrac{\sqrt{3}/2}{\sqrt{3}} = \dfrac{1}{2}}}{partes real e imaginaria entre el módulo; de ahí, $\theta = \dfrac{\pi}{6}$}
+\F{\M{1 + z = \sqrt{3}\left(\cos\dfrac{\pi}{6} + i\sin\dfrac{\pi}{6}\right)}}{forma polar}
+\F{\Ini{S}{= (1 + z)^{12} = \bigl(\sqrt{3}\bigr)^{12}\left(\cos\dfrac{12\pi}{6} + i\sin\dfrac{12\pi}{6}\right)}}{De Moivre con módulo $\sqrt{3}$}
+\F{\Sig{= 3^6\,(\cos 2\pi + i\sin 2\pi) = 729}}{$(\sqrt{3})^{12} = 3^6$; $\cos 2\pi = 1$ y $\sin 2\pi = 0$}
+\F{Comprobación: $z^2 = \cos\dfrac{2\pi}{3} + i\sin\dfrac{2\pi}{3} = -\dfrac{1}{2} + \dfrac{\sqrt{3}}{2}i = z - 1$}{De Moivre; $z - 1 = -\dfrac{1}{2} + \dfrac{\sqrt{3}}{2}i$}
+\F{\M{(1 + z)^2 = 1 + 2z + z^2 = 1 + 2z + (z - 1) = 3z}}{se sustituye $z^2 = z - 1$}
+\F{\Ini{(1 + z)^{12}}{= \bigl((1 + z)^2\bigr)^6 = 3^6 z^6 = 729 \cdot 1}}{$z^6 = \cos 2\pi + i\sin 2\pi = 1$, como en el problema}
+\end{Cuenta}
+\SiSeObtuvo{$4096$}{se sustituyó $z$ por $1$ y se aplicó $\sum \binom{12}{k} = 2^{12}$; pero $z \neq 1$ y $|1 + z| = \sqrt{3}$, no $2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{Con $z = z_k$, el producto $(z - 1)(1 + z + z^2 + z^3 + z^4 + z^5)$ vale $z^6 - 1$. La condición $U_k = -1$ equivale a que la suma del periodo, $1 + z + \dots + z^5$, sea cero.}
+\Pista{Si $z \neq 1$, esa suma es cero si y solo si $z^6 = 1$. Por la fórmula de De Moivre, $z_k^6 = \cos k\pi + i\sin k\pi$: ¿para qué $k$ vale $1$? Después hay que mirar aparte el caso $z_k = 1$.}
+\Pista{En (2), reducir $z, \dots, z^5$ a valores notables del seno y del coseno y sumar por separado las partes real e imaginaria.}
+\Respuesta{(1) $k = 2, 4, 6, 8$ y $10$. (2) $U_1 = (2 + \sqrt{3})\,i$.}
+\begin{Cuenta}
+\F{(1) Con $z = z_k$: \M{U_k = -1 \iff 1 + z + z^2 + z^3 + z^4 + z^5 = 0}}{se suma $1$ a los dos miembros}
+\F{\M{(z - 1)(1 + z + z^2 + z^3 + z^4 + z^5) = z^6 - 1}}{se cancelan los términos intermedios}
+\F{Si $z \neq 1$: la suma del periodo es nula si y solo si $z^6 = 1$}{producto nulo con $z - 1 \neq 0$; recíproco: $z^6 - 1 = 0$}
+\F{Si $z = 1$: la suma del periodo vale $6 \neq 0$}{seis términos iguales a $1$}
+\F{En conjunto, $U_k = -1$ si y solo si $z_k \neq 1$ y $z_k^6 = 1$}{los dos casos anteriores}
+\F{\M{z_k^6 = \cos k\pi + i\sin k\pi = (-1)^k}}{De Moivre; $\cos k\pi = (-1)^k$ y $\sin k\pi = 0$}
+\F{\M{z_k^6 = 1 \iff k \text{ es par}}}{$(-1)^k = 1$}
+\F{$z_{12} = \cos 2\pi + i\sin 2\pi = 1$; para $1 \le k \le 11$, $z_k \neq 1$}{el ángulo $\dfrac{k\pi}{6}$ está en $(0, 2\pi)$, y $\cos\varphi = 1$ solo en los múltiplos de $2\pi$}
+\F{$k = 12$ cumple $z^6 = 1$, pero no $z \neq 1$: $U_{12} = 1 + 1 + 1 + 1 + 1 = 5 \neq -1$}{falla la condición $z \neq 1$}
+\F{\M{U_k = -1 \iff k = 2, 4, 6, 8, 10}}{pares de $1$ a $11$}
+\F{(2) $k = 1$: $z = \cos\dfrac{\pi}{6} + i\sin\dfrac{\pi}{6}$ y $z^j = \cos\dfrac{j\pi}{6} + i\sin\dfrac{j\pi}{6}$}{De Moivre}
+\F{Partes reales de $z, \dots, z^5$: \M{\dfrac{\sqrt{3}}{2} + \dfrac{1}{2} + 0 - \dfrac{1}{2} - \dfrac{\sqrt{3}}{2} = 0}}{valores notables del coseno}
+\F{Partes imaginarias: \M{\dfrac{1}{2} + \dfrac{\sqrt{3}}{2} + 1 + \dfrac{\sqrt{3}}{2} + \dfrac{1}{2} = 2 + \sqrt{3}}}{valores notables del seno}
+\F{\M{U_1 = (2 + \sqrt{3})\,i}}{partes real e imaginaria de la suma}
+\Fsolo{La propiedad que aprovecha el problema es $z^6 = 1$ con $z \neq 1$, y no que el ángulo sea $\frac{\pi}{3}$: la cumplen los cinco $k$ pares menores que $12$, que dan las cinco raíces sextas de la unidad distintas de $1$. Con $k$ impar, $z^6 = -1$: en $k = 1$, la suma del periodo, $1 + U_1 = 1 + (2 + \sqrt{3})\,i$, no se anula.}
+\end{Cuenta}
+\SiSeObtuvo{$k = 2, 4, 6, 8, 10$ y $12$}{se incluyó $k = 12$. Con $k = 12$ se cumple $z^6 = 1$, pero $z_{12} = 1$ y entonces $U_{12} = 5$: la regla pide además $z \neq 1$.}
+\end{SolucionPractica}

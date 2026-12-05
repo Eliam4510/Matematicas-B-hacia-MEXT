@@ -1,0 +1,558 @@
+{
+  "simulacro": 2,
+  "era": "2010",
+  "estado": "terminado",
+  "tiempo_min": 60,
+  "puntos_total": 100,
+  "unidades_por_problema": true,
+  "instrucciones_extra": [
+    "In Q 3, write the number of the option selected in each box. In the other problems, write the number represented by each letter.",
+    "The letters start again in each problem. Points for a group of entries are awarded only if all entries in that group are correct."
+  ],
+  "preguntas": [
+    {
+      "pregunta": "Q 1 (1)",
+      "problema": 1,
+      "tipo": "corta",
+      "puntos": 5,
+      "casillas": [
+        "A",
+        "B",
+        "C"
+      ],
+      "clave_tex": [
+        "2",
+        "12",
+        "17"
+      ],
+      "clave_py": [
+        "2",
+        "12",
+        "17"
+      ],
+      "fuente_adn": "B2010-1",
+      "tema": "Forma de vértice",
+      "t_estimado_min": 2
+    },
+    {
+      "pregunta": "Q 1 (2)",
+      "problema": 1,
+      "tipo": "corta",
+      "puntos": 5,
+      "casillas": [
+        "D"
+      ],
+      "clave_tex": [
+        "1"
+      ],
+      "clave_py": [
+        "1"
+      ],
+      "fuente_adn": "B2010-1",
+      "tema": "Forma de vértice",
+      "t_estimado_min": 1
+    },
+    {
+      "pregunta": "Q 2 (1)",
+      "problema": 2,
+      "tipo": "corta",
+      "puntos": 4,
+      "casillas": [
+        "A"
+      ],
+      "clave_tex": [
+        "-2"
+      ],
+      "clave_py": [
+        "-2"
+      ],
+      "fuente_adn": "B2010-2",
+      "tema": "Reducción de un polinomio",
+      "t_estimado_min": 2
+    },
+    {
+      "pregunta": "Q 2 (2)",
+      "problema": 2,
+      "tipo": "corta",
+      "puntos": 4,
+      "casillas": [
+        "B"
+      ],
+      "clave_tex": [
+        "5"
+      ],
+      "clave_py": [
+        "5"
+      ],
+      "fuente_adn": "B2010-2",
+      "tema": "Reducción de un polinomio",
+      "t_estimado_min": 1
+    },
+    {
+      "pregunta": "Q 3 (1)",
+      "problema": 3,
+      "tipo": "corta",
+      "puntos": 4,
+      "casillas": [
+        "A",
+        "B"
+      ],
+      "clave_tex": [
+        "0",
+        "2"
+      ],
+      "clave_py": [
+        "0",
+        "2"
+      ],
+      "fuente_adn": "B2010-3",
+      "tema": "Condiciones necesarias y suficientes",
+      "t_estimado_min": 2
+    },
+    {
+      "pregunta": "Q 3 (2)",
+      "problema": 3,
+      "tipo": "corta",
+      "puntos": 4,
+      "casillas": [
+        "C"
+      ],
+      "clave_tex": [
+        "7"
+      ],
+      "clave_py": [
+        "7"
+      ],
+      "fuente_adn": "B2010-3",
+      "tema": "Condiciones necesarias y suficientes",
+      "t_estimado_min": 2
+    },
+    {
+      "pregunta": "Q 3 (3)",
+      "problema": 3,
+      "tipo": "corta",
+      "puntos": 4,
+      "casillas": [
+        "D"
+      ],
+      "clave_tex": [
+        "9"
+      ],
+      "clave_py": [
+        "9"
+      ],
+      "fuente_adn": "B2010-3",
+      "tema": "Condiciones necesarias y suficientes",
+      "t_estimado_min": 2
+    },
+    {
+      "pregunta": "Q 4 (1)",
+      "problema": 4,
+      "tipo": "larga",
+      "puntos": 4,
+      "casillas": [
+        "A"
+      ],
+      "clave_tex": [
+        "3"
+      ],
+      "clave_py": [
+        "3"
+      ],
+      "fuente_adn": "B2010-4",
+      "tema": "Progresión aritmética",
+      "t_estimado_min": 4
+    },
+    {
+      "pregunta": "Q 4 (2)",
+      "problema": 4,
+      "tipo": "larga",
+      "puntos": 4,
+      "casillas": [
+        "B"
+      ],
+      "clave_tex": [
+        "-\\frac{2}{5}"
+      ],
+      "clave_py": [
+        "-2/5"
+      ],
+      "fuente_adn": "B2010-4",
+      "tema": "Progresión aritmética",
+      "t_estimado_min": 1
+    },
+    {
+      "pregunta": "Q 4 (3)",
+      "problema": 4,
+      "tipo": "larga",
+      "puntos": 4,
+      "casillas": [
+        "C"
+      ],
+      "clave_tex": [
+        "-2"
+      ],
+      "clave_py": [
+        "-2"
+      ],
+      "fuente_adn": "B2010-4",
+      "tema": "Progresión aritmética",
+      "t_estimado_min": 1
+    },
+    {
+      "pregunta": "Q 4 (4)",
+      "problema": 4,
+      "tipo": "larga",
+      "puntos": 4,
+      "casillas": [
+        "D",
+        "E"
+      ],
+      "clave_tex": [
+        "3",
+        "5"
+      ],
+      "clave_py": [
+        "3",
+        "5"
+      ],
+      "fuente_adn": "B2010-4",
+      "tema": "Progresión aritmética",
+      "t_estimado_min": 1
+    },
+    {
+      "pregunta": "Q 4 (5)",
+      "problema": 4,
+      "tipo": "larga",
+      "puntos": 4,
+      "casillas": [
+        "F"
+      ],
+      "clave_tex": [
+        "10"
+      ],
+      "clave_py": [
+        "10"
+      ],
+      "fuente_adn": "B2010-4",
+      "tema": "Progresión aritmética",
+      "t_estimado_min": 3
+    },
+    {
+      "pregunta": "Q 5 (1)",
+      "problema": 5,
+      "tipo": "larga",
+      "puntos": 4,
+      "casillas": [
+        "A",
+        "B"
+      ],
+      "clave_tex": [
+        "4",
+        "3"
+      ],
+      "clave_py": [
+        "4",
+        "3"
+      ],
+      "fuente_adn": "B2010-5",
+      "tema": "Máximo de un ángulo",
+      "t_estimado_min": 2
+    },
+    {
+      "pregunta": "Q 5 (2)",
+      "problema": 5,
+      "tipo": "larga",
+      "puntos": 4,
+      "casillas": [
+        "C",
+        "D"
+      ],
+      "clave_tex": [
+        "3",
+        "4"
+      ],
+      "clave_py": [
+        "3",
+        "4"
+      ],
+      "fuente_adn": "B2010-5",
+      "tema": "Máximo de un ángulo",
+      "t_estimado_min": 1
+    },
+    {
+      "pregunta": "Q 5 (3)",
+      "problema": 5,
+      "tipo": "larga",
+      "puntos": 4,
+      "casillas": [
+        "E",
+        "F"
+      ],
+      "clave_tex": [
+        "7",
+        "24"
+      ],
+      "clave_py": [
+        "7",
+        "24"
+      ],
+      "fuente_adn": "B2010-5",
+      "tema": "Máximo de un ángulo",
+      "t_estimado_min": 3
+    },
+    {
+      "pregunta": "Q 5 (4)",
+      "problema": 5,
+      "tipo": "larga",
+      "puntos": 4,
+      "casillas": [
+        "G",
+        "H"
+      ],
+      "clave_tex": [
+        "14",
+        "24"
+      ],
+      "clave_py": [
+        "14",
+        "24"
+      ],
+      "fuente_adn": "B2010-5",
+      "tema": "Máximo de un ángulo",
+      "t_estimado_min": 3
+    },
+    {
+      "pregunta": "Q 5 (5)",
+      "problema": 5,
+      "tipo": "larga",
+      "puntos": 4,
+      "casillas": [
+        "I"
+      ],
+      "clave_tex": [
+        "7-2\\sqrt{6}"
+      ],
+      "clave_py": [
+        "7-2*sqrt(6)"
+      ],
+      "fuente_adn": "B2010-5",
+      "tema": "Máximo de un ángulo",
+      "t_estimado_min": 3
+    },
+    {
+      "pregunta": "Q 6 (1)",
+      "problema": 6,
+      "tipo": "larga",
+      "puntos": 2,
+      "casillas": [
+        "A",
+        "B"
+      ],
+      "clave_tex": [
+        "9",
+        "10"
+      ],
+      "clave_py": [
+        "9",
+        "10"
+      ],
+      "fuente_adn": "B2010-6",
+      "tema": "Traslación de una cúbica",
+      "t_estimado_min": 1
+    },
+    {
+      "pregunta": "Q 6 (2)",
+      "problema": 6,
+      "tipo": "larga",
+      "puntos": 2,
+      "casillas": [
+        "C",
+        "D"
+      ],
+      "clave_tex": [
+        "18",
+        "10"
+      ],
+      "clave_py": [
+        "18",
+        "10"
+      ],
+      "fuente_adn": "B2010-6",
+      "tema": "Traslación de una cúbica",
+      "t_estimado_min": 1
+    },
+    {
+      "pregunta": "Q 6 (3)",
+      "problema": 6,
+      "tipo": "larga",
+      "puntos": 3,
+      "casillas": [
+        "E"
+      ],
+      "clave_tex": [
+        "2"
+      ],
+      "clave_py": [
+        "2"
+      ],
+      "fuente_adn": "B2010-6",
+      "tema": "Traslación de una cúbica",
+      "t_estimado_min": 3
+    },
+    {
+      "pregunta": "Q 6 (4)",
+      "problema": 6,
+      "tipo": "larga",
+      "puntos": 2,
+      "casillas": [
+        "F"
+      ],
+      "clave_tex": [
+        "-1"
+      ],
+      "clave_py": [
+        "-1"
+      ],
+      "fuente_adn": "B2010-6",
+      "tema": "Traslación de una cúbica",
+      "t_estimado_min": 1
+    },
+    {
+      "pregunta": "Q 6 (5)",
+      "problema": 6,
+      "tipo": "larga",
+      "puntos": 2,
+      "casillas": [
+        "G"
+      ],
+      "clave_tex": [
+        "-1"
+      ],
+      "clave_py": [
+        "-1"
+      ],
+      "fuente_adn": "B2010-6",
+      "tema": "Traslación de una cúbica",
+      "t_estimado_min": 1
+    },
+    {
+      "pregunta": "Q 6 (6)",
+      "problema": 6,
+      "tipo": "larga",
+      "puntos": 2,
+      "casillas": [
+        "H"
+      ],
+      "clave_tex": [
+        "-13"
+      ],
+      "clave_py": [
+        "-13"
+      ],
+      "fuente_adn": "B2010-6",
+      "tema": "Traslación de una cúbica",
+      "t_estimado_min": 1
+    },
+    {
+      "pregunta": "Q 6 (7)",
+      "problema": 6,
+      "tipo": "larga",
+      "puntos": 2,
+      "casillas": [
+        "I"
+      ],
+      "clave_tex": [
+        "11"
+      ],
+      "clave_py": [
+        "11"
+      ],
+      "fuente_adn": "B2010-6",
+      "tema": "Traslación de una cúbica",
+      "t_estimado_min": 1
+    },
+    {
+      "pregunta": "Q 7 (1)",
+      "problema": 7,
+      "tipo": "larga",
+      "puntos": 3,
+      "casillas": [
+        "A"
+      ],
+      "clave_tex": [
+        "3"
+      ],
+      "clave_py": [
+        "3"
+      ],
+      "fuente_adn": "B2010-7",
+      "tema": "Tangente, normal y área",
+      "t_estimado_min": 2
+    },
+    {
+      "pregunta": "Q 7 (2)",
+      "problema": 7,
+      "tipo": "larga",
+      "puntos": 4,
+      "casillas": [
+        "B"
+      ],
+      "clave_tex": [
+        "4"
+      ],
+      "clave_py": [
+        "4"
+      ],
+      "fuente_adn": "B2010-7",
+      "tema": "Tangente, normal y área",
+      "t_estimado_min": 1
+    },
+    {
+      "pregunta": "Q 7 (3)",
+      "problema": 7,
+      "tipo": "larga",
+      "puntos": 4,
+      "casillas": [
+        "C",
+        "D",
+        "E"
+      ],
+      "clave_tex": [
+        "4",
+        "4",
+        "8"
+      ],
+      "clave_py": [
+        "4",
+        "4",
+        "8"
+      ],
+      "fuente_adn": "B2010-7",
+      "tema": "Tangente, normal y área",
+      "t_estimado_min": 2
+    },
+    {
+      "pregunta": "Q 7 (4)",
+      "problema": 7,
+      "tipo": "larga",
+      "puntos": 4,
+      "casillas": [
+        "F",
+        "G"
+      ],
+      "clave_tex": [
+        "4",
+        "128"
+      ],
+      "clave_py": [
+        "4",
+        "128"
+      ],
+      "fuente_adn": "B2010-7",
+      "tema": "Tangente, normal y área",
+      "t_estimado_min": 4
+    }
+  ],
+  "notas": ""
+}

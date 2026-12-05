@@ -1,0 +1,102 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2008 · Sección 1 · Pregunta 2 (B2008-1-2)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{El divisor $x^2 + x + 1$ es factor de $x^3 - 1$ o de $x^3 + 1$: decidir de cuál.}
+\Pista{Con $x^3 - 1 = (x - 1)(x^2 + x + 1)$ se lee el resto de $x^3$; después, elevar $x^3$ a la potencia 671.}
+\Respuesta{\Valor{1}{1}\Valor{2}{1}}
+% verif dato: D(x) = x**2 + x + 1; S(x) = (x**2013 - 1)/(x**3 - 1)
+\begin{Cuenta}
+\F{\M{x^3 - 1 = (x - 1)(x^2 + x + 1)}}{diferencia de cubos}
+\F{\Ini{x^3}{= (x - 1)\,D(x) + 1}}{despejar $x^3$}
+\F{El resto de $x^3$ es $1$, de grado $0 < 2$}{el resto es único}
+\F{$2013 = 3 \times 671$, de modo que $x^{2013} = (x^3)^{671}$}{potencia de una potencia}
+\F{Con $u = x^3$, el polinomio $u^{671} - 1$ es divisible por $u - 1$}{$u = 1$ lo anula, pues $1^{671} - 1 = 0$}
+\F{\Ini{x^{2013} - 1}{= (x^3 - 1)\,S(x)}, con $S$ un polinomio}{cociente de dividir entre $u - 1$}
+\F{\Ini{x^{2013}}{= (x - 1)\,D(x)\,S(x) + 1}}{$x^3 - 1 = (x - 1)\,D(x)$}
+\F{El resto de $x^{2013}$ es $1$, de grado $0 < 2$}{el resto es único}
+\F{Comprobación con $x = 2$: $D(2) = 7$ y $2^3 - 1 = 7$}{$D(m)$ divide a $P(m) - r(m)$}
+\end{Cuenta}
+\SiSeObtuvo{$-1$ en las dos casillas}{se usó la suma de cubos del oficial, $x^3 + 1$, con un divisor que corresponde a $x^3 - 1$. La comprobación lo detecta: $D(2) = 7$ no divide a $2^3 + 1 = 9$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Reducir con $x^2 \equiv x - 1$ hasta que las potencias se repitan: el periodo es 6.}
+\Pista{Escribir cada exponente como $6k + j$, sustituir cada potencia por el resto de $x^j$ y sumar.}
+\Respuesta{El resto es $x - 1$.}
+% verif dato: D(x) = x**2 - x + 1
+\begin{Cuenta}
+\F{$x^3 \equiv -1$, de donde $x^6 \equiv 1$}{$x^3 + 1 = (x + 1)\,D(x)$}
+\F{$100 = 6 \times 16 + 4$, de donde $x^{100} = (x^6)^{16}\,x^4 \equiv x^4$}{periodo 6}
+\F{$x^4 = x \cdot x^3 \equiv -x$}{}
+\F{$50 = 6 \times 8 + 2$, de donde $x^{50} \equiv x^2 \equiv x - 1$}{$x^2 = D(x) + (x - 1)$}
+\F{$x^{100} + x^{50} + x \equiv -x + (x - 1) + x$}{sumar congruencias}
+\F{\Ini{-x + (x - 1) + x}{= x - 1}}{}
+\F{El resto es $x - 1$, de grado $1 < 2$}{el resto es único}
+\F{Comprobación con $x = 2$: $D(2) = 3$ divide a $2^{100} + 2^{50} + 2 - (2 - 1) = 2^{100} + 2^{50} + 1$}{las potencias pares de 2 dejan resto 1 al dividir entre 3, y queda $1 + 1 + 1 = 3$}
+\end{Cuenta}
+\SiSeObtuvo{$x^2$}{no se redujo $x^{50} \equiv x^2$: $-x + x^2 + x = x^2$ tiene grado 2, y un resto tiene grado menor que el divisor. Con $x^2 \equiv x - 1$ se obtiene $x - 1$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Reducir cada potencia por separado y sumar los restos: las congruencias se suman.}
+\Pista{Con $x^2 - x + 1$ sirve $x^3 \equiv -1$; con $x^2 + 1$ sirve $x^2 \equiv -1$. Escribir cada exponente como múltiplo del que corresponde.}
+\Respuesta{(1) El resto es $1$. (2) El resto es $x$.}
+% verif dato: D(x) = x**2 - x + 1; f(x) = x**2010 + x**1005 + 1
+\begin{Cuenta}
+\F{(1) Con $D(x) = x^2 - x + 1$: $x^3 \equiv -1$}{$x^3 + 1 = (x + 1)\,D(x)$}
+\F{$2010 = 3 \times 670$, de donde $x^{2010} = (x^3)^{670} \equiv (-1)^{670} = 1$}{}
+\F{$1005 = 3 \times 335$, de donde $x^{1005} = (x^3)^{335} \equiv (-1)^{335} = -1$}{}
+\F{$f(x) \equiv 1 + (-1) + 1 = 1$}{sumar congruencias}
+\F{El resto es $1$, de grado $0 < 2$}{el resto es único}
+% verif: limpiar
+% verif dato: E(x) = x**2 + 1; f(x) = x**2010 + x**1005 + 1
+\F{(2) Con $E(x) = x^2 + 1$: $x^2 = E(x) - 1$, es decir, $x^2 \equiv -1$}{}
+\F{$x^{2010} = (x^2)^{1005} \equiv (-1)^{1005} = -1$}{$2010 = 2 \times 1005$}
+\F{$x^{1005} = x\,(x^2)^{502} \equiv x\,(-1)^{502} = x$}{$1005 = 1 + 2 \times 502$}
+\F{$f(x) \equiv -1 + x + 1 = x$}{sumar congruencias}
+\F{El resto es $x$, de grado $1 < 2$}{el resto es único}
+\F{Comprobación con $x = 2$: $E(2) = 5$ divide a $2^{2010} + 2^{1005} - 1$}{$2^4 = 16$ deja resto 1 al dividir entre 5; quedan $4 + 2 - 1 = 5$}
+\end{Cuenta}
+\SiSeObtuvo{(1) $3$}{es el resto de dividir entre $x^2 + x + 1$, donde $x^3 \equiv 1$ y los tres sumandos dejan resto 1. Con $x^2 - x + 1$, $x^3 \equiv -1$ y el sumando central deja $-1$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Si $\alpha$ es raíz del divisor $x^2 - x + 1$, entonces $\alpha^n$ vale lo mismo que el resto de dividir $x^n$ entre $x^2 - x + 1$, evaluado en $\alpha$ (\VerHerramienta{ALG.RESTO}); lo mismo vale para $\beta$.}
+\Pista{Si el resto es $px + q$, entonces $\alpha^n + \beta^n = p(\alpha + \beta) + 2q$; la suma $\alpha + \beta$ sale de las relaciones entre raíces y coeficientes (\VerHerramienta{CUA.VIETA}).}
+\Pista{Con $x^3 \equiv -1$ módulo $x^2 - x + 1$, escribir $2025 = 3 \times 675$ y $1000 = 6 \times 166 + 4$.}
+\Respuesta{$\alpha^{2025} + \beta^{2025} = -2$ y $\alpha^{1000} + \beta^{1000} = -1$.}
+\begin{Cuenta}
+\F{Relaciones entre raíces y coeficientes: $\alpha + \beta = 1$ y $\alpha\beta = 1$}{coeficientes de $x^2 - x + 1$: suma $-(-1)$ y producto $1$}
+\F{$x^3 + 1 = (x + 1)(x^2 - x + 1)$, de donde $x^3 \equiv -1$ módulo $x^2 - x + 1$}{suma de cubos}
+\F{$2025 = 3 \times 675$, de donde $x^{2025} = (x^3)^{675} \equiv (-1)^{675} = -1$}{675 es impar}
+\F{$\alpha$ y $\beta$ anulan el divisor, de modo que $\alpha^{2025} = \beta^{2025} = -1$}{un polinomio vale en la raíz lo mismo que su resto}
+\F{$\alpha^{2025} + \beta^{2025} = -1 + (-1) = -2$}{sumar}
+\F{$1000 = 6 \times 166 + 4$ y $x^6 \equiv 1$, de donde $x^{1000} \equiv x^4 = x \cdot x^3 \equiv -x$}{$x^6 = (x^3)^2 \equiv (-1)^2 = 1$}
+\F{$\alpha^{1000} = -\alpha$ y $\beta^{1000} = -\beta$, de donde $\alpha^{1000} + \beta^{1000} = -(\alpha + \beta) = -1$}{el resto $-x$ evaluado en las raíces; $\alpha + \beta = 1$}
+\F{Comprobación solo con Vieta: $s_n = \alpha^n + \beta^n$ cumple $s_n = s_{n-1} - s_{n-2}$, con $s_0 = 2$ y $s_1 = 1$}{de $\alpha^2 = \alpha - 1$ y $\beta^2 = \beta - 1$: multiplicar por $\alpha^{n-2}$ y por $\beta^{n-2}$ y sumar}
+\F{$s_0, s_1, \dots, s_6 = 2, 1, -1, -2, -1, 1, 2$: el periodo es $6$}{$s_6 = s_0$ y $s_7 = s_1$}
+\F{$2025 = 6 \times 337 + 3$ y $1000 = 6 \times 166 + 4$, de donde $s_{2025} = s_3 = -2$ y $s_{1000} = s_4 = -1$}{coinciden con el resultado}
+\end{Cuenta}
+\SiSeObtuvo{$0$ en la segunda suma}{se sumaron solo los términos independientes de los restos, $0 + 0$. El resto $-x$ evaluado en las dos raíces da $-\alpha - \beta = -1$: falta el término $p(\alpha + \beta)$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{Los exponentes 1995 y 1998 son múltiplos de 3, y 1996 no. Esa es la propiedad que decide: $x^3 + 1$ y $x^3 - 1$ son múltiplos de $D$ y de $E$, respectivamente (\VerHerramienta{ALG.RESTO}).}
+\Pista{Entre $D$, $x^3 \equiv -1$; entre $E$, $x^3 \equiv 1$. Un exponente $3m$ deja $(-1)^m$ entre $D$ y $1$ entre $E$: el signo depende de la paridad de $m$.}
+\Pista{Para (3), escribir $n = 3m + j$ con $j = 0, 1, 2$ y reducir los tres casos: solo uno deja un resto sin $x$.}
+\Respuesta{(1) Entre $D$: $-1$ y $1$; entre $E$: $1$ y $1$. (2) $-x$ entre $D$ y $x$ entre $E$. (3) Exactamente los múltiplos de 3: el resto es $(-1)^{n/3}$ entre $D$ y $1$ entre $E$.}
+\begin{Cuenta}
+\F{$x^3 + 1 = (x + 1)\,D(x)$ y $x^3 - 1 = (x - 1)\,E(x)$, de donde $x^3 \equiv -1$ módulo $D$ y $x^3 \equiv 1$ módulo $E$}{suma y diferencia de cubos}
+\F{(1) $1995 = 3 \times 665$: $x^{1995} = (x^3)^{665} \equiv (-1)^{665} = -1$ módulo $D$ y $\equiv 1^{665} = 1$ módulo $E$}{665 es impar}
+\F{$1998 = 3 \times 666$: $x^{1998} \equiv (-1)^{666} = 1$ módulo $D$ y $\equiv 1$ módulo $E$}{666 es par}
+\F{(2) $1996 = 3 \times 665 + 1$: $x^{1996} = x\,(x^3)^{665} \equiv -x$ módulo $D$ y $\equiv x$ módulo $E$}{queda el factor $x$ sin reducir}
+\F{(3) Si $n = 3m$: $x^n = (x^3)^m$ deja el resto constante $(-1)^m$ entre $D$ y $1$ entre $E$}{propiedad: $n$ es múltiplo de 3}
+\F{Si $n = 3m + 1$: restos $(-1)^m x$ entre $D$ y $x$ entre $E$. Si $n = 3m + 2$: $(-1)^m (x - 1)$ entre $D$ y $-x - 1$ entre $E$}{$x^2 \equiv x - 1$ módulo $D$ y $x^2 \equiv -x - 1$ módulo $E$; ninguno es constante}
+\F{Restos de $x^0, \dots, x^5$ entre $D$: $1, x, x - 1, -1, -x, 1 - x$; los de $x^0, x^1, x^2$ entre $E$: $1, x, -x - 1$}{los demás se repiten con periodo $6$ y $3$; solo $x^0$ y $x^3$ dejan constante}
+\F{Comprobación con $x = 2$, con $D(2) = 3$ y $E(2) = 7$: $3$ divide a $2^{1995} + 1$, $2^{1998} - 1$ y $2^{1996} + 2$; $7$ divide a $2^{1995} - 1$, $2^{1998} - 1$ y $2^{1996} - 2$}{$D(m)$ divide a $P(m) - r(m)$ para $m$ entero}
+\end{Cuenta}
+Sin la propiedad, el exponente $3m + 1$ o $3m + 2$ deja un resto con $x$, y la simplificación que conviene a $x^{1995}$ ya no basta: hay que reducir además $x$ o $x^2$.
+\SiSeObtuvo{(2) $-x$ entre $E$}{se aplicó $x^3 \equiv -1$, propia de $D$, al divisor $E$, donde $x^3 \equiv 1$: el factor $(x^3)^{665}$ vale $1$ y el resto es $x$.}
+\end{SolucionPractica}

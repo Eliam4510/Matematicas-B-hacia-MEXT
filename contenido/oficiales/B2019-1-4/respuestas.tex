@@ -1,0 +1,112 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2019 · Sección 1 · Pregunta 4 (B2019-1-4)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Los extremos del intervalo son las pendientes de las dos tangentes por el punto fijo: la recta es tangente cuando la distancia del origen a ella es $r$.}
+\Pista{Escribir «distancia del origen a la recta $\le r$» y elevar al cuadrado: queda una desigualdad cuadrática en $m$.}
+\Pista{Como $m = 0$ es un extremo, la cuadrática se anula en $0$: eso da $r$. Después se resuelve la desigualdad.}
+\Respuesta{\Valor{1}{$\frac{7}{24}$}\Valor{2}{$1$}}
+% verif dato: u = 7; w = 1
+% verif: r = 1; m2 = Rational(7, 24)
+\begin{Cuenta}
+\F{La recta es $y = m(x - 7) + 1$, es decir,\newline
+   \M{mx - y + 1 - 7m = 0}}{forma general}
+\F{\M{d(m) = \dfrac{\lvert 1 - 7m \rvert}{\sqrt{m^2 + 1}}}}{distancia del origen a la recta}
+\F{\M{d(m) \le r \iff (1 - 7m)^2 \le r^2\,(m^2 + 1)}}{se elevan al cuadrado ambos miembros, no negativos}
+\F{\M{g(m) = (49 - r^2)\,m^2 - 14m + 1 - r^2 \le 0}}{se desarrolla $(1 - 7m)^2$ y se pasa todo al primer miembro}
+\F{\M{g(0) = 1 - r^2 = 0 \iff r = 1}}{$m = 0$ es un extremo; $r > 0$}
+\F{Con $r = 1$:\newline
+   \M{g(m) = 48\,m^2 - 14m = 2m\,(24m - 7) \le 0}}{$49 - 1 = 48$ y $1 - 1 = 0$}
+\F{\M{2m\,(24m - 7) \le 0 \iff 0 \le m \le \dfrac{7}{24}}}{parábola abierta hacia arriba: $\le 0$ entre sus raíces}
+\F{Comprobación con la suma de raíces: \M{\dfrac{2uw}{u^2 - r^2} = \dfrac{14}{48} = \dfrac{7}{24}}}{una raíz es $0$, luego la otra es la suma}
+\end{Cuenta}
+\SiSeObtuvo{$\cnum{1} = \frac{1}{7}$}{es la pendiente de la recta que une el punto con el centro: corta a la circunferencia, pero no es un extremo. Con $m = \frac{1}{4}$, mayor que $\frac{1}{7}$, la distancia del origen es $\frac{3}{\sqrt{17}} < 1$, y la recta ya corta.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Los dos extremos son las raíces de la cuadrática que resulta de elevar al cuadrado «distancia del origen a la recta $\le r$».}
+\Pista{La suma de las raíces de $a m^2 + b m + c$ es $-\frac{b}{a}$: aquí vale $\frac{2uw}{u^2 - r^2}$, con $u = 8$ y $w = 1$.}
+\Pista{Igualar esa suma a $-\frac{4}{3} + \frac{12}{5}$, despejar $r^2$ y comprobar con el producto de las raíces.}
+\Respuesta{$r = 7$.}
+% verif dato: u = 8; w = 1
+% verif: r2 = 49
+\begin{Cuenta}
+\F{\M{d(m) = \dfrac{\lvert 1 - 8m \rvert}{\sqrt{m^2 + 1}} \le r \iff (1 - 8m)^2 \le r^2\,(m^2 + 1)}}{la recta es $mx - y + 1 - 8m = 0$}
+\F{\M{g(m) = (64 - r^2)\,m^2 - 16m + 1 - r^2 \le 0}}{se desarrolla y se pasa todo al primer miembro}
+\F{Las soluciones forman el intervalo $-\frac{4}{3} \le m \le \frac{12}{5}$: sus extremos son las raíces de $g$, y el coeficiente de $m^2$ es positivo}{$g \le 0$ entre las raíces solo si $64 - r^2 > 0$}
+\F{\M{-\dfrac{4}{3} + \dfrac{12}{5} = \dfrac{-20 + 36}{15} = \dfrac{16}{15}}}{suma de los extremos}
+\F{\M{\dfrac{16}{64 - r^2} = \dfrac{16}{15} \iff 64 - r^2 = 15 \iff r^2 = 49}}{suma de raíces igual a $\frac{2uw}{u^2 - r^2}$}
+\F{Como $r > 0$, $r = 7$, y $64 - 49 = 15 > 0$}{coherente con el coeficiente positivo}
+\F{Comprobación con el producto: \M{\dfrac{1 - 49}{64 - 49} = -\dfrac{48}{15} = -\dfrac{16}{5} = \left(-\dfrac{4}{3}\right)\cdot\dfrac{12}{5}}}{producto de raíces $\frac{w^2 - r^2}{u^2 - r^2}$}
+\end{Cuenta}
+\SiSeObtuvo{$49$}{es $r^2$: falta la raíz cuadrada. El radio es $r = \sqrt{49} = 7$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Si $k = y/x$, el punto $(x, y)$ está en la recta $y = kx$, que pasa por el origen: $k$ es un valor posible si y solo si esa recta corta a la circunferencia.}
+\Pista{Escribir que la distancia del centro $(9, 7)$ a la recta $kx - y = 0$ es a lo sumo $3$ y elevar al cuadrado.}
+\Pista{Los valores extremos de $k$ son las pendientes de las tangentes desde el origen: las raíces de la cuadrática en $k$.}
+\Respuesta{(1) Máximo $\frac{4}{3}$. (2) Mínimo $\frac{5}{12}$.}
+% verif dato: u = 9; w = 7; r = 3
+% verif: kmax = Rational(4, 3); kmin = Rational(5, 12)
+\begin{Cuenta}
+\F{Centro $(9, 7)$ y $r = 3$: en la circunferencia, $6 \le x \le 12$, luego $x \ne 0$ y $k = y/x$ está definido}{el origen es exterior: $9^2 + 7^2 = 130 > 9$}
+\F{\M{d(k) = \dfrac{\lvert 9k - 7 \rvert}{\sqrt{k^2 + 1}} \le 3}}{distancia del centro a $kx - y = 0$}
+\F{\M{(9k - 7)^2 \le 9\,(k^2 + 1)}}{se elevan al cuadrado ambos miembros}
+\F{\M{81k^2 - 126k + 49 \le 9k^2 + 9}}{se desarrolla $(9k - 7)^2$}
+\F{\M{72k^2 - 126k + 40 \le 0}}{se pasa todo al primer miembro}
+\F{\M{36k^2 - 63k + 20 \le 0 \iff (3k - 4)(12k - 5) \le 0}}{se divide entre $2$ y se factoriza}
+\F{\M{(3k - 4)(12k - 5) \le 0 \iff \dfrac{5}{12} \le k \le \dfrac{4}{3}}}{parábola abierta hacia arriba: $\le 0$ entre sus raíces}
+\F{Los extremos $\dfrac{5}{12}$ y $\dfrac{4}{3}$ se alcanzan: las rectas correspondientes son tangentes y tocan a la circunferencia en un punto}{$d(k) = 3$ en los extremos}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{7}{9}$}{es el valor de $y/x$ en el centro $(9, 7)$, que no es un punto de la circunferencia; los extremos son las pendientes de las tangentes desde el origen y quedan uno a cada lado de $\frac{7}{9}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Las pendientes de las dos tangentes por $\mathrm{P}$ son las raíces de una ecuación de segundo grado en $m$ (\VerHerramienta{GEO.TANG}); escribirla con $r$ sin sustituir todavía.}
+\Pista{Dos rectas son perpendiculares si el producto de sus pendientes es $-1$, y el producto de las raíces se lee en los coeficientes sin resolver la ecuación (\VerHerramienta{CUA.VIETA}).}
+\Pista{Para el inciso (2), repetir el razonamiento con $\mathrm{P}(a, b)$ y estudiar aparte el caso en que una de las tangentes sea vertical.}
+\Respuesta{(1) $r = 15$, con pendientes $\dfrac{3}{4}$ y $-\dfrac{4}{3}$. (2) La circunferencia $x^2 + y^2 = 2r^2$.}
+\begin{Cuenta}
+\F{La recta $y = m(x + 21) + 3$ es tangente si y solo si su distancia al origen es $r$:\newline
+   \M{(21m + 3)^2 = r^2\,(m^2 + 1)}}{distancia de $(0, 0)$ a $mx - y + 21m + 3 = 0$, elevada al cuadrado}
+\F{\M{(441 - r^2)\,m^2 + 126m + 9 - r^2 = 0}}{se desarrolla y se reúne: ecuación de las pendientes (\VerHerramienta{GEO.TANG})}
+\F{Por Vieta: \M{m_1 m_2 = \dfrac{9 - r^2}{441 - r^2}} y \M{m_1 + m_2 = \dfrac{-126}{441 - r^2}}}{producto $= C/A$ y suma $= -B/A$, sin resolver la ecuación}
+\F{Tangentes perpendiculares: \M{m_1 m_2 = -1 \iff 9 - r^2 = r^2 - 441}}{multiplicar por $441 - r^2 \neq 0$}
+\F{\M{r^2 = 225}, y como $r > 0$, $r = 15$}{$2r^2 = 450$}
+\F{Una tangente vertical sería $x = -21$, con $r = 21$, y la otra, horizontal, $y = 3$, con $r = 3$: no pueden darse a la vez}{distancia del origen a $x = -21$ y a $y = 3$}
+\F{Con $r = 15$: \M{216m^2 + 126m - 216 = 0 \iff 12m^2 + 7m - 12 = 0}}{$441 - 225 = 216$ y $9 - 225 = -216$; dividir entre 18}
+\F{\M{m = \dfrac{-7 \pm \sqrt{49 + 576}}{24} = \dfrac{-7 \pm 25}{24}}}{fórmula cuadrática; $49 + 576 = 625 = 25^2$}
+\F{\M{m_1 = \dfrac{3}{4}, \qquad m_2 = -\dfrac{4}{3}}}{$\dfrac{18}{24}$ y $-\dfrac{32}{24}$; su producto es $-1$}
+\F{(2) Desde $\mathrm{P}(a, b)$, con $a^2 \neq r^2$, las pendientes cumplen\newline
+   \M{(a^2 - r^2)\,m^2 - 2ab\,m + b^2 - r^2 = 0}}{misma ecuación, con $u = a$ y $w = b$}
+\F{\M{m_1 m_2 = \dfrac{b^2 - r^2}{a^2 - r^2} = -1 \iff a^2 + b^2 = 2r^2}}{Vieta; multiplicar por $a^2 - r^2$}
+\F{Si $a^2 + b^2 = 2r^2$, el discriminante reducido, $r^2\,(a^2 + b^2 - r^2) = r^4$, es positivo: hay dos tangentes y su producto es $-1$}{recíproco; $\mathrm{P}$ es exterior}
+\F{Si $a^2 = r^2$, una tangente es $x = a$ y la otra, perpendicular, es $y = b$ con $b^2 = r^2$: también $a^2 + b^2 = 2r^2$}{caso de tangente vertical}
+\F{El lugar es la circunferencia $x^2 + y^2 = 2r^2$; con $\mathrm{P}(-21, 3)$: $441 + 9 = 450 = 2 \cdot 15^2$}{radio $r\sqrt{2}$, concéntrica con la dada}
+\F{Comprobación geométrica: si $\mathrm{A}$ y $\mathrm{B}$ son los contactos y las tangentes son perpendiculares, $\mathrm{OAPB}$ tiene tres ángulos rectos y dos lados consecutivos iguales a $r$}{cada radio es perpendicular a su tangente}
+\F{$\mathrm{OAPB}$ es un cuadrado, luego $\mathrm{OP} = r\sqrt{2}$ y $a^2 + b^2 = 2r^2$}{diagonal del cuadrado; vale también con tangente vertical}
+\end{Cuenta}
+\SiSeObtuvo{$r = 15\sqrt{2}$}{es $\mathrm{OP} = \sqrt{450}$, la distancia de $\mathrm{P}$ al centro, y no el radio: con $r = \mathrm{OP}$, $\mathrm{P}$ estaría sobre la circunferencia y la tangente sería única. Las tangentes perpendiculares exigen $\mathrm{OP} = r\sqrt{2}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{Las pendientes son las raíces de $(a^2 - r^2)\,m^2 - 2ab\,m + b^2 - r^2 = 0$ (\VerHerramienta{GEO.TANG}). En (1), mirar el término independiente $b^2 - r^2$.}
+\Pista{En (1) la ordenada de $\mathrm{P}$ es igual al radio: $m = 0$ es raíz y la otra sale de la suma de las raíces, sin resolver nada.}
+\Pista{En (2) la ordenada no es el radio: hay que usar la fórmula general. En (3), sustituir $m = 0$ en la ecuación.}
+\Respuesta{(1) $0$ y $\dfrac{20}{21}$. (2) $\dfrac{15 \pm 2\sqrt{93}}{42}$: irracionales y ninguna es $0$. (3) $m = 0$ es raíz si y solo si $b^2 = r^2$.}
+\begin{Cuenta}
+\F{(1) Con $a = 10$, $b = 4$, $r = 4$: \M{84m^2 - 80m + 0 = 0}}{$a^2 - r^2 = 84$, $2ab = 80$ y $b^2 - r^2 = 0$}
+\Fsolo{La propiedad que se aprovecha es la del problema: la ordenada de $\mathrm{P}$ es el radio, $b = r$. Entonces la recta horizontal $y = 4$ es tangente, $m = 0$ es raíz y el término independiente se anula.}
+\F{\M{m_1 = 0\ \text{y}\ m_1 + m_2 = \dfrac{80}{84} = \dfrac{20}{21} \implies m_2 = \dfrac{20}{21}}}{suma de raíces $= -B/A$}
+\F{Comprobación: la recta $y = \dfrac{20}{21}(x - 10) + 4$ dista del origen \M{\dfrac{\lvert 4 - 200/21 \rvert}{\sqrt{1 + 400/441}} = \dfrac{116/21}{29/21} = 4}}{distancia $= r$; $441 + 400 = 841 = 29^2$}
+\F{(2) Con $\mathrm{Q}(10, 3)$: \M{84m^2 - 60m - 7 = 0}}{$a^2 - r^2 = 84$, $2ab = 60$ y $b^2 - r^2 = 9 - 16 = -7$}
+\F{\M{m = \dfrac{60 \pm \sqrt{3600 + 4 \cdot 84 \cdot 7}}{168} = \dfrac{60 \pm \sqrt{5952}}{168}}}{fórmula cuadrática; $4 \cdot 84 \cdot 7 = 2352$}
+\F{\M{m = \dfrac{60 \pm 8\sqrt{93}}{168} = \dfrac{15 \pm 2\sqrt{93}}{42}}}{$5952 = 64 \cdot 93$; dividir entre 4}
+\Fsolo{Como $b \neq r$, el término independiente $-7$ no se anula: ninguna pendiente es $0$, no hay tangente horizontal y, al no ser $93$ un cuadrado perfecto, las dos raíces son irracionales. Aquí no hay atajo: hace falta la fórmula general.}
+\F{(3) \M{m = 0\ \text{es raíz} \iff b^2 - r^2 = 0 \iff \lvert b \rvert = r}}{sustituir $m = 0$ en la ecuación}
+\F{Geométricamente, la recta horizontal $y = b$ es tangente si y solo si $\lvert b \rvert = r$}{distancia del origen a $y = b$}
+\end{Cuenta}
+\SiSeObtuvo{solo $\dfrac{20}{21}$ en (1)}{se dividió la ecuación $84m^2 - 80m = 0$ entre $m$ y se perdió la raíz $m = 0$: la tangente horizontal $y = 4$ es una de las dos.}
+\end{SolucionPractica}

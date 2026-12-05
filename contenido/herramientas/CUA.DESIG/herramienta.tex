@@ -1,0 +1,39 @@
+% =====================================================================
+%  Herramienta · Desigualdades cuadráticas (CUA.DESIG)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2009 · Sección 1 · Pregunta 3). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Con $a > 0$, la parábola queda bajo el eje entre las raíces (azul) y sobre el eje fuera de ellas.]{herramienta}
+\begin{Resultado}
+Sea $f(x) = ax^2 + bx + c$ con $a > 0$ y $D = b^2 - 4ac$. Si $D > 0$, con raíces $\alpha < \beta$:
+\[ \begin{aligned} f(x) < 0 &\iff \alpha < x < \beta, \\ f(x) > 0 &\iff x < \alpha \ \text{o}\ x > \beta. \end{aligned} \]
+Con $\le$ y $\ge$ entran los extremos. Si $D = 0$, $f > 0$ salvo en la raíz doble; si $D < 0$, siempre. Si $a < 0$, se usa $-f$ invirtiendo el sentido. \idea{Fuera de las raíces, el signo de $a$; entre ellas, el contrario}.
+\end{Resultado}
+
+% verif dato: f(x) = a*x**2 + b*x + c
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Si $D \ge 0$, sean $\alpha \le \beta$ las raíces: $f(x) = a(x - \alpha)(x - \beta)$}{fórmula general ($D \ge 0$ da raíces reales) y teorema del factor}
+\F{Si $x < \alpha$, los dos factores $x - \alpha$ y $x - \beta$ son negativos: $f(x) > 0$}{negativo por negativo, por $a > 0$}
+\F{Si $\alpha < x < \beta$, $x - \alpha > 0$ y $x - \beta < 0$: $f(x) < 0$}{positivo por negativo, por $a > 0$}
+\F{Si $x > \beta$, los dos factores son positivos: $f(x) > 0$}{positivo por positivo, por $a > 0$}
+\F{En $x = \alpha$ y en $x = \beta$, $f(x) = 0$}{por eso con $\le$ y $\ge$ entran los extremos}
+\F{Si $D = 0$, $\alpha = \beta$ y $f(x) = a(x - \alpha)^2 \ge 0$, con igualdad solo en $x = \alpha$}{un cuadrado es no negativo}
+\F{Si $D < 0$: \M{f(x) = a\left[\left(x + \dfrac{b}{2a}\right)^2 + \dfrac{4ac - b^2}{4a^2}\right] > 0}}{completar el cuadrado; $4ac - b^2 = -D > 0$}
+\F{Si $a < 0$: $f(x) < 0 \iff -f(x) > 0$, con $-f$ de coeficiente principal $-a > 0$\FinDemostracion}{multiplicar por $-1$ invierte el sentido}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Una desigualdad cuadrática, sola o dentro de un problema mayor: se pasa todo a un lado, se hallan las raíces y se lee el signo, sin tabla de signos. En \VerProblema{B2010-3}, la condición $x^2 - 3x - 10 < 0$ tiene raíces $-2$ y $5$ y da $-2 < x < 5$. Lo mismo vale para el signo de una derivada ya factorizada, que decide dónde crece la función (\VerProblema{B2023-2}).
+\item Una doble desigualdad con cuadráticas, como $-x < x^2 < 2x + 1$ (\VerProblema{B2009-1-3}): $g < h < k$ exige $g < h$ y $h < k$ a la vez, así que se separa en dos, se resuelve cada una con la regla y se interseca. Si una raíz es irracional, se sitúa respecto de las demás acotando el radical entre enteros: $2 < \sqrt{5} < 3$ da $-1 < 2 - \sqrt{5} < 0$. Si hace falta afinar, se aísla el radical y se eleva al cuadrado solo cuando ambos miembros son no negativos.
+\item Una condición de existencia que se reduce a una cuadrática: para que $\sqrt{x^2 - 2x - 3}$ sea real hace falta $x^2 - 2x - 3 \ge 0$, es decir, $x \le -1$ o $x \ge 3$. Lo mismo ocurre al quitar un logaritmo, donde la cuadrática que queda se interseca con el dominio (\VerProblema{B2014-1-4}), y con una condición sobre un parámetro que sale de un discriminante o de una distancia (\VerProblema{B2013-3}, \VerProblema{B2019-1-4}, \VerProblema{B2015-1-1}).
+\item Una cuadrática que debe ser positiva para todo $x$: se pide $a > 0$ y $D < 0$ (\VerHerramienta{CUA.DISC}), y para $f(x) \ge 0$ siempre basta $D \le 0$. Si $D = 0$, $f(x) \le 0$ solo se cumple en la raíz doble, y si $D < 0$, $f(x) \le 0$ no tiene solución. Por ejemplo, $x^2 - 2x + 3 > 0$ siempre, porque $D = -8 < 0$. Por la misma razón, un factor con $D < 0$ dentro de un producto se descarta por ser siempre positivo (\VerProblema{B2013-2}).
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+La regla parte de pasar todo a un lado y factorizar, y no se cambia por dividir entre $x$ sin conocer su signo ni por sacar raíz sin valor absoluto, que pierden ramas: de $x^2 > 3x$ no se sigue $x > 3$ (falta $x < 0$) ni de $x^2 > 4$ se sigue $x > 2$ (falta $x < -2$). Tampoco se aplica tal cual a un cociente: en $(x - 1)/(x + 2) > 0$, multiplicar por $x + 2$ sin conocer su signo da $x > 1$ y pierde la rama $x < -2$; lo correcto es multiplicar por $(x + 2)^2 > 0$, que conserva el sentido y deja $(x - 1)(x + 2) > 0$ con $x \ne -2$, es decir, $x < -2$ o $x > 1$. Con un polinomio de grado 3 o mayor, como $x^3 - x > 0$, la regla de dos tramos no basta: se factoriza en $x(x - 1)(x + 1)$ y se lee el signo en los cuatro tramos que dejan las raíces $-1$, $0$ y $1$, de donde $-1 < x < 0$ o $x > 1$.
+\end{CuandoNoSirve}
+\end{Herramienta}

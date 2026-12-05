@@ -1,0 +1,55 @@
+% Figura lateral de la Herramienta GEO.CIRCUNS
+% Dos circunferencias de radio R = 1 (escala 10.5 mm):
+%   Arriba (O1 = (0, 1.42)): caso agudo A < pi/2, ángulo central BOC = 2A = 80° (B1 en 230°, C1 en 310°, A1 en 105°).
+%   Abajo (O2 = (0, -1.48)): caso obtuso A > pi/2, A2 en arco menor (184°), B2 en 125°, C2 en 235°, theta = 2(pi - A) = 110°.
+\begin{tikzpicture}[x=10.5mm, y=10.5mm, font=\fontsize{8.5}{10}\selectfont]
+% --- Caso 1: A < pi/2 (arriba, centro O1 = (0, 1.42)) ---
+\node[anchor=south, text=gris80, font=\sffamily\fontsize{8}{9}\selectfont, inner sep=1pt]
+  at (0,2.70) {Agudo ($A < \frac{\pi}{2}$): $\angle\mathrm{BOC} = 2A$};
+% circunferencia
+\draw[line width=.7pt, color=tinta] (0,1.42) circle[radius=1];
+% radios OB, OC y ángulo central 2A en azul
+\draw[line width=.9pt, color=azul] (-0.6428,0.6540) -- (0,1.42) -- (0.6428,0.6540);
+\draw[line width=.7pt, color=azul] (0,1.42) ++(230:0.28) arc[start angle=230, end angle=310, radius=0.28];
+\node[text=azul, inner sep=1pt] at (0,0.94) {$2A$};
+% triángulo ABC (trazo principal)
+\draw[line width=.7pt, color=tinta] (-0.2588,2.3859) -- (-0.6428,0.6540) -- (0.6428,0.6540) -- cycle;
+% ángulo inscrito A
+\draw[line width=.55pt, color=gris60] (-0.2588,2.3859) ++(257.5:0.30) arc[start angle=257.5, end angle=297.5, radius=0.30];
+\node[text=gris80, inner sep=1pt] at (-0.20,1.93) {$A$};
+% puntos O, A, B, C
+\fill[color=tinta] (0,1.42) circle[radius=.45mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (-0.2588,2.3859) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (-0.6428,0.6540) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0.6428,0.6540) circle[radius=.55mm];
+\node[anchor=south east, inner sep=1.4pt] at (0,1.42) {$\mathrm{O}$};
+\node[anchor=south east, inner sep=1.2pt] at (-0.2588,2.3859) {$\mathrm{A}$};
+\node[anchor=north east, inner sep=1.2pt] at (-0.6428,0.6540) {$\mathrm{B}$};
+\node[anchor=north west, inner sep=1.2pt] at (0.6428,0.6540) {$\mathrm{C}$};
+\node[inner sep=0pt, text=azul] at (-0.385,1.30) {$R$};
+
+% --- Caso 2: A > pi/2 (abajo, centro O2 = (0, -1.48)) ---
+\node[anchor=south, text=gris80, font=\sffamily\fontsize{8}{9}\selectfont, inner sep=1pt]
+  at (0,-0.25) {Obtuso ($A > \frac{\pi}{2}$): $\theta = 2(\pi - A)$};
+% circunferencia
+\draw[line width=.7pt, color=tinta] (0,-1.48) circle[radius=1];
+% radios OB, OC y ángulo central interior theta en azul
+\draw[line width=.9pt, color=azul] (-0.5736,-0.6608) -- (0,-1.48) -- (-0.5736,-2.2992);
+\draw[line width=.7pt, color=azul] (0,-1.48) ++(125:0.28) arc[start angle=125, end angle=235, radius=0.28];
+\node[text=azul, inner sep=1pt] at (-0.39,-1.48) {$\theta$};
+% triángulo ABC con A en el arco menor BC (184°)
+\draw[line width=.7pt, color=tinta] (-0.9976,-1.5498) -- (-0.5736,-0.6608) -- (-0.5736,-2.2992) -- cycle;
+% ángulo inscrito obtuso A
+\draw[line width=.55pt, color=gris60] (-0.9976,-1.5498) ++(-60.5:0.15) arc[start angle=-60.5, end angle=64.5, radius=0.15];
+\node[text=gris80, font=\fontsize{8}{9}\selectfont, inner sep=0pt] at (-0.725,-1.55) {$A$};
+% puntos O, A, B, C
+\fill[color=tinta] (0,-1.48) circle[radius=.45mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (-0.9976,-1.5498) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (-0.5736,-0.6608) circle[radius=.55mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (-0.5736,-2.2992) circle[radius=.55mm];
+\node[anchor=west, inner sep=1.6pt] at (0,-1.48) {$\mathrm{O}$};
+\node[anchor=east, inner sep=1.4pt] at (-0.9976,-1.5498) {$\mathrm{A}$};
+\node[anchor=south east, inner sep=1.2pt] at (-0.5736,-0.6608) {$\mathrm{B}$};
+\node[anchor=north east, inner sep=1.2pt] at (-0.5736,-2.2992) {$\mathrm{C}$};
+\node[anchor=south west, inner sep=1.2pt, text=azul] at (-0.28,-1.08) {$R$};
+\end{tikzpicture}%

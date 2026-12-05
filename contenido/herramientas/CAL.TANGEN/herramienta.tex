@@ -1,0 +1,36 @@
+% =====================================================================
+%  Herramienta · Tangentes y cuerdas de una parábola (CAL.TANGEN)
+%  Va ANTES del primer oficial de su sub-tema. El título sale de
+%  meta.json («nombre») vía datos/herramientas.csv; el pie «Primera
+%  aplicación» lo genera la clase. Anatomía obligatoria: Resultado ·
+%  Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral{herramienta}
+\begin{Resultado}
+Sean $f(x) = ax^2 + bx + c$, con $a \neq 0$, y dos puntos de su gráfica de abscisas $p \neq q$. La cuerda que los une tiene pendiente $a(p + q) + b$ ($p + q$ en $y = x^2$), y la recta tangente paralela a ella toca la parábola en
+\[ x_0 = \frac{p + q}{2}, \]
+\idea{el punto medio de las abscisas}, con la ordenada $f(x_0)$ de la parábola (no el promedio de las ordenadas). Solo $x_0$ es independiente de $a$, $b$ y $c$: la pendiente depende de $a$ y $b$, y la ordenada $f(x_0)$, de $a$, $b$ y $c$.
+\end{Resultado}
+
+% verif dato: f(x) = a*x**2 + b*x + c
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Pendiente de la cuerda:\newline
+   \M{\dfrac{f(q) - f(p)}{q - p} = \dfrac{a(q^2 - p^2) + b(q - p)}{q - p} = a(p + q) + b}}{$q^2 - p^2 = (q - p)(q + p)$}
+\F{Pendiente de la tangente en $x_0$: $f'(x_0) = 2a x_0 + b$}{}
+\F{\M{2a x_0 + b = a(p + q) + b \iff x_0 = \dfrac{p + q}{2}}\FinDemostracion}{paralelas: misma pendiente; con $a \neq 0$ la solución es única}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado da dos puntos de la parábola y pide la tangente paralela a la cuerda: el punto de tangencia, $x_0 = \frac{p + q}{2}$, y la pendiente $a(p + q) + b$ salen sin derivar. Si la recta se da por su pendiente $m$ y no por dos puntos, es más directo resolver $2a x_0 + b = m$.
+\item Como comprobación de un resultado obtenido con la derivada o con el discriminante.
+\item En problemas de áreas: el punto de tangencia es el vértice del triángulo inscrito de mayor área sobre la cuerda, y el segmento parabólico mide $\frac{4}{3}$ de ese triángulo (\VerProfundizar{B2019-1-3}); en el examen, el área sale directamente de $\frac{1}{6}\lvert a \rvert (q - p)^3$, con $p < q$.
+\item La pendiente de la cuerda de $y = x^2$, $p + q$, reaparece al imponer que la cuerda sea perpendicular a la tangente en uno de sus extremos (\VerProblema{B2017-2}).
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si la curva no es una parábola de eje vertical (una cúbica, una exponencial, un logaritmo), la tangente paralela a una cuerda existe por el teorema del valor medio (\VerHerramienta{CAL.TVM}), pero su abscisa no es, en general, la del punto medio de la cuerda (en la cúbica de \VerProblema{B2025-1-2}, sobre $[-1, 1]$, no es $0$). En esas curvas se parte de la tangente en el punto de contacto $t$, $y = f'(t)(x - t) + f(t)$, que corta el eje $y$ en $f(t) - t f'(t)$ y, si $f'(t) \neq 0$, el eje $x$ en $t - f(t)/f'(t)$. La condición del enunciado se impone sobre $t$: con el punto de contacto dado, la tangente se escribe directamente (\VerProblema{B2012-2}); con la pendiente $m$ dada (por ejemplo, la de una cuerda), se resuelve $f'(t) = m$; si la recta pasa por $(x_1, y_1)$, se despeja $t$ de $y_1 = f'(t)(x_1 - t) + f(t)$ (\VerProblema{B2006-3}); si es tangente también a $y = g(x)$ en $s$, se resuelve el sistema $f'(t) = g'(s)$, $f(t) - t f'(t) = g(s) - s g'(s)$ (\VerProblema{B2025-2}).
+\end{CuandoNoSirve}
+\end{Herramienta}

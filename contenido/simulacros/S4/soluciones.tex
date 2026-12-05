@@ -1,0 +1,292 @@
+\SolSim{1 (1)}{Raíz doble de un polinomio}
+\IdeaSim{Que $(x-3)^2$ divida a $P$ equivale a que $3$ sea raíz de $P$ y de $P'$.}
+
+Sea $P(x)=x^4-3x^3+ax^2+bx+9$. Si $P(x)=(x-3)^2Q(x)$, entonces
+$P(3)=0$, y la derivada $P'(x)=2(x-3)Q(x)+(x-3)^2Q'(x)$ también se anula
+en $3$. Recíprocamente, el resto de dividir $P$ entre $(x-3)^2$ es
+$P(3)+P'(3)(x-3)$, que es nulo si y solo si $P(3)=P'(3)=0$. Por tanto,
+la divisibilidad equivale al sistema formado por estas dos condiciones.
+
+Al evaluar, se obtiene
+\[
+\begin{aligned}
+P(3)&=81-81+9a+3b+9=0 &&\Longrightarrow\ 3a+b=-3,\\
+P'(3)&=108-81+6a+b=0 &&\Longrightarrow\ 6a+b=-27,
+\end{aligned}
+\]
+con $P'(x)=4x^3-9x^2+2ax+b$. Al restar la primera ecuación de la segunda,
+$3a=-24$. Entonces $a=-8$ y $b=-3-3a=21$.
+
+Con estos valores, $P(x)=(x-3)^2(x^2+3x+1)$, y el factor
+$x^2+3x+1$ no se anula en $3$.
+
+\TrampaSim{La ecuación $P(3)=0$ admite infinitas parejas, pues solo exige
+$3a+b=-3$. El par $(0,-3)$ la cumple. Para ese par, $P'(3)=24\neq0$,
+por lo que $3$ es raíz simple.}
+\PautaSim{Los 10 puntos se conceden solo si ambas casillas son correctas.}
+\RepasoSim{\VerHerramienta{ALG.RESTO} y \VerProblema{B2018-1-3}.}
+
+\SolSim{1 (2)}{Máximo y mínimo de una sinusoide}
+\IdeaSim{Sustituir $u=2x+\pi/3$ y decidir cuáles de los valores extremos del coseno
+pertenecen al intervalo de $u$.}
+
+Para $-\pi/4\le x\le\pi/4$ se tiene
+$-\pi/6\le u=2x+\pi/3\le 5\pi/6$. En ese intervalo, el coseno crece de
+$\cos(-\pi/6)=\sqrt3/2$ a $\cos 0=1$ y después decrece hasta
+$\cos(5\pi/6)=-\sqrt3/2$.
+
+El valor $1$ se alcanza en el punto interior $u=0$, es decir, en
+$x=-\pi/6$, que pertenece al intervalo. El valor $-1$ exigiría $u=\pi$,
+pero $\pi>5\pi/6$. Por tanto, el mínimo no es $-1$: está en un
+extremo del intervalo. Los valores en los extremos son $\sqrt3/2$ y
+$-\sqrt3/2$, así que el mínimo es $-\sqrt3/2$, en $x=\pi/4$.
+
+\TrampaSim{Responder $-1$ como mínimo supone que el coseno completa su recorrido,
+pero el ángulo $u$ se detiene en $5\pi/6$, antes de llegar a $\pi$.}
+\PautaSim{5 puntos por cada casilla.}
+\RepasoSim{\VerHerramienta{TRI.MAXMIN} y \VerProblema{B2018-1-4}.}
+
+\SolSim{1 (3)}{Raíz primitiva de la unidad}
+\IdeaSim{Desarrollar el cuadrado: las sumas de potencias de $z$ sobre un periodo
+completo se anulan.}
+
+Por la fórmula de De Moivre,
+\[
+z^7=\cos 2\pi+\sqrt{-1}\sin 2\pi=1,
+\]
+y $z\ne1$, porque $0<2\pi/7<2\pi$. De
+$0=z^7-1=(z-1)(1+z+z^2+\cdots+z^6)$ se obtiene
+\[
+\sum_{k=0}^{6}z^{k}=0.
+\]
+El número $w=z^2$ cumple también $w^7=1$ y $w\ne1$, pues $4\pi/7$ no es
+múltiplo de $2\pi$. El mismo razonamiento da $\sum_{k=0}^{6}z^{2k}=
+\sum_{k=0}^{6}w^{k}=0$.
+
+Al desarrollar $(1+z^k)^2=1+2z^k+z^{2k}$ y sumar,
+\[
+\sum_{k=0}^{6}\left(1+z^{k}\right)^{2}
+=\underbrace{7}_{\text{siete unos}}+2\cdot0+0=7.
+\]
+
+\TrampaSim{La anulación de $\sum_{k=0}^{6}z^{jk}$ exige que $7$ no divida a $j$.
+Para $j=7$ cada sumando valdría $1$ y la suma sería $7$. Además, los siete
+términos constantes del desarrollo suman $7$; no se anulan.}
+\RepasoSim{\VerHerramienta{CPX.OPER} y \VerProblema{B2018-1-5}.}
+
+\SolSim{1 (4)}{Segundo corte de una recta y una circunferencia}
+\IdeaSim{Sustituir la recta en la circunferencia: una raíz de la cuadrática es la
+conocida, y el producto de las raíces da la otra.}
+
+La recta de pendiente $t$ por $(4,3)$ es $y=t(x-4)+3$. Al sustituir en
+$x^2+y^2=25$ y ordenar por potencias de $x$,
+\[
+(1+t^2)x^2-(8t^2-6t)x+(16t^2-24t-16)=0.
+\]
+El punto $(4,3)$ está en la circunferencia y en la recta, así que $x=4$ es una
+raíz. Como el coeficiente principal $1+t^2$ no se anula, el producto de las
+dos raíces es el cociente del término independiente entre ese coeficiente.
+Si $a$ es la otra raíz,
+\[
+4a=\frac{16t^2-24t-16}{1+t^2}
+\ \Longrightarrow\
+a=\frac{-4-6t+4t^2}{1+t^2}.
+\]
+La condición $t\ne-4/3$ excluye la única pendiente tangente. En ella, el
+discriminante se anula y la otra raíz coincide con $4$. Las casillas, en
+orden creciente de potencias de $t$, son $-4$, $-6$ y $4$.
+
+\TrampaSim{La plantilla va en orden creciente de potencias: la primera casilla
+es el término independiente $-4$ y la tercera, el coeficiente de $t^2$.
+Resolver la cuadrática con la fórmula general también lleva al resultado,
+pero exige mucho más álgebra.}
+\PautaSim{Los 10 puntos se conceden solo si las tres casillas son correctas.}
+\RepasoSim{\VerHerramienta{GEO.CIRREC} y \VerProblema{B2017-1-4}.}
+
+\SolSim{1 (5)}{Fracciones unitarias en naturales}
+\IdeaSim{Acotar la menor variable con la suma de tres fracciones y repetir el
+argumento con la siguiente.}
+
+Como $x<y<z$, se cumple $\frac1z<\frac1y<\frac1x$. Entonces
+$\frac{19}{20}<\frac3x$, de donde $x<\frac{60}{19}$ y $x\le3$. Además,
+$x=1$ queda descartado, porque $1>\frac{19}{20}$. Solo caben $x=2$ y $x=3$.
+
+Si $x=3$, resultaría
+\[
+\frac1y+\frac1z=\frac{19}{20}-\frac13=\frac{37}{60}
+\qquad(3<y<z).
+\]
+Pero entonces $\frac1y+\frac1z\le\frac14+\frac15=\frac{27}{60}<\frac{37}{60}$,
+lo cual es imposible. Así, $x=2$ y $\frac1y+\frac1z=\frac{9}{20}$.
+
+Ahora $\frac9{20}<\frac2y$ da $y<\frac{40}9$, o sea $y\le4$, y
+$\frac1y<\frac9{20}$ da $y\ge3$. Quedan $y=3$ e $y=4$:
+\[
+y=3\Rightarrow\frac1z=\frac9{20}-\frac13=\frac7{60},\ z=\tfrac{60}{7}\notin\mathbb{N};
+\qquad
+y=4\Rightarrow\frac1z=\frac9{20}-\frac14=\frac15,\ z=5.
+\]
+La única solución es $(x,y,z)=(2,4,5)$. Comprobación:
+$\frac12+\frac14+\frac15=\frac{10+5+4}{20}=\frac{19}{20}$.
+
+\TrampaSim{Probar valores sin acotar deja sin descartar casos como $x=3$ o
+$y=3$. Hay que justificar que no quedan otros, no solo encontrar una terna
+que cumpla la ecuación.}
+\PautaSim{Los 10 puntos se conceden solo si las tres casillas son correctas.}
+\RepasoSim{\VerHerramienta{ALG.ENT} y \VerProblema{B2017-1-6}.}
+
+\SolSim{1 (6)}{Número de cifras y primera cifra}
+\IdeaSim{La parte entera de $\log_{10}$ da el número de cifras, y la parte decimal,
+comparada con los logaritmos de dos dígitos consecutivos, da la primera. El
+factor $5$ de la base se expresa como $10/2$.}
+
+Como $45=3^2\cdot5$ y $\log_{10}5=\log_{10}\frac{10}{2}=1-\log_{10}2$, con los datos,
+\[
+\log_{10}45=2\log_{10}3+1-\log_{10}2\approx0.9542+1-0.3010=1.6532,
+\]
+y
+\[
+\log_{10}45^{50}=50\log_{10}45\approx82.66.
+\]
+Cada dato está redondeado a cuatro decimales, con error a lo sumo
+$0.00005$. En $\log_{10}45$ intervienen dos veces $\log_{10}3$ y una vez
+$\log_{10}2$, así que el error de $50\log_{10}45$ es a lo sumo
+$50\cdot3\cdot0.00005=0.0075$. Por tanto, ese logaritmo está entre
+$82.6525$ y $82.6675$, así que su parte entera es $82$ y el número
+tiene $83$ cifras.
+
+La parte decimal está entre $0.6525$ y $0.6675$. Para la primera cifra se
+compara con los umbrales
+\[
+\log_{10}4=2\log_{10}2\approx0.6020,
+\qquad
+\log_{10}5=1-\log_{10}2\approx0.6990.
+\]
+Los errores de esos umbrales son a lo sumo $0.00010$ y $0.00005$,
+respectivamente. Como $0.6021<0.6525$ y $0.6675<0.69895$, la parte
+decimal queda estrictamente entre $\log_{10}4$ y $\log_{10}5$. Así,
+\[
+4\cdot10^{82}<45^{50}<5\cdot10^{82},
+\]
+y la primera cifra es $4$.
+
+\TrampaSim{El valor $\log_{10}5$ no está entre los datos: se obtiene como
+$1-\log_{10}2$, y hace falta dos veces, en la base y en el umbral de la
+primera cifra. Además, el número de cifras es la parte entera del logaritmo
+más uno, no la parte entera sola.}
+\PautaSim{5 puntos por cada casilla.}
+\RepasoSim{\VerHerramienta{LOG.DIG} y \VerProblema{B2019-1-6}.}
+
+\SolSim{2}{Área entre parábola y recta, con mínimo}
+\IdeaSim{La parábola menos la recta es $\frac12(x-a)(x-b)$; la perpendicularidad
+liga $a$ y $b$, y el mínimo sale de la desigualdad entre las medias aritmética
+y geométrica.}
+
+\textbf{(1) El área.}
+La recta $l$ pasa por los dos puntos de corte, y su pendiente es
+$\frac{b^2/2-a^2/2}{b-a}=\frac{a+b}{2}$. Su ecuación es
+$y=\frac{a+b}{2}x-\frac{ab}{2}$. La parábola menos la recta vale
+\[
+\frac{x^2}{2}-\frac{a+b}{2}x+\frac{ab}{2}=\frac12(x-a)(x-b),
+\]
+que es negativa entre $a$ y $b$: allí la recta queda por encima. Con
+$u=x-a$ y $c=b-a$,
+\[
+S=\frac12\int_a^b(x-a)(b-x)\,dx
+=\frac12\int_0^{c}u(c-u)\,du
+=\frac12\left(\frac{c^3}{2}-\frac{c^3}{3}\right)
+=\frac{(b-a)^3}{12}.
+\]
+
+\textbf{(2) La perpendicularidad.}
+La derivada es $y'=x$, así que la pendiente de la tangente en la abscisa
+$a+1$ es $a+1$. Dos rectas no verticales son perpendiculares si el producto
+de sus pendientes es $-1$:
+\[
+(a+1)\frac{a+b}{2}=-1\iff (a+1)(a+b)=-2.
+\]
+Esto excluye $a=-1$, y entonces $b=-a-\dfrac{2}{a+1}$.
+
+\textbf{(3) El mínimo.}
+La distancia horizontal entre los cortes es
+\[
+b-a=-2a-\frac{2}{a+1}=\frac{2(a^2+a+1)}{-(a+1)}.
+\]
+Como $a^2+a+1=(a+\tfrac12)^2+\tfrac34>0$, la condición $a<b$ equivale
+a $a<-1$. Sea $s=-(a+1)>0$. Entonces
+\[
+b-a=2\left(1+s+\frac1s\right)\ge 2(1+2)=6,
+\]
+pues la media aritmética de $s$ y $1/s$ es por lo menos su media geométrica,
+que vale $1$. Hay igualdad si y solo si $s=1/s$, es decir, $s=1$.
+Como $S=(b-a)^3/12$ crece con $b-a>0$, se cumple $S\ge 6^3/12=18$.
+La igualdad se alcanza en $a=-2$, con $b=4$ y $a<b$.
+
+\TrampaSim{La pendiente de la tangente se evalúa en $a+1$. Antes de usar
+las medias, hay que deducir de $a<b$ que $-(a+1)$ es positivo.}
+\PautaSim{5 puntos por cada una de las cuatro casillas. En (1) y (2) se aceptan
+las formas exactas equivalentes, como $\dfrac{(b-a)^3}{12}$ desarrollada o
+$b=-\dfrac{a^2+a+2}{a+1}$.}
+\RepasoSim{\VerHerramienta{CAL.AREA} y \VerProblema{B2017-2}.}
+
+\SolSim{3}{Función frente a sus polinomios de Taylor}
+\IdeaSim{Las tres funciones coinciden en $0$. Comparar las derivadas e
+integrar desde $x$ hasta $0$ invierte el orden.}
+
+Las tres funciones valen $1$ en $x=0$: $f(0)=1$, $g(0)=1\cdot e^{0}=1$ y
+$h(0)=1$. No es casualidad: $g(x)=1-\frac{x^2}{2}-\frac{x^3}{3}-\cdots$, así
+que $f$ y $h$ son los polinomios de Taylor de $g$ en $0$ de grados $1$ y $2$. Por la regla del producto,
+$g'(x)=-e^{x}+(1-x)e^{x}=-xe^{x}$. Así,
+\[
+f'(x)=0,\qquad g'(x)=-xe^{x},\qquad h'(x)=-x.
+\]
+\textbf{(1) Las derivadas.}
+Para $x<0$ se cumple $-x>0$ y $0<e^{x}<1$. El producto $-xe^{x}$ es
+positivo, y es menor que $-x$ porque $-x$ se multiplica por un factor
+menor que $1$:
+\[
+0<-xe^{x}<-x,
+\qquad\text{es decir,}\qquad
+f'(x)<g'(x)<h'(x).
+\]
+
+\textbf{(2) Las funciones.}
+Sea $D$ la diferencia de dos de ellas. Como $D(0)=0$, se tiene
+$D(x)=D(0)-\int_x^0D'(t)\,dt=-\int_x^0D'(t)\,dt$. Por tanto, si $D'>0$ en
+$(x,0)$, entonces $D(x)<0$, y si $D'<0$ en $(x,0)$, entonces $D(x)>0$.
+Con las derivadas de (1), $D=g-f$ cumple $D'=g'-f'>0$ en $(x,0)$, luego
+$g(x)<f(x)$. Del mismo modo, $D=g-h$ cumple $D'=g'-h'<0$ en $(x,0)$, luego
+$g(x)>h(x)$. Por tanto,
+\[
+h(x)<g(x)<f(x)\qquad(x<0).
+\]
+
+\textbf{(3) Las integrales.}
+Por (2) y por continuidad en los extremos, $|g-f|=f-g$ y $|g-h|=g-h$
+en $[-2,0]$. Al integrar por partes, con $u=1-x$ y $dv=e^{x}\,dx$,
+\[
+\int(1-x)e^{x}\,dx=(1-x)e^{x}+\int e^{x}\,dx=(2-x)e^{x}.
+\]
+Entonces
+\[
+\begin{aligned}
+I_1&=\int_{-2}^{0}\bigl(1-(1-x)e^{x}\bigr)dx
+=\Bigl[x-(2-x)e^{x}\Bigr]_{-2}^{0}\\
+&=-2-\bigl(-2-4e^{-2}\bigr)=\frac{4}{e^{2}},\\[4pt]
+I_2&=\int_{-2}^{0}\Bigl((1-x)e^{x}-1+\frac{x^{2}}{2}\Bigr)dx
+=\Bigl[(2-x)e^{x}-x+\frac{x^{3}}{6}\Bigr]_{-2}^{0}\\
+&=2-\Bigl(4e^{-2}+\frac{2}{3}\Bigr)=\frac{4}{3}-\frac{4}{e^{2}}.
+\end{aligned}
+\]
+Comprobación: $I_1+I_2=\int_{-2}^{0}(f-h)\,dx
+=\int_{-2}^{0}\frac{x^{2}}{2}\,dx=\frac{4}{3}$.
+
+\TrampaSim{El valor común está en $0$, a la derecha de cada punto de la
+semirrecta. Una derivada mayor da una función menor a la izquierda de ese
+valor común. Conservar en (2) el orden de (1) da $f<g<h$, y entonces
+$I_1$ resultaría negativa, lo cual es imposible para la integral de un valor
+absoluto.}
+\PautaSim{5 puntos por (1) y 5 por (2), todo o nada en cada una; 5 puntos por cada
+integral de (3). En (3) se aceptan las formas exactas equivalentes, como
+$4e^{-2}$ en lugar de $4/e^{2}$.}
+\RepasoSim{\VerHerramienta{CAL.COMPF} y \VerProblema{B2019-3}.}

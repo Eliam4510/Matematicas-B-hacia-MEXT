@@ -1,0 +1,36 @@
+% =====================================================================
+%  Día 7 · Semana 3 (repaso, 80 min, sin oficiales nuevos)
+%  La cabecera del día, el plan, los dos oficiales en frío
+%  (MEXT 2015 · Sección 1 · Pregunta 4 y MEXT 2014 · Sección 1 · Pregunta 3),
+%  la corrección, los reintentos, la hoja de fórmulas de memoria y
+%  «Registro de trampas» los pone la clase. Aquí solo van:
+%    · Lo esencial de la semana: 11 reglas tomadas de los «Lo que te llevas»
+%      y de las 11 herramientas de la semana;
+%    · el mixto: 4 problemas de intercalado que obligan a elegir entre
+%      las Herramientas de la semana:
+%        1. inecuación logarítmica con base < 1 + cambio de base + dominio;
+%        2. cambio de base + número de cifras y primera cifra con cota de error;
+%        3. teorema del valor medio + recta tangente + límite 0/0;
+%        4. traslación de cúbica al punto de inflexión + extremos globales.
+%  Soluciones en respuestas_dia7.tex; verificación en verificar.py.
+% =====================================================================
+\begin{LoEsencial}
+\Esencial{Para $b > 0$ ($b \neq 1$), $u, v > 0$, $c \in \mathbb{R}$ y $k \neq 0$: $\log_b u = c \iff u = b^c$; $\log_b u = \log_b v$ si y solo si $u = v$; $\log_{b^k} u = \frac{1}{k}\log_b u$. Fijar antes el dominio.}
+\Esencial{Si $b > 1$, $\log_b u < \log_b v \iff 0 < u < v$; si $0 < b < 1$, equivale a $u > v > 0$. Con $\le$ o $\ge$, el dominio $u, v > 0$ sigue estricto.}
+\Esencial{Cambio de base ($a, b, c > 0$, bases $\neq 1$): $\log_a b = \frac{\log_c b}{\log_c a}$ y $\log_a b = \frac{1}{\log_b a}$; en cadena telescópica, $\log_2 3 \cdot \log_3 4 \cdots \log_{n-1} n = \log_2 n$ ($n \ge 3$ entero).}
+\Esencial{Un entero $N \ge 1$ tiene $k = \lfloor \log_{10} N \rfloor + 1$ cifras, y su primera cifra es $d \in \{1, \dots, 9\}$ si y solo si $\log_{10} d \le \{\log_{10} N\} < \log_{10}(d + 1)$; verificar el margen de redondeo.}
+\Esencial{Para comparar $A, B > 0$ sin calculadora: simplificar antes los valores exactos y elevar cada par a una potencia entera $n \ge 1$ ($A < B \iff A^n < B^n$).}
+\Esencial{En una indeterminación $0/0$ racional $\lim_{x \to a} \frac{P(x)}{Q(x)}$, cancelar $(x - a)$ ($x \neq a$) o reconocer la derivada $\lim_{x \to a} \frac{f(x) - f(a)}{x - a} = f^{\prime}(a)$.}
+\Esencial{En la parábola $y = ax^2 + bx + c$ ($a \neq 0$), la tangente paralela a la cuerda de abscisas $p \neq q$ toca en $\frac{p + q}{2}$; para otras curvas resolver $f^{\prime}(c) = m$.}
+\Esencial{Teorema del valor medio: si $f$ es continua en $[a, b]$ ($a < b$) y derivable en $(a, b)$, existe al menos un $c \in (a, b)$ con $f^{\prime}(c) = \frac{f(b) - f(a)}{b - a}$; descartar raíces fuera de $(a, b)$.}
+\Esencial{Si $f$ es continua en $[a, b]$ y derivable en $(a, b)$, todo extremo interior cumple $f^{\prime}(c) = 0$ (si $f^{\prime}$ cambia de signo, hay extremo); el global compara críticos, $f(a)$ y $f(b)$.}
+\Esencial{En una cúbica $f(x) = ax^3 + \cdots$ ($a \neq 0$), $r$ es raíz múltiple si y solo si $f(r) = f^{\prime}(r) = 0$; entonces $f(x) = a(x - r)^2(x - s)$ con $s$ real y, para $x \neq r$, $f(x)$ tiene el signo de $a(x - s)$; la monotonía sigue el signo de $f^{\prime}$.}
+\Esencial{En $f(x) = ax^3 + bx^2 + cx + d$ ($a \neq 0$), trasladar $(\alpha, f(\alpha))$ al origen ($x = X + \alpha$, $y = Y + f(\alpha)$) da $Y = aX^3 + \frac{f^{\prime\prime}(\alpha)}{2}X^2 + f^{\prime}(\alpha)X$; en $\alpha = -\frac{b}{3a}$ es impar.}
+\end{LoEsencial}
+
+\begin{Mixto}
+\Intercalado{Resolver en $\mathbb{R}$ la inecuación $\log_{1/2}(x - 1) + \log_{1/2}(x + 2) \ge -2\log_4 10$.}
+\Intercalado{Sea $M = 2^{\log_4 9} \cdot 3^{\log_9 16}$. Hallar $M$ y, usando $\log_{10} 2 \approx 0.3010$ y $\log_{10} 3 \approx 0.4771$, determinar cuántas cifras tiene $M^{30}$ y cuál es su primera cifra.}
+\Intercalado{Sea $f(x) = x^3 - 9x + 2$. (a) Hallar el punto $c \in (-2, 4)$ que garantiza el teorema del valor medio en $[-2, 4]$ y la ecuación de la recta tangente a $y = f(x)$ en ese punto. (b) Calcular $\lim_{x \to 2} \frac{f(x) + 8}{x^2 - 4}$.}
+\Intercalado{Sea $g(x) = x^3 - 3x^2 - 9x + 5$. (a) Hallar su punto de inflexión y la ecuación que resulta al trasladar ese punto al origen. (b) Determinar el máximo y el mínimo globales de $g(x)$ en $[-3, 5]$ y los valores de $x$ en que se alcanzan.}
+\end{Mixto}

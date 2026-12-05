@@ -1,0 +1,23 @@
+{
+  "id": "B2012-1-4",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "TRI.DOBLE"
+  ],
+  "problemas_citados": [
+    "B2015-1-2",
+    "B2024-1-3",
+    "B2018-1-2",
+    "B2013-1-1"
+  ],
+  "nivel_variacion": 2,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "nivel_inversa": 2,
+  "nivel_intencion": 3,
+  "dificultad_propuesta": null,
+  "notas": ""
+}

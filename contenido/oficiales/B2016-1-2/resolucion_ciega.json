@@ -1,0 +1,7 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "2"
+  ],
+  "notas": "tan(alpha+beta)=1 => tan alpha + tan beta + tan alpha tan beta = 1 => (tan alpha + 1)(tan beta + 1) = 2."
+}

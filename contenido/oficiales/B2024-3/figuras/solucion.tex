@@ -1,0 +1,39 @@
+% Figura lateral · MEXT 2024 · Sección 3 (B2024-3)
+% Configuración que fuerzan los datos (Discusión, apartado 2), con F en el origen:
+% F(0, 0), F1(-6, 0), F2(10, 0), P(-8, 0); E1: centro O1(-3, 0), a = 5, b = 4;
+% E2: centro O2(5, 0), a = 13, b = 12; Q1(-3, 4) y Q2(5, 12) en los ejes menores.
+% Escala isométrica 1.35 mm/u: ancho ~35 mm de elipse (<= 41.9 mm con rótulos).
+\begin{tikzpicture}[x=1.35mm, y=1.35mm, font=\fontsize{8.5}{10}\selectfont]
+  % eje focal (referencia, discontinuo) y semiejes menores (guías)
+  \draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (-8,0) -- (18,0);
+  \draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt] (-3,0) -- (-3,4);
+  \draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt] (5,0) -- (5,12);
+
+  % las dos elipses (trazo principal)
+  \draw[line width=.7pt, color=tinta] (5,0) ellipse [x radius=13, y radius=12];
+  \draw[line width=.7pt, color=tinta] (-3,0) ellipse [x radius=5, y radius=4];
+
+  % distancias pedidas en (1): Q1F y Q2F (azul)
+  \draw[line width=.9pt, color=azul] (-3,4) -- (0,0);
+  \draw[line width=.9pt, color=azul] (5,12) -- (0,0);
+
+  % ángulos rectos en los centros (lado 1 u)
+  \draw[line width=.45pt, color=gris60] (-3,1) -- (-2,1) -- (-2,0);
+  \draw[line width=.45pt, color=gris60] (5,1) -- (6,1) -- (6,0);
+
+  % puntos (datos: huecos)
+  \foreach \p in {(-8,0), (-6,0), (0,0), (10,0), (-3,4), (5,12)}
+    \draw[line width=.5pt, color=tinta, fill=papel] \p circle[radius=.55mm];
+
+  % rótulos
+  \node[anchor=east, inner sep=1.6pt] at (-8,0) {$\mathrm{P}$};
+  \node[anchor=north, inner sep=1.6pt] at (-6,0) {$\mathrm{F_1}$};
+  \node[anchor=north west, inner sep=1.4pt] at (0,0) {$\mathrm{F}$};
+  \node[anchor=north, inner sep=1.6pt] at (10,0) {$\mathrm{F_2}$};
+  \node[anchor=south east, inner sep=1.2pt] at (-3,4) {$\mathrm{Q_1}$};
+  \node[anchor=south, inner sep=1.6pt] at (5,12) {$\mathrm{Q_2}$};
+  \node[anchor=west, inner sep=1.2pt, text=azul] at (-1.1,2.5) {$5$};
+  \node[anchor=south west, inner sep=1.2pt, text=azul] at (2.2,6.4) {$13$};
+  \node[anchor=north, inner sep=1.4pt] at (-3,-4) {$E_1$};
+  \node[anchor=north west, inner sep=1.2pt] at (15.2,-10.2) {$E_2$};
+\end{tikzpicture}%

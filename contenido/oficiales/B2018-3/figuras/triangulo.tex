@@ -1,0 +1,20 @@
+% Figura centrada · MEXT 2018 · Sección 3 (B2018-3)
+% Triángulo rectángulo con catetos 1 (vertical) y x (horizontal); se dibuja con x = 1.6.
+% En R (extremo del cateto 1) el ángulo es arctan x; en Q, arctan(1/x). Escala 22 mm/u.
+\begin{tikzpicture}[x=22mm, y=22mm, font=\fontsize{8.5}{10}\selectfont]
+  \coordinate (P) at (0,0);
+  \coordinate (Q) at (1.6,0);
+  \coordinate (R) at (0,1);
+  % triángulo (trazo principal)
+  \draw[line width=.7pt, color=tinta] (P) -- (Q) -- (R) -- cycle;
+  % ángulo recto en P
+  \draw[line width=.45pt, color=tinta] (0.1,0) -- (0.1,0.1) -- (0,0.1);
+  % ángulos agudos (azul): en R de 270 a 327.9946 grados; en Q de 180 a 147.9946 grados
+  \draw[line width=.9pt, color=azul] ($(R)+(270:0.34)$) arc[start angle=270, end angle=327.9946, radius=0.34];
+  \draw[line width=.9pt, color=azul] ($(Q)+(180:0.44)$) arc[start angle=180, end angle=147.9946, radius=0.44];
+  % rótulos de los catetos y de los ángulos
+  \node[anchor=east, inner sep=1.6pt] at (0,0.5) {$1$};
+  \node[anchor=north, inner sep=1.6pt] at (0.8,0) {$x$};
+  \node[anchor=south west, inner sep=1.5pt, text=azul] at (0.14,0.96) {$\arctan x$};
+  \node[anchor=east, inner sep=1.5pt, text=azul] at (1.12,0.13) {$\arctan\frac{1}{x}$};
+\end{tikzpicture}%

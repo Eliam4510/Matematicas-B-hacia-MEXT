@@ -1,0 +1,76 @@
+% =====================================================================
+%  Cara B · MEXT 2006 · Sección 1 · Pregunta 5 (B2006-1-5)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Los comentarios «% verif» declaran los
+%  valores con los que verificar.py comprueba cada renglón.
+% =====================================================================
+% verif dato: f(x) = x*sin(x); u(x) = x; v(x) = -cos(x)
+\FiguraLateral[El área sombreada es la integral pedida, $1$. La recta $y = x$ (discontinua) queda por encima de la curva y encierra un área de $\pi^2/8 \approx 1.23$.]{solucion}
+\begin{Estrategia}
+El integrando $x\sin x$, un producto, no tiene primitiva inmediata. MEXT evalúa si se reconoce la integración por partes (\VerHerramienta{CAL.INTDEF}): se deriva $x$, que pasa a $1$, y se integra $\sin x$; queda $\int\cos x\,dx$, inmediato, y el término $\bigl[u\,v\bigr]$ se evalúa en los dos extremos. En el examen, la tabla de derivadas e integrales de la Discusión da la primitiva en un minuto.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: I = 1
+\begin{Cuenta}
+\F{Sea $I = \int_0^{\pi/2} x\sin x\,dx$. Se toma $u = x$ y $v' = \sin x$, de donde $u' = 1$ y $v = -\cos x$}{$u$ baja de grado al derivar; $v'$ se integra sin complicarse}
+\F{\Ini{I}{= \bigl[-x\cos x\bigr]_0^{\pi/2} - \int_0^{\pi/2} (-\cos x)\,dx}}{fórmula de partes: $\bigl[u\,v\bigr] - \int u'\,v\,dx$}
+\F{Término evaluado: $\bigl[-x\cos x\bigr]_0^{\pi/2} = -\frac{\pi}{2}\cos\frac{\pi}{2} - 0 = 0$}{se evalúa en los dos extremos; $\cos\frac{\pi}{2} = 0$}
+\F{\M{-\int_0^{\pi/2} (-\cos x)\,dx = \int_0^{\pi/2} \cos x\,dx}}{dos signos menos dan más}
+\F{\M{\int_0^{\pi/2} \cos x\,dx = \bigl[\sin x\bigr]_0^{\pi/2} = 1 - 0 = 1}}{$(\sin x)' = \cos x$}
+\F{$I = 0 + 1 = 1$}{}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{1}}
+
+\begin{Discusion}
+\Apartado{Generalización}Con el límite superior $b$ en lugar de $\pi/2$, la misma integración por partes da la primitiva y permite ver qué papel hace cada término:
+% verif: F(x) = sin(x) - x*cos(x)
+\begin{Cuenta}
+\F{\Ini[Primitiva:]{F(x)}{= -x\cos x + \sin x}}{término evaluado más primitiva de $\cos x$}
+\F{$F'(x) = -\cos x + x\sin x + \cos x = x\sin x$}{regla del producto: la primitiva es correcta}
+\F{\M{\int_0^b x\sin x\,dx = F(b) - F(0) = \sin b - b\cos b}}{Barrow; $F(0) = 0$}
+\F{Con $b = \frac{\pi}{2}$: $\sin\frac{\pi}{2} - \frac{\pi}{2}\cos\frac{\pi}{2} = 1 - 0 = 1$}{el problema: el término $-b\cos b$ se anula}
+\F{Con $b = \pi$: $\sin\pi - \pi\cos\pi = 0 + \pi = \pi$}{el término evaluado no se anula: olvidarlo cambiaría la respuesta}
+\end{Cuenta}
+En este problema el término $\bigl[u\,v\bigr]$ vale $0$ solo porque $\cos\frac{\pi}{2} = 0$; con otros límites hay que evaluarlo. Para $x^n\sin x$ la integración por partes se repite $n$ veces, cada una con un grado menos.
+
+\Apartado{La matemática detrás}La integración por partes es la regla del producto integrada (\VerHerramienta{CAL.INTDEF}). Otro resultado de la misma herramienta, la monotonía de la integral, acota el valor antes de calcularlo: si $a < b$ y $f \le g$ en $[a, b]$, entonces $\int_a^b f\,dx \le \int_a^b g\,dx$; con $0 \le f \le g$, la región bajo $f$ está contenida en la región bajo $g$. Se comparan tres integrandos, un renglón por paso:
+\begin{Cuenta}
+\F{En $[0, \pi/2]$, $x \ge 0$ y $\sin x \ge 0$, de donde $x\sin x \ge 0$ y $I \ge 0$}{el integrando no es negativo; monotonía, comparando con $0$}
+\F{\M{\sin x \le 1 \implies x\sin x \le x}}{multiplicar por $x \ge 0$}
+\F{\M{I \le \int_0^{\pi/2} x\,dx = \dfrac{\pi^2}{8} \approx 1.23}}{cota superior: la recta $y = x$ de la figura}
+\F{\M{\sin x \ge \dfrac{2x}{\pi} \implies x\sin x \ge \dfrac{2x^2}{\pi}}}{$\sin$ es cóncava en $[0, \frac{\pi}{2}]$: queda sobre su cuerda del origen a $\bigl(\frac{\pi}{2}, 1\bigr)$}
+\F{\Ini{I}{\ge \int_0^{\pi/2} \dfrac{2x^2}{\pi}\,dx = \dfrac{2}{\pi}\cdot\dfrac{(\pi/2)^3}{3}}}{cota inferior}
+\F{\Sig{= \dfrac{\pi^2}{12} \approx 0.82}}{}
+\F{$0.82 < 1 < 1.23$}{el resultado cae entre las dos cotas}
+\end{Cuenta}
+Las cotas no dan el valor, pero descartan resultados absurdos: $-1$, $2$ o cualquier otro valor fuera de $[0.82, 1.23]$.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif dato: f(x) = x*sin(x)
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · polinomio por $\sin$, $\cos$ o $e^x$}
+\begin{Cuenta}
+\F{Derivar $x$ hasta $0$: $x \to 1 \to 0$. Integrar $\sin x$ otras tantas veces: $\sin x \to -\cos x \to -\sin x$}{dos columnas de la tabla}
+\F{Primitiva: $x\cdot(-\cos x) - 1\cdot(-\sin x) = \sin x - x\cos x$}{productos en diagonal, con signos $+, -, +, \dots$}
+\F{\M{\Bigl[\sin x - x\cos x\Bigr]_0^{\pi/2} = (1 - 0) - (0 - 0) = 1}}{Barrow}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · cualquier producto con un factor que se simplifica al derivar}
+La tabla es la misma integración por partes repetida y escrita en columnas; termina solo si el factor que se deriva llega a $0$. Con un polinomio de grado $1$ la tabla y la Solución tardan casi lo mismo; desde el grado $2$ la tabla ahorra renglones. Con $\ln x$ la derivada nunca llega a $0$ y no hay tabla: se toma $u = \ln x$ y $v'$ el otro factor, como en \VerProblema{B2010-7}. La elección inversa, $u = \sin x$ y $v' = x$, es válida, pero deja $-\int_0^{\pi/2} \frac{x^2}{2}\cos x\,dx$, de grado mayor que la integral de partida.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Se toma $\cos x$ como primitiva de $\sin x$: con $u = x$ y $v = \cos x$ queda $\bigl[x\cos x\bigr]_0^{\pi/2} - \int_0^{\pi/2} \cos x\,dx = 0 - 1 = -1$.}
+\DondeError{La primitiva de $\sin x$ es $-\cos x$: como $(\cos x)' = -\sin x$, $v = \cos x$ no cumple $v' = \sin x$. El signo perdido cambia el signo de toda la integral.}
+\Comprobacion{En $[0, \pi/2]$ se tiene $x \ge 0$ y $\sin x \ge 0$: el integrando no es negativo y la integral no puede valer $-1$. Basta mirar el signo del integrando.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En una integral definida, $\int_a^b u\,v'\,dx = \bigl[u\,v\bigr]_a^b - \int_a^b u'\,v\,dx$, con $u$ y $v$ de derivada continua: el término $\bigl[u\,v\bigr]$ se evalúa en los dos extremos. Se toma como $u$ el factor que se simplifica al derivar y como $v'$ el que se integra sin complicarse.
+\Regla Antes de dar por buena una integral, compararla con el integrando: si $a < b$, $f \ge 0$ da $\int_a^b f\,dx \ge 0$ y $f \le g$ da $\int_a^b f\,dx \le \int_a^b g\,dx$.
+\end{LoQueTeLlevas}

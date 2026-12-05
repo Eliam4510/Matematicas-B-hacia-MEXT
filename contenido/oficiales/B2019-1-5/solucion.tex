@@ -1,0 +1,59 @@
+% =====================================================================
+%  Cara B · MEXT 2019 · Sección 1 · Pregunta 5 (B2019-1-5)
+% =====================================================================
+% verif dato: f(x) = sin(x) + cos(x)
+\FiguraLateral[El arco azul representa $u = x + \frac{\pi}{4} \in [-\frac{\pi}{4}, \frac{3\pi}{4}]$. El polo superior $(0, 1)$ está en el arco (máximo $\sqrt{2}$), mientras que $(0, -1)$ queda fuera y el mínimo cae en $u = -\frac{\pi}{4}$.]{solucion}
+\begin{Estrategia}
+Se piden el máximo y el mínimo de $\sin x + \cos x$ bajo la condición $|x| \le \frac{\pi}{2}$. MEXT evalúa la reducción de una suma de seno y coseno a una sola función trigonométrica y, sobre todo, el ajuste correcto del intervalo tras el cambio de argumento. Aplicamos la síntesis armónica (\VerHerramienta{TRI.MAXMIN}), trasladamos la desigualdad sobre $x$ al nuevo ángulo y \idea{leemos los extremos de la ordenada en el arco permitido} de la circunferencia unitaria.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: mx = sqrt(2); mn = -1
+\begin{Cuenta}
+\F{\Ini{\sin x + \cos x}{= \sqrt{2}\left(\dfrac{1}{\sqrt{2}}\sin x + \dfrac{1}{\sqrt{2}}\cos x\right)}}{factor común $\sqrt{1^2 + 1^2} = \sqrt{2}$}
+\F{\Sig{= \sqrt{2}\left(\sin x\cos\dfrac{\pi}{4} + \cos x\sin\dfrac{\pi}{4}\right)}}{$\cos\frac{\pi}{4} = \sin\frac{\pi}{4} = \frac{1}{\sqrt{2}}$}
+\F{\Sig{= \sqrt{2}\sin\left(x + \dfrac{\pi}{4}\right)}}{síntesis armónica}
+\F{De $|x| \le \dfrac{\pi}{2}$ se sigue $-\dfrac{\pi}{2} \le x \le \dfrac{\pi}{2}$}{definición de valor absoluto}
+\F{Sumando $\dfrac{\pi}{4}$, el argumento $u = x + \dfrac{\pi}{4}$ recorre\newline
+   \M{-\dfrac{\pi}{4} \le u \le \dfrac{3\pi}{4}}}{transformación del dominio}
+\F{En $\left[-\dfrac{\pi}{4}, \dfrac{3\pi}{4}\right]$, $\sin u$ alcanza su máximo $1$ en $u = \dfrac{\pi}{2}$~($x = \tfrac{\pi}{4}$)}{polo superior dentro del arco}
+\F{Ningún polo sur $-\dfrac{\pi}{2} + 2k\pi$ pertenece al arco: $\sin u$ crece en $\left[-\dfrac{\pi}{4}, \dfrac{\pi}{2}\right]$ y decrece en $\left[\dfrac{\pi}{2}, \dfrac{3\pi}{4}\right]$, luego el mínimo está en un borde}{lectura en el arco}
+\F{Como $\sin\left(-\dfrac{\pi}{4}\right) = -\dfrac{\sqrt{2}}{2} < \dfrac{\sqrt{2}}{2} = \sin\dfrac{3\pi}{4}$, el mínimo de $\sin u$ es $-\dfrac{\sqrt{2}}{2}$, en $u = -\dfrac{\pi}{4}$~($x = -\tfrac{\pi}{2}$)}{comparación de los dos bordes}
+\F{Máximo: $\sqrt{2} \cdot 1 = \sqrt{2}$; mínimo: $\sqrt{2}\left(-\dfrac{\sqrt{2}}{2}\right) = -1$}{multiplicamos por $\sqrt{2}$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\sqrt{2}$}\Valor{2}{$-1$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para cualquier combinación $a\sin x + b\cos x = \sqrt{a^2 + b^2}\sin(x + \phi)$ en un intervalo $[x_1, x_2]$, el máximo y el mínimo no son automáticamente $\pm\sqrt{a^2 + b^2}$: dependen de cuáles polos ($\frac{\pi}{2} + 2k\pi$ y $-\frac{\pi}{2} + 2k\pi$) pertenezcan al arco $[x_1 + \phi, x_2 + \phi]$. Si ningún polo sur pertenece al arco, el mínimo está en un borde y vale $\sqrt{a^2 + b^2}$ por el menor de $\sin(x_1 + \phi)$ y $\sin(x_2 + \phi)$; en este problema, $x_1 = -\frac{\pi}{2}$ da $\sin(-\frac{\pi}{4}) = -\frac{\sqrt{2}}{2}$, de modo que el mínimo es $-1$ y no $-\sqrt{2}$. El mismo guion, con el argumento $3x$, reaparece en \VerProblema{B2018-1-4}, y decidir un extremo en un borde por monotonía es la idea de \VerProblema{B2023-1-5}.
+
+\Apartado{La matemática detrás}La expresión $\sin x + \cos x$ coincide con el producto escalar de $(1, 1)$ y $(\cos x, \sin x)$. Al variar $x$ en $[-\frac{\pi}{2}, \frac{\pi}{2}]$, el punto $\mathrm{P}(\cos x, \sin x)$ recorre solo la semicircunferencia derecha ($X \ge 0$). La proyección sobre el vector $(1, 1)$ (que apunta a $\frac{\pi}{4}$) es máxima cuando $\mathrm{P}$ apunta en la misma dirección ($x = \frac{\pi}{4}$) y mínima en el punto más opuesto de esa semicircunferencia, $(0, -1)$ (en $x = -\frac{\pi}{2}$).
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1.5 min · síntesis armónica y circunferencia unitaria}
+\begin{Cuenta}
+\F{\M{\sin x + \cos x = \sqrt{2}\sin\left(x + \dfrac{\pi}{4}\right)},\quad $u = x + \dfrac{\pi}{4} \in \left[-\dfrac{\pi}{4}, \dfrac{3\pi}{4}\right]$}{Herramienta}
+\F{Máximo en $u = \dfrac{\pi}{2}$: $\sqrt{2}$; mínimo en $u = -\dfrac{\pi}{4}$: $\sqrt{2}\left(-\dfrac{\sqrt{2}}{2}\right) = -1$}{}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2.5 min · puntos críticos con la derivada}
+% verif dato: f(x) = sin(x) + cos(x)
+\begin{Cuenta}
+\F{$f'(x) = \cos x - \sin x = 0$ en $\left[-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right]$ ocurre solo en $x = \dfrac{\pi}{4}$}{en $\pm\frac{\pi}{2}$, $f' = \mp 1 \neq 0$; en el interior, $\cos x > 0$ y $f' = 0 \iff \tan x = 1$}
+\F{$f\left(-\dfrac{\pi}{2}\right) = -1$, $f\left(\dfrac{\pi}{4}\right) = \sqrt{2}$, $f\left(\dfrac{\pi}{2}\right) = 1$}{comparación de candidato y extremos}
+\end{Cuenta}
+La síntesis armónica es más rápida y visual; derivar funciona para cualquier función derivable en un intervalo cerrado (\VerHerramienta{CAL.EXTR}) y sirve como comprobación inmediata.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $\sin x + \cos x = \sqrt{2}\sin\left(x + \frac{\pi}{4}\right)$ y la función seno toma valores en $[-1, 1]$, el máximo es $\sqrt{2}$ y el mínimo es $-\sqrt{2}$.}
+\DondeError{Se aplicó el recorrido global $[-1, 1]$ sin transformar la condición $|x| \le \frac{\pi}{2}$ al nuevo ángulo $u = x + \frac{\pi}{4}$. El valor $-\sqrt{2}$ exigiría $\sin u = -1$, es decir, $u = -\frac{\pi}{2} + 2k\pi$; el más cercano al arco, $u = -\frac{\pi}{2}$ ($x = -\frac{3\pi}{4}$), queda fuera de $\left[-\frac{\pi}{4}, \frac{3\pi}{4}\right]$.}
+\Comprobacion{En los extremos del intervalo, $x = -\frac{\pi}{2}$ y $x = \frac{\pi}{2}$, la suma $\sin x + \cos x$ vale $-1$ y $1$. Además, si $|x| \le \frac{\pi}{2}$, se cumple $\cos x \ge 0$ y $\sin x \ge -1$, luego $\sin x + \cos x \ge -1 > -\sqrt{2}$: el valor $-\sqrt{2}$ es imposible.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Al escribir $a\sin x + b\cos x = \sqrt{a^2 + b^2}\sin(x + \phi)$, trasladar de inmediato el intervalo de $x$ a $u = x + \phi$ antes de leer máximo y mínimo.
+\Regla Si ningún polo sur $-\frac{\pi}{2} + 2k\pi$ pertenece al arco de $u$, el mínimo de $\sin u$ está en un borde: comparar $\sin u_1$ y $\sin u_2$. Lo mismo vale para el máximo con los polos norte $\frac{\pi}{2} + 2k\pi$.
+\end{LoQueTeLlevas}

@@ -1,0 +1,43 @@
+% =====================================================================
+%  Herramienta · Intersección de una cúbica y una recta (ALG.VIETA3)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2023 · Sección 1 · Pregunta 4). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Para la cúbica $y = \frac{1}{4}x^3 - \frac{1}{2}x^2 - x + \frac{9}{2}$ y la recta $y = \frac{1}{4}x + 3$, los círculos blancos son las intersecciones conocidas, de abscisas $-2$ y $1$, y el punto azul, la tercera, de abscisa $3$: $-2 + 1 + 3 = 2 = -b/a$.]{herramienta}
+\begin{Resultado}
+Sean $f(x) = ax^3 + bx^2 + cx + d$, con $a$, $b$, $c$, $d$ reales y $a \neq 0$, y $y = mx + n$ una recta no vertical. Las abscisas de sus puntos comunes son las raíces de $f(x) = mx + n$, una cúbica con los mismos $a$ y $b$ que $f$. Si $x_1$ y $x_2$ son raíces reales de ella (dos puntos comunes, o $x_1 = x_2$ si la recta es tangente en uno), la tercera raíz $x_3$ es real y
+\[ x_1 + x_2 + x_3 = -\frac{b}{a}, \]
+\idea{sea cual sea la recta}: $m$ y $n$ solo alteran el coeficiente de $x$ y el término independiente. La recta corta de nuevo la gráfica en $x_3 = -b/a - x_1 - x_2$, de ordenada $f(x_3)$; si $x_3$ coincide con $x_1$ o con $x_2$, no hay otro punto: la recta es tangente allí.
+\end{Resultado}
+
+% verif dato: f(x) = a*x**3 + b*x**2 + c*x + d; g(x) = a*x**3 + b*x**2 + (c - m)*x + (d - n); s_1 = x_1 + x_2 + x_3; s_2 = x_1*x_2 + x_1*x_3 + x_2*x_3; s_3 = x_1*x_2*x_3
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Los puntos comunes cumplen $f(x) = mx + n$, es decir, $g(x) = 0$ con\newline
+   \M{g(x) = ax^3 + bx^2 + (c - m)\,x + (d - n)}}{ecuación de intersección: solo cambian el término en $x$ y el independiente}
+\F{Si $x_1 \neq x_2$ son raíces de $g$, $(x - x_1)(x - x_2)$ divide a $g$}{teorema del factor, aplicado dos veces}
+\F{Si la recta es tangente en $x_1$, $m = f'(x_1)$ y $g(x_1) = 0$, $g'(x_1) = f'(x_1) - m = 0$: $(x - x_1)^2$ divide a $g$}{raíz doble: $g(r) = g'(r) = 0$ (\VerHerramienta{ALG.RESTO})}
+\F{En ambos casos, el cociente tiene grado $1$, coeficientes reales y coeficiente principal $a$:\newline
+   \M{g(x) = a(x - x_1)(x - x_2)(x - x_3)}}{división exacta entre un polinomio real; $x_3$ real}
+\F{Con $s_1 = x_1 + x_2 + x_3$, $s_2 = x_1x_2 + x_1x_3 + x_2x_3$ y $s_3 = x_1x_2x_3$,\newline
+   \M{a(x - x_1)(x - x_2)(x - x_3) = a\bigl(x^3 - s_1 x^2 + s_2 x - s_3\bigr)}}{desarrollo del producto}
+\F{Coeficientes de $x^2$: $b = -a s_1$, de donde\newline
+   \M{x_1 + x_2 + x_3 = -\dfrac{b}{a}, \qquad x_3 = -\dfrac{b}{a} - x_1 - x_2}}{dos polinomios iguales tienen los mismos coeficientes; $a \neq 0$; despejar $x_3$}
+\F{Coeficientes de $x$ y términos independientes: $c - m = a s_2$ y $d - n = -a s_3$}{estos sí dependen de la recta ($m$ y $n$)}
+\F{La ordenada del tercer punto es $f(x_3)$, que también es $m\,x_3 + n$.\FinDemostracion}{el punto está en la curva y en la recta}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado da una cúbica y dos puntos que comparte con una recta, y pide el tercero: se suma $-b/a$ menos las dos abscisas conocidas, sin hallar la ecuación de la recta ni factorizar la cúbica. Si $a \neq 1$ se divide entre $a$, y $b = 0$ cuando falta el término en $x^2$: las tres raíces de la ecuación suman entonces $0$ (\VerProblema{B2024-2}). Tras factorizar $f(x) - (mx + n)$, las tres raíces deben sumar $-b/a$: es una comprobación.
+\item La recta es tangente en un punto y corta de nuevo la curva en otro: la abscisa de tangencia cuenta dos veces, $2x_1 + x_2 = -b/a$. Para $y = x^3 - 3x$, la tangente en $x_1 = 1$ es $y = -2$ y corta de nuevo en $x_2 = -2$, porque $x^3 - 3x + 2 = (x - 1)^2(x + 2)$. Así se resuelve la tangente trazada desde un punto de la curva (\VerProblema{B2006-3}).
+\item La recta es horizontal, incluido el eje $x$: si $f(x_1) = k$ y $f'(x_1) = 0$ (la cúbica toca $y = k$ en $x_1$, que es raíz al menos doble de $f(x) - k$), vuelve a tomar el valor $k$ en $x_2 = -b/a - 2x_1$, distinto de $x_1$ salvo en el punto de inflexión estacionario ($x_1 = -b/(3a)$), donde no hay otro punto común. Con ello se localiza dónde un extremo local se alcanza otra vez (\VerProblema{B2014-3}) y se completa una factorización con raíz doble (\VerProblema{B2015-3} y \VerProblema{B2023-2}).
+\item La recta pasa por un punto conocido de la curva (el origen, cuando $d = 0$) y se pide algo de los otros dos cortes: sus abscisas suman $-b/a - x_1$ y, si esos cortes existen, la abscisa de su punto medio, $\frac{1}{2}\bigl(-b/a - x_1\bigr)$, sale sin resolver la cuadrática que queda.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si la cúbica se corta con una parábola $y = px^2 + qx + r$ y no con una recta, la idea sobrevive (se resta y se lee el nuevo coeficiente de $x^2$), pero la suma pasa a ser $-(b - p)/a$ y no $-b/a$: $x^3 - 3x = x^2$ da $x^3 - x^2 - 3x = 0$, de raíces cuya suma es $1$ y no $0$. Con una sola intersección conocida solo se obtiene la suma de las otras dos, no cada una: $x^3 - 3x = 2x$ tiene la raíz $0$ y las otras dos suman $0$, pero valen $\pm\sqrt{5}$, y para hallarlas hay que resolver $x^2 - 5 = 0$.
+\end{CuandoNoSirve}
+\end{Herramienta}

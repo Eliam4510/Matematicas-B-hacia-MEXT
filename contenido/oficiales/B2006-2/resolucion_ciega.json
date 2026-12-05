@@ -1,0 +1,8 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "1:2",
+    "\\frac{5\\sqrt{15}}{16}"
+  ],
+  "notas": "Areas proporcionales al seno del angulo central: sen a : sen b = 1:2; sen b = sen c con b+c<pi => b=c, a=pi-2b => 2cos b=1/2, cos b=1/4, sen b=sqrt15/4; area=(sen a+sen b+sen c)/2=5sqrt15/16."
+}

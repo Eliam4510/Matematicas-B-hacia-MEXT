@@ -1,0 +1,44 @@
+% Figura lateral · MEXT 2014 · Sección 2 (B2014-2)
+% Caso genérico r = 4/5 (d = sqrt(21)/5 ≈ 0.9165): C de centro O1(0, 0) y radio 1; C_r de centro O2(d, 0)
+% y radio 4/5. Punto de corte P(sqrt(21)/7, 2 sqrt(7)/7) ≈ (0.65465, 0.75593), Q su simétrico respecto de O1O2.
+% Tangentes en P (discontinuas): a C, direcciones 139.1066° y -40.8934°; a C_r, 19.1066° y 199.1066°.
+% Ángulo exterior a ambos discos entre los rayos de 19.1066° y 139.1066°: 120°; ángulo entre radios: 60°.
+% Escala 12 mm por unidad (ancho 2.72 u = 32.6 mm, con rótulos <= 41.9 mm).
+\begin{tikzpicture}[x=12mm, y=12mm, font=\fontsize{8.5}{10}\selectfont]
+  % lente (región rosa)
+  \begin{scope}
+    \clip (0,0) circle[radius=1];
+    \fill[color=rosa] (0.9165,0) circle[radius=0.8];
+  \end{scope}
+
+  % circunferencias (trazo principal)
+  \draw[line width=.7pt, color=tinta] (0,0) circle[radius=1];
+  \draw[line width=.7pt, color=tinta] (0.9165,0) circle[radius=0.8];
+
+  % tangentes en P (referencias discontinuas)
+  \draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt]
+    (0.0121,1.3124) -- (0.6547,0.7559) -- (0.9948,0.4613)
+    (1.4578,1.0342) -- (0.6547,0.7559) -- (0.2294,0.6086);
+
+  % radios O1P y O2P (azul) y ángulo entre ellos
+  \draw[line width=.9pt, color=azul] (0,0) -- (0.6547,0.7559) -- (0.9165,0);
+  \draw[line width=.7pt, color=azul] (0.6547,0.7559) ++(-130.8934:0.24) arc[start angle=-130.8934, end angle=-70.8934, radius=0.24];
+  % ángulo exterior a ambos discos
+  \draw[line width=.55pt, color=gris80] (0.6547,0.7559) ++(19.1066:0.38) arc[start angle=19.1066, end angle=139.1066, radius=0.38];
+
+  % puntos de corte y centros
+  \draw[line width=.5pt, color=tinta, fill=papel] (0,0) circle[radius=.6mm];
+  \draw[line width=.5pt, color=tinta, fill=papel] (0.9165,0) circle[radius=.6mm];
+  \draw[line width=.5pt, color=tinta, fill=papel] (0.6547,0.7559) circle[radius=.6mm];
+  \draw[line width=.5pt, color=tinta, fill=papel] (0.6547,-0.7559) circle[radius=.6mm];
+
+  % rótulos
+  \node[anchor=east, inner sep=1.6pt] at (0,0) {$\mathrm{O}_1$};
+  \node[anchor=west, inner sep=1.6pt] at (0.9165,0) {$\mathrm{O}_2$};
+  \node[anchor=south west, inner sep=1.2pt] at (0.6547,0.7559) {$\mathrm{P}$};
+  \node[anchor=north west, inner sep=1.2pt] at (0.6547,-0.7559) {$\mathrm{Q}$};
+  \node[text=azul, inner sep=0pt] at (0.5828,0.3828) {$\varphi$};
+  \node[text=gris80, inner sep=0pt] at (0.7794,1.4040) {$120^\circ$};
+  \node[anchor=south east, inner sep=1.2pt] at (-0.7071,0.7071) {$C$};
+  \node[anchor=south west, inner sep=1.2pt] at (1.6416,0.3381) {$C_r$};
+\end{tikzpicture}%

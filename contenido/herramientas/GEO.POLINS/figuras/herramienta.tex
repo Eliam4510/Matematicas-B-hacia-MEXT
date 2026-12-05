@@ -1,0 +1,57 @@
+% Figura lateral de la Herramienta GEO.POLINS
+% Dos circunferencias de radio R = 1 (escala 9.5 mm):
+%   Arriba (O1 = (0, 1.75)): P1 en 80°, P2 en 200°, P3 en 305°; arcos 120°, 105°, 135° (todos < 180°).
+%   Abajo (O2 = (0, -2.10)): P1 en 40°, P2 en 100°, P3 en 190°; arcos 60°, 90°, 210° (el tercero > 180°).
+\begin{tikzpicture}[x=9.5mm, y=9.5mm, font=\fontsize{8.5}{10}\selectfont]
+% --- Centro dentro: arcos $<\pi$ ---
+\node[anchor=south, text=gris80, font=\sffamily\fontsize{8}{9}\selectfont, inner sep=1pt] at (0,3.55) {Centro dentro: arcos $<\pi$};
+\fill[rosa] (0.1736,2.7348) -- (-0.9397,1.4080) -- (0.5736,0.9308) -- cycle;
+\draw[line width=.7pt, color=tinta] (0.0000,1.7500) circle[radius=1];
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0.0000,1.7500) -- (0.1736,2.7348);
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0.0000,1.7500) -- (-0.9397,1.4080);
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0.0000,1.7500) -- (0.5736,0.9308);
+\draw[line width=.7pt, color=tinta] (0.1736,2.7348) -- (-0.9397,1.4080) -- (0.5736,0.9308) -- cycle;
+\draw[line width=.9pt, color=azul] (0.0000,1.7500) ++(80:1.14) arc[start angle=80, end angle=200, radius=1.14];
+\node[text=azul, inner sep=0pt] at (-1.0878,2.6628) {$\theta_1$};
+\draw[line width=.9pt, color=azul] (0.0000,1.7500) ++(200:1.14) arc[start angle=200, end angle=305, radius=1.14];
+\node[text=azul, inner sep=0pt] at (-0.4270,0.3957) {$\theta_2$};
+\draw[line width=.9pt, color=azul] (0.0000,1.7500) ++(305:1.14) arc[start angle=305, end angle=440, radius=1.14];
+\node[text=azul, inner sep=0pt] at (1.3863,2.0573) {$\theta_3$};
+\draw[line width=.7pt, color=azul] (0.0000,1.7500) ++(80:1.04) -- ++(80:0.18);
+\draw[line width=.7pt, color=azul] (0.0000,1.7500) ++(200:1.04) -- ++(200:0.18);
+\draw[line width=.7pt, color=azul] (0.0000,1.7500) ++(305:1.04) -- ++(305:0.18);
+\fill[color=tinta] (0.0000,1.7500) circle[radius=.45mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0.1736,2.7348) circle[radius=.6mm];
+\node[inner sep=0pt] at (0.2518,3.1780) {$\mathrm{P}_1$};
+\draw[line width=.5pt, color=tinta, fill=papel] (-0.9397,1.4080) circle[radius=.6mm];
+\node[inner sep=0pt] at (-1.3626,1.2541) {$\mathrm{P}_2$};
+\draw[line width=.5pt, color=tinta, fill=papel] (0.5736,0.9308) circle[radius=.6mm];
+\node[inner sep=0pt] at (0.8317,0.5622) {$\mathrm{P}_3$};
+\node[anchor=west, inner sep=1.8pt] at (0.0000,1.7500) {$\mathrm{O}$};
+% --- Centro fuera: un arco $>\pi$ ---
+\node[anchor=south, text=gris80, font=\sffamily\fontsize{8}{9}\selectfont, inner sep=1pt] at (0,-0.35) {Centro fuera: un arco $>\pi$};
+\fill[rosa] (0.7660,-1.4572) -- (-0.1736,-1.1152) -- (-0.9848,-2.2736) -- cycle;
+\fill[gris15] (0.0000,-2.1000) -- (-0.9848,-2.2736) -- (0.7660,-1.4572) -- cycle;
+\draw[line width=.7pt, color=tinta] (0.0000,-2.1000) circle[radius=1];
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0.0000,-2.1000) -- (0.7660,-1.4572);
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0.0000,-2.1000) -- (-0.1736,-1.1152);
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0.0000,-2.1000) -- (-0.9848,-2.2736);
+\draw[line width=.7pt, color=tinta] (0.7660,-1.4572) -- (-0.1736,-1.1152) -- (-0.9848,-2.2736) -- cycle;
+\draw[line width=.9pt, color=azul] (0.0000,-2.1000) ++(40:1.14) arc[start angle=40, end angle=100, radius=1.14];
+\node[text=azul, inner sep=0pt] at (0.4857,-0.7656) {$\theta_1$};
+\draw[line width=.9pt, color=azul] (0.0000,-2.1000) ++(100:1.14) arc[start angle=100, end angle=190, radius=1.14];
+\node[text=azul, inner sep=0pt] at (-1.1632,-1.2855) {$\theta_2$};
+\draw[line width=.9pt, color=azul] (0.0000,-2.1000) ++(190:1.14) arc[start angle=190, end angle=400, radius=1.14];
+\node[text=azul, inner sep=0pt] at (0.6001,-3.3870) {$\theta_3$};
+\draw[line width=.7pt, color=azul] (0.0000,-2.1000) ++(40:1.04) -- ++(40:0.18);
+\draw[line width=.7pt, color=azul] (0.0000,-2.1000) ++(100:1.04) -- ++(100:0.18);
+\draw[line width=.7pt, color=azul] (0.0000,-2.1000) ++(190:1.04) -- ++(190:0.18);
+\fill[color=tinta] (0.0000,-2.1000) circle[radius=.45mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0.7660,-1.4572) circle[radius=.6mm];
+\node[inner sep=0pt] at (1.1108,-1.1680) {$\mathrm{P}_1$};
+\draw[line width=.5pt, color=tinta, fill=papel] (-0.1736,-1.1152) circle[radius=.6mm];
+\node[inner sep=0pt] at (-0.2518,-0.6720) {$\mathrm{P}_2$};
+\draw[line width=.5pt, color=tinta, fill=papel] (-0.9848,-2.2736) circle[radius=.6mm];
+\node[inner sep=0pt] at (-1.4280,-2.3518) {$\mathrm{P}_3$};
+\node[anchor=north, inner sep=1.8pt] at (0.0000,-2.1000) {$\mathrm{O}$};
+\end{tikzpicture}%

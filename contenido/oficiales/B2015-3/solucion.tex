@@ -1,0 +1,123 @@
+% =====================================================================
+%  Cara B · MEXT 2015 · Sección 3 (B2015-3)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[La curva $y = (x - 3)^2(x + 2)$ toca el eje $x$ en $x = 3$ sin cruzarlo y lo corta en $x = -2$. La región acotada de área $S$ (rosa) queda entre ambos puntos. Escalas distintas en cada eje.]{solucion}
+\begin{Estrategia}
+Se pide hallar los coeficientes que hacen tangente al eje $x$ a la cúbica $f(x) = x^3 - 4x^2 + ax + b$ en $x = 3$, sus puntos comunes con el eje y el área de la región acotada que limita con él. MEXT evalúa tres lecturas: «tangente al eje $x$ en $x = 3$» es $f(3) = 0$ y $f'(3) = 0$, es decir, \idea{una raíz doble en $x = 3$} (\VerHerramienta{ALG.RESTO}); la tercera raíz sale de la suma de las tres (\VerHerramienta{ALG.VIETA3}); y el signo de $f$ decide entre qué abscisas queda la región (\VerHerramienta{CAL.AREA}). En (1) las dos condiciones son lineales en $a$ y $b$; en (3) se integra sin valor absoluto. La Discusión demuestra la fórmula de $\frac{1}{12}$, que da (3) en una línea.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Coeficientes de la cúbica tangente al eje}
+% verif: a = -3; b = 18
+% verif dato: f(x) = x**3 - 4*x**2 + a*x + b
+\begin{Cuenta}
+\F{$\mathrm{C}$ es tangente al eje $x$ en el punto de abscisa $3$ si pasa por $(3, 0)$ y allí su tangente es horizontal:\newline
+   \M{f(3) = 0,\qquad f'(3) = 0}}{raíz doble en $x = 3$}
+\F{La derivada es \M{f'(x) = 3x^2 - 8x + a}}{regla de la potencia}
+\F{\Ini{f'(3)}{= 3 \cdot 3^2 - 8 \cdot 3 + a = 3 + a}}{evaluar en $3$}
+\F{$f'(3) = 0$ da $a = -3$}{primera condición: no interviene $b$}
+\F{\Ini{f(3)}{= 3^3 - 4 \cdot 3^2 + 3a + b = -9 + 3a + b}}{evaluar en $3$}
+\F{\Sig{= -9 - 9 + b = b - 18}}{con $a = -3$}
+\F{$f(3) = 0$ da $b = 18$}{segunda condición}
+\end{Cuenta}
+
+\Parte{(2)}{Puntos comunes con el eje $x$}
+% verif: s = -2
+\begin{Cuenta}
+\F{Con $f(3) = f'(3) = 0$, $(x - 3)^2$ divide a $f$; el cociente es lineal y mónico:\newline
+   \M{f(x) = (x - 3)^2\,(x - s)}}{$s$ es la tercera raíz}
+\F{El coeficiente de $x^2$ en $f$ es $-4$; en la forma factorizada es $-(3 + 3 + s)$:\newline
+   \M{-(6 + s) = -4 \implies s = -2}}{suma de las raíces, con $3$ contada dos veces}
+\F{\M{(x - 3)^2(x + 2) = x^3 - 4x^2 - 3x + 18}}{coincide con $f$ de (1), coeficiente a coeficiente}
+\F{Entonces $f(x) = 0$ si y solo si $(x - 3)^2 = 0$ o $x + 2 = 0$: los puntos comunes con el eje son $x = 3$ y $x = -2$}{producto nulo}
+\end{Cuenta}
+
+\Parte{(3)}{Área de la región acotada}
+% verif: S = Rational(625, 12)
+\begin{Cuenta}
+\F{Para $x \neq 3$ es $(x - 3)^2 > 0$: $f(x)$ tiene el signo de $x + 2$, negativo en $(-\infty, -2)$ y positivo en $(-2, 3)$ y en $(3, \infty)$}{la raíz doble no cambia el signo}
+\F{Los únicos puntos comunes con el eje son $x = -2$ y $x = 3$: la región acotada está entre ellos, donde $f \ge 0$}{región entre dos cortes consecutivos; fuera de $[-2, 3]$ la curva no vuelve a cortar el eje}
+\F{\Ini{S}{= \int_{-2}^{3} f(x)\,dx = \int_{-2}^{3} \left(x^3 - 4x^2 - 3x + 18\right)dx}}{integrando no negativo: sin valor absoluto (\VerHerramienta{CAL.INTABS})}
+\F{\Sig{= \left[\dfrac{x^4}{4} - \dfrac{4x^3}{3} - \dfrac{3x^2}{2} + 18x\right]_{-2}^{3}}}{primitiva término a término}
+\F{\Sig{= \left(\dfrac{81}{4} - 36 - \dfrac{27}{2} + 54\right) - \left(4 + \dfrac{32}{3} - 6 - 36\right)}}{evaluar en $3$ y en $-2$}
+\F{\Sig{= \dfrac{99}{4} - \left(-\dfrac{82}{3}\right)}}{valores $\frac{99}{4}$ y $-\frac{82}{3}$}
+\F{\Sig{= \dfrac{297 + 328}{12} = \dfrac{625}{12}}}{denominador común $12$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$-3$}\Valor{2}{$18$}\Valor{3}{$-2$ o $3$}\Valor{4}{$\dfrac{625}{12}$}}
+
+\begin{Discusion}
+\Apartado{Generalización a la tangencia en un punto cualquiera}
+Si la tangencia fuera en $x = r$, las mismas dos condiciones fijan los coeficientes en función de $r$, y la tercera raíz sale otra vez de la suma de raíces:
+% verif: limpiar
+% verif: a = 8*r - 3*r**2; b = 2*r**3 - 4*r**2; s = 4 - 2*r
+% verif dato: f(x) = x**3 - 4*x**2 + a*x + b
+\begin{Cuenta}
+\F{$f'(r) = 3r^2 - 8r + a = 0$ da \M{a = 8r - 3r^2}}{primera condición}
+\F{$f(r) = -2r^3 + 4r^2 + b = 0$ da \M{b = 2r^3 - 4r^2}}{segunda condición, con $a$ ya hallado}
+\F{\M{f(x) = (x - r)^2(x - s)}}{raíz doble en $r$}
+\F{\M{2r + s = 4 \implies s = 4 - 2r}}{suma de raíces: el coeficiente de $x^2$ cambiado de signo}
+\F{\M{s - r = 4 - 3r}}{distancia con signo entre la raíz simple y la doble}
+\end{Cuenta}
+Con $r = 3$ resultan $a = -3$, $b = 18$ y $s = -2$, como en la Solución. El signo de $s - r$ determina la posición de la región: si $r > \frac{4}{3}$ es $s < r$ y la región queda \idea{sobre} el eje (como aquí); si $r < \frac{4}{3}$ es $s > r$, $f \le 0$ entre ambas raíces y $\int f\,dx$ es el área cambiada de signo. Con $r = \frac{4}{3}$ es $s = r$: la raíz es triple, la curva cruza el eje en ella y no hay región acotada. Fuera de ese valor, el área es $\frac{\lvert 4 - 3r \rvert^4}{12}$.
+
+\Apartado{La raíz doble, el signo y la fórmula de $\frac{1}{12}$}
+Una raíz doble es una raíz en que la gráfica toca el eje sin cruzarlo: el factor $(x - r)^2$ vale $0$ en $r$ y es positivo a ambos lados. Por eso una cúbica con una raíz doble $p$ y una simple $q \neq p$ limita una sola región acotada con el eje, la comprendida entre $p$ y $q$; con tres raíces simples limitaría dos, una sobre el eje y otra bajo él. Para esa configuración el área tiene una fórmula cerrada, hermana de la de $\frac{1}{6}$ (\VerProfundizar{B2019-1-3}).
+
+\Entrada{Fórmula.}Sea $g(x) = k(x - p)^2(x - q)$ con $k \neq 0$ y $p \neq q$ reales. El área de la región que $g$ limita con el eje $x$, entre $p$ y $q$, es
+\[ A = \frac{\lvert k \rvert\,\lvert q - p \rvert^4}{12}. \]
+% verif: limpiar
+% verif dato: g(x) = k*(x - p)**2*(x - q); d = q - p
+\begin{Cuenta}
+\F{Con $d = q - p \neq 0$ y $u = x - p$ (de modo que $x - q = u - d$):\newline
+   \M{g(x) = k\,u^2(u - d)}}{$x$ entre $p$ y $q$ equivale a $u$ entre $0$ y $d$}
+\F{Entre $p$ y $q$ el factor $u^2$ es positivo y $u - d$ no se anula: $g$ conserva el signo}{no hay ceros interiores}
+\F{\Ini{\int_p^q g(x)\,dx}{= k \int_0^d \left(u^3 - d\,u^2\right)du}}{$dx = du$; $d$ puede ser de cualquier signo}
+\F{\Sig{= k\left[\dfrac{u^4}{4} - \dfrac{d\,u^3}{3}\right]_0^d = k\left(\dfrac{d^4}{4} - \dfrac{d^4}{3}\right)}}{primitiva y evaluación en $d$ y en $0$}
+\F{\Sig{= -\dfrac{k\,d^4}{12}}}{$\frac{1}{4} - \frac{1}{3} = -\frac{1}{12}$}
+\F{Como $g$ no cambia de signo, $A = \left\lvert \displaystyle\int_p^q g\,dx \right\rvert = \dfrac{\lvert k \rvert\,d^4}{12}$, con $d^4 = \lvert q - p \rvert^4$\FinDemostracion}{la potencia par no distingue el orden de $p$ y $q$}
+\F{Aquí $k = 1$, $p = 3$ y $q = -2$: \M{A = \dfrac{1 \cdot 5^4}{12} = \dfrac{625}{12}}}{coincide con el inciso (3)}
+\end{Cuenta}
+La fórmula vale igual para una cúbica $h$ y su tangente $\ell$ en $x = p$, que la corta de nuevo en $x = q \neq p$: $h - \ell$ es una cúbica con el mismo coeficiente principal $k$, que se anula en $p$ junto con su derivada, es decir, $h(x) - \ell(x) = k(x - p)^2(x - q)$. Por ejemplo, con $h(x) = 2x^3 - 3x^2$ y $p = 1$:
+% verif: limpiar
+% verif dato: h(x) = 2*x**3 - 3*x**2
+\begin{Cuenta}
+\F{$h(1) = -1$ y $h'(1) = 6 - 6 = 0$: la tangente en $x = 1$ es la recta $y = -1$}{$h'(x) = 6x^2 - 6x$}
+\F{\M{h(x) + 1 = 2x^3 - 3x^2 + 1 = 2(x - 1)^2\left(x + \dfrac{1}{2}\right)}}{raíz doble en $1$; suma de raíces $2 + q = \frac{3}{2}$}
+\F{\M{A = \dfrac{2 \cdot \left(\frac{3}{2}\right)^4}{12} = \dfrac{27}{32}}}{$\lvert q - p \rvert = \frac{3}{2}$}
+\end{Cuenta}
+La tercera raíz tiene además otra vía, la regla de la razón $2:1$ (\VerProfundizar{B2014-3}): los extremos locales de $f$ están en $x = 3$ y $x = -\frac{1}{3}$, ceros de $f'(x) = (3x + 1)(x - 3)$. La tangente horizontal en $x = 3$ corta de nuevo en
+\[ \frac{3 \cdot (-1/3) - 3}{2} = -2. \]
+
+\Apartado{Método directo frente a método general}
+% verif: limpiar
+% verif: a = -3; b = 18; s = -2
+% verif dato: f(x) = x**3 - 4*x**2 + a*x + b
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · raíz doble, suma de raíces y fórmula de $\frac{1}{12}$}
+\begin{Cuenta}
+\Fsolo{Con raíz doble en $3$ y simple en $s$:}
+\F{\Ini{f(x)}{= (x - 3)^2(x - s)}}{forma factorizada}
+\F{\Sig{= x^3 - (6 + s)\,x^2 + (9 + 6s)\,x - 9s}}{desarrollo del producto}
+\F{Coeficiente de $x^2$: $6 + s = 4$, luego $s = -2$; después $a = 9 + 6s = -3$ y $b = -9s = 18$}{una comparación de coeficientes da (1) y (2)}
+\F{\M{S = \dfrac{1 \cdot \lvert -2 - 3 \rvert^4}{12} = \dfrac{625}{12}}}{fórmula de $\frac{1}{12}$ con coeficiente principal $1$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 5 min · derivar, sustituir, factorizar e integrar el polinomio desarrollado}
+En la Solución, los coeficientes se obtienen al derivar y sustituir, y la raíz doble permite factorizar. El área se calcula al integrar el polinomio desarrollado. La integración término a término sirve también cuando la curva corta el eje en tres puntos, al separar la región en tramos entre cortes consecutivos. En este problema, el costo del método está en la aritmética de fracciones del inciso (3). El método directo solo vale si se sabe que hay una raíz doble y una simple, y se apoya en una fórmula que hay que tener demostrada; con tiempo, el resultado se comprueba con la integral desarrollada. Una estimación detecta errores gruesos: como $f$ tiene su máximo local en $x = -\frac{1}{3}$, la región cabe en un rectángulo de base $5$ y altura $f\left(-\frac{1}{3}\right) = \frac{500}{27} \approx 18.5$, de área $\approx 92.6$, y $S \approx 52.1$ es un poco más de la mitad.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $x = 3$ es raíz y la suma de las raíces es $4$, la otra raíz es $4 - 3 = 1$; los puntos comunes son $x = 1$ y $x = 3$, y el área es $\int_1^3 f(x)\,dx = \frac{28}{3}$.}
+\DondeError{La suma $4$ es la de las tres raíces (el coeficiente de $x^2$ cambiado de signo) y la tangencia es una raíz doble, de modo que $x = 3$ figura dos veces: $3 + 3 + s = 4$ da $s = -2$. Restar un solo $3$ trata la raíz doble como simple, produce un valor $x = 1$ que no es raíz de $f$ y desplaza el intervalo de integración.}
+\Comprobacion{Sustituir en $f$ la raíz que se obtuvo: $f(1) = 1 - 4 - 3 + 18 = 12 \neq 0$, mientras que $f(-2) = -8 - 16 + 6 + 18 = 0$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Un polinomio $f$ es tangente al eje $x$ en $x = r$ si y solo si $f(r) = 0$ y $f'(r) = 0$, es decir, si $(x - r)^2$ divide a $f$; con dos parámetros en primer grado, esas dos ecuaciones son lineales en ellos y los determinan si el sistema no es degenerado. Es la condición de la divisibilidad entre un cuadrado de \VerProblema{B2018-1-3}.
+\Regla En una cúbica con raíz doble $r$ y raíz simple $s$ la suma de las raíces, que es el coeficiente de $x^2$ cambiado de signo dividido entre el de $x^3$, vale $2r + s$, porque la doble se cuenta dos veces; así se completa la factorización, como en \VerProblema{B2023-2}. Si $r \neq s$, $f$ no cambia de signo en $r$ y la región que limita con el eje queda entre $r$ y $s$.
+\Regla El área entre una cúbica de coeficiente principal $k$ y su tangente en $x = p$, que la corta de nuevo en $x = q \neq p$ (el eje $x$, si la tangente es el eje), es $\frac{\lvert k \rvert\,\lvert q - p \rvert^4}{12}$; entre una parábola y una cuerda es $\frac{\lvert k \rvert\,\lvert q - p \rvert^3}{6}$ (\VerProfundizar{B2019-1-3}).
+\end{LoQueTeLlevas}

@@ -1,0 +1,10 @@
+{
+  "codigo": "CAL.VOLSEC",
+  "tipo": "herramienta",
+  "nombre": "Volúmenes por secciones",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

@@ -1,0 +1,62 @@
+% Figura lateral · MEXT 2019 · Sección 3 (B2019-3)
+% Gráficas de g(x) = 1 + x, f(x) = e^x y h(x) = 1 + x + x^2/2 en [-1.15, 0.45],
+% mostrando g < f < h en x < 0 y las regiones I_1 (entre g y f) e I_2 (entre f y h)
+% sobre [-1, 0] sombreadas en rosa.
+% Ventana x en [-1.25, 0.52], y en [-0.22, 1.72]. Escala x=19.8mm, y=21.5mm (<= 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=19.8mm, y=21.5mm,
+  xmin=-1.26, xmax=0.52, ymin=-0.22, ymax=1.72,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick={-1}, ytick={1},
+  xticklabels=\empty, yticklabels=\empty,
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.04)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% Caminos para sombreado en [-1, 0]
+\addplot[name path=curG, draw=none, domain=-1:0, samples=2] {1 + x};
+\addplot[name path=curF, draw=none, domain=-1:0, samples=60] {exp(x)};
+\addplot[name path=curH, draw=none, domain=-1:0, samples=60] {1 + x + 0.5*x^2};
+% I_1 (entre g y f) en rosa intenso; I_2 (entre f y h) en rosa más claro
+\addplot[fill=rosa, draw=none] fill between[of=curG and curF];
+\addplot[fill=rosa!50, draw=none] fill between[of=curF and curH];
+
+% Guía vertical punteada en x = -1
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:-1,0) -- (axis cs:-1,0.5);
+
+% Curvas en [-1.15, 0.45]: g discontinua gris60, h tinta, f azul
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-1.15:0.45, samples=2]
+  {1 + x};
+\addplot[line width=.7pt, color=tinta, domain=-1.15:0.45, samples=90, smooth]
+  {1 + x + 0.5*x^2};
+\addplot[line width=.9pt, color=azul, domain=-1.15:0.45, samples=90, smooth]
+  {exp(x)};
+
+% Punto común (0, 1) y extremos en x = -1
+\draw[line width=.55pt, color=azul, fill=papel] (axis cs:0,1) circle[radius=.58mm];
+\fill[color=azul] (axis cs:-1,0.36788) circle[radius=.48mm];
+\draw[line width=.45pt, color=tinta, fill=papel] (axis cs:-1,0.5) circle[radius=.48mm];
+\draw[line width=.45pt, color=gris60, fill=papel] (axis cs:-1,0) circle[radius=.48mm];
+
+% Rótulos de ejes sin colisión con g(x) = 1 + x
+\node[anchor=north west, inner sep=1.2pt, xshift=.4mm, yshift=-.5mm] at (axis cs:-1,0) {$-1$};
+\node[anchor=north west, inner sep=1.4pt, xshift=.4mm, yshift=-.2mm] at (axis cs:0,1) {$1$};
+\node[anchor=north west, inner sep=1.2pt] at (axis cs:0,0) {O};
+
+% Rótulos de las tres curvas (todos en espacio libre)
+\node[anchor=south, inner sep=1.2pt, text=tinta] at (axis cs:-0.78,0.62) {$h$};
+\node[anchor=east, inner sep=1.2pt, text=azul] at (axis cs:-1.16,0.32) {$f$};
+\node[anchor=north west, inner sep=1pt, text=gris60] at (axis cs:-0.52,0.44) {$g$};
+
+% Rótulos de áreas I_1 e I_2 (I_2 con fina línea guía al estrecho entre f y h)
+\node[anchor=center, inner sep=.5pt, text=tinta, font=\fontsize{8}{9}\selectfont] at (axis cs:-0.78,0.32) {$I_1$};
+\node[anchor=south, inner sep=1pt, text=tinta, font=\fontsize{8}{9}\selectfont] (I2) at (axis cs:-0.98,1.06) {$I_2$};
+\draw[line width=.35pt, color=gris60] (I2.south) -- (axis cs:-0.92,0.45);
+\fill[color=gris60] (axis cs:-0.92,0.45) circle[radius=.28mm];
+\end{axis}
+\end{tikzpicture}%

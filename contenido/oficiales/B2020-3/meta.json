@@ -1,0 +1,24 @@
+{
+  "id": "B2020-3",
+  "tipo": "oficial",
+  "estado": "verificado",
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "CAL.PARAM",
+    "TRI.DOBLE",
+    "CAL.VOLSEC",
+    "GEO.CONICA"
+  ],
+  "problemas_citados": [
+    "B2017-3",
+    "B2016-2"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "notas": ""
+}

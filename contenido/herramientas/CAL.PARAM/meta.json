@@ -1,0 +1,10 @@
+{
+  "codigo": "CAL.PARAM",
+  "tipo": "herramienta",
+  "nombre": "Curvas paramétricas: área y volumen",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

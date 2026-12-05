@@ -1,0 +1,10 @@
+{
+  "codigo": "ALG.AMGM",
+  "tipo": "herramienta",
+  "nombre": "Desigualdad entre las medias aritmética y geométrica",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

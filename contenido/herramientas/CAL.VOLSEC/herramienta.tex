@@ -1,0 +1,45 @@
+% =====================================================================
+%  Herramienta · Volúmenes por secciones (CAL.VOLSEC)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2017 · Sección 3). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[El sólido $S$, entre los planos $z = a$ y $z = b$. La sección por el plano $z = t$ (en azul) tiene área $A(t)$, y la lámina de espesor $dt$ aporta $A(t)\,dt$ al volumen.]{herramienta}
+\begin{Resultado}
+Sea $S$ un sólido acotado, con volumen, contenido entre los planos $z = a$ y $z = b$ ($a < b$), y sea $A(t)$ el área de su sección por el plano $z = t$, medida en ese plano ($A(t) = 0$ si el plano no corta a $S$). Si $A$ es acotada y continua salvo en un número finito de valores de $t$, entonces
+\[ V = \int_a^b A(t)\,dt. \]
+\begin{Lista}
+\item \Entrada{Cómo se halla $A(t)$.} \idea{Se fija $t$}: las condiciones que definen $S$ quedan como desigualdades en $x$ e $y$, con $t$ como parámetro, y la sección es esa región plana. Su área es geometría plana: $\ell^2$ para un cuadrado de lado $\ell$, $\frac{1}{2}c^2$ para un triángulo rectángulo isósceles de cateto $c$, $\pi\rho^2$ para un círculo de radio $\rho$.
+\item \Entrada{Otros ejes.} Lo mismo vale cortando con planos $x = t$ o $y = t$. Si los planos de corte son paralelos pero no coordenados, la variable de integración es la distancia entre ellos, medida perpendicularmente a los planos, y no un parámetro cualquiera de sus ecuaciones.
+\item \Entrada{Revolución.} Si $f$ es continua en $[a, b]$, el sólido de los puntos $(x, y, z)$ con $a \le x \le b$ y $y^2 + z^2 \le f(x)^2$, que es el que genera al girar alrededor del eje $x$ la región comprendida entre la gráfica de $f$ y ese eje, tiene secciones circulares de radio $\lvert f(x) \rvert$ y volumen $V = \pi \int_a^b f(x)^2\,dx$. Si la región está entre $f$ y $g$ con $f \ge g \ge 0$, las secciones son coronas y $V = \pi \int_a^b \bigl(f(x)^2 - g(x)^2\bigr)\,dx$.
+\end{Lista}
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{El volumen de $S$ es la integral triple de $1$ sobre $S$:\newline
+   \M{V = \iiint_S dx\,dy\,dz}}{definición de volumen}
+\F{Para cada $t$ sea $S_t$ la región plana de los $(x, y)$ con $(x, y, t) \in S$. Integrando primero en $x$ e $y$, con $z = t$ fijo,\newline
+   \M{V = \int_a^b \left(\iint_{S_t} dx\,dy\right) dt}}{teorema de Fubini; $S$ no tiene puntos con $z < a$ ni con $z > b$}
+\F{\M{\iint_{S_t} dx\,dy = A(t)}, de donde $V = \int_a^b A(t)\,dt$}{área de la región plana $S_t$}
+\F{Revolución: $(x, y, z) \in S \iff a \le x \le b$ y $y^2 + z^2 \le f(x)^2$. La sección por $x = t$ es $y^2 + z^2 \le f(t)^2$, un círculo de radio $\lvert f(t) \rvert$}{círculo de centro en el eje $x$}
+\F{\M{A(t) = \pi f(t)^2, \qquad V = \pi \int_a^b f(x)^2\,dx}}{área del círculo y fórmula general, con el eje $x$ como eje de corte}
+\F{Con un agujero axial, $g(t)^2 \le y^2 + z^2 \le f(t)^2$ y $f \ge g \ge 0$:\newline
+   \M{A(t) = \pi f(t)^2 - \pi g(t)^2 = \pi\bigl(f(t)^2 - g(t)^2\bigr)}}{círculo de radio $f$ menos círculo de radio $g$}
+\F{Comprobación con la esfera de radio $r$, $f(x) = \sqrt{r^2 - x^2}$:\newline
+   \M{V = \pi \int_{-r}^{r} (r^2 - x^2)\,dx = \pi\left(2r^3 - \dfrac{2r^3}{3}\right) = \dfrac{4}{3}\,\pi r^3}\FinDemostracion}{reproduce la fórmula conocida}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El sólido se define por desigualdades y no tiene fórmula clásica, como la intersección de dos cilindros o la parte de un cilindro limitada por un plano. Con frecuencia el propio enunciado lo plantea: pide primero «el área de la sección por el plano $z = t$» (o $x = t$) y después el volumen, que es la integral de esa área, como en \VerProblema{B2017-3} y en \VerProblema{B2016-2}.
+\item Elección del plano de corte y de los límites. Se corta perpendicularmente al eje en el que la sección sea una figura sencilla (cuadrado, triángulo, círculo); $a$ y $b$ son las cotas mínima y máxima del sólido en ese eje. Si el sólido es simétrico respecto del plano $t = 0$ (con $a = -b$), $A$ es par y $V = 2\int_0^b A(t)\,dt$; si la fórmula de $A$ cambia en algún $t_0$ (porque aparece $\lvert t \rvert$ o el sólido cambia de forma), se parte la integral en $t_0$.
+\item Comprobación: si $A$ es continua en $[a, b]$ y $m$ y $M$ son su menor y su mayor valor, $m\,(b - a) \le V \le M\,(b - a)$. Un volumen fuera de esa franja delata un error en $A$ o en los límites.
+\item El enunciado pide el volumen generado al girar la región entre una gráfica y el eje $x$. Si la gráfica está parametrizada por $x = x(\theta)$ e $y = y(\theta)$ para $\theta_1 \le \theta \le \theta_2$, con $x$ de clase $C^1$ estrictamente creciente e $y$ continua, $V = \pi\int_{\theta_1}^{\theta_2} y^2\,x'(\theta)\,d\theta$ (se sustituye $dx = x'(\theta)\,d\theta$). Véase \VerProblema{B2020-3} para un problema de revolución con una curva paramétrica.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Los planos de corte deben ser perpendiculares al eje de integración y $t$ debe medir la distancia a lo largo de ese eje: en el cubo $[0, 1]^3$ cortado por los planos $x + y = t$, con $0 \le t \le 2$, la sección es un rectángulo de área $\sqrt{2}\,t$ si $t \le 1$ y $\sqrt{2}\,(2 - t)$ si $t \ge 1$. Resulta $\int_0^2 A\,dt = \sqrt{2}$ y no $1$, pero con la distancia $s = t/\sqrt{2}$ sí sale $\int A\,ds = 1$. La fórmula de la corona supone $f \ge g \ge 0$. La región entre $f = 1$ y $g = -1$ sobre $[0, 1]$ genera un cilindro de volumen $\pi$, y $\pi\int_0^1 \bigl(1^2 - (-1)^2\bigr)\,dx = 0$. Cuando $g < 0 < f$, la sección es el círculo de radio $\max\{f, -g\}$. Si la región comprendida entre $y=f(x)$ y el eje $x$, con $f$ continua y no negativa en $[a,b]$ y $0\le a<b$, gira alrededor del eje $y$, las secciones perpendiculares a ese eje se determinan fijando $y$. Los radios admitidos a esa altura son los valores $x$ de $[a,b]$ para los que $0\le y\le f(x)$. Si forman un intervalo con radio inferior positivo, la sección es una corona, y si forman varios intervalos, la sección reúne una corona por cada uno (un círculo, si el intervalo incluye el radio $0$). Los cascarones evitan hallar esos radios a cada altura, porque integran directamente en $x$ y dan $V = 2\pi\int_a^b x\,f(x)\,dx$. Para $y = \sqrt{x}$ sobre $[0, 1]$, la sección es la corona de radios $y^2$ y $1$, y $\pi\int_0^1 (1 - y^4)\,dy = \frac{4}{5}\,\pi$ coincide con $2\pi\int_0^1 x\sqrt{x}\,dx$; el círculo de radio $y^2$ daría $\frac{1}{5}\,\pi$, que corresponde al giro de la región entre el eje $y$ y $x=y^2$, para $0\le y\le1$. En general, el área de una superficie no es la integral de los perímetros de las secciones. Coinciden cuando la superficie es perpendicular a los planos de corte, como la pared de un cilindro recto de radio $R$ y altura $h$ (perímetro $2\pi R$ en cada corte: $\int_0^h 2\pi R\,dt = 2\pi R h$, que es el área lateral). En el cono de radio $3$ y altura $4$, cuya pared es oblicua a los planos de corte, esa integral vale $12\pi$. Para hallar el área lateral se usa la generatriz, de longitud $\sqrt{3^2+4^2}=5$: el desarrollo es un sector de radio $5$ y arco $2\pi\cdot 3$, de área $15\pi$. En prismas, pirámides y conos basta la fórmula de la \VerHerramienta{GEO.G3D}. La sección paralela a la base tiene área constante para un prisma. En una pirámide o un cono de altura $h$ y área de base $\sigma$, su área es $A(t)=\sigma(1-t/h)^2$, con $0\le t\le h$ medido desde la base.
+\end{CuandoNoSirve}
+\end{Herramienta}

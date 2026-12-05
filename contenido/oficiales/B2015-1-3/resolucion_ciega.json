@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "2"
+ ],
+ "notas": "2^y=x+sqrt(x^2+1), 2^-y=sqrt(x^2+1)-x; diferencia 2x."
+}

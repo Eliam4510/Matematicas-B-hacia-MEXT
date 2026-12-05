@@ -1,0 +1,95 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2007 · Sección 1 · Pregunta 4 (B2007-1-4)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Identificar cuál es el lado opuesto al ángulo $A$ en $\triangle\mathrm{ABC}$.}
+\Pista{Aplicar la ley de cosenos despejando $\cos A = \frac{b^2 + c^2 - a^2}{2bc}$ con $a = \mathrm{BC}$.}
+\Respuesta{\Valor{1}{$\dfrac{11}{14}$}}
+% verif dato: a = 5; b = 8; c = 7
+% verif: A = acos(Rational(11, 14))
+\begin{Cuenta}
+\F{Sean $a = \mathrm{BC} = 5$, $b = \mathrm{CA} = 8$ y $c = \mathrm{AB} = 7$.}{desigualdad triangular: $5 + 7 = 12 > 8$}
+\F{\Ini{\cos A}{= \dfrac{b^2 + c^2 - a^2}{2bc}}}{ley de cosenos (\VerHerramienta{GEO.TRIANG})}
+\F{\Sig{= \dfrac{8^2 + 7^2 - 5^2}{2 \cdot 8 \cdot 7}}}{sustitución}
+\F{\Sig{= \dfrac{64 + 49 - 25}{112} = \dfrac{88}{112} = \dfrac{11}{14}}}{fracción irreducible}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{1}{2}$}{se aplicó la ley de cosenos en el vértice $\mathrm{C}$ en lugar de $\mathrm{A}$: $\cos C = \frac{5^2 + 8^2 - 7^2}{2 \cdot 5 \cdot 8} = \frac{1}{2}$, el coseno del ángulo opuesto a $\mathrm{AB}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Con dos lados y el coseno del ángulo comprendido, la ley de cosenos da directamente $a^2 = \mathrm{BC}^2$.}
+\Pista{Para el área $S = \frac{1}{2}bc\sin A$, obtener $\sin A > 0$ a partir de $\sin^2 A + \cos^2 A = 1$.}
+\Respuesta{$\mathrm{BC} = 8$; área $3\sqrt{15}$.}
+% verif dato: b = 4; c = 6; A = acos(-Rational(1, 4))
+% verif: a = 8; S = 3*sqrt(15)
+\begin{Cuenta}
+\F{\Ini[Por la ley de cosenos:]{a^2}{= b^2 + c^2 - 2bc\cos A}}{$b = \mathrm{CA} = 4$, $c = \mathrm{AB} = 6$}
+\F{\Sig{= 4^2 + 6^2 - 2 \cdot 4 \cdot 6 \cdot \left(-\dfrac{1}{4}\right)}}{$\cos A = -\frac{1}{4}$}
+\F{\Sig{= 16 + 36 + 12 = 64}}{$a > 0$, luego $\mathrm{BC} = 8$}
+\F{\M{\sin A = \sqrt{1 - \left(-\dfrac{1}{4}\right)^2} = \sqrt{\dfrac{15}{16}} = \dfrac{\sqrt{15}}{4}}}{$A \in (0, \pi) \implies \sin A > 0$}
+\F{\M{S = \dfrac{1}{2} \cdot 4 \cdot 6 \cdot \dfrac{\sqrt{15}}{4} = 3\sqrt{15}}}{$S = \frac{1}{2}bc\sin A$}
+\end{Cuenta}
+\SiSeObtuvo{$\mathrm{BC} = 2\sqrt{10}$}{error de signo en $-2bc\cos A$: como $\cos A = -\frac{1}{4} < 0$, el ángulo $A$ es obtuso y el término $-2bc\cos A$ suma $+12$ en lugar de restar $12$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{El ángulo $A$ es común a $\triangle\mathrm{ABC}$ y a $\triangle\mathrm{ACD}$.}
+\Pista{Los tres lados de $\triangle\mathrm{ABC}$ dan $\cos A$ por la ley de cosenos, con $\mathrm{BC}$ como lado opuesto.}
+\Pista{En $\triangle\mathrm{ACD}$, los lados $\mathrm{CA}$ y $\mathrm{AD}$ y el ángulo comprendido $A$ dan $\mathrm{CD}$ por la ley de cosenos.}
+\Respuesta{$\cos A = \dfrac{2}{3}$; $\mathrm{CD} = 3$.}
+% verif dato: a = 7; b = 4; c = 9; d = 3
+% verif: A = acos(Rational(2, 3)); CD = 3
+\begin{Cuenta}
+\F{En $\triangle\mathrm{ABC}$, sean $a = \mathrm{BC} = 7$, $b = \mathrm{CA} = 4$ y $c = \mathrm{AB} = 9$.}{desigualdad triangular: $4 + 7 = 11 > 9$}
+\F{\Ini{\cos A}{= \dfrac{b^2 + c^2 - a^2}{2bc}}}{ley de cosenos: $a$ opuesto a $A$}
+\F{\Sig{= \dfrac{4^2 + 9^2 - 7^2}{2 \cdot 4 \cdot 9}}}{sustitución}
+\F{\Sig{= \dfrac{16 + 81 - 49}{72} = \dfrac{48}{72} = \dfrac{2}{3}}}{fracción irreducible}
+\F{\Ini[En $\triangle\mathrm{ACD}$, con $\mathrm{AD} = d = 3$:]{\mathrm{CD}^2}{= b^2 + d^2 - 2bd\cos A}}{el ángulo comprendido entre $\mathrm{CA}$ y $\mathrm{AD}$ es $A$}
+\F{\Sig{= 4^2 + 3^2 - 2 \cdot 4 \cdot 3 \cdot \dfrac{2}{3}}}{$\cos A = \frac{2}{3}$}
+\F{\Sig{= 16 + 9 - 16 = 9}}{}
+\F{Por tanto, $\mathrm{CD} = 3$.}{$\mathrm{CD} > 0$}
+\end{Cuenta}
+\SiSeObtuvo{$\cos A = \frac{19}{21}$}{se aplicó la ley de cosenos en el vértice $\mathrm{B}$, con $\mathrm{CA} = 4$ como lado aislado: $\cos B = \frac{9^2 + 7^2 - 4^2}{2 \cdot 9 \cdot 7} = \frac{114}{126} = \frac{19}{21}$, el coseno del ángulo opuesto a $\mathrm{CA}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Son dos condiciones a la vez: que el triángulo exista (desigualdad triangular) y que tenga un ángulo obtuso. Si lo hay, es el opuesto al lado mayor, $x + 2$.}
+\Pista{La ley de cosenos (\VerHerramienta{GEO.TRIANG}) da el signo del ángulo opuesto a $x + 2$ a partir del signo de $x^2 + (x + 1)^2 - (x + 2)^2$, una expresión cuadrática en $x$.}
+\Pista{Resolver esa desigualdad cuadrática factorizando (\VerHerramienta{CUA.DESIG}) y quedarse con los $x$ que, además, cumplen la desigualdad triangular.}
+\Respuesta{$1 < x < 3$. Para $x = 3$ el triángulo es rectángulo (3, 4, 5).}
+\begin{Cuenta}
+\F{El ángulo mayor es el opuesto al lado mayor, $x + 2$; si ese ángulo no es obtuso, ninguno lo es.}{a mayor lado, mayor ángulo}
+\F{\M{x + (x + 1) > x + 2 \iff x > 1}}{desigualdad triangular con el lado mayor; con $x > 0$ valen las otras dos}
+\F{Sea $C$ el ángulo opuesto a $x + 2$:\newline
+   \M{\cos C = \dfrac{x^2 + (x + 1)^2 - (x + 2)^2}{2x(x + 1)}}}{ley de cosenos (\VerHerramienta{GEO.TRIANG})}
+\F{$C$ es obtuso si y solo si $\cos C < 0$, es decir, si el numerador es negativo:\newline
+   \M{x^2 + (x + 1)^2 - (x + 2)^2 < 0}}{denominador positivo: $2x(x + 1) > 0$}
+\F{Al desarrollar los cuadrados: \M{x^2 + x^2 + 2x + 1 - x^2 - 4x - 4 = x^2 - 2x - 3}}{$(x + 1)^2 = x^2 + 2x + 1$ y $(x + 2)^2 = x^2 + 4x + 4$}
+\F{Entonces el numerador es negativo si y solo si \M{x^2 - 2x - 3 = (x - 3)(x + 1) < 0 \iff -1 < x < 3}}{parábola abierta hacia arriba: negativa entre sus raíces $-1$ y $3$ (\VerHerramienta{CUA.DESIG})}
+\F{Junto con la existencia, $x > 1$: \M{1 < x < 3}}{intersección de las dos condiciones}
+\F{Con $x = 3$ los lados son 3, 4 y 5, y $\cos C = \dfrac{9 + 16 - 25}{24} = 0$: es rectángulo, no obtusángulo.}{el extremo $x = 3$ no entra}
+\F{El triángulo 4, 5, 6 del problema es el de $x = 4 > 3$: $\cos C = \dfrac{16 + 25 - 36}{40} = \dfrac{1}{8} > 0$.}{acutángulo, como se halló en el problema}
+\end{Cuenta}
+\SiSeObtuvo{$-1 < x < 3$}{se resolvió solo la desigualdad cuadrática y se olvidó la existencia del triángulo. Con $x = \frac{1}{2}$, que cumple $-1 < x < 3$, los lados son $\frac{1}{2}$, $\frac{3}{2}$ y $\frac{5}{2}$, y $\frac{1}{2} + \frac{3}{2} = 2 < \frac{5}{2}$: no hay triángulo.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{La ley de cosenos relaciona los tres lados con $\cos A$. Con $\mathrm{AB}$, $\mathrm{BC}$ y $\cos A$ conocidos, la incógnita es $\mathrm{CA}$ y aparece al cuadrado.}
+\Pista{Se obtiene una ecuación cuadrática en $\mathrm{CA}$ (\VerHerramienta{GEO.TRIANG}). Resolverla y descartar las raíces que no dan una longitud o no forman triángulo.}
+\Pista{Una cuadrática puede tener dos raíces positivas: cada una da un triángulo distinto si cumple la desigualdad triangular.}
+\Respuesta{$\mathrm{CA} = 5$ o $\mathrm{CA} = 9$: hay dos triángulos.}
+% verif dato: a = 6; c = 9; cosA = Rational(7, 9)
+\begin{Cuenta}
+\F{Sean $a = \mathrm{BC} = 6$, $c = \mathrm{AB} = 9$ y $b = \mathrm{CA}$ la incógnita.}{lados opuestos a $A$, $B$ y $C$}
+\F{\M{a^2 = b^2 + c^2 - 2bc\cos A \iff 36 = b^2 + 81 - 14b}}{ley de cosenos: $2 \cdot 9 \cdot \frac{7}{9} = 14$}
+\F{\M{b^2 - 14b + 45 = 0 \iff (b - 5)(b - 9) = 0}}{$5 + 9 = 14$ y $5 \cdot 9 = 45$}
+\F{Raíces: $b = 5$ y $b = 9$, las dos positivas.}{una longitud es positiva}
+\F{Con $b = 5$: $5 + 6 = 11 > 9$. Con $b = 9$: $9 + 6 = 15 > 9$.}{desigualdad triangular con el lado mayor}
+\F{Comprobación con $b = 5$: \M{\cos A = \dfrac{25 + 81 - 36}{2 \cdot 5 \cdot 9} = \dfrac{70}{90} = \dfrac{7}{9}}}{ley de cosenos con los tres lados}
+\F{Comprobación con $b = 9$: \M{\cos A = \dfrac{81 + 81 - 36}{2 \cdot 9 \cdot 9} = \dfrac{126}{162} = \dfrac{7}{9}}}{ley de cosenos con los tres lados}
+\F{$\sin A = \sqrt{1 - \dfrac{49}{81}} = \dfrac{4\sqrt{2}}{9}$, y la distancia de $\mathrm{B}$ a la recta $\mathrm{CA}$ es $9\sin A = 4\sqrt{2}$.}{$\sin A > 0$; altura de $\mathrm{B}$ sobre $\mathrm{CA}$}
+\F{Como $4\sqrt{2} \approx 5.66 < 6 < 9$, la circunferencia de centro $\mathrm{B}$ y radio $6$ corta dos veces a la semirrecta $\mathrm{AC}$.}{radio mayor que la distancia y menor que $\mathrm{AB}$: dos triángulos}
+\end{Cuenta}
+Los dos triángulos existen y son distintos: el de lados $9$, $5$, $6$ y el isósceles de lados $9$, $9$, $6$ (con $\mathrm{AB} = \mathrm{CA}$).
+\SiSeObtuvo{$\mathrm{CA} = 5$ (un solo triángulo)}{se descartó la raíz $b = 9$ por creer que $\mathrm{CA}$ debía ser menor que $\mathrm{AB}$. Con $\mathrm{CA} = 9$ el triángulo es isósceles, existe y cumple $\cos A = \frac{7}{9}$.}
+\end{SolucionPractica}

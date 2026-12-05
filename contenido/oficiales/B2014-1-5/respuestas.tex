@@ -1,0 +1,104 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2014 · Sección 1 · Pregunta 5 (B2014-1-5)
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Factorizar 720 en primos, con sus exponentes.}
+\Pista{El número de divisores es el producto de los exponentes aumentados en uno.}
+\Pista{La suma es el producto de una suma geométrica por cada primo: $1 + p + \cdots + p^a$.}
+\Respuesta{\Valor{1}{30}\Valor{2}{2418}}
+% verif: limpiar
+\begin{Cuenta}
+\F{$720 = 72 \cdot 10 = (2^3 \cdot 3^2)(2 \cdot 5) = 2^4 \cdot 3^2 \cdot 5$}{se juntan los factores 2}
+\F{\M{\tau(720) = (4 + 1)(2 + 1)(1 + 1) = 5 \cdot 3 \cdot 2 = 30}}{exponente más uno, y producto}
+\F{\M{\sigma(720) = (1 + 2 + 4 + 8 + 16)(1 + 3 + 9)(1 + 5)}}{una suma geométrica por cada primo}
+\F{$1 + 2 + 4 + 8 + 16 = 31$,\quad $1 + 3 + 9 = 13$,\quad $1 + 5 = 6$}{$\dfrac{2^5 - 1}{2 - 1} = 31$ y $\dfrac{3^3 - 1}{3 - 1} = 13$}
+\F{\M{\sigma(720) = 31 \cdot 13 \cdot 6 = 403 \cdot 6 = 2418}}{$31 \cdot 13 = 403$}
+\F{Comprobación: $26^2 = 676 < 720 < 729 = 27^2$, de modo que 720 no es un cuadrado y $\tau = 30$ debe ser par}{$\tau(n)$ es impar $\iff$ $n$ es un cuadrado}
+\end{Cuenta}
+\SiSeObtuvo{$\tau = 7$}{se sumaron los exponentes, $4 + 2 + 1$, sin aumentarlos en uno. Los divisores de 720 menores que 10 son $1, 2, 3, 4, 5, 6, 8, 9$: ya son ocho.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Un divisor es par si y solo si lleva al menos un factor 2.}
+\Pista{Factorizar 1800 y restringir el exponente de 2 a los valores $1, 2, 3$.}
+\Pista{Otra vía: a todos los divisores se les restan los impares.}
+\Respuesta{27 divisores pares, cuya suma es 5642.}
+% verif: limpiar
+\begin{Cuenta}
+\F{$1800 = 18 \cdot 100 = (2 \cdot 3^2)(2^2 \cdot 5^2) = 2^3 \cdot 3^2 \cdot 5^2$}{se juntan los factores 2}
+\F{Un divisor $2^{b_1} 3^{b_2} 5^{b_3}$ es par si y solo si $b_1 \in \{1, 2, 3\}$}{al menos un factor 2}
+\F{\M{\tau = 3 \cdot (2 + 1)(2 + 1) = 27}}{3 valores de $b_1$; $b_2$ y $b_3$ libres}
+\F{\Ini{\sigma}{= (2 + 4 + 8)(1 + 3 + 9)(1 + 5 + 25)}}{el factor de 2 empieza en $2^1$}
+\F{\Sig{= 14 \cdot 13 \cdot 31 = 5642}}{}
+\F{Comprobación: $\sigma(1800) = 15 \cdot 13 \cdot 31 = 6045$ y los impares suman $13 \cdot 31 = 403$}{todos menos los impares}
+\F{\M{6045 - 403 = 5642, \quad 36 - 9 = 27}}{coincide con la cuenta directa}
+\end{Cuenta}
+\SiSeObtuvo{36 divisores}{se contaron todos los divisores de 1800, $(3 + 1)(2 + 1)(2 + 1) = 36$, sin excluir los impares, como 1, 3 y 5.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Escribir 12 como producto de factores mayores o iguales que 2: cada factor es un exponente aumentado en uno.}
+\Pista{Para cada lista de exponentes, el número más pequeño reparte los exponentes mayores entre los primos menores: $2, 3, 5, \ldots$}
+\Pista{Comparar los cuatro candidatos, uno por cada forma de escribir 12.}
+\Respuesta{(1) $n = 60$. (2) $\sigma(60) = 168$.}
+% verif: limpiar
+\begin{Cuenta}
+\F{(1) Formas de escribir 12 como producto de factores $\ge 2$: $12$, $6 \cdot 2$, $4 \cdot 3$, $3 \cdot 2 \cdot 2$}{cada factor es un exponente más uno: $\prod (a_i + 1) = 12$}
+\F{Exponentes posibles: $(11)$, $(5, 1)$, $(3, 2)$, $(2, 1, 1)$}{cada factor menos uno}
+\F{Menor en cada forma: $2^{11} = 2048$, $2^5 \cdot 3 = 96$, $2^3 \cdot 3^2 = 72$, $2^2 \cdot 3 \cdot 5 = 60$}{exponentes mayores en los primos menores}
+\F{El menor es $n = 60$, con $\tau(60) = (2 + 1)(1 + 1)(1 + 1) = 12$}{comprobación del número de divisores}
+\F{\Ini[(2)]{\sigma(60)}{= (1 + 2 + 4)(1 + 3)(1 + 5)}}{una suma geométrica por cada primo de $60 = 2^2 \cdot 3 \cdot 5$}
+\F{\Sig{= 7 \cdot 4 \cdot 6 = 168}}{$7 \cdot 4 = 28$ y $28 \cdot 6 = 168$}
+\end{Cuenta}
+\SiSeObtuvo{$n = 72$}{se eligió la forma $(3, 2)$, con dos primos, sin comparar con las otras. Tiene 12 divisores, pero 60 también y es menor.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Si un lado mide $d$, el otro mide $1000/d$ y el perímetro es $2\left(d + \frac{1000}{d}\right)$. Hay que minimizar $d + \frac{1000}{d}$ con $d$ divisor de 1000.}
+\Pista{Con producto constante, la suma $d + \frac{1000}{d}$ tiene una cota inferior por AM-GM y la iguala solo cuando $d = \sqrt{1000}$ (\VerHerramienta{ALG.AMGM}). Ese valor no es entero: el mínimo estará en los divisores de 1000 más cercanos a $\sqrt{1000}$, uno a cada lado.}
+\Pista{Factorizar $1000$ y escribir sus divisores (\VerHerramienta{ALG.DIV}). Comparar la suma $d + \frac{1000}{d}$ en los más cercanos a $\sqrt{1000}$.}
+\Respuesta{El menor perímetro es $130$ cm, con un rectángulo de $25 \times 40$ cm.}
+% verif: limpiar
+\begin{Cuenta}
+\F{Con lados $d$ y $\dfrac{1000}{d}$, donde $d$ divide a 1000: \M{P = 2\left(d + \dfrac{1000}{d}\right)}}{lados enteros}
+\F{\M{d + \dfrac{1000}{d} \ge 2\sqrt{d \cdot \dfrac{1000}{d}} = 2\sqrt{1000} \approx 63.2}}{AM-GM con producto constante}
+\F{La igualdad exige $d = \dfrac{1000}{d}$, es decir, $d = \sqrt{1000} \approx 31.6$, que no es entero}{la cota no se alcanza}
+\F{Sea $s(d) = d + \dfrac{1000}{d}$, y sean $0 < d_1 < d_2 < \sqrt{1000}$}{suma de los dos lados}
+\F{\Ini{s(d_1) - s(d_2)}{= \dfrac{(d_2 - d_1)(1000 - d_1 d_2)}{d_1 d_2}}}{común denominador $d_1 d_2$}
+\F{\Sig{> 0}}{$d_2 > d_1$ y $d_1 d_2 < 1000$: la suma baja al acercarse $d$ a $\sqrt{1000}$}
+\F{$d$ y $\dfrac{1000}{d}$ dan el mismo rectángulo: basta tomar $d < \sqrt{1000}$, es decir, $d \le 31$}{intercambiar los lados}
+\F{$1000 = 2^3 \cdot 5^3$, de modo que \M{\tau(1000) = (3 + 1)(3 + 1) = 16}}{factorización en primos (\VerHerramienta{ALG.DIV})}
+\F{Divisores $d \le 31$: $1, 2, 4, 5, 8, 10, 20, 25$, que son $8 = \dfrac{16}{2}$}{$2^a 5^b \le 31$ con $a, b \le 3$; ninguno entre 26 y 31}
+\F{El mayor es $d = 25$, con $\dfrac{1000}{25} = 40$ y \M{25 + 40 = 65}}{el más cercano a $\sqrt{1000}$ por debajo; $65 > 63.2$}
+\F{El siguiente es $d = 20$, con $20 + 50 = 70 > 65$}{coincide con la monotonía de la suma}
+\F{\M{P = 2 \cdot 65 = 130}}{perímetro mínimo, con lados $25$ y $40$}
+\end{Cuenta}
+La cota de AM-GM solo orienta la búsqueda hacia $\sqrt{1000}$: no se alcanza, y tampoco su redondeo al entero siguiente, 64, pues $d + \frac{1000}{d} = 64$ daría $d^2 - 64d + 1000 = 0$, de discriminante reducido $32^2 - 1000 = 24$, que no es un cuadrado. Lo que fija el mínimo es la monotonía de $s(d)$ junto con la lista de divisores.
+\SiSeObtuvo{$P \approx 126.5$ o $P = 127$}{es la cota $4\sqrt{1000}$ de AM-GM, que solo se alcanzaría con un cuadrado de lado $\sqrt{1000}$. Con lados enteros no se logra: el rectángulo más cuadrado posible es $25 \times 40$, y su perímetro es 130.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{El número de divisores es el producto de los exponentes aumentados en uno (\VerHerramienta{ALG.DIV}). Como 3 y 5 llevan exponente 1, cada uno aporta un factor 2.}
+\Pista{En (1), plantear la ecuación que da $\tau(n) = 32$ y despejar $a$; después calcular $\sigma(n)$ con una suma geométrica por primo.}
+\Pista{En (2), la condición se reduce a $(a + 1)(b + 1) = 12$ con $a + 1 \ge 2$ y $b + 1 \ge 2$. Como $2^a$ y $3^b$ no son intercambiables, contar los dos órdenes de cada factorización.}
+\Respuesta{(1) $a = 7$, $n = 1920$ y $\sigma(n) = 6120$. (2) $n = 360,\ 480,\ 540$ y $2430$.}
+% verif: limpiar
+\begin{Cuenta}
+\F{(1) \M{\tau(n) = (a + 1)(1 + 1)(1 + 1) = 4(a + 1)}}{exponentes más uno; 3 y 5 con exponente 1}
+\F{\M{4(a + 1) = 32 \iff a + 1 = 8 \iff a = 7}}{dividir entre 4}
+\F{\M{n = 2^7 \cdot 3 \cdot 5 = 128 \cdot 15 = 1920}}{$a = 7$}
+\F{\Ini{\sigma(n)}{= (1 + 2 + 4 + \cdots + 128)(1 + 3)(1 + 5)}}{una suma geométrica por primo}
+\F{$1 + 2 + 4 + \cdots + 128 = 2^8 - 1 = 255$}{suma de potencias de 2}
+\F{\M{\sigma(1920) = 255 \cdot 4 \cdot 6 = 255 \cdot 24 = 6120}}{producto de las tres sumas}
+\F{(2) \M{\tau(n) = (a + 1)(b + 1)(1 + 1) = 2(a + 1)(b + 1)}}{exponentes más uno; el 5 con exponente 1}
+\F{\M{2(a + 1)(b + 1) = 24 \iff (a + 1)(b + 1) = 12}}{dividir entre 2}
+\F{$(a + 1, b + 1) = (2, 6),\ (3, 4),\ (4, 3)$ o $(6, 2)$}{formas de escribir $12$ como producto de dos factores $\ge 2$, en los dos órdenes; $1 \cdot 12$ daría un exponente 0}
+\F{$(a, b) = (1, 5),\ (2, 3),\ (3, 2)$ o $(5, 1)$}{restar 1 a cada factor}
+\F{\M{n = 2 \cdot 243 \cdot 5 = 2430,\quad 4 \cdot 27 \cdot 5 = 540}}{$n = 2^a \cdot 3^b \cdot 5$ con $(a, b) = (1, 5)$ y $(2, 3)$}
+\F{\M{n = 8 \cdot 9 \cdot 5 = 360,\quad 32 \cdot 3 \cdot 5 = 480}}{con $(a, b) = (3, 2)$ y $(5, 1)$}
+\F{Comprobación: $\tau(2430) = 2 \cdot 6 \cdot 2 = 24$, $\tau(540) = 3 \cdot 4 \cdot 2 = 24$, $\tau(360) = 4 \cdot 3 \cdot 2 = 24$ y $\tau(480) = 6 \cdot 2 \cdot 2 = 24$}{exponentes más uno, con el factor 2 del primo 5}
+\end{Cuenta}
+La respuesta de (1) es única porque $4(a + 1)$ crece con $a$. La de (2) tiene exactamente cuatro números, uno por cada pareja $(a + 1, b + 1)$.
+\SiSeObtuvo{(2) solo $540$ y $2430$}{se tomó cada factorización de 12 en un solo orden, con $a \le b$. Como $2^a$ y $3^b$ no son intercambiables, $(a + 1, b + 1) = (4, 3)$ y $(6, 2)$ dan otros dos números, $360$ y $480$.}
+\end{SolucionPractica}

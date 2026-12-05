@@ -1,0 +1,91 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2013 · Sección 1 · Pregunta 5 (B2013-1-5)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Comprobar que $x, y \neq 0$ y expresar $x$ e $y$ como logaritmos de $7$.}
+\Pista{Invertir con $\frac{1}{\log_a 7} = \log_7 a$ para llevar ambos términos a base $7$.}
+\Pista{Reunir $\log_7 3 + \log_7 5$ en un único logaritmo.}
+\Respuesta{\Valor{1}{15}}
+% verif: x = log(7, 3); y = log(7, 5)
+\begin{Cuenta}
+\F{$3^0 = 5^0 = 1 \neq 7$, luego $x \neq 0$ e $y \neq 0$}{existen $\frac{1}{x}$ y $\frac{1}{y}$}
+\F{$x = \log_3 7$ e $y = \log_5 7$}{definición de logaritmo}
+\F{$\dfrac{1}{x} = \log_7 3$,\qquad $\dfrac{1}{y} = \log_7 5$}{reciprocidad (\VerHerramienta{LOG.BASE})}
+\F{$\dfrac{1}{x} + \dfrac{1}{y} = \log_7 3 + \log_7 5 = \log_7 15$}{propiedad del producto; argumento $15$}
+\end{Cuenta}
+\SiSeObtuvo{$8$}{se sumaron los argumentos ($3 + 5 = 8$) en lugar de multiplicarlos ($3 \cdot 5 = 15$).}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Como $k > 1$, tanto $x$ como $y$ son distintos de cero; expresar $1/x$ y $1/y$ como logaritmos de base $k$.}
+\Pista{Reunir $\frac{3}{x} + \frac{2}{y}$ en un solo logaritmo de base $k$ e igualar el resultado a $2$.}
+\Pista{Factorizar $4^3 \cdot 3^2 = (2^3 \cdot 3)^2$ para extraer la raíz cuadrada sin hacer multiplicaciones largas.}
+\Respuesta{$k = 24$.}
+% verif: k = 24; x = log(24, 4); y = log(24, 3)
+\begin{Cuenta}
+\F{Como $k > 1$, se tiene $x \neq 0$, $y \neq 0$ y $\log_k$ está definido}{$4^0 = 3^0 = 1 \neq k$}
+\F{$\dfrac{1}{x} = \log_k 4$,\qquad $\dfrac{1}{y} = \log_k 3$}{reciprocidad (\VerHerramienta{LOG.BASE})}
+\F{\Ini{\dfrac{3}{x} + \dfrac{2}{y}}{= 3\log_k 4 + 2\log_k 3}}{sustitución}
+\F{\Sig{= \log_k(4^3 \cdot 3^2) = \log_k\bigl((2^3 \cdot 3)^2\bigr) = \log_k 24^2}}{$4^3 = (2^2)^3 = (2^3)^2$}
+\F{$\log_k 24^2 = 2 \iff k^2 = 24^2$}{definición de logaritmo}
+\F{Como $k > 1$, la única solución es $k = 24$}{descarta $k = -24$}
+\end{Cuenta}
+\SiSeObtuvo{$k = 576$}{se resolvió $\log_k 576 = 1$ en lugar de $\log_k 576 = 2$, olvidando extraer la raíz cuadrada.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Llamar $k$ al valor común (como $2^x = 1$ solo si $x = 0$ y los exponentes no son nulos, $k \neq 1$) y expresar $1/x$, $1/y$ y $1/z$ como logaritmos de base $k$.}
+\Pista{Descomponer $12$ en factores primos y comparar con los coeficientes de $\frac{2}{x} + \frac{1}{y}$.}
+\Respuesta{$\dfrac{2}{x} + \dfrac{1}{y} = \dfrac{1}{z}$.}
+% verif: k = 24; x = log(24, 2); y = log(24, 3); z = log(24, 12)
+\begin{Cuenta}
+\F{Sea $k$ el valor común; como $x, y, z \neq 0$, resulta $k \neq 1$}{$2^t = 1$ solo si $t = 0$: la exponencial de base $2 \neq 1$ es inyectiva}
+\F{$\dfrac{1}{x} = \log_k 2$,\qquad $\dfrac{1}{y} = \log_k 3$,\qquad $\dfrac{1}{z} = \log_k 12$}{reciprocidad (\VerHerramienta{LOG.BASE})}
+\F{\Ini{\dfrac{2}{x} + \dfrac{1}{y}}{= 2\log_k 2 + \log_k 3}}{sustitución}
+\F{\Sig{= \log_k(2^2 \cdot 3) = \log_k 12}}{propiedades de potencia y producto}
+\F{\Sig{= \dfrac{1}{z}}}{$\dfrac{1}{z} = \log_k 12$}
+\end{Cuenta}
+\SiSeObtuvo{$\log_k 7$}{se sumaron los argumentos, $2^2 + 3 = 7$, en lugar de multiplicarlos, $2^2 \cdot 3 = 12$; con $\log_k 7$ la relación con $z$ no se cierra.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Las bases llevan un radical en el denominador: racionalizarlas, multiplicando arriba y abajo por el conjugado del denominador (\VerHerramienta{ALG.RACI}).}
+\Pista{Con las bases ya simplificadas, $a^x = 7$ y $b^y = 7$ dan $a = 7^{1/x}$ y $b = 7^{1/y}$, como en el problema.}
+\Pista{La suma $\frac{1}{x} + \frac{1}{y}$ es el exponente de $7$ en el producto $ab$: calcular ese producto.}
+\Respuesta{$N = 9$.}
+\begin{Cuenta}
+\F{\Ini{\dfrac{9}{\sqrt{10} - 1}}{= \dfrac{9\,(\sqrt{10} + 1)}{(\sqrt{10} - 1)(\sqrt{10} + 1)}}}{multiplicar arriba y abajo por el conjugado (\VerHerramienta{ALG.RACI})}
+\F{\Sig{= \dfrac{9\,(\sqrt{10} + 1)}{10 - 1} = \sqrt{10} + 1}}{suma por diferencia en el denominador}
+\F{\Ini{\dfrac{9}{\sqrt{10} + 1}}{= \dfrac{9\,(\sqrt{10} - 1)}{(\sqrt{10} + 1)(\sqrt{10} - 1)}}}{la misma racionalización, con el otro conjugado}
+\F{\Sig{= \dfrac{9\,(\sqrt{10} - 1)}{10 - 1} = \sqrt{10} - 1}}{suma por diferencia en el denominador}
+\F{Con $a = \sqrt{10} + 1$ y $b = \sqrt{10} - 1$, la condición es $a^x = b^y = 7$}{bases racionalizadas}
+\F{\M{a = 7^{1/x}}, \M{b = 7^{1/y}}}{elevar a $\frac{1}{x}$ y a $\frac{1}{y}$ ($x, y \neq 0$)}
+\F{\M{ab = 7^{1/x} \cdot 7^{1/y} = 7^{1/x + 1/y}}}{producto de potencias de igual base}
+\F{\M{ab = (\sqrt{10} + 1)(\sqrt{10} - 1) = 10 - 1 = 9}}{suma por diferencia}
+\F{\M{7^{1/x + 1/y} = 9 \iff \dfrac{1}{x} + \dfrac{1}{y} = \log_{7} 9}}{definición de logaritmo en base $7$}
+\F{El número pedido es $N = 9$}{comparación con $\log_7 N$}
+\end{Cuenta}
+\SiSeObtuvo{$N = 1$}{se supuso que el producto de dos conjugados vale siempre $1$. Aquí la suma por diferencia da $(\sqrt{10})^2 - 1^2 = 10 - 1 = 9$, no $1$: $(\sqrt{10} + 1)(\sqrt{10} - 1) = 9$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{En los dos incisos, expresar $\frac{1}{x}$ y $\frac{1}{y}$ como logaritmos de base igual al valor común (\VerHerramienta{LOG.BASE}) y reunirlos en uno solo (\VerHerramienta{LOG.PROP}).}
+\Pista{En (1), igualar el logaritmo obtenido a $\log_5 42$: dos logaritmos de la misma base son iguales solo si lo son sus argumentos.}
+\Pista{En (2), la condición $\frac{1}{x} + \frac{1}{y} = 1$ con valor común $63$ se convierte en una ecuación entre enteros, $ab = 63$, que se resuelve con los divisores de $63$ (\VerHerramienta{ALG.ENT}).}
+\Respuesta{(1) $c = 14$, único. (2) $(a, b) = (3, 21)$ y $(a, b) = (7, 9)$.}
+\begin{Cuenta}
+\F{(1) \M{3^x = 5 \implies \dfrac{1}{x} = \log_{5} 3}, \M{c^y = 5 \implies \dfrac{1}{y} = \log_{5} c}}{reciprocidad (\VerHerramienta{LOG.BASE}); $5 \neq 1$ obliga a $x, y \neq 0$}
+\F{\M{\dfrac{1}{x} + \dfrac{1}{y} = \log_{5} 3 + \log_{5} c = \log_{5}(3c)}}{propiedad del producto (\VerHerramienta{LOG.PROP})}
+\F{\M{\log_{5}(3c) = \log_{5} 42 \iff 3c = 42}}{$\log_5$ es inyectiva}
+\F{\M{c = 14}, que cumple $c > 0$ y $c \neq 1$}{dividir entre $3$}
+\F{Es el único valor: la equivalencia anterior no deja otro $c$ con $3c = 42$}{la ecuación $3c = 42$ tiene una sola solución}
+\F{Comprobación: \M{5^{1/x} \cdot 5^{1/y} = 3 \cdot 14 = 42}}{$5^{1/x} = 3$ y $5^{1/y} = 14$}
+\F{(2) \M{\dfrac{1}{x} = \log_{63} a}, \M{\dfrac{1}{y} = \log_{63} b}}{reciprocidad; $63 \neq 1$ obliga a $x, y \neq 0$}
+\F{\M{\dfrac{1}{x} + \dfrac{1}{y} = \log_{63}(ab) = 1 \iff ab = 63}}{producto de logaritmos; $\log_{63} u = 1 \iff u = 63$}
+\F{Como $a \le b$, es $a^2 \le ab = 63$, de donde $a \le 7$; y $a \ge 2$ divide a $63 = 3^2 \cdot 7$: $a \in \{3, 7\}$}{divisores de $63$: $1, 3, 7, 9, 21, 63$ (\VerHerramienta{ALG.ENT})}
+\F{$a = 3$: $b = \dfrac{63}{3} = 21$.\quad $a = 7$: $b = \dfrac{63}{7} = 9$}{$b = 63/a$, con $b \ge a$}
+\F{Comprobación: \M{\log_{63} 3 + \log_{63} 21 = \log_{63} 63 = 1} y \M{\log_{63} 7 + \log_{63} 9 = \log_{63} 63 = 1}}{propiedad del producto}
+\end{Cuenta}
+\SiSeObtuvo{(1) $c = 39$}{se sumaron los argumentos, $3 + c = 42$, en lugar de multiplicarlos, $3c = 42$.}
+\SiSeObtuvo{(2) también $(1, 63)$}{con $a = 1$ la potencia $1^x$ vale $1$ para todo $x$ y nunca $63$; el enunciado pide $a \ge 2$.}
+\end{SolucionPractica}

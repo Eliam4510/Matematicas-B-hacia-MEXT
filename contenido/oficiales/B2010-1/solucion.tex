@@ -1,0 +1,72 @@
+% =====================================================================
+%  Solución · MEXT 2010 · Problema 1 (B2010-1)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[El mínimo, $(2, -7)$, está en el eje $x = 2$ (punteado). Los puntos $(-2, 41)$ y $(5, 20)$ están a distancias 4 y 3 del eje; sus simétricos, $(6, 41)$ y $(-1, 20)$, tienen los mismos valores.]{solucion}
+\begin{Estrategia}
+Mínimo en $x = 2$ significa \idea{vértice de abscisa 2}: $y = a(x - 2)^2 + q$ (\VerHerramienta{CUA.VERT}); los dos valores fijan $a$ y $q$, y restar las ecuaciones elimina $q$. MEXT evalúa esa traducción; el mínimo es $q$ y \cnum{B} ya lleva el signo menos.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif dato: f(x) = a*(x - 2)**2 + q
+% verif: a = 3; q = -7; y = 3*x**2 - 12*x + 5; A = 3; B = 12; C = 5; D = -7
+\begin{Cuenta}
+\F{Mínimo en $x = 2$: $y = a(x - 2)^2 + q$, con $a > 0$}{vértice $(2, q)$; mínimo: $a > 0$}
+\F{$x = -2$: \M{a(-2 - 2)^2 + q = 16a + q = 41}}{$(-4)^2 = 16$}
+\F{$x = 5$: \M{a(5 - 2)^2 + q = 9a + q = 20}}{$3^2 = 9$}
+\F{\M{7a = 21}, de donde $a = 3$}{restar: $q$ desaparece}
+\F{$q = 20 - 9a = 20 - 27 = -7$}{de la segunda ecuación}
+\F{\Ini[Desarrollo:]{y}{= 3(x - 2)^2 - 7 = 3x^2 - 12x + 5}}{$(x - 2)^2 = x^2 - 4x + 4$ y $3 \cdot 4 - 7 = 5$}
+\F{Con $y = Ax^2 - Bx + C$: $A = 3$, $B = 12$, $C = 5$; valor mínimo $D = f(2) = q = -7$}{\cnum{B} ya lleva el signo menos; mínimo en el vértice}
+\F{Comprobación: $f(-2) = 12 + 24 + 5 = 41$ y $f(5) = 75 - 60 + 5 = 20$}{valores del enunciado, en la forma desarrollada}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 2.5 puntos a cada casilla.]{\Valor{A}{3}\Valor{B}{12}\Valor{C}{5}\Valor{D}{$-7$}}
+
+\begin{Discusion}
+\Apartado{Generalización: eje y dos valores}Con eje $x = p$ y dos valores, $f(x_1) = y_1$ y $f(x_2) = y_2$, la cuenta de la Solución se escribe una vez para siempre:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{y_1 - y_2 = a\bigl[(x_1 - p)^2 - (x_2 - p)^2\bigr]}}{restar $f(x_1)$ y $f(x_2)$ en forma canónica: $q$ desaparece}
+\F{\M{a = \dfrac{y_1 - y_2}{(x_1 - p)^2 - (x_2 - p)^2},\qquad q = y_2 - a(x_2 - p)^2}}{despejar; valen si $|x_1 - p| \neq |x_2 - p|$}
+\end{Cuenta}
+Si $|x_1 - p| = |x_2 - p|$, los puntos son simétricos, $y_1 = y_2$ y $a$ queda indeterminado. El signo de $a$ lo fija el orden de los valores: en un mínimo, el punto más alejado del eje es el más alto ($41 > 20$, distancias $4 > 3$); con 20 en $x = -2$ y 41 en $x = 5$ saldría $a = -3 < 0$, sin mínimo. El valor mínimo también sale de los coeficientes, con la fórmula de la Herramienta: $q = c - b^2/(4a) = 5 - 144/12 = -7$.
+
+La misma lectura del vértice da el extremo de una cuadrática en una variable auxiliar, como $t = \log_2 x$ en \VerProblema{B2006-1-3}; si la variable recorre un intervalo, como $t = \sin x \in [-1, 1]$ en \VerProblema{B2013-1-1}, se sitúa la abscisa del vértice respecto de los bordes. Trasladar un punto especial al origen reaparece, para una cúbica, en \VerProblema{B2010-6}.
+
+\Apartado{Método directo y método general}
+% verif: a = 3; q = -7; y = 3*x**2 - 12*x + 5
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · eje de simetría conocido · la resta de la Solución, de memoria}
+\begin{Cuenta}
+\F{\M{a = \dfrac{41 - 20}{4^2 - 3^2} = 3,\quad q = 20 - 3 \cdot 3^2 = -7}}{distancias al eje: $|-2 - 2| = 4$, $|5 - 2| = 3$}
+\F{\M{y = 3(x - 2)^2 - 7 = 3x^2 - 12x + 5}}{desarrollar}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · tres incógnitas, $y = ax^2 + bx + c$}
+% verif: limpiar
+% verif dato: f(x) = a*x**2 + b*x + c
+% verif: a = 3; b = -12; c = 5
+\begin{Cuenta}
+\F{$f(-2) = 4a - 2b + c = 41$ y $f(5) = 25a + 5b + c = 20$}{los dos valores dados}
+\F{Eje $x = 2$: $-\dfrac{b}{2a} = 2$, es decir, $b = -4a$}{eje de la Herramienta}
+\F{$12a + c = 41$ y $5a + c = 20$}{$b = -4a$: $4a + 8a$, $25a - 20a$}
+\F{$7a = 21$, de donde $a = 3$}{restar: $c$ desaparece}
+\F{$b = -4a = -12$ y $c = 20 - 5a = 20 - 15 = 5$}{sustituir $a = 3$}
+\end{Cuenta}
+El directo evita la tercera incógnita, pero exige el eje o la abscisa del extremo; el general vale con tres condiciones cualesquiera. Con el directo se comprueba un dato en la forma desarrollada, $f(-2) = 41$, no $-b/(2a) = 2$, que ya se impuso.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{«Mínimo en $x = 2$» se traduce por $y = a(x + 2)^2 + q$; con $x = -2$ y $x = 5$ salen $q = 41$, $49a + 41 = 20$ y $a = -3/7$.}
+\DondeError{Con mínimo en $x = 2$ la forma es $a(x - 2)^2 + q$, con signo menos: $a(x + 2)^2 + q$ coloca el vértice en $x = -2$. Además $a = -3/7 < 0$ daría un máximo, y $q = 41 > 20$.}
+\Comprobacion{El mínimo es menor que todo valor dado: $-7 < 20 < 41$. Un $q$ mayor que un dato, o un $a < 0$, delata la forma mal planteada.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla $ax^2 + bx + c = a(x - p)^2 + q$, con $p = -b/(2a)$ y $q = c - b^2/(4a)$: vértice $(p, q)$; para $x$ real, $q$ es el mínimo si $a > 0$ y el máximo si $a < 0$. En un intervalo cerrado se sitúa $p$: si está dentro, $q$ sigue siendo ese extremo y el contrario está en el borde más alejado de $p$; si está fuera, ambos están en los bordes. Con el eje o la abscisa del extremo como dato, se parte de $a(x - p)^2 + q$.
+\Regla Con eje $x = p$ y dos valores, restar las dos ecuaciones elimina $q$: $a$ es la diferencia de los valores entre la diferencia de los cuadrados de las distancias al eje. En un mínimo, el punto más lejano del eje es el más alto.
+\end{LoQueTeLlevas}

@@ -1,0 +1,51 @@
+\begin{Estrategia}
+«Through 6 edges» fija exactamente seis pasos. En el dibujo hay seis separaciones de columna entre L y R, y cada arista atraviesa una sola separación. MEXT evalúa si se deduce que todos los pasos avanzan y se cuentan las llegadas a cada punto sin inventar vértices en los cruces. Se aplicará \VerHerramienta{CMB.GRAFO}.
+\end{Estrategia}
+
+\begin{Solucion}
+\Figura[La red con rótulos para el recuento.]{rotulada}
+Escribimos $n_V$ para el número de recorridos que llegan al vértice V. El máximo avance de cada paso es una columna. Si un paso vuelve hacia la izquierda, los seis pasos ya no cubren las seis separaciones. Por tanto se cuentan solo aristas hacia la derecha.
+\begin{Cuenta}
+\F{$n_{\mathrm L}=1$ y $n_{\mathrm A}=n_{\mathrm B}=1$}{un inicio en L y una arista hacia cada vértice de la primera columna}
+\F{$n_{\mathrm C}=n_{\mathrm D}=1+1=2$}{A y B están unidos tanto a C como a D}
+\F{$n_{\mathrm E}=n_{\mathrm B}=1$}{arista BE}
+\F{$n_{\mathrm F}=n_{\mathrm D}=2$}{arista DF}
+\F{$n_{\mathrm G}=n_{\mathrm C}+n_{\mathrm E}=2+1=3$}{aristas CG y EG}
+\F{$n_{\mathrm H}=n_{\mathrm J}=n_{\mathrm F}=2$}{aristas FH y FJ}
+\F{$n_{\mathrm I}=n_{\mathrm G}=3$}{arista GI}
+\F{$n_{\mathrm K}=2+3+2=7$}{aristas HK, IK y JK}
+\F{$n_{\mathrm M}=3+2=5$}{aristas IM y JM}
+\F{$n_{\mathrm R}=7+5=12$}{aristas KR y MR}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{12}}
+
+\begin{Discusion}
+\Apartado{La longitud decide qué opciones se cuentan}
+La suma en cada vértice funciona porque el último paso distingue grupos que no se solapan. Aquí la longitud impide todo retroceso, aunque se permita recorrer cualquier arista en ambos sentidos. En la red oficial también se puede comprobar el total por la partición en F y G.
+\begin{Cuenta}
+\F{Desde F hay $1+2=3$ continuaciones a R}{por H solo se sigue a K y por J se sigue a K o M}
+\F{Desde G hay $2$ continuaciones a R}{desde I se sigue a K o M}
+\F{$2\cdot3+3\cdot2=12$}{dos maneras de llegar a F, tres de llegar a G}
+\end{Cuenta}
+Si se pidieran ocho pasos y se permitiera retroceder, cada recorrido tendría siete avances y un retroceso: cada arista cambia la columna en una unidad y hay seis columnas de diferencia entre los extremos. Cuando se permite repetir vértices, basta anotar en cada vértice un recuento distinto para cada número de pasos.
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Anotar las llegadas en el dibujo}{aprox. 2 min · avance forzoso}
+Escribir un uno en L y trabajar por columnas. En cada punto, sumar los números al otro extremo de sus aristas entrantes. El último número es el de R.
+\end{MetodoDirecto}
+\TituloMetodo{Capas de longitud}{aprox. 5 min para esta red · permite retrocesos}
+En cada paso, anotar un recuento nuevo para cada vértice tomando las llegadas del paso anterior, incluso desde columnas a la derecha. Tras la longitud solicitada, leer el recuento en R. Si no se autoriza repetir vértices y el avance no es forzoso, se necesita registrar los vértices ya usados.
+\end{Discusion}
+
+\begin{Trampa}
+\Error{Las aristas AD y BC se cruzan, de modo que se puede cambiar de arista allí. Desde A se llega a C de dos maneras y $n_{\mathrm C}=2+1=3$.}
+\DondeError{En el cruce solo pasan dos aristas. La ruta hipotética que llega a C por cambio de arista carece de un vértice intermedio permitido.}
+\Comprobacion{Para contar las llegadas a C, marcar sus aristas hacia la izquierda desde el propio punto C. Solo se ven las uniones CA y CB.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si el máximo avance por paso coincide con el avance medio exigido, todos los pasos deben lograr ese máximo.
+\Regla Con un inicio fijo, repeticiones permitidas y a lo sumo una arista permitida por sentido entre dos vértices, los recorridos de $j\ge1$ pasos hasta un vértice se cuentan sumando los recorridos de $j-1$ pasos hasta sus predecesores. Un cruce sin punto no añade conexiones.
+\Regla Si se exigen vértices distintos y el avance por columnas no es forzoso, registrar también los vértices ya visitados.
+\end{LoQueTeLlevas}

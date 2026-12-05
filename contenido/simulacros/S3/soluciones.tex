@@ -1,0 +1,276 @@
+\SolSim{1 (1)}{Cambio de base}
+\IdeaSim{Expresar los dos recíprocos como logaritmos en la base común de la respuesta.}
+
+Como $7^0=5^0=1\ne 11$, los recíprocos existen. Al aplicar $\log_{11}$
+a $7^x=11$ se obtiene $x\log_{11}7=1$, de donde $1/x=\log_{11}7$.
+De $5^y=11$ resulta del mismo modo $1/y=\log_{11}5$. Por tanto,
+\[
+\frac{2}{x}-\frac{1}{y}
+= 2\log_{11}7-\log_{11}5
+= \log_{11}\!\left(\frac{7^2}{5}\right).
+\]
+El logaritmo es inyectivo en los argumentos positivos, así que la casilla
+contiene $\frac{49}{5}$. Se acepta también el decimal exacto $9.8$.
+
+\TrampaSim{El coeficiente $2$ pasa como exponente del argumento.
+Usar $\log_{11}(2\cdot7)$ en ese paso daría un cociente distinto.}
+\RepasoSim{\VerHerramienta{LOG.BASE} y \VerProblema{B2013-1-5}.}
+
+\SolSim{1 (2)}{Inecuación logarítmica}
+\IdeaSim{Antes de reunir los logaritmos, imponer que sus dos argumentos sean positivos.}
+
+Las condiciones $3-x>0$ y $1-x>0$ equivalen juntas a $x<1$.
+Por el cambio de base, $\log_{25}15=\frac12\log_5 15$, de modo que
+$2\log_{25}15=\log_5 15$. En el dominio, la suma de los logaritmos es
+$\log_5((3-x)(1-x))$. La base $5>1$ permite quitar ambos logaritmos
+conservando el sentido de la inecuación:
+\[
+(3-x)(1-x)<15
+\iff x^2-4x-12<0
+\iff (x-6)(x+2)<0.
+\]
+El producto es negativo entre las dos raíces. Al intersectar $(-2,6)$
+con $x<1$ resulta $-2<x<1$. En $x=-2$ se tiene igualdad y en $x=1$
+uno de los logaritmos deja de existir.
+
+\TrampaSim{En $x=5$ el producto de los argumentos es $(-2)(-4)=8$,
+positivo y menor que $15$. Ambos argumentos son negativos allí, así que
+el paso de reunir los logaritmos solo es válido en el dominio original.}
+\PautaSim{Las dos casillas forman un solo intervalo. Se conceden los 10 puntos
+si ambos extremos están en su casilla correspondiente.}
+\RepasoSim{suma de logaritmos y cambio de base: \VerHerramienta{LOG.PROP}; dominio y sentido de la desigualdad: \VerHerramienta{LOG.INEC}; problema de origen: \VerProblema{B2014-1-4}.}
+
+\SolSim{1 (3)}{Ángulo doble}
+\IdeaSim{Los signos localizan el ángulo y el coseno del doble elimina los radicales.}
+
+Como $\cos\theta<0$ y $\sin\theta>0$, se cumple $\pi/2<\theta<\pi$.
+La identidad del ángulo doble da
+\[
+\cos(2\theta)=2\cos^2\theta-1=\frac{\sqrt{3}}{2}.
+\]
+En $\pi<2\theta<2\pi$ el coseno crece de $-1$ a $1$.
+El único ángulo de ese intervalo con el coseno dado es $2\pi-\pi/6$.
+Por ello, $\theta=11\pi/12$ y $5\theta=\frac{55}{12}\pi$.
+La casilla contiene $\frac{55}{12}$.
+
+\TrampaSim{El ángulo $\frac{7}{12}\pi$ tiene los mismos seno y coseno
+que $5\theta$, pero se obtiene tras quitar dos vueltas. Esa reducción
+cambia el valor pedido. Antes hay otro tropiezo: de
+$\cos(2\theta)=\frac{\sqrt{3}}{2}$ no se sigue $2\theta=\frac{\pi}{6}$.
+Ese valor da $\theta=\frac{\pi}{12}$, en el primer cuadrante, y la
+respuesta $\frac{5}{12}$; los signos del enunciado obligan a tomar
+$2\theta=\frac{11}{6}\pi$.}
+\PautaSim{Solo vale la casilla con $\frac{55}{12}$. El valor reducido
+$\frac{7}{12}$ vale 0 puntos, aunque describa el mismo ángulo en la
+circunferencia.}
+\RepasoSim{\VerHerramienta{TRI.DOBLE} y \VerProblema{B2015-1-2}.}
+
+\SolSim{1 (4)}{Composición e inversa}
+\IdeaSim{Despejar la entrada de $f$ en términos de su salida para determinar qué función recupera $x$.}
+
+Sea $t=f(x)$, con $x\ne-\frac{3}{2}$. Al multiplicar por $4x+6$,
+se obtiene $(4t-13)x=-6t-3$. Si $t=13/4$, esa ecuación tendría
+lado izquierdo nulo y lado derecho $-45/2$. Para todo otro $t$,
+el despeje da
+\[
+x=\frac{-6t-3}{4t-13}.
+\]
+Esta expresión siempre difiere de $-\frac32$, pues
+$x+\frac32=-\frac{45}{2(4t-13)}$. Por tanto, cada $t\ne 13/4$
+corresponde a una entrada válida de $f$. En esos valores, $g(t)$
+debe coincidir con el despeje. Para cualquier $t$ donde el numerador
+$-6t-3$ sea distinto de cero, los denominadores tienen que coincidir,
+de modo que $p=-13$. Con este valor, el único polo de $g$ es $13/4$,
+que queda fuera de la imagen de $f$, y la composición está definida
+en todo el dominio exigido.
+
+\TrampaSim{Obtener $p$ en una sola sustitución deja pendiente la condición
+de que la composición sea válida en todo el dominio. Hay que excluir
+que alguna salida de $f$ sea un polo de $g$. Además, la sustitución más
+cómoda no decide nada: $f(0)=-\frac{1}{2}$ anula el numerador de $g$, y
+$g(f(0))=0$ para todo $p\ne 2$. Con $x=1$ sí resulta $f(1)=1$ y
+$-\frac{9}{4+p}=1$.}
+\RepasoSim{\VerHerramienta{ALG.COMP} y \VerProblema{B2014-1-3}.}
+
+\SolSim{1 (5)}{Caminos en un grafo}
+\IdeaSim{Acumular en cada vértice el número de rutas que llegan por las aristas de la columna anterior.}
+
+Cada arista comunica columnas contiguas. Entre $\mathrm{L}$ y $\mathrm{R}$
+hay cinco cambios de columna. Una ruta de cinco aristas debe avanzar
+una columna hacia la derecha en cada paso: si retrocede alguna vez,
+cinco pasos no bastan.
+
+Se rotulan los vértices por columnas, de arriba abajo: $\mathrm{A},\mathrm{B}$;
+$\mathrm{C},\mathrm{D},\mathrm{E}$; $\mathrm{F},\mathrm{G},\mathrm{H}$;
+$\mathrm{I},\mathrm{J}$. A cada vértice se asigna el número de rutas que
+llegan a él desde $\mathrm{L}$.
+
+A la primera columna intermedia se llega de una sola forma:
+$(\mathrm{A},\mathrm{B})=(1,1)$. En la segunda, $\mathrm{C}$ recibe rutas
+solo de $\mathrm{A}$, mientras que $\mathrm{D}$ y $\mathrm{E}$ las reciben de
+$\mathrm{A}$ y de $\mathrm{B}$. Las cuentas son $(1,\,1+1,\,1+1)=(1,2,2)$.
+
+En la tercera columna, $\mathrm{F}$ recibe las rutas de $\mathrm{C}$ y
+$\mathrm{D}$, $\mathrm{G}$ las de $\mathrm{C}$, $\mathrm{D}$ y $\mathrm{E}$, y
+$\mathrm{H}$ las de $\mathrm{D}$ y $\mathrm{E}$. Quedan
+$(1+2,\,1+2+2,\,2+2)=(3,5,4)$. En la última columna intermedia,
+$\mathrm{I}$ recibe las de $\mathrm{F}$, $\mathrm{G}$ y $\mathrm{H}$, y
+$\mathrm{J}$ las de $\mathrm{G}$ y $\mathrm{H}$: resultan $3+5+4=12$ y
+$5+4=9$ rutas. Ambos vértices conducen a $\mathrm{R}$, de modo que el
+número pedido es $12+9=21$.
+
+\TrampaSim{En un cruce marcado con $\times$ se continúa por la arista
+original. Contarlo como vértice permitiría cambiar de arista sin llegar a
+un punto del diagrama.}
+\RepasoSim{\VerHerramienta{CMB.GRAFO} y \VerProblema{B2016-1-5}.}
+
+\SolSim{2}{Función integral y área}
+\IdeaSim{Evaluar en el límite inferior para fijar $a$ y derivar para recuperar el integrando.}
+
+\textbf{(1) El límite inferior.}
+En $x=a$, la integral tiene extremos iguales y vale cero. Al evaluar
+el polinomio en $a$ se obtiene
+\[
+0=F(a)=2a^3+12a^2=2a^2(a+6).
+\]
+La hipótesis $a\ne 0$ deja como única posibilidad $a=-6$. Este
+valor es compatible con la identidad para todo $x$. Sea $P$ el polinomio
+del segundo miembro: si $f=P'$, entonces $f$ es continua y
+$\int_a^x f(t)\,dt=P(x)-P(a)=P(x)$, porque $P(a)=0$.
+
+\textbf{(2) El signo de $F$.}
+Al sustituir $a=-6$, la división por el factor $x+6$ da
+\[
+F(x)=2x^3+3x^2-12x+252=(x+6)(2x^2-9x+42).
+\]
+El segundo factor tiene coeficiente principal positivo y discriminante
+$81-336=-255<0$. Por tanto, es positivo en toda la recta real.
+El signo de $F$ es el de $x+6$, y se tiene $F(x)<0$ exactamente
+cuando $x<-6$. La casilla contiene la condición completa, $x<-6$.
+
+\textbf{(3) La recta que divide el área.}
+Como $f$ es continua, el teorema fundamental del cálculo garantiza que
+\[
+f(x)=F'(x)=6x^2+6x-12=6(x+2)(x-1).
+\]
+Entre sus dos raíces $-2$ y $1$, la parábola queda bajo el eje $x$.
+Los dos cruces delimitan la única región acotada, cuya área se obtiene
+integrando $-f$. Con $u=x+2$, el intervalo pasa de $[-2,1]$ a $[0,3]$
+y el segundo factor de $-f$ es $1-x=3-u$. Así,
+\[
+\int_{-2}^{1} -f(x)\,dx
+=6\int_0^3 u(3-u)\,du
+=6\left[\frac{3u^2}{2}-\frac{u^3}{3}\right]_0^3
+=27.
+\]
+Como comprobación, la fórmula de $1/6$ para el segmento entre la parábola
+y una secante horizontal da $6w^3/6=w^3$, donde $w$ es la distancia entre
+los puntos de corte. Para la secante $y=0$, se tiene $w=3$ y el área es $27$.
+
+La parte inferior que deja la recta $y=-h$ es otro segmento parabólico.
+Su área debe ser $\frac{8}{27}\cdot27=8$. Al aplicar la misma fórmula,
+la distancia entre los dos cortes con $y=-h$ debe ser $2$, la única
+distancia positiva cuyo cubo es $8$. El eje de simetría es $x=-\frac12$,
+el punto medio de las raíces de $f$. Los cortes están a una unidad de
+ese eje, así que uno tiene abscisa $\frac12$. Al evaluar
+$f(\frac12)=-\frac{15}{2}$ resulta $h=\frac{15}{2}$. Como $0<2<3$,
+la secante correspondiente queda entre el vértice y el eje $x$ y
+divide la región como se pide.
+
+\TrampaSim{El inciso (2) compara $F(x)$ con cero y el inciso (3) requiere los
+ceros de $f(x)$. Estudiar en (2) el signo de $f$ en lugar del de $F$ da
+$-2<x<1$ en vez de $x<-6$. Integrar $f$ directamente entre sus raíces en (3)
+daría $-27$, la integral con signo de una región situada bajo el eje.
+En (3), aplicar la razón $\frac{8}{27}$ a las alturas, en lugar de a los
+cubos de los anchos, daría $h=\frac{27}{2}-\frac{8}{27}\cdot\frac{27}{2}
+=\frac{19}{2}$. El área de un segmento parabólico no es proporcional a su
+profundidad.}
+\PautaSim{5 puntos por (1), 10 por (2) y 10 por (3). Cada inciso se califica
+por su casilla. En (2) valen $x<-6$ y su equivalente $(-\infty,-6)$; no vale
+$x\le-6$, porque $F(-6)=0$. En (3) vale la fracción reducida $\frac{15}{2}$ y
+también el decimal exacto $7.5$, igual que en 1 (1); no valen las formas sin
+reducir, como $\frac{30}{4}$.}
+\RepasoSim{función integral y teorema fundamental: \VerHerramienta{CAL.TFC}; raíz conocida, división y factor cuadrático: \VerHerramienta{CAL.CUBICA}; área entre una parábola y una recta, con la fórmula de $\frac16$: \VerHerramienta{CAL.AREA}; problema de origen: \VerProblema{B2013-2}.}
+
+\SolSim{3}{Sucesión por bloques}
+\IdeaSim{Reconstruir las dos progresiones a partir de las fracciones impresas.
+Los números triangulares localizan cada bloque y el crecimiento interno
+permite decidir dónde pueden quedar tres términos bajo el umbral.}
+
+\textbf{La ley de la sucesión.}
+Las longitudes dadas fijan dónde empieza cada bloque de las fracciones
+impresas. Los primeros numeradores son $3,5,7,9,11$. Como forman una
+progresión aritmética, el primero del bloque $k$ es $3+2(k-1)=2k+1$.
+Los numeradores son consecutivos, así que el de la posición $j$ dentro
+del bloque es $2k+j$.
+
+Los denominadores $6,22,48,84,130$ crecen en $16,26,36,46$. Si $D_k$
+es el denominador común del bloque $k$, la progresión de diferencias
+tiene primer término $16$ y diferencia $10$. Así, para $k\ge2$,
+\[
+D_k=6+\sum_{i=1}^{k-1}\bigl(16+10(i-1)\bigr)
+=6+16(k-1)+5(k-1)(k-2)=k(5k+1).
+\]
+La fórmula también da $D_1=6$. Por tanto, las progresiones dadas fijan
+el término $\frac{2k+j}{k(5k+1)}$ para toda posición $1\le j\le k$.
+
+\textbf{(1) Posición del término.}
+Como el bloque $k$ tiene $k$ términos, termina en la posición
+$T_k=k(k+1)/2$, la suma de $1$ a $k$.
+Se cumple $T_6=21<25\le 28=T_7$, así que la posición dentro del bloque 7
+es $25-21=4$. Su numerador es $2\cdot7+4=18$ y su denominador es
+$7(5\cdot7+1)=252$. Resulta $a_{25}=\frac{18}{252}=\frac{1}{14}$.
+
+\textbf{(2) Suma hasta esa posición.}
+El primer y el último numerador del bloque $k$ suman $5k+1$.
+Al ser una progresión aritmética, el numerador medio es $(5k+1)/2$.
+Como hay $k$ términos con el mismo denominador, la suma del bloque
+es $\frac{k(5k+1)}{2k(5k+1)}=\frac12$.
+A los seis bloques completos se añaden los cuatro primeros términos
+del bloque 7, con numeradores $15$, $16$, $17$ y $18$. Así,
+\[
+\sum_{n=1}^{25} a_n
+=\frac{6}{2}+\frac{15+16+17+18}{252}
+=3+\frac{66}{252}
+=3+\frac{11}{42}
+=\frac{137}{42}.
+\]
+
+\textbf{(3) Primeros tres términos consecutivos bajo el umbral.}
+Dentro de un bloque los términos crecen, porque los denominadores son
+positivos y los numeradores aumentan. El menor término del bloque $k$ es,
+por tanto, el primero, $\frac{2k+1}{k(5k+1)}$, y el bloque contiene algún
+término menor que $\frac{1}{18}$ si y solo si este primero lo es.
+Por positividad de los denominadores,
+\[
+\frac{2k+1}{k(5k+1)}<\frac{1}{18}
+\iff 18(2k+1)<5k^2+k
+\iff 5k^2-35k-18>0.
+\]
+El trinomio tiene una raíz negativa y otra positiva. La positiva está
+entre $7$ y $8$ porque $5\cdot7^2-35\cdot7-18=-18<0$ y
+$5\cdot8^2-35\cdot8-18=22>0$. Para $k\le7$ el trinomio es negativo, así que
+ningún término de los bloques $1$ a $7$ baja de $\frac{1}{18}$. En el bloque
+$8$ la condición para un numerador $m$ es $18m<328$. Como los numeradores
+van de $17$ a $24$, solo los dos primeros términos quedan bajo el umbral.
+En particular, ninguna terna de términos consecutivos puede empezar en
+ese bloque y continuar en el siguiente, pues tendría que incluir el último
+término del bloque $8$.
+
+En el bloque $9$ el tercer término es $\frac{21}{414}<\frac{1}{18}$,
+ya que $18\cdot21<414$. Los dos anteriores son menores todavía. El primer
+índice pedido es, por tanto, $T_8+1=37$.
+
+\TrampaSim{La sucesión no es creciente ni decreciente en conjunto. Crece
+dentro de cada bloque, pero el primer término del bloque siguiente es menor
+que el último del anterior. El primer término de un bloque puede quedar
+bajo el umbral sin que lo hagan los dos siguientes. Exigir que quede
+por debajo también el último término impone que baje todo el bloque,
+una condición más fuerte que la solicitada. Cada tropiezo deja su
+respuesta: quedarse con el primer término bajo el umbral da $n=29$ (en
+el bloque $8$ solo bajan $a_{29}$ y $a_{30}$), y exigir el bloque entero
+da $n=56$, el inicio del bloque $11$.}
+\PautaSim{5 puntos por (1), 10 por (2) y 10 por (3). Cada inciso se califica
+por su casilla. Las fracciones deben ir en su mínima expresión, como indica la
+portada: $\frac{18}{252}$ y $\frac{822}{252}$ no se aceptan.}
+\RepasoSim{ubicación por números triangulares y suma por bloques: \VerHerramienta{SUC.BLOQ}; problema de origen: \VerProblema{B2012-3}.}

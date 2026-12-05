@@ -1,0 +1,113 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2008 · Sección 1 · Pregunta 1 (B2008-1-1)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Elevar al cuadrado la suma: el doble producto de dos radicales conjugados elimina $\sqrt{a}$.}
+\Pista{Queda $16 + 2\sqrt{64 - a} = 20$.}
+\Respuesta{\Valor{1}{60}}
+% verif: a = 60
+\begin{Cuenta}
+\F{Dominio: $0 \le a \le 64$}{$8 - \sqrt{a} \ge 0$}
+\F{\Ini{\left(\sqrt{8 + \sqrt{a}} + \sqrt{8 - \sqrt{a}}\right)^2}{= 16 + 2\sqrt{64 - a}}}{$(8 + \sqrt{a})(8 - \sqrt{a}) = 64 - a$}
+\F{\M{16 + 2\sqrt{64 - a} = 20}}{los dos lados son positivos}
+\F{\M{\sqrt{64 - a} = 2}, de donde $64 - a = 4$ y $a = 60$}{$2 > 0$: reversible}
+\F{\M{8 + \sqrt{60} = 8 + 2\sqrt{15} = \bigl(\sqrt{5} + \sqrt{3}\bigr)^2}}{radical doble: $5 + 3 = 8$, $5 \cdot 3 = 15$}
+\F{\M{\bigl(\sqrt{5} + \sqrt{3}\bigr) + \bigl(\sqrt{5} - \sqrt{3}\bigr) = 2\sqrt{5} = \sqrt{20}}}{comprobación}
+\end{Cuenta}
+\SiSeObtuvo{$a = 62$}{se igualó $64 - a$ a 2 en lugar de a $2^2 = 4$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{La diferencia es no negativa, porque $6 + \sqrt{a} \ge 6 - \sqrt{a}$: elevar al cuadrado es reversible.}
+\Pista{Ahora el doble producto entra con signo menos: $12 - 2\sqrt{36 - a}$.}
+\Respuesta{$a = 11$. Hay solución si y solo si $0 \le c \le 2\sqrt{3}$.}
+% verif: a = 11
+\begin{Cuenta}
+\F{\Ini{\left(\sqrt{6 + \sqrt{a}} - \sqrt{6 - \sqrt{a}}\right)^2}{= 12 - 2\sqrt{36 - a}}}{doble producto con signo menos}
+\F{\M{12 - 2\sqrt{36 - a} = 2}}{$\bigl(\sqrt{2}\bigr)^2 = 2$}
+\F{\M{\sqrt{36 - a} = 5}, de donde $36 - a = 25$ y $a = 11$}{$5 > 0$: reversible}
+\F{Comprobación: $\sqrt{6 \pm \sqrt{11}} = \dfrac{\sqrt{11} \pm 1}{\sqrt{2}}$; la diferencia es $\dfrac{2}{\sqrt{2}} = \sqrt{2}$}{radical doble: $11 + 1 = 12$, $11 \cdot 1 = 11$}
+% verif: limpiar
+\F{Para $0 \le a \le 36$, $\sqrt{36 - a}$ toma todos los valores entre 0 y 6}{continua y decreciente}
+\F{El cuadrado de la diferencia, $12 - 2\sqrt{36 - a}$, toma todos los valores entre 0 y 12}{}
+\F{La diferencia es $\ge 0$: toma todos los valores entre 0 y $\sqrt{12} = 2\sqrt{3}$}{}
+\end{Cuenta}
+\SiSeObtuvo{«no tiene solución»}{el cuadrado de la diferencia se desarrolló con $+2\sqrt{36 - a}$, que lleva a $\sqrt{36 - a} = -5$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{(1) Llamar $S$ a la suma y calcular $S^2$: los radicales son conjugados.}
+\Pista{(2) Elevar al cuadrado dos veces; antes de la segunda, aislar el radical y exigir que el otro lado sea no negativo.}
+\Respuesta{(1) 4. (2) $x = 4$.}
+% verif: S = 4
+\begin{Cuenta}
+\F{(1) \M{S^2 = 14 + 2\sqrt{(7 + 4\sqrt{3})(7 - 4\sqrt{3})}}}{radicales conjugados}
+\F{\SigA{= 14 + 2\sqrt{49 - 48} = 16}}{$(4\sqrt{3})^2 = 48$}
+\F{\M{S > 0}, de donde $S = 4$}{suma de raíces positivas}
+\F{Otra vía: $7 \pm 4\sqrt{3} = \bigl(2 \pm \sqrt{3}\bigr)^2$, y $S = (2 + \sqrt{3}) + (2 - \sqrt{3}) = 4$}{radical doble: $4 + 3 = 7$, $4 \cdot 3 = 12$}
+% verif: limpiar
+% verif: x = 4
+\F{(2) Dominio: $x \ge 3$}{los dos radicandos no negativos}
+\F{\M{(x + 5) + (x - 3) + 2\sqrt{(x + 5)(x - 3)} = 16}}{elevar al cuadrado: lados positivos}
+\F{\M{\sqrt{x^2 + 2x - 15} = 7 - x}, con la condición $7 - x \ge 0$}{$\sqrt{A} = B \iff A = B^2$ y $B \ge 0$}
+\F{\M{x^2 + 2x - 15 = 49 - 14x + x^2}, de donde $16x = 64$ y $x = 4$}{los $x^2$ se cancelan}
+\F{\M{3 \le 4 \le 7}; comprobación: $\sqrt{9} + \sqrt{1} = 3 + 1 = 4$}{dominio y condición de signo}
+\F{Otra vía: $\bigl(\sqrt{x + 5} + \sqrt{x - 3}\bigr)\bigl(\sqrt{x + 5} - \sqrt{x - 3}\bigr) = 8$, luego $\sqrt{x + 5} - \sqrt{x - 3} = 2$; sumando con la ecuación, $2\sqrt{x + 5} = 6$ y $x = 4$}{la diferencia de radicandos es constante: $8/4 = 2$}
+\end{Cuenta}
+\SiSeObtuvo{$S = \pm 4$}{en (1), $S$ es una suma de raíces cuadradas y no puede ser negativa.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Elevar al cuadrado la suma, como en el problema: el doble producto de los dos radicales conjugados deja $S(a)^2 = 12 + 2\sqrt{36 - a}$.}
+\Pista{Cuando $a$ recorre $[0, 36]$, $\sqrt{36 - a}$ recorre todos los valores de 6 a 0: ver entre qué dos números queda $S(a)$.}
+\Pista{Entre esos dos números solo hay un natural; igualar $S(a)^2$ a su cuadrado y despejar $a$.}
+\Respuesta{$a = 32$; entonces la suma vale 4.}
+% verif: a = 32
+\begin{Cuenta}
+\F{Dominio: \M{0 \le a \le 36}}{radicandos no negativos}
+\F{\M{\left(\sqrt{6 + \sqrt{a}} + \sqrt{6 - \sqrt{a}}\right)^2 = 12 + 2\sqrt{36 - a}}}{doble producto $2\sqrt{(6 + \sqrt{a})(6 - \sqrt{a})}$}
+\F{Con $0 \le a \le 36$, $\sqrt{36 - a}$ toma todos los valores de 0 a 6}{continua y decreciente: vale 6 en el extremo izquierdo del dominio y 0 en el derecho}
+\F{El cuadrado de la suma toma todos los valores de 12 a 24}{$12 + 2 \cdot 0$ y $12 + 2 \cdot 6$}
+\F{La suma, positiva, va de $\sqrt{12} = 2\sqrt{3} \approx 3.46$ a $\sqrt{24} = 2\sqrt{6} \approx 4.90$}{raíz cuadrada de los extremos}
+\F{El único natural entre 3.46 y 4.90 es 4}{$3 < 3.46$ y $4.90 < 5$}
+\F{\M{12 + 2\sqrt{36 - a} = 4^2 \iff \sqrt{36 - a} = 2}}{restar 12 y dividir entre 2; $2 > 0$: paso reversible}
+\F{$36 - a = 4$, de donde $a = 32$}{$\sqrt{A} = 2 \iff A = 4$}
+\F{\M{6 \pm \sqrt{32} = 6 \pm 4\sqrt{2} = \bigl(2 \pm \sqrt{2}\bigr)^2}}{radical doble: $4 + 2 = 6$, $4 \cdot 2 = 8$}
+\F{\M{\bigl(2 + \sqrt{2}\bigr) + \bigl(2 - \sqrt{2}\bigr) = 4}}{comprobación: la suma vale 4}
+\end{Cuenta}
+La respuesta es única: $S(a)$ es estrictamente decreciente en $a$, de $2\sqrt{6}$ en $a = 0$ a $2\sqrt{3}$ en $a = 36$, y toma el valor 4 una sola vez. Los naturales 1, 2, 3 y 5 quedan fuera del recorrido de $S$.
+\SiSeObtuvo{«ningún valor de $a$»}{se igualó $12 + 2\sqrt{36 - a}$ a 4 en lugar de a $4^2 = 16$: queda $\sqrt{36 - a} = -4$, imposible.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{En (1) y (2) las raíces son conjugadas: calcular el cuadrado de la suma, como en el problema. Sale $2m + 2\sqrt{m^2 - n}$ con $m = 9$, $n = 77$ en (1) y con $m = 7$, $n = 30$ en (2).}
+\Pista{Comparar $81 - 77$ con $49 - 30$: uno de los dos es un cuadrado perfecto y el otro no. Esa es la propiedad que distingue los dos casos.}
+\Pista{En (3), el cuadrado de la suma es $18 + 2\sqrt{81 - n}$: es un entero solo si $81 - n$ es un cuadrado perfecto.}
+\Respuesta{(1) $\sqrt{22}$. (2) $\sqrt{14 + 2\sqrt{19}} \approx 4.77$; no es de la forma $\sqrt{N}$ con $N$ entero. (3) $n = 81 - r^2$ con $r = 0, 1, \dots, 8$: $n \in \{81, 80, 77, 72, 65, 56, 45, 32, 17\}$.}
+% verif: S = sqrt(22)
+\begin{Cuenta}
+\F{(1) \Ini{S^2}{= \left(\sqrt{9 + \sqrt{77}} + \sqrt{9 - \sqrt{77}}\right)^2}}{cuadrado de la suma}
+\F{\SigA{= 18 + 2\sqrt{(9 + \sqrt{77})(9 - \sqrt{77})}}}{doble producto $2\sqrt{AB}$}
+\F{\SigA{= 18 + 2\sqrt{81 - 77} = 18 + 2 \cdot 2 = 22}}{$81 - 77 = 4 = 2^2$: cuadrado perfecto}
+\F{\M{S > 0}, de donde $S = \sqrt{22}$}{suma de raíces positivas}
+\F{Otra vía: \M{9 \pm \sqrt{77} = \dfrac{18 \pm 2\sqrt{77}}{2} = \dfrac{\bigl(\sqrt{11} \pm \sqrt{7}\bigr)^2}{2}}}{radical doble: $11 + 7 = 18$, $11 \cdot 7 = 77$}
+\F{\Ini{S}{= \dfrac{\sqrt{11} + \sqrt{7}}{\sqrt{2}} + \dfrac{\sqrt{11} - \sqrt{7}}{\sqrt{2}} = \dfrac{2\sqrt{11}}{\sqrt{2}} = \sqrt{22}}}{los $\sqrt{7}$ se cancelan; $\frac{2}{\sqrt{2}} = \sqrt{2}$}
+% verif: limpiar
+% verif: U = sqrt(14 + 2*sqrt(19))
+\F{(2) \Ini{U^2}{= \left(\sqrt{7 + \sqrt{30}} + \sqrt{7 - \sqrt{30}}\right)^2}}{cuadrado de la suma}
+\F{\SigA{= 14 + 2\sqrt{49 - 30} = 14 + 2\sqrt{19}}}{$49 - 30 = 19$: no es cuadrado perfecto}
+\F{$U = \sqrt{14 + 2\sqrt{19}} \approx 4.77$}{$U > 0$}
+\F{$U^2 = 14 + 2\sqrt{19}$ no es entero, porque $\sqrt{19}$ es irracional: $U$ no es de la forma $\sqrt{N}$ con $N$ entero}{si $U = \sqrt{N}$, entonces $U^2 = N$}
+\F{Un radical doble pediría $p + q = 14$ y $pq = 30$: $p, q = 7 \pm \sqrt{19}$, irracionales}{raíces de $X^2 - 14X + 30$: discriminante $196 - 120 = 76$}
+% verif: limpiar
+\F{(3) El cuadrado de la suma es $18 + 2\sqrt{81 - n}$}{misma cuenta con $m = 9$}
+\F{Ese cuadrado es entero $\iff 81 - n$ es un cuadrado perfecto}{$4(81 - n) = j^2$ con $j$ entero exige $j$ par}
+\F{$81 - n = r^2$, con $r = 0, 1, \dots, 8$}{$n \ge 1$ da $r^2 \le 80$; $r = 9$ daría $n = 0$}
+\F{$n = 81 - r^2 \in \{81, 80, 77, 72, 65, 56, 45, 32, 17\}$}{$r = 0, 1, \dots, 8$}
+\F{Por ejemplo, con $n = 32$: $18 + 2\sqrt{49} = 32$, y la suma es $\sqrt{32}$}{$81 - 32 = 49 = 7^2$}
+\end{Cuenta}
+La propiedad que usa la simplificación es que $m^2 - n$ sea un cuadrado perfecto; en el problema, $36 - 35 = 1$. Sin ella, el cuadrado de la suma sigue calculándose igual, pero queda un radical sin eliminar.
+\SiSeObtuvo{(3) $n = 1, 4, 9, \dots, 81$}{se exigió que $\sqrt{n}$ sea entero. Con $n = 4$, el cuadrado de la suma es $18 + 2\sqrt{77}$, irracional: la condición es sobre $81 - n$, no sobre $n$.}
+\end{SolucionPractica}

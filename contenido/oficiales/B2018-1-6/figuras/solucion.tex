@@ -1,0 +1,31 @@
+% Figura lateral · MEXT 2018 · Sección 1 · Pregunta 6 (B2018-1-6)
+% Proyección oblicua (caballera): (x, y, z) -> (x + 0.42 y, z + 0.26 y).
+% A(0,0,0), B(1,0,0), C(1,1,0), D(0,1,0), P(0,0,1); ocultas: PD, DA, DC (vértice D detrás).
+% Escala: 24 mm por unidad (ancho 1.42 * 24 = 34.1 mm; con rótulos <= 41.9 mm).
+\begin{tikzpicture}[x=24mm, y=24mm, font=\fontsize{8.5}{10}\selectfont]
+% aristas ocultas (discontinuas)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0,1) -- (0.42,0.26) -- (1.42,0.26);
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (0.42,0.26) -- (0,0);
+% aristas visibles: base y caras laterales
+\draw[line width=.7pt, color=tinta] (0,0) -- (1,0) -- (1.42,0.26);
+\draw[line width=.7pt, color=tinta] (0,1) -- (1,0);
+\draw[line width=.7pt, color=tinta] (0,1) -- (1.42,0.26);
+% altura PA (elemento buscado, azul)
+\draw[line width=.9pt, color=azul] (0,0) -- (0,1);
+% vértices (datos)
+\draw[line width=.5pt, color=tinta, fill=papel] (0,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (1,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (1.42,0.26) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0.42,0.26) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0,1) circle[radius=.6mm];
+% rótulos de vértices
+\node[anchor=north east, inner sep=1.4pt] at (0,0) {$\mathrm{A}$};
+\node[anchor=north west, inner sep=1.4pt] at (1,0) {$\mathrm{B}$};
+\node[anchor=west, inner sep=1.6pt] at (1.42,0.26) {$\mathrm{C}$};
+\node[anchor=north west, inner sep=1.2pt] at (0.42,0.26) {$\mathrm{D}$};
+\node[anchor=south, inner sep=1.6pt] at (0,1) {$\mathrm{P}$};
+% longitudes de las aristas laterales
+\node[anchor=east, inner sep=1.5pt, text=azul] at (0,0.5) {$1$};
+\draw[draw=none] (0,1) -- (1,0) node[pos=0.62, above, sloped, inner sep=1.4pt] {$\sqrt{2}$};
+\draw[draw=none] (0,1) -- (1.42,0.26) node[midway, above, sloped, inner sep=1.4pt] {$\sqrt{3}$};
+\end{tikzpicture}%

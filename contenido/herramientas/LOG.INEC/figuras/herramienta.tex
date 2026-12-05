@@ -1,0 +1,41 @@
+% Figura lateral de la Herramienta LOG.INEC: curvas y = log_2 x (b > 1, tinta)
+% y y = log_{1/2} x = -log_2 x (0 < b < 1, azul) sobre x > 0.
+% Ambas pasan por (1, 0) con asíntota vertical x = 0.
+% Ventana x en [-0.5, 4.5], y en [-2.4, 2.4]. Escala: x = 7.4 mm, y = 7.6 mm
+% (ancho del eje 37 mm; con rótulos cabe holgado en las 4 columnas, 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=6.6mm, y=7.2mm,
+  xmin=-0.5, xmax=4.5, ymin=-2.4, ymax=2.4,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.04)}, anchor=south, inner sep=1pt},
+]
+% guías punteadas de comparación en x = 2: log_2 2 = 1 y log_{1/2} 2 = -1
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:2,-1) -- (axis cs:2,1)
+  (axis cs:0,1) -- (axis cs:2,1)
+  (axis cs:0,-1) -- (axis cs:2,-1);
+% curva b > 1: y = log_2 x (creciente, tinta 0.7pt)
+\addplot[line width=.7pt, color=tinta, domain=0.2:4.3, samples=100, smooth] {ln(x)/ln(2)};
+% curva 0 < b < 1: y = log_{1/2} x = -log_2 x (decreciente, azul 0.9pt)
+\addplot[line width=.9pt, color=azul, domain=0.2:4.3, samples=100, smooth] {-ln(x)/ln(2)};
+% punto común (1, 0) (dato: hueco)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:1,0) circle[radius=.6mm];
+% puntos de comparación en x = 2
+\fill[color=tinta] (axis cs:2,1) circle[radius=.55mm];
+\fill[color=azul] (axis cs:2,-1) circle[radius=.6mm];
+% rótulos de ejes y valores
+\node[anchor=north, inner sep=0.8pt, yshift=-1.8mm] at (axis cs:1,0) {$1$};
+\node[anchor=north west, inner sep=1pt, yshift=-0.6mm] at (axis cs:2,0) {$2$};
+\node[anchor=east, inner sep=1.8pt] at (axis cs:0,1) {$1$};
+\node[anchor=east, inner sep=1.8pt] at (axis cs:0,-1) {$-1$};
+% rótulos de curvas en Source Sans 8pt
+\node[anchor=south east, inner sep=1pt, color=tinta] at (axis cs:4.4,2.12) {\sffamily\fontsize{8}{9}\selectfont $b > 1$};
+\node[anchor=north east, inner sep=1pt, color=azul] at (axis cs:4.4,-2.12) {\sffamily\fontsize{8}{9}\selectfont $0 < b < 1$};
+\end{axis}
+\end{tikzpicture}%

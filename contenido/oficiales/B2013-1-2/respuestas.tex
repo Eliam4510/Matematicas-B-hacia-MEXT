@@ -1,0 +1,89 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2013 · Sección 1 · Pregunta 2 (B2013-1-2)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{La ecuación es de primer grado en $k$ y debe cumplirse para todo $k$: agrupar los términos con $k$ y los demás.}
+\Pista{Los dos grupos deben anularse por separado: queda un sistema de dos ecuaciones en $x$ e $y$.}
+\Respuesta{\Valor{1}{3}\Valor{2}{$-2$}}
+% verif dato: Phi = (k + 1)*x - (k - 3)*y - 5*k + 3
+\begin{Cuenta}
+\F{Sea $\Phi$ el primer miembro. Se desarrolla y se agrupa en $k$:\newline
+   \Ini{\Phi}{= kx + x - ky + 3y - 5k + 3}}{$-(k - 3)y = -ky + 3y$}
+\F{\Sig{= k\,(x - y - 5) + (x + 3y + 3)}}{términos con $k$ y términos sin $k$}
+% verif: delta = 4; x = 3; y = -2
+\F{Debe cumplirse con $k = 0$ y con $k = 1$: $x + 3y + 3 = 0$ y $(x - y - 5) + (x + 3y + 3) = 0$}{particularización de $k$}
+\F{Restando la primera de la segunda: $x - y - 5 = 0$}{un polinomio de primer grado en $k$ con dos raíces es nulo}
+\F{Sistema $x - y - 5 = 0$, $x + 3y + 3 = 0$. Restando: $(x - y - 5) - (x + 3y + 3) = -4y - 8 = 0$, de donde $y = -2$}{se cancela $x$; $\delta = 1 \cdot 3 - 1 \cdot (-1) = 4 \neq 0$}
+\F{De $x - y - 5 = 0$: $x = y + 5 = -2 + 5 = 3$}{se sustituye $y = -2$}
+\F{Comprobación: $k\,(3 + 2 - 5) + (3 - 6 + 3) = k \cdot 0 + 0 = 0$ para todo $k$}{ambos paréntesis se anulan en $(3, -2)$}
+\end{Cuenta}
+% verif: limpiar
+\SiSeObtuvo{$(x, y) = (9, 4)$}{al desarrollar se escribió $-(k - 3)y = -ky - 3y$ en lugar de $-ky + 3y$, y la segunda recta resultó $x - 3y + 3 = 0$. Con $k = 3$, que anula el coeficiente de $y$, la ecuación original da $4x - 12 = 0$, es decir, $x = 3$, y no $9$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Para $(x, y)$ fijo, el primer miembro es un polinomio en $k$: se anula para todo $k$ solo si todos sus coeficientes son nulos.}
+\Pista{Agrupar por potencias de $k$: quedan tres ecuaciones en $x$ e $y$.}
+\Pista{Resolver dos de las tres ecuaciones y comprobar la tercera: si no se cumpliera, no existiría el punto.}
+\Respuesta{$(x, y) = (4, -3)$.}
+% verif dato: Phi = (k**2 + 2*k + 3)*x + (2*k**2 + k - 1)*y + 2*k**2 - 5*k - 15
+\begin{Cuenta}
+\F{Sea $\Phi$ el primer miembro. Se agrupa por potencias de $k$:\newline
+   \Ini{\Phi}{= k^2\,(x + 2y + 2) + k\,(2x + y - 5) + (3x - y - 15)}}{coeficientes de $k^2$ y de $k$, y término independiente}
+% verif: x = 4; y = -3
+\F{Los tres paréntesis deben ser nulos: $x + 2y + 2 = 0$, $2x + y - 5 = 0$ y $3x - y - 15 = 0$}{un polinomio en $k$ que se anula para todo $k$ tiene nulos todos sus coeficientes}
+\F{De la primera, $x = -2 - 2y$; en la segunda: $2(-2 - 2y) + y - 5 = -3y - 9 = 0$, de donde $y = -3$}{sustitución}
+\F{$x = -2 - 2 \cdot (-3) = 4$}{se sustituye $y = -3$}
+\F{Tercera ecuación: $3 \cdot 4 - (-3) - 15 = 0$}{se cumple: el punto existe}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Agrupar en $k$: el coeficiente de $k$ es una recta y el resto es una circunferencia.}
+\Pista{Para todo $k$, ambas expresiones deben anularse: los puntos fijos son la intersección de la recta y la circunferencia.}
+\Pista{Despejar $y$ en la ecuación de la recta y sustituirla en la de la circunferencia.}
+\Respuesta{Los puntos fijos son $(2, 4)$ y $(5, 1)$.}
+% verif dato: Phi = x**2 + y**2 + (k - 4)*x + (k - 2)*y - 6*k - 4
+\begin{Cuenta}
+\F{Sea $\Phi$ el primer miembro. Se agrupa en $k$:\newline
+   \Ini{\Phi}{= k\,(x + y - 6) + (x^2 + y^2 - 4x - 2y - 4)}}{$kx$, $ky$ y $-6k$ llevan $k$}
+\F{Para todo $k$: $x + y - 6 = 0$ y $x^2 + y^2 - 4x - 2y - 4 = 0$}{polinomio de primer grado en $k$ nulo para todo $k$}
+\F{De la primera, $y = 6 - x$. En la segunda: $x^2 + (6 - x)^2 - 4x - 2(6 - x) - 4 = 2x^2 - 14x + 20 = 0$}{sustitución}
+\F{$x^2 - 7x + 10 = (x - 2)(x - 5) = 0$, de donde $x = 2$ o $x = 5$}{raíces de suma $7$ y producto $10$}
+\F{$y = 6 - x$ da los puntos $(2, 4)$ y $(5, 1)$}{dos puntos de intersección}
+\F{Comprobación en $(2, 4)$: $2^2 + 4^2 + 2(k - 4) + 4(k - 2) - 6k - 4 = 0$ para todo $k$}{$20 + 6k - 16 - 6k - 4 = 0$}
+\F{Comprobación en $(5, 1)$: $5^2 + 1^2 + 5(k - 4) + (k - 2) - 6k - 4 = 0$ para todo $k$}{$26 + 6k - 22 - 6k - 4 = 0$}
+\end{Cuenta}
+% verif: limpiar
+\SiSeObtuvo{un solo punto, por ejemplo $(2, 4)$}{se tomó una sola raíz de $x^2 - 7x + 10 = 0$: la recta corta a la circunferencia en dos puntos y los dos pertenecen a todas las circunferencias de la familia.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Separar la parte que lleva $k$ de la que no lo lleva. Un punto fijo tiene que anular las dos.}
+\Pista{La distancia del origen a $ax + by + c = 0$ es $|c|/\sqrt{a^2 + b^2}$. Imponer que no supere $1$ y elevar al cuadrado: queda una desigualdad de segundo grado en $k$ (\VerHerramienta{CUA.DESIG}).}
+\Pista{Resolver la desigualdad factorizando; las raíces entran, porque la condición es $\le$. Comprobar la distancia en cada raíz.}
+\Respuesta{(1) El punto fijo es $(1, 2)$. (2) $k \le -7$ o $k \ge 1$.}
+\begin{Cuenta}
+\F{(1) La ecuación equivale a $k(x - y + 1) + (x + y - 3) = 0$}{se agrupa por potencias de $k$}
+\F{El punto fijo anula los dos coeficientes: $x - y + 1 = 0$ y $x + y - 3 = 0$, de donde $(x, y) = (1, 2)$}{un polinomio en $k$ nulo para todo $k$ tiene nulos sus coeficientes}
+\F{(2) \Ini[Distancia del origen a $\ell_k$:]{d(k)}{= \dfrac{|k - 3|}{\sqrt{(k + 1)^2 + (1 - k)^2}} = \dfrac{|k - 3|}{\sqrt{2k^2 + 2}}}}{$|c|/\sqrt{a^2 + b^2}$; el radicando es positivo para todo $k$}
+\F{\M{d(k) \le 1 \iff (k - 3)^2 \le 2k^2 + 2}}{los dos miembros son no negativos: elevar al cuadrado conserva la desigualdad}
+\F{\M{(k - 3)^2 \le 2k^2 + 2 \iff k^2 + 6k - 7 \ge 0}}{desarrollar y pasar todo al segundo miembro}
+\F{\M{k^2 + 6k - 7 = (k + 7)(k - 1)}}{factorización: raíces $-7$ y $1$}
+\F{\M{(k + 7)(k - 1) \ge 0 \iff k \le -7 \ \text{o} \ k \ge 1}}{producto no negativo: fuera de las raíces, e incluyéndolas}
+\F{Comprobación en las raíces: \M{d(1) = \dfrac{2}{2} = 1,\qquad d(-7) = \dfrac{10}{10} = 1}}{$\sqrt{2 \cdot 1 + 2} = 2$ y $\sqrt{2 \cdot 49 + 2} = 10$}
+\F{Con $k = 1$, $\ell_1$ es la recta $x = 1$; con $k = -7$, $\ell_{-7}$ es $3x - 4y + 5 = 0$}{son las dos tangentes a $x^2 + y^2 = 1$ trazadas desde $(1, 2)$}
+\end{Cuenta}
+\SiSeObtuvo{$-7 \le k \le 1$}{se tomó el intervalo entre las raíces en lugar de su exterior. Con $k = 0$, la recta $\ell_0$, $x + y - 3 = 0$, dista $\frac{3}{\sqrt{2}} \approx 2.12$ del origen, más que $1$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Con $k=0$ queda $px+2y-q=0$. Usar primero el punto que tiene abscisa cero.}
+\Pista{Comprobar que $(11,-6)$ anula el coeficiente de $k$. Después usar la condición sobre el término que queda.}
+\Respuesta{$p=\frac{19}{11}$ y $q=7$.}
+\begin{Cuenta}
+\F{Con $k=0$ y el punto $(0,\frac{7}{2})$ se obtiene $2(7/2)-q=0$, así que $q=7$.}{sustitución en la recta sin parámetro}
+\F{En $(11,-6)$, el coeficiente de $k$ es $11-6-5=0$. Queda $11p-12-7=0$, así que $p=19/11$.}{separar la identidad en $k$ en sus dos coeficientes}
+\Fsolo{Cada ecuación determina un solo coeficiente. Con los valores hallados, ambos términos de la identidad en $k$ se anulan en $(11,-6)$, y la recta de $k=0$ contiene el segundo punto.}
+\end{Cuenta}
+\end{SolucionPractica}

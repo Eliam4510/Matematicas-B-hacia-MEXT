@@ -1,0 +1,98 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2017 · Sección 1 · Pregunta 4 (B2017-1-4)
+%  Por práctica: pistas graduadas, Respuesta, solución completa en Cuenta
+%  y, si conviene, «Si se obtuvo…». Cada SolucionPractica empieza con el
+%  contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{La recta por $(-2, 0)$ y $(0, t)$ tiene pendiente $t/2$. Sustituirla en la circunferencia.}
+\Pista{El punto $(-2, 0)$ está en la circunferencia: $x = -2$ es raíz de la ecuación de intersección.}
+\Pista{La otra raíz sale del producto de las dos, que es el término independiente sobre el coeficiente principal. Despejar $a$ y comparar con la forma dada.}
+\Respuesta{\Valor{1}{8}\Valor{2}{0}\Valor{3}{$-2$}}
+% verif: a = (8 - 2*t**2)/(4 + t**2)
+\begin{Cuenta}
+\F{Recta por $(-2, 0)$ y $(0, t)$: pendiente $\dfrac{t}{2}$, de modo que\newline
+   \M{y = \dfrac{t}{2}\,(x + 2)}}{recta por dos puntos}
+\F{\M{x^2 + \dfrac{t^2}{4}\,(x + 2)^2 = 4}}{sustituir en la circunferencia}
+\F{\M{(4 + t^2)\,x^2 + 4t^2\,x + 4t^2 - 16 = 0}}{multiplicar por 4 y agrupar}
+\F{$x = -2$ es raíz: $4(4 + t^2) - 8t^2 + 4t^2 - 16 = 0$}{$(-2, 0)$ está en la recta y en la circunferencia}
+\F{\M{(-2)\,a = \dfrac{4t^2 - 16}{4 + t^2}, \qquad a = \dfrac{8 - 2t^2}{4 + t^2}}}{producto de raíces}
+\F{Comprobación con $t = 0$: $a = \dfrac{8}{4} = 2$}{la recta $y = 0$ corta de nuevo en $(2, 0)$}
+\F{Numerador: $8 - 2t^2 = 8 + 0\cdot t + (-2)\,t^2$}{coeficientes \cnum{1}, \cnum{2} y \cnum{3}}
+\end{Cuenta}
+\SiSeObtuvo{\cnum{1} $= -16$, \cnum{2} $= 0$, \cnum{3} $= 4$}{se tomó como $a$ el producto de las raíces, $\dfrac{4t^2 - 16}{4 + t^2}$. Con $t = 0$ saldría $a = -4$, fuera de la circunferencia de radio 2.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Sustituir $y$ en la circunferencia: queda una ecuación de segundo grado en $x$ con $k$ como parámetro. La tangencia es raíz doble.}
+\Pista{Imponer $D/4 = 0$ (o $d = r$) y despejar $k$. El punto de tangencia es la raíz doble.}
+\Pista{Con $k = 5$ la recta pasa por $(0, 5)$, que está en la circunferencia: $x = 0$ es raíz. La otra sale de la suma o del producto de las raíces.}
+\Respuesta{(1) $k = \frac{25}{4}$ con punto de tangencia $(-3, 4)$, y $k = -\frac{25}{4}$ con $(3, -4)$. (2) $(0, 5)$ y $\left(-\frac{24}{5}, \frac{7}{5}\right)$; cuerda de longitud $6$.}
+\begin{Cuenta}
+\F{\Ini[(1)]{x^2 + \left(\dfrac{3}{4}x + k\right)^2}{= 25}}{sustituir $\ell_k$}
+\F{\M{25x^2 + 24k\,x + 16k^2 - 400 = 0}}{multiplicar por 16 y agrupar}
+\F{\M{\dfrac{D}{4} = (12k)^2 - 25\,(16k^2 - 400) = 10000 - 256k^2}}{$D/4 = B'^2 - AC$}
+\F{\M{10000 - 256k^2 = 0 \iff k^2 = \dfrac{625}{16} \iff k = \pm\dfrac{25}{4}}}{tangencia: raíz doble, $D = 0$}
+\F{Comprobación con $d$:\newline
+   \M{d = \dfrac{\lvert k \rvert}{\sqrt{1 + 9/16}} = \dfrac{4\lvert k \rvert}{5}}}{distancia del centro a $\ell_k$}
+\F{Con $\lvert k \rvert = \dfrac{25}{4}$ resulta $d = 5 = r$}{tangencia}
+\F{Raíz doble: $x = -\dfrac{24k}{2 \cdot 25} = -\dfrac{12k}{25}$}{$x = -B'/A$ cuando $D = 0$}
+\F{$k = \dfrac{25}{4}$: $x = -3$ y $y = \dfrac{3}{4}(-3) + \dfrac{25}{4} = 4$}{punto $(-3, 4)$: $9 + 16 = 25$}
+\F{$k = -\dfrac{25}{4}$: $x = 3$ y $y = \dfrac{3}{4}(3) - \dfrac{25}{4} = -4$}{punto $(3, -4)$: $9 + 16 = 25$}
+\end{Cuenta}
+Para el inciso (2), con $k = 5$ la recta pasa por $(0, 5)$, un punto de la circunferencia: $x = 0$ es raíz.
+\begin{Cuenta}
+\F{\Ini[(2)]{25x^2 + 120x + 16 \cdot 25 - 400}{= 25x^2 + 120x}}{ecuación del inciso (1) con $k = 5$}
+\F{\Sig{= 5x\,(5x + 24)}}{factor común $5x$}
+\F{$x = 0$ o $x = -\dfrac{24}{5}$; $y = 5$ o $y = \dfrac{3}{4}\left(-\dfrac{24}{5}\right) + 5 = \dfrac{7}{5}$}{puntos $(0, 5)$ y $\left(-\dfrac{24}{5}, \dfrac{7}{5}\right)$}
+\F{Comprobación con la suma: $0 + x_2 = -\dfrac{24k}{25} = -\dfrac{24}{5}$}{suma de raíces, con $x_1 = 0$ conocida}
+\F{\M{\text{cuerda} = \sqrt{\left(\dfrac{24}{5}\right)^2 + \left(\dfrac{18}{5}\right)^2} = \dfrac{6}{5}\sqrt{16 + 9} = 6}}{distancia entre los dos puntos}
+\F{Comprobación: $d = \dfrac{4 \cdot 5}{5} = 4$ y $2\sqrt{25 - 16} = 6$}{cuerda $= 2\sqrt{r^2 - d^2}$}
+\end{Cuenta}
+\SiSeObtuvo{$k = \pm 5$}{se tomó $d = \lvert k \rvert$, sin dividir por $\sqrt{1 + m^2} = \dfrac{5}{4}$. La parte (2) lo delata: con $k = 5$ la recta corta la circunferencia en dos puntos, no es tangente.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{El procedimiento es el de la gemela: sustituir $y = t(x + 1)$ en la hipérbola. El punto $\mathrm{A}$ está en ella, de modo que $x = -1$ es raíz.}
+\Pista{Ahora el coeficiente principal de la ecuación de intersección es $1 - t^2$, que no se anula si $t \neq \pm 1$. Usar el producto de las raíces.}
+\Pista{Para (2), resolver $a(t) = \frac{13}{12}$ en $t^2$, elegir $t > 0$ y calcular $b = t(a + 1)$.}
+\Respuesta{(1) $a = \dfrac{1 + t^2}{1 - t^2}$ y $b = \dfrac{2t}{1 - t^2}$. (2) $t = \dfrac{1}{5}$ y $\mathrm{Q}\left(\dfrac{13}{12}, \dfrac{5}{12}\right)$.}
+% verif: a = (1 + t**2)/(1 - t**2); b = 2*t/(1 - t**2)
+\begin{Cuenta}
+\F{\Ini[(1)]{x^2 - t^2(x + 1)^2}{= 1}}{recta $y = t(x + 1)$ en $x^2 - y^2 = 1$}
+\F{\M{(1 - t^2)\,x^2 - 2t^2\,x - t^2 - 1 = 0}}{desarrollo y agrupación}
+\F{$x = -1$ es raíz: $(1 - t^2) + 2t^2 - t^2 - 1 = 0$}{$\mathrm{A}$ está en la recta y en la hipérbola}
+\F{\M{(-1)\,a = \dfrac{-t^2 - 1}{1 - t^2}, \qquad a = \dfrac{1 + t^2}{1 - t^2}}}{producto de raíces}
+\F{$b = t(a + 1) = t\,\dfrac{(1 + t^2) + (1 - t^2)}{1 - t^2} = \dfrac{2t}{1 - t^2}$}{$\mathrm{Q}$ está sobre la recta}
+\F{\M{a^2 - b^2 = \dfrac{(1 + t^2)^2 - 4t^2}{(1 - t^2)^2} = \dfrac{(1 - t^2)^2}{(1 - t^2)^2} = 1}}{comprobación: $\mathrm{Q}$ está en la hipérbola}
+\F{\Ini[(2)]{\dfrac{1 + t^2}{1 - t^2}}{= \dfrac{13}{12} \iff 12 + 12t^2 = 13 - 13t^2}}{$a = \dfrac{13}{12}$, con $1 - t^2 \neq 0$}
+\F{\M{25t^2 = 1 \iff t^2 = \dfrac{1}{25}}, de donde $t = \dfrac{1}{5}$}{$t > 0$}
+\F{$b = \dfrac{2 \cdot \frac{1}{5}}{1 - \frac{1}{25}} = \dfrac{5}{12}$, y $\mathrm{Q}\left(\dfrac{13}{12}, \dfrac{5}{12}\right)$}{comprobación: $\dfrac{169}{144} - \dfrac{25}{144} = 1$}
+\end{Cuenta}
+Para $t = \pm 1$ el coeficiente $1 - t^2$ se anula, la ecuación de intersección pasa a ser de primer grado y la recta, paralela a una asíntota, no vuelve a cortar la hipérbola: es la diferencia con la circunferencia, cuyo coeficiente principal $1 + t^2$ nunca se anula.
+\SiSeObtuvo{$a = \dfrac{1 + t^2}{t^2 - 1}$}{se tomó como $a$ el producto de las raíces, que es $(-1)\,a$. Con $t = 0$ saldría $a = -1$, el propio $\mathrm{A}$, y la recta $y = 0$ corta la hipérbola en $(1, 0)$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Escribir la pendiente como $\sin\theta/(1+\cos\theta)$ y aplicar \VerHerramienta{TRI.DOBLE} al numerador y al denominador.}
+\Pista{Para comprobar el punto, sustituir la recta en la circunferencia. Usar la raíz conocida $-1$ para leer la segunda por Vieta.}
+\Respuesta{(1) $\tan(\theta/2)$. (2) Pendiente $1+\sqrt{2}$ y punto de corte $\left(-\frac{\sqrt{2}}{2},\frac{\sqrt{2}}{2}\right)$.}
+\begin{Cuenta}
+\F{\M{t=\dfrac{\sin\theta}{1+\cos\theta}=\dfrac{2\sin(\theta/2)\cos(\theta/2)}{2\cos^2(\theta/2)}=\tan(\theta/2)}}{ángulo doble, con $\cos(\theta/2)>0$}
+\F{Con $\theta=3\pi/4$, \M{t=\dfrac{\sqrt{2}/2}{1-\sqrt{2}/2}=1+\sqrt{2}}.}{seno y coseno notables, y racionalización}
+\F{Al sustituir $y=t(x+1)$ queda \M{(1+t^2)x^2+2t^2x+t^2-1=0}.}{ecuación de intersección desarrollada}
+\F{Como una raíz es $-1$, la otra es \M{\dfrac{1-t^2}{1+t^2}=-\dfrac{\sqrt{2}}{2}}.}{producto de raíces y $t^2=3+2\sqrt{2}$}
+\F{La ordenada es \M{(1+\sqrt{2})(1-\sqrt{2}/2)=\dfrac{\sqrt{2}}{2}}.}{evaluar la recta en la otra abscisa}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Las dos abscisas son distintas. La diferencia de ordenadas dividida por la diferencia de abscisas determina la pendiente.}
+\Pista{Sustituir la recta en la circunferencia y aprovechar que una de las raíces ya es conocida.}
+\Respuesta{Pendiente $\frac16$, recta $y=(x+1)/6$ y ecuación $37x^2+2x-35=0$. La otra abscisa es $35/37$.}
+\begin{Cuenta}
+\F{Como $35^2+12^2=37^2$, $\mathrm{Q}$ está en la circunferencia, y la pendiente es \M{t=\dfrac{12/37}{1+35/37}=\dfrac16}.}{$\mathrm{Q}$ está en la circunferencia y sus coordenadas son distintas de las de $\mathrm{A}$}
+\F{La única recta por ambos puntos es $y=(x+1)/6$. Al sustituirla, \M{36x^2+(x+1)^2=36}, de donde \M{37x^2+2x-35=0}.}{la ecuación se multiplica por $36$ y se desarrolla}
+\F{Con una raíz $-1$, la otra es $(-35/37)/(-1)=35/37$ y $y=(1+35/37)/6=12/37$.}{producto de Vieta y ecuación de la recta}
+\end{Cuenta}
+\end{SolucionPractica}

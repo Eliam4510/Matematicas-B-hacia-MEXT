@@ -1,0 +1,10 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "-3",
+  "18",
+  "-2, 3",
+  "\\dfrac{625}{12}"
+ ],
+ "notas": "f(3)=0 y f'(3)=0 dan a=-3,b=18; f=(x-3)^2(x+2); area = integral de -2 a 3 = 625/12."
+}

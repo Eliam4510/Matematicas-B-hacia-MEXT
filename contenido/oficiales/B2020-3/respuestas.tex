@@ -1,0 +1,104 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2020 · Sección 3 (B2020-3)
+%  Por práctica: 1–3 pistas graduadas, Respuesta, solución completa en
+%  Cuenta (estilo libro de soluciones del Chart) y, si conviene, «Si se
+%  obtuvo…». Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Se derivan $x$ e $y$ respecto de $\theta$. Los factores $3$ y $2$ son constantes: salen de las integrales y se arrastran en el cociente $y'/x'$.}
+\Pista{El integrando del área es $y\,x' = 2(1 - \cos\theta)\cdot 3(1 - \cos\theta)$ y el del volumen es $\pi\,y^2\,x'$, con $\theta$ de $0$ a $2\pi$.}
+\Pista{Quedan potencias de $1 - \cos\theta$, que se desarrollan. Las potencias pares se reducen con $\cos^2\theta = \frac{1}{2}(1 + \cos 2\theta)$ y la impar con $\cos^3\theta = \cos\theta\,(1 - \sin^2\theta)$.}
+\Respuesta{\Valor{1}{$\dfrac{2\sin\theta}{3(1 - \cos\theta)}$}\Valor{2}{$18\pi$}\Valor{3}{$60\pi^2$}}
+\begin{Cuenta}
+\F{$x'(\theta) = 3(1 - \cos\theta)$ e $y'(\theta) = 2\sin\theta$}{derivadas de $x(\theta)$ y de $y(\theta)$}
+\F{Para $0 < \theta < 2\pi$:\newline
+   \M{\dfrac{dy}{dx} = \dfrac{y'(\theta)}{x'(\theta)} = \dfrac{2\sin\theta}{3(1 - \cos\theta)}}}{$x'(\theta) \neq 0$ en ese intervalo}
+\F{\Ini{S}{= \int_0^{2\pi} y\,x'\,d\theta = \int_0^{2\pi} 2(1 - \cos\theta) \cdot 3(1 - \cos\theta)\,d\theta}}{$x' \ge 0$, nula solo en $0$ y $2\pi$}
+\F{\Sig{= 6\int_0^{2\pi} (1 - 2\cos\theta + \cos^2\theta)\,d\theta}}{cuadrado del binomio}
+\F{\Sig{= 6\left[\dfrac{3}{2}\,\theta - 2\sin\theta + \dfrac{1}{4}\sin 2\theta\right]_0^{2\pi}}}{$\cos^2\theta = \frac{1}{2}(1 + \cos 2\theta)$}
+\F{\Sig{= 6 \cdot 3\pi = 18\pi}}{$\sin 2\pi = \sin 4\pi = 0$}
+\F{\Ini{V}{= \pi\int_0^{2\pi} y^2\,x'\,d\theta}}{disco de radio $y$}
+\F{\Sig{= \pi\int_0^{2\pi} 4(1 - \cos\theta)^2 \cdot 3(1 - \cos\theta)\,d\theta}}{$y = 2(1 - \cos\theta)$ y $x' = 3(1 - \cos\theta)$}
+\F{\Sig{= 12\pi\int_0^{2\pi} (1 - 3\cos\theta + 3\cos^2\theta - \cos^3\theta)\,d\theta}}{cubo del binomio}
+\F{\Sig{= 12\pi\,(2\pi - 0 + 3\pi - 0)}}{en $[0, 2\pi]$: $\int\cos\theta = 0$, $\int\cos^2\theta = \pi$, $\int\cos^3\theta = 0$}
+\F{\Sig{= 12\pi \cdot 5\pi = 60\pi^2}}{}
+\end{Cuenta}
+\SiSeObtuvo{$\dfrac{dy}{dx} = \dfrac{3(1 - \cos\theta)}{2\sin\theta}$}{se dividió $x'$ entre $y'$. La pendiente es lo que sube, $y'$, entre lo que avanza, $x'$; el resultado correcto es el inverso de ese.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Para la tangente hacen falta el punto $\mathrm{P}$, es decir, $\bigl(x(\frac{\pi}{2}),\,y(\frac{\pi}{2})\bigr)$, y la pendiente $y'/x'$ en $\theta = \frac{\pi}{2}$.}
+\Pista{La recta vertical por $\mathrm{P}$ es $x = x\bigl(\frac{\pi}{2}\bigr)$. La región corresponde a $\theta$ de $0$ a $\frac{\pi}{2}$: esos son los extremos de $\int y\,x'\,d\theta$ y de $\pi\int y^2\,x'\,d\theta$.}
+\Pista{Las primitivas son las de la Solución, pero ahora se evalúan en $\frac{\pi}{2}$ y no en $2\pi$, y la integral de $\cos^3\theta$ ya no es nula: se calcula con $\sin\theta - \frac{\sin^3\theta}{3}$.}
+\Respuesta{Tangente $y = x - \dfrac{\pi}{2} + 2$; $\ S = \dfrac{3\pi}{4} - 2$; $\ V = \dfrac{5\pi^2}{4} - \dfrac{11\pi}{3}$.}
+\begin{Cuenta}
+\F{En $\theta = \frac{\pi}{2}$: $x = \frac{\pi}{2} - \sin\frac{\pi}{2} = \frac{\pi}{2} - 1$ e $y = 1 - \cos\frac{\pi}{2} = 1$, de modo que $\mathrm{P}\left(\frac{\pi}{2} - 1,\ 1\right)$}{valores del parámetro en $\mathrm{P}$}
+\F{Pendiente en $\mathrm{P}$:\newline
+   \M{\dfrac{dy}{dx} = \dfrac{\sin\frac{\pi}{2}}{1 - \cos\frac{\pi}{2}} = \dfrac{1}{1 - 0} = 1}}{$y'/x'$ del oficial, con $\theta = \frac{\pi}{2}$}
+\F{Tangente: $y - 1 = 1\cdot\left(x - \left(\dfrac{\pi}{2} - 1\right)\right)$, es decir, $y = x - \dfrac{\pi}{2} + 2$}{$y - y_0 = m\,(x - x_0)$}
+\F{La recta vertical por $\mathrm{P}$ es $x = \frac{\pi}{2} - 1$. La región es la del arco que va del origen, $\theta = 0$, a $\mathrm{P}$, $\theta = \frac{\pi}{2}$}{$x(0) = 0$ y $x$ crece con $\theta$: el arco queda a la izquierda de la recta}
+\F{\Ini{S}{= \int_0^{\pi/2} (1 - \cos\theta)^2\,d\theta}}{$y\,x' = (1 - \cos\theta)^2$}
+\F{\Sig{= \int_0^{\pi/2} \left(\dfrac{3}{2} - 2\cos\theta + \dfrac{1}{2}\cos 2\theta\right)d\theta}}{cuadrado del binomio y ángulo doble}
+\F{\Sig{= \left[\dfrac{3}{2}\,\theta - 2\sin\theta + \dfrac{1}{4}\sin 2\theta\right]_0^{\pi/2}}}{primitiva}
+\F{\Sig{= \dfrac{3\pi}{4} - 2 + 0 = \dfrac{3\pi}{4} - 2}}{$\sin\frac{\pi}{2} = 1$ y $\sin\pi = 0$}
+\F{\Ini{V}{= \pi\int_0^{\pi/2} (1 - 3\cos\theta + 3\cos^2\theta - \cos^3\theta)\,d\theta}}{$y^2\,x' = (1 - \cos\theta)^3$; cubo del binomio}
+\F{En $\left[0, \frac{\pi}{2}\right]$: $\displaystyle\int 1\,d\theta = \frac{\pi}{2}$, $\displaystyle\int\cos\theta\,d\theta = 1$, $\displaystyle\int\cos^2\theta\,d\theta = \frac{\pi}{4}$ y $\displaystyle\int\cos^3\theta\,d\theta = \frac{2}{3}$}{$\left[\frac{\theta}{2} + \frac{\sin 2\theta}{4}\right]_0^{\pi/2} = \frac{\pi}{4}$ y $\left[\sin\theta - \frac{\sin^3\theta}{3}\right]_0^{\pi/2} = \frac{2}{3}$}
+\F{\Ini[Sustituyendo:]{V}{= \pi\left(\dfrac{\pi}{2} - 3 + \dfrac{3\pi}{4} - \dfrac{2}{3}\right)}}{las cuatro integrales}
+\F{\Sig{= \pi\left(\dfrac{5\pi}{4} - \dfrac{11}{3}\right) = \dfrac{5\pi^2}{4} - \dfrac{11\pi}{3}}}{$\frac{\pi}{2} + \frac{3\pi}{4} = \frac{5\pi}{4}$ y $3 + \frac{2}{3} = \frac{11}{3}$}
+\F{Comprobación de tamaño:\newline
+   \M{S = \dfrac{3\pi}{4} - 2 \approx 0.356 < \left(\dfrac{\pi}{2} - 1\right)\cdot 1 \approx 0.571}}{la región cabe en un rectángulo de base $\frac{\pi}{2} - 1$ y altura $1$}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Al derivar resulta $x' > 0$ en todo el intervalo, de modo que $x$ crece con $\theta$ y los extremos $x = -2$ y $x = 2$ se leen en $\theta$.}
+\Pista{Los extremos son $\theta = \frac{\pi}{4}$ y $\theta = \frac{3\pi}{4}$. Antes de integrar se escribe el producto $y\,x'$ sin desarrollar nada: se simplifica a una constante.}
+\Pista{Para el volumen, $y^2\,x' = 8\sin^2\theta$, que se reduce con el ángulo doble.}
+\Respuesta{\Valor{1}{$2\sin^3\theta\cos\theta$}\Valor{2}{$2\pi$}\Valor{3}{$2\pi^2 + 4\pi$}}
+\begin{Cuenta}
+\F{$x'(\theta) = \dfrac{2}{\sin^2\theta}$ e $y'(\theta) = 4\sin\theta\cos\theta$}{$(\cot\theta)' = -\frac{1}{\sin^2\theta}$ y $(\sin^2\theta)' = 2\sin\theta\cos\theta$}
+\F{\Ini{\dfrac{dy}{dx}}{= \dfrac{y'(\theta)}{x'(\theta)} = \dfrac{4\sin\theta\cos\theta}{2/\sin^2\theta} = 2\sin^3\theta\cos\theta}}{$y'/x'$}
+\F{$x = -2$ para $\theta = \frac{\pi}{4}$ y $x = 2$ para $\theta = \frac{3\pi}{4}$, con $y = 1$ en ambos, y $x' > 0$ en $\left[\frac{\pi}{4}, \frac{3\pi}{4}\right]$}{$-2\cot\frac{\pi}{4} = -2$ y $-2\cot\frac{3\pi}{4} = 2$}
+\F{\Ini{S}{= \int_{\pi/4}^{3\pi/4} y\,x'\,d\theta = \int_{\pi/4}^{3\pi/4} 2\sin^2\theta \cdot \dfrac{2}{\sin^2\theta}\,d\theta}}{$S = \int y\,x'\,d\theta$}
+\F{\Sig{= \int_{\pi/4}^{3\pi/4} 4\,d\theta = 4 \cdot \dfrac{\pi}{2} = 2\pi}}{se simplifica $\sin^2\theta$}
+\F{\Ini{V}{= \pi\int_{\pi/4}^{3\pi/4} y^2\,x'\,d\theta = \pi\int_{\pi/4}^{3\pi/4} 4\sin^4\theta \cdot \dfrac{2}{\sin^2\theta}\,d\theta}}{disco de radio $y$}
+\F{\Sig{= 8\pi\int_{\pi/4}^{3\pi/4} \dfrac{1 - \cos 2\theta}{2}\,d\theta}}{$\sin^2\theta = \frac{1}{2}(1 - \cos 2\theta)$}
+\F{\Sig{= 8\pi\left[\dfrac{\theta}{2} - \dfrac{\sin 2\theta}{4}\right]_{\pi/4}^{3\pi/4}}}{primitiva}
+\F{\Sig{= 8\pi\left[\left(\dfrac{3\pi}{8} + \dfrac{1}{4}\right) - \left(\dfrac{\pi}{8} - \dfrac{1}{4}\right)\right] = 8\pi\left(\dfrac{\pi}{4} + \dfrac{1}{2}\right)}}{$\sin\frac{3\pi}{2} = -1$ y $\sin\frac{\pi}{2} = 1$}
+\F{\Sig{= 2\pi^2 + 4\pi}}{}
+\F{Comprobación sin parámetro: de $\cot\theta = -\frac{x}{2}$ resulta $y = \frac{8}{4 + x^2}$}{$\sin^2\theta = \frac{1}{1 + \cot^2\theta}$}
+\F{\Ini{S}{= \int_{-2}^{2} \dfrac{8}{4 + x^2}\,dx}}{área bajo la curva, ya en $x$}
+\F{\Sig{= \left[4\arctan\dfrac{x}{2}\right]_{-2}^{2} = 4\left(\dfrac{\pi}{4} + \dfrac{\pi}{4}\right) = 2\pi}}{$\arctan 1 = \frac{\pi}{4}$}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Con $a > b > 0$, los focos de la elipse están en $(\pm c, 0)$ y $c^2 = a^2 - b^2$ (\VerHerramienta{GEO.CONICA}). El punto $(0, 3)$ de $\mathrm{C}$ da $b$, y el foco, $c$.}
+\Pista{En la semielipse, $\theta$ va de $0$ a $\pi$ y $x = a\cos\theta$ decrece de $a$ a $-a$: $x' \le 0$, y la fórmula de la Herramienta pide $x' \ge 0$. Se recorre la curva de derecha a izquierda, que cambia el signo de la integral, o se usa $\lvert x' \rvert$.}
+\Pista{Quedan $\int_0^\pi \sin^2\theta\,d\theta$ para el área y $\int_0^\pi \sin^3\theta\,d\theta$ para el volumen; la segunda se resuelve con $\sin^3\theta = \sin\theta\,(1 - \cos^2\theta)$.}
+\Respuesta{(1) $a = 5$ y $b = 3$. (2) $S = \dfrac{15\pi}{2}$. (3) $V = 60\pi$.}
+\begin{Cuenta}
+\F{(1) Con $a > 0$, $a\cos\theta = 0$ da $\cos\theta = 0$ y $\sin\theta = \pm 1$. Como $b\sin\theta = 3$ y $b > 0$, resulta $\sin\theta = 1$ y\newline
+   \M{b = 3}}{el punto $(0, 3)$ está en $\mathrm{C}$}
+\F{Los focos son $(\pm c, 0)$ con $c = 4$}{eje mayor horizontal, porque $a > b$}
+\F{\M{a^2 = b^2 + c^2 = 9 + 16 = 25}, de donde $a = 5$}{$c^2 = a^2 - b^2$ (\VerHerramienta{GEO.CONICA}); $a > 0$}
+\F{Comprobación:\newline
+   \M{\dfrac{x^2}{25} + \dfrac{y^2}{9} = \cos^2\theta + \sin^2\theta = 1}}{elipse de semiejes $a = 5 > b = 3$, con focos $(\pm 4, 0)$, que pasa por $(0, 3)$}
+\F{(2) $x'(\theta) = -5\sin\theta \le 0$ en $[0, \pi]$, y $x$ pasa de $5$ en $\theta = 0$ a $-5$ en $\theta = \pi$}{$x$ decrece: la curva se recorre de derecha a izquierda}
+\F{\Ini{S}{= \int_{-5}^{5} y\,dx = \int_{\pi}^{0} y\,x'\,d\theta = \int_0^\pi y\,\lvert x' \rvert\,d\theta}}{extremos $x = -5$ en $\theta = \pi$ y $x = 5$ en $\theta = 0$; $-x' = \lvert x' \rvert$}
+\F{\Sig{= \int_0^\pi 3\sin\theta \cdot 5\sin\theta\,d\theta = 15\int_0^\pi \dfrac{1 - \cos 2\theta}{2}\,d\theta}}{$\sin^2\theta = \frac{1}{2}(1 - \cos 2\theta)$}
+\F{\Sig{= 15\left[\dfrac{\theta}{2} - \dfrac{\sin 2\theta}{4}\right]_0^\pi = 15 \cdot \dfrac{\pi}{2} = \dfrac{15\pi}{2}}}{$\sin 2\pi = \sin 0 = 0$}
+\F{Comprobación de tamaño:\newline
+   \M{15 = \dfrac{1}{2}\cdot 10 \cdot 3 < S = \dfrac{15\pi}{2} \approx 23.6 < 10 \cdot 3 = 30}}{la semielipse contiene al triángulo de vértices $(\pm 5, 0)$ y $(0, 3)$ y cabe en el rectángulo $[-5, 5] \times [0, 3]$}
+\F{(3) \Ini{V}{= \pi\int_{-5}^{5} y^2\,dx = \pi\int_0^\pi y^2\,\lvert x' \rvert\,d\theta}}{disco de radio $y$; mismos extremos y mismo cambio de signo que en (2)}
+\F{\Sig{= \pi\int_0^\pi 9\sin^2\theta \cdot 5\sin\theta\,d\theta = 45\pi\int_0^\pi \sin^3\theta\,d\theta}}{$y = 3\sin\theta$ y $\lvert x' \rvert = 5\sin\theta$}
+\F{\Sig{= 45\pi\int_0^\pi \sin\theta\,(1 - \cos^2\theta)\,d\theta}}{$\sin^3\theta = \sin\theta\,(1 - \cos^2\theta)$}
+\F{\Sig{= 45\pi\left[-\cos\theta + \dfrac{\cos^3\theta}{3}\right]_0^\pi}}{primitiva con $u = \cos\theta$}
+\F{\Sig{= 45\pi\left[\left(1 - \dfrac{1}{3}\right) - \left(-1 + \dfrac{1}{3}\right)\right] = 45\pi \cdot \dfrac{4}{3} = 60\pi}}{$\cos\pi = -1$ y $\cos 0 = 1$}
+\F{Comprobación sin parámetro, con $y^2 = 9\bigl(1 - \frac{x^2}{25}\bigr)$:\newline
+   \M{V = 9\pi\int_{-5}^{5}\left(1 - \dfrac{x^2}{25}\right)dx}}{misma integral, ahora en $x$}
+\F{\M{9\pi\left[x - \dfrac{x^3}{75}\right]_{-5}^{5} = 9\pi \cdot \dfrac{20}{3} = 60\pi}}{$\left(5 - \frac{5}{3}\right) - \left(-5 + \frac{5}{3}\right) = \frac{20}{3}$}
+\end{Cuenta}
+\SiSeObtuvo{$S = -\dfrac{15\pi}{2}$ y $V = -60\pi$}{se integró $y\,x'$ de $\theta = 0$ a $\theta = \pi$ sin notar que $x' \le 0$. Al ir de $\theta = 0$ a $\theta = \pi$, $x$ retrocede de $5$ a $-5$ y la integral sale con el signo cambiado: un área o un volumen negativos delatan que hay que invertir los extremos o usar $\lvert x' \rvert$.}
+\SiSeObtuvo{$a = \sqrt{7}$}{se usó $c^2 = a^2 + b^2$, que es la relación de la hipérbola, y resulta $a^2 = c^2 - b^2 = 7$. Ese $a$ es menor que $b = 3$, lo que contradice $a > b$; en la elipse $a^2 = b^2 + c^2 = 25$.}
+\end{SolucionPractica}

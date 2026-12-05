@@ -1,0 +1,8 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "6",
+    "\\dfrac{9}{2}"
+  ],
+  "notas": "b+c=(9,x-12); paralelismo x(x-12)=-36 => (x-6)^2=0, x=6; a=(6,-4); d=(3,y): 18-4y=0 => y=9/2."
+}

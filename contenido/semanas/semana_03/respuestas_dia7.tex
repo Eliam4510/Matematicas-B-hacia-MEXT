@@ -1,0 +1,92 @@
+% =====================================================================
+%  Pistas y respuestas · Día 7 · Semana 3 (Mixto cronometrado)
+%  Soluciones de los cuatro problemas intercalados de dia7.tex.
+% =====================================================================
+\begin{SolucionIntercalado}{1}
+\Pista{Fijar el dominio en la inecuación original antes de agrupar logaritmos: $x - 1 > 0$ y $x + 2 > 0$.}
+\Pista{Expresar $-2\log_4 10$ en base $\frac{1}{2}$ usando $\log_4 10 = \frac{1}{2}\log_2 10$ y $-\log_2 u = \log_{1/2} u$.}
+\Pista{Como la base es $\frac{1}{2} \in (0, 1)$, quitar el logaritmo invierte $\ge$ en $\le$; al final, intersecar con el dominio $x > 1$.}
+\Respuesta{$1 < x \le 3$.}
+\begin{Cuenta}
+\F{Dominio original: $x - 1 > 0$ y $x + 2 > 0$, es decir, $x > 1$}{ambos argumentos positivos}
+\F{\Ini{-2\log_4 10}{= -2 \cdot \dfrac{1}{2}\log_2 10 = -\log_2 10}}{$\log_{2^2} 10 = \frac{1}{2}\log_2 10$ (\VerHerramienta{LOG.ECLOG})}
+\F{\Sig{= \log_{1/2} 10}}{$\log_{1/2} u = -\log_2 u$}
+\F{Con $x > 1$: $\log_{1/2}\bigl((x - 1)(x + 2)\bigr) \ge \log_{1/2} 10$}{producto de argumentos}
+\F{\M{(x - 1)(x + 2) \le 10}}{base $\frac{1}{2} \in (0, 1)$: se invierte el sentido (\VerHerramienta{LOG.INEC})}
+\F{\M{x^2 + x - 12 \le 0 \iff (x + 4)(x - 3) \le 0}}{desarrollo y factorización}
+\F{\M{-4 \le x \le 3}}{cuadrática $\le 0$ entre raíces}
+\F{Intersecando con $x > 1$: $1 < x \le 3$}{el dominio recorta $x \le 1$ y queda estricto en $1$}
+\F{Comprobación: en $x = 3$, $\log_{1/2} 2 + \log_{1/2} 5 = \log_{1/2} 10$; en $x = 2$, $\log_{1/2} 1 + \log_{1/2} 4 = -2 > -\log_2 10$}{igualdad en $3$ y verificación interior}
+\end{Cuenta}
+\SiSeObtuvo{$-4 \le x \le 3$}{se omitió el dominio original $x > 1$; en $x = 0$, $\log_{1/2}(-1)$ no existe.}
+\SiSeObtuvo{$x \ge 3$}{no se invirtió la desigualdad al quitar $\log_{1/2}$, olvidando que $0 < \frac{1}{2} < 1$.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{2}
+\Pista{Reducir cada exponente a la base de su potencia con $\log_{a^k} b^m = \frac{m}{k}\log_a b$.}
+\Pista{Con $M$ entero, calcular $30\log_{10} M$ en función de $\log_{10} 2$ y $\log_{10} 3$, controlando el margen de redondeo $\pm 0.00005$ por logaritmo.}
+\Pista{El número de cifras es $\lfloor \log_{10} M^{30} \rfloor + 1$ y la primera cifra se lee ubicando la parte fraccionaria entre $\log_{10} d$ y $\log_{10}(d + 1)$.}
+\Respuesta{$M = 12$; $M^{30}$ tiene $33$ cifras y su primera cifra es $2$.}
+% verif: M = 12
+\begin{Cuenta}
+\F{\M{\log_4 9 = \log_{2^2} 3^2 = \log_2 3}}{$\log_{a^k} b^m = \frac{m}{k}\log_a b$ (\VerHerramienta{LOG.BASE})}
+\F{\M{\log_9 16 = \log_{3^2} 2^4 = 2\log_3 2 = \log_3 4}}{misma propiedad en el segundo exponente}
+\F{\M{M = 2^{\log_2 3} \cdot 3^{\log_3 4} = 3 \cdot 4 = 12}}{$b^{\log_b u} = u$}
+\F{\Ini{\log_{10}(12^{30})}{= 30\log_{10}(2^2 \cdot 3)}}{propiedad de la potencia}
+\F{\Sig{= 30(2\log_{10} 2 + \log_{10} 3)}}{producto y potencia en $\log_{10}$}
+\F{\Sig{\approx 30(2 \cdot 0.3010 + 0.4771)}}{sustitución de las aproximaciones}
+\F{\Sig{= 30 \cdot 1.0791 = 32.373}}{}
+\F{Margen de error: cada dato dista menos de $0.00005$, luego el error total es menor que $30(2 + 1) \cdot 0.00005 = 0.0045$}{propagación de redondeo}
+\F{\M{32.3685 < \log_{10}(12^{30}) < 32.3775}}{cota segura: $\lfloor \log_{10}(12^{30}) \rfloor = 32$}
+\F{Número de cifras: $32 + 1 = 33$}{\VerHerramienta{LOG.DIG}}
+\F{Parte fraccionaria $r \in (0.3685, 0.3775)$ cumple $\log_{10} 2 < 0.3011 < r < 0.4770 < \log_{10} 3$}{$2 < 10^r < 3$}
+\F{Por tanto, la primera cifra de $12^{30}$ es $2$}{comprobación: $12^{30} \approx 2.37 \times 10^{32}$}
+\end{Cuenta}
+\SiSeObtuvo{$32$ cifras}{se confundió la parte entera $\lfloor \log_{10} N \rfloor = 32$ con el número de cifras, que es $32 + 1 = 33$.}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{3}
+\Pista{Para (a), calcular la pendiente de la cuerda entre $(-2, f(-2))$ y $(4, f(4))$ e igualarla a $f^{\prime}(c) = 3c^2 - 9$; conservar solo el candidato en el abierto $(-2, 4)$.}
+\Pista{En (b), como $f(2) = -8$, reescribir $f(x) + 8 = f(x) - f(2)$ y factorizar el denominador $x^2 - 4$.}
+\Pista{El límite se obtiene cancelando $(x - 2)$ mientras el numerador y el denominador se anulen en $x = 2$, o escribiendo el cociente como $\frac{f(x) - f(2)}{x - 2} \cdot \frac{1}{x + 2}$, cuyo primer factor tiende a $f^{\prime}(2)$ (\VerHerramienta{CAL.LIM}).}
+\Respuesta{(a) $c = 2$; recta tangente $y = 3x - 14$. (b) $\dfrac{3}{4}$.}
+% verif dato: f(x) = x**3 - 9*x + 2
+% verif: m = 3; y = 3*x - 14
+\begin{Cuenta}
+\F{(a) $f$ es un polinomio: es continua en $[-2, 4]$ y derivable en $(-2, 4)$}{hipótesis del TVM (\VerHerramienta{CAL.TVM})}
+\F{$f(-2) = -8 + 18 + 2 = 12$ y $f(4) = 64 - 36 + 2 = 30$}{valores en los extremos}
+\F{Pendiente de la cuerda: \M{m = \dfrac{30 - 12}{4 - (-2)} = \dfrac{18}{6} = 3}}{}
+\F{$f'(x) = 3x^2 - 9$; la condición $f'(c) = m$ da\newline
+   \M{3c^2 - 9 = 3 \iff c^2 = 4 \iff c = \pm 2}}{tangente paralela a la cuerda}
+\F{Se descarta $c = -2$ por ser extremo del intervalo; el único punto en $(-2, 4)$ es $c = 2$}{el TVM exige $c \in (-2, 4)$}
+% verif: c = 2
+\F{\M{f(2) = 8 - 18 + 2 = -8}: tangente $y = 3(x - 2) - 8 = 3x - 14$}{$y = f^{\prime}(2)(x - 2) + f(2)$}
+\F{(b) Como $f(2) = -8$, el límite es una indeterminación $0/0$}{\VerHerramienta{CAL.LIM}}
+\F{\Ini{\lim_{x \to 2} \dfrac{f(x) + 8}{x^2 - 4}}{= \lim_{x \to 2} \left(\dfrac{f(x) - f(2)}{x - 2} \cdot \dfrac{1}{x + 2}\right)}}{$x^2 - 4 = (x - 2)(x + 2)$, $x \neq 2$}
+\F{\Sig{= f'(2) \cdot \dfrac{1}{4} = \dfrac{3}{4}}}{definición de derivada: $f^{\prime}(2) = 3$}
+\F{Comprobación por factorización: $\dfrac{x^3 - 9x + 10}{x^2 - 4} = \dfrac{(x - 2)(x^2 + 2x - 5)}{(x - 2)(x + 2)} \to \dfrac{4 + 4 - 5}{4} = \dfrac{3}{4}$}{coinciden ambos métodos}
+\end{Cuenta}
+\SiSeObtuvo{$c = 1$}{se tomó el punto medio $\frac{-2 + 4}{2} = 1$, que solo vale para parábolas y no para una cúbica (\VerHerramienta{CAL.TANGEN}).}
+\end{SolucionIntercalado}
+
+\begin{SolucionIntercalado}{4}
+\Pista{Para (a), resolver $g^{\prime\prime}(\alpha) = 0$ y aplicar la traslación $Y = X^3 + \frac{g^{\prime\prime}(\alpha)}{2}X^2 + g^{\prime}(\alpha)X$.}
+\Pista{Para (b), factorizar $g^{\prime}(x)$ para hallar los puntos críticos en $(-3, 5)$ y evaluar $g$ tanto en los críticos como en los extremos $-3$ y $5$.}
+\Pista{El intervalo $[-3, 5]$ es simétrico respecto a la abscisa de inflexión $\alpha$, lo que permite comprobar el empate de extremos.}
+\Respuesta{(a) Punto de inflexión $(1, -6)$; ecuación trasladada $Y = X^3 - 12X$. (b) Máximo global $10$ (en $x = -1$ y $x = 5$); mínimo global $-22$ (en $x = -3$ y $x = 3$).}
+% verif dato: g(x) = x**3 - 3*x**2 - 9*x + 5
+\begin{Cuenta}
+\F{(a) $g'(x) = 3x^2 - 6x - 9 = 3(x + 1)(x - 3)$ y $g''(x) = 6x - 6$}{primera y segunda derivada}
+\F{\M{g''(\alpha) = 0 \iff 6\alpha - 6 = 0 \iff \alpha = 1}}{punto de inflexión (\VerHerramienta{CAL.INFLEX})}
+\F{$g(1) = 1 - 3 - 9 + 5 = -6$ y $g'(1) = 3(2)(-2) = -12$}{punto de inflexión $(1, -6)$}
+\F{Al trasladar $(1, -6)$ al origen ($x = X + 1$, $y = Y - 6$):\newline
+   \M{Y = X^3 + \dfrac{g''(1)}{2}X^2 + g'(1)X = X^3 - 12X}}{función impar sin término $X^2$}
+\F{(b) En $(-3, 5)$, $g'(x) = 3(x + 1)(x - 3) = 0$ da $x = -1$ y $x = 3$}{ambos críticos están en $(-3, 5)$}
+\F{Signo de $g'$: positivo en $[-3, -1)$, negativo en $(-1, 3)$ y positivo en $(3, 5]$}{máximo local en $-1$, mínimo local en $3$ (\VerHerramienta{CAL.CUBICA})}
+\F{\M{g(-3) = -22,\quad g(-1) = 10}\newline
+   \M{g(3) = -22,\quad g(5) = 10}}{comparación de críticos y extremos (\VerHerramienta{CAL.EXTR})}
+\F{Máximo global $10$ en $x = -1$ y $x = 5$; mínimo global $-22$ en $x = -3$ y $x = 3$}{empate en ambos extremos}
+\F{Comprobación $2:1$: de $-1$ a $3$ hay $4$; $3 + \dfrac{4}{2} = 5$ repite $g(-1) = 10$, y $-1 - \dfrac{4}{2} = -3$ repite $g(3) = -22$}{\VerProfundizar{B2014-3}}
+\end{Cuenta}
+\SiSeObtuvo{máximo solo en $x = -1$ y mínimo solo en $x = 3$}{se tomaron los extremos locales sin evaluar las fronteras $x = -3$ y $x = 5$, donde se repiten $-22$ y $10$.}
+\end{SolucionIntercalado}

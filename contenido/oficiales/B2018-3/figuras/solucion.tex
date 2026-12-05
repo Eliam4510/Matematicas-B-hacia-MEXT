@@ -1,0 +1,40 @@
+% Figura lateral · MEXT 2018 · Sección 3 (B2018-3)
+% f(x) = arctan x (trazo principal), g(x) = arctan(1/x) (referencia discontinua) y la
+% suma f + g = pi/2 (azul); f y g se cortan en (1, pi/4). Ventana x en [-0.6, 4.5],
+% y en [-0.2, 1.85]. Escala x = 7.2 mm, y = 17.5 mm: ancho de los ejes 36.7 mm (con el rótulo x, unos 40 mm <= 41.9 mm).
+% pgfplots calcula atan en grados: rad(atan(x)) lo pasa a radianes.
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=7.2mm, y=17.5mm,
+  xmin=-0.6, xmax=4.5, ymin=-0.2, ymax=1.85,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.04)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% guías punteadas hasta el punto (1, pi/4)
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:1,0) -- (axis cs:1,0.7853982)
+  (axis cs:0,0.7853982) -- (axis cs:1,0.7853982);
+% suma f + g = pi/2 (elemento buscado: azul continuo)
+\addplot[line width=.9pt, color=azul, domain=0:4.5, samples=2] {1.5707963};
+% g (referencia discontinua)
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=0.04:4.4, samples=120, smooth]
+  {rad(atan(1/x))};
+% f (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=0:4.4, samples=100, smooth] {rad(atan(x))};
+% punto de corte (resultado: azul relleno)
+\fill[color=azul] (axis cs:1,0.7853982) circle[radius=.65mm];
+% rótulos
+\node[anchor=north, inner sep=1.2pt, yshift=-.5mm] at (axis cs:1,0) {$1$};
+\node[anchor=east, inner sep=1.4pt] at (axis cs:0,0.7853982) {$\frac{\pi}{4}$};
+\node[anchor=east, inner sep=1.4pt] at (axis cs:0,1.5707963) {$\frac{\pi}{2}$};
+\node[anchor=north west, inner sep=1.2pt] at (axis cs:0,0) {O};
+\node[anchor=north, inner sep=1pt, text=tinta] at (axis cs:3.7,1.27) {$f$};
+\node[anchor=south, inner sep=1pt, text=gris60] at (axis cs:3.1,0.34) {$g$};
+\node[anchor=south, inner sep=1.2pt, text=azul] at (axis cs:2.2,1.5707963) {$C$};
+\end{axis}
+\end{tikzpicture}%

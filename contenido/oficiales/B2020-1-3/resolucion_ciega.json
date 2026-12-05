@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "-\\dfrac{1}{2}",
+  "0"
+ ],
+ "notas": "Con t=x^2, exactamente dos soluciones reales solo si t^2+at+b=0 tiene raiz doble positiva: b=a^2/4, a<0. a+2b=(a+1)^2/2-1/2, min -1/2 en a=-1. a-b=a-a^2/4 en (-inf,0), techo 0 no alcanzado, luego max del techo es 0."
+}

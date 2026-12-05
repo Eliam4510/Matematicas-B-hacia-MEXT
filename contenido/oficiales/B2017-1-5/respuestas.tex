@@ -1,0 +1,93 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2017 · Sección 1 · Pregunta 5 (B2017-1-5)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{La suma de los coeficientes binomiales de una fila es una potencia de $2$.}
+\Pista{Escribir cada término como $\binom{12}{k}\,1^{12-k}\,1^k$ y aplicar el teorema del binomio.}
+\Respuesta{\Valor{1}{4096}}
+\begin{Cuenta}
+\F{\Ini[Suma:]{\sum_{k=0}^{12} \binom{12}{k}}{= \sum_{k=0}^{12} \binom{12}{k}\,1^{12-k}\,1^{k}}}{las potencias de 1 valen 1}
+\F{\Sig{= (1 + 1)^{12} = 2^{12} = 4096}}{teorema del binomio con $a = b = 1$; $2^{12} = (2^6)^2 = 64^2$}
+\F{Comprobación: \M{2\,(1 + 12 + 66 + 220 + 495 + 792) + 924 = 4096}}{fila 12 del triángulo de Pascal: trece términos simétricos; el central, 924, figura una vez}
+\end{Cuenta}
+\SiSeObtuvo{$4095$}{se omitió el término $k = 0$, $\binom{12}{0} = 1$: la suma empieza en $k = 0$ y tiene trece términos.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Sin el término $k = 0$ no es todavía un binomio; completarlo y restarlo después.}
+\Pista{La suma completa es $(1 + 2)^8$, por el teorema del binomio con $a = 1$ y $b = 2$.}
+\Respuesta{$S = 6560$.}
+\begin{Cuenta}
+\F{\Ini[Suma completa:]{\sum_{k=0}^{8} \binom{8}{k}\,2^k}{= \sum_{k=0}^{8} \binom{8}{k}\,1^{8-k}\,2^{k}}}{las potencias de 1 valen 1}
+\F{\Sig{= (1 + 2)^8 = 3^8 = 6561}}{teorema del binomio con $a = 1$, $b = 2$}
+\F{Término que falta: $\binom{8}{0}\,2^0 = 1$}{$k = 0$}
+\F{\M{S = 6561 - 1 = 6560}}{suma completa menos el término $k = 0$}
+\F{Comprobación, términos $\binom{8}{k}\,2^k$ con $k = 1, 2, 3, 4$:\newline
+   \M{16 + 112 + 448 + 1120 = 1696}}{$8 \cdot 2,\ 28 \cdot 4,\ 56 \cdot 8,\ 70 \cdot 16$}
+\F{Con $k = 5, 6, 7, 8$:\newline
+   \M{1792 + 1792 + 1024 + 256 = 4864}}{$56 \cdot 32,\ 28 \cdot 64,\ 8 \cdot 128,\ 256$}
+\F{\M{1696 + 4864 = 6560}}{coincide con $S$}
+\end{Cuenta}
+\SiSeObtuvo{$6561$}{se calculó la suma completa, desde $k = 0$, sin restar el término $1$ que el enunciado excluye.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Evaluar el polinomio en un valor de $x$ que convierta cada $a_k x^k$ en $a_k$.}
+\Pista{Con $x = 1$ se obtiene la suma de todos los coeficientes; con $x = -1$, la suma con signos alternados.}
+\Pista{Sumando las dos igualdades se cancelan los coeficientes de índice impar.}
+\Respuesta{$a_0 + a_1 + \cdots + a_9 = 19683$ y $a_0 + a_2 + a_4 + a_6 + a_8 = 9841$.}
+\begin{Cuenta}
+\F{Sea $P(x) = (1 + 2x)^9 = a_0 + a_1 x + a_2 x^2 + \cdots + a_9 x^9$}{identidad: vale para todo $x$}
+\F{\M{P(1) = a_0 + a_1 + \cdots + a_9 = (1 + 2)^9 = 3^9 = 19683}}{evaluar en $x = 1$}
+\F{\M{P(-1) = a_0 - a_1 + a_2 - \cdots - a_9 = (1 - 2)^9 = -1}}{$x = -1$: los coeficientes de índice impar cambian de signo; $(-1)^9 = -1$}
+\F{\M{P(1) + P(-1) = 2\,(a_0 + a_2 + a_4 + a_6 + a_8)}}{los de índice impar se cancelan}
+\F{\M{a_0 + a_2 + a_4 + a_6 + a_8 = \dfrac{19683 + (-1)}{2} = 9841}}{despejar}
+\F{Comprobación: $a_k = \dbinom{9}{k}\,2^k$, de donde\newline
+   \M{1 + 144 + 2016 + 5376 + 2304 = 9841}}{$a_0 = 1$, $a_2 = 36 \cdot 4$, $a_4 = 126 \cdot 16$, $a_6 = 84 \cdot 64$, $a_8 = 9 \cdot 256$}
+\end{Cuenta}
+\SiSeObtuvo{$9842$}{se tomó $P(-1) = +1$. Pero $(1 - 2)^9 = (-1)^9 = -1$: con exponente impar, el signo se conserva.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Escribir los tres coeficientes con $\binom{n}{k}$. Tres términos consecutivos están en progresión aritmética cuando el central es la media de los extremos: $2 \cdot (\text{central}) = (\text{primero}) + (\text{tercero})$.}
+\Pista{Dividir entre los factores comunes de los coeficientes binomiales: queda una ecuación de segundo grado en $n$.}
+\Pista{La ecuación es de segundo grado en $n$ (\VerHerramienta{CUA.DISC}): que tenga solución entera depende de que el discriminante sea un cuadrado perfecto. Para (2), plantear lo mismo con $x^2$, $x^3$ y $x^4$.}
+\Respuesta{(1) $n = 7$, con razón $14$. (2) No existe tal $n$.}
+\begin{Cuenta}
+\F{(1) \M{2\binom{n}{2} = \binom{n}{1} + \binom{n}{3}},\ es decir,\newline
+   \M{n(n - 1) = n + \dfrac{n(n - 1)(n - 2)}{6}}}{el central es la media de los extremos; $\binom{n}{2} = \dfrac{n(n - 1)}{2}$}
+\F{\M{n - 1 = 1 + \dfrac{(n - 1)(n - 2)}{6}}}{dividir entre $n \neq 0$}
+\F{\M{6n - 6 = 6 + n^2 - 3n + 2 \iff n^2 - 9n + 14 = 0}}{multiplicar por $6$ y agrupar}
+\F{\M{D = 81 - 56 = 25 = 5^2,\quad n = \dfrac{9 \pm 5}{2}}, es decir, $n = 7$ o $n = 2$}{discriminante cuadrado perfecto: raíces enteras}
+\F{$n = 2$ no cumple $n \ge 3$: el desarrollo no tiene término en $x^3$}{$\binom{2}{3} = 0$}
+\F{Con $n = 7$ los coeficientes son $7$, $21$ y $35$, y\newline
+   \M{21 - 7 = 35 - 21 = 14}}{comprobación; razón $14$}
+\F{(2) \M{2\binom{n}{3} = \binom{n}{2} + \binom{n}{4}},\ es decir,\newline
+   \M{\dfrac{n - 2}{3} = \dfrac{1}{2} + \dfrac{(n - 2)(n - 3)}{24}}}{dividir entre $n(n - 1) \neq 0$}
+\F{\M{8(n - 2) = 12 + (n - 2)(n - 3)}}{multiplicar por $24$}
+\F{\M{n^2 - 13n + 34 = 0}}{agrupar: $8n - 16 = n^2 - 5n + 18$}
+\F{\M{D = 169 - 136 = 33,\quad n = \dfrac{13 \pm \sqrt{33}}{2}}}{$33$ no es un cuadrado perfecto}
+\F{Como $5 < \sqrt{33} < 6$, las raíces están entre $3.5$ y $4$ y entre $9$ y $9.5$: ninguna es entera}{no existe tal $n$}
+\end{Cuenta}
+\SiSeObtuvo{$n = 2$ y $n = 7$ en (1)}{no se descartó $n = 2$. Para $n = 2$ el coeficiente de $x^3$ es $0$ y los tres coeficientes serían $2$, $1$ y $0$; el enunciado exige que $x^3$ aparezca, es decir, $n \ge 3$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Escribir cada sumando como $\binom{n}{k}\,1^{n-k}\,6^k$: la suma es el desarrollo de una potencia del binomio (\VerHerramienta{ALG.BINOM}).}
+\Pista{Resulta $7^n = 2401$: descomponer $2401$ en factores primos. En (2), la suma es $(1 + a)^4$.}
+\Pista{En (2), una potencia de exponente par admite dos bases reales opuestas.}
+\Respuesta{(1) $n = 4$. (2) $a = 4$ o $a = -6$.}
+\begin{Cuenta}
+\F{(1) \M{\mathop{\sum}_{k=0}^{n} \binom{n}{k}\,6^k = (1 + 6)^n = 7^n}}{teorema del binomio con $a = 1$, $b = 6$}
+\F{\M{7^n = 2401 = 49^2 = 7^4}}{$2401 = 49 \cdot 49$}
+\F{\M{n = 4}}{$n \mapsto 7^n$ es estrictamente creciente: un solo $n$}
+\F{Comprobación: \M{1 + 4 \cdot 6 + 6 \cdot 36 + 4 \cdot 216 + 1296 = 2401}}{$\binom{4}{k}\,6^k$ para $k = 0, \dots, 4$}
+\F{(2) \M{\mathop{\sum}_{k=0}^{4} \binom{4}{k}\,a^k = (1 + a)^4 = 625}}{teorema del binomio con $b = a$, $n = 4$}
+\F{\M{(1 + a)^4 = 5^4 \iff (1 + a)^2 = 25}}{$(1 + a)^2 \ge 0$: la raíz cuadrada $-25$ no es posible}
+\F{\M{1 + a = 5 \ \text{o}\ 1 + a = -5},\ es decir, $a = 4$ o $a = -6$}{dos soluciones reales: exponente par}
+\F{\M{(1 + 4)^4 = 625 = (1 - 6)^4}}{comprobación de las dos}
+\end{Cuenta}
+\SiSeObtuvo{$a = 4$ solamente en (2)}{se tomó solo la base positiva, $1 + a = 5$. Como el exponente es par, $1 + a = -5$ también da $(-5)^4 = 625$.}
+\end{SolucionPractica}

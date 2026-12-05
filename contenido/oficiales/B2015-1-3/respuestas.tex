@@ -1,0 +1,103 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2015 · Sección 1 · Pregunta 3 (B2015-1-3)
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{El argumento del logaritmo es $u + \sqrt{u^2 + 1}$ con $u = 2x$.}
+\Pista{$3^y$ es el argumento mismo y $3^{-y}$ es su recíproco, que es el conjugado.}
+\Respuesta{\Valor{1}{4}}
+% verif dato: y = log(2*x + sqrt(4*x**2 + 1), 3)
+\begin{Cuenta}
+\F{\M{3^y = 3^{\log_3\left(2x + \sqrt{4x^2 + 1}\right)} = 2x + \sqrt{4x^2 + 1}}}{$b^{\log_b u} = u$ para $u$ positivo}
+\F{\M{\bigl(2x + \sqrt{4x^2 + 1}\bigr)\bigl(\sqrt{4x^2 + 1} - 2x\bigr)}}{diferencia de cuadrados}
+\F{\SigA{= (4x^2 + 1) - 4x^2 = 1}}{}
+\F{\M{3^{-y} = \dfrac{1}{3^y} = \sqrt{4x^2 + 1} - 2x}}{recíprocos}
+\F{\Ini{3^y - 3^{-y}}{= \bigl(2x + \sqrt{4x^2 + 1}\bigr) - \bigl(\sqrt{4x^2 + 1} - 2x\bigr)}}{sustituir}
+\F{\Sig{= 4x}}{los radicales se cancelan}
+\end{Cuenta}
+\SiSeObtuvo{2}{se copió el resultado del oficial; aquí el argumento lleva $2x$ y la diferencia es $2 \cdot 2x = 4x$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Poner $t = 2^y$, que es positivo: la ecuación se convierte en una cuadrática en $t$.}
+\Pista{Multiplicar por $t$, resolver la ecuación de segundo grado y descartar la raíz negativa antes de tomar logaritmos.}
+\Respuesta{$y = \log_2\bigl(x + \sqrt{x^2 + 3}\bigr)$.}
+% verif dato: y = log(x + sqrt(x**2 + 3), 2); t = x + sqrt(x**2 + 3)
+\begin{Cuenta}
+\F{\M{t - \dfrac{3}{t} = 2x}, con $t = 2^y > 0$}{cambio de variable}
+\F{\M{t^2 - 2xt - 3 = 0}}{multiplicar por $t$}
+\F{\M{\dfrac{D}{4} = x^2 + 3 > 0}}{dos raíces reales para todo $x$}
+\F{\M{t = x \pm \sqrt{x^2 + 3}}}{fórmula cuadrática}
+\F{\M{x - \sqrt{x^2 + 3} < 0}: se descarta}{$t > 0$ y $\sqrt{x^2 + 3} > \lvert x \rvert \ge x$}
+\F{\M{2^y = x + \sqrt{x^2 + 3}}, de donde $y = \log_2\bigl(x + \sqrt{x^2 + 3}\bigr)$}{definición de logaritmo}
+% verif: limpiar
+% verif dato: x = 1/4; y = 1
+\F{Comprobación con $x = \dfrac{1}{4}$: $2^y = 2$, $y = 1$ y $2 - \dfrac{3}{2} = \dfrac{1}{2} = 2 \cdot \dfrac{1}{4}$}{$\sqrt{x^2 + 3} = \dfrac{7}{4}$}
+\end{Cuenta}
+\SiSeObtuvo{$y = \log_2\bigl(x - \sqrt{x^2 + 3}\bigr)$}{ese argumento es negativo para todo $x$ real y el logaritmo no existe: la raíz con signo menos se descarta porque $2^y > 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{$5^y$ es el argumento, y $5^{-y}$ es su recíproco: aquí es el conjugado con signo menos.}
+\Pista{En (2), la diferencia de las dos potencias es $2\sqrt{x^2 - 1}$: despejar el radical.}
+\Respuesta{(1) $2x$. (2) $x = \frac{5}{3}$ y $5^y = 3$.}
+% verif dato: y = log(x + sqrt(x**2 - 1), 5)
+\begin{Cuenta}
+\F{\Ini[(1)]{5^y}{= x + \sqrt{x^2 - 1}}}{$b^{\log_b u} = u$; $u > 0$ si $x \ge 1$}
+\F{\M{\bigl(x + \sqrt{x^2 - 1}\bigr)\bigl(x - \sqrt{x^2 - 1}\bigr) = x^2 - (x^2 - 1) = 1}}{diferencia de cuadrados}
+\F{\M{5^{-y} = \dfrac{1}{5^y} = x - \sqrt{x^2 - 1}}}{recíprocos; es positivo, pues $x > \sqrt{x^2 - 1}$}
+\F{\M{5^y + 5^{-y} = 2x}}{los radicales se cancelan}
+\F{\M{5^y - 5^{-y} = 2\sqrt{x^2 - 1}}}{ahora se cancelan los $x$}
+% verif: limpiar
+% verif dato: x = 5/3; y = log(3, 5)
+\F{(2) \M{2\sqrt{x^2 - 1} = \dfrac{8}{3}}, de donde $\sqrt{x^2 - 1} = \dfrac{4}{3}$}{la diferencia obtenida en (1)}
+\F{\M{x^2 = 1 + \dfrac{16}{9} = \dfrac{25}{9}}, de donde $x = \dfrac{5}{3}$}{$x \ge 1$: se descarta $-\dfrac{5}{3}$}
+\F{\M{5^y = \dfrac{5}{3} + \dfrac{4}{3} = 3}}{sustituir en (1)}
+\F{Comprobación: $3 - \dfrac{1}{3} = \dfrac{8}{3}$}{$5^{-y} = \dfrac{1}{3}$}
+\end{Cuenta}
+\SiSeObtuvo{$x = \pm\frac{5}{3}$}{la hipótesis $x \ge 1$ descarta $x = -\frac{5}{3}$, que haría negativo el argumento del logaritmo: $-\frac{5}{3} + \frac{4}{3} = -\frac{1}{3}$. El radicando no es el obstáculo, pues $x^2 - 1 \ge 0$ si $\lvert x \rvert \ge 1$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{$2^{-y}$ se obtiene sin calcular $y$: es el recíproco de $2^y = x + \sqrt{x^2 + 1}$, es decir, su conjugado.}
+\Pista{Queda una desigualdad con un radical (\VerHerramienta{ALG.RAD}): aislar $\sqrt{x^2 + 1}$ y elevar al cuadrado solo donde los dos miembros sean no negativos.}
+\Pista{El miembro de la izquierda es positivo: antes de elevar al cuadrado hay que exigir que el de la derecha también lo sea.}
+\Respuesta{$x \ge \dfrac{4}{3}$.}
+% verif dato: y = log(x + sqrt(x**2 + 1), 2)
+\begin{Cuenta}
+\F{\M{2^y = x + \sqrt{x^2 + 1}} y \M{2^{-y} = \sqrt{x^2 + 1} - x}}{$b^{\log_b u} = u$; los conjugados son recíprocos, su producto vale 1}
+% verif: limpiar
+\F{\M{\sqrt{x^2 + 1} - x \le \dfrac{1}{3} \iff \sqrt{x^2 + 1} \le x + \dfrac{1}{3}}}{pasar $x$ al segundo miembro}
+\F{Hace falta \M{x + \dfrac{1}{3} \ge 0}, es decir, $x \ge -\dfrac{1}{3}$}{una raíz no es menor que un número negativo}
+\F{Con $x \ge -\frac{1}{3}$: \M{\sqrt{x^2 + 1} \le x + \dfrac{1}{3} \iff x^2 + 1 \le \left(x + \dfrac{1}{3}\right)^2}}{los dos miembros son no negativos: elevar al cuadrado conserva el orden}
+\F{\M{x^2 + 1 \le x^2 + \dfrac{2x}{3} + \dfrac{1}{9} \iff \dfrac{8}{9} \le \dfrac{2x}{3}}}{desarrollar y cancelar $x^2$}
+\F{\M{\dfrac{8}{9} \le \dfrac{2x}{3} \iff x \ge \dfrac{4}{3}}}{multiplicar por $\frac{3}{2}$}
+\F{\M{\dfrac{4}{3} \ge -\dfrac{1}{3}}: todos los $x \ge \frac{4}{3}$ cumplen también la primera condición}{intersección de las dos condiciones}
+\F{Comprobación: con $x = \dfrac{4}{3}$, \M{\sqrt{x^2 + 1} = \dfrac{5}{3}} y \M{2^{-y} = \dfrac{5}{3} - \dfrac{4}{3} = \dfrac{1}{3}}}{el extremo: la igualdad se alcanza}
+\end{Cuenta}
+El resultado es coherente con la monotonía: $2^{-y} = \sqrt{x^2 + 1} - x$ decrece al aumentar $x$ (con $x = 0$ vale 1), de modo que la desigualdad $\le \frac{1}{3}$ se cumple desde el extremo $x = \frac{4}{3}$ hacia la derecha.
+\SiSeObtuvo{$x \le \dfrac{4}{3}$}{sentido invertido: $2^{-y}$ no crece con $x$, decrece. Con $x = 0$ vale 1, que no es menor que $\frac{1}{3}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{$2^y$ es el argumento mismo y $2^{-y}$ es su recíproco, que es el conjugado: restarlos elimina el radical y deja $x$.}
+\Pista{En (1), despejar $x$ en función de $y$ y sustituir $y = 3$.}
+\Pista{En (2), $\sqrt{(-x)^2 + 1} = \sqrt{x^2 + 1}$: el argumento que corresponde a $-x$ es el conjugado del que corresponde a $x$, es decir, su recíproco. El logaritmo de un recíproco cambia de signo.}
+\Respuesta{(1) $x = \dfrac{63}{16}$. (2) El argumento que corresponde a $-x$ es el recíproco del que corresponde a $x$, de modo que su logaritmo es $-y$; para $y = -3$, $x = -\dfrac{63}{16}$.}
+% verif dato: y = log(x + sqrt(x**2 + 1), 2)
+\begin{Cuenta}
+\F{\M{2^y = x + \sqrt{x^2 + 1}} y \M{2^{-y} = \sqrt{x^2 + 1} - x}}{$b^{\log_b u} = u$; los conjugados son recíprocos, su producto vale 1}
+\F{\M{2^y - 2^{-y} = 2x}, de donde \M{x = \dfrac{2^y - 2^{-y}}{2}}}{restar: los radicales se cancelan}
+% verif: limpiar
+\F{(1) $y = 3$: \M{x = \dfrac{2^3 - 2^{-3}}{2} = \dfrac{8 - 1/8}{2} = \dfrac{63}{16}}}{sustituir; $8 - \frac{1}{8} = \frac{63}{8}$}
+\F{Comprobación: \M{\sqrt{\left(\dfrac{63}{16}\right)^2 + 1} = \dfrac{65}{16}} y \M{\dfrac{63}{16} + \dfrac{65}{16} = 8 = 2^3}}{$63^2 + 16^2 = 65^2$: el argumento del logaritmo es $2^3$}
+\F{(2) Argumento para $-x$: \M{-x + \sqrt{(-x)^2 + 1} = \sqrt{x^2 + 1} - x}}{$(-x)^2 = x^2$: el radical no cambia}
+\F{\M{\sqrt{x^2 + 1} - x = \dfrac{1}{x + \sqrt{x^2 + 1}}}}{conjugados: su producto es $(x^2 + 1) - x^2 = 1$}
+\F{Si a $x$ le corresponde $y$, a $-x$ le corresponde \M{\log_2 \dfrac{1}{x + \sqrt{x^2 + 1}} = -\log_2\bigl(x + \sqrt{x^2 + 1}\bigr) = -y}}{$\log_b \frac{1}{u} = -\log_b u$}
+\F{Por (1), a $\dfrac{63}{16}$ le corresponde $y = 3$; entonces a $-\dfrac{63}{16}$ le corresponde $y = -3$}{la propiedad recién demostrada, sin repetir la cuenta}
+\F{Comprobación: \M{-\dfrac{63}{16} + \dfrac{65}{16} = \dfrac{2}{16} = \dfrac{1}{8} = 2^{-3}}}{el radical es el mismo que en (1)}
+\F{Con la fórmula general: \M{x = \dfrac{2^{-3} - 2^{3}}{2} = -\dfrac{63}{16}}}{el mismo valor por el otro camino}
+\end{Cuenta}
+Cada respuesta es única. Con $t = 2^y > 0$, la condición $x + \sqrt{x^2 + 1} = t$ equivale a $\sqrt{x^2 + 1} = t - x$ y, al elevar al cuadrado, a $x^2 + 1 = t^2 - 2tx + x^2$, de donde $x = \frac{t^2 - 1}{2t}$. Esa solución sirve, porque $t - x = \frac{t^2 + 1}{2t} > 0$: no hay raíz extraña, y no hay otra. Por eso el valor $-\frac{63}{16}$ que da la simetría de (2) es el único con $y = -3$. La propiedad de (2) dice que $y$ es una función impar de $x$: su gráfica es simétrica respecto del origen, y para hallar el $x$ de un valor negativo de $y$ basta el de su opuesto.
+\SiSeObtuvo{$x = \dfrac{63}{8}$}{se tomó la diferencia $2^y - 2^{-y} = \frac{63}{8}$ como el valor de $x$, pero esa diferencia es $2x$.}
+\end{SolucionPractica}

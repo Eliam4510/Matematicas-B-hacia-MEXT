@@ -1,0 +1,60 @@
+% =====================================================================
+%  Cara B · MEXT 2015 · Sección 1 · Pregunta 4 (B2015-1-4)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+Se pide el dominio máximo real de una composición de cinco logaritmos anidados. MEXT evalúa dos propiedades esenciales: todo logaritmo $\log_b u$ exige argumento estrictamente positivo ($u > 0$), y las bases mayores que $1$ conservan el sentido de la desigualdad por ser estrictamente crecientes (\VerHerramienta{LOG.INEC}). En lugar de acotar capa por capa desde el interior, conviene \idea{desanidar de afuera hacia adentro}: cada paso produce una cota positiva que garantiza automáticamente la existencia de todas las capas restantes.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{Dominio del $\log_2$ exterior: \M{\log_3\bigl(\log_2(\log_3(\log_2 x))\bigr) > 0}}{todo argumento de logaritmo es positivo}
+\F{\M{\iff \log_2\bigl(\log_3(\log_2 x)\bigr) > 3^0 = 1}}{$\log_3$ es estrictamente creciente ($3 > 1$); la cota $1 > 0$ ya incluye el dominio de esta capa}
+\F{\M{\iff \log_3(\log_2 x) > 2^1 = 2}}{$\log_2$ es estrictamente creciente ($2 > 1$); $2 > 0$}
+\F{\M{\iff \log_2 x > 3^2 = 9}}{$\log_3$ es estrictamente creciente ($3 > 1$); $9 > 0$}
+\F{\M{\iff x > 2^9 = 512}}{$\log_2$ es estrictamente creciente ($2 > 1$); $512 > 0$}
+\F{Las otras cuatro condiciones ($x > 8$, $x > 2$, $x > 1$, $x > 0$) quedan implicadas por $x > 512$}{las cotas $1$, $2$, $9$ y $512$ son positivas}
+\F{Comprobación en la frontera $x = 512$: $\log_2 512 = 9 \to \log_3 9 = 2 \to \log_2 2 = 1 \to \log_3 1 = 0$, luego $\log_2 0$ no existe}{para $x > 512$, cada valor sube estrictamente}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{512}}
+
+\begin{Discusion}
+\Apartado{Generalización: $n$ logaritmos anidados}Para $f(x) = \log_{b_1}\bigl(\log_{b_2}(\dots(\log_{b_n} x)\dots)\bigr)$ con todas las bases $b_i > 1$ ($n \ge 2$), el argumento exterior exige $\log_{b_2}(\dots(\log_{b_n} x)\dots) > 0$. Ni $b_1$ ni el valor concreto de $b_2 > 1$ alteran el umbral (pues $b_2^0 = 1$):
+% verif: limpiar
+\begin{Cuenta}
+\F{Si $n = 2$: $\log_{b_2} x > 0 \iff x > b_2^0 = 1$}{dominio independiente de $b_1$ y $b_2 > 1$}
+\F{Si $n \ge 3$: la condición $\log_{b_2}(\dots) > 0$ da $\log_{b_3}(\dots) > b_2^0 = 1$}{$b_2 > 1$ conserva el sentido}
+\F{Tras los $n - 2$ pasos restantes queda $x > b_n^{\,b_{n-1}^{\,\cdot^{\,\cdot^{\,b_3}}}}$}{torre de exponentes desde $b_3$ hasta $b_n$}
+\F{Con $n = 5$ y $(b_1, b_2, b_3, b_4, b_5) = (2, 3, 2, 3, 2)$: $x > 2^{3^2} = 2^9 = 512$}{la respuesta del problema}
+\end{Cuenta}
+Con bases $b > 1$, cada paso, $\log_b X > c \iff X > b^c$, es la versión con desigualdad de $\log_b X = c \iff X = b^c$ (\VerProblema{B2023-1-1}) y trae el dominio incluido, porque $b^c > 0$. Cuando alguna base interior ($i \ge 2$) satisface $0 < b_i < 1$, el sentido se invierte en esa capa y la condición $\log_{b_i} u > c$ da $0 < u < b_i^c$, de modo que la semirrecta puede convertirse en un intervalo acotado (si solo $0 < b_1 < 1$, la condición exterior sigue siendo $\log_{b_2}(\dots) > 0$ y el dominio no cambia).
+
+\Apartado{Desanidar desde fuera frente a calcular desde dentro}
+\begin{MetodoDirecto}{Desanidar de afuera hacia adentro}{≈ 1 min · una sola cadena de equivalencias}
+Partir de $\log_3(\dots) > 0$ e ir despejando base por base: $0 \to 1 \to 2 \to 9 \to 512$, como en la Solución.
+\end{MetodoDirecto}
+\TituloMetodo{Calcular capa por capa desde dentro}{≈ 2.5 min · cinco intersecciones explícitas}
+\begin{Cuenta}
+\F{$x > 0$; $\log_2 x > 0 \iff x > 1$; $\log_3(\log_2 x) > 0 \iff x > 2$}{primeras tres condiciones}
+\F{En $x > 2$: $\log_2\bigl(\log_3(\log_2 x)\bigr) > 0 \iff \log_3(\log_2 x) > 1$}{cuarta condición, paso 1}
+\F{\M{\iff \log_2 x > 3 \iff x > 8}}{cuarta condición, paso 2}
+\F{Quinta condición: $\log_3(\dots) > 0 \iff x > 512$; intersección: $x > 512$}{$512 > 8 > 2 > 1 > 0$}
+\end{Cuenta}
+Ambos métodos coinciden, pero ir de afuera hacia adentro ahorra resolver cuatro desigualdades auxiliares intermedias.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Imponer la positividad solo hasta el argumento del penúltimo logaritmo: $\log_2(\log_3(\log_2 x)) > 0$, que da $x > 2^3 = 8$ (o quedarse en $\log_2 x > 0$, es decir, $x > 1$), y olvidar que el $\log_2$ exterior exige $\log_3(\dots) > 0$.}
+\DondeError{Cada uno de los cinco logaritmos impone su propia positividad. Si se toma $x = 16 > 8$, $\log_2 16 = 4$ y $\log_3 4$ queda entre $1$ y $2$, por lo que $\log_2(\log_3 4) < 1$ y $\log_3(\log_2(\log_3 4)) < 0$: el $\log_2$ exterior no existe en $\mathbb{R}$.}
+\Comprobacion{Contar las capas: en la frontera correcta, el $0$ aparece como argumento del logaritmo exterior tras aplicar los cuatro interiores, como en la Solución. Con $8$ aparece una capa antes ($8 \to 3 \to 1 \to 0$): falta una condición. En cambio, $x = 2^{27} > 512$ da $27 \to 3 \to \log_2 3 > 1$, con todos los argumentos positivos.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla El dominio de una composición de logaritmos exige que el argumento de cada logaritmo sea estrictamente positivo ($> 0$, nunca $\ge 0$).
+\Regla Si todas las bases son mayores que $1$, desanidar desde el logaritmo exterior hacia el interior convierte las $n$ condiciones en una única cadena de equivalencias estrictas.
+\Regla Con base mayor que $1$, $\log_b u > c$ ya implica $u > 0$, porque $u > b^c > 0$; en cambio, $\log_b u < c$ obliga a escribir aparte $u > 0$, como en \VerProblema{B2014-1-4} y \VerProblema{B2008-1-3}.
+\end{LoQueTeLlevas}

@@ -1,0 +1,47 @@
+\begin{Estrategia}
+«The digits 1 through 9 have all been used» y las nueve posiciones exigen usar cada cifra una vez. MEXT evalúa si se pueden fijar los pares de una resta antes de ordenarlos. Al sumar la diferencia al sustraendo, cualquier primer acarreo produciría un cero. Se obtienen así columnas equivalentes que se cuentan con \VerHerramienta{CMB.PERM}.
+\end{Estrategia}
+
+\begin{Solucion}
+Llamemos $S$ al sustraendo y $M$ al minuendo. La resta equivale a escribir $M$ como una suma.
+\begin{Cuenta}
+\F{$M=S+11111$}{la diferencia es fija}
+\F{Si una columna es la primera que produce acarreo, su cifra de S es $9$}{sin acarreo entrante, sumar $1$ solo supera la cifra máxima con $9$}
+\F{$9+1=10$ dejaría un $0$ en M}{cifra excluida por el enunciado}
+\F{La primera cifra de M es $1$}{no llega acarreo desde las cuatro columnas de S}
+\F{Las otras columnas son pares $(d,d+1)$}{primero la cifra de S y luego la de M}
+\F{$(2,3)$, $(4,5)$, $(6,7)$, $(8,9)$}{la menor cifra libre solo puede ser la menor de su par}
+\F{$4!=4\cdot3\cdot2\cdot1=24$}{cada orden de los pares produce una resta distinta}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{24}}
+
+\begin{Discusion}
+\Apartado{Cuándo se pueden permutar las columnas}
+Si se suma una cifra fija distinta a cada columna, cambian los pares posibles de una posición a otra. Si se permiten ceros o se aumenta la cifra fija, pueden aparecer acarreos. Entonces la libertad de ordenar los pares debe demostrarse después de fijar las restricciones. La suma de las cifras ofrece un primer control. Sea $\sigma(N)$ esa suma y sea $k$ el número de acarreos al sumar $S+D=M$.
+\begin{Cuenta}
+\F{$\sigma(M)=\sigma(S)+\sigma(D)-9k$}{cada acarreo transforma diez unidades en una de la columna siguiente}
+\F{$\sigma(M)+\sigma(S)=45$}{las cifras del oficial suman $45$}
+\F{$2\sigma(M)=50-9k$}{sustitución de la suma de cifras de $D=11111$}
+\F{$k$ es par}{la izquierda y $50$ son pares, de modo que $9k$ también}
+\end{Cuenta}
+Este control solo descarta cantidades impares de acarreos. En el oficial, el cero prohibido descarta incluso el primero.
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Emparejar desde la cifra menor}{aprox. 2 min · columnas equivalentes y sin acarreo}
+Fijada la primera cifra del minuendo, tomar la menor cifra libre y emparejarla con su sucesora. Repetir hasta agotar las cifras. Al final se ordenan los pares enteros.
+\end{MetodoDirecto}
+\TituloMetodo{Contar por estados de las columnas}{aprox. 4 min para este patrón · incluye acarreos}
+Avanzar desde las unidades. Para cada cifra disponible de S, calcular la salida y el acarreo, y eliminar la rama si la salida ya se usó o es inválida. Si dos historias llegan a la misma columna con las mismas cifras usadas y el mismo acarreo, comparten las continuaciones posibles. Este método permite que la diferencia cambie de una columna a otra.
+\end{Discusion}
+
+\begin{Trampa}
+\Error{Cada par se puede invertir y además cambiar de columna, así que hay $2^4\cdot4!=384$ restas.}
+\DondeError{La cifra de M tiene que ser la mayor de cada par. Invertir el par cambia el signo de la diferencia en esa columna.}
+\Comprobacion{En la columna de unidades, tomar un par y comprobar que la cifra de M sea una unidad mayor que la de S.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si una resta impone una diferencia fija, sumar esa diferencia al sustraendo permite fijar cada salida columna por columna.
+\Regla Antes de contar con un factorial, comprobar qué pares se pueden intercambiar y en qué sentido se colocan.
+\end{LoQueTeLlevas}

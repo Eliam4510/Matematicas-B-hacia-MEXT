@@ -1,0 +1,99 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2020 · Sección 1 · Pregunta 5 (B2020-1-5)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Identificar las pendientes $m_1 = \sqrt{2} - 1$ y $m_2 = 1 - \sqrt{2}$: son opuestas, de modo que las rectas son simétricas respecto del eje $x$.}
+\Pista{Aplicar la fórmula del ángulo entre dos rectas con $m_2 = -m_1$ y calcular antes $m_1^2 = (\sqrt{2} - 1)^2$.}
+\Respuesta{\Valor{1}{$\dfrac{\pi}{4}$}}
+% verif dato: m_1 = sqrt(2) - 1; m_2 = 1 - sqrt(2)
+% verif: theta = pi/4
+\begin{Cuenta}
+\F{$m_1 = \sqrt{2} - 1$, $m_2 = 1 - \sqrt{2} = -m_1$}{pendientes opuestas}
+\F{$m_1 - m_2 = (\sqrt{2} - 1) - (1 - \sqrt{2}) = 2(\sqrt{2} - 1)$}{}
+\F{\Ini{1 + m_1 m_2}{= 1 - (\sqrt{2} - 1)^2 = 1 - (3 - 2\sqrt{2})}}{$m_1 m_2 = -m_1^2$; cuadrado del binomio}
+\F{\Sig{= 2\sqrt{2} - 2 = 2(\sqrt{2} - 1) \neq 0}}{}
+\F{\M{\tan\theta = \left|\dfrac{m_1 - m_2}{1 + m_1 m_2}\right| = \left|\dfrac{2(\sqrt{2} - 1)}{2(\sqrt{2} - 1)}\right| = 1}}{\VerHerramienta{TRI.ANGREC}}
+\F{Como $0 < \theta < \dfrac{\pi}{2}$, se obtiene $\theta = \dfrac{\pi}{4}$}{comprobación: $\tan\frac{\pi}{8} = \sqrt{2} - 1$ y $\theta = 2 \cdot \frac{\pi}{8}$}
+\end{Cuenta}
+\SiSeObtuvo{$\dfrac{\pi}{8}$}{se dio la inclinación de una sola recta con el eje $x$ ($\tan\frac{\pi}{8} = \sqrt{2} - 1$), no el ángulo entre las dos rectas, que es el doble, $2 \cdot \frac{\pi}{8}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Igualar $\left|\frac{m - 2}{1 + 2m}\right|$ a $\tan\frac{\pi}{4} = 1$, comprobando antes el caso $1 + 2m = 0$.}
+\Pista{Una ecuación con valor absoluto $\lvert u \rvert = 1$ da dos casos: $u = 1$ y $u = -1$.}
+\Respuesta{$m = -3$ o $m = \dfrac{1}{3}$.}
+% verif dato: m_2 = 2
+\begin{Cuenta}
+\F{Si $1 + 2m = 0$ ($m = -\frac{1}{2}$), las rectas son perpendiculares ($\theta = \frac{\pi}{2} \neq \frac{\pi}{4}$), luego $1 + 2m \neq 0$}{descartar perpendicularidad}
+\F{\M{\tan\dfrac{\pi}{4} = 1 = \left|\dfrac{m - 2}{1 + 2m}\right|}}{\VerHerramienta{TRI.ANGREC}}
+\F{Caso 1: $\dfrac{m - 2}{1 + 2m} = 1 \iff m - 2 = 1 + 2m \iff m = -3$}{$m \neq -\frac{1}{2}$}
+\F{Caso 2: $\dfrac{m - 2}{1 + 2m} = -1 \iff m - 2 = -1 - 2m$\newline
+   \M{3m = 1 \iff m = \dfrac{1}{3}}}{$m \neq -\frac{1}{2}$}
+\F{Comprobación: $(-3) \cdot \dfrac{1}{3} = -1$}{las dos rectas solución son perpendiculares entre sí}
+\end{Cuenta}
+\SiSeObtuvo{solo $m = -3$}{se omitió el signo negativo del valor absoluto ($\frac{m - 2}{1 + 2m} = -1$): siempre hay dos rectas que forman ángulo $\frac{\pi}{4}$ con una recta dada, una a cada lado.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{La pendiente de la tangente a $y = x^2$ en la abscisa $x_0$ es $2x_0$: con ella se obtienen $m_1$ y $m_2$.}
+\Pista{Sustituir $m_1$ y $m_2$ en $\tan\theta = \left|\frac{m_1 - m_2}{1 + m_1 m_2}\right|$, comprobando antes que el denominador no se anula.}
+\Respuesta{$\tan\theta = \dfrac{8}{15}$.}
+% verif dato: m_1 = 4; m_2 = -4
+% verif: tth = Rational(8, 15)
+\begin{Cuenta}
+\F{$y' = 2x$, de donde $m_1 = 4$ y $m_2 = -4$}{pendientes en $x = 2$ y $x = -2$}
+\F{$m_1 - m_2 = 8$ y $1 + m_1 m_2 = 1 - 16 = -15 \neq 0$}{no son perpendiculares}
+\F{\Ini{\tan\theta}{= \left|\dfrac{m_1 - m_2}{1 + m_1 m_2}\right| = \left|\dfrac{8}{-15}\right|}}{\VerHerramienta{TRI.ANGREC}}
+\F{\Sig{= \dfrac{8}{15}}}{valor absoluto: $\theta$ agudo}
+\F{Comprobación con la simetría: con $\tan\alpha = 4 > 1$, $\theta = \pi - 2\alpha$ y $\tan\theta = -\tan 2\alpha = -\dfrac{2 \cdot 4}{1 - 16} = \dfrac{8}{15}$}{mismo ángulo que $y = \pm 4x$, simétricas con $m > 1$}
+\end{Cuenta}
+\SiSeObtuvo{$\tan\theta = -\frac{8}{15}$}{se omitió el valor absoluto: el ángulo agudo tiene tangente positiva, y el valor negativo corresponde a su suplemento obtuso $\pi - \theta$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Las pendientes son las raíces de la ecuación: su suma y su producto salen de los coeficientes, sin resolverla (\VerHerramienta{CUA.VIETA}).}
+\Pista{Escribir $\tan\theta = \left|\frac{m_1 - m_2}{1 + m_1m_2}\right|$ (\VerHerramienta{TRI.ANGREC}) y expresar $(m_1 - m_2)^2$ con la suma y el producto de las raíces.}
+\Pista{En (2) el producto de las raíces es negativo: calcular el signo de $1 + m_1m_2$ y tomar el valor absoluto.}
+\Respuesta{(1) $\tan\theta = \dfrac{\sqrt{7}}{5}$. (2) $\tan\theta = \sqrt{19}$.}
+% verif: tt1 = sqrt(7)/5; tt2 = sqrt(19)
+\begin{Cuenta}
+\F{(1) Por las relaciones de Vieta: \M{m_1 + m_2 = 8, \quad m_1m_2 = 9}}{coeficientes de $m^2 - 8m + 9 = 0$}
+\F{\M{(m_1 - m_2)^2 = (m_1 + m_2)^2 - 4m_1m_2 = 64 - 36 = 28}, de donde $\lvert m_1 - m_2\rvert = 2\sqrt{7}$}{cuadrado de la diferencia; $28 = 4 \cdot 7$}
+\F{\M{1 + m_1m_2 = 1 + 9 = 10 \neq 0}}{las rectas no son perpendiculares}
+\F{\Ini{\tan\theta}{= \left|\dfrac{m_1 - m_2}{1 + m_1m_2}\right| = \dfrac{2\sqrt{7}}{10}}}{ángulo entre dos rectas (\VerHerramienta{TRI.ANGREC})}
+\F{\Sig{= \dfrac{\sqrt{7}}{5}}}{}
+\F{Comprobación: las raíces son $m = 4 \pm \sqrt{7}$, con $m_1 m_2 = 16 - 7 = 9$ y $m_1 - m_2 = 2\sqrt{7}$}{$D = 64 - 36 = 28$}
+\F{(2) Con $m^2 - 8m - 3 = 0$: \M{m_1 + m_2 = 8, \quad m_1m_2 = -3}}{coeficientes}
+\F{\M{(m_1 - m_2)^2 = 64 + 12 = 76}, de donde $\lvert m_1 - m_2\rvert = 2\sqrt{19}$}{$76 = 4 \cdot 19$}
+\F{\M{1 + m_1m_2 = 1 - 3 = -2}}{negativo: el valor absoluto lo vuelve positivo}
+\F{\Ini{\tan\theta}{= \left|\dfrac{2\sqrt{19}}{-2}\right| = \sqrt{19}}}{ángulo agudo}
+\F{Comprobación: las raíces son $m = 4 \pm \sqrt{19}$, con $m_1 m_2 = 16 - 19 = -3$ y $m_1 - m_2 = 2\sqrt{19}$}{$D = 64 + 12 = 76$}
+\end{Cuenta}
+En los dos casos las raíces son reales y distintas ($D = 28$ y $D = 76$ son positivos), de modo que hay dos rectas distintas y el ángulo está bien definido. La fórmula solo necesita $m_1 + m_2$ y $m_1m_2$ porque $(m_1 - m_2)^2$ es simétrica en las dos raíces.
+\SiSeObtuvo{(1) $\dfrac{\sqrt{7}}{4}$}{se tomó $1 + m_1m_2 = 8$, que es la suma $m_1 + m_2$, en lugar de $1 + 9 = 10$. El denominador lleva el producto de las pendientes, no su suma.}
+\SiSeObtuvo{(2) $-\sqrt{19}$}{se omitió el valor absoluto. Con $1 + m_1m_2 < 0$ la tangente sale negativa y corresponde al ángulo obtuso $\pi - \theta$; el ángulo agudo tiene tangente positiva.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{Aplicar la fórmula del ángulo entre dos rectas (\VerHerramienta{TRI.ANGREC}), comprobando antes si $1 + m_1m_2 = 0$.}
+\Pista{En (1) y (2), reconocer las pendientes como tangentes de ángulos conocidos: $\sqrt{3} = \tan\frac{\pi}{3}$, notable, y $2 - \sqrt{3} = \tan\frac{\pi}{12}$ y $2 + \sqrt{3} = \tan\frac{5\pi}{12}$, que no son notables pero son diferencia y suma de notables, $\frac{\pi}{3} - \frac{\pi}{4}$ y $\frac{\pi}{4} + \frac{\pi}{6}$ (\VerHerramienta{TRI.TANSUM}).}
+\Pista{En (3), comprobar si el valor de $\tan\theta$ es la tangente de algún múltiplo de $\frac{\pi}{12}$, que incluye a los notables, antes de dar $\theta$ con $\arctan$.}
+\Respuesta{(1) $\theta = \dfrac{\pi}{4}$, notable. (2) $\theta = \dfrac{\pi}{2}$, notable. (3) $\tan\theta = \dfrac{60}{91}$, $\theta = \arctan\dfrac{60}{91} \approx 0.583$ ($\approx 33.4^{\circ}$); no es notable.}
+% verif: tt3 = Rational(60, 91)
+\begin{Cuenta}
+\F{(1) \M{m_1 = 2 - \sqrt{3} = \tan\dfrac{\pi}{12}, \qquad m_2 = \sqrt{3} = \tan\dfrac{\pi}{3}}}{$\frac{\pi}{12} = \frac{\pi}{3} - \frac{\pi}{4}$; $\frac{\pi}{3}$ es notable}
+\F{\Ini{m_2 - m_1}{= \sqrt{3} - (2 - \sqrt{3}) = 2\sqrt{3} - 2}}{reducir términos semejantes}
+\F{\Ini{1 + m_1m_2}{= 1 + \sqrt{3}(2 - \sqrt{3})}}{producto de $m_1$ y $m_2$}
+\F{\Sig{= 1 + 2\sqrt{3} - 3 = 2\sqrt{3} - 2}}{$\sqrt{3} \cdot \sqrt{3} = 3$}
+\F{\Ini{\tan\theta}{= \left|\dfrac{m_2 - m_1}{1 + m_1m_2}\right| = \dfrac{2\sqrt{3} - 2}{2\sqrt{3} - 2} = 1}}{numerador y denominador coinciden y no son nulos}
+\F{Como $\tan\theta = 1$ y $\theta$ es agudo, $\theta = \frac{\pi}{4}$, un ángulo notable}{coincide con $\frac{\pi}{3} - \frac{\pi}{12}$, la diferencia de las inclinaciones}
+\F{(2) \M{m_1 m_2 = -(2 - \sqrt{3})(2 + \sqrt{3}) = -(4 - 3) = -1}}{producto notable: $(2 - \sqrt{3})(2 + \sqrt{3}) = 1$}
+\F{Entonces $1 + m_1 m_2 = 0$: la tangente no está definida y las rectas son perpendiculares, de modo que $\theta = \frac{\pi}{2}$, notable}{$m_1 m_2 = -1 \iff$ perpendiculares}
+\F{Comprobación: las inclinaciones son $\frac{\pi}{12}$ y $\pi - \frac{5\pi}{12} = \frac{7\pi}{12}$, y su diferencia vale $\frac{\pi}{2}$}{$-(2 + \sqrt{3}) = \tan\frac{7\pi}{12}$}
+\F{(3) \M{\tan\theta = \left|\dfrac{m_1 - m_2}{1 + m_1m_2}\right| = \dfrac{\frac{6}{10}}{1 - \frac{9}{100}} = \dfrac{60}{91}}}{$m_1 = \frac{3}{10}$, $m_2 = -\frac{3}{10}$; $\frac{6}{10} \cdot \frac{100}{91}$}
+\F{$\frac{60}{91} \approx 0.659$ no es la tangente de ningún múltiplo de $\frac{\pi}{12}$ ($0$, $0.268$, $0.577$, $1$, $1.732$, $3.732$), y menos de un múltiplo de $\frac{\pi}{6}$ o de $\frac{\pi}{4}$: $\theta$ no es notable}{tangentes de $\frac{k\pi}{12}$ con $0 \le k \le 5$; los notables son $k = 0, 2, 3, 4$}
+\F{\M{\theta = \arctan\dfrac{60}{91} \approx 0.583}}{$\theta$ agudo, $\approx 33.4^{\circ}$; también $2\arctan\frac{3}{10}$}
+\end{Cuenta}
+La propiedad es que cada pendiente sea la tangente de un ángulo conocido: un notable, como $\sqrt{3} = \tan\frac{\pi}{3}$, o una suma o diferencia de notables, como $2 \mp \sqrt{3} = \tan\frac{\pi}{12}$ y $\tan\frac{5\pi}{12}$. Entonces el ángulo entre las rectas es la diferencia de dos inclinaciones conocidas, un múltiplo de $\frac{\pi}{12}$ que se lee sin calculadora y que en (1) y (2) resulta notable. Los números $2 - \sqrt{3}$ y $2 + \sqrt{3}$ tienen además producto $1$, lo que hace perpendiculares a $y = (2 - \sqrt{3})x$ e $y = -(2 + \sqrt{3})x$. En (3), $\frac{3}{10}$ no es la tangente de ningún múltiplo de $\frac{\pi}{12}$ y $\theta$ solo se da como $\arctan\frac{60}{91}$.
+\SiSeObtuvo{(2) «no existe»}{se dividió entre $1 + m_1m_2 = 0$, o se buscó solo un ángulo agudo. Cuando el denominador se anula, $\tan\theta$ no está definida precisamente porque $\theta = \frac{\pi}{2}$, valor que el enunciado admite ($0 < \theta \le \frac{\pi}{2}$).}
+\end{SolucionPractica}

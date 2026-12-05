@@ -1,0 +1,68 @@
+\begin{SolucionPractica}{gemela}
+\Pista{Los valores están espaciados de doce en doce y $47$ es un origen cómodo.}
+\Pista{Hallar la media y el segundo momento de los códigos, respetando las frecuencias.}
+\Respuesta{\Valor{1}{53}\Valor{2}{180}}
+\begin{Cuenta}
+\F{$u=(x-47)/12$, con valores $-2,-1,0,1,2$}{codificación}
+\F{\M{N=1+2+4+6+3=16}}{total de observaciones}
+\F{\M{\bar u=\dfrac{-2-2+0+6+6}{16}=\dfrac12}}{media ponderada de los códigos}
+\F{\M{\mu=47+12\cdot\dfrac12=53}}{se restaura la escala}
+\F{\M{\dfrac{4+2+0+6+12}{16}=\dfrac32}}{segundo momento de los códigos}
+\F{\M{\sigma^2=12^2\left(\dfrac32-\dfrac14\right)=180}}{la escala interviene al cuadrado}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Se puede calcular primero la media y la varianza de $x$ sin transformar la tabla.}
+\Pista{La constante $3$ mueve el centro y cada dato por igual. El factor $2$ actúa sobre las distancias al centro.}
+\Respuesta{Media $37$ y varianza $72$.}
+\begin{Cuenta}
+\F{\M{\mu_x=\dfrac{11+2\cdot17+23}{4}=17}}{media de los datos originales}
+\F{\M{\sigma_x^2=\dfrac{(-6)^2+2\cdot0^2+6^2}{4}=18}}{varianza de los datos originales}
+\F{\M{\mu_y=2\cdot17+3=37}}{la misma transformación para la media}
+\F{\M{\sigma_y^2=2^2\cdot18=72}}{se duplican las distancias al centro}
+\end{Cuenta}
+\SiSeObtuvo{$39$ como varianza}{se aplicó $2x+3$ a la varianza. La traslación se cancela al centrar, y el factor de escala se eleva al cuadrado.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Reunir las diez mediciones en una sola población. Las estaciones contribuyen con números distintos de observaciones.}
+\Pista{Restar $104$ a cada dato. Calcular los dos momentos ponderados de las diferencias resultantes.}
+\Respuesta{\Valor{1}{$\dfrac{521}{5}$}\Valor{2}{$\dfrac{124}{25}$}}
+\begin{Cuenta}
+\F{$v=x-104$ toma los valores $-3,-1,1,3$}{frecuencias respectivas $2,3,2,3$}
+\F{\M{\bar v=\dfrac{-6-3+2+9}{10}=\dfrac15}}{media de las diez diferencias}
+\F{\M{\mu=104+\dfrac15=\dfrac{521}{5}}}{se restaura el origen}
+\F{\M{\dfrac{18+3+2+27}{10}=5}}{segundo momento de las diferencias}
+\F{\M{\sigma^2=5-\left(\dfrac15\right)^2=\dfrac{124}{25}}}{varianza poblacional}
+\end{Cuenta}
+\SiSeObtuvo{$104$ como media}{se promediaron las medias de las estaciones con el mismo peso, aunque aportan cuatro y seis mediciones.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Expandir la suma como un polinomio en $c$. El coeficiente de $c$ contiene la suma de los datos, con sus frecuencias.}
+\Pista{Completar el cuadrado y evaluar la suma original en el vértice.}
+\Respuesta{$c=14$. El mínimo es $96$ y equivale a $N\sigma^2$, donde $N$ es el total de datos.}
+\begin{Cuenta}
+\F{$\sum f=8$, $\sum fx=112$ y $\sum fx^2=1664$}{sumas sobre los cuatro valores de la tabla}
+\F{\M{\sum f(x-c)^2=8c^2-224c+1664}}{se distribuye el cuadrado y se agrupan coeficientes}
+\F{\M{8c^2-224c+1664=8(c-14)^2+96}}{se completa el cuadrado}
+\F{El mínimo es $96$ y se alcanza solo en $c=14$}{el primer sumando es no negativo y se anula solo en el vértice}
+\F{La media es $112/8=14$. La varianza es $96/8=12$}{en el vértice se suman las desviaciones cuadradas respecto de la media; la varianza es su promedio}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Restar la media conocida a cada valor. La suma de las desviaciones con su frecuencia debe ser cero.}
+\Pista{La suma de las desviaciones cuadradas debe ser $14$ veces el total, que incluye $p$ y $q$.}
+\Respuesta{$p=21$ y $q=23$.}
+\begin{Cuenta}
+\F{Desviaciones: $-8,-4,0,4,8$. Total: $20+p+q$}{se toma $20$ como origen}
+\F{\M{-16-4p+4q+8=0}}{suma ponderada de desviaciones respecto de la media}
+\F{\M{q-p=2}}{se agrupan constantes y se divide entre cuatro}
+\F{\M{192+16(p+q)=14(20+p+q)}}{suma de desviaciones al cuadrado igual a varianza por total}
+\F{\M{2(p+q)=88,\quad p+q=44}}{se restan $14(p+q)$ y $192$, y se divide entre dos}
+\F{Al sumar ambas ecuaciones, $2q=46$. Por tanto $q=23$ y $p=21$}{el sistema determina una sola pareja, con frecuencias admisibles}
+\F{El total es $64$, la suma de desviaciones es cero y la de sus cuadrados es $896$}{al reconstruir la tabla se recuperan media $20$ y varianza $896/64=14$}
+\end{Cuenta}
+\end{SolucionPractica}

@@ -1,0 +1,71 @@
+% =====================================================================
+%  Cara B · MEXT 2014 · Sección 1 · Pregunta 3 (B2014-1-3)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+% verif dato: f(x) = (3*x + 1)/(2*x + 1); g(x) = (p*x + 1)/(2*x - 3)
+\begin{Estrategia}
+La relación $f(g(x)) = x$ dice que $g$ deshace lo que hace $f$: \idea{$g$ es la función inversa de $f$} (\VerHerramienta{ALG.COMP}). MEXT evalúa que se reconozca esa lectura y que se calcule $f^{-1}$ despejando $x$ en $y = f(x)$; basta comparar después con $g$. Componer y simplificar el cociente también lleva al resultado, pero con fracciones anidadas. Resolvemos con la inversa, comprobamos componiendo y damos en la Discusión el atajo de evaluar en un solo punto.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: p = -1
+\begin{Cuenta}
+\F{Sea $y = f(x)$, con $x \neq -\frac{1}{2}$:\newline
+   \M{y\,(2x + 1) = 3x + 1 \iff x\,(2y - 3) = 1 - y}}{quitar el denominador y agrupar los términos en $x$}
+\F{\M{x = \dfrac{1 - y}{2y - 3}}}{$2y \neq 3$: $f$ no toma el valor $\frac{3}{2}$}
+\F{Renombrando, $f^{-1}(x) = \dfrac{1 - x}{2x - 3}$}{la inversa deshace a $f$}
+\F{$f(g(x)) = x$ para todo $x$ equivale a $g = f^{-1}$}{$f$ es inyectiva: $3 \cdot 1 - 1 \cdot 2 = 1 \neq 0$}
+\F{\M{\dfrac{px + 1}{2x - 3} = \dfrac{1 - x}{2x - 3}}}{$g(x) = f^{-1}(x)$ para $x \neq \frac{3}{2}$}
+\F{\M{px + 1 = 1 - x}, de donde $p = -1$}{mismo denominador: iguales los numeradores}
+\F{Comprobación con $p = -1$:\newline
+   \M{f(g(x)) = \dfrac{3(-x + 1) + (2x - 3)}{2(-x + 1) + (2x - 3)} = \dfrac{-x}{-1} = x}}{sustituir $g(x)$ y multiplicar arriba y abajo por $2x - 3$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$-1$}}
+
+\begin{Discusion}
+\Apartado{Generalización: la inversa de una función homográfica}La cuenta anterior es siempre la misma para $f(x) = \frac{ax + b}{cx + d}$ con $ad - bc \neq 0$: en la inversa se intercambian $a$ y $d$ y se cambia el signo de $b$ y de $c$ (\VerHerramienta{ALG.COMP}). Dos fracciones de este tipo son la misma función si y solo si sus cuatro coeficientes son proporcionales, y eso da la respuesta sin despejar:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{f^{-1}(x) = \dfrac{dx - b}{-cx + a} = \dfrac{x - 1}{-2x + 3}}}{con $a = 3$, $b = 1$, $c = 2$, $d = 1$}
+\F{$(p,\ 1,\ 2,\ -3) = \lambda\,(1,\ -1,\ -2,\ 3)$ con $\lambda = -1$, de donde $p = \lambda \cdot 1 = -1$}{$g$ y $f^{-1}$ proporcionales: $-1 \cdot (-1) = 1$, $-1 \cdot (-2) = 2$, $-1 \cdot 3 = -3$}
+\end{Cuenta}
+La función $f$ no está definida en $-\frac{1}{2}$ y no toma el valor $\frac{3}{2}$, el cociente $a/c$; su inversa no está definida en $\frac{3}{2}$ y no toma el valor $-\frac{1}{2}$. Son justo los dos valores que excluye el enunciado: así, $f(g(x)) = x$ vale para $x \neq \frac{3}{2}$ y $g(f(x)) = x$ para $x \neq -\frac{1}{2}$.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif dato: f(x) = (3*x + 1)/(2*x + 1); g(x) = (p*x + 1)/(2*x - 3)
+% verif: p = -1
+\begin{MetodoDirecto}{Método directo}{≈ 30 s · evaluar en un punto $x \neq 0$ donde $f(t) = x$ se resuelve de inmediato}
+\begin{Cuenta}
+\F{En $x = 1$: $f(g(1)) = 1$}{la relación, con $1 \neq -\frac{1}{2}, \frac{3}{2}$}
+\F{\M{f(t) = 1 \iff 3t + 1 = 2t + 1 \iff t = 0}}{$f$ toma cada valor una sola vez}
+\F{\M{g(1) = \dfrac{p + 1}{2 - 3} = -(p + 1) = 0}, de donde $p = -1$}{$g(1) = 0$}
+\end{Cuenta}
+\end{MetodoDirecto}
+El punto no puede ser $x = 0$: $g(0) = -\frac{1}{3}$ no contiene a $p$ y $f\bigl(-\frac{1}{3}\bigr) = 0$, de modo que la relación se cumple para todo $p$ y no da información. En $x = 1$, $p$ aparece en $g(1)$ y $f(t) = 1$ se resuelve de inmediato. El enunciado asegura que existe $p$: este único candidato es la respuesta, y la comprobación de la Solución lo confirma.
+\TituloMetodo{Método general}{≈ 3 min · componer y comparar coeficientes; sirve aunque no se reconozca la inversa}
+% verif: limpiar
+% verif dato: f(x) = (3*x + 1)/(2*x + 1); g(x) = (p*x + 1)/(2*x - 3)
+\begin{Cuenta}
+\F{\Ini{f(g(x))}{= \dfrac{3(px + 1) + (2x - 3)}{2(px + 1) + (2x - 3)} = \dfrac{(3p + 2)\,x}{(2p + 2)\,x - 1}}}{sustituir $g(x)$; multiplicar por $2x - 3$}
+\F{\M{\dfrac{(3p + 2)\,x}{(2p + 2)\,x - 1} = x}, es decir, $(2p + 2)\,x^2 - (3p + 3)\,x = 0$}{quitar el denominador y pasar todo a un lado}
+\F{$2p + 2 = 0$ y $3p + 3 = 0$: las dos dan $p = -1$}{polinomio nulo: coeficientes nulos}
+\end{Cuenta}
+El método directo es el más rápido; la inversa explica el resultado; componer es el más mecánico y sirve aunque $g$ no se reconozca como la inversa. Igualar coeficientes de un polinomio nulo es el mismo principio de \VerProblema{B2012-1-3} (igualdad de funciones) y de \VerProblema{B2013-1-2} (identidad en $k$).
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Aplicar la fórmula de la inversa, $f^{-1}(x) = \frac{x - 1}{-2x + 3}$, y comparar con $g(x) = \frac{px + 1}{2x - 3}$ los coeficientes de $x$ de los numeradores: $p = 1$.}
+\DondeError{Los denominadores $-2x + 3$ y $2x - 3$ son opuestos, y los numeradores solo se comparan con el mismo denominador: antes hay que multiplicar arriba y abajo por $-1$, de donde $f^{-1}(x) = \frac{-x + 1}{2x - 3}$ y $p = -1$. Los términos independientes ya avisaban: $1 \neq -1$.}
+\Comprobacion{En $x = 1$ debe ser $f(g(1)) = 1$. Con $p = 1$, $g(1) = -2$ y $f(-2) = \frac{5}{3} \neq 1$; con $p = -1$, $g(1) = 0$ y $f(0) = 1$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla $f(g(x)) = x$ para todo $x$ equivale a $g = f^{-1}$ si $f$ es inyectiva: se halla $f^{-1}$ despejando $x$ de $y = f(x)$, y no es el recíproco $1/f$.
+\Regla Para $f(x) = \frac{ax + b}{cx + d}$ con $ad - bc \neq 0$, $f^{-1}(x) = \frac{dx - b}{-cx + a}$: se intercambian $a$ y $d$ y se cambia el signo de $b$ y de $c$.
+\end{LoQueTeLlevas}

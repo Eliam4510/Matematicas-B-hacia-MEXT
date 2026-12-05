@@ -1,0 +1,63 @@
+\begin{SolucionPractica}{gemela}
+\Pista{En $A(m)$, buscar los índices que dan un número par.}
+\Pista{Para cada par de listas, usar el menor de los dos topes y compararlo con los términos comunes que lo rodean.}
+\Pista{En el último inciso, hallar la cantidad de términos con la fórmula de suma. Comparar $2n$ con el último incluido y el siguiente.}
+\Respuesta{\Valor{1}{44}\Valor{2}{17}\Valor{3}{78}\Valor{4}{25}\Valor{5}{27}\Valor{6}{50}}
+\begin{Cuenta}
+\F{$3k+2$ es par si y solo si $k$ es par.}{paridad de $3k$}
+\F{\M{k=2j\ \Longrightarrow\ 3k+2=6j+2}}{$j$ entero positivo}
+\F{\M{\min(3\cdot17+2,2\cdot23)=\min(53,46)=46}}{tope del primer inciso; $46$ no es término de $A(17)$ porque $46-2$ no es múltiplo de $3$}
+\F{\M{6\cdot7+2=44\le46<50=6\cdot8+2}}{el tope queda entre el séptimo y el octavo término común, así que el último común es $44$}
+\F{\M{\min(3\cdot35+2,2\cdot60)=107}}{tope del segundo inciso}
+\F{\M{6\cdot17+2=104\le107<110=6\cdot18+2}}{se admiten $17$ términos}
+\F{\M{35+60-17=78}}{cardinalidad de la unión}
+\F{\M{S_J=\dfrac J2(8+6J+2)=J(3J+5)}}{suma de un prefijo común}
+\F{\M{232=8(3\cdot8+5)}}{$J=8$ es único porque la suma crece estrictamente}
+\F{\M{6\cdot8+2=50,\quad6\cdot9+2=56\le74}}{octavo y noveno términos en $A(24)$}
+\F{\M{50\le2n<56\ \iff\ 25\le n\le27}}{incluir el octavo sin llegar al noveno}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Determinar primero cuántos pares contiene todo $A(12)$.}
+\Pista{Comparar la suma pedida con la suma de todos esos pares.}
+\Respuesta{Los enteros $n\ge17$.}
+\begin{Cuenta}
+\F{\M{2j-1\le12\ \iff\ j\le6}}{índices positivos de los términos pares de $A(12)$}
+\F{\M{6\cdot6-2=34}}{último par disponible}
+\F{\M{\dfrac{6(4+34)}2=114}}{suma de los seis pares, todos positivos}
+\F{\M{2n\ge34\ \iff\ n\ge17}}{se necesitan los seis y se agota la lista fija}
+\end{Cuenta}
+\SiSeObtuvo{$17\le n\le19$}{se cortó antes del siguiente valor de la regla $6j-2$, aunque ese valor no pertenece a $A(12)$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Expresar un minuto común de dos maneras, con dos índices enteros.}
+\Pista{Resolver el residuo módulo $9$ y usar el mínimo común múltiplo de $7$ y $9$.}
+\Respuesta{\Valor{1}{4}\Valor{2}{248}}
+\begin{Cuenta}
+\F{\M{3+7k=5+9l\ \iff\ 7k-9l=2}}{ambos índices son enteros no negativos}
+\F{\M{7k\equiv2\pmod9\ \iff\ k\equiv8\pmod9}}{multiplicar por $4$, inverso de $7$ módulo $9$}
+\F{\M{3+7\cdot8=59=5+9\cdot6}}{primera coincidencia}
+\F{\M{\operatorname{mcm}(7,9)=63}}{paso entre coincidencias}
+\F{\M{59+3\cdot63=248\le300<311=59+4\cdot63}}{cuatro instantes a partir de $59$, incluido}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{La pertenencia a ambos conjuntos da una ecuación entre dos índices enteros. El último elemento común fija dos longitudes mínimas.}
+\Pista{Después de reservar esas longitudes, el gasto que queda tiene que poderse escribir como $4u+7v$ con $u,v$ enteros no negativos. Reducir esa ecuación módulo cuatro.}
+\Respuesta{Los pares de índices son $(k,\ell)=(2+5t,1+3t)$ para $t=0,1,2,\ldots$. El máximo es tres elementos comunes y se alcanza con $(m,n)=(24,10)$ y $(17,14)$.}
+\begin{Cuenta}
+\F{\M{3k+1=5\ell+2\iff k=2+5t,\quad \ell=1+3t}}{al reducir módulo cinco resulta $k\equiv2\pmod 5$; se sustituye para obtener $\ell$}
+\F{$t\ge0$; el elemento común es $7+15t$}{la no negatividad de los dos índices descarta $t<0$}
+\F{Para obtener al menos $h\ge1$ elementos se exige $m\ge5h-2$ y $n\ge3h-1$}{se debe incluir el par de índices correspondiente a $t=h-1$}
+\F{Para $h=5$ el gasto mínimo es $4\cdot23+7\cdot14=190$}{supera el presupuesto y las cotas crecen con $h$}
+\F{Para $h=4$ se escribe $m=18+u$, $n=11+v$. Queda $4u+7v=17$}{se descuentan las longitudes mínimas}
+\F{$v\equiv3\pmod4$, pero $0\le v\le2$}{se reduce módulo cuatro y se usa $7v\le17$; cuatro comunes son imposibles}
+\F{Para $h=3$ se escribe $m=13+u$, $n=8+v$. Queda $4u+7v=58$}{se evalúan las dos cotas para tres elementos}
+\F{$v\equiv2\pmod4$ y $0\le v\le8$, luego $v\in\{2,6\}$}{se reduce módulo cuatro y se usa $7v\le58$}
+\F{Las parejas $(u,v)$ son $(11,2)$ y $(4,6)$}{se despeja $u$ en la ecuación del presupuesto residual}
+\F{$(m,n)=(24,10)$ y $(17,14)$. Ambas dan tres elementos comunes}{se suman las longitudes mínimas y se ha descartado llegar a cuatro}
+\end{Cuenta}
+\end{SolucionPractica}

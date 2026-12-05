@@ -1,0 +1,82 @@
+% =====================================================================
+%  Cara B · MEXT 2019 · Sección 1 · Pregunta 2 (B2019-1-2)
+% =====================================================================
+% verif dato: OA = 3
+\FiguraLateral[Triángulo $\mathrm{OAB}$ a escala exacta. La bisectriz (azul) forma dos ángulos iguales y corta a $\mathrm{AB}$ en $\mathrm{D}(3, \frac{3}{2})$.]{solucion}
+\begin{Estrategia}
+Se pide la ecuación de la bisectriz del ángulo $\angle\mathrm{AOB}$. Como pasa por el origen $\mathrm{O}$, basta su pendiente $m$: la casilla es el coeficiente de $x$. Es la aplicación directa de \VerHerramienta{GEO.BISEC}: la bisectriz tiene la dirección de \idea{la suma de los vectores unitarios} de los dos lados. Aquí $\mathrm{OA}$ está sobre el eje $x$ y $\mathrm{OB}$ mide $5$ (terna $3, 4, 5$), de modo que la suma sale con números limpios. MEXT evalúa dos cosas: normalizar antes de sumar (sin normalizar se obtiene la mediana, no la bisectriz) y tratar el ángulo mitad como $\tan\frac{\theta}{2}$, no como la mitad de $\tan\theta$.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: OB = 5; m = Rational(1, 2); y = x/2; theta = atan(Rational(4, 3))
+\begin{Cuenta}
+\F{$\overrightarrow{\mathrm{OA}} = (3, 0)$ y $\overrightarrow{\mathrm{OB}} = (3, 4)$, con longitudes\newline
+   \M{\mathrm{OA} = 3, \qquad \mathrm{OB} = \sqrt{3^2 + 4^2} = 5}}{terna pitagórica: $3^2 + 4^2 = 5^2$}
+\F{Vectores unitarios:\newline
+   \M{\vec{u} = \dfrac{1}{3}\,(3, 0) = (1, 0), \qquad \vec{v} = \dfrac{1}{5}\,(3, 4) = \left(\dfrac{3}{5}, \dfrac{4}{5}\right)}}{cada vector entre su longitud}
+\F{\M{\vec{w} = \vec{u} + \vec{v} = \left(1 + \dfrac{3}{5},\ \dfrac{4}{5}\right) = \left(\dfrac{8}{5}, \dfrac{4}{5}\right)}}{dirección de la bisectriz (\VerHerramienta{GEO.BISEC})}
+\F{\Ini[Pendiente:]{m}{= \dfrac{4/5}{8/5} = \dfrac{4}{8} = \dfrac{1}{2}}}{cociente de las componentes de $\vec{w}$}
+\F{La bisectriz pasa por $\mathrm{O}(0, 0)$:\newline
+   \M{y = \dfrac{1}{2}\,x}}{recta por el origen de pendiente $m$}
+\F{Comprobación con el ángulo mitad: $\cos\theta = \dfrac{3}{5}$ y $\sin\theta = \dfrac{4}{5}$, por lo que\newline
+   \M{\tan\dfrac{\theta}{2} = \dfrac{\sin\theta}{1 + \cos\theta} = \dfrac{4/5}{1 + 3/5} = \dfrac{1}{2}}}{$\mathrm{OA}$ sobre el eje $x$: \VerHerramienta{GEO.BISEC}}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna los 10 puntos a la única casilla.]{\Valor{1}{$\dfrac{1}{2}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para $\mathrm{O}(0, 0)$, $\mathrm{A}(p, 0)$ y $\mathrm{B}(p, q)$ con $p, q > 0$ (triángulo rectángulo en $\mathrm{A}$), con $r = \mathrm{OB} = \sqrt{p^2 + q^2}$:
+% verif: limpiar
+% verif dato: r = sqrt(p**2 + q**2)
+% verif: m = q/(p + sqrt(p**2 + q**2))
+\begin{Cuenta}
+\F{\Ini[Suma de unitarios:]{\vec{w}}{= (1, 0) + \left(\dfrac{p}{r}, \dfrac{q}{r}\right) = \left(1 + \dfrac{p}{r},\ \dfrac{q}{r}\right)}}{$\vec{u} = (1, 0)$ y $\vec{v} = \dfrac{(p, q)}{r}$}
+\F{\Ini[Pendiente:]{m}{= \dfrac{q/r}{1 + p/r} = \dfrac{q}{r + p} = \dfrac{q}{p + \sqrt{p^2 + q^2}}}}{multiplicando por $r$}
+\end{Cuenta}
+Como $\tan\theta = \frac{q}{p}$, esta pendiente es $\tan\frac{\theta}{2}$; para $p = 3$ y $q = 4$ resulta $\frac{4}{3 + \sqrt{3^2 + 4^2}} = \frac{4}{8} = \frac{1}{2}$. La pendiente de la mediana hacia el punto medio $\mathrm{M}(p, \frac{q}{2})$ es, en cambio, $\frac{q}{2p}$, que solo coincide con $m$ si $q = 0$.
+
+\Apartado{La matemática detrás}La bisectriz es el eje de simetría del ángulo: la reflexión respecto de ella intercambia las semirrectas $\mathrm{OA}$ y $\mathrm{OB}$. De ahí salen las tres caracterizaciones de la Herramienta: la dirección $\vec{u} + \vec{v}$ (la diagonal del rombo de lados unitarios), la razón $\mathrm{AD} : \mathrm{DB} = \mathrm{OA} : \mathrm{OB}$ y la equidistancia de los dos lados. La tercera da además que las tres bisectrices de un triángulo concurren en el incentro, centro de la circunferencia inscrita. Aquí, en $\triangle\mathrm{OAB}$, rectángulo en $\mathrm{A}$:
+% verif: limpiar
+% verif dato: OA = 3; AB = 4; OB = 5
+% verif: rho = Rational(1)
+\begin{Cuenta}
+\F{\Ini[Radio inscrito:]{\rho}{= \dfrac{\mathrm{OA} + \mathrm{AB} - \mathrm{OB}}{2} = \dfrac{3 + 4 - 5}{2} = 1}}{catetos menos hipotenusa, entre dos}
+\F{La circunferencia inscrita es tangente a $y = 0$ y a $x = 3$, luego su centro, el incentro, es\newline
+   \M{\mathrm{I} = (3 - \rho,\ \rho) = (2, 1), \qquad 1 = \dfrac{1}{2} \cdot 2}}{$\mathrm{I}$ cumple $y = \dfrac{1}{2}\,x$}
+\end{Cuenta}
+El incentro cae sobre la recta hallada: otra confirmación del resultado.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 30 s · teorema de la bisectriz; el lado opuesto es $x = 3$}
+% verif: limpiar
+% verif dato: OA = 3; OB = 5; AB = 4
+% verif: AD = Rational(3, 2); DB = Rational(5, 2); m = Rational(1, 2)
+\begin{Cuenta}
+\F{\M{\mathrm{AD} = \mathrm{AB} \cdot \dfrac{\mathrm{OA}}{\mathrm{OA} + \mathrm{OB}} = 4 \cdot \dfrac{3}{3 + 5} = \dfrac{3}{2}}}{teorema de la bisectriz: $\dfrac{\mathrm{AD}}{\mathrm{DB}} = \dfrac{3}{5}$}
+\F{\M{\mathrm{D} = \left(3, \dfrac{3}{2}\right), \qquad m = \dfrac{3/2}{3} = \dfrac{1}{2}}}{pendiente de $\mathrm{OD}$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · equidistancia de las rectas $\mathrm{OA}$ y $\mathrm{OB}$}
+Sirve cuando solo se dan las ecuaciones de las rectas: $\mathrm{OA}\colon y = 0$ y $\mathrm{OB}\colon 4x - 3y = 0$. Un punto $(x, y)$ equidista de ambas si
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\dfrac{\lvert y\rvert}{1} = \dfrac{\lvert 4x - 3y\rvert}{\sqrt{4^2 + 3^2}} \iff 5\lvert y\rvert = \lvert 4x - 3y\rvert}}{distancia de un punto a una recta}
+\F{\M{5y = 4x - 3y \iff y = \dfrac{1}{2}\,x}}{signo $+$: bisectriz interior}
+\F{\M{5y = -(4x - 3y) \iff y = -2x}}{signo $-$: bisectriz exterior}
+\end{Cuenta}
+La recta $y = \frac{1}{2}x$ pasa entre las semirrectas (pendientes $0$ y $\frac{4}{3}$): es la bisectriz de $\angle\mathrm{AOB}$; $y = -2x$, perpendicular a ella, es la bisectriz exterior y se descarta. El método directo es aquí el más corto porque $\mathrm{AB}$ cae sobre una recta vertical; los vectores unitarios no dependen de la posición de los lados, y la equidistancia es la vía cuando solo se dan las ecuaciones.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como la bisectriz parte el ángulo en dos mitades iguales, su pendiente sería la mitad de la de $\mathrm{OB}$: $\frac{1}{2} \cdot \frac{4}{3} = \frac{2}{3}$, es decir, $y = \frac{2}{3}x$. El mismo valor sale de sumar $\overrightarrow{\mathrm{OA}} + \overrightarrow{\mathrm{OB}} = (6, 4)$ sin normalizar: $\frac{4}{6} = \frac{2}{3}$.}
+\DondeError{Son dos fallos distintos con el mismo número. La tangente no es lineal: $\tan\frac{\theta}{2} \neq \frac{1}{2}\tan\theta$. Y $\overrightarrow{\mathrm{OA}} + \overrightarrow{\mathrm{OB}}$, la diagonal del paralelogramo de lados $3$ y $5$, apunta al punto medio $\mathrm{M}(3, 2)$ de $\mathrm{AB}$ y solo es una bisectriz si $\mathrm{OA} = \mathrm{OB}$ (rombo). La recta $y = \frac{2}{3}x$ es la mediana: divide el lado $\mathrm{AB}$ en dos partes iguales, no el ángulo.}
+\Comprobacion{La bisectriz corta a $\mathrm{AB}$ en la razón $\mathrm{OA} : \mathrm{OB} = 3 : 5$, más cerca de $\mathrm{A}$ (el lado menor) que el punto medio: la pendiente debe ser menor que $\frac{2}{3}$. Con puntos: $(3, 2)$, de $y = \frac{2}{3}x$, dista $2$ de $\mathrm{OA}$ y $\frac{6}{5}$ de $\mathrm{OB}$, y no equidista; $(2, 1)$, de $y = \frac{1}{2}x$, dista $1$ de ambas.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla La bisectriz interior de $\angle\mathrm{AOB}$ tiene la dirección de $\vec{u} + \vec{v}$, con $\vec{u}$ y $\vec{v}$ los vectores unitarios de los lados; sin normalizar, $\overrightarrow{\mathrm{OA}} + \overrightarrow{\mathrm{OB}}$ da la mediana.
+\Regla Si $\mathrm{OA}$ está sobre el semieje $x > 0$ y $\mathrm{B}$ por encima del eje, la pendiente de la bisectriz interior de $\theta = \angle\mathrm{AOB}$ es $\tan\frac{\theta}{2} = \frac{\sin\theta}{1 + \cos\theta}$, nunca $\frac{1}{2}\tan\theta$.
+\Regla La bisectriz divide el lado opuesto en la razón $\mathrm{AD} : \mathrm{DB} = \mathrm{OA} : \mathrm{OB}$ y equidista de los dos lados; con dos rectas hay dos bisectrices, y vale la que queda entre las semirrectas.
+\end{LoQueTeLlevas}

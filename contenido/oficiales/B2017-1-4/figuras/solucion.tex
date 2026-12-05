@@ -1,0 +1,26 @@
+% Figura lateral · MEXT 2017 · Sección 1 · Pregunta 4 (B2017-1-4)
+% Circunferencia unidad (centro O = (0, 0)), P(-1, 0), T(0, t) y Q(a, b) con t = 1/3:
+%   a = (1 - t^2)/(1 + t^2) = 4/5, b = 2t/(1 + t^2) = 3/5, es decir, Q(0.8, 0.6).
+%   Recta y = (x + 1)/3 dibujada de x = -1.2 (y = -0.0667) a x = 1.2 (y = 0.7333).
+% Escala: x=15mm, y=15mm (ancho de la ventana -1.3 a 1.3 = 39 mm; con rótulos <= 41.9 mm).
+\begin{tikzpicture}[x=15mm, y=15mm, font=\fontsize{8.5}{10}\selectfont]
+% ejes
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (-1.3,0) -- (1.35,0);
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (0,-1.25) -- (0,1.3);
+\node[anchor=north, inner sep=1pt] at (1.35,0) {$x$};
+\node[anchor=west, inner sep=1pt] at (0,1.3) {$y$};
+% circunferencia unidad (trazo principal)
+\draw[line width=.7pt, color=tinta] (0,0) circle[radius=1];
+% guía de la abscisa a
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt] (0.8,0.6) -- (0.8,0);
+\node[anchor=north, inner sep=1.4pt] at (0.8,0) {$a$};
+% recta pedida (azul)
+\draw[line width=.9pt, color=azul] (-1.2,-0.0667) -- (1.2,0.7333);
+% puntos: P y T (datos), Q (resultado)
+\draw[line width=.5pt, color=tinta, fill=papel] (-1,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (0,0.3333) circle[radius=.6mm];
+\fill[color=azul] (0.8,0.6) circle[radius=.65mm];
+\node[anchor=north east, inner sep=1.4pt] at (-1,0) {$\mathrm{P}$};
+\node[anchor=south east, inner sep=1.4pt] at (0,0.3333) {$\mathrm{T}$};
+\node[anchor=south west, inner sep=1.4pt] at (0.8,0.6) {$\mathrm{Q}$};
+\end{tikzpicture}%

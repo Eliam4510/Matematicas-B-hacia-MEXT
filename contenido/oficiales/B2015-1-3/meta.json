@@ -1,0 +1,22 @@
+{
+  "id": "B2015-1-3",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "LOG.PROP"
+  ],
+  "problemas_citados": [
+    "B2012-1-2",
+    "B2018-1-2",
+    "B2007-1-2",
+    "B2013-1-4"
+  ],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "nivel_inversa": 2,
+  "notas": ""
+}

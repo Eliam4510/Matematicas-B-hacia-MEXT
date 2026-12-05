@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=9mm,y=9mm]
+  \coordinate (d) at (0,0);
+  \coordinate (p) at (1,0);
+  \coordinate (c) at (3,0);
+  \coordinate (a) at (3,4);
+  \coordinate (b) at (4,3);
+  \draw[->] (-.45,0) -- (4.65,0) node[right] {$x$};
+  \draw[->] (0,-.25) -- (0,4.45) node[above] {$y$};
+  \draw[densely dashed] (c) -- (a) (4,0) -- (b);
+  \draw (p) -- (a) (p) -- (b);
+  \fill (d) circle (1.1pt) node[below left] {$D$};
+  \fill (p) circle (1.1pt) node[below] {$P$};
+  \fill (c) circle (1.1pt) node[below] {$C$};
+  \fill (a) circle (1.1pt) node[above] {$A$};
+  \fill (b) circle (1.1pt) node[above right] {$B$};
+\end{tikzpicture}

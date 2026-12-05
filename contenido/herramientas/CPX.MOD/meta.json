@@ -1,0 +1,10 @@
+{
+  "codigo": "CPX.MOD",
+  "tipo": "herramienta",
+  "nombre": "Módulo de un número complejo",
+  "estado": "verificado",
+  "figuras": [
+    "tangencias"
+  ],
+  "notas": ""
+}

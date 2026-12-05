@@ -1,0 +1,8 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\dfrac{1}{6}",
+    "\\dfrac{11}{6}"
+  ],
+  "notas": "cos x < sqrt(3)/2 en [0,2pi) => pi/6 < x < 11pi/6; casillas sin pi: 1/6 y 11/6."
+}

@@ -1,0 +1,9 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "\\dfrac{\\sin\\theta}{1-\\cos\\theta}",
+    "3\\pi",
+    "5\\pi^{2}"
+  ],
+  "notas": "dy/dx=(dy/dth)/(dx/dth); S=int y dx=int (1-cos)^2 dth=3pi; V=pi int y^2 dx=pi int (1-cos)^3 dth=5pi^2."
+}

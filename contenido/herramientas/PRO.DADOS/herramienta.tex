@@ -1,0 +1,27 @@
+\begin{Herramienta}
+\begin{Resultado}
+Si se hacen $k$ lanzamientos independientes de un dado justo con $m$ caras, los $m^k$ resultados ordenados son equiprobables. La probabilidad de un suceso $E$ es $\lvert E\rvert/m^k$. Si ya se sabe que ha ocurrido un suceso $H$ con $\lvert H\rvert>0$, la probabilidad de $E$ es $\lvert E\cap H\rvert/\lvert H\rvert$.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Probabilidad de una lista fija: $(1/m)^k$}{cada cara tiene probabilidad $1/m$ e independencia}
+\F{Probabilidad de $E$: $\lvert E\rvert(1/m)^k=\lvert E\rvert/m^k$}{las listas favorables son disjuntas}
+\F{$P(E\mid H)=\dfrac{\lvert E\cap H\rvert/m^k}{\lvert H\rvert/m^k}$}{definición de condicionamiento}
+\F{$P(E\mid H)=\dfrac{\lvert E\cap H\rvert}{\lvert H\rvert}$}{se cancela el factor común}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item «Primer, segundo y tercer lanzamiento»: conservar la posición de cada cara. Al contar ternas sin ordenar, distinguir las que tienen caras repetidas.
+\item «Dado que»: restringir primero el espacio a los resultados que satisfacen la condición.
+\item Si una restricción depende solo de dos lanzamientos, contar pares; para cada par hay el mismo número de opciones en las demás posiciones.
+\item «Al menos» puede sugerir contar por complemento. Si es más sencillo contar las listas del suceso contrario $\overline{E}$, calcular $P(E)=1-\lvert\overline{E}\rvert/m^k$.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+El cociente $\lvert E\rvert/m^k$ cuenta listas ordenadas y equiprobables. No vale aplicarlo a sumas ni a grupos de caras sin orden como si fueran resultados equiprobables, ni cuando el dado no es justo o las tiradas no son independientes. Con dos dados de seis caras, la suma $7$ reúne $6$ listas y la suma $2$, una sola: sus probabilidades son $6/36$ y $1/36$, aunque hay $11$ sumas posibles. Con tres dados, tres caras distintas sin orden reúnen $6$ listas; dos iguales y una distinta, $3$; tres iguales, $1$.
+
+Al agrupar por suma o por caras sin orden, el peso de un grupo es la suma de las probabilidades conjuntas de sus listas. Si las listas son equiprobables, ese peso es proporcional al número de listas. La probabilidad de cada lista se obtiene multiplicando las probabilidades de sus caras si las tiradas son independientes. Si hay dependencia y cada lista de caras anteriores tiene probabilidad positiva, se multiplica la probabilidad de la primera cara por las probabilidades condicionales de las siguientes. Si algún prefijo de la lista tiene probabilidad nula, la lista completa tiene probabilidad cero.
+\end{CuandoNoSirve}
+\end{Herramienta}

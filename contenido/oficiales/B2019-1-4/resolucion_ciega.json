@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "\\dfrac{15}{8}",
+  "3"
+ ],
+ "notas": "Interseccion iff (25-r^2)m^2-30m+9-r^2<=0; m=0 extremo => r=3, y 16m^2-30m<=0 => m<=15/8. Confianza alta."
+}

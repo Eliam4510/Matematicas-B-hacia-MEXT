@@ -1,0 +1,31 @@
+% Figura genérica de la Herramienta: inclusión de intervalos en la recta real.
+% Q = (u, v) con u = 0.5, v = 7 (trazo principal, negro); P = (c, d) con c = 2, d = 5.5 (azul).
+% Escala 5 mm por unidad: la recta mide 40 mm (cabe en las 4 columnas, 41.9 mm).
+% Ventana x en [-0.3, 7.9]; filas: eje en y = 0, P en y = 1.15, Q en y = 2.45.
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont, x=5mm, y=5mm]
+% recta real
+\draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (-0.3,0) -- (7.9,0);
+\node[anchor=west, inner sep=1pt] at (7.45,0.6) {$x$};
+% guías punteadas en u, c, d, v
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (0.5,0) -- (0.5,2.45)
+  (2,0) -- (2,1.15)
+  (5.5,0) -- (5.5,1.15)
+  (7,0) -- (7,2.45);
+% Q = (u, v): trazo principal
+\draw[line width=.7pt, color=tinta] (0.5,2.45) -- (7,2.45);
+% P = (c, d): el conjunto que se compara (azul)
+\draw[line width=.9pt, color=azul] (2,1.15) -- (5.5,1.15);
+% extremos excluidos: círculos huecos (datos)
+\draw[line width=.5pt, color=tinta, fill=papel] (0.5,2.45) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (7,2.45) circle[radius=.6mm];
+\draw[line width=.5pt, color=azul, fill=papel] (2,1.15) circle[radius=.6mm];
+\draw[line width=.5pt, color=azul, fill=papel] (5.5,1.15) circle[radius=.6mm];
+% rótulos de los conjuntos y de los extremos
+\node[anchor=south, inner sep=1.2pt] at (3.75,2.5) {$Q$};
+\node[anchor=south, inner sep=1.2pt] at (3.75,1.2) {$P$};
+\node[anchor=north, inner sep=1.4pt] at (0.5,0) {$u$};
+\node[anchor=north, inner sep=1.4pt] at (2,0) {$c$};
+\node[anchor=north, inner sep=1.4pt] at (5.5,0) {$d$};
+\node[anchor=north, inner sep=1.4pt] at (7,0) {$v$};
+\end{tikzpicture}%

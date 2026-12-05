@@ -1,0 +1,67 @@
+% =====================================================================
+%  Solución · MEXT 2008 · Sección 1 · Pregunta 5 (B2008-1-5)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Los comentarios «% verif» declaran los
+%  valores con los que verificar.py comprueba cada renglón.
+% =====================================================================
+\begin{Estrategia}
+Hay que hallar dos naturales a partir de su suma y de su máximo común divisor (mcd). MEXT evalúa que «$\operatorname{mcd}(x, y) = 16$» se traduzca en \idea{$x = 16m$ e $y = 16n$ con $m$ y $n$ coprimos} (\VerHerramienta{ALG.ENT}): así la suma 96 se convierte en $m + n = 6$, con números pequeños. Basta recorrer los pares $m < n$ de suma 6 y conservar los coprimos.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: x = 16; y = 80; m = 1; n = 5
+\begin{Cuenta}
+\F{Como $\operatorname{mcd}(x, y) = 16$, existen naturales $m$ y $n$ con $x = 16m$, $y = 16n$ y $\operatorname{mcd}(m, n) = 1$}{$16$ divide a $x$ y a $y$; el cociente ya no comparte factores}
+\F{$x < y$ equivale a $m < n$}{dividir entre $16 > 0$}
+\F{\M{x + y = 16m + 16n = 96}, de donde $m + n = 6$}{dividir entre 16}
+\F{Pares de naturales con $m < n$ y $m + n = 6$: $(1, 5)$ y $(2, 4)$}{$m < 3$: $(3, 3)$ no cumple $m < n$}
+\F{$\operatorname{mcd}(1, 5) = 1$ sirve; $\operatorname{mcd}(2, 4) = 2$ no}{$m$ y $n$ deben ser coprimos}
+\F{$x = 16 \cdot 1 = 16$ e $y = 16 \cdot 5 = 80$}{con $m = 1$ y $n = 5$}
+\F{Comprobación: $16 + 80 = 96$ y $80 = 5 \cdot 16$, de donde $\operatorname{mcd}(16, 80) = 16$}{$\operatorname{mcd}(16, 5 \cdot 16) = 16$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{16}\Valor{2}{80}}
+
+\begin{Discusion}
+\Apartado{Generalización}Con suma $S$ y máximo común divisor $g$, la misma parametrización da $S = g(m + n)$: $g$ tiene que dividir a $S$ y, con $N = S/g$, solo hay que listar los pares $m < n$ con $m + n = N$ y $\operatorname{mcd}(m, n) = 1$, es decir, con $m$ coprimo con $N$. Sea $\varphi(N)$ la cantidad de enteros $1 \le m \le N$ coprimos con $N$. Los coprimos se agrupan en parejas $\{m, N - m\}$ y, para $N > 2$, los dos miembros de cada pareja son distintos ($m = N/2$ no es coprimo con $N$):
+% verif: limpiar
+% verif dato: S = 96; g = 16; N = 6; m = 1; n = 5
+\begin{Cuenta}
+\F{$S = g(m + n)$, de donde $N = \dfrac{S}{g} = m + n$}{$96 = 16 \cdot 6$}
+\F{$\operatorname{mcd}(m, n) = \operatorname{mcd}(m, m + n) = \operatorname{mcd}(m, N)$}{restar $m$ de $m + n$ no cambia el mcd}
+\F{Pares $m < n$ de suma $N$ y coprimos: $\dfrac{\varphi(N)}{2}$, para $N > 2$}{cada par $\{m, N - m\}$ aporta dos coprimos distintos}
+\F{Aquí $\varphi(6) = 2$: los coprimos con 6 son 1 y 5, y queda un solo par, $(1, 5)$}{$\varphi(6)/2 = 1$}
+\end{Cuenta}
+La respuesta es única justo cuando $\varphi(N) = 2$, es decir, $N \in \{3, 4, 6\}$ ($g = 32$, $24$ y $16$). Con $g = 48$ ($N = 2$) la pareja degenera en $m = n = 1$, y con $g = 96$ ($N = 1$) no hay naturales con $m + n = 1$: sin solución. Los valores posibles de $g$ son los divisores de $96 = 2^5 \cdot 3$, como en \VerProblema{B2014-1-5}.
+
+\Apartado{La matemática detrás}El mcd y el mínimo común múltiplo (mcm) se reparten los exponentes de cada primo: el primero toma el menor y el segundo el mayor, de modo que $\operatorname{mcd}(x, y) \cdot \mathrm{mcm}(x, y) = xy$. Con $x = gm$, $y = gn$ y $m$, $n$ coprimos, el mínimo común múltiplo es $gmn$: para 24 y 36, $g = 12$, $m = 2$, $n = 3$ y el mcm es $12 \cdot 6 = 72$. Por eso un enunciado que da el mcd y el mcm, en lugar de la suma, se reduce a $mn = \mathrm{mcm}/g$.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · solo si se da la suma o la diferencia}
+% verif: limpiar
+% verif dato: x = 16; y = 80
+\begin{Cuenta}
+\F{$\operatorname{mcd}(x, y) = \operatorname{mcd}(x, x + y) = \operatorname{mcd}(x, 96) = 16$}{restar $x$ de $x + y$ no cambia el mcd}
+\F{$x$ es múltiplo de 16 y menor que 48: 16 o 32}{$x < y$ y $x + y = 96$ dan $x < 48$}
+\F{$\operatorname{mcd}(16, 96) = 16$ sirve; $\operatorname{mcd}(32, 96) = 32$ no}{$96 = 2^5 \cdot 3$}
+\F{$x = 16$ e $y = 96 - 16 = 80$}{}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 1 min · parametrización de la Solución, sirve con suma, producto o mcm}
+Los dos métodos hacen la misma cuenta: el directo es la parametrización aplicada solo a $x$, pues $\operatorname{mcd}(x, 96) = 16$ con $x < 48$ equivale a $x = 16m$, $m < 3$ y $\operatorname{mcd}(m, 6) = 1$. Se apoya en $\operatorname{mcd}(x, y) = \operatorname{mcd}(x, x + y)$ (o en $\operatorname{mcd}(x, y - x)$), por lo que exige la suma o la diferencia; la parametrización no tiene esa limitación y traduce también condiciones sobre el producto o el mínimo común múltiplo. En el examen conviene como vía principal, porque trabaja con números pequeños y hace visible el filtro de coprimalidad; el directo sirve de comprobación rápida cuando se da la suma. Reducir a pocos casos y filtrar es también el esquema de \VerProblema{B2017-1-6} y de \VerProblema{B2025-1-6}.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{De $m + n = 6$ con $m < n$ se toma $(m, n) = (2, 4)$ y resulta $x = 32$ e $y = 64$, que suman 96.}
+\DondeError{La parametrización exige $\operatorname{mcd}(m, n) = 1$: con $(2, 4)$ el mcd de $x$ e $y$ es $16 \cdot 2 = 32$, no 16. La suma se cumple, pero no la condición del mcd.}
+\Comprobacion{Calcular el mcd de la respuesta: para $(32, 64)$ vale 32, no 16.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para naturales, $\operatorname{mcd}(x, y) = g$ si y solo si $x = gm$, $y = gn$ con $m$, $n$ naturales coprimos; entonces $x + y = g(m + n)$, $xy = g^2 mn$ y $\mathrm{mcm}(x, y) = gmn$.
+\Regla $\operatorname{mcd}(x, y) = \operatorname{mcd}(x, x + y)$: con la suma dada, $x$ es múltiplo de $g$ y $\operatorname{mcd}(x, S) = g$.
+\Regla Al listar los pares $(m, n)$ se filtran el orden $m < n$ y la coprimalidad; con $m + n = N$, $\operatorname{mcd}(m, n) = \operatorname{mcd}(m, N)$.
+\end{LoQueTeLlevas}

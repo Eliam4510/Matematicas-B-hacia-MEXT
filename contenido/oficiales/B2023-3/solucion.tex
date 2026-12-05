@@ -1,0 +1,63 @@
+\begin{Estrategia}
+Se piden cuatro probabilidades y dos extremos de números formados con las caras del dado. MEXT evalúa qué posiciones importa conservar en cada cuenta. Para el orden estricto se eligen tres caras y se ordenan. La divisibilidad por 4 se decide en las dos últimas cifras. Al restar los números, desaparece la decena. Cada terna tiene la misma probabilidad porque el dado es justo y los lanzamientos son independientes, como en la \VerHerramienta{PRO.DADOS}.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Orden estricto}
+\begin{Cuenta}
+\F{\M{6^3=216}}{ternas ordenadas equiprobables}
+\F{\M{\binom{6}{3}=20}}{cada selección de tres caras da una terna creciente}
+\F{\M{\dfrac{20}{216}=\dfrac{5}{54}}}{casos favorables entre casos posibles}
+\end{Cuenta}
+\Parte{(2)}{Múltiplos de 4}
+Como $4$ divide a $100$, basta determinar los pares $(b,c)$ para los que $10b+c$ es múltiplo de $4$. Para el mínimo, la menor centena posible es $1$. Con decena $1$, las unidades $1$ y $2$ dan $111$ y $112$, de los cuales solo $112$ es múltiplo de $4$.
+\begin{Cuenta}
+\F{Si $b\in\{2,4,6\}$, solo sirve $c=4$}{$10b$ es múltiplo de $4$: $c$ también debe serlo}
+\F{Si $b\in\{1,3,5\}$, sirven $c=2$ y $c=6$}{$10b$ deja residuo $2$ al dividirse por $4$}
+\F{\M{3\cdot 1+3\cdot 2=9}}{pares favorables entre los $36$ posibles}
+\F{\M{\dfrac{9}{36}=\dfrac{1}{4}}}{la centena admite las mismas seis opciones en cada par}
+\end{Cuenta}
+
+\Parte{(3)}{Igualdad y diferencia prescrita}
+\begin{Cuenta}
+\F{\M{X-Y=(100a+10b+c)-(100c+10b+a)}}{definición de los dos números}
+\F{\Sig{=99(a-c)}}{se cancela la contribución de $b$}
+\F{$X=Y$ equivale a $a=c$: $6$ pares}{una opción de $c$ para cada $a$}
+\F{\M{\dfrac{6}{36}=\dfrac{1}{6}}}{probabilidad de igualdad}
+\F{$X-Y=198$ equivale a $a-c=2$}{división entre $99$}
+\F{$c\in\{1,2,3,4\}$ y $a=c+2$: $4$ pares}{$a\le 6$}
+\F{\M{\dfrac{4}{36}=\dfrac{1}{9}}}{probabilidad de esa diferencia}
+\end{Cuenta}
+
+\Parte{(4)}{Diferencia máxima}
+\begin{Cuenta}
+\F{$a-c\le 6-1=5$, con igualdad en $(a,c)=(6,1)$}{extremos de los dos lanzamientos}
+\F{\M{99\cdot 5=495}}{máximo de $X-Y$, con cualquier $b$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave asigna 4 puntos a cada casilla.]{\Valor{1}{$\dfrac{5}{54}$}\Valor{2}{112}\Valor{3}{$\dfrac{1}{4}$}\Valor{4}{$\dfrac{1}{6}$}\Valor{5}{$\dfrac{1}{9}$}\Valor{6}{495}}
+
+\begin{Discusion}
+\Apartado{Orden y simetría}
+Si se sabe que las tres caras son distintas, cada conjunto de tres caras da seis órdenes equiprobables, uno creciente. La condición importa: las ternas con caras repetidas no tienen seis órdenes distintos y ninguna es estrictamente creciente.
+\Apartado{Contar por posiciones}
+En base $B$, intercambiar la primera y la última cifra de un número de tres cifras produce la diferencia $(B^2-1)(a-c)$. El valor posicional fija el factor. El mismo principio permite descartar cifras iniciales en una prueba de divisibilidad si el divisor divide a la potencia de la base que las multiplica.
+\begin{MetodoDirecto}{Método directo}{≈ 6 min · por selección de caras y reducción a pares}
+Elegir tres caras en (1). En (2), clasificar la decena por paridad. En (3) y (4), restar antes de contar o buscar extremos.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 12–15 min · conteo por filas de la primera cara}
+Fijar $a$ y contar, para cada $b$, los $c$ que satisfacen cada condición. Sirve también cuando se modifica el número para que intervengan las tres cifras. Aquí repite la misma cuenta siempre que una posición queda libre.
+\end{Discusion}
+
+\begin{Trampa}
+\Error{Hay seis órdenes, de modo que $P(a<b<c)=\frac{1}{6}$.}
+\DondeError{El reparto entre los seis órdenes solo cubre las ternas con caras distintas. Por ejemplo, $(2,2,5)$ no pertenece a ningún orden estricto.}
+\Comprobacion{Preguntarse en qué orden estricto entra una terna con dos caras iguales. Si queda fuera, multiplicar el sexto por la probabilidad de que las caras sean distintas.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para un orden estricto, una selección sin repeticiones produce exactamente una lista creciente.
+\Regla Al restar el número de tres cifras $100a+10b+c$ y su reverso $100c+10b+a$ queda $99(a-c)$: solo importan los extremos. Si un lanzamiento queda libre, trabajar con los pares de los otros dos.
+\Regla Si un divisor divide a $100$, probar la divisibilidad de un número de tres cifras con sus dos últimas cifras.
+\end{LoQueTeLlevas}

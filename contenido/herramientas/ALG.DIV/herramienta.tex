@@ -1,0 +1,37 @@
+% =====================================================================
+%  Herramienta · Divisores, primos y factorización (ALG.DIV)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2019 · Sección 1 · Pregunta 1). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Sea $n \ge 2$ un entero y $n = p_1^{a_1} p_2^{a_2} \cdots p_k^{a_k}$ su factorización en primos distintos, con $a_i \ge 1$. Los divisores positivos de $n$ son exactamente los números $p_1^{b_1} p_2^{b_2} \cdots p_k^{b_k}$ con $0 \le b_i \le a_i$, y son todos distintos. Por tanto, el número $\tau(n)$ de divisores positivos y su suma $\sigma(n)$, que incluyen el 1 y el propio $n$, valen
+\[ \tau(n) = (a_1 + 1)(a_2 + 1) \cdots (a_k + 1), \]
+\[ \sigma(n) = \prod_{i=1}^{k} \bigl(1 + p_i + \cdots + p_i^{a_i}\bigr) = \prod_{i=1}^{k} \frac{p_i^{a_i + 1} - 1}{p_i - 1}. \]
+\idea{Cada exponente se aumenta en uno y los resultados se multiplican}, no se suman. Además, $\tau(n)$ es impar si y solo si $n$ es un cuadrado perfecto.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Sea $d \mid n$, con $n = d\,e$. Todo primo que divide a $d$ divide a $n$, de modo que $d = p_1^{b_1} \cdots p_k^{b_k}$ con $b_i \ge 0$}{los factores primos de $d$ son factores primos de $n$}
+\F{Si $e = p_1^{c_1} \cdots p_k^{c_k}$, entonces $b_i + c_i = a_i$ y, por tanto, $0 \le b_i \le a_i$}{unicidad de la factorización de $n = d\,e$}
+\F{Recíprocamente, si $0 \le b_i \le a_i$, entonces $n = \bigl(\prod p_i^{b_i}\bigr)\bigl(\prod p_i^{a_i - b_i}\bigr)$ y el primer factor divide a $n$}{$a_i - b_i \ge 0$}
+\F{Cada $b_i$ se elige entre $a_i + 1$ valores, $0, 1, \ldots, a_i$, y listas distintas dan divisores distintos: $\tau(n) = \prod (a_i + 1)$}{principio del producto; unicidad de la factorización}
+\F{\M{\sigma(n) = \sum_{b_1, \ldots, b_k} p_1^{b_1} \cdots p_k^{b_k} = \prod_{i=1}^{k} \bigl(1 + p_i + \cdots + p_i^{a_i}\bigr)}}{al desarrollar el producto aparece cada divisor una sola vez}
+\F{\M{(p - 1)(1 + p + \cdots + p^{a}) = p^{a + 1} - 1}}{suma telescópica; $p \ne 1$ permite dividir}
+\F{$\tau(n)$ es impar $\iff$ todos los $a_i + 1$ son impares $\iff$ todos los $a_i$ son pares $\iff$ $n$ es un cuadrado\FinDemostracion}{un producto es impar si y solo si lo son todos sus factores; $n = \bigl(\prod p_i^{a_i/2}\bigr)^2$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item El enunciado pide el número de divisores positivos de un entero, su suma, o ambos, como en \VerProblema{B2019-1-1} y \VerProblema{B2014-1-5}: se factoriza en primos y se aplican $\tau$ y $\sigma$ sin listar los divisores. Con exponentes pequeños conviene la forma desarrollada $1 + p + \cdots + p^{a}$ de cada factor de $\sigma$ (con exponente 1, el factor es $1 + p$); la forma cerrada solo ahorra trabajo con exponentes grandes. Un entero $q \ge 2$ es primo si ningún primo $p$ con $p^2 \le q$ lo divide, porque un compuesto tiene un factor primo menor o igual que $\sqrt{q}$. Para $q = 397$ basta probar 2, 3, 5, 7, 11, 13, 17 y 19, porque $20^2 = 400 > 397$; los tres primeros se descartan por la última cifra y la suma de cifras.
+\item Se pide contar o sumar solo ciertos divisores (los impares, los múltiplos de 5, los cuadrados): se restringen los exponentes $b_i$ y se vuelve a aplicar el producto. Por ejemplo, si $n = 2^{s} m$ con $s \ge 0$ y $m$ impar, los divisores impares de $n$ son exactamente los de $m$.
+\item Un primo $p$ escrito como producto $p = uv$ de enteros: sus únicos divisores positivos son 1 y $p$, de modo que uno de los dos factores es $\pm 1$ y el otro es $\pm p$, con el mismo signo. Se examinan los cuatro casos (cada factor igual a $1$ o a $-1$) y se descartan los que no dan $p > 0$, como en \VerProblema{B2012-1-5}.
+\item Como comprobación: $\tau(n)$ es impar solo si $n$ es un cuadrado perfecto, y $\sigma(n) > n$ para todo $n \ge 2$, pues 1 y $n$ ya son divisores distintos.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+$\tau$ y $\sigma$ cuentan los divisores de un número dado, no las soluciones de una ecuación en enteros: antes hay que traducir las condiciones y elegir el número cuyos divisores se cuentan. Los pares de enteros $x > y > 0$ con $x^2 - y^2 = 96$ no son $\tau(96)/2 = 6$. En $(x - y)(x + y) = 96$ los factores suman $2x$, luego tienen la misma paridad; como su producto es par, ambos son pares. Con $x - y = 2g$ y $x + y = 2h$ queda $g\,h = 24$ con $0 < g < h$. Cada divisor $g$ de 24 se empareja con $h = 24/g$; como 24 no es un cuadrado, ningún divisor se empareja consigo mismo y hay $\tau(24)/2 = 4$ pares: $(x, y) = (25, 23), (14, 10), (11, 5), (10, 2)$. Las condiciones de signo, orden y paridad se imponen al factorizar la ecuación (\VerHerramienta{ALG.ENT}); si la ecuación admite enteros negativos, un factor recorre los divisores de ambos signos, $2\tau$ valores en total ($\tau$ positivos y $\tau$ negativos), como en \VerProblema{B2025-1-6}.
+\end{CuandoNoSirve}
+\end{Herramienta}

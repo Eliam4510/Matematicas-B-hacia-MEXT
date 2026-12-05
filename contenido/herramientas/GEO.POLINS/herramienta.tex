@@ -1,0 +1,58 @@
+% =====================================================================
+%  Herramienta · Áreas de polígonos inscritos (GEO.POLINS)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2006 · Sección 2). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral[Arriba, $\mathrm{O}$ dentro del triángulo: los tres arcos son menores que $\pi$. Abajo, $\mathrm{O}$ fuera: el arco $\theta_3 > \pi$ aporta un término negativo, que resta el área del triángulo $\mathrm{OP}_3\mathrm{P}_1$.]{herramienta}
+\begin{Resultado}
+Sean $\mathrm{P}_1, \dots, \mathrm{P}_n$ ($n \ge 3$) puntos distintos de una circunferencia de centro $\mathrm{O}$ y radio $R$, nombrados en el orden en que se recorre la circunferencia en sentido antihorario; el polígono $\mathrm{P}_1\cdots\mathrm{P}_n$ es convexo, y sea $S$ su área. Sea $\theta_i \in (0, 2\pi)$ el \textit{arco} de $\mathrm{P}_i$ a $\mathrm{P}_{i+1}$, medido en radianes en sentido antihorario ($\mathrm{P}_{n+1} = \mathrm{P}_1$); si $\theta_i > \pi$, no es el ángulo convexo $\angle\mathrm{P}_i\mathrm{O}\mathrm{P}_{i+1}$, sino su complemento a $2\pi$.
+\begin{Lista}
+\item \Entrada{Arcos:} $\theta_1 + \cdots + \theta_n = 2\pi$, y a lo sumo un arco supera $\pi$.
+\item \Entrada{Área:} \idea{$S = \frac{1}{2}R^2\sum_{i=1}^{n}\sin\theta_i$}.
+\item \Entrada{Centro y signo:} si $\theta_i < \pi$ para todo $i$, $\mathrm{O}$ es interior y cada término $\frac{1}{2}R^2\sin\theta_i$ es el área del triángulo $\mathrm{OP}_i\mathrm{P}_{i+1}$. Si $\theta_k = \pi$, $\mathrm{P}_k\mathrm{P}_{k+1}$ es un diámetro, $\mathrm{O}$ está en ese lado y el término es nulo. Si $\theta_k > \pi$, $\mathrm{O}$ queda fuera y el término es el opuesto del área de $\mathrm{OP}_k\mathrm{P}_{k+1}$: se resta.
+\item \Entrada{Lados:} $\mathrm{P}_i\mathrm{P}_{i+1} = 2R\sin\frac{\theta_i}{2}$.
+\item \Entrada{Polígono regular:} $\theta_i = \frac{2\pi}{n}$, $S = \frac{n}{2}R^2\sin\frac{2\pi}{n}$.
+\end{Lista}
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Para un lado cualquiera, sean $\alpha$ y $\beta = \alpha + \theta_i$ los ángulos polares de sus extremos, con $\mathrm{O}$ en el origen:\newline
+   \M{\mathrm{P}_i = R(\cos\alpha, \sin\alpha), \qquad \mathrm{P}_{i+1} = R(\cos\beta, \sin\beta)}}{$\theta_i$ es el arco de $\mathrm{P}_i$ a $\mathrm{P}_{i+1}$}
+\F{Los $n$ arcos dan una vuelta completa a la circunferencia:\newline
+   \M{\theta_1 + \cdots + \theta_n = 2\pi}}{los vértices se recorren en orden y los arcos consecutivos cubren una vuelta sin solaparse}
+\F{Fórmula del cordón para vértices en sentido antihorario:\newline
+   \M{S = \dfrac{1}{2}\sum_{i=1}^{n}\det\bigl(\overrightarrow{\mathrm{OP}_i}, \overrightarrow{\mathrm{OP}_{i+1}}\bigr)}}{suma de las áreas orientadas de los triángulos $\mathrm{OP}_i\mathrm{P}_{i+1}$}
+\F{\Ini{\det\bigl(\overrightarrow{\mathrm{OP}_i}, \overrightarrow{\mathrm{OP}_{i+1}}\bigr)}{= R^2(\cos\alpha\sin\beta - \sin\alpha\cos\beta)}}{determinante de las coordenadas}
+\F{\Sig{= R^2\sin(\beta - \alpha) = R^2\sin\theta_i}}{seno de la diferencia de ángulos}
+\F{Sustituyendo en la fórmula del cordón:\newline
+   \M{S = \dfrac{1}{2}R^2\sum_{i=1}^{n}\sin\theta_i}}{área de $\mathrm{P}_1\cdots\mathrm{P}_n$}
+\F{El signo del determinante da la posición de $\mathrm{O}$ respecto de la arista orientada:\newline
+   \M{\det\bigl(\overrightarrow{\mathrm{P}_i\mathrm{P}_{i+1}}, \overrightarrow{\mathrm{P}_i\mathrm{O}}\bigr) = R^2\sin\theta_i}}{con $p=\overrightarrow{\mathrm{OP}_i}$ y $q=\overrightarrow{\mathrm{OP}_{i+1}}$, la bilinealidad da $\det(q-p,-p)=\det(p,q)$}
+\F{Un polígono convexo en sentido antihorario es la intersección de los semiplanos a la izquierda de sus aristas: $\mathrm{O}$ es interior si todos los $\sin\theta_i$ son positivos, está en una arista si uno es nulo y fuera si alguno es negativo.}{$\sin\theta_i > 0$ para $\theta_i < \pi$, $= 0$ para $\theta_i = \pi$, $< 0$ para $\theta_i > \pi$}
+\F{El triángulo $\mathrm{OP}_i\mathrm{P}_{i+1}$ tiene dos lados $R$ y ángulo convexo $\theta_i$ si $\theta_i \le \pi$, o $2\pi - \theta_i$ si $\theta_i > \pi$; su área es $\frac{1}{2}R^2\lvert\sin\theta_i\rvert$ y el término $\frac{1}{2}R^2\sin\theta_i$ tiene su signo.}{$\sin(2\pi - \theta_i) = -\sin\theta_i$; $\frac{1}{2}ab\sin C$ (\VerHerramienta{GEO.TRIANG})}
+\F{\Ini{\bigl(\mathrm{P}_i\mathrm{P}_{i+1}\bigr)^2}{= R^2(\cos\beta - \cos\alpha)^2 + R^2(\sin\beta - \sin\alpha)^2}}{distancia entre $\mathrm{P}_i$ y $\mathrm{P}_{i+1}$}
+\F{\Sig{= 2R^2(1 - \cos\theta_i)}}{$\cos^2 + \sin^2 = 1$ y $\cos(\beta - \alpha) = \cos\theta_i$}
+\F{\Sig{= 4R^2\sin^2\dfrac{\theta_i}{2}}}{$1 - \cos\theta = 2\sin^2\frac{\theta}{2}$}
+\F{Como $\frac{\theta_i}{2} \in (0, \pi)$, $\sin\frac{\theta_i}{2} > 0$ y queda $\mathrm{P}_i\mathrm{P}_{i+1} = 2R\sin\dfrac{\theta_i}{2}$.}{raíz positiva}
+\F{Si los $n$ arcos son iguales, $\theta_i = \dfrac{2\pi}{n}$ y la suma tiene $n$ términos iguales:\newline
+   \M{S = \dfrac{n}{2}R^2\sin\dfrac{2\pi}{n}}\FinDemostracion}{polígono regular}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Se da el radio, o una circunferencia unitaria, y se manejan áreas de triángulos con vértice en el centro: todos tienen dos lados iguales a $R$, de modo que la razón de dos áreas es la razón de los senos de sus ángulos centrales, sin conocer $R$. Si un lado del polígono es un diámetro, su arco vale $\pi$, aporta un término nulo y los demás arcos suman $\pi$: esa suma es la relación entre los ángulos. Es el marco de \VerProblema{B2006-2}, un cuadrilátero inscrito con un lado diámetro y razones entre áreas de triángulos con vértice en el centro.
+\item Se pide el área de un cuadrilátero, pentágono o hexágono inscrito y se pueden hallar sus arcos: cada arco es el doble del ángulo inscrito que lo abarca (\VerHerramienta{GEO.CIRCUNS}) o, si se dan los lados, sale de $\mathrm{P}_i\mathrm{P}_{i+1} = 2R\sin\frac{\theta_i}{2}$. Un arco mayor que $\pi$ aporta un término negativo: en \VerProblema{B2023-1-2}, el ángulo inscrito obtuso abarca un arco mayor que $\pi$ y el área del triángulo con vértice en el centro es el opuesto del término correspondiente.
+\item El polígono es regular: hexágono, octógono, dodecágono. Y como comprobación de una cota: entre los polígonos inscritos de $n$ lados con todos los arcos menores o iguales que $\pi$, el regular tiene la mayor área, pues el seno es cóncavo en $[0, \pi]$ y
+\[ \frac{1}{n}\sum_{i=1}^{n}\sin\theta_i \le \sin\frac{\theta_1 + \cdots + \theta_n}{n} = \sin\frac{2\pi}{n}. \]
+\item Un vértice se mueve sobre un arco entre dos vértices fijos: solo cambian dos arcos, $x$ e $y$ con $x + y = s$ fijo, y su aporte es
+\[ \frac{1}{2}R^2(\sin x + \sin y) = R^2\sin\frac{s}{2}\cos\frac{x - y}{2}, \]
+máximo si y solo si $x = y$: el vértice en el punto medio del arco. Es la misma cuenta que el máximo de $\sin x + \sin y$ con $x + y$ fijo de \VerProblema{B2016-1-3}, y es la idea del máximo de la parte (3) de \VerProblema{B2008-2}.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Exige vértices sobre una circunferencia de centro y radio conocidos. Cuatro lados no fijan el área de un cuadrilátero que no se sabe inscrito: un rombo de lado $1$ y ángulo $\varphi$ tiene área $\sin\varphi$, y solo el cuadrado ($\varphi = \frac{\pi}{2}$) es inscriptible, pues un paralelogramo inscrito es un rectángulo. Para hallar el área de un cuadrilátero de lados conocidos hace falta un dato más, como una diagonal o un ángulo; con él conviene dividirlo por una diagonal interior en dos triángulos y sumar sus áreas. Si en cada triángulo se conocen dos lados y su ángulo comprendido, se usa $\frac{1}{2}ab\sin C$, como en la \VerHerramienta{GEO.TRIANG}. Si el cuadrilátero es inscrito pero no se conocen el centro ni el radio, se pueden usar las propiedades de los cuadriláteros inscritos, que recoge la \VerHerramienta{GEO.CICLICO}. Los senos no determinan los arcos: $\sin\theta = \frac{1}{2}$ admite $\theta = \frac{\pi}{6}$ y $\theta = \frac{5\pi}{6}$, y una cuerda $2R\sin\frac{\theta}{2}$ no distingue $\theta$ de $2\pi - \theta$; hay que añadir la suma $2\pi$ (o $\pi$ si hay un diámetro) y decidir si el mayor arco pasa de $\pi$. Por último, sumar sin signo las áreas de los triángulos $\mathrm{OP}_i\mathrm{P}_{i+1}$ solo es válido con $\mathrm{O}$ en el polígono: con arcos $\frac{\pi}{6}$, $\frac{\pi}{3}$ y $\frac{3\pi}{2}$ da $\frac{3 + \sqrt{3}}{4}R^2$, y el área real es $\frac{\sqrt{3} - 1}{4}R^2$.
+\end{CuandoNoSirve}
+\end{Herramienta}

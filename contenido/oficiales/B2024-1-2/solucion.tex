@@ -1,0 +1,71 @@
+% =====================================================================
+%  Solución · MEXT 2024 · Sección 1 · Pregunta 2 (B2024-1-2)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+% verif dato: alpha = sqrt(2) + sqrt(3)
+\begin{Estrategia}
+Se pide una ecuación con coeficientes enteros que tenga por raíz a $\alpha = \sqrt{2} + \sqrt{3}$, es decir, un polinomio que anule $\alpha$ (\VerHerramienta{ALG.PMIN}). MEXT evalúa si se eliminan los radicales de uno en uno. Al elevar al cuadrado queda un solo radical, $\alpha^2 = 5 + 2\sqrt{6}$, que es la casilla \cnum{1}; se aísla y se eleva otra vez: \idea{un cuadrado por cada radical} da la ecuación de cuarto grado de la casilla \cnum{2}.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{\Ini[Casilla \cnum{1}:]{\alpha^2}{= \bigl(\sqrt{2} + \sqrt{3}\bigr)^2 = 2 + 2\sqrt{2}\sqrt{3} + 3}}{cuadrado de una suma}
+\F{\Sig{= 5 + 2\sqrt{6}}}{$\sqrt{2}\sqrt{3} = \sqrt{6}$}
+\F{\M{(\alpha^2 - 5)^2 = \bigl(2\sqrt{6}\bigr)^2 = 24}}{aislar el radical, $\alpha^2 - 5 = 2\sqrt{6}$, y elevar al cuadrado}
+\F{\M{\alpha^4 - 10\alpha^2 + 25 = 24}}{$(u - 5)^2 = u^2 - 10u + 25$, con $u = \alpha^2$}
+\F{\M{\alpha^4 - 10\alpha^2 + 1 = 0}}{pasar 24 al lado izquierdo}
+\F{Luego $\alpha$ es solución de $x^4 - 10x^2 + 1 = 0$, de coeficientes enteros: la casilla \cnum{2} es 10}{misma ecuación con $x$ en lugar de $\alpha$}
+% verif dato: u = 5 + 2*sqrt(6)
+\F{\Ini{u^2 - 10u + 1}{= (49 + 20\sqrt{6}) - 50 - 20\sqrt{6} + 1}}{comprobación con $u = 5 + 2\sqrt{6}$}
+\F{\Sig{= 0}}{}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 5 puntos a cada casilla y acepta $2\sqrt{6} + 5$ en la casilla \cnum{1}.]{\Valor{1}{$5 + 2\sqrt{6}$}\Valor{2}{10}}
+
+\begin{Discusion}
+\Apartado{Generalización: la fórmula para $\sqrt{a} + \sqrt{b}$}Con $\alpha = \sqrt{a} + \sqrt{b}$, $a$ y $b$ positivos y distintos, la misma cuenta da la ecuación para cualquier par:
+% verif: limpiar
+% verif dato: alpha = sqrt(a) + sqrt(b)
+\begin{Cuenta}
+\F{\M{\alpha^2 = a + b + 2\sqrt{ab}}}{cuadrado de una suma}
+\F{\M{(\alpha^2 - a - b)^2 = 4ab}}{aislar el radical y elevar}
+\F{\M{\alpha^4 - 2(a + b)\alpha^2 + (a + b)^2 - 4ab = 0}}{desarrollar el cuadrado}
+\F{\M{\alpha^4 - 2(a + b)\alpha^2 + (a - b)^2 = 0}}{ecuación de $\alpha$: $(a + b)^2 - 4ab = (a - b)^2$}
+\F{Con $a = 2$ y $b = 3$: $x^4 - 10x^2 + 1 = 0$}{la del problema: $(2 - 3)^2 = 1$}
+\end{Cuenta}
+El término constante, $(a - b)^2$, es el producto de las cuatro raíces $\pm\sqrt{a} \pm \sqrt{b}$ (aquí, el «$+1$» del enunciado). En el examen la cuenta directa de la Solución toma alrededor de un minuto y no exige memoria: es la vía principal. La fórmula sirve de comprobación inmediata: la casilla \cnum{2} debe ser $2(a + b)$. Sin ella, los cuadrados de las raíces, $5 \pm 2\sqrt{6}$, suman 10 y su producto es $25 - 24 = 1$ (Vieta en $t = x^2$).
+
+\Apartado{La matemática detrás: el polinomio mínimo}La ecuación $x^4 - 10x^2 + 1 = 0$ no solo la cumple $\alpha$: es una cuadrática en $x^2$, y sus cuatro raíces son $\pm\sqrt{2} \pm \sqrt{3}$:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{x^4 - 10x^2 + 1 = (x^2 - 5)^2 - 24}}{completar el cuadrado}
+\F{\M{(x^2 - 5)^2 = 24 \iff x^2 = 5 \pm 2\sqrt{6}}}{$24 = \bigl(2\sqrt{6}\bigr)^2$}
+\F{\M{5 \pm 2\sqrt{6} = \bigl(\sqrt{3} \pm \sqrt{2}\bigr)^2}}{desarrollar: $3 \pm 2\sqrt{6} + 2$}
+\end{Cuenta}
+Es además el polinomio mínimo de $\alpha$, el mónico de coeficientes racionales y menor grado que lo anula (\VerHerramienta{ALG.PMIN}), porque es irreducible sobre los racionales: no tiene raíces racionales ($\pm 1$ no lo anulan) y las tres maneras de agrupar sus raíces en dos cuadráticas dan coeficientes irracionales:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{x^4 - 10x^2 + 1 = \bigl(x^2 - 5 - 2\sqrt{6}\bigr)\bigl(x^2 - 5 + 2\sqrt{6}\bigr)}}{pares $\pm r$ en cada factor}
+\F{\M{x^4 - 10x^2 + 1 = \bigl(x^2 - 2\sqrt{3}\,x + 1\bigr)\bigl(x^2 + 2\sqrt{3}\,x + 1\bigr)}}{$\sqrt{3} \pm \sqrt{2}$ juntas}
+\F{\M{x^4 - 10x^2 + 1 = \bigl(x^2 - 2\sqrt{2}\,x - 1\bigr)\bigl(x^2 + 2\sqrt{2}\,x - 1\bigr)}}{$\sqrt{2} \pm \sqrt{3}$ juntas}
+\end{Cuenta}
+La casilla \cnum{2} es única por una razón elemental: si $x^4 - cx^2 + 1$ también se anulara en $\alpha$, restando quedaría $(10 - c)\alpha^2 = 0$, y $\alpha \neq 0$ da $c = 10$. La minimalidad dice más: todo polinomio racional que se anule en $\alpha$ es múltiplo de $x^4 - 10x^2 + 1$; no hay otra ecuación mónica racional de grado 4.
+
+La ecuación sirve después para bajar potencias, $\alpha^4 = 10\alpha^2 - 1$: es la reducción de \VerProblema{B2008-1-2} y de \VerProblema{B2024-2}, inciso (3), y la que pide \VerProblema{B2010-2}, el siguiente del sub-tema. La comprobación emplea los números de \VerProblema{B2013-1-4}.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Elevar al cuadrado $\alpha^2 - 5 = 2\sqrt{6}$ y escribir $\alpha^4 - 25 = 24$, de donde $\alpha^4 = 49$ y la ecuación sería $x^4 - 49 = 0$, sin término en $x^2$.}
+\DondeError{El cuadrado de una diferencia no es la diferencia de los cuadrados: $(\alpha^2 - 5)^2 = \alpha^4 - 10\alpha^2 + 25$. Se perdió el doble producto, $-10\alpha^2$: su coeficiente es $-10$, y la casilla \cnum{2} es su opuesto porque el signo menos ya está impreso. Otro descuido, perder el primer doble producto, da $\alpha^2 = 2 + 3 = 5$, racional.}
+\Comprobacion{Como $\sqrt{2} + \sqrt{3} > 1.4 + 1.7 = 3.1$, se tiene $\alpha > 3$ y $\alpha^4 > 81$; por tanto $\alpha^4 = 49$ es imposible.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $a, b > 0$ y $\alpha = \sqrt{a} + \sqrt{b}$, entonces $\alpha^4 - 2(a + b)\alpha^2 + (a - b)^2 = 0$.
+\Regla Para anular un número con radicales cuadráticos se aísla un radical y se eleva al cuadrado, tantas veces como radicales, conservando el doble producto $-2cu$ de $(u - c)^2$.
+\Regla Una ecuación que anula a $\alpha$ sirve para bajar potencias: de $\alpha^4 = 10\alpha^2 - 1$ sale toda potencia par como $u\alpha^2 + v$.
+\end{LoQueTeLlevas}

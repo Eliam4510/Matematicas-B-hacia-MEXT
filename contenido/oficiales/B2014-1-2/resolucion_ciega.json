@@ -1,0 +1,7 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "-3"
+ ],
+ "notas": "Termino general C(5,k)a^k x^(15-5k); constante en k=3: 10a^3=-270."
+}

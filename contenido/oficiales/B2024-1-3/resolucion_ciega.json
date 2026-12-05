@@ -1,0 +1,8 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "-\\dfrac{5\\pi}{12}",
+    "-\\dfrac{\\pi}{12}"
+  ],
+  "notas": "sin(2x)=-1/2 con -pi<=2x<=pi => 2x=-5pi/6, -pi/6 => x=-5pi/12, -pi/12 (orden libre)."
+}

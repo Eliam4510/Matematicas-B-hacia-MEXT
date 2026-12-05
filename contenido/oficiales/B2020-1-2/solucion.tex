@@ -1,0 +1,70 @@
+% =====================================================================
+%  Cara B · MEXT 2020 · Sección 1 · Pregunta 2 (B2020-1-2)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Los comentarios «% verif» declaran los
+%  valores con los que verificar.py comprueba cada renglón.
+% =====================================================================
+% verif dato: f(x) = 1 + 1/(x - 1)
+\FiguraLateral[Gráfica de $f$: la hipérbola $(x - 1)(y - 1) = 1$, simétrica respecto de $y = x$ (discontinua). Las soluciones son las abscisas de sus dos cortes con esa recta.]{solucion}
+\begin{Estrategia}
+La ecuación contiene una composición, $f(f(x))$, y desarrollarla a ciegas produce una fracción de dos pisos: conviene mirar antes la estructura. MEXT evalúa que se reconozca: con $y = f(x)$ la ecuación queda $f(y) = y$, de una sola incógnita y sin composición (\VerHerramienta{ALG.COMP}). Es la condición de \idea{punto fijo}, un valor que $f$ deja igual. Resolvemos primero $f(y) = y$; después, para cada $y$ hallado, $f(x) = y$, y comprobamos que pertenecen al dominio ($x \neq 1$). Las dos casillas anuncian dos soluciones.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{$f(x) = 1 + \dfrac{1}{x - 1} = \dfrac{x}{x - 1}$, con $x \neq 1$}{común denominador}
+\F{$f(x) = 1$ no tiene solución: $\dfrac{x}{x - 1} = 1 \iff x = x - 1$}{así $y = f(x) \neq 1$ y $f(y)$ está definida}
+\F{Sea $y = f(x)$. Entonces $f(f(x)) = f(y)$, y la ecuación es $f(y) = y$:\newline
+   \M{1 + \dfrac{1}{y - 1} = y}}{sustitución $y = f(x)$}
+\F{\M{\dfrac{1}{y - 1} = y - 1 \iff (y - 1)^2 = 1}}{restar 1 y multiplicar por $y - 1 \neq 0$}
+\F{$y - 1 = 1$ o $y - 1 = -1$, de donde $y = 2$ o $y = 0$}{raíces de $t^2 = 1$}
+\F{\M{\dfrac{x}{x - 1} = y \iff x = y\,(x - 1) \iff x = \dfrac{y}{y - 1}}}{despejar $x$ en $f(x) = y$, con $y \neq 1$}
+\F{$y = 0$: $x = \dfrac{0}{0 - 1} = 0$}{una solución por cada $y$}
+\F{$y = 2$: $x = \dfrac{2}{2 - 1} = 2$}{ambas distintas de 1: en el dominio}
+\F{Comprobación: $f(0) = \dfrac{0}{0 - 1} = 0$ y $f(2) = \dfrac{2}{2 - 1} = 2$}{$f(f(x)) = f(x)$ en los dos casos}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 5 puntos a cada casilla.]{\Valor{1}{0}\Valor{2}{2}}
+
+\begin{Discusion}
+\Apartado{Generalización}Al despejar $x$ en la Solución resultó $x = y/(y - 1) = f(y)$. Salió $x = y$ porque $y$ es un punto fijo y $f$ es inyectiva: $f(x) = y = f(y)$ obliga a $x = y$. Además, $f$ es su propia inversa, $f(f(x)) = x$ (apartado siguiente), y la ecuación equivale a $x = f(x)$, es decir, a $x^2 - 2x = 0$. Lo mismo vale para toda $f(x) = (ax + b)/(cx - a)$ con $a^2 + bc \neq 0$, y $f(x) = x$ equivale a $cx^2 - 2ax - b = 0$. En \VerProblema{B2014-1-3}, $f(g(x)) = x$ obliga a $g = f^{-1}$; aquí ocurre con $g = f$. El punto fijo reaparece al iterar $f(x) = mx + k$ en \VerProblema{B2016-3}.
+
+\Apartado{La matemática detrás}La función $f(x) = (ax + b)/(cx + d)$ se representa con la matriz $M = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, y componer dos funciones de este tipo equivale a multiplicar sus matrices (\VerProfundizar{B2014-1-3}). Con traza nula ($d = -a$), como en el problema ($a = 1$, $b = 0$, $c = 1$), el producto de $M$ por sí misma es un múltiplo de la identidad. Paso a paso:
+% verif: limpiar
+\begin{Cuenta}
+\F{\Ini{M^2}{= \begin{pmatrix} a & b \\ c & -a \end{pmatrix}\begin{pmatrix} a & b \\ c & -a \end{pmatrix}}}{producto fila por columna}
+\F{\Sig{= \begin{pmatrix} a^2 + bc & 0 \\ 0 & a^2 + bc \end{pmatrix} = (a^2 + bc)\,I}}{$ab - ba = 0$ y $ca - ac = 0$ fuera de la diagonal}
+\F{$f(f(x)) = \bigl((a^2 + bc)\,x + 0\bigr)/\bigl(0 \cdot x + a^2 + bc\bigr)$}{la función de $M^2$}
+\F{Si $a^2 + bc \neq 0$, $f(f(x)) = x$; en el problema, $a^2 + bc = 1$}{dividir entre $a^2 + bc$}
+\F{Si $a^2 + bc = 0$, con $a = 1$, $b = -1$, $c = 1$: $f(x) = (x - 1)/(x - 1) = 1$, constante}{$\det M = 0$: no es involución}
+\end{Cuenta}
+La simetría de la gráfica respecto de $y = x$ (figura de la Solución) es la geometría de $f = f^{-1}$.
+
+\Apartado{Método directo y método general}
+% verif dato: f(x) = x/(x - 1)
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · con $f(f(x)) = x$ a la vista, o si $f$ es inyectiva}
+\begin{Cuenta}
+\F{$f(x) - 1 = \dfrac{1}{x - 1}$, de donde $f(f(x)) = 1 + \dfrac{1}{f(x) - 1} = 1 + (x - 1) = x$}{la forma dada compone en un renglón}
+\F{La ecuación queda $x = f(x)$:\newline
+   \M{\dfrac{x}{x - 1} = x \iff x\,(x - 2) = 0}}{multiplicar por $x - 1 \neq 0$}
+\F{Sin componer: $f$ es inyectiva, porque $f(u) = f(v) \iff u\,(v - 1) = v\,(u - 1) \iff u = v$, y $f(f(x)) = f(x)$ da $f(x) = x$}{producto cruzado; cancelar $f$ en los dos lados}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · es el de la Solución y vale aunque $f$ no sea inyectiva}
+Con $g(x) = x^2 - 2$, que no es inyectiva, $g(y) = y$ da $y = 2$ o $y = -1$; $g(x) = 2$ da $x = \pm 2$ y $g(x) = -1$ da $x = \pm 1$. Son cuatro soluciones; cancelar $g$ solo habría dado $2$ y $-1$.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Resolver $x = f(x)$ dividiendo entre $x$: $x = x\,(x - 1)$ da $1 = x - 1$, es decir, $x = 2$ como única solución. El mismo error aparece en $(y - 1)^2 = 1$ al tomar solo $y - 1 = 1$.}
+\DondeError{Dividir entre $x$ supone $x \neq 0$, y $x = 0$ es justo la solución que se pierde; del mismo modo, $t^2 = 1$ tiene dos raíces, $t = 1$ y $t = -1$.}
+\Comprobacion{Dos casillas piden dos soluciones. Conviene pasar todo a un lado y factorizar, $x\,(x - 2) = 0$, en lugar de dividir, y comprobar $x = 0$: $f(0) = 0$ y $f(f(0)) = f(0)$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En $f(f(x)) = f(x)$, sustituir $y = f(x)$ da $f(y) = y$: se resuelve en $y$ y después $f(x) = y$ para cada valor hallado.
+\Regla Cancelar $f$ en $f(f(x)) = f(x)$ solo vale si $f$ es inyectiva; si no, se pierden soluciones.
+\Regla Con $a^2 + bc \neq 0$, $f(x) = (ax + b)/(cx - a)$ cumple $f(f(x)) = x$; en la forma reconocible, $f(x) = h + \frac{k}{x - h}$ con $k \neq 0$, porque $f(x) - h = \frac{k}{x - h}$.
+\end{LoQueTeLlevas}

@@ -1,0 +1,38 @@
+% Figura de la Solución · MEXT 2006 · Sección 1 · Pregunta 5.
+% f(x) = x sin x en [0, pi/2]; región sombreada = la integral pedida (área 1);
+% referencia discontinua y = x (cota superior de la Discusión), que toca la curva en (pi/2, pi/2).
+% Ventana x en [0, 2.1], y en [0, 1.85]. Escala: 15 mm por unidad en x, 12 mm en y
+% (cabe en las 4 columnas exteriores, 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=15mm, y=12mm,
+  xmin=0, xmax=1.9, ymin=0, ymax=1.75,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick={1.5707963}, xticklabels={$\pi/2$}, ytick=\empty,
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.05)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% región bajo la curva entre 0 y pi/2 (la integral)
+\addplot[name path=curva, draw=none, domain=0:1.5707963, samples=80] {x*sin(deg(x))};
+\addplot[name path=eje, draw=none, domain=0:1.5707963, samples=2] {0};
+\addplot[fill=rosa, draw=none] fill between[of=curva and eje];
+% referencia y = x (discontinua)
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=0:1.5707963, samples=2] {x}
+  node[pos=.42, sloped, above, inner sep=1.2pt, text=gris60, font=\sffamily\fontsize{8}{9}\selectfont] {$y = x$};
+% guía punteada en x = pi/2
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt] (axis cs:1.5707963,1.5707963) -- (axis cs:1.5707963,0);
+% curva y = x sin x
+\addplot[line width=.7pt, color=tinta, domain=0:1.5707963, samples=80, smooth] {x*sin(deg(x))};
+% extremo común (pi/2, pi/2)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:1.5707963,1.5707963) circle[radius=.6mm];
+\node[anchor=north east, inner sep=1.2pt] at (axis cs:0,0) {O};
+% rótulos
+\node[anchor=west, inner sep=1.2pt] at (axis cs:1.58,1.0) {$y = x\sin x$};
+\node[inner sep=0pt, font=\sffamily\fontsize{8}{9}\selectfont] at (axis cs:1.05,0.33) {área $1$};
+\end{axis}
+\end{tikzpicture}%

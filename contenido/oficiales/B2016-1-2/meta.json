@@ -1,0 +1,24 @@
+{
+  "id": "B2016-1-2",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "TRI.TANSUM",
+    "TRI.DOBLE"
+  ],
+  "problemas_citados": [
+    "B2025-1-4",
+    "B2010-5",
+    "B2006-3",
+    "B2020-1-5",
+    "B2014-1-1"
+  ],
+  "nivel_variacion": 2,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "nivel_intencion": 3,
+  "dificultad_propuesta": null,
+  "notas": ""
+}

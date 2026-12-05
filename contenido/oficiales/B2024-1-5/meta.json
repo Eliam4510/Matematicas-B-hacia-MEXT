@@ -1,0 +1,19 @@
+{
+  "id": "B2024-1-5",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "ALG.SISH",
+    "CUA.DISC",
+    "CUA.VIETA"
+  ],
+  "problemas_citados": [],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "notas": "",
+  "nivel_combinada": 3,
+  "nivel_inversa": 3
+}

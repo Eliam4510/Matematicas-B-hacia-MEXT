@@ -1,0 +1,112 @@
+% =====================================================================
+%  Cara B · MEXT 2014 · Sección 2 (B2014-2)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Caso genérico $r = \frac{4}{5}$. Los radios $\mathrm{O}_1\mathrm{P}$ y $\mathrm{O}_2\mathrm{P}$ (azul) forman el ángulo $\varphi$; las tangentes en $\mathrm{P}$ (discontinuas) dejan fuera de ambos discos un ángulo de $120^\circ$. En rosa, la lente.]{solucion}
+\begin{Estrategia}
+Se piden $d$ en función de $r$, el $r$ que la minimiza y, para ese $r$, el área de la intersección de los dos discos (la \emph{lente}). MEXT evalúa traducir un dato sobre tangentes en un dato sobre radios (\VerHerramienta{GEO.SECANT}): cada tangente es perpendicular a su radio y el ángulo de la lente es opuesto por el vértice al exterior de $120^\circ$, de modo que \idea{los radios al punto de corte forman $60^\circ$}. La ley de cosenos (\VerHerramienta{GEO.TRIANG}) da $d^2$ como trinomio en $r$, y completar el cuadrado (\VerHerramienta{CUA.VERT}) da el mínimo. En (3), el triángulo del mínimo resulta rectángulo y la lente se reduce a un semidisco y un segmento circular.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Distancia entre los centros}
+% verif: d = sqrt(r**2 - r + 1)
+\begin{Cuenta}
+\F{Sean $\mathrm{O}_1$ y $\mathrm{O}_2$ los centros de $C$ y $C_r$, y $\mathrm{P}$ uno de los puntos comunes. Entonces $\mathrm{O}_1\mathrm{P} = 1$, $\mathrm{O}_2\mathrm{P} = r$ y $\mathrm{O}_1\mathrm{O}_2 = d$}{el otro punto común, $\mathrm{Q}$, es el simétrico de $\mathrm{P}$ respecto de $\mathrm{O}_1\mathrm{O}_2$, y el dato vale igual en él}
+\F{Cada disco queda en el semiplano de su tangente en $\mathrm{P}$ que contiene a su centro. El ángulo exterior a ambos discos, de $120^\circ$, es el que queda fuera de los dos semiplanos; la lente está en el ángulo opuesto a él por el vértice, que mide también $\psi = 120^\circ$}{ángulos opuestos por el vértice (\VerHerramienta{GEO.SECANT})}
+\F{Las tangentes son perpendiculares a $\mathrm{PO}_1$ y $\mathrm{PO}_2$, normales interiores a los respectivos semiplanos tangentes; si $\varphi = \angle\mathrm{O}_1\mathrm{P}\mathrm{O}_2$, entonces\newline
+   \M{\psi = 180^\circ - \varphi}\newline
+   \M{120^\circ = 180^\circ - \varphi \iff \varphi = 60^\circ}}{ángulo entre dos semiplanos: suplemento del de sus normales interiores}
+\F{Ley de cosenos en $\triangle\mathrm{O}_1\mathrm{P}\mathrm{O}_2$, con lados $1$ y $r$ y ángulo comprendido $60^\circ$:\newline
+   \M{d^2 = 1^2 + r^2 - 2 \cdot 1 \cdot r \cos 60^\circ = r^2 - r + 1}}{$\cos 60^\circ = \frac{1}{2}$ (\VerHerramienta{GEO.TRIANG})}
+\F{Para todo $r > 0$ ese triángulo existe y cumple $\lvert 1 - r\rvert < d < 1 + r$: las circunferencias son secantes con cualquier $r > 0$}{$d^2 - (1 - r)^2 = r > 0$ y $(1 + r)^2 - d^2 = 3r > 0$}
+\F{Como $d > 0$:\newline
+   \M{d = \sqrt{r^2 - r + 1}}}{raíz positiva}
+\end{Cuenta}
+
+\Parte{(2)}{Valor de $r$ que minimiza $d$}
+% verif: d_min = sqrt(3)/2
+\begin{Cuenta}
+\F{\M{d^2 = r^2 - r + 1 = \left(r - \dfrac{1}{2}\right)^2 + \dfrac{3}{4}}}{completar el cuadrado (\VerHerramienta{CUA.VERT})}
+\F{El cuadrado es $\ge 0$ y se anula solo en $r = \frac{1}{2}$, que está en el dominio $r > 0$. Luego $d^2 \ge \frac{3}{4}$, con igualdad solo ahí}{mínimo global de la cuadrática en $r > 0$}
+\F{Como $d = \sqrt{d^2}$ crece con $d^2$, el mínimo de $d$ se alcanza también en $r = \frac{1}{2}$:\newline
+   \M{d_{\min} = \sqrt{\dfrac{3}{4}} = \dfrac{\sqrt{3}}{2}}}{raíz cuadrada creciente en $[0, \infty)$}
+\end{Cuenta}
+
+\Parte{(3)}{Área de la lente para $r = \frac{1}{2}$}
+% verif: limpiar
+% verif dato: r = Rational(1, 2); d = sqrt(3)/2
+% verif: beta_1 = pi/6; beta_2 = pi/2; S = 7*pi/24 - sqrt(3)/4
+\Figura[Caso $r = \frac{1}{2}$: el triángulo $\mathrm{O}_1\mathrm{P}\mathrm{O}_2$ es rectángulo en $\mathrm{O}_2$, y $\mathrm{PQ}$ es un diámetro de $C_r$. La lente es el semidisco de $C_r$ más el segmento de $C$ al otro lado de $\mathrm{PQ}$.]{lente}
+\begin{Cuenta}
+\F{Con $r = \frac{1}{2}$ y $d = \frac{\sqrt{3}}{2}$ los lados de $\triangle\mathrm{O}_1\mathrm{P}\mathrm{O}_2$ son $1$, $\frac{1}{2}$ y $\frac{\sqrt{3}}{2}$, y\newline
+   \M{\left(\dfrac{1}{2}\right)^2 + \left(\dfrac{\sqrt{3}}{2}\right)^2 = \dfrac{1}{4} + \dfrac{3}{4} = 1^2}}{recíproco de Pitágoras: ángulo recto en $\mathrm{O}_2$}
+\F{En ese triángulo rectángulo,\newline
+   \M{\sin\beta_1 = \dfrac{\mathrm{O}_2\mathrm{P}}{\mathrm{O}_1\mathrm{P}} = \dfrac{1}{2}\ \Rightarrow\ \beta_1 = \angle\mathrm{O}_2\mathrm{O}_1\mathrm{P} = \dfrac{\pi}{6}},\quad $\beta_2 = \angle\mathrm{O}_1\mathrm{O}_2\mathrm{P} = \dfrac{\pi}{2}$}{$\beta_1$ agudo; control: $30^\circ + 90^\circ + 60^\circ = 180^\circ$}
+\F{$\mathrm{PQ}$ y $\mathrm{O}_2\mathrm{P}$ son perpendiculares a $\mathrm{O}_1\mathrm{O}_2$ y pasan por $\mathrm{P}$: son la misma recta. Así, $\mathrm{PQ}$ contiene a $\mathrm{O}_2$ y es un diámetro de $C_r$}{por un punto pasa una sola perpendicular a una recta dada}
+\F{La cuerda $\mathrm{PQ}$ parte la lente en dos segmentos circulares: el de $C$ tiene ángulo central $2\beta_1 = \frac{\pi}{3}$, y el de $C_r$, $2\beta_2 = \pi$, un semidisco}{cada arco de la lente está centrado en el punto de su circunferencia que está sobre $\mathrm{O}_1\mathrm{O}_2$ (\VerHerramienta{GEO.SECANT})}
+\F{Segmento de $C$ (radio $1$, ángulo central $\theta = \frac{\pi}{3}$):\newline
+   \M{\dfrac{1}{2}\cdot 1^2\,(\theta - \sin\theta) = \dfrac{1}{2}\left(\dfrac{\pi}{3} - \dfrac{\sqrt{3}}{2}\right) = \dfrac{\pi}{6} - \dfrac{\sqrt{3}}{4}}}{sector menos el triángulo $\mathrm{O}_1\mathrm{P}\mathrm{Q}$}
+\F{Semidisco de $C_r$:\newline
+   \M{\dfrac{1}{2}\pi r^2 = \dfrac{1}{2}\pi \cdot \dfrac{1}{4} = \dfrac{\pi}{8}}}{$r = \frac{1}{2}$}
+\F{\Ini[Lente:]{S}{= \dfrac{\pi}{6} - \dfrac{\sqrt{3}}{4} + \dfrac{\pi}{8}}}{suma de las dos partes}
+\F{\Sig{= \dfrac{7\pi}{24} - \dfrac{\sqrt{3}}{4}}}{$\frac{\pi}{6} + \frac{\pi}{8} = \frac{4\pi + 3\pi}{24}$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\sqrt{r^2 - r + 1}$}\Valor{2}{$\dfrac{1}{2}$}\Valor{3}{$\dfrac{7}{24}\pi - \dfrac{\sqrt{3}}{4}$}}
+
+\begin{Discusion}
+\Apartado{Generalización a un ángulo cualquiera entre las tangentes}
+Si las tangentes forman en la lente (y, por opuestos por el vértice, en la región exterior a ambos discos) un ángulo $\psi \in (0, \pi)$, entonces $\varphi = \pi - \psi$, y para los radios $1$ y $r$:
+% verif: limpiar
+\begin{Cuenta}
+\F{\Ini{d^2}{= 1 + r^2 - 2r\cos(\pi - \psi)}}{ley de cosenos con $\varphi = \pi - \psi$}
+\F{\Sig{= r^2 + 2r\cos\psi + 1 = (r + \cos\psi)^2 + \sin^2\psi}}{$\cos(\pi - \psi) = -\cos\psi$; completar el cuadrado}
+\F{Si $\psi > \dfrac{\pi}{2}$, el mínimo de $d$ está en $r = -\cos\psi > 0$ y vale \M{d_{\min} = \sin\psi}}{con $\psi = \frac{2\pi}{3}$: $r = \frac{1}{2}$ y $d_{\min} = \frac{\sqrt{3}}{2}$}
+\F{Si $\psi \le \dfrac{\pi}{2}$, $d^2 = 1 + r(r + 2\cos\psi) > 1$ crece con $r$ y no hay mínimo: la cota $1$ no se alcanza}{$r > 0$ y $\cos\psi \ge 0$}
+\end{Cuenta}
+El enunciado está construido, pues, con un ángulo obtuso: con $\psi \le 90^\circ$ el inciso (2) no tendría solución.
+
+\Apartado{La matemática detrás: el ángulo entre dos circunferencias}
+El ángulo entre dos curvas en un punto común es el de sus tangentes; para circunferencias, la perpendicularidad entre tangente y radio lo traslada al ángulo entre los radios. Las tangentes dividen el plano en cuatro ángulos: dos opuestos (la lente y el exterior a ambos discos) miden $\psi$ y los otros dos miden $\varphi = \pi - \psi$. Las circunferencias son ortogonales si y solo si $\varphi = \psi = \frac{\pi}{2}$, es decir, $d^2 = R_1^2 + R_2^2$. Por simetría respecto de $\mathrm{O}_1\mathrm{O}_2$, el ángulo es el mismo en $\mathrm{P}$ y en $\mathrm{Q}$.
+
+El mínimo tiene una lectura geométrica (Método directo, más abajo): $d$ es mínima cuando $\mathrm{O}_1\mathrm{O}_2$ es perpendicular a $\mathrm{PO}_2$. De ahí el ángulo recto en $\mathrm{O}_2$ y que la cuerda común sea un diámetro de $C_r$. El pie de esa perpendicular cae sobre la semirrecta solo si $\varphi < 90^\circ$, lo que explica la condición $\psi > 90^\circ$.
+
+La perpendicularidad entre tangente y radio es la misma que sitúa el centro de la circunferencia tangente en la normal en \VerProblema{B2009-2}. La ley de cosenos con dos lados y el ángulo comprendido da el tercer lado en el inciso (1) de \VerProblema{B2008-2}, y el área $\frac{1}{2}R^2\sin\theta$ de un triángulo de dos radios y su ángulo interviene en \VerProblema{B2023-1-2} y en \VerProblema{B2006-2}.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1 min para el inciso (2) · distancia de un punto a una recta}
+% verif: limpiar
+\begin{Cuenta}
+\F{$\mathrm{O}_2$ está en la semirrecta de origen $\mathrm{P}$ que forma $60^\circ$ con $\mathrm{PO}_1$, con $\mathrm{PO}_2 = r$. La distancia de $\mathrm{O}_1$ a su recta es\newline
+   \M{\mathrm{O}_1\mathrm{P}\sin 60^\circ = \dfrac{\sqrt{3}}{2}}}{altura de $\mathrm{O}_1$ sobre esa recta}
+\F{$d = \mathrm{O}_1\mathrm{O}_2 \ge \dfrac{\sqrt{3}}{2}$, con igualdad si $\mathrm{O}_1\mathrm{O}_2 \perp \mathrm{PO}_2$; entonces\newline
+   \M{r = \mathrm{PO}_2 = \mathrm{O}_1\mathrm{P}\cos 60^\circ = \dfrac{1}{2}}}{proyección de $\mathrm{O}_1\mathrm{P}$ sobre la recta}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min para (1) y (2) · trinomio en $r$ y completar el cuadrado; ≈ 5 min para (3) con la fórmula de la lente}
+El directo evita el trinomio, pero exige imaginar a $\mathrm{O}_2$ sobre una semirrecta; el general no necesita figura, controla el dominio y detecta que no habría mínimo con $\psi \le 90^\circ$. Para el área, la fórmula de la lente (\VerHerramienta{GEO.SECANT}) sirve con cualquier $r$ y no exige ver el ángulo recto, aunque aquí lo reconocido ahorra los cosenos. Con $R_1 = 1$, $R_2 = \frac{1}{2}$ y $d = \frac{\sqrt{3}}{2}$:
+% verif: limpiar
+% verif dato: R_1 = 1; R_2 = Rational(1, 2); d = sqrt(3)/2
+% verif: beta_1 = pi/6; beta_2 = pi/2; S = 7*pi/24 - sqrt(3)/4
+\begin{Cuenta}
+\F{\M{\cos\beta_1 = \dfrac{R_1^2 + d^2 - R_2^2}{2R_1d} = \dfrac{1 + \frac{3}{4} - \frac{1}{4}}{\sqrt{3}} = \dfrac{\sqrt{3}}{2}}\newline
+   \M{\cos\beta_2 = \dfrac{R_2^2 + d^2 - R_1^2}{2R_2d} = \dfrac{\frac{1}{4} + \frac{3}{4} - 1}{\frac{\sqrt{3}}{2}} = 0}}{ley de cosenos en $\triangle\mathrm{O}_1\mathrm{P}\mathrm{O}_2$; $\beta_1 = \frac{\pi}{6}$, $\beta_2 = \frac{\pi}{2}$}
+\F{\Ini[Lente:]{S}{= R_1^2(\beta_1 - \sin\beta_1\cos\beta_1) + R_2^2(\beta_2 - \sin\beta_2\cos\beta_2)}}{fórmula de la lente}
+\F{\Sig{= \dfrac{\pi}{6} - \dfrac{1}{2}\cdot\dfrac{\sqrt{3}}{2} + \dfrac{1}{4}\cdot\dfrac{\pi}{2} = \dfrac{7\pi}{24} - \dfrac{\sqrt{3}}{4}}}{misma área que en la Solución}
+\end{Cuenta}
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Se toma el ángulo de $120^\circ$ entre las tangentes como ángulo entre los radios: $\varphi = 120^\circ$. La ley de cosenos da $d^2 = 1 + r^2 - 2r\cos 120^\circ = r^2 + r + 1$, es decir, $d = \sqrt{r^2 + r + 1}$.}
+\DondeError{Tangente y radio son perpendiculares, pero los radios $\mathrm{PO}_1$ y $\mathrm{PO}_2$ son las normales interiores a los dos semiplanos cuya intersección forma el ángulo de la lente: el ángulo de la lente es el suplemento del de los radios, $\varphi = 180^\circ - 120^\circ = 60^\circ$. Con $\varphi = 120^\circ$, además, $r^2 + r + 1 = \bigl(r + \frac{1}{2}\bigr)^2 + \frac{3}{4}$ crece con $r > 0$ y no tiene mínimo.}
+\Comprobacion{Probar $r = 1$. La fórmula correcta da $d = 1$: el triángulo $\mathrm{O}_1\mathrm{P}\mathrm{O}_2$ es equilátero (cada circunferencia pasa por el centro de la otra) y $\varphi = 60^\circ$. Al dar la vuelta a $\mathrm{P}$ se recorren el ángulo entre los radios, un ángulo recto (de un radio a su tangente), el ángulo exterior a ambos discos y otro ángulo recto (de la otra tangente a su radio): $60^\circ + 90^\circ + \psi + 90^\circ = 360^\circ$, de donde $\psi = 120^\circ$, como pide el enunciado. La errónea da $d = \sqrt{3}$, que corresponde a $\varphi = 120^\circ$ y a una lente de $\psi = 60^\circ$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si dos circunferencias secantes forman un ángulo $\psi$ en la lente (o en la región exterior a ambos discos, que es la opuesta por el vértice), los radios al punto común forman $\varphi = 180^\circ - \psi$ y $d^2 = R_1^2 + R_2^2 - 2R_1R_2\cos\varphi$; los otros dos ángulos entre las tangentes miden $\varphi$.
+\Regla Con $R_1$ y $\varphi$ fijos, $d$ tiene mínimo respecto de $R_2$ solo si $\varphi < 90^\circ$ ($\psi$ obtuso): se alcanza con $R_2 = R_1\cos\varphi$, vale $d = R_1\sin\varphi$, y el triángulo de los dos centros y $\mathrm{P}$ es rectángulo en $\mathrm{O}_2$, de modo que la cuerda común es un diámetro de $C_r$.
+\Regla El área de la lente es la suma de dos segmentos circulares, uno por circunferencia y cada uno de área $R^2(\beta - \sin\beta\cos\beta)$, con $R$ el radio de esa circunferencia y $\beta \in (0, \pi)$ el ángulo, en su centro, entre la semirrecta hacia el otro centro y el radio a $\mathrm{P}$ (puede ser obtuso); con $\beta = \frac{\pi}{2}$, el segmento es un semidisco.
+\end{LoQueTeLlevas}

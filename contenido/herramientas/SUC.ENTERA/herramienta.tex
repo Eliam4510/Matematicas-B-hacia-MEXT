@@ -1,0 +1,28 @@
+\begin{Herramienta}
+\begin{Resultado}
+Sea $a_n=\lfloor Q(n)+r(n)\rfloor$ en un intervalo de índices enteros en que $Q(n)$ toma valores enteros y $r(n)$ está definido. Entonces
+\[
+a_n=Q(n)+\lfloor r(n)\rfloor,\qquad
+\lfloor r(n)\rfloor=j\iff j\le r(n)<j+1
+\quad (j\in\mathbb Z).
+\]
+En un intervalo finito, si el residuo $r(n)$ es monótono, los índices con igual parte entera forman un tramo consecutivo. Si el tramo de valor $j$ tiene $N_j$ índices, la suma sobre el intervalo es $\sum a_n=\sum Q(n)+\sum_j j\,N_j$. Aquí $\lfloor x\rfloor$ es el mayor entero que no supera a $x$; los enunciados de MEXT lo escriben $[x]$.
+\end{Resultado}
+\begin{Demostracion}
+\begin{Cuenta}
+\F{$j=\lfloor r(n)\rfloor$ equivale a $j\le r(n)<j+1$}{definición de parte entera}
+\F{$Q(n)+j\le Q(n)+r(n)<Q(n)+j+1$}{sumar el mismo entero en los tres miembros}
+\F{$\lfloor Q(n)+r(n)\rfloor=Q(n)+j$}{el extremo izquierdo es entero}
+\F{Si $r$ es monótono, los índices que cumplen $j\le r(n)<j+1$ forman un tramo consecutivo}{cada valor intermedio queda entre los de los extremos}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Con un cociente de polinomios dentro de la parte entera, hacer primero la división. Si el cociente toma valores enteros, queda fuera de la parte entera.
+\item Si el residuo cumple $0\le r(n)<2$, localizar el cruce por $1$. El índice en que se alcanza $1$ pertenece a la rama de valor $1$.
+\item Si el residuo tiene numerador constante y denominador positivo creciente, es monótono. En un intervalo finito, evaluarlo en ambos extremos y localizar dónde alcanza o rebasa los enteros comprendidos entre esos valores.
+\end{CuandoSirve}
+\begin{CuandoNoSirve}
+Si $Q(n)$ puede ser fraccionario, solo se puede sacar su parte entera; su resto fraccionario se suma a $r(n)$ antes de tomar la parte entera. Si el denominador cambia de signo, separar los tramos y excluir los índices donde se anula. Para residuos negativos no enteros, la parte entera queda una unidad por debajo del truncamiento hacia cero. Por ejemplo, para $-3/10$ la parte entera es $-1$ y el truncamiento es $0$.
+\end{CuandoNoSirve}
+\end{Herramienta}

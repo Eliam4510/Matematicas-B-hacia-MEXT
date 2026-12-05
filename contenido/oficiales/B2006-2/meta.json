@@ -1,0 +1,23 @@
+{
+  "id": "B2006-2",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 4,
+  "nivel_transferencia": 4,
+  "nivel_combinada": 3,
+  "profundizar": false,
+  "figuras": [
+    "solucion",
+    "auxiliar"
+  ],
+  "herramientas_citadas": [
+    "GEO.POLINS"
+  ],
+  "problemas_citados": [
+    "B2023-1-2",
+    "B2008-2",
+    "B2009-3"
+  ],
+  "dificultad_propuesta": null,
+  "notas": ""
+}

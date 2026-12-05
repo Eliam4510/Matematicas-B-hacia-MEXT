@@ -1,0 +1,89 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2017 · Sección 1 · Pregunta 2 (B2017-1-2)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Despejar $\cos x$ e identificar la recta vertical correspondiente en la circunferencia unitaria.}
+\Pista{Recordar que $\pi$ aparece fuera de ambas casillas en la respuesta.}
+\Respuesta{\Valor{1}{$\dfrac{2}{3}$}\Valor{2}{$\dfrac{4}{3}$}}
+\begin{Cuenta}
+\F{\M{2\cos x + 1 < 0 \iff \cos x < -\dfrac{1}{2}}}{despejar $\cos x$}
+\F{En $0 \le x < 2\pi$, $\cos x = -\dfrac{1}{2}$ en $x = \dfrac{2\pi}{3}$ y $x = 2\pi - \dfrac{2\pi}{3} = \dfrac{4\pi}{3}$}{II y III cuadrantes}
+\F{La desigualdad $\cos x < -\dfrac{1}{2}$ corresponde al arco abierto con $X < -\dfrac{1}{2}$: $\dfrac{2\pi}{3} < x < \dfrac{4\pi}{3}$}{extremos huecos}
+\F{Con $\pi$ fuera de ambas casillas, los números son $\dfrac{2}{3}$ y $\dfrac{4}{3}$}{lectura de las casillas}
+\end{Cuenta}
+\SiSeObtuvo{$\dfrac{1}{3}$ y $\dfrac{5}{3}$}{se resolvió $\cos x < \frac{1}{2}$ olvidando el signo negativo al pasar el $1$ al segundo miembro.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Despejar $\sin x$ y localizar los cortes de la recta horizontal $Y = -\frac{\sqrt{3}}{2}$ en el recorrido $-\pi \le x < \pi$.}
+\Pista{Como la desigualdad es $\le$, los extremos quedan incluidos en el intervalo.}
+\Respuesta{$-\dfrac{2\pi}{3} \le x \le -\dfrac{\pi}{3}$.}
+\begin{Cuenta}
+\F{\M{2\sin x + \sqrt{3} \le 0 \iff \sin x \le -\dfrac{\sqrt{3}}{2}}}{despejar $\sin x$}
+\F{En $-\pi \le x < \pi$, la recta $Y = -\dfrac{\sqrt{3}}{2}$ corta en $x = -\dfrac{2\pi}{3}$ y $x = -\dfrac{\pi}{3}$}{III y IV cuadrantes con ángulos negativos}
+\F{El arco cerrado con $Y \le -\dfrac{\sqrt{3}}{2}$ es $-\dfrac{2\pi}{3} \le x \le -\dfrac{\pi}{3}$}{desigualdad $\le$: extremos sólidos}
+\end{Cuenta}
+\SiSeObtuvo{$\left[\dfrac{4\pi}{3}, \dfrac{5\pi}{3}\right]$}{se buscó la solución en $[0, 2\pi)$ en lugar del intervalo pedido $[-\pi, \pi)$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{La variable de la cuadrática es $t$; $x$ solo interviene como parámetro en el término independiente. Hay que hallar la condición sobre ese término para que la parábola no corte el eje de las $t$.}
+\Pista{Exigir discriminante negativo (o, de modo equivalente, mínimo positivo: $f(1) = \sqrt{2}\cos x - 1 > 0$).}
+\Pista{Traducir esa condición a una desigualdad elemental para $\cos x$ y leer el arco en $[0, 2\pi)$: contiene a $x = 0$.}
+\Respuesta{$0 \le x < \dfrac{\pi}{4}$ o $\dfrac{7\pi}{4} < x < 2\pi$.}
+\begin{Cuenta}
+\F{$f(t) > 0$ para todo $t \in \mathbb{R} \iff$ \M{\dfrac{D}{4} < 0}}{parábola abierta hacia arriba}
+\F{\M{\dfrac{D}{4} = (-1)^2 - 1 \cdot \sqrt{2}\cos x = 1 - \sqrt{2}\cos x < 0}}{discriminante reducido}
+\F{\M{1 - \sqrt{2}\cos x < 0 \iff \cos x > \dfrac{1}{\sqrt{2}}}}{despejar $\cos x$}
+\F{En $0 \le x < 2\pi$, $\cos x = \dfrac{1}{\sqrt{2}}$ en $x = \dfrac{\pi}{4}$ y $x = \dfrac{7\pi}{4}$}{I y IV cuadrantes}
+\F{El arco con $X > \dfrac{1}{\sqrt{2}}$ dentro de $[0, 2\pi)$ es $0 \le x < \dfrac{\pi}{4}$ o $\dfrac{7\pi}{4} < x < 2\pi$}{$x = 0$ cumple $\cos 0 = 1 > \frac{1}{\sqrt{2}}$; $2\pi$ queda fuera}
+\end{Cuenta}
+\SiSeObtuvo{$\dfrac{\pi}{4} < x < \dfrac{7\pi}{4}$}{se tomó $D > 0$ (dos raíces reales) o $\cos x < \frac{1}{\sqrt{2}}$ en vez de exigir $D < 0$ para que $f(t)$ no corte el eje.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Un valor absoluto menor que un número se escribe como una doble desigualdad (\VerHerramienta{ALG.VABS}): $\lvert A\rvert < B \iff -B < A < B$.}
+\Pista{La doble desigualdad deja una condición sobre $\sin x$. Leer en la circunferencia unitaria los arcos con $Y$ en ese rango (\VerHerramienta{TRI.ECTRI}).}
+\Pista{Revisar los extremos: ¿qué ángulo de $[0, 2\pi)$ tiene $\sin x = 1$? En (2) la desigualdad no es estricta y los extremos entran.}
+\Respuesta{(1) $0 < x < \dfrac{\pi}{2}$ o $\dfrac{\pi}{2} < x < \pi$. (2) $x = 0$, $x = \dfrac{\pi}{2}$ o $\pi \le x < 2\pi$.}
+\begin{Cuenta}
+\F{(1) \M{\lvert 2\sin x - 1\rvert < 1 \iff -1 < 2\sin x - 1 < 1}}{$\lvert A\rvert < B \iff -B < A < B$ (\VerHerramienta{ALG.VABS})}
+\F{\M{-1 < 2\sin x - 1 < 1 \iff 0 < 2\sin x < 2}}{sumar $1$ a los tres miembros}
+\F{\M{0 < 2\sin x < 2 \iff 0 < \sin x < 1}}{dividir entre $2$}
+\F{En $0 \le x < 2\pi$, $\sin x > 0$ equivale a $0 < x < \pi$}{arco con $Y > 0$ (\VerHerramienta{TRI.ECTRI}); $\sin 0 = \sin\pi = 0$ quedan fuera}
+\F{$\sin x < 1$ excluye $x = \frac{\pi}{2}$, el único ángulo de $[0, 2\pi)$ con $\sin x = 1$}{punto más alto de la circunferencia}
+\F{Conjunto de soluciones: \M{0 < x < \dfrac{\pi}{2} \ \text{ o } \ \dfrac{\pi}{2} < x < \pi}}{dos intervalos}
+\F{(2) Con $A = 2\sin x - 1$ y $B = 1$, $\lvert A\rvert \ge B \iff A \le -B$ o $A \ge B$: la desigualdad equivale a $2\sin x - 1 \le -1$ o $2\sin x - 1 \ge 1$}{\VerHerramienta{ALG.VABS}}
+\F{\M{2\sin x - 1 \le -1 \iff \sin x \le 0} y \M{2\sin x - 1 \ge 1 \iff \sin x \ge 1}}{despejar $\sin x$}
+\F{En $[0, 2\pi)$, $\sin x \le 0$ se cumple en $x = 0$ y en $\pi \le x < 2\pi$}{arco con $Y \le 0$; $\sin 0 = \sin\pi = 0$ entran}
+\F{$\sin x \ge 1$ solo se cumple con $\sin x = 1$, es decir, en $x = \frac{\pi}{2}$}{$\sin x \le 1$ siempre}
+\F{Unión: \M{x = 0, \quad x = \dfrac{\pi}{2} \quad \text{o} \quad \pi \le x < 2\pi}}{las dos ramas}
+\F{Comprobación: $x = \frac{\pi}{6}$ da $\lvert 2 \cdot \frac{1}{2} - 1\rvert = 0 < 1$; $x = \frac{\pi}{2}$ da $\lvert 2 - 1\rvert = 1$; $x = \frac{3\pi}{2}$ da $\lvert -2 - 1\rvert = 3$}{el primer valor cumple (1); los otros dos, (2)}
+\end{Cuenta}
+Los dos conjuntos son complementarios en $[0, 2\pi)$, y el punto $x = \frac{\pi}{2}$, donde $\sin x$ toca el valor $1$ sin pasar de él, es el que se pierde en (1) y se gana en (2).
+\SiSeObtuvo{(1) $0 < x < \pi$}{se resolvió solo $\sin x > 0$ y se olvidó $\sin x < 1$. En $x = \frac{\pi}{2}$ el valor absoluto vale $\lvert 2 - 1\rvert = 1$, que no es menor que $1$.}
+\SiSeObtuvo{(2) $\pi \le x < 2\pi$}{se tomó solo la rama $\sin x \le 0$ sin los puntos aislados. Con $x = 0$ resulta $\lvert -1\rvert = 1 \ge 1$, y con $x = \frac{\pi}{2}$ resulta $\lvert 1\rvert = 1 \ge 1$, la segunda rama.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Despejar $\cos x$: la inecuación es $\cos x < \frac{k}{2}$. Si $\lvert\frac{k}{2}\rvert < 1$, su solución es el arco situado a la izquierda de la recta $X = \frac{k}{2}$ (\VerHerramienta{TRI.ECTRI}).}
+\Pista{En (1), los extremos del intervalo son los cortes de esa recta con la circunferencia: $\cos\frac{5\pi}{6} = \frac{k}{2}$.}
+\Pista{En (2), comparar $\frac{k}{2}$ con el máximo y el mínimo de $\cos x$ en $[0, 2\pi)$, y revisar por separado $k = 2$ y $k = -2$.}
+\Respuesta{(1) $k = -\sqrt{3}$. (2) El conjunto es todo $[0, 2\pi)$ si $k > 2$ y es vacío si $k \le -2$.}
+\begin{Cuenta}
+\F{(1) \M{2\cos x - k < 0 \iff \cos x < \dfrac{k}{2}}}{despejar $\cos x$; vale en todo $\mathbb{R}$}
+\F{Si $\lvert\frac{k}{2}\rvert < 1$, hay dos cortes, $x_0$ y $2\pi - x_0$, con $\cos x = \frac{k}{2}$ y $0 < x_0 < \pi$, y la solución es el arco $x_0 < x < 2\pi - x_0$}{arco con $X < \frac{k}{2}$, simétrico respecto de $x = \pi$}
+\F{Con $x_0 = \frac{5\pi}{6}$ resulta $2\pi - x_0 = \frac{7\pi}{6}$, el otro extremo del enunciado}{el arco es el pedido}
+\F{\M{\dfrac{k}{2} = \cos\dfrac{5\pi}{6} = -\dfrac{\sqrt{3}}{2}}, de donde $k = -\sqrt{3}$}{$\cos\frac{5\pi}{6} = -\cos\frac{\pi}{6}$}
+\F{Comprobación: con $k = -\sqrt{3}$, \M{2\cos x + \sqrt{3} < 0 \iff \cos x < -\dfrac{\sqrt{3}}{2}}}{despejar $\cos x$}
+\F{\M{\cos x < -\dfrac{\sqrt{3}}{2} \iff \dfrac{5\pi}{6} < x < \dfrac{7\pi}{6}}}{extremos huecos}
+\F{(2) En $[0, 2\pi)$, $\cos x$ tiene máximo $1$ en $x = 0$ y mínimo $-1$ en $x = \pi$}{valores extremos}
+\F{Todo el intervalo: $\cos x < \frac{k}{2}$ para todo $x$ exige $1 < \frac{k}{2}$, es decir, $k > 2$}{el máximo debe quedar por debajo de $\frac{k}{2}$}
+\F{Con $k = 2$: $\cos x < 1$ se cumple salvo en $x = 0$; el conjunto es $0 < x < 2\pi$, no todo $[0, 2\pi)$}{$\cos 0 = 1$ no es menor que $1$}
+\F{Vacío: $\cos x < \frac{k}{2}$ no se cumple para ningún $x$ si $-1 \ge \frac{k}{2}$, es decir, $k \le -2$}{el mínimo, $-1$, no queda por debajo de $\frac{k}{2}$}
+\F{Con $k = -2$: $\cos x < -1$ es imposible, porque $\cos x \ge -1$}{el conjunto es vacío}
+\end{Cuenta}
+El valor de $k$ de (1) es único: la función $k \mapsto \arccos\frac{k}{2}$ es estrictamente decreciente en $(-2, 2)$, de modo que cada $k$ da un extremo izquierdo distinto, y con $k \le -2$ o $k \ge 2$ el conjunto es vacío, $(0, 2\pi)$ o todo $[0, 2\pi)$, sin extremos en $\frac{5\pi}{6}$. Para $-2 < k \le 2$ el conjunto no es vacío ni todo $[0, 2\pi)$.
+\SiSeObtuvo{(1) $k = \sqrt{3}$}{se tomó $\cos\frac{\pi}{6} = \frac{\sqrt{3}}{2}$ en lugar de $\cos\frac{5\pi}{6}$. Con $k = \sqrt{3}$ resulta $\cos x < \frac{\sqrt{3}}{2}$, es decir, $\frac{\pi}{6} < x < \frac{11\pi}{6}$, y no el arco corto alrededor de $\pi$.}
+\SiSeObtuvo{(2) «todo el intervalo si $k \ge 2$»}{con $k = 2$ la inecuación $\cos x < 1$ falla en $x = 0$, de modo que el conjunto no es todo $[0, 2\pi)$. En el otro extremo, $k = -2$ sí da el conjunto vacío.}
+\end{SolucionPractica}

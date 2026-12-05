@@ -1,0 +1,74 @@
+% =====================================================================
+%  Cara B · MEXT 2006 · Sección 1 · Pregunta 3 (B2006-1-3)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+La función mezcla $\log_2 x$ y $\log_4 x$. MEXT evalúa dos pasos: llevarlos a una base común con las propiedades de los logaritmos (\VerHerramienta{LOG.PROP}), pues de $x = 4^{\log_4 x}$ sale $\log_2 x = 2\log_4 x$, y reconocer que con $t = \log_2 x$ la función es una cuadrática en $t$. Lo que justifica la sustitución es que \idea{$t$ recorre todo $\mathbb{R}$ cuando $x$ recorre $(0, \infty)$}: el mínimo de $f$ es entonces el vértice de la cuadrática, que se obtiene completando el cuadrado (\VerHerramienta{CUA.VERT}).
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: limpiar
+\begin{Cuenta}
+\F{Dominio: $x > 0$}{argumentos positivos}
+\F{De $x = 4^{\log_4 x}$, tomando $\log_2$ en ambos miembros:\newline
+   \M{\log_2 x = \log_2 4^{\log_4 x} = \log_4 x \cdot \log_2 4 = 2\log_4 x}}{$a^{\log_a u} = u$; $\log_a u^r = r\log_a u$; $\log_2 4 = 2$}
+\F{\M{\log_4 x = \dfrac{1}{2}\log_2 x}}{despejar $\log_4 x$}
+\F{Sea $t = \log_2 x$. Como $x > 0$ es arbitrario, $t$ toma todos los valores reales; así\newline
+   \M{f(x) = t^2 + \dfrac{t}{2} + 1}}{$\log_2$ es biyectiva de $(0, \infty)$ en $\mathbb{R}$; $\log_4 x = \frac{t}{2}$}
+\F{\Ini[Completar el cuadrado:]{t^2 + \dfrac{t}{2} + 1}{= \left(t + \dfrac{1}{4}\right)^2 - \dfrac{1}{16} + 1}}{$t^2 + bt = \left(t + \frac{b}{2}\right)^2 - \frac{b^2}{4}$, con $b = \frac{1}{2}$}
+\F{\Sig{= \left(t + \dfrac{1}{4}\right)^2 + \dfrac{15}{16}}}{$-\frac{1}{16} + 1 = \frac{15}{16}$}
+\F{Como $\left(t + \frac{1}{4}\right)^2 \ge 0$, resulta $f(x) \ge \frac{15}{16}$, con igualdad si y solo si $t = -\frac{1}{4}$}{un cuadrado no es negativo}
+\F{El valor $t = -\frac{1}{4}$ se alcanza en $x = 2^{-1/4}$, que es positivo}{$t$ recorre todo $\mathbb{R}$; $x = 2^t$}
+\F{Comprobación: $f\left(2^{-1/4}\right) = \dfrac{1}{16} - \dfrac{1}{8} + 1 = \dfrac{15}{16}$}{sustituir $t = -\frac{1}{4}$ en $t^2 + \frac{t}{2} + 1$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{15}{16}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Con coeficientes $p \neq 0$, $c$ y $d$ en lugar de $1$, $1$ y $1$, la sustitución $t = \log_2 x$ da, para $f(x) = p(\log_2 x)^2 + c\log_4 x + d$:
+% verif: limpiar
+\begin{Cuenta}
+\F{\Ini[Con $t = \log_2 x$:]{f}{= pt^2 + \dfrac{c}{2}\,t + d}}{$\log_4 x = \frac{t}{2}$}
+\F{\SigA{= p\left(t + \dfrac{c}{4p}\right)^2 + d - \dfrac{c^2}{16p}}}{$pt^2 + bt = p\left(t + \frac{b}{2p}\right)^2 - \frac{b^2}{4p}$, con $b = \frac{c}{2}$}
+\F{Valor extremo $d - \dfrac{c^2}{16p}$, en $x = 2^{-c/(4p)}$}{vértice $t = -\frac{c}{4p}$; mínimo si $p > 0$, máximo si $p < 0$}
+\F{Con $p = c = d = 1$: $1 - \dfrac{1}{16} = \dfrac{15}{16}$, en $x = 2^{-1/4}$}{caso del problema}
+\end{Cuenta}
+
+\Apartado{La matemática detrás}La sustitución exige conocer el recorrido de $t$: si $x$ está restringido, $t$ lo está en la imagen del intervalo y el vértice puede quedar fuera, con lo que el mínimo ya no es $\frac{15}{16}$. Por ejemplo, con $1 \le x \le 8$:
+% verif dato: g(t) = t**2 + t/2 + 1
+\begin{Cuenta}
+\F{$1 \le x \le 8$ equivale a $0 \le t \le 3$}{$\log_2$ creciente; $\log_2 1 = 0$ y $\log_2 8 = 3$}
+\F{El vértice $t = -\frac{1}{4}$ queda fuera de $[0, 3]$ y $g(t) = t^2 + \frac{t}{2} + 1$ crece en el intervalo: mínimo $g(0) = 1$, en $x = 1$; máximo $g(3) = \frac{23}{2}$, en $x = 8$}{rama derecha de la parábola; extremos del intervalo}
+\end{Cuenta}
+
+El recorrido de la variable sustituida decide también otros oficiales: $t = \sin x \in [-1, 1]$, con el vértice fuera (\VerProblema{B2013-1-1}); $X = 2^x \in [1, 7]$ si $0 \le x \le \log_2 7$ (\VerProblema{B2014-3}); $t = \log_{10} x \in \mathbb{R}$, con el discriminante como condición (\VerProblema{B2015-1-1}). La conversión $\log_{a^k} x = \frac{1}{k}\log_a x$ reaparece en \VerProblema{B2016-1-1}.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · polinómica en $\log_2 x$}
+\begin{Cuenta}
+\F{\M{t = \log_2 x:\quad f = t^2 + \dfrac{t}{2} + 1}}{$\log_4 x = \frac{t}{2}$; $t$ recorre $\mathbb{R}$, pues $x > 0$ es libre}
+\F{\M{\min f = 1 - \dfrac{(1/2)^2}{4} = \dfrac{15}{16}}}{mínimo en $\mathbb{R}$ de $t^2 + bt + 1$: $1 - \frac{b^2}{4}$, con $b = \frac{1}{2}$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · derivar en $x$, vale con cualquier función derivable}
+\begin{Cuenta}
+\F{\M{f'(x) = \dfrac{1}{x\ln 2}\left(2\log_2 x + \dfrac{1}{2}\right)}}{regla de la cadena, con $\left(\log_2 x\right)' = \frac{1}{x\ln 2}$, y factor común}
+\F{La derivada se anula si y solo si $\log_2 x = -\frac{1}{4}$; es negativa antes y positiva después: mínimo en $x = 2^{-1/4}$, de valor $f\left(2^{-1/4}\right) = \frac{15}{16}$}{$\frac{1}{x\ln 2} > 0$; el signo lo da el paréntesis}
+\end{Cuenta}
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $4 = 2^2$, se escribe $\log_4 x = 2\log_2 x$; entonces $f = t^2 + 2t + 1 = (t + 1)^2$ y el mínimo es $0$, en $t = -1$.}
+\DondeError{El factor es el inverso: $\log_2 x = \log_2 4^{\log_4 x} = 2\log_4 x$, de modo que $\log_4 x = \frac{1}{2}\log_2 x$ para todo $x > 0$.}
+\Comprobacion{En $x = 4$: $f(4) = 2^2 + 1 + 1 = 6$; la relación errónea daría $4 + 4 + 1 = 9$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para $a > 0$, $a \neq 1$, $k \neq 0$ y $x > 0$: $\log_{a^k} x = \frac{1}{k}\log_a x$; así, $\log_4 x = \frac{1}{2}\log_2 x$, nunca $2\log_2 x$ (se comprueba con $x = a^k$).
+\Regla Para $a > 0$ y $a \neq 1$, una cuadrática en $\log_a x$ se optimiza con $t = \log_a x$: si $x \in (0, \infty)$, $t$ recorre $\mathbb{R}$ y el extremo es el vértice; si $x$ está en un intervalo, se comparan los extremos de la imagen de $t$ y el vértice, si queda dentro.
+\end{LoQueTeLlevas}

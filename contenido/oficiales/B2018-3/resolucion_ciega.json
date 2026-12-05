@@ -1,0 +1,11 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "\\dfrac{1}{1+x^2}",
+  "-\\dfrac{1}{1+x^2}",
+  "\\dfrac{\\pi}{4}",
+  "\\dfrac{\\pi}{2}",
+  "\\dfrac{\\pi}{2}"
+ ],
+ "notas": "f'=1/(1+x^2); g'=f'(1/x)(-1/x^2)=-1/(1+x^2); f=arctan x; C=f(1)+g(1)=pi/2; g(x)->f(0)=0 asi que lim f = C = pi/2."
+}

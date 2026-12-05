@@ -1,0 +1,55 @@
+\begin{SolucionPractica}{gemela}
+\Pista{Localizar el bloque del término pedido contando los términos de los bloques completos anteriores.}
+\Pista{Sumar los impares del bloque parcial. Para la cota, estudiar el mayor numerador de cada bloque.}
+\Pista{Comparar $2/k$ con $\frac18$ y evaluar el último bloque que esa comparación deja abierto.}
+\Respuesta{\Valor{1}{$\frac7{81}$}\Valor{2}{$\frac{664}{81}$}\Valor{3}{120}}
+\begin{Cuenta}
+\F{\M{T_8=36<40\le45=T_9}}{ubicación del índice}
+\F{\M{j=40-36=4,\quad a_{40}=\dfrac{2\cdot4-1}{9^2}=\dfrac7{81}}}{posición en el bloque}
+\F{\M{\sum_{n=1}^{40}a_n=8+\dfrac{4^2}{9^2}=\dfrac{664}{81}}}{ocho bloques completos y cuatro impares}
+\F{\M{k\ge16\ \Longrightarrow\ \dfrac{2k-1}{k^2}<\dfrac2k\le\dfrac18}}{máximos de los bloques descartados}
+\F{\M{\dfrac{29}{225}\ge \dfrac18}}{$232\ge225$, máximo del bloque $15$}
+\F{\M{T_{15}=\dfrac{15\cdot16}{2}=120}}{último índice admisible}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Hay que filtrar todos los términos de los bloques que aún puedan contener una solución.}
+\Pista{Desde el bloque $4$, comparar el máximo con $2/k$.}
+\Respuesta{Índices $1$, $3$ y $6$.}
+\begin{Cuenta}
+\F{\M{k\ge4\ \Longrightarrow\ \dfrac{2k-1}{k^2}<\dfrac2k\le\dfrac12<\dfrac59}}{cota de los bloques posteriores}
+\F{\M{a_1=1\ge\dfrac59}}{primer bloque}
+\F{\M{\dfrac14<\dfrac59\le\dfrac34}}{solo $a_3$ en el segundo bloque}
+\F{\M{\dfrac19<\dfrac39<\dfrac59=a_6}}{solo el último del tercer bloque}
+\end{Cuenta}
+\SiSeObtuvo{solo el índice $6$}{se halló el último término admisible. La desigualdad también se cumple en el primero y al final del segundo bloque.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Los números de etiqueta dependen de las cajas acumuladas, no de las piezas de repuesto.}
+\Pista{Acotar $63$ entre dos números triangulares consecutivos.}
+\Respuesta{\Valor{1}{88}}
+\begin{Cuenta}
+\F{\M{T_{10}=55<63\le66=T_{11}}}{etiquetas acumuladas}
+\F{\M{j=63-55=8}}{posición dentro del lote}
+\F{\M{11j=11\cdot8=88}}{piezas en la caja situada en esa posición}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Localizar el término mediante las longitudes acumuladas, antes de calcular la suma.}
+\Pista{Si $T_k=k(k+1)/2$, despejar $k$ en $n\le T_k$ y tomar el menor entero que satisface la cota. La parte final de la suma consta de copias de un solo número.}
+\Respuesta{$a_n=\left\lceil(\sqrt{8n+1}-1)/2\right\rceil$, con $a_{100}=14$. Si $k=a_N$, la suma es $\dfrac{(k-1)k(2k-1)}6+k(N-T_{k-1})$. Para $N=100$ vale $945$.}
+\begin{Cuenta}
+\F{$T_k=k(k+1)/2$, con $T_0=0$}{los bloques completos tienen longitudes $1,2,\ldots,k$}
+\F{El bloque que contiene $a_n$ satisface $T_{k-1}<n\le T_k$}{su primer índice es $T_{k-1}+1$ y su último índice es $T_k$}
+\F{$n\le T_k$ equivale a $(2k+1)^2\ge 8n+1$}{se multiplica por ocho y se suma uno}
+\F{\M{k=\left\lceil\dfrac{\sqrt{8n+1}-1}{2}\right\rceil}}{se toma la raíz positiva y el menor entero admisible}
+\F{En $n=T_k$ el techo vale $k$. En $n=T_k+1$ vale $k+1$}{en el segundo caso $T_k<n\le T_{k+1}$}
+\F{$T_{13}=91$ y $T_{14}=105$, por lo que $a_{100}=14$}{el índice queda dentro del bloque catorce}
+\F{\M{S_N=\sum_{i=1}^{k-1}i^2+k(N-T_{k-1})}}{cada bloque completo de longitud $i$ contribuye $i^2$; del último se cuentan $N-T_{k-1}$ términos}
+\F{\M{\sum_{i=1}^{k-1}i^2=\dfrac{(k-1)k(2k-1)}6}}{suma de cuadrados, válida también para la suma vacía cuando $k=1$}
+\F{\M{S_{100}=819+14(100-91)=945}}{se suman trece bloques completos y nueve términos del siguiente}
+\end{Cuenta}
+\end{SolucionPractica}

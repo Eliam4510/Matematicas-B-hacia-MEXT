@@ -1,0 +1,60 @@
+\begin{Estrategia}
+La igualdad $f^n(x)=f(f^{n-1}(x))$ indica composición. MEXT evalúa si se reconoce un único factor acumulado y si se aprovecha su cancelación en el cociente. Restar el punto fijo deja una multiplicación por $a$, como en la \VerHerramienta{SUC.ITER}. La misma expresión centrada da el límite y reduce la intersección a dos rectas independientes de $n$.
+\end{Estrategia}
+\begin{Solucion}
+\Parte{(1)}{Centrar en el punto fijo}
+\begin{Cuenta}
+\F{\M{p=ap+b\ \iff\ p=\dfrac{b}{1-a}}}{$a<1$, de modo que $1-a\ne0$}
+\F{\M{f(x)-p=a(x-p)}}{el término constante se absorbe en $p$}
+\F{\M{f^n(x)=p+a^n(x-p)}}{$n$ aplicaciones multiplican por $a$ otras tantas veces}
+\F{\M{f^n(x)=a^n x+\dfrac{b(1-a^n)}{1-a}}}{sustituir $p$}
+\end{Cuenta}
+\Parte{(2)}{Cancelar el factor común}
+\begin{Cuenta}
+\F{\M{f^n(x)-f^{n-1}(x)=a^{n-1}(a-1)(x-p)}}{restar las formas centradas}
+\F{\Ini{\dfrac{f^n(x)-f^{n-1}(x)}{a^n}}{=\dfrac{a-1}{a}(x-p)}}{$a\ne0$}
+\F{\Sig{=\dfrac{(a-1)x+b}{a}}}{$(1-a)p=b$}
+\end{Cuenta}
+\Parte{(3)}{Cruce de las rectas}
+\begin{Cuenta}
+\F{\M{(a-1)x+b=a^2x+ab}}{igualar las ordenadas y multiplicar por $a$}
+\F{\M{(a^2-a+1)x=(1-a)b}}{reunir los términos con $x$}
+\F{\M{a^2-a+1=\left(a-\dfrac12\right)^2+\dfrac34>0}}{las pendientes son distintas}
+\F{\M{x_n=\dfrac{(1-a)b}{a^2-a+1}}}{existe un único cruce}
+\F{\Ini{y_n}{=a\cdot\dfrac{(1-a)b}{a^2-a+1}+b}}{sustituir en la recta original}
+\F{\Sig{=\dfrac{b}{a^2-a+1}}}{denominador común}
+\F{$x_n$ e $y_n$ no contienen a $n$}{el cociente del inciso (2) no depende de $n$; aunque el enunciado nombre $n$, el cruce es el mismo para todo $n$}
+\end{Cuenta}
+\Parte{(4)}{Límite}
+\begin{Cuenta}
+\F{\M{|a|<1\ \Longrightarrow\ \lim_{n\to\infty}a^n=0}}{potencia geométrica, también para $a<0$}
+\F{\M{\lim_{n\to\infty} f^n(x)=p=\dfrac{b}{1-a}}}{el término centrado se anula en el límite}
+\end{Cuenta}
+\end{Solucion}
+\Respuesta{\Valor{1}{$a^n x+\frac{b(1-a^n)}{1-a}$}\Valor{2}{$\frac{(a-1)x+b}{a}$}\Valor{3}{$\frac{(1-a)b}{a^2-a+1}$}\Valor{4}{$\frac{b}{a^2-a+1}$}\Valor{5}{$\frac{b}{1-a}$}}
+\begin{Discusion}
+\Apartado{Hipótesis que cumplen funciones distintas}
+La expresión de las composiciones vale para cualquier $a\ne1$. La restricción $a\ne0$ se necesita al dividir por $a^n$ en el inciso (2). La condición $|a|<1$ garantiza que se pierde la dependencia del dato inicial en el límite. Si $a<0$, las iteraciones alternan de lado respecto del punto fijo para $x\ne p$.
+\Apartado{El punto de intersección y el punto fijo}
+El cociente del inciso (2) vale cero en el punto fijo. La recta original tiene allí ordenada $p$. Por tanto, el cruce coincide con el punto fijo en la gráfica de $f$ únicamente cuando $p=0$, es decir, cuando $b=0$.
+\Apartado{Elección bajo reloj}
+\begin{MetodoDirecto}{Método directo}{≈ 7 min · restar el punto fijo}
+La expresión centrada deja una sola potencia. En el cociente, factorizarla antes de desarrollar los términos con $b$.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 10 min · sustitución repetida}
+Desarrollar las primeras composiciones y demostrar por inducción que los aportes de $b$ forman una suma geométrica. La suma finita funciona también para $a=1$, caso en el cual cada sumando es $b$.
+\begin{Cuenta}
+\F{\M{f^n(x)=a^n x+b\sum_{j=0}^{n-1}a^j}}{la siguiente composición multiplica todo por $a$ y agrega $b$}
+\end{Cuenta}
+\end{Discusion}
+% verif: limpiar
+\begin{Trampa}
+\Error{Los aportes de $b$ son $b(1+a+\dots+a^n)$, luego $f^n(x)=a^nx+\dfrac{b(1-a^{n+1})}{1-a}$.}
+\DondeError{Tras $n$ composiciones hay $n$ aportes de $b$, con exponentes de $0$ a $n-1$. Contar $n+1$ aportes añade un sumando $ba^n$ que no existe.}
+\Comprobacion{Con $n=1$ debe salir $ax+b$, pero la fórmula errónea da $ax+b(1+a)$.}
+\end{Trampa}
+\begin{LoQueTeLlevas}
+\Regla Para iterar una función afín, centrar en su punto fijo cuando exista y sea único.
+\Regla Al restar iteraciones consecutivas, extraer primero la menor potencia de la razón común.
+\Regla En $f(x)=ax+b$, todas las órbitas convergen al único punto fijo $b/(1-a)$ si $|a|<1$.
+\end{LoQueTeLlevas}

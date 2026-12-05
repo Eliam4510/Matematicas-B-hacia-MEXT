@@ -1,0 +1,43 @@
+% Figura de la solución · MEXT 2013 · Sección 1 · Pregunta 1 (B2013-1-1)
+% Parábola g(t) = -t^2 + 3t + 10 en t en [-1.4, 2.2] con el tramo activo
+% t en [-1, 1] en azul y el vértice (3/2, 49/4) fuera del dominio.
+% Escala: x = 8.2 mm, y = 2.3 mm (ancho <= 39 mm < 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont,
+  declare function={g(\x)=-\x*\x+3*\x+10;}]
+\begin{axis}[
+  x=8.2mm, y=2.3mm,
+  xmin=-1.45, xmax=2.3, ymin=-0.5, ymax=13.8,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$t$}, ylabel={$g(t)$},
+  xlabel style={at={(ticklabel* cs:1.02)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.02)}, anchor=south, inner sep=1pt},
+]
+% guías punteadas en t = -1, t = 1 y t = 3/2
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:-1,6) -- (axis cs:-1,0)
+  (axis cs:-1,6) -- (axis cs:0,6)
+  (axis cs:1,12) -- (axis cs:1,0)
+  (axis cs:1.5,12.25) -- (axis cs:1.5,0);
+% parábola completa en [-1.4, 2.2] (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=-1.4:2.2, samples=90, smooth] {g(x)};
+% tramo activo t en [-1, 1] (azul)
+\addplot[line width=1.05pt, color=azul, domain=-1:1, samples=70, smooth] {g(x)};
+% puntos: extremo superior (1, 12) y vértice (3/2, 49/4) huecos; mínimo (-1, 6) azul relleno
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:1,12) circle[radius=.6mm];
+\draw[line width=.5pt, color=gris60, fill=papel] (axis cs:1.5,12.25) circle[radius=.6mm];
+\fill[color=azul] (axis cs:-1,6) circle[radius=.65mm];
+% rótulos en los ejes
+\node[anchor=north east, inner sep=1.2pt] at (axis cs:0,0) {O};
+\node[anchor=north, inner sep=1.2pt, yshift=-.5mm] at (axis cs:-1,0) {$-1$};
+\node[anchor=north, inner sep=1.2pt, xshift=-.7mm, yshift=-.5mm] at (axis cs:1,0) {$1$};
+\node[anchor=north, inner sep=1.2pt, xshift=1.4mm, yshift=-.5mm] at (axis cs:1.5,0) {$\frac{3}{2}$};
+\node[anchor=east, inner sep=1.4pt] at (axis cs:0,6) {$6$};
+\node[anchor=north west, inner sep=1pt, xshift=.5mm, yshift=-.8mm] at (axis cs:0,10) {$10$};
+% rótulos de puntos clave
+\node[anchor=south east, inner sep=1.2pt] at (axis cs:-1.05,6.2) {$(-1, 6)$};
+\node[anchor=south, inner sep=1.2pt, text=gris60] at (axis cs:1.5,12.55) {$\left(\frac{3}{2}, \frac{49}{4}\right)$};
+\end{axis}
+\end{tikzpicture}%

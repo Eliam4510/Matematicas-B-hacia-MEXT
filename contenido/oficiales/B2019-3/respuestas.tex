@@ -1,0 +1,105 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2019 · Sección 3 (B2019-3)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Derivar las tres funciones y comparar primero $f^{\prime}$ con $h^{\prime}$ usando que $e^{2x}$ es creciente; luego estudiar la diferencia $f^{\prime} - g^{\prime}$ desde $x = 0$.}
+\Pista{Las tres funciones valen $1$ en $x = 0$; observar la cadena de derivadas $g^{\prime} = 2h$, $f^{\prime} = 2f$ y aplicar el teorema del valor medio en $[x, 0]$ para $x < 0$, con la inversión del orden.}
+\Pista{Usar el orden de (2) para suprimir los valores absolutos y comprobar el resultado con la suma exacta $I_1 + I_2 = \int_{-1}^{0} \lvert g(x) - h(x)\rvert\,dx$.}
+\Respuesta{\Valor{1}{$g'(x)$}\Valor{2}{$f'(x)$}\Valor{3}{$h'(x)$}\Valor{4}{$h(x)$}\Valor{5}{$f(x)$}\Valor{6}{$g(x)$}\Valor{7}{$\dfrac{1}{2} - \dfrac{1}{2e^2}$}\Valor{8}{$\dfrac{1}{6} + \dfrac{1}{2e^2}$}}
+% verif dato: f(x) = exp(2*x); g(x) = 1 + 2*x + 2*x**2; h(x) = 1 + 2*x
+% verif: I_1 = Rational(1, 2) - 1/(2*E**2); I_2 = Rational(1, 6) + 1/(2*E**2)
+\begin{Cuenta}
+\F{(1) $f'(x) = 2e^{2x}$, $g'(x) = 2 + 4x$, $h'(x) = 2$; en $x < 0$ es $e^{2x} < 1$, luego $f'(x) < h'(x)$}{$2x < 0 \implies e^{2x} < 1$}
+\F{Sea $D_1(x) = f'(x) - g'(x) = 2(e^{2x} - 1 - 2x)$: $D_1(0) = 0$ y $D_1'(t) = 4(e^{2t} - 1) < 0$ en $t < 0$}{TVM en $[x, 0]$ da $D_1(x) > 0$}
+\F{Luego $g'(x) < f'(x) < h'(x)$ para todo $x < 0$}{orden de las derivadas}
+\F{(2) En $x = 0$ vale $f(0) = g(0) = h(0) = 1$. Además $g'(x) = 2 + 4x = 2h(x)$ y $f'(x) = 2f(x)$, de modo que $g'(x) < f'(x)$, obtenido en (1), equivale a $h(x) < f(x)$ para todo $x < 0$}{cadena de derivadas: $g' = 2h$ y $f' = 2f$}
+\F{Sea $E(x) = f(x) - g(x)$: $E(0) = 0$ y $E'(t) = f'(t) - g'(t) > 0$ en $t < 0$, luego $E$ crece hasta $0$ y $E(x) < 0$, es decir, $f(x) < g(x)$}{creciente con $E(0) = 0$: negativa antes de $0$ (\VerHerramienta{CAL.COMPF})}
+\F{Por tanto, en $x < 0$ se cumple $h(x) < f(x) < g(x)$}{orden de las funciones}
+\F{\Ini[(3)]{I_1}{= \int_{-1}^{0} (e^{2x} - 1 - 2x)\,dx = \left[\dfrac{1}{2}e^{2x} - x - x^2\right]_{-1}^{0}}}{$f \ge h$ en $[-1, 0]$}
+\F{\Sig{= \dfrac{1}{2} - \left(\dfrac{1}{2e^2} + 1 - 1\right) = \dfrac{1}{2} - \dfrac{1}{2e^2}}}{positivo: $e^2 > 1$}
+\F{\Ini{I_2}{= \int_{-1}^{0} (1 + 2x + 2x^2 - e^{2x})\,dx}}{$g \ge f$ en $[-1, 0]$}
+\F{\Sig{= \left[x + x^2 + \dfrac{2}{3}x^3 - \dfrac{1}{2}e^{2x}\right]_{-1}^{0}}}{primitiva elemental}
+\F{\Sig{= -\dfrac{1}{2} - \left(-1 + 1 - \dfrac{2}{3} - \dfrac{1}{2e^2}\right) = \dfrac{1}{6} + \dfrac{1}{2e^2}}}{comprobación: $I_1 + I_2 = \frac{2}{3} = \int_{-1}^{0} 2x^2\,dx$}
+\end{Cuenta}
+\SiSeObtuvo{$I_1 = \frac{1}{2e^2} - \frac{1}{2}$}{se conservó el orden de (1) en lugar de invertirlo en $x < 0$, obteniendo un área negativa ($\approx -0.43 < 0$).}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Derivar las tres funciones en $x > 0$: como $1 + x > 0$, la comparación entre $f^{\prime}$, $g^{\prime}$ y $h^{\prime}$ se resuelve por álgebra elemental.}
+\Pista{Como $f(0) = g(0) = h(0) = 0$ y se avanza hacia la derecha ($x > 0$), el orden de las derivadas se conserva en las funciones.}
+\Pista{Obtener una primitiva de $\ln(1 + x)$ integrando por partes ($u = \ln(1 + x)$, $dv = dx$) o con el cambio $t = 1 + x$.}
+\Respuesta{(1) $h^{\prime}(x) < f^{\prime}(x) < g^{\prime}(x)$ y $h(x) < f(x) < g(x)$ para $x > 0$. (2) $J = \dfrac{3}{2} - 2\ln 2$.}
+% verif dato: f(x) = log(1 + x); g(x) = x; h(x) = x - x**2/2
+% verif: J = Rational(3, 2) - 2*log(2)
+\begin{Cuenta}
+\F{(1) Derivadas en $x > 0$: $f'(x) = \dfrac{1}{1 + x}$, $g'(x) = 1$, $h'(x) = 1 - x$}{}
+\F{Como $x > 0$: $1 + x > 1 \implies \dfrac{1}{1 + x} < 1$, es decir, $f'(x) < g'(x)$}{$1 + x > 0$}
+\F{Además $\dfrac{1}{1 + x} - (1 - x) = \dfrac{1 - (1 - x^2)}{1 + x} = \dfrac{x^2}{1 + x} > 0$, luego $h'(x) < f'(x)$}{en $x > 0$, $x^2 > 0$ y $1 + x > 0$}
+\F{Así $h'(x) < f'(x) < g'(x)$ en $x > 0$. Como $h(0) = f(0) = g(0) = 0$ y $x - 0 > 0$, el TVM en $[0, x]$ conserva el orden: $h(x) < f(x) < g(x)$}{en $x > 0$ no hay inversión}
+\F{(2) En $[0, 1]$ se tiene $x \ge \ln(1 + x)$, luego $\lvert \ln(1 + x) - x\rvert = x - \ln(1 + x)$}{por (1)}
+\F{\Ini{J}{= \int_{0}^{1} \bigl(x - \ln(1 + x)\bigr)\,dx}}{primitiva de $\ln(1 + x)$}
+\F{\Sig{= \left[\dfrac{x^2}{2} - (1 + x)\ln(1 + x) + x\right]_{0}^{1}}}{por partes}
+\F{\Sig{= \left(\dfrac{1}{2} - 2\ln 2 + 1\right) - 0 = \dfrac{3}{2} - 2\ln 2}}{positivo: $\frac{3}{2} - 2\ln 2 \approx 0.114 > 0$}
+\end{Cuenta}
+\SiSeObtuvo{$2\ln 2 - \frac{3}{2}$}{se integró $\ln(1 + x) - x$ en vez de $x - \ln(1 + x)$: en $(0, 1]$ el logaritmo queda debajo de $y = x$, y el resultado obtenido es negativo ($\approx -0.114$).}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Tomar logaritmo natural en $e^{\pi}$ y $\pi^{e}$: comparar $\pi\ln e$ con $e\ln\pi$ equivale a comparar $\frac{\ln e}{e}$ con $\frac{\ln\pi}{\pi}$.}
+\Pista{Derivar $F(x) = \frac{\ln x}{x}$ en $(0, \infty)$ para encontrar dónde crece, dónde decrece y cuál es su máximo global.}
+\Pista{Usar $e < 3 < \pi$ (probado en la Discusión del problema) para situar $\pi$ respecto del punto de máximo hallado, y concluir comparando los valores de $F$ en ambos puntos.}
+\Respuesta{$e^{\pi} > \pi^{e}$; además $e^{x} \ge x^{e}$ para todo $x > 0$, con igualdad si y solo si $x = e$.}
+% verif dato: F(x) = log(x)/x
+\begin{Cuenta}
+\F{En $(0, \infty)$, derivamos $F(x) = \dfrac{\ln x}{x}$:\newline
+   \M{F'(x) = \dfrac{\frac{1}{x} \cdot x - \ln x \cdot 1}{x^2} = \dfrac{1 - \ln x}{x^2}}}{regla del cociente}
+\F{$F'(x) = 0 \iff \ln x = 1 \iff x = e$ (en $x > 0$)}{único crítico en $(0, \infty)$}
+\F{En $(0, e)$ es $\ln x < 1 \implies F'(x) > 0$ ($F$ crece); en $(e, \infty)$ es $\ln x > 1 \implies F'(x) < 0$ ($F$ decrece)}{máximo global único en $x = e$}
+\F{Por tanto, para todo $x > 0$ se cumple $F(x) \le F(e) = \dfrac{1}{e}$, con igualdad si y solo si $x = e$}{extremo global (\VerHerramienta{CAL.EXTR})}
+\F{Como $e < 3 < \pi$, se tiene $\pi > e$, luego $F(\pi) < F(e)$, es decir, $\dfrac{\ln\pi}{\pi} < \dfrac{1}{e}$}{estrictamente decreciente en $[e, \infty)$}
+\F{Multiplicando por $e\pi > 0$: $e\ln\pi < \pi \iff \ln(\pi^e) < \ln(e^{\pi}) \iff \pi^e < e^{\pi}$}{$\ln$ es estrictamente creciente}
+\F{Para todo $x > 0$: $\dfrac{\ln x}{x} \le \dfrac{1}{e} \iff e\ln x \le x$, luego\newline
+   \M{\ln(x^e) \le \ln(e^x) \iff x^e \le e^x} (igualdad solo en $x = e$)}{multiplicar por $ex > 0$}
+\end{Cuenta}
+\SiSeObtuvo{que $\pi^{e}$ es mayor que $e^{\pi}$}{se invirtió el signo de $F^{\prime}(x)$ en $(e, \infty)$: para $x > e$ es $\ln x > 1$, por lo que $F^{\prime}(x) < 0$ y $F(\pi) < F(e)$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{La tangente a una curva en el punto de abscisa $t$ es $y = f(t) + f'(t)(x - t)$ (\VerHerramienta{CAL.TANGEN}). La parábola $y = ax^2 + bx + c$ tiene pendiente $2ax + b$: con $a = -\frac{1}{8}$, imponer que en $x = 1$ valga lo mismo que $f$ y tenga su misma pendiente.}
+\Pista{Las tres curvas pasan por $(1, 1)$ y el orden se pide a la izquierda de ese punto, donde el orden de las derivadas se invierte en las funciones (\VerHerramienta{CAL.COMPF}). Para comparar $f'$ con $h'$, conviene estudiar la diferencia $f' - h'$ con sus derivadas segundas.}
+\Pista{Con el orden de (2) se suprimen los valores absolutos. La diferencia $g - h$ es un cuadrado dividido entre $8$, lo que permite comprobar el resultado con $I_1 - I_2$.}
+\Respuesta{(1) $g(x) = \dfrac{x + 1}{2}$ y $h(x) = -\dfrac{x^2}{8} + \dfrac{3x}{4} + \dfrac{3}{8}$. (2) En $0 < x < 1$: $g'(x) < h'(x) < f'(x)$ y $f(x) < h(x) < g(x)$. (3) $I_1 = \dfrac{1}{12}$ e $I_2 = \dfrac{1}{24}$.}
+% verif dato: f(x) = sqrt(x)
+% verif: g(x) = (x + 1)/2
+\begin{Cuenta}
+\F{(1) $f'(x) = \dfrac{1}{2\sqrt{x}}$, de donde $f(1) = 1$ y $f'(1) = \dfrac{1}{2}$}{derivada de $x^{1/2}$}
+\F{Tangente en $x = 1$: \M{g(x) = f(1) + f'(1)(x - 1) = 1 + \dfrac{x - 1}{2} = \dfrac{x + 1}{2}}}{$y = f'(t)(x - t) + f(t)$ con $t = 1$ (\VerHerramienta{CAL.TANGEN})}
+\F{La parábola $y = ax^2 + bx + c$ tiene $a = -\dfrac{1}{8}$ y pendiente $2ax + b = -\dfrac{x}{4} + b$}{derivada de un trinomio}
+\F{En $x = 1$ la pendiente es $-\dfrac{1}{4} + b = f'(1) = \dfrac{1}{2}$, de donde $b = \dfrac{3}{4}$}{misma recta tangente: misma pendiente}
+\F{En $x = 1$ el valor es $-\dfrac{1}{8} + \dfrac{3}{4} + c = f(1) = 1$, de donde $c = \dfrac{3}{8}$}{mismo valor en el punto de contacto}
+% verif: h(x) = -x**2/8 + 3*x/4 + Rational(3, 8)
+\F{\M{h(x) = -\dfrac{x^2}{8} + \dfrac{3x}{4} + \dfrac{3}{8}}, con \M{g(x) - h(x) = \dfrac{(x - 1)^2}{8}}}{$g - h$ tiene una raíz doble en $x = 1$: $g$ es la tangente de la parábola en ese punto}
+\F{(2) $g'(x) = \dfrac{1}{2}$ y $h'(x) = \dfrac{3 - x}{4}$; en $0 < x < 1$ resulta $h'(x) > \dfrac{2}{4} = g'(x)$}{$3 - x > 2$ si $x < 1$}
+\F{Sea $F(x) = f'(x) - h'(x)$: $F(1) = \dfrac{1}{2} - \dfrac{1}{2} = 0$ y, para $0 < t < 1$,\newline
+   \M{F'(t) = f''(t) - h''(t) = -\dfrac{1}{4t^{3/2}} + \dfrac{1}{4} < 0}}{$f''(t) = -\frac{1}{4}t^{-3/2}$, $h'' = -\frac{1}{4}$; $t^{3/2} < 1$}
+\F{Para $0 < x < 1$, el teorema del valor medio en $[x, 1]$ da $c \in (x, 1)$ con\newline
+   \M{F(1) - F(x) = F'(c)\,(1 - x) < 0}}{$F'(c) < 0$ y $1 - x > 0$ (\VerHerramienta{CAL.COMPF})}
+\F{Como $F(1) = 0$, queda $F(x) > 0$, es decir, $h'(x) < f'(x)$}{$F$ decrece hasta $F(1) = 0$: antes de $1$ es positiva}
+\F{Orden de las derivadas en $0 < x < 1$: \M{g'(x) < h'(x) < f'(x)}}{las dos comparaciones anteriores}
+\F{Las tres funciones valen $1$ en $x = 1$. Sea $E(x) = f(x) - h(x)$: $E(1) = 0$ y $E'(t) = f'(t) - h'(t) > 0$ en $0 < t < 1$}{recién obtenido}
+\F{El teorema del valor medio en $[x, 1]$ da $E(1) - E(x) = E'(c)\,(1 - x) > 0$; con $E(1) = 0$ resulta $E(x) < 0$, es decir, $f(x) < h(x)$}{$E$ crece hasta $E(1) = 0$: antes de $1$ es negativa}
+\F{Además $g(x) - h(x) = \dfrac{(x - 1)^2}{8} > 0$ para $x \neq 1$, luego $h(x) < g(x)$}{cuadrado no nulo}
+\F{Por tanto, en $0 < x < 1$ se cumple \M{f(x) < h(x) < g(x)}}{el orden de las derivadas se invierte}
+\F{(3) En $[0, 1]$ es $f \le h \le g$: en $0 < x < 1$ por (2), en $x = 1$ coinciden y en $x = 0$ vale $f(0) = 0 < h(0) = \dfrac{3}{8} < g(0) = \dfrac{1}{2}$}{supresión del valor absoluto}
+% verif: I_1 = Rational(1, 12); I_2 = Rational(1, 24)
+\F{\Ini{I_1}{= \int_{0}^{1} \left(\dfrac{x + 1}{2} - \sqrt{x}\right)dx = \left[\dfrac{x^2}{4} + \dfrac{x}{2} - \dfrac{2}{3}x^{3/2}\right]_{0}^{1}}}{$g \ge f$ en $[0, 1]$; $\int \sqrt{x}\,dx = \frac{2}{3}x^{3/2}$}
+\F{\Sig{= \dfrac{1}{4} + \dfrac{1}{2} - \dfrac{2}{3} = \dfrac{1}{12}}}{$\frac{3}{4} - \frac{2}{3} = \frac{9 - 8}{12}$}
+\F{\Ini{I_2}{= \int_{0}^{1} \left(-\dfrac{x^2}{8} + \dfrac{3x}{4} + \dfrac{3}{8} - \sqrt{x}\right)dx}}{$h \ge f$ en $[0, 1]$}
+\F{\Sig{= \left[-\dfrac{x^3}{24} + \dfrac{3x^2}{8} + \dfrac{3x}{8} - \dfrac{2}{3}x^{3/2}\right]_{0}^{1}}}{primitiva elemental}
+\F{\Sig{= -\dfrac{1}{24} + \dfrac{3}{8} + \dfrac{3}{8} - \dfrac{2}{3} = \dfrac{-1 + 9 + 9 - 16}{24} = \dfrac{1}{24}}}{denominador común $24$}
+\F{Comprobación:\newline
+   \Ini{I_1 - I_2}{= \int_{0}^{1} \bigl(g(x) - h(x)\bigr)dx = \int_{0}^{1} \dfrac{(x - 1)^2}{8}\,dx}}{la parte con $\sqrt{x}$ se cancela}
+\F{\Sig{= \left[\dfrac{(x - 1)^3}{24}\right]_{0}^{1} = \dfrac{1}{24} = \dfrac{1}{12} - \dfrac{1}{24}}}{coincide con los valores de $I_1$ e $I_2$}
+\end{Cuenta}
+\SiSeObtuvo{$I_1 = -\frac{1}{12}$ e $I_2 = -\frac{1}{24}$}{se conservó el orden de las derivadas en las funciones, $g < h < f$, como ocurre a la derecha de $x = 1$. A la izquierda se invierte, y una integral de un valor absoluto no puede salir negativa.}
+\end{SolucionPractica}

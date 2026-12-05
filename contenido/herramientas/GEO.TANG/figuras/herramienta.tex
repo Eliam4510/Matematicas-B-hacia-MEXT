@@ -1,0 +1,28 @@
+% Figura genérica de la Herramienta (sin números): circunferencia de centro O(0, 0) y radio 1.25,
+% punto exterior P(3.6, 0.9), contactos A(0.1230, 1.2439) y B(0.6939, -1.0397) (tangentes exactas;
+% OP = 3.7108, OP² − r² = 12.2). Escala 7.6 mm por unidad (cabe en las 4 columnas, 41.9 mm).
+\begin{tikzpicture}[x=7.6mm, y=7.6mm, font=\fontsize{8.5}{10}\selectfont]
+% radios y CP (referencias: discontinuas)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt]
+  (0,0) -- (0.1230,1.2439) (0,0) -- (0.6939,-1.0397) (0,0) -- (3.6,0.9);
+% circunferencia (trazo principal)
+\draw[line width=.7pt, color=tinta] (0,0) circle[radius=1.25];
+% tangentes PA y PB (elemento buscado: azul, continuo)
+\draw[line width=.9pt, color=azul] (3.6,0.9) -- (0.1230,1.2439) (3.6,0.9) -- (0.6939,-1.0397);
+% ángulos rectos en A y en B
+\draw[line width=.4pt, color=tinta]
+  (0.1034,1.0449) -- (0.3024,1.0252) -- (0.3221,1.2242)
+  (0.5829,-0.8733) -- (0.7493,-0.7623) -- (0.8603,-0.9286);
+% puntos: C y P son datos (huecos); A y B son resultados (azul)
+\draw[line width=.5pt, color=tinta, fill=papel] (0,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (3.6,0.9) circle[radius=.6mm];
+\fill[color=azul] (0.1230,1.2439) circle[radius=.65mm];
+\fill[color=azul] (0.6939,-1.0397) circle[radius=.65mm];
+% rótulos
+\node[anchor=east, inner sep=1.6pt] at (0,0) {$\mathrm{O}$};
+\node[anchor=west, inner sep=1.6pt] at (3.6,0.9) {$\mathrm{P}$};
+\node[anchor=south east, inner sep=1.2pt] at (0.1230,1.2439) {$\mathrm{A}$};
+\node[anchor=north east, inner sep=1.2pt] at (0.6939,-1.0397) {$\mathrm{B}$};
+\node[anchor=south east, inner sep=1.2pt] at (1.9,0.50) {$D$};
+\node[anchor=north east, inner sep=1.2pt] at (0.30,-0.50) {$r$};
+\end{tikzpicture}%

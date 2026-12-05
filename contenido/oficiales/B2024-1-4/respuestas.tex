@@ -1,0 +1,68 @@
+\begin{SolucionPractica}{gemela}
+\Pista{Cada igualdad fija la distancia de $z$ a un centro.}
+\Pista{Calcular la separación de los centros en cada uno de los dos tipos de contacto.}
+\Respuesta{\Valor{1}{$7\sqrt2/2$}\Valor{2}{$11\sqrt2/2$}}
+\begin{Cuenta}
+\F{$d=\sqrt{a^2+a^2}=a\sqrt2$}{distancia de $0$ a $\beta$, con $a>0$}
+\F{$d=9-2=7$}{tangencia interior}
+\F{$d=9+2=11$}{tangencia exterior}
+\F{$a=7/\sqrt2=7\sqrt2/2$ o $a=11/\sqrt2=11\sqrt2/2$}{se despeja en la expresión de $d$}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{El centro recorre ahora una recta horizontal.}
+\Pista{Resolver una ecuación de distancia por cada tipo de tangencia.}
+\Respuesta{$a\in\{23-2\sqrt{10},\,23,\,23+2\sqrt{10}\}$.}
+\begin{Cuenta}
+\F{$d=|\beta|=\sqrt{(a-23)^2+9}$}{el centro $(a-23,3)$ dista al menos $3$ del origen}
+\F{$d=5-2=3$ o $d=5+2=7$}{contacto interior o exterior}
+\F{$(a-23)^2+9=9$, es decir, $a=23$}{primer contacto}
+\F{$(a-23)^2+9=49$, de modo que $(a-23)^2=40$}{segundo contacto}
+\F{$a=23\pm 2\sqrt{10}$}{el centro puede quedar a ambos lados del eje imaginario}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Cada distancia dibuja una circunferencia en el mapa.}
+\Pista{Al restar las ecuaciones se elimina el cuadrado de la segunda coordenada.}
+\Respuesta{\Valor{1}{$(12,-5)$ y $(12,5)$}}
+\begin{Cuenta}
+\F{$13-5=8<12<13+5=18$: hay dos posiciones}{distancia entre centros estrictamente entre la diferencia y la suma de los radios}
+\F{$x^2+y^2=169$ y $(x-12)^2+y^2=25$}{cuadrados de las distancias prescritas}
+\F{$24x-144=169-25=144$}{se resta la segunda ecuación de la primera}
+\F{$24x=288$, de donde $x=12$}{se suma $144$ a ambos miembros}
+\F{$y^2=25$, de donde $y=\pm5$}{sustitución en la segunda ecuación}
+\F{$12^2+5^2=169$}{ambos puntos están también a la distancia pedida del primer transmisor}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Interpretar las dos ecuaciones como lugares geométricos.}
+\Pista{Para que las circunferencias se corten en dos puntos, los dos radios y la distancia de los centros han de formar un triángulo no degenerado.}
+\Pista{Para (2), en cada circunferencia la tangente es perpendicular al radio que pasa por el punto común. Examinar entonces el triángulo formado por los dos centros y ese punto.}
+\Respuesta{(1) $a\in\bigl(3\sqrt{2}/2,\,5\sqrt{2}/2\bigr)$. (2) $a=\sqrt{34}/2$.}
+\begin{Cuenta}
+\F{$d=|\beta|=a\sqrt{2}$}{los módulos dan las dos circunferencias y la separación de sus centros}
+\F{$4-1<d<4+1$}{desigualdades del triángulo con los centros y un punto de corte}
+\F{Las dos posiciones del tercer vértice son simétricas respecto de la recta de los centros}{los tres lados de un triángulo determinan su forma}
+\F{$3<a\sqrt{2}<5$}{se sustituye la distancia entre los centros}
+\F{\M{\dfrac{3\sqrt{2}}{2}<a<\dfrac{5\sqrt{2}}{2}}}{se divide por $\sqrt{2}>0$; en los extremos solo hay tangencia}
+\F{Las dos tangentes son perpendiculares si y solo si lo son los radios trazados desde los centros hasta el punto común}{la perpendicularidad se conserva al girar ambas rectas $90^\circ$, \VerHerramienta{GEO.SECANT}}
+\F{Por Pitágoras y su recíproco, se exige \M{d^2=1^2+4^2=17}}{los radios son los catetos; la distancia entre los centros es la hipotenusa}
+\F{\M{2a^2=17 \iff a=\dfrac{\sqrt{34}}{2}}}{se toma la raíz positiva}
+\F{$3<\sqrt{17}<5$: hay dos puntos comunes y en ambos el triángulo tiene los mismos tres lados}{la condición de perpendicularidad se alcanza}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Esta vez la distancia de los centros está fija y varía el segundo radio.}
+\Pista{Separar el contacto exterior y el interior. Para el segundo se usa la diferencia absoluta de radios.}
+\Respuesta{$\rho=\sqrt{6}-1$ o $\rho=\sqrt{6}+1$.}
+\begin{Cuenta}
+\F{$d=|\beta|=\sqrt{6}$}{centro fijo en $(\sqrt{3},\sqrt{3})$}
+\F{$1+\rho=\sqrt{6}$, luego $\rho=\sqrt{6}-1$}{tangencia exterior}
+\F{$|\rho-1|=\sqrt{6}$, luego $\rho=\sqrt{6}+1$}{tangencia interior; la otra raíz es negativa}
+\F{Los centros son distintos y ambos radios hallados son positivos}{cada tangencia produce un único punto}
+\end{Cuenta}
+\end{SolucionPractica}

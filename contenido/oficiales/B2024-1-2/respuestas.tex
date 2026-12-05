@@ -1,0 +1,117 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2024 · Sección 1 · Pregunta 2 (B2024-1-2)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Elevar $\alpha$ al cuadrado: queda un solo radical.}
+\Pista{Aislar ese radical y elevar otra vez; el término constante debe salir 4.}
+\Respuesta{\Valor{1}{$8 + 2\sqrt{15}$}\Valor{2}{16}}
+% verif dato: alpha = sqrt(3) + sqrt(5)
+\begin{Cuenta}
+\F{\Ini{\alpha^2}{= \bigl(\sqrt{3} + \sqrt{5}\bigr)^2 = 3 + 2\sqrt{3}\sqrt{5} + 5}}{cuadrado de una suma}
+\F{\Sig{= 8 + 2\sqrt{15}}}{$\sqrt{3}\sqrt{5} = \sqrt{15}$}
+\F{\M{\alpha^2 - 8 = 2\sqrt{15}}}{aislar el radical}
+\F{\M{(\alpha^2 - 8)^2 = 4 \cdot 15 = 60}}{elevar al cuadrado}
+\F{\M{\alpha^4 - 16\alpha^2 + 64 = 60}}{$(u - 8)^2 = u^2 - 16u + 64$}
+\F{\M{\alpha^4 - 16\alpha^2 + 4 = 0}}{la casilla \cnum{2} es 16}
+\F{Comprobación del término constante: $(5 - 3)^2 = 4$}{$(a - b)^2$, con $a = 3$ y $b = 5$}
+\end{Cuenta}
+\SiSeObtuvo{$\cnum{2} = 8$}{se tomó $a + b$ en lugar de $2(a + b)$. Con 8 queda $\alpha^4 - 8\alpha^2 + 4 = 8\alpha^2 \neq 0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Elevar $\alpha$ al cuadrado: el radical exterior desaparece y queda $\sqrt{5}$.}
+\Pista{Aislar $\sqrt{5}$ y elevar otra vez para hallar $p$ y $q$.}
+\Pista{Para $\alpha^6$, multiplicar $\alpha^4 = \dots$ por $\alpha^2$ y sustituir otra vez $\alpha^4$.}
+\Respuesta{$p = -6$, $q = 4$ y $\alpha^6 = 32\alpha^2 - 24$.}
+% verif dato: alpha = sqrt(3 + sqrt(5))
+\begin{Cuenta}
+\F{\M{\alpha^2 = 3 + \sqrt{5}}}{el cuadrado de una raíz cuadrada}
+\F{\M{(\alpha^2 - 3)^2 = 5}}{aislar $\sqrt{5}$ y elevar}
+\F{\M{\alpha^4 - 6\alpha^2 + 9 = 5}}{$(u - 3)^2 = u^2 - 6u + 9$}
+\F{\M{\alpha^4 - 6\alpha^2 + 4 = 0}, de donde $p = -6$ y $q = 4$}{pasar 5 al lado izquierdo}
+\F{\M{\alpha^4 = 6\alpha^2 - 4}}{despejar $\alpha^4$}
+\F{\M{\alpha^6 = \alpha^2 \cdot \alpha^4 = 6\alpha^4 - 4\alpha^2}}{multiplicar por $\alpha^2$}
+\F{\M{\alpha^6 = 6(6\alpha^2 - 4) - 4\alpha^2 = 32\alpha^2 - 24}}{sustituir $\alpha^4$}
+\F{Comprobación: $\alpha^2 \approx 5.236$ y $\alpha^6 \approx 143.55 \approx 32 \cdot 5.236 - 24$}{$\alpha^2 = 3 + \sqrt{5} \approx 5.236$}
+\end{Cuenta}
+\SiSeObtuvo{$\alpha^6 = 6\alpha^2 - 4$}{se confundió $\alpha^6$ con $\alpha^4$; $\alpha^6$ pide una multiplicación más por $\alpha^2$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Calcular $A^2$ y compararla, entrada por entrada, con $cA + dI$.}
+\Pista{Con $A^2 = cA + dI$, multiplicar por $A$ para obtener $A^3$ y otra vez para $A^4$: es la misma reducción de potencias, con $A$ en lugar de $\alpha$.}
+\Respuesta{$c = 3$, $d = -1$ y $A^4 = 21A - 8I$.}
+\begin{Cuenta}
+\F{\M{A^2 = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 5 & 3 \\ 3 & 2 \end{pmatrix}}}{producto de matrices}
+\F{\M{cA + dI = \begin{pmatrix} 2c + d & c \\ c & c + d \end{pmatrix}}}{}
+\F{Igualando entradas: $c = 3$, $2c + d = 5$ y $c + d = 2$, de donde $d = -1$}{las tres ecuaciones son compatibles}
+\F{\M{A^2 = 3A - I}}{}
+\F{\M{A^3 = A \cdot A^2 = 3A^2 - A = 3(3A - I) - A = 8A - 3I}}{multiplicar por $A$ y sustituir $A^2$}
+\F{\M{A^4 = A \cdot A^3 = 8A^2 - 3A = 8(3A - I) - 3A = 21A - 8I}}{otra vez}
+\F{Comprobación: $21A - 8I = \begin{pmatrix} 34 & 21 \\ 21 & 13 \end{pmatrix} = \begin{pmatrix} 5 & 3 \\ 3 & 2 \end{pmatrix}^2$}{$(A^2)^2 = A^4$}
+\F{\Ini[Atajo:]{A^4}{= (A^2)^2 = (3A - I)^2 = 9A^2 - 6A + I}}{elevar al cuadrado la relación, sin calcular $A^3$}
+\F{\Sig{= 9(3A - I) - 6A + I = 21A - 8I}}{sustituir $A^2$}
+\F{Observación: $c = 3$ es la traza de $A$ y $d = -1$ es $-\det A$; toda matriz de orden 2 cumple $A^2 = (\operatorname{tr} A)\,A - (\det A)\,I$}{teorema de Cayley–Hamilton en orden 2}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Para racionalizar, multiplicar numerador y denominador por el conjugado del denominador (\VerHerramienta{ALG.RACI}): el producto de $\sqrt{7} - \sqrt{3}$ por su conjugado es racional.}
+\Pista{Con $\alpha^2$ de la forma $m + n\sqrt{21}$, aislar el radical y elevar al cuadrado: un cuadrado por cada radical, como en el oficial.}
+\Respuesta{(1) $\alpha = \dfrac{\sqrt{7} + \sqrt{3}}{2}$ y $\alpha^2 = \dfrac{5 + \sqrt{21}}{2}$. (2) $p = -5$ y $q = 1$.}
+% verif dato: alpha = 2/(sqrt(7) - sqrt(3))
+\begin{Cuenta}
+\F{(1) \Ini{\alpha}{= \frac{2}{\sqrt{7} - \sqrt{3}} \cdot \frac{\sqrt{7} + \sqrt{3}}{\sqrt{7} + \sqrt{3}} = \frac{2\bigl(\sqrt{7} + \sqrt{3}\bigr)}{7 - 3}}}{multiplicar por el conjugado; $\bigl(\sqrt{7}\bigr)^2 - \bigl(\sqrt{3}\bigr)^2$}
+\F{\Sig{= \frac{\sqrt{7} + \sqrt{3}}{2}}}{simplificar el 2}
+\F{\Ini{\alpha^2}{= \frac{\bigl(\sqrt{7} + \sqrt{3}\bigr)^2}{4} = \frac{7 + 2\sqrt{21} + 3}{4}}}{cuadrado de una suma; $\sqrt{7}\sqrt{3} = \sqrt{21}$}
+\F{\Sig{= \frac{5 + \sqrt{21}}{2}}}{simplificar el 2}
+\F{(2) \M{\alpha^2 - \frac{5}{2} = \frac{\sqrt{21}}{2}}}{aislar el radical}
+\F{\M{\left(\alpha^2 - \frac{5}{2}\right)^2 = \frac{21}{4}}}{elevar al cuadrado}
+\F{\M{\alpha^4 - 5\alpha^2 + \frac{25}{4} = \frac{21}{4}}}{$(u - m)^2 = u^2 - 2mu + m^2$, con $u = \alpha^2$ y $m = \frac{5}{2}$}
+\F{\M{\alpha^4 - 5\alpha^2 + 1 = 0}, de donde $p = -5$ y $q = 1$}{$\frac{25}{4} - \frac{21}{4} = 1$}
+% verif dato: u = (5 + sqrt(21))/2
+\F{Comprobación: $u = \alpha^2$ y\newline
+   \Ini{u^2 - 5u + 1}{= \frac{23 + 5\sqrt{21}}{2} - \frac{25 + 5\sqrt{21}}{2} + 1}}{$u^2 = \frac{46 + 10\sqrt{21}}{4}$}
+\F{\Sig{= 0}}{}
+\F{Unicidad: si $\alpha^4 + p'\alpha^2 + q' = 0$, restando queda $(p - p')\alpha^2 + (q - q') = 0$, y como $\alpha^2$ es irracional, $p = p'$ y $q = q'$}{$\alpha^2 = \frac{5 + \sqrt{21}}{2}$ no es racional}
+\end{Cuenta}
+\SiSeObtuvo{$p = -10$ y $q = 4$}{se escribió $\alpha^2 = \frac{(\sqrt{7} + \sqrt{3})^2}{2} = 5 + \sqrt{21}$: el cuadrado del denominador $2$ es $4$, no $2$. Con $\alpha^2 \approx 4.79$, la expresión $\alpha^4 - 10\alpha^2 + 4$ vale $\approx -21$, no $0$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Resolver la ecuación completando el cuadrado en $x^2$ y escribir cada solución positiva como suma o diferencia de dos radicales.}
+\Pista{Igualar $\sqrt{a} + \sqrt{b}$ con la solución y elevar al cuadrado: $a + b + 2\sqrt{ab}$ tiene una parte racional y otra con radical, y como $\sqrt{5}$ es irracional las dos partes se igualan por separado.}
+\Pista{En (2) la misma cuenta, con las soluciones de $x^4 - 12x^2 + 9 = 0$, obliga a un valor de $ab$ que no es entero.}
+\Respuesta{(1) $a = 1$ y $b = 5$. (2) No existen: se necesitaría $ab = \frac{27}{4}$, que no es entero.}
+% verif dato: alpha = 1 + sqrt(5)
+\begin{Cuenta}
+\F{(1) \M{x^4 - 12x^2 + 16 = (x^2 - 6)^2 - 20}}{completar el cuadrado: $(x^2 - 6)^2 = x^4 - 12x^2 + 36$}
+\F{\M{(x^2 - 6)^2 = 20 \iff x^2 = 6 \pm 2\sqrt{5}}}{$20 = \bigl(2\sqrt{5}\bigr)^2$}
+\F{\M{6 \pm 2\sqrt{5} = \bigl(\sqrt{5} \pm 1\bigr)^2}}{desarrollar: $5 \pm 2\sqrt{5} + 1$}
+\F{Las soluciones son $\pm\bigl(\sqrt{5} + 1\bigr)$ y $\pm\bigl(\sqrt{5} - 1\bigr)$; las positivas, $\sqrt{5} + 1 \approx 3.24$ y $\sqrt{5} - 1 \approx 1.24$}{raíz cuadrada de un cuadrado}
+\F{Con $a < b$ enteros positivos, $\sqrt{a} + \sqrt{b} \ge \sqrt{1} + \sqrt{2} \approx 2.41$: solo puede ser $\sqrt{5} + 1$}{$\sqrt{5} - 1 \approx 1.24 < 2.41$}
+\F{\M{\sqrt{a} + \sqrt{b} = 1 + \sqrt{5} \implies a + b + 2\sqrt{ab} = 6 + 2\sqrt{5}}}{elevar al cuadrado}
+\F{\M{\sqrt{ab} = r + \sqrt{5}}, con $r = \frac{6 - a - b}{2}$ racional}{pasar $a + b$ y dividir entre 2}
+\F{\M{ab = r^2 + 2r\sqrt{5} + 5}}{elevar al cuadrado}
+\F{Como $ab - r^2 - 5 = 2r\sqrt{5}$ tiene el lado izquierdo racional y $\sqrt{5}$ es irracional, $r = 0$}{si $r \neq 0$, $\sqrt{5}$ sería racional}
+\F{$r = 0$ da $a + b = 6$ y $ab = 5$: $a$ y $b$ son las raíces de $t^2 - 6t + 5 = (t - 1)(t - 5)$}{Vieta}
+\F{Con $a < b$: $a = 1$ y $b = 5$}{raíces ordenadas}
+% verif: limpiar
+% verif dato: alpha = 1 + sqrt(5)
+\F{Comprobación: \Ini{\alpha^4 - 12\alpha^2 + 16}{= (56 + 24\sqrt{5}) - (72 + 24\sqrt{5}) + 16}}{con $\alpha = \sqrt{1} + \sqrt{5}$: $\alpha^2 = 6 + 2\sqrt{5}$, $\alpha^4 = 56 + 24\sqrt{5}$}
+\F{\Sig{= 0}}{}
+\F{Con la fórmula $x^4 - 2(a + b)x^2 + (a - b)^2$: $2(1 + 5) = 12$ y $(1 - 5)^2 = 16$}{coincide con la ecuación dada}
+\F{(2) \M{x^4 - 12x^2 + 9 = (x^2 - 6)^2 - 27}}{completar el cuadrado: $36 - 27 = 9$}
+\F{\M{(x^2 - 6)^2 = 27 \iff x^2 = 6 \pm 3\sqrt{3}}}{$27 = \bigl(3\sqrt{3}\bigr)^2$}
+\F{Si $\sqrt{a} + \sqrt{b}$ es solución:\newline
+   \M{a + b + 2\sqrt{ab} = 6 \pm 3\sqrt{3}}}{$x^2 = \bigl(\sqrt{a} + \sqrt{b}\bigr)^2$}
+\F{\M{\sqrt{ab} = r \pm \frac{3}{2}\sqrt{3}}, con $r = \frac{6 - a - b}{2}$ racional}{pasar $a + b$ y dividir entre 2}
+\F{\M{ab = r^2 \pm 3r\sqrt{3} + \frac{27}{4}}}{elevar al cuadrado; $\left(\frac{3}{2}\sqrt{3}\right)^2 = \frac{27}{4}$}
+\F{Como $\sqrt{3}$ es irracional, $3r = 0$: $r = 0$, es decir, $a + b = 6$, y $ab = \frac{27}{4}$}{la parte racional y la parte con $\sqrt{3}$ se igualan por separado}
+\F{$ab = \frac{27}{4}$ no es entero: ninguna pareja de enteros positivos cumple la condición}{contradicción en las dos soluciones $6 \pm 3\sqrt{3}$}
+\F{Comprobación: $a + b = 6$ y $b - a = 3$ darían $a = \frac{3}{2}$ y $b = \frac{9}{2}$, con $ab = \frac{27}{4}$}{$a + b$ y $b - a$ deben tener la misma paridad}
+\end{Cuenta}
+\SiSeObtuvo{$a = 4$ y $b = 8$}{se tomó el coeficiente $12$ como $a + b$ en lugar de $2(a + b)$. Con $a = 4$ y $b = 8$ la ecuación de $\sqrt{a} + \sqrt{b}$ es $x^4 - 24x^2 + 16 = 0$.}
+\end{SolucionPractica}

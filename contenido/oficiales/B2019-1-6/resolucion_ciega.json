@@ -1,0 +1,8 @@
+{
+  "resolutor": "resolución independiente, sin consultar la clave",
+  "respuestas": [
+    "78",
+    "6"
+  ],
+  "notas": "log_10(6^100) = 100*(0.3010 + 0.4771) = 77.81 -> 78 digitos. log_10 6 ≈ 0.7781 < 0.81 < 0.84055 < log_10 7 (pues 7^2 = 49 > 48 = 2^4*3), digito inicial 6."
+}

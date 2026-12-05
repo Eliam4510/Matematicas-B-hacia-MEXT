@@ -1,0 +1,18 @@
+{
+  "id": "B2020-1-1",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "LOG.BASE",
+    "ALG.ENT"
+  ],
+  "problemas_citados": [],
+  "dificultad_propuesta": null,
+  "nivel_variacion": 2,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "nivel_inversa": 3,
+  "notas": ""
+}

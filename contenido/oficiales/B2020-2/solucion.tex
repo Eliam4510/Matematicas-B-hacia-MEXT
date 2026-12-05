@@ -1,0 +1,68 @@
+\FiguraLateral[Asignación de letras en el inciso (3).]{angulo}
+\begin{Estrategia}
+Se piden dos probabilidades y un máximo. MEXT evalúa cómo traducir cada condición geométrica en una restricción sobre las caras del dado. En (1) se cuentan los fallos de la desigualdad triangular. En (2), Pitágoras elimina los radicales. En (3), la ley de cosenos fuerza que un producto sea cuadrado perfecto. Los lanzamientos se toman independientes y equiprobables, como en la \VerHerramienta{PRO.DADOS}.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Existencia del triángulo}
+Ordenamos las caras como $x\le y\le z$. El triángulo existe si $\sqrt x+\sqrt y>\sqrt z$ porque las otras dos desigualdades se cumplen por positividad y orden. Contamos los fallos y recuperamos las permutaciones de cada caso.
+\begin{Cuenta}
+\F{Si $x\ge2$, \M{\sqrt x+\sqrt y\ge2\sqrt 2>\sqrt 6}}{$y\ge x$; todas estas ternas sirven}
+\F{Si $x=1$ y $y\ge3$, \M{\sqrt x+\sqrt y\ge1+\sqrt 3>\sqrt 6}}{todas estas ternas sirven}
+\F{Si $x=y=1$, \M{(\sqrt x+\sqrt y)^2=4}}{fallan $z=4,5,6$}
+\F{Con $z=4$, se obtiene $1+1=2$}{igualdad: triángulo degenerado}
+\F{Si $x=1$, $y=2$, \M{5<(\sqrt 1+\sqrt 2)^2=3+2\sqrt 2<6}}{falla $z=6$}
+\F{\M{3\cdot 3+6=15}}{tres órdenes por cada $(1,1,z)$ y seis por $(1,2,6)$}
+\F{\M{P_1=\dfrac{6^3-15}{6^3}=\dfrac{201}{216}=\dfrac{67}{72}}}{complemento}
+\end{Cuenta}
+
+\Parte{(2)}{Caras distintas entre los triángulos rectángulos}
+Sean $x,y$ los cuadrados de los catetos, en el orden en que aparecen en la terna, y $z$ el cuadrado de la hipotenusa.
+\begin{Cuenta}
+\F{$x+y=z\le6$, con $x,y\ge1$}{Pitágoras y su recíproco}
+\F{\M{1+2+3+4+5=15} pares de catetos}{para $z=2,\ldots,6$, hay $z-1$ soluciones ordenadas}
+\F{$x=y$ en $(1,1)$, $(2,2)$ y $(3,3)$}{se exige $2x\le6$}
+\F{\M{3\cdot 15=45} ternas rectángulas; \M{3(15-3)=36} con caras distintas}{tres posiciones de la hipotenusa, que siempre es única}
+\F{\M{P_2=\dfrac{36}{45}=\dfrac{4}{5}}}{el denominador cuenta solo ternas rectángulas}
+\end{Cuenta}
+
+\Parte{(3)}{Un ángulo de $60^\circ$}
+Sean $\sqrt q$ y $\sqrt r$ los lados que forman ese ángulo y $\sqrt p$ el lado opuesto. La elección de $p$ puede corresponder a cualquiera de las tres caras.
+\begin{Cuenta}
+\F{\M{p=q+r-2\sqrt{qr}\cos 60^\circ=q+r-\sqrt{qr}}}{ley de cosenos}
+\F{$\sqrt{qr}=q+r-p$ debe ser entero}{los tres cuadrados son caras del dado}
+\F{$qr$ cuadrado: $q=r$ o $\{q,r\}=\{1,4\}$}{entre $1,\ldots,6$, solo $1$ y $4$ tienen la misma parte libre de cuadrados y son distintos}
+\F{Si $q=r$, \M{p=q+r-q=q}}{caso equilátero}
+\F{Si $\{q,r\}=\{1,4\}$, \M{p=1+4-\sqrt{4}=3}}{el triángulo se construye con lados adyacentes $1$, $2$ y ángulo $60^\circ$}
+\F{Equilátero: $bc/a=a\le6$}{las tres caras son iguales}
+\F{Para las caras $1,3,4$, \M{\dfrac{bc}{a}=\dfrac{abc}{a^2}=\dfrac{12}{a^2}\le12}}{el producto es fijo; tomar $a=1$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{67}{72}$}\Valor{2}{$\dfrac{4}{5}$}\Valor{3}{12}}
+
+\begin{Discusion}
+\Apartado{Lo que conserva el orden}
+Ordenar las caras permite probar la desigualdad triangular una sola vez por conjunto con repeticiones. Al pasar a probabilidades, se recuperan las tres posiciones de la cara desigual si hay dos iguales, o los seis órdenes si las caras son distintas. En el máximo, la posición de $a$ cambia el cociente y debe elegirse después de determinar los tres cuadrados de los lados.
+
+\Apartado{Ángulos de coseno racional}
+La condición es $q+r-p=2\cos\theta\,\sqrt{qr}$. Si $\cos\theta$ es racional y distinto de cero, $\sqrt{qr}$ es racional y, como $qr$ es un entero positivo, debe ser entero. Aún hay que exigir que el valor de $p$ sea una cara disponible. Para el ángulo recto esa restricción sobre $qr$ desaparece porque el término mixto es nulo.
+
+\begin{MetodoDirecto}{Método directo}{≈ 9–12 min · complemento, suma entera y cuadrados}
+Contar los dos tipos de fallo en (1), las particiones ordenadas de la hipotenusa en (2) y los pares con producto cuadrado en (3).
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 17–22 min · tablas de pares y tercera cara}
+Fijar los dos lados comparados o adyacentes y recorrer las caras disponibles para el tercero. Para el ángulo, comparar $(q+r-p)^2$ con $4qr\cos^2\theta$ y exigir además el signo de $q+r-p$ que corresponde a $\cos\theta$. La tabla funciona aunque la condición no admita atajos, con más casos que controlar.
+\end{Discusion}
+
+\begin{Trampa}
+\Error{En (2), las $36$ ternas rectángulas con caras distintas son favorables, así que $P_2=36/216=1/6$.}
+\DondeError{Se usó el total de lanzamientos. «Dado que existe un triángulo rectángulo» restringe los resultados posibles a las $45$ ternas rectángulas.}
+\Comprobacion{Cambiar «distintos» por «cualesquiera» en la pregunta. Dentro de la condición, la probabilidad resultante tiene que ser $1$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para existencia de un triángulo de lados positivos, basta comparar el lado mayor con la suma de los otros dos. La igualdad es degenerada.
+\Regla Con resultados equiprobables, para obtener la probabilidad condicionada se divide el número de casos favorables que cumplen la condición entre el número total de casos de la condición, si este es positivo.
+\Regla Con lados que son raíces de enteros, un ángulo de $60^\circ$ fuerza que el producto de los cuadrados de sus lados adyacentes sea cuadrado perfecto.
+\end{LoQueTeLlevas}

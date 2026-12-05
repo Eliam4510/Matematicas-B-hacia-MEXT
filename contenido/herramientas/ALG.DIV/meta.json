@@ -1,0 +1,8 @@
+{
+  "codigo": "ALG.DIV",
+  "tipo": "herramienta",
+  "nombre": "Divisores, primos y factorización",
+  "estado": "terminado",
+  "figuras": [],
+  "notas": "«Cuándo no sirve» tiene 6 frases cortas, más que las 1–3 orientativas de §8 (extensión justificada): reducirlas exigiría quitar un paso del razonamiento (exigir los dos factores pares, aplicar τ al número correcto y contar los signos) o encadenar cláusulas hasta hacerlo ilegible. La Herramienta sigue dentro de 0.75–1.5 pp."
+}

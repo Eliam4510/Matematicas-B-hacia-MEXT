@@ -1,0 +1,44 @@
+% Figura lateral · MEXT 2009 · Sección 2 (B2009-2)
+% Parábola y = x^2/2 (trazo principal), P(2, 2), tangente y = 2x - 2 que corta al eje x en
+% T(1, 0), normal x + 2y = 6, y la circunferencia pedida: centro O(1 + sqrt5, (5 - sqrt5)/2)
+% = (3.23607, 1.38197), radio r = 1.38197, tangente al eje x en X(1 + sqrt5, 0).
+% Escala: x = y = 6.8 mm por unidad (ventana de -0.2 a 4.9 en x: ancho ~35 mm <= 41.9 mm).
+% Marca de ángulo recto en P: lado a = 0.2 con u_t = (1, 2)/sqrt5 y n = (2, -1)/sqrt5.
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=6.8mm, y=6.8mm,
+  xmin=-0.2, xmax=4.9, ymin=-0.2, ymax=3.7,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-2mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.04)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.04)}, anchor=south, inner sep=1pt},
+]
+% tangente en P (referencia: discontinua), de T a un poco más allá de P
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=1:2.75, samples=2] {2*x - 2};
+% parábola (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=0:2.7, samples=80, smooth] {x^2/2};
+% circunferencia pedida (trazo principal), centro O y radio r en unidades de 6.8 mm
+\draw[line width=.7pt, color=tinta] (axis cs:3.23607,1.38197) circle[radius=9.4mm];
+% normal PC (referencia: discontinua) y radio CX (elemento buscado: azul)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (axis cs:2,2) -- (axis cs:3.23607,1.38197);
+\draw[line width=.9pt, color=azul] (axis cs:3.23607,1.38197) -- (axis cs:3.23607,0);
+% ángulos rectos en X y en P
+\draw[line width=.45pt, color=azul] (axis cs:3.04607,0) -- (axis cs:3.04607,0.19) -- (axis cs:3.23607,0.19);
+\draw[line width=.45pt, color=azul] (axis cs:1.91056,1.82111) -- (axis cs:2.08944,1.73167) -- (axis cs:2.17889,1.91056);
+% puntos: T (dato derivado) y P hueco; C y X resultados en azul
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:2,2) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:1,0) circle[radius=.6mm];
+\fill[color=azul] (axis cs:3.23607,1.38197) circle[radius=.65mm];
+\fill[color=azul] (axis cs:3.23607,0) circle[radius=.65mm];
+% rótulos
+\node[anchor=south east, inner sep=1.4pt] at (axis cs:2,2) {$\mathrm{P}$};
+\node[anchor=north, inner sep=1.6pt] at (axis cs:1,0) {$\mathrm{T}$};
+\node[anchor=north, inner sep=1.6pt] at (axis cs:3.23607,0) {$\mathrm{X}$};
+\node[anchor=south west, inner sep=1.6pt, xshift=.2mm, yshift=.3mm] at (axis cs:3.23607,1.38197) {$\mathrm{O}$};
+\node[anchor=west, inner sep=1.4pt, text=azul] at (axis cs:3.23607,0.62) {$r$};
+\node[anchor=east, inner sep=1pt] at (axis cs:2.35,3.2) {$y = \frac{1}{2}x^2$};
+\end{axis}
+\end{tikzpicture}%

@@ -1,0 +1,8 @@
+{
+ "resolutor": "resolución independiente, sin consultar la clave",
+ "respuestas": [
+  "-7",
+  "5"
+ ],
+ "notas": "a=2+6/(b+1); b+1 divide 6 -> b en {-7,-4,-3,-2,0,1,2,5}; minimo -7, maximo 5."
+}

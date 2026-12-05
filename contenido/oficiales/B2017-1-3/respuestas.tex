@@ -1,0 +1,92 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2017 · Sección 1 · Pregunta 3 (B2017-1-3)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Elevar al cuadrado con la condición de que el lado derecho sea no negativo.}
+\Pista{$a^2 + 2a - 6 = 0$; de sus dos raíces, solo una es positiva.}
+\Respuesta{\Valor{1}{$\sqrt{7} - 1$}}
+\begin{Cuenta}
+\F{\M{\sqrt{6 - 2a} = a \iff 6 - 2a = a^2 \ \text{y}\ a \ge 0}}{$\sqrt{A} = B \iff A = B^2$ y $B \ge 0$}
+\F{\M{a^2 + 2a - 6 = 0}}{pasar todo al lado derecho}
+\F{\M{a = -1 \pm \sqrt{1 + 6} = -1 \pm \sqrt{7}}}{$-b' \pm \sqrt{b'^2 - c}$, con $b' = 1$}
+\F{\M{-1 - \sqrt{7} < 0}: se descarta; $\sqrt{7} > 1$: se acepta $\sqrt{7} - 1$}{condición $a \ge 0$}
+\F{\M{6 - 2(\sqrt{7} - 1) = 8 - 2\sqrt{7} = (\sqrt{7} - 1)^2}}{comprobación}
+\end{Cuenta}
+\SiSeObtuvo{$-1 \pm \sqrt{7}$}{se dieron las dos raíces de la cuadrática; $-1 - \sqrt{7}$ es negativa y es solución de $\sqrt{6 - 2a} = -a$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{$y = \sqrt{2 - 2x}$ decrece y $y = x + k$ crece: se cortan como mucho una vez.}
+\Pista{La diferencia $h(x) = \sqrt{2 - 2x} - x - k$ es estrictamente decreciente en $x \le 1$: mirar su signo en $x = 1$ y para $x$ muy negativo.}
+\Respuesta{Hay solución si y solo si $k \ge -1$, y es única. Para $k = 1$, $x = \sqrt{5} - 2$.}
+% verif dato: h(x) = sqrt(2 - 2*x) - x - k
+\begin{Cuenta}
+\F{$h(x) = \sqrt{2 - 2x} - x - k$ es estrictamente decreciente en $x \le 1$}{$\sqrt{2 - 2x}$ decrece y $-x - k$ decrece estrictamente}
+\F{\M{h(1) = 0 - 1 - k = -1 - k}}{}
+\F{$h(x) \to +\infty$ cuando $x \to -\infty$}{$\sqrt{2 - 2x}$ y $-x$ tienden a $+\infty$}
+\F{Hay solución $\iff h(1) \le 0 \iff k \ge -1$, y es única}{valores intermedios y monotonía}
+\F{Con $k = 1$: $2 - 2x = (x + 1)^2$ y $x + 1 \ge 0$}{$\sqrt{A} = B \iff A = B^2$ y $B \ge 0$}
+\F{\M{x^2 + 4x - 1 = 0}, de donde $x = -2 \pm \sqrt{5}$}{$-b' \pm \sqrt{b'^2 - c}$, con $b' = 2$}
+\F{\M{(-2 - \sqrt{5}) + 1 = -1 - \sqrt{5} < 0}: se descarta}{no cumple la condición de signo}
+% verif: x = sqrt(5) - 2
+\F{\M{x = \sqrt{5} - 2}, con $x + 1 = \sqrt{5} - 1 > 0$}{la solución}
+\end{Cuenta}
+Lectura gráfica: la recta $y = x + k$ sube con $k$ y corta la media parábola $y = \sqrt{2 - 2x}$ si y solo si pasa por su extremo $(1, 0)$ o por encima de él, es decir, si $1 + k \ge 0$.
+\SiSeObtuvo{$x = -2 \pm \sqrt{5}$}{con $k = 1$ se elevó al cuadrado sin la condición de signo; $-2 - \sqrt{5}$ es una raíz extraña.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{El lado derecho puede ser negativo: separar según el signo de $x + 1$.}
+\Pista{Si $x + 1 < 0$, la desigualdad se cumple sola, siempre que exista la raíz; si $x + 1 \ge 0$, los dos lados son no negativos y elevar al cuadrado conserva el sentido.}
+\Respuesta{$-3 \le x < 1$.}
+\begin{Cuenta}
+\F{Dominio: $x + 3 \ge 0$, es decir, $x \ge -3$}{radicando no negativo}
+\F{Caso $x + 1 < 0$, es decir, $-3 \le x < -1$: se cumple siempre}{$\sqrt{x + 3} \ge 0 > x + 1$}
+\F{Caso $x \ge -1$: $\sqrt{x + 3} > x + 1 \iff x + 3 > (x + 1)^2$}{dos lados $\ge 0$: el cuadrado conserva el sentido}
+\F{$x^2 + x - 2 = (x + 2)(x - 1) < 0$, de donde $-2 < x < 1$}{producto negativo: entre las raíces}
+\F{Con $x \ge -1$ queda $-1 \le x < 1$}{intersección}
+\F{Unión de los dos casos: $-3 \le x < 1$}{}
+\F{Extremos: $\sqrt{1 + 3} = 2 = 1 + 1$ y $\sqrt{-3 + 3} = 0 > -3 + 1$}{el 1 no entra; el $-3$ sí}
+\end{Cuenta}
+Es la idea del problema: elevar al cuadrado solo es reversible cuando los dos lados son no negativos; donde el lado derecho es negativo, la desigualdad no necesita cuentas. El signo del lado derecho también condiciona la desigualdad con valor absoluto de \VerProblema{B2006-1-1}, $\lvert 2x - 1 \rvert < x + 2$, que solo tiene solución donde $x + 2 > 0$.
+\SiSeObtuvo{$-2 < x < 1$}{se elevó al cuadrado sin mirar el signo de $x + 1$ y se perdieron los $x$ entre $-3$ y $-2$. Por ejemplo, con $x = -2.5$, $\sqrt{0.5} > -1.5$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{El radicando es un cuadrado perfecto, $x^2 - 6x + 9 = (x - 3)^2$. La raíz de un cuadrado no es la base, sino su valor absoluto (\VerHerramienta{ALG.VABS}).}
+\Pista{Queda $|x - 3| = 10 - 4x$: dos ramas, $x - 3 = 10 - 4x$ y $x - 3 = -(10 - 4x)$, y la condición de que el lado derecho no sea negativo.}
+\Pista{Resolver las dos ramas y quedarse solo con la que cumple $10 - 4x \ge 0$.}
+\Respuesta{$x = \dfrac{7}{3}$.}
+\begin{Cuenta}
+\F{\M{x^2 - 6x + 9 = (x - 3)^2}}{trinomio cuadrado perfecto}
+\F{\M{\sqrt{(x - 3)^2} = |x - 3|}}{$\sqrt{t^2} = |t|$}
+\F{\M{|x - 3| = 10 - 4x \iff x - 3 = \pm (10 - 4x)}}{$|A| = B \iff A = \pm B$, con $B \ge 0$}
+\F{Primera rama: $x - 3 = 10 - 4x$, de donde $5x = 13$ y $x = \dfrac{13}{5}$}{pasar los $x$ a la izquierda}
+\F{Segunda rama: $x - 3 = -10 + 4x$, de donde $7 = 3x$ y $x = \dfrac{7}{3}$}{pasar los $x$ a la derecha}
+\F{Condición: $10 - 4x \ge 0$, es decir, $x \le \dfrac{5}{2}$}{lado derecho no negativo}
+\F{$\frac{13}{5} = 2.6 > \frac{5}{2}$: no cumple y se descarta}{raíz extraña: con $x = \frac{13}{5}$, $10 - 4x = -\frac{2}{5} < 0$}
+\F{$\frac{7}{3} \approx 2.33 \le \frac{5}{2}$: se acepta}{cumple la condición}
+\F{\M{\sqrt{\left(\dfrac{7}{3}\right)^2 - 6 \cdot \dfrac{7}{3} + 9} = \sqrt{\dfrac{4}{9}} = \dfrac{2}{3} = 10 - 4 \cdot \dfrac{7}{3}}}{comprobación}
+\end{Cuenta}
+\SiSeObtuvo{$x = \frac{13}{5}$}{se escribió $\sqrt{(x - 3)^2} = x - 3$, sin valor absoluto: la única ecuación que queda, $x - 3 = 10 - 4x$, da $\frac{13}{5}$, que no cumple $10 - 4x \ge 0$, y se pierde la rama $x - 3 = -(10 - 4x)$, la que da la solución.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Sustituir $a = 6$ en la ecuación: el radicando $c - 12$ tiene que ser el cuadrado de 6.}
+\Pista{Con ese $c$, elevar al cuadrado da una ecuación cuadrática con $a = 6$ como raíz; la otra se halla factorizando.}
+\Pista{Para decidir si la otra raíz vale, mirar su signo: el lado derecho es igual a una raíz cuadrada.}
+\Respuesta{(1) $c = 48$. (2) La única solución es $a = 6$; la otra raíz de la cuadrática, $a = -8$, es extraña.}
+\begin{Cuenta}
+\F{(1) $\sqrt{c - 2 \cdot 6} = 6 \iff c - 12 = 36$, de donde $c = 48$}{$\sqrt{A} = 6 \iff A = 36$}
+\F{(2) $\sqrt{48 - 2a} = a \iff 48 - 2a = a^2$ y $a \ge 0$}{$\sqrt{A} = B \iff A = B^2$ y $B \ge 0$}
+\F{\M{a^2 + 2a - 48 = 0 \iff (a - 6)(a + 8) = 0}}{factorizar: dos números de suma 2 y producto $-48$}
+\F{Raíces: $a = 6$ y $a = -8$}{producto nulo}
+\F{$-8 < 0$: no cumple $a \ge 0$ y se descarta}{raíz extraña}
+\F{\M{\sqrt{48 - 2 \cdot (-8)} = \sqrt{64} = 8 = -(-8)}}{$a = -8$ es solución de $\sqrt{48 - 2a} = -a$, no de $\sqrt{48 - 2a} = a$}
+\F{\M{\sqrt{48 - 2 \cdot 6} = \sqrt{36} = 6}}{comprobación de la solución}
+\end{Cuenta}
+El valor de $c$ es único: $\sqrt{c - 12} = 6$ solo se cumple si $c - 12 = 36$. Y con $c = 48$ no hay otra solución, porque la ecuación cuadrática solo tiene dos raíces y una de ellas es extraña.
+\SiSeObtuvo{$a = 6$ y $a = -8$}{se dieron las dos raíces de la cuadrática; $-8$ es negativa y no puede ser igual a una raíz cuadrada.}
+\end{SolucionPractica}

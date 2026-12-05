@@ -1,0 +1,58 @@
+% =====================================================================
+%  Cara B · MEXT 2017 · Sección 1 · Pregunta 2 (B2017-1-2)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Modelo: contenido/oficiales/B2019-1-3/.
+% =====================================================================
+\FiguraLateral[En la circunferencia unitaria, la recta $X = \frac{\sqrt{3}}{2}$ delimita el arco abierto $(\frac{\pi}{6}, \frac{11\pi}{6})$ (en azul, con extremos huecos) donde $\cos x < \frac{\sqrt{3}}{2}$.]{solucion}
+\begin{Estrategia}
+Se pide resolver una inecuación trigonométrica elemental en $[0, 2\pi)$. MEXT evalúa la traducción directa a la circunferencia unitaria (\VerHerramienta{TRI.ECTRI}), la atención a los extremos huecos de la desigualdad estricta y la lectura precisa de las casillas, pues $\pi$ queda fuera de ambas. Despejamos $\cos x$, hallamos los dos puntos de corte en $[0, 2\pi)$ y leemos el arco situado a la izquierda de la recta vertical correspondiente.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{\M{2\cos x - \sqrt{3} < 0 \iff \cos x < \dfrac{\sqrt{3}}{2}}}{despejar $\cos x$; vale en todo $\mathbb{R}$}
+\F{En $X^2 + Y^2 = 1$, $\cos x = X$, luego $\cos x = \dfrac{\sqrt{3}}{2}$ corresponde a $X = \dfrac{\sqrt{3}}{2}$}{\VerHerramienta{TRI.ECTRI}}
+\F{En $0 \le x < 2\pi$, los cortes con $X = \dfrac{\sqrt{3}}{2}$ son $x = \dfrac{\pi}{6}$ y $x = 2\pi - \dfrac{\pi}{6} = \dfrac{11\pi}{6}$}{I y IV cuadrantes}
+\F{La desigualdad estricta $\cos x < \dfrac{\sqrt{3}}{2}$ selecciona el arco abierto con $X < \dfrac{\sqrt{3}}{2}$:\newline
+   \M{\dfrac{\pi}{6} < x < \dfrac{11\pi}{6}}}{desigualdad estricta: extremos huecos}
+\F{Como $\pi$ aparece fuera de ambas casillas en $\cnum{1}\pi < x < \cnum{2}\pi$, los números pedidos son $\dfrac{1}{6}$ y $\dfrac{11}{6}$}{lectura de las casillas}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 5 puntos a cada casilla; $\pi$ queda fuera de ambas.]{\Valor{1}{$\dfrac{1}{6}$}\Valor{2}{$\dfrac{11}{6}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para $a\cos x - b < 0$ con $a > 0$ y $c = b/a$, si $\lvert c \rvert < 1$ la solución es $(\theta_0, 2\pi - \theta_0)$ con $\theta_0 \in (0, \pi)$ y $\cos\theta_0 = c$; con $a < 0$ la desigualdad se invierte y se toma el arco que cruza $x = 0$ (\VerHerramienta{TRI.ECTRI}). Si $\lvert c \rvert > 1$ la recta $X = c$ no corta la circunferencia y la solución es vacía o todo el intervalo (en \VerProblema{B2012-1-4}, la raíz de la cuadrática en $\cos x$ fuera de $[-1, 1]$ no aporta ángulos); si $\lvert c \rvert = 1$ la recta es tangente y toca la circunferencia en un solo punto, que la desigualdad estricta excluye: la solución es vacía o todo el intervalo salvo ese punto.
+
+La generalización que el examen sí pide es el argumento compuesto. Para $\cos 2x < \frac{\sqrt{3}}{2}$ en $[0, 2\pi)$ se transforma el intervalo y se leen los arcos de cada vuelta:
+\begin{Cuenta}
+\F{\M{0 \le x < 2\pi \iff 0 \le u < 4\pi}}{$u = 2x$: dos vueltas}
+\F{\M{\cos u < \dfrac{\sqrt{3}}{2} \iff \dfrac{\pi}{6} < u < \dfrac{11\pi}{6} \ \text{ o } \ \dfrac{13\pi}{6} < u < \dfrac{23\pi}{6}}}{arco de la Solución y el mismo desplazado $2\pi$}
+\F{\M{\dfrac{\pi}{12} < x < \dfrac{11\pi}{12} \ \text{ o } \ \dfrac{13\pi}{12} < x < \dfrac{23\pi}{12}}}{se deshace el cambio: $x = \frac{u}{2}$}
+\end{Cuenta}
+La lectura en la circunferencia con el intervalo transformado cierra \VerProblema{B2024-1-3} (con $u = 2x$) y \VerProblema{B2018-1-4} (con $u = 3x$, donde el intervalo de $u$ es solo un trozo de vuelta).
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · una razón con un argumento simple}
+Es la lectura de la Solución: despejar $\cos x$, ubicar los cortes $\frac{\pi}{6}$ y $\frac{11\pi}{6}$ y tomar el arco que contiene a $\pi$, sin cuentas intermedias.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · signo por tramos, sin dibujar la circunferencia}
+Resolver la igualdad y partir $[0, 2\pi)$ en los tramos que dejan los cortes: $\left[0, \frac{\pi}{6}\right)$, $\left(\frac{\pi}{6}, \frac{11\pi}{6}\right)$ y $\left(\frac{11\pi}{6}, 2\pi\right)$. La expresión es continua y solo se anula en los cortes; por eso conserva el signo en cada tramo y basta evaluarla en un valor:
+\begin{Cuenta}
+\F{$x = 0$: \M{2\cos 0 - \sqrt{3} = 2 - \sqrt{3} > 0}}{el primer tramo no cumple}
+\F{$x = \pi$: \M{2\cos\pi - \sqrt{3} = -2 - \sqrt{3} < 0}}{el tramo central sí cumple}
+\end{Cuenta}
+El tercer tramo tiene el signo del primero, porque $\cos(2\pi - x) = \cos x$. El método sirve también con productos de factores o razones mezcladas.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Escribir $\frac{\pi}{6}$ y $\frac{11\pi}{6}$ en las casillas, tomar el arco complementario ($\cos x > \frac{\sqrt{3}}{2}$) o responder $\frac{1}{3}$ y $\frac{5}{3}$ por confundir $\cos\frac{\pi}{6}$ con $\cos\frac{\pi}{3}$.}
+\DondeError{El enunciado imprime $\pi$ tras cada casilla, así que solo va el coeficiente. El arco pedido, con abscisas menores que $\frac{\sqrt{3}}{2}$, es el que contiene a $x = \pi$. Y el valor $\frac{\sqrt{3}}{2}$ es $\cos\frac{\pi}{6}$, no $\cos\frac{\pi}{3}$.}
+\Comprobacion{Los signos en $x = 0$ (positivo) y en $x = \pi$ (negativo) del método general confirman el arco. En $x = \frac{\pi}{3}$ la expresión vale $1 - \sqrt{3} \neq 0$: $\frac{\pi}{3}$ no es un extremo.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En la circunferencia unitaria, $\cos x < c$ corresponde al arco situado a la izquierda de $X = c$, con extremos huecos si la desigualdad es estricta ($<$) y sólidos si es cerrada ($\le$).
+\Regla Los cortes dividen la circunferencia en dos arcos, y evaluar la desigualdad en un ángulo cómodo de cada uno ($0$ y $\pi$ para el coseno, $\frac{\pi}{2}$ y $\frac{3\pi}{2}$ para el seno) decide cuál es la solución. Con $u = kx$, $k$ entero positivo y $0 \le x < 2\pi$, se hace lo mismo en cada una de las $k$ vueltas de $u$ y al final se deshace el cambio.
+\end{LoQueTeLlevas}

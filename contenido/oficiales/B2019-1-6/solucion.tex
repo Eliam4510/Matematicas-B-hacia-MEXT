@@ -1,0 +1,59 @@
+% =====================================================================
+%  Cara B · MEXT 2019 · Sección 1 · Pregunta 6 (B2019-1-6)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\begin{Estrategia}
+La pareja de datos $\log_{10} 2 \approx 0.3010$ y $\log_{10} 3 \approx 0.4771$, junto a \ingles{number of digits} y \ingles{leading digit}, indica que se trata de contar las cifras y leer la primera con logaritmos (\VerHerramienta{LOG.DIG}): MEXT evalúa que se lea el tamaño y la primera cifra de $6^{100}$ en $\log_{10} 6^{100} = 100(\log_{10} 2 + \log_{10} 3)$, \idea{separando su parte entera y su parte fraccionaria}. Esa parte fraccionaria, cercana a $0.81$, solo deja dudar entre $6$ y $7$ ($\log_{10} 6 \approx 0.778$ y $\log_{10} 8 \approx 0.903$), y $\log_{10} 7$ es el único logaritmo de un dígito que no sale de los datos: se acota con $7^2 > 48$. Tras el cálculo con los valores dados se certifica que el redondeo, amplificado por $100$, no cambia ninguna casilla.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: r = log(6**100, 10) - 77
+\begin{Cuenta}
+\F{\M{\log_{10} 6^{100} = 100\log_{10} 6 = 100(\log_{10} 2 + \log_{10} 3)}}{$6 = 2 \cdot 3$ (\VerHerramienta{LOG.PROP})}
+\F{Con los datos, $\log_{10} 6 \approx 0.3010 + 0.4771 = 0.7781$ y\newline
+   \M{\log_{10} 6^{100} \approx 100 \cdot 0.7781 = 77.81}}{valores dados (centrales)}
+\F{Como $77 \le 77.81 < 78$, resulta $10^{77} \le 6^{100} < 10^{78}$: tiene $77 + 1 = 78$ cifras}{\VerHerramienta{LOG.DIG}}
+\F{Parte fraccionaria: $r = \log_{10} 6^{100} - 77 \approx 77.81 - 77 = 0.81 > 0.7781$, luego $\log_{10} 6 < r$}{restando $77$; cota inferior}
+\F{Para acotar $\log_{10} 7$ sin tablas, $7^2 = 49 > 48 = 2^4 \cdot 3$ da, entre $2$,\newline
+   \Ini{\log_{10} 7}{> \dfrac{1}{2}\log_{10} 48 = \dfrac{1}{2}(4\log_{10} 2 + \log_{10} 3)}}{$\log_{10}$ creciente; solo factores $2$ y $3$}
+\F{\Sig{\approx \dfrac{1}{2}(4 \cdot 0.3010 + 0.4771) = 0.84055 > 0.81}}{cota superior de $r$ con holgura}
+\end{Cuenta}
+\Entrada{Certificación del redondeo.}Cada dato de cuatro decimales tiene error $\le 0.00005$ y en $100\log_{10} 6$ ese error se multiplica por $100$ y por los dos sumandos: $\le 0.01$.
+\begin{Cuenta}
+\F{$0.30095 \le \log_{10} 2 < 0.30105$ y $0.47705 \le \log_{10} 3 < 0.47715$}{error $\le 0.00005$ por dato}
+\F{Sumando, $0.7780 \le \log_{10} 6 < 0.7782$, y por $100$: $77.80 \le \log_{10} 6^{100} < 77.82$}{sumando y multiplicando por $100$}
+\F{Así $77 \le \log_{10} 6^{100} < 78$ (siguen siendo $78$ cifras) y\newline
+   \M{\log_{10} 6 < 0.7782 < 0.80 \le r < 0.82}}{parte entera fija; por abajo, holgura $> 0.01$}
+\F{Por arriba: \Ini{\log_{10} 7}{> \dfrac{1}{2}(4 \cdot 0.30095 + 0.47705)}}{$7^2 > 48$ con el dato menor}
+\F{\Sig{= 0.840425 > 0.82 > r}}{holgura $> 0.01$}
+\F{$\log_{10} 6 < r < \log_{10} 7 \implies 6 \cdot 10^{77} < 6^{100} < 7 \cdot 10^{77}$: primera cifra $6$}{sumando $77$ y pasando a $10^{(\cdot)}$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{78}\Valor{2}{6}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para todo entero $a > 1$ y todo $n \in \mathbb{N}$, $\log_{10} a^n = k + r$ ($k \in \mathbb{Z}_{\ge 0}$, $0 \le r < 1$) da $a^n = 10^r \cdot 10^k$, con $k + 1$ cifras y primera cifra fijada por $r$ (regla 1). En otra base se procede igual (\VerProblema{B2020-1-1}). La cota general del error, el caso $n = 1000$, donde el margen $\pm 0.1$ ya supera $\log_{10}(7/6)$, y una prueba exacta sin logaritmos están en \VerProfundizar{B2019-1-6}.
+
+\Apartado{Valores centrales frente a certificación del redondeo}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo: valores centrales}{≈ 2 min · margen holgado}
+Basta el primer bloque de la Solución ($77.81$: $78$ cifras; $0.778 < 0.81 < 0.840$) y ver de cabeza que el margen $\pm 0.01$ es menor que las dos holguras, de unos $0.03$. Vale para $a^n$ con $a = 2^p\,3^q\,10^m$ ($m, p, q \in \mathbb{Z}$) mientras el margen $\lvert n \rvert(\lvert p \rvert + \lvert q \rvert) \cdot 0.00005$ quede por debajo de la distancia de $\log_{10} a^n$ al entero más próximo y, sumado al error de los umbrales $\log_{10} d$, de la distancia de $r$ al umbral más próximo.
+\end{MetodoDirecto}
+\TituloMetodo{Método general: certificación con intervalos}{≈ 4 min · cuando la holgura es dudosa}
+En caso contrario, se encierran los datos en intervalos (como en la Solución). Un umbral más próximo a $r$ que $\log_{10} 7$ puede no bastar: $\log_{10} 6.48 = 3\log_{10} 2 + 4\log_{10} 3 - 2$ vale $0.8114$ con los datos, con holgura $0.0014 < 0.01$ sobre $0.81$, y de hecho $6^{100}$ excede $6.48 \cdot 10^{77}$ ($6^{100} \approx 6.533 \cdot 10^{77}$); $7^2 > 48$, con holgura $0.03$, sí certifica.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $\log_{10} 6^{100} \approx 77.81$, el número $6^{100}$ tiene $77$ cifras; además, como la parte decimal es $0.81$, su primera cifra es $8$.}
+\DondeError{Dos errores: si $10^{77} \le N < 10^{78}$, $N$ tiene $77 + 1 = 78$ cifras (no $77$); y $r$ es el logaritmo del factor $10^r \in [1, 10)$ que multiplica a $10^{77}$, no la primera cifra entre $10$: como $\log_{10} 8 \approx 0.903 > 0.82$, la primera cifra es menor que $8$.}
+\Comprobacion{Con $6^2 = 36$: $\log_{10} 36 \approx 1.556$ da $2$ cifras y parte fraccionaria $0.556$, entre $\log_{10} 3 \approx 0.477$ y $\log_{10} 4 \approx 0.602$: primera cifra $3$, no $5$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $N \ge 1$ es entero y $k \le \log_{10} N < k + 1$ ($k \in \mathbb{Z}_{\ge 0}$), entonces $N$ tiene $k + 1$ cifras y su primera cifra es el dígito $d$ tal que $\log_{10} d \le \log_{10} N - k < \log_{10}(d + 1)$.
+\Regla Sin tablas adicionales, $\log_{10} 4, 5, 6, 8, 9$ se expresan exactamente con $\log_{10} 2$ y $\log_{10} 3$, y $\log_{10} 7$ se acota mediante $48 < 7^2 < 50$ ($2^4 \cdot 3 < 7^2 < 100/2$).
+\Regla Con datos de cuatro decimales y $\log_{10} a = m + p\log_{10} 2 + q\log_{10} 3$ ($m, p, q \in \mathbb{Z}$), el error de $\log_{10} a^n$ es $\le \lvert n \rvert(\lvert p \rvert + \lvert q \rvert) \cdot 0.00005$; la respuesta es válida si ese margen es menor que la distancia de $\log_{10} a^n$ al entero más próximo y, sumado al error de los umbrales $\log_{10} d$, que la de su parte fraccionaria a esos umbrales.
+\end{LoQueTeLlevas}

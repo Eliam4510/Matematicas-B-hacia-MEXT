@@ -1,0 +1,103 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2018 · Sección 1 · Pregunta 1 (B2018-1-1)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{La ligadura es una suma de dos términos positivos: $x$ y $2y$. Aplicar la desigualdad entre las medias a esos dos términos.}
+\Pista{Su producto es $2xy$. Después, pasar de $xy$ a $1/(xy)$ con el cambio de sentido de la desigualdad.}
+\Pista{La igualdad exige $x = 2y$; junto con $x + 2y = 4$ determina el punto $(x, y)$.}
+\Respuesta{\Valor{1}{$\frac{1}{2}$}\Valor{2}{2}\Valor{3}{1}}
+\begin{Cuenta}
+\F{\M{2 = \dfrac{4}{2} = \dfrac{x + 2y}{2} \ge \sqrt{x \cdot 2y} = \sqrt{2xy}}}{medias con $a = x$, $b = 2y$; $x + 2y = 4$}
+\F{\M{4 \ge 2xy,\quad 0 < xy \le 2}}{elevar al cuadrado; dividir entre 2}
+\F{\M{\dfrac{1}{xy} \ge \dfrac{1}{2}}}{inverso de números positivos}
+\F{\M{x = 2y,\quad 2y + 2y = 4,\quad y = 1,\quad x = 2}}{igualdad: $a = b$; sustituir en la ligadura}
+\F{Comprobación:\newline
+   \M{2 + 2 \cdot 1 = 4,\quad \dfrac{1}{2 \cdot 1} = \dfrac{1}{2}}}{la igualdad es alcanzable}
+\end{Cuenta}
+\SiSeObtuvo{$x = y = \frac{4}{3}$}{se tomó $x = y$, pero la igualdad exige que sean iguales los sumandos $x$ y $2y$. Con esos valores, $\frac{1}{xy} = \frac{9}{16} > \frac{1}{2}$: no es el mínimo.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{El producto de $x$ y $\frac{4}{x}$ no depende de $x$: la suma tiene una cota inferior por la desigualdad entre las medias.}
+\Pista{La cota se alcanza cuando los dos términos son iguales. En (2), comprobar si ese valor de $x$ pertenece al dominio.}
+\Pista{Si no pertenece, la cota no es el mínimo: estudiar el signo de $f(x) - f(4)$, factorizando.}
+\Respuesta{(1) Mínimo 4, en $x = 2$. (2) Mínimo 5, en $x = 4$.}
+% verif dato: f(x) = x + 4/x
+\begin{Cuenta}
+\F{\Ini[(1)]{x + \dfrac{4}{x}}{\ge 2\sqrt{x \cdot \dfrac{4}{x}} = 2\sqrt{4} = 4}}{medias con $a = x$, $b = \dfrac{4}{x}$; $x > 0$}
+\F{Igualdad: $x = \frac{4}{x}$, es decir, $x^2 = 4$, de donde $x = 2$}{$a = b$; $x > 0$}
+\F{\M{x = 2 > 0}: mínimo $f(2) = 2 + 2 = 4$}{la igualdad es alcanzable}
+\F{(2) $x = 2 < 4$: el punto de igualdad no pertenece al dominio}{la cota 4 no se alcanza}
+\F{\M{f(x) - 5 = \dfrac{x^2 - 5x + 4}{x} = \dfrac{(x - 1)(x - 4)}{x}}}{denominador común; $5 = f(4)$}
+\F{Si $x \ge 4$: $x - 1 > 0$, $x - 4 \ge 0$ y $x > 0$, de donde $f(x) \ge 5$}{cociente de factores no negativos}
+\F{\M{f(4) = 4 + \dfrac{4}{4} = 5}: mínimo 5, en $x = 4$}{la cota 5 se alcanza en el extremo del dominio}
+\end{Cuenta}
+\SiSeObtuvo{mínimo 4 en el apartado (2)}{se aplicó la desigualdad sin comprobar el dominio. El valor 4 solo se alcanza en $x = 2$, que no cumple $x \ge 4$; en $x = 4$, $f(4) = 5 > 4$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Pitágoras da una suma fija: $a^2 + b^2 = 100$. El área es $ab/2$.}
+\Pista{Aplicar la desigualdad entre las medias a los dos términos $a^2$ y $b^2$, cuya suma es 100.}
+\Pista{Para el perímetro, acotar $a + b$ a través de su cuadrado: $(a + b)^2 = a^2 + b^2 + 2ab$.}
+\Respuesta{(1) Área máxima 25, con $a = b = 5\sqrt{2}$. (2) Perímetro máximo $10 + 10\sqrt{2}$.}
+\begin{Cuenta}
+\F{\M{a^2 + b^2 = 10^2 = 100}}{teorema de Pitágoras}
+\F{\Ini[(1)]{50}{= \dfrac{a^2 + b^2}{2} \ge \sqrt{a^2 b^2} = ab}}{medias con $a^2$ y $b^2$; $a, b > 0$}
+\F{\M{\text{Área} = \dfrac{ab}{2} \le \dfrac{50}{2} = 25}}{área del triángulo rectángulo: $\frac{1}{2}ab$}
+\F{Igualdad: $a^2 = b^2$, es decir, $a = b$; entonces $2a^2 = 100$, $a^2 = 50$ y $a = 5\sqrt{2}$}{$a = b$ en la desigualdad; $a > 0$}
+\F{\M{(a + b)^2 = a^2 + b^2 + 2ab \le 100 + 2 \cdot 50 = 200}}{desarrollo; $ab \le 50$}
+\F{\M{a + b \le \sqrt{200} = 10\sqrt{2}}, con igualdad si $a = b$}{$a + b > 0$: se puede extraer la raíz}
+\F{Perímetro máximo: $10 + 10\sqrt{2} \approx 24.14$}{hipotenusa más $a + b$; el mismo triángulo del apartado (1)}
+\end{Cuenta}
+\SiSeObtuvo{área máxima 50}{es el máximo de $ab$; el área es la mitad, $\frac{ab}{2} = 25$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{El denominador contiene los cuadrados de $x$ y de $2/x$: escribirlo con $t = x + 2/x$ (\VerHerramienta{ALG.SIM}), teniendo en cuenta que el producto de los dos términos es 2, no 1.}
+\Pista{Con $t$, el cociente es $t/(t^2 + 9)$. Al dividir arriba y abajo entre $t$, el denominador es un término más su inverso, $t + 9/t$, que se acota con la desigualdad entre las medias.}
+\Pista{La cota exige $t = 3$. Comprobar que ese valor de $t$ se alcanza con algún $x > 0$: la desigualdad entre las medias aplicada a $x$ y $2/x$ dice qué valores puede tomar $t$.}
+\Respuesta{Valor máximo $\frac{1}{6}$, que se alcanza en $x = 1$ y en $x = 2$.}
+% verif dato: t = x + 2/x; E(x) = (x + 2/x)/(x**2 + 4/x**2 + 13)
+\begin{Cuenta}
+\F{\M{t^2 = x^2 + 2 \cdot x \cdot \dfrac{2}{x} + \dfrac{4}{x^2} = x^2 + \dfrac{4}{x^2} + 4}}{cuadrado de un binomio; $x \cdot \frac{2}{x} = 2$}
+\F{\M{x^2 + \dfrac{4}{x^2} + 13 = t^2 - 4 + 13 = t^2 + 9}}{renglón anterior}
+\F{\M{E(x) = \dfrac{t}{t^2 + 9} = \dfrac{1}{t + \dfrac{9}{t}}}}{dividir numerador y denominador entre $t > 0$}
+\F{\M{t + \dfrac{9}{t} \ge 2\sqrt{t \cdot \dfrac{9}{t}} = 2\sqrt{9} = 6}}{medias con $t > 0$ y $\frac{9}{t} > 0$, de producto 9}
+\F{\M{E(x) \le \dfrac{1}{6}}, con igualdad si y solo si $t = \dfrac{9}{t}$, es decir, $t = 3$}{el inverso de positivos invierte la desigualdad; igualdad entre las medias; $t > 0$}
+\F{\M{t = x + \dfrac{2}{x} \ge 2\sqrt{x \cdot \dfrac{2}{x}} = 2\sqrt{2}}}{medias con $x > 0$ y $\frac{2}{x} > 0$: los valores que puede tomar $t$}
+\F{\M{3^2 = 9 > 8 = (2\sqrt{2})^2}: el valor $t = 3$ no queda excluido}{entre positivos, el cuadrado conserva el orden}
+\F{\M{x + \dfrac{2}{x} = 3 \iff x^2 - 3x + 2 = 0}}{multiplicar por $x > 0$}
+\F{\M{x^2 - 3x + 2 = (x - 1)(x - 2)}}{factorizar: $1 \cdot 2 = 2$ y $1 + 2 = 3$}
+\F{$x = 1$ o $x = 2$, los dos positivos: el máximo se alcanza en ambos}{dos valores de $x$ dan el mismo $t = 3$}
+\F{\Ini[Comprobación:]{E(1)}{= \dfrac{1 + 2}{1 + 4 + 13} = \dfrac{3}{18} = \dfrac{1}{6}}}{$\frac{2}{1} = 2$ y $\frac{4}{1} = 4$}
+\F{\M{E(2) = \dfrac{2 + 1}{4 + 1 + 13} = \dfrac{3}{18} = \dfrac{1}{6}}}{$\frac{2}{2} = 1$ y $\frac{4}{4} = 1$}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{2\sqrt{2}}{17}$, en $x = \sqrt{2}$}{se tomó el punto en que $t = x + \frac{2}{x}$ es mínimo, pero lo que hay que hacer mínimo es $t + \frac{9}{t}$. En $t = 2\sqrt{2}$, $t + \frac{9}{t} = \frac{17\sqrt{2}}{4} > 6$, de modo que $E(\sqrt{2}) = \frac{2\sqrt{2}}{17} < \frac{1}{6}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Despejar $x$ con la ligadura y escribir $xy$ en función de $y$. El dominio ya no es el del problema: además de $x > 0$, se exige $y \ge a$.}
+\Pista{Si el punto $y = \frac{1}{3}$ del problema pertenece al dominio, el mínimo es 3. El dato $\frac{27}{8}$ indica si pertenece o no, y por tanto dónde está $a$.}
+\Pista{Cuando el vértice de la parábola $xy = (2 - 3y)\,y$ queda fuera del dominio, el máximo de $xy$ está en el extremo $y = a$. De las dos raíces de la ecuación que resulta, solo una es compatible con la posición de $a$.}
+\Respuesta{$a = \frac{4}{9}$, con el mínimo en el punto $(x, y) = \left(\frac{2}{3}, \frac{4}{9}\right)$.}
+\begin{Cuenta}
+\F{\M{x = 2 - 3y > 0 \iff y < \dfrac{2}{3}}: el dominio es $a \le y < \dfrac{2}{3}$}{ligadura; $x > 0$ y la condición $y \ge a$}
+\F{\M{xy = (2 - 3y)\,y = -3\left(y - \dfrac{1}{3}\right)^2 + \dfrac{1}{3}}}{completar el cuadrado, como en el método general del problema}
+\F{Si $a \le \frac{1}{3}$, el vértice $y = \frac{1}{3}$ está en el dominio: el máximo de $xy$ es $\frac{1}{3}$ y el mínimo de $\frac{1}{xy}$ es 3}{es el caso del problema}
+\F{\M{3 \neq \dfrac{27}{8}}, de donde $a > \dfrac{1}{3}$}{el mínimo dado no es 3}
+\F{Con $a > \frac{1}{3}$, $xy$ decrece en $a \le y < \frac{2}{3}$: su máximo es $a(2 - 3a)$, en $y = a$}{a la derecha del vértice la parábola desciende}
+\F{\M{\dfrac{1}{a(2 - 3a)} = \dfrac{27}{8} \iff 27a(2 - 3a) = 8}}{el mínimo de $\frac{1}{xy}$ es el inverso del máximo de $xy$; quitar denominadores}
+\F{\M{27a(2 - 3a) = 8 \iff 81a^2 - 54a + 8 = 0}}{desarrollar; pasar todo a un miembro}
+\F{\M{81a^2 - 54a + 8 = (9a - 2)(9a - 4)}, de donde $a = \dfrac{2}{9}$ o $a = \dfrac{4}{9}$}{factorizar: $2 \cdot 4 = 8$ y $9 \cdot 2 + 9 \cdot 4 = 54$}
+\F{\M{\dfrac{2}{9} < \dfrac{1}{3} < \dfrac{4}{9}}: solo sirve $a = \dfrac{4}{9}$}{hace falta $a > \frac{1}{3}$}
+% verif: a = 4/9; x = 2/3; y = 4/9
+\F{\M{y = a = \dfrac{4}{9},\quad x = 2 - 3 \cdot \dfrac{4}{9} = \dfrac{2}{3}}}{extremo del dominio; ligadura}
+\F{Comprobación:\newline
+   \M{\dfrac{2}{3} + 3 \cdot \dfrac{4}{9} = 2,\quad \dfrac{1}{xy} = \dfrac{1}{\frac{2}{3} \cdot \frac{4}{9}} = \dfrac{27}{8}}}{cumple la ligadura y da el mínimo dado}
+% verif: limpiar
+\F{Ningún otro $a$ sirve: para $\frac{1}{3} < a < \frac{2}{3}$, $\frac{1}{a(2 - 3a)}$ crece con $a$}{$a(2 - 3a)$ decrece a la derecha del vértice $a = \frac{1}{3}$}
+\end{Cuenta}
+\SiSeObtuvo{$a = \frac{2}{9}$}{es la otra raíz de la ecuación, pero no cumple $a > \frac{1}{3}$. Con $a = \frac{2}{9}$ el punto $y = \frac{1}{3}$ está en el dominio y el mínimo es 3, no $\frac{27}{8}$.}
+\end{SolucionPractica}

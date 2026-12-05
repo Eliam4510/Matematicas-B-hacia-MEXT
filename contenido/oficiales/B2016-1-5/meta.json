@@ -1,0 +1,21 @@
+{
+  "id": "B2016-1-5",
+  "tipo": "oficial",
+  "estado": "verificado",
+  "profundizar": false,
+  "figuras": [
+    "red",
+    "rotulada",
+    "gemela"
+  ],
+  "herramientas_citadas": [
+    "CMB.GRAFO"
+  ],
+  "problemas_citados": [],
+  "dificultad_propuesta": null,
+  "notas": "",
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 4,
+  "nivel_inversa": 3
+}

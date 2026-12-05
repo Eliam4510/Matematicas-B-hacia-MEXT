@@ -1,0 +1,122 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2013 · Sección 1 · Pregunta 4 (B2013-1-4)
+%  Van al final de la semana. El rótulo de cada entrada lo pone la clase.
+%  Cada SolucionPractica empieza con el contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Mirar la diferencia de los radicandos: $6 - 5 = 1$.}
+\Pista{El conjugado de $\sqrt{6} - \sqrt{5}$ es su inverso: el cociente es una cuarta potencia, que se calcula elevando al cuadrado dos veces.}
+\Respuesta{\Valor{1}{241}\Valor{2}{44}}
+\begin{Cuenta}
+\F{\M{(\sqrt{6} - \sqrt{5})(\sqrt{6} + \sqrt{5}) = 6 - 5 = 1}}{suma por diferencia}
+\F{\Ini{\dfrac{(\sqrt{6} + \sqrt{5})^3}{\sqrt{6} - \sqrt{5}}}{= (\sqrt{6} + \sqrt{5})^3\,(\sqrt{6} + \sqrt{5})}}{el conjugado es el inverso}
+\F{\Sig{= (\sqrt{6} + \sqrt{5})^4}}{producto de potencias de igual base}
+\F{\M{(\sqrt{6} + \sqrt{5})^2 = 6 + 2\sqrt{6}\sqrt{5} + 5 = 11 + 2\sqrt{30}}}{cuadrado de una suma; $\sqrt{6}\sqrt{5} = \sqrt{30}$}
+\F{\Ini{(\sqrt{6} + \sqrt{5})^4}{= (11 + 2\sqrt{30})^2}}{el cuadrado anterior, al cuadrado}
+\F{\Sig{= 121 + 44\sqrt{30} + 4 \cdot 30}}{$(2\sqrt{30})^2 = 4 \cdot 30$}
+\F{\Sig{= 241 + 44\sqrt{30}}}{$121 + 120 = 241$}
+\F{\M{241^2 - 30 \cdot 44^2 = 58081 - 58080 = 1}}{comprobación con la norma $a^2 - 30b^2 = 1$}
+\end{Cuenta}
+\SiSeObtuvo{$a = 121$ y $b = 44$}{al elevar $11 + 2\sqrt{30}$ al cuadrado se olvidó el cuadrado del segundo sumando: $(2\sqrt{30})^2 = 4 \cdot 30 = 120$, que se suma a 121.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Ahora los radicandos difieren en 2: el producto del conjugado no es 1, y el conjugado ya no es el inverso.}
+\Pista{Multiplicar numerador y denominador por $\sqrt{5} + \sqrt{3}$; el denominador queda $5 - 3 = 2$ y el numerador es una cuarta potencia.}
+\Respuesta{$a = 62$ y $b = 16$.}
+\begin{Cuenta}
+\F{\M{(\sqrt{5} - \sqrt{3})(\sqrt{5} + \sqrt{3}) = 5 - 3 = 2}}{suma por diferencia}
+\F{\M{\dfrac{1}{\sqrt{5} - \sqrt{3}} = \dfrac{\sqrt{5} + \sqrt{3}}{2}}}{conjugado entre el producto}
+\F{\M{\dfrac{(\sqrt{5} + \sqrt{3})^3}{\sqrt{5} - \sqrt{3}} = \dfrac{(\sqrt{5} + \sqrt{3})^4}{2}}}{producto de potencias de igual base}
+\F{\M{(\sqrt{5} + \sqrt{3})^2 = 5 + 2\sqrt{15} + 3 = 8 + 2\sqrt{15}}}{cuadrado de una suma; $\sqrt{5}\sqrt{3} = \sqrt{15}$}
+\F{\Ini{(\sqrt{5} + \sqrt{3})^4}{= (8 + 2\sqrt{15})^2}}{el cuadrado anterior, al cuadrado}
+\F{\Sig{= 64 + 32\sqrt{15} + 4 \cdot 15}}{$(2\sqrt{15})^2 = 4 \cdot 15$}
+\F{\Sig{= 124 + 32\sqrt{15}}}{$64 + 60 = 124$}
+\F{\M{\dfrac{124 + 32\sqrt{15}}{2} = 62 + 16\sqrt{15}}}{dividir cada coeficiente entre el producto 2}
+\F{\Ini[Norma de $124 + 32\sqrt{15}$:]{124^2 - 15 \cdot 32^2}{= 15376 - 15360 = 16}}{$\bigl(8^2 - 15 \cdot 2^2\bigr)^2 = 4^2$: norma del cuadrado de $8 + 2\sqrt{15}$}
+\F{\M{62^2 - 15 \cdot 16^2 = 3844 - 3840 = 4}}{dividir entre 2 divide la norma entre $2^2$: $16/4 = 4$}
+\end{Cuenta}
+\SiSeObtuvo{$a = 124$ y $b = 32$}{se calculó la cuarta potencia y se olvidó el divisor $\sqrt{5}^2 - \sqrt{3}^2 = 2$ del conjugado.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Cada sumando tiene radicandos consecutivos: la diferencia de $\sqrt{k + 1}$ y $\sqrt{k}$ da 1 al multiplicar por la suma.}
+\Pista{Multiplicar cada fracción, arriba y abajo, por $\sqrt{k + 1} - \sqrt{k}$ y escribir los primeros términos de la suma: casi todo se cancela.}
+\Respuesta{$S = 4$.}
+\begin{Cuenta}
+\F{\M{\dfrac{1}{\sqrt{k} + \sqrt{k + 1}} = \dfrac{\sqrt{k + 1} - \sqrt{k}}{(k + 1) - k} = \sqrt{k + 1} - \sqrt{k}}}{numerador y denominador por el conjugado; $(k + 1) - k = 1$}
+\F{\Ini{S}{= \sum_{k=1}^{24} \bigl(\sqrt{k + 1} - \sqrt{k}\bigr)}}{renglón anterior, con $k = 1, \dots, 24$}
+\F{Desarrollada, la suma es $(\sqrt{2} - \sqrt{1}) + (\sqrt{3} - \sqrt{2}) + \cdots + (\sqrt{25} - \sqrt{24})$: cada $\sqrt{k}$ con $2 \le k \le 24$ aparece una vez con $+$ y otra con $-$}{la suma se telescopa}
+\F{\M{S = \sqrt{25} - \sqrt{1} = 5 - 1 = 4}}{quedan el último y el primero}
+\end{Cuenta}
+\SiSeObtuvo{$5$}{se conservó el último término, $\sqrt{25}$, y se olvidó que el primero aporta $-\sqrt{1}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Elevar al cuadrado tal cual obliga a desarrollar productos de grado 6 en $\sqrt{x}$. Antes, mirar el numerador del segundo miembro: $7 = (x + 7) - x$.}
+\Pista{Multiplicar y dividir el primer miembro por su conjugado, $\sqrt{x + 7} + \sqrt{x}$ (\VerHerramienta{ALG.RACI}): los dos miembros quedan con numerador 7 y basta igualar los denominadores.}
+\Pista{Queda una ecuación con un solo radical, $\sqrt{x + 7} = x - 5$. Al elevarla al cuadrado hay que exigir $x - 5 \ge 0$ (\VerHerramienta{ALG.RAD}); esa condición descarta una de las dos raíces.}
+\Respuesta{$x = 9$, la única solución.}
+% verif: x = 9
+\begin{Cuenta}
+\F{Dominio: $x \ge 0$ y $\sqrt{x} + x - 5 \neq 0$}{$x \ge 0$ ya da $x + 7 > 0$; el denominador no se anula}
+\F{\M{\sqrt{x + 7} - \sqrt{x} = \dfrac{(x + 7) - x}{\sqrt{x + 7} + \sqrt{x}} = \dfrac{7}{\sqrt{x + 7} + \sqrt{x}}}}{numerador y denominador por el conjugado; suma por diferencia}
+\F{\M{\dfrac{7}{\sqrt{x + 7} + \sqrt{x}} = \dfrac{7}{\sqrt{x} + x - 5}}}{la ecuación, con el primer miembro del renglón anterior}
+\F{\M{\sqrt{x + 7} + \sqrt{x} = \sqrt{x} + x - 5}}{numeradores iguales y no nulos: denominadores iguales}
+\F{\M{\sqrt{x + 7} = x - 5}}{restar $\sqrt{x}$ a ambos miembros}
+\F{\M{x + 7 = (x - 5)^2}, con la condición \M{x - 5 \ge 0}}{$\sqrt{A} = B \iff A = B^2$ y $B \ge 0$}
+\F{\M{x + 7 = x^2 - 10x + 25 \iff x^2 - 11x + 18 = 0}}{cuadrado de una diferencia; pasar todo a un miembro}
+\F{\M{x^2 - 11x + 18 = (x - 2)(x - 9)}: las raíces son 2 y 9}{factorizar: $2 \cdot 9 = 18$ y $2 + 9 = 11$}
+% verif: limpiar
+\F{\M{9 - 5 = 4 \ge 0}: la raíz 9 es solución; \M{2 - 5 = -3 < 0}: la raíz 2 es extraña}{la condición $x - 5 \ge 0$}
+\F{\Ini[Comprobación:]{\sqrt{9 + 7} - \sqrt{9}}{= 4 - 3 = 1 = \dfrac{7}{7} = \dfrac{7}{\sqrt{9} + 9 - 5}}}{$9 \ge 0$ y el denominador vale $7 \neq 0$}
+\F{Cada paso es una equivalencia dentro del dominio: no hay otra solución}{los denominadores iguales son positivos}
+\end{Cuenta}
+\SiSeObtuvo{$x = 2$ (además de $x = 9$)}{se elevó al cuadrado $\sqrt{x + 7} = x - 5$ sin la condición $x - 5 \ge 0$. Con $x = 2$, el primer miembro de la ecuación vale $3 - \sqrt{2} > 0$ y el segundo, $7/(\sqrt{2} - 3) < 0$: es una raíz extraña.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Con $s = \sqrt{n}$, la ecuación es lineal en $s$ una vez quitado el denominador, que no se anula si $s \neq 1$.}
+\Pista{Despejar $s$ y racionalizar el cociente que resulta, multiplicando arriba y abajo por el conjugado del denominador.}
+\Pista{La solución de una ecuación lineal con coeficiente no nulo es única: de ahí se concluye que no hay otro $n$.}
+\Respuesta{$n = 3$, el único valor.}
+% verif: s = sqrt(3); n = 3
+\begin{Cuenta}
+\F{Sea $s = \sqrt{n}$, con $s \ge 0$ y $s \neq 1$}{el denominador $s - 1$ no puede anularse}
+\F{\M{s + 1 = (2 + \sqrt{3})(s - 1)}}{multiplicar por $s - 1$}
+\F{\M{(2 + \sqrt{3})\,s - s = 1 + 2 + \sqrt{3}}}{pasar los términos en $s$ a un lado}
+\F{\M{(1 + \sqrt{3})\,s = 3 + \sqrt{3}}}{reducir; $2 + \sqrt{3} - 1 = 1 + \sqrt{3}$}
+\F{\M{s = \dfrac{3 + \sqrt{3}}{1 + \sqrt{3}}}}{dividir entre $1 + \sqrt{3} \neq 0$}
+\F{\Ini{s}{= \dfrac{(3 + \sqrt{3})(\sqrt{3} - 1)}{(\sqrt{3} + 1)(\sqrt{3} - 1)}}}{multiplicar arriba y abajo por el conjugado}
+\F{\Sig{= \dfrac{3\sqrt{3} - 3 + 3 - \sqrt{3}}{3 - 1}}}{distribuir el numerador; suma por diferencia en el denominador}
+\F{\Sig{= \dfrac{2\sqrt{3}}{2} = \sqrt{3}}}{reducir}
+\F{\M{n = s^2 = (\sqrt{3})^2 = 3}}{$n = s^2$}
+\F{\Ini[Comprobación:]{\dfrac{\sqrt{3} + 1}{\sqrt{3} - 1}}{= \dfrac{(\sqrt{3} + 1)^2}{3 - 1} = \dfrac{4 + 2\sqrt{3}}{2} = 2 + \sqrt{3}}}{multiplicar arriba y abajo por $\sqrt{3} + 1$}
+\F{Cualquier $n$ con esa propiedad da una $s$ que cumple la ecuación lineal, y esta tiene una sola solución: no hay otro $n$}{el coeficiente $1 + \sqrt{3}$ no es nulo}
+\end{Cuenta}
+\SiSeObtuvo{$n = \sqrt{3}$}{es el valor de $s = \sqrt{n}$, no el de $n$. Hay que elevar al cuadrado: $n = s^2 = 3$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{intencion}
+\Pista{Agrupar cada factor $\sqrt{p} - \sqrt{q}$ con uno $\sqrt{p} + \sqrt{q}$: quedan $k$ productos de conjugados y la potencia $(\sqrt{p} + \sqrt{q})^{m - k}$.}
+\Pista{En (1), escribir 2 como $\sqrt{4}$ y calcular la diferencia de los radicandos en cada número.}
+\Pista{En (2), cada producto de conjugados vale $p - q$, de modo que la igualdad equivale a $(p - q)^k = 1$.}
+\Respuesta{(1) $E = 9 + 4\sqrt{5}$ y $F = 297 + 108\sqrt{7}$. (2) $P = (p - q)^k (\sqrt{p} + \sqrt{q})^{m - k}$, que es $(\sqrt{p} + \sqrt{q})^{m - k}$ si y solo si $p - q = 1$.}
+\begin{Cuenta}
+\F{\Ini{P}{= \bigl[(\sqrt{p} + \sqrt{q})(\sqrt{p} - \sqrt{q})\bigr]^k (\sqrt{p} + \sqrt{q})^{m - k}}}{separar $k$ factores de la primera potencia; $m > k$}
+\F{\Sig{= (p - q)^k (\sqrt{p} + \sqrt{q})^{m - k}}}{suma por diferencia}
+\F{(1) \Ini{E}{= \bigl[(\sqrt{5} + 2)(\sqrt{5} - 2)\bigr]^3 (\sqrt{5} + 2)^2}}{$m = 5$, $k = 3$}
+\F{\M{(\sqrt{5} + 2)(\sqrt{5} - 2) = 5 - 4 = 1}}{suma por diferencia; $2 = \sqrt{4}$}
+\F{\Ini{E}{= 1^3 (\sqrt{5} + 2)^2 = 5 + 4\sqrt{5} + 4 = 9 + 4\sqrt{5}}}{cuadrado de una suma}
+\F{\Ini{F}{= \bigl[(\sqrt{7} + 2)(\sqrt{7} - 2)\bigr]^3 (\sqrt{7} + 2)^2}}{la misma agrupación}
+\F{\M{(\sqrt{7} + 2)(\sqrt{7} - 2) = 7 - 4 = 3}}{suma por diferencia; $2 = \sqrt{4}$}
+\F{\M{(\sqrt{7} + 2)^2 = 7 + 4\sqrt{7} + 4 = 11 + 4\sqrt{7}}}{cuadrado de una suma}
+\F{\Ini{F}{= 3^3 (11 + 4\sqrt{7}) = 27 \cdot 11 + 27 \cdot 4\sqrt{7}}}{$3^3 = 27$}
+\F{\Sig{= 297 + 108\sqrt{7}}}{$27 \cdot 11 = 297$ y $27 \cdot 4 = 108$}
+\Fsolo{La propiedad que se aprovecha es la del problema, radicandos que difieren en 1: en $E$, $5 - 4 = 1$, aunque $\sqrt{4}$ aparezca escrito como 2. Los tres pares de conjugados valen 1 y $E$ se reduce a un cuadrado. En $F$, $7 - 4 = 3$: cada par vale 3 y queda el factor $3^3 = 27$.}
+\F{(2) \M{P = (\sqrt{p} + \sqrt{q})^{m - k} \iff (p - q)^k = 1}}{primer renglón; dividir entre $(\sqrt{p} + \sqrt{q})^{m - k} > 0$}
+\F{\M{(p - q)^k = 1 \iff p - q = 1}}{$p - q > 0$ y $k \ge 1$: una potencia de un positivo vale 1 solo si la base es 1}
+\F{$E$ cumple la condición y vale $(\sqrt{5} + 2)^{5 - 3}$; $F$ no la cumple y vale $3^3 (\sqrt{7} + 2)^{5 - 3}$}{$5 - 4 = 1$; $7 - 4 = 3$}
+\end{Cuenta}
+\SiSeObtuvo{$F = 11 + 4\sqrt{7}$}{se trató $\sqrt{7} - 2$ como el inverso de $\sqrt{7} + 2$, pero su producto es $7 - 4 = 3$, no 1: falta el factor $3^3 = 27$.}
+\end{SolucionPractica}

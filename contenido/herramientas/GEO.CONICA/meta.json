@@ -1,0 +1,10 @@
+{
+  "codigo": "GEO.CONICA",
+  "tipo": "herramienta",
+  "nombre": "Focos de la parábola y de la elipse",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

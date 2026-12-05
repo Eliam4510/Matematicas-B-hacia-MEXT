@@ -1,0 +1,124 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2017 · Sección 1 · Pregunta 6 (B2017-1-6)
+%  Van al final de la semana. El rótulo de cada entrada («33 a · Práctica
+%  gemela (p. N)») lo pone la clase. Cada SolucionPractica empieza con el
+%  contexto «% verif» vacío.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{La suma es mayor que $1/x$ y menor que $3/x$: de ahí salen los valores posibles de $x$.}
+\Pista{Quedan dos candidatos para $x$. Para cada uno, la ecuación en $y$ y $z$ tiene dos sumandos, y $y$ se acota igual: $\frac{1}{y} + \frac{1}{z} < \frac{2}{y}$.}
+\Pista{Un candidato no deja ningún $y$; con el otro, $y$ puede valer tres números y solo uno da un $z$ natural.}
+\Respuesta{\Valor{1}{2}\Valor{2}{4}\Valor{3}{12}}
+% verif: x = 2; y = 4; z = 12
+\begin{Cuenta}
+\F{\M{\dfrac{1}{x} < \dfrac{5}{6} < \dfrac{3}{x}}, de donde $\dfrac{6}{5} < x < \dfrac{18}{5}$}{$1/x$ es el mayor sumando; los tres juntos son menores que $3/x$}
+\F{Candidatos: los naturales 2 y 3}{entre $1.2$ y $3.6$}
+% verif dato: x = 3; y = 7/2
+\F{Si $x = 3$: \M{\dfrac{5}{6} - \dfrac{1}{3} = \dfrac{1}{2}}, y $\dfrac{1}{2} < \dfrac{2}{y}$ exige $y < 4$, sin naturales con $3 < y < 4$}{se descarta $x = 3$}
+% verif: x = 2; y = 4; z = 12
+\F{Queda $x = 2$: \M{\dfrac{1}{y} + \dfrac{1}{z} = \dfrac{5}{6} - \dfrac{1}{2} = \dfrac{1}{3}}, con $2 < y < z$}{sustituir $x = 2$}
+\F{\M{\dfrac{1}{3} = \dfrac{1}{y} + \dfrac{1}{z} < \dfrac{2}{y}}, de donde $y < 6$}{la misma acotación}
+% verif dato: x = 2; y = 3; z = 6
+\F{Para $y = 3$: \M{\dfrac{1}{3} - \dfrac{1}{3} = 0}, y $\dfrac{1}{z} > 0$}{imposible}
+% verif dato: x = 2; y = 5; z = 15/2
+\F{Para $y = 5$: \M{\dfrac{1}{z} = \dfrac{1}{3} - \dfrac{1}{5} = \dfrac{2}{15}}, es decir, $z = 7.5$}{no es natural}
+% verif: x = 2; y = 4; z = 12
+\F{Para $y = 4$: \M{\dfrac{1}{z} = \dfrac{1}{3} - \dfrac{1}{4} = \dfrac{1}{12}}, de donde $z = 12$}{$12 > 4$}
+\F{Comprobación: $2 < 4 < 12$ y\newline
+   \M{\dfrac{1}{2} + \dfrac{1}{4} + \dfrac{1}{12} = \dfrac{6 + 3 + 1}{12} = \dfrac{5}{6}}}{común denominador 12}
+\end{Cuenta}
+\SiSeObtuvo{$(2, 5, 8)$}{se redondeó $z = 7.5$ a 8. Con $y = 5$, $\frac{1}{z} = \frac{2}{15}$ no da un natural; la suma $\frac{1}{2} + \frac{1}{5} + \frac{1}{8} = \frac{33}{40}$ no es $\frac{5}{6}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Con dos sumandos y $x < y$, $1/x$ es el mayor: queda entre $1/12$ y $1/6$, lo que acota $x$ entre dos naturales.}
+\Pista{Para cada valor posible de $x$, despejar $y$ en $\frac{1}{y} = \frac{1}{6} - \frac{1}{x}$ y conservar solo los $y$ enteros.}
+\Pista{Otra vía: multiplicar por $6xy$ y escribir el resultado como el producto $(x - 6)(y - 6)$ igual a una constante.}
+\Respuesta{Cuatro pares: $(7, 42)$, $(8, 24)$, $(9, 18)$ y $(10, 15)$.}
+% verif dato: x = 9; y = 18
+\begin{Cuenta}
+\F{\M{\dfrac{1}{x} < \dfrac{1}{6}}, de donde $x > 6$}{el otro sumando es positivo}
+\F{\M{\dfrac{1}{6} = \dfrac{1}{x} + \dfrac{1}{y} < \dfrac{2}{x}}, de donde $x < 12$}{$x < y$ implica $1/y < 1/x$}
+\F{\M{y = \dfrac{6x}{x - 6}}, con $7 \le x \le 11$}{despejar $y$ en $\frac{1}{y} = \frac{1}{6} - \frac{1}{x}$}
+% verif dato: x = 7; y = 42
+\F{$x = 7$: $y = \dfrac{42}{1} = 42$}{par $(7, 42)$}
+% verif dato: x = 8; y = 24
+\F{$x = 8$: $y = \dfrac{48}{2} = 24$}{par $(8, 24)$}
+% verif dato: x = 9; y = 18
+\F{$x = 9$: $y = \dfrac{54}{3} = 18$}{par $(9, 18)$}
+% verif dato: x = 10; y = 15
+\F{$x = 10$: $y = \dfrac{60}{4} = 15$}{par $(10, 15)$}
+% verif dato: x = 11; y = 66/5
+\F{$x = 11$: $y = \dfrac{66}{5}$}{no es entero: se descarta}
+% verif dato: x = 9; y = 18
+\F{Otra vía: \M{xy - 6x - 6y = 0 \iff (x - 6)(y - 6) = 36}}{multiplicar por $6xy$ y sumar 36 a los dos miembros}
+\F{Con $x > 6$ y $x < y$: $0 < x - 6 < y - 6$, de donde $(x - 6,\ y - 6)$ es $(1, 36)$, $(2, 18)$, $(3, 12)$ o $(4, 9)$, que dan los mismos cuatro pares}{pares de factores de 36 con el primero menor; se descarta $6 \cdot 6$, de factores iguales}
+\end{Cuenta}
+\SiSeObtuvo{$(12, 12)$ o cinco pares}{se incluyó $x = y = 12$, que cumple la ecuación pero no $x < y$; o se tomó $x = 11$ sin comprobar que $y = 66/5$ no es entero.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Dividir entre el mayor, $c$: como $a < c$ y $b < c$, la suma $a + b + c$ es menor que $3c$.}
+\Pista{Eso acota el producto $ab$ con un número muy pequeño; solo quedan dos valores posibles.}
+\Pista{Con $a$ y $b$ fijos, la ecuación es lineal en $c$.}
+\Respuesta{La única terna es $(a, b, c) = (1, 2, 3)$.}
+% verif dato: a = 1; b = 2; c = 3
+\begin{Cuenta}
+\F{\M{a + b + c < 3c}}{$a < c$ y $b < c$}
+\F{\M{abc = a + b + c < 3c}, de donde $ab < 3$}{dividir entre $c > 0$}
+\F{El producto $ab$ vale 1 o 2; si fuera 1, $a$ y $b$ serían iguales, contra $a < b$}{naturales con $ab < 3$}
+\F{Queda $ab = 2$, es decir, $a = 1$ y $b = 2$}{$a < b$}
+\F{\M{1 \cdot 2 \cdot c = 1 + 2 + c}, de donde $c = 3$}{$2c = 3 + c$; $3 > 2$}
+\F{Comprobación: $1 < 2 < 3$ y $1 \cdot 2 \cdot 3 = 6 = 1 + 2 + 3$}{}
+\end{Cuenta}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{Quitar denominadores y sumar una constante a los dos miembros deja un producto de dos factores igual a un número fijo (\VerHerramienta{ALG.ENT}).}
+\Pista{Cada forma de escribir ese número como producto de dos enteros positivos da un par $(x, y)$: el total es el número de divisores del número fijo (\VerHerramienta{ALG.DIV}).}
+\Pista{Los pares $(x, y)$ y $(y, x)$ son distintos como pares ordenados, salvo que $x = y$. Averiguar cuántos pares tienen $x = y$ para pasar de los ordenados a los de $x \le y$.}
+\Respuesta{27 pares ordenados, y 14 con $x \le y$.}
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\dfrac{1}{x} + \dfrac{1}{y} = \dfrac{1}{30} \iff 30y + 30x = xy}}{multiplicar por $30xy$}
+\F{\M{xy - 30x - 30y = 0 \iff (x - 30)(y - 30) = 900}}{sumar $900$ a los dos miembros}
+\F{$\dfrac{1}{x} < \dfrac{1}{30}$ y $\dfrac{1}{y} < \dfrac{1}{30}$, de donde $x > 30$ e $y > 30$}{el otro sumando es positivo}
+\F{Los factores $x - 30$ e $y - 30$ son enteros positivos de producto $900$}{ambos positivos}
+\F{Cada divisor positivo $d$ de 900 da un solo par: $x = 30 + d$ e $y = 30 + \dfrac{900}{d}$}{$d = x - 30$ determina $y$, y recíprocamente}
+\F{$900 = 9 \cdot 100 = 2^2 \cdot 3^2 \cdot 5^2$}{factorización en primos}
+\F{\M{\tau(900) = (2 + 1)(2 + 1)(2 + 1) = 27}}{exponentes más uno (\VerHerramienta{ALG.DIV})}
+\F{Hay 27 pares ordenados}{uno por cada divisor de 900}
+\F{$(x, y)$ y $(y, x)$ coinciden solo si $x = y$, es decir, $(x - 30)^2 = 900$ y $x = 60$}{$900 = 30^2$ es un cuadrado}
+\F{Los otros $27 - 1 = 26$ pares forman 13 parejas $\{(x, y), (y, x)\}$, cada una con un solo par de $x < y$}{se agrupan de dos en dos}
+\F{Con $x \le y$: $13 + 1 = 14$ pares}{se añade $(60, 60)$}
+\F{Comprobación: $d = 1$ da $(31, 930)$ y $\dfrac{1}{31} + \dfrac{1}{930} = \dfrac{30 + 1}{930} = \dfrac{1}{30}$}{$930 = 30 \cdot 31$}
+\end{Cuenta}
+\SiSeObtuvo{13}{se contaron solo los pares con $x < y$ y se omitió $(60, 60)$, que cumple $x \le y$ con $x = y$. Como 900 es un cuadrado perfecto, $\tau(900) = 27$ es impar: el par con $x = y$ no tiene pareja.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{inversa}
+\Pista{Quitar denominadores y sumar $n^2$ a los dos miembros: $\frac{1}{x} + \frac{1}{y} = \frac{1}{n}$ equivale a $(x - n)(y - n) = n^2$ (\VerHerramienta{ALG.ENT}).}
+\Pista{Como $x > n$ e $y > n$, cada divisor positivo de $n^2$ da un solo par: $N(n)$ es el número de divisores positivos de $n^2$. Si $n = p_1^{a_1} \cdots p_k^{a_k}$, entonces $n^2 = p_1^{2a_1} \cdots p_k^{2a_k}$ y $N(n) = (2a_1 + 1) \cdots (2a_k + 1)$ (\VerHerramienta{ALG.DIV}): un producto de números impares, cada uno al menos 3.}
+\Pista{En (1), 3 es primo: el producto tiene un solo factor. En (2), $25$ se escribe como $25$ o como $5 \cdot 5$: elegir, para cada forma, el menor $n$ y comparar.}
+\Respuesta{(1) $n = 2, 3, 5, 7, 11, 13, 17, 19, 23$ y $29$: los primos hasta 30. (2) $n = 36$.}
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\dfrac{1}{x} + \dfrac{1}{y} = \dfrac{1}{n} \iff (x - n)(y - n) = n^2}}{multiplicar por $nxy$ y sumar $n^2$}
+\F{$x > n$ e $y > n$, pues $\dfrac{1}{x}$ y $\dfrac{1}{y}$ son menores que $\dfrac{1}{n}$}{el otro sumando es positivo}
+\F{Cada divisor positivo $d$ de $n^2$ da un solo par: $x = n + d$ e $y = n + \dfrac{n^2}{d}$}{$d = x - n$ determina $y$, y recíprocamente}
+\F{\M{N(n) = \tau(n^2)}}{un par por divisor}
+\F{Si $n = p_1^{a_1} \cdots p_k^{a_k}$: \M{N(n) = (2a_1 + 1) \cdots (2a_k + 1)}}{$n^2 = p_1^{2a_1} \cdots p_k^{2a_k}$, con exponentes más uno}
+\F{(1) \M{(2a_1 + 1) \cdots (2a_k + 1) = 3}}{se pide $N(n) = 3$}
+\F{Como 3 es primo, el producto tiene un solo factor: $k = 1$ y $2a_1 + 1 = 3$, de donde $a_1 = 1$}{un producto de dos o más factores $\ge 3$ vale al menos 9}
+\F{Entonces $n = p$ es primo; y todo primo da $N(p) = 2 \cdot 1 + 1 = 3$}{la condición es necesaria y suficiente}
+\F{Primos hasta 30: $n = 2, 3, 5, 7, 11, 13, 17, 19, 23, 29$}{$31 > 30$}
+\F{Comprobación con $n = 2$: $(x - 2)(y - 2) = 4$ da $(3, 6)$, $(4, 4)$ y $(6, 3)$}{divisores $1, 2, 4$ de $4$}
+\F{(2) \M{(2a_1 + 1) \cdots (2a_k + 1) = 25}}{se pide $N(n) = 25$}
+\F{$25 = 25$ o $25 = 5 \cdot 5$, con factores impares $\ge 3$}{$25 = 5^2$ solo se escribe así, como $25$ y como $5 \cdot 5$}
+\F{Forma $25$: $2a_1 + 1 = 25$, $a_1 = 12$, $n = p^{12}$, y el menor es $2^{12} = 4096$}{un solo primo}
+\F{Forma $5 \cdot 5$: $a_1 = a_2 = 2$, $n = p^2 q^2$, y el menor es $2^2 \cdot 3^2 = 36$}{exponentes iguales: los primos más pequeños}
+\F{El menor es $n = 36$, con $N(36) = \tau(1296) = 5 \cdot 5 = 25$}{$1296 = 2^4 \cdot 3^4$; $36 < 4096$}
+\end{Cuenta}
+La condición de (1) es necesaria y suficiente: $N(n) = 3$ si y solo si $n$ es primo, y los primos hasta 30 son diez.
+\SiSeObtuvo{(1) $n = 4, 9$ y $25$}{se contaron los divisores de $n$ en lugar de los de $n^2$. Que $n$ tenga tres divisores da $n = p^2$, pero aquí se cuentan los divisores de $n^2$, que valen 3 solo si $n$ es primo.}
+\end{SolucionPractica}

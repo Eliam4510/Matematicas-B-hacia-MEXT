@@ -1,0 +1,61 @@
+% =====================================================================
+%  Cara B · MEXT 2025 · Sección 1 · Pregunta 6 (B2025-1-6)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Hipérbola $(a - 2)(b + 1) = 6$, con $b$ horizontal y $a$ vertical. Sus ocho puntos enteros son las soluciones; en azul, los extremos $b = -7$ y $b = 5$. Discontinuas: las asíntotas $b = -1$ y $a = 2$.]{solucion}
+\begin{Estrategia}
+La ecuación $a(b + 1) = 2(b + 4)$ tiene dos incógnitas y una sola relación. La señal es doble: un producto de las incógnitas ($ab$) junto a términos de primer grado, y la palabra \ingles{integer}. Como $b + 1$ ya aparece a la izquierda, se escribe $2(b + 4) = 2(b + 1) + 6$ y queda \idea{un producto de dos enteros igual a un número fijo} (\VerHerramienta{ALG.ENT}): cada factor divide a ese número, con su signo, y eso deja un número finito de soluciones. MEXT evalúa esa factorización y dos cuidados: los divisores negativos valen, y $b = -1$, que anula un factor, no es solución. Factorizamos, listamos los valores de $b$ y comprobamos los extremos.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{2(b + 4) = 2(b + 1) + 6}}{escribir el segundo miembro con el factor $b + 1$ que ya aparece}
+\F{\M{a(b + 1) = 2(b + 1) + 6 \iff (a - 2)(b + 1) = 6}}{pasar $2(b + 1)$ y sacar factor común}
+\F{$b + 1 \neq 0$: si fuera 0, el producto sería $0 \neq 6$}{$b = -1$ no es solución}
+\F{$a - 2$ y $b + 1$ son enteros de producto 6, de modo que $b + 1$ divide a 6:\newline
+   \M{b + 1 \in \{-6, -3, -2, -1, 1, 2, 3, 6\}}}{divisores de 6, positivos y negativos}
+\F{\M{b \in \{-7, -4, -3, -2, 0, 1, 2, 5\}}}{restar 1 a cada divisor}
+\F{\M{a = 2 + \dfrac{6}{b + 1} \in \{1, 0, -1, -4, 8, 5, 4, 3\}}}{en el orden de $b$; $a - 2 = 6/(b + 1)$ es entero}
+\F{Extremos: $b = -7$ con $a = 1$, y $b = 5$ con $a = 3$}{menor y mayor de la lista}
+\F{Comprobación: $1 \cdot (-6) = -6 = 2 \cdot (-3)$ para $(a, b) = (1, -7)$, y $3 \cdot 6 = 18 = 2 \cdot 9$ para $(3, 5)$}{$a(b + 1) = 2(b + 4)$ en cada par}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 5 puntos a cada casilla.]{\Valor{1}{$-7$}\Valor{2}{5}}
+
+\begin{Discusion}
+\Apartado{Generalización}Con un entero $n > 1$ en lugar del 4, la ecuación $a(b + 1) = 2(b + n)$ equivale a $(a - 2)(b + 1) = N$, con $N = 2(n - 1)$. Cada divisor $u$ de $N$, positivo o negativo, da exactamente una solución, $b = u - 1$ y $a = 2 + N/u$, de modo que hay $2\,d(N)$ soluciones, con $d(N)$ los divisores positivos de $N$: para $n = 4$, $N = 6$ y son $2 \cdot 4 = 8$.
+
+\Apartado{La matemática detrás}La ecuación desarrollada, $ab + a - 2b = 8$, se completa sumando $-2$ (regla 1, el \ingles{Simon's Favorite Factoring Trick}); sacar el factor común $b + 1$, como en la Solución, es el atajo. Queda $(a - 2)(b + 1) = 6$: una hipérbola equilátera de asíntotas $b = -1$ y $a = 2$, cuyos puntos enteros son las soluciones (figura). Son finitas porque en un punto entero los dos factores son enteros no nulos y su valor absoluto queda entre 1 y 6. MEXT reduce a pocos casos factorizando (aquí y, con factores negativos, en \VerProblema{B2012-1-5}), con el máximo común divisor (\VerProblema{B2008-1-5}) o acotando por el orden (\VerProblema{B2017-1-6}). Separar la parte entera de un cociente, como en $a = 2 + 6/(b + 1)$, es además el primer paso de \VerProblema{B2007-3}.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · solo para los extremos de $b$}
+\begin{Cuenta}
+\F{\M{(a - 2)(b + 1) = 6 \Rightarrow \lvert b + 1 \rvert \le 6}}{$\lvert a - 2 \rvert \ge 1$}
+\F{\M{b + 1 = -6 \Rightarrow a - 2 = -1;\quad b + 1 = 6 \Rightarrow a - 2 = 1}}{se alcanzan con $a$ entero}
+\F{\M{b_{\min} = -7,\quad b_{\max} = 5}}{restar 1}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · todas las soluciones, por divisibilidad}
+\begin{Cuenta}
+\F{\M{a = \dfrac{2(b + 4)}{b + 1}}: $b + 1$ divide a $2(b + 4) - 2(b + 1) = 6$}{despejar $a$ ($b \neq -1$); divide a $2(b + 4)$ y a $2(b + 1)$}
+\end{Cuenta}
+Recíprocamente, si $b + 1$ divide a 6, divide a $2(b + 1) + 6 = 2(b + 4)$ y $a$ es entero: los ocho pares de la Solución. Sirve aunque los coeficientes no encajen: en $a(2b + 1) = b + 4$, $2b + 1$ divide a $2(b + 4) - (2b + 1) = 7$. El general da todos los pares, necesarios si se pide su número o su suma; el directo, solo los extremos, y vale en $(a - c)(b + d) = N$, con $c$, $d$ y $N \neq 0$ enteros, si las incógnitas recorren todos los enteros: $b + d = \pm \lvert N \rvert$ se alcanza con el otro factor igual a $\pm 1$. Con incógnitas positivas pueden fallar.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $(a - 2)(b + 1) = 6$, solo se consideran los divisores positivos: $b \in \{0, 1, 2, 5\}$. El menor es $b = 0$ y el mayor, $b = 5$.}
+\DondeError{Un entero negativo también divide a 6: con $b + 1 = -6$ resulta $b = -7$ y $a = 1$, que cumple $1 \cdot (-6) = -6 = 2 \cdot (-3)$. La primera casilla queda mal.}
+\Comprobacion{Leer el tipo de incógnita: el enunciado dice \ingles{integer}, no \ingles{natural number}, y los negativos valen. Probar $b + 1 = -6$: da $a = 1$, entero.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Con $p$, $q$, $r$ constantes, $ab - qa - pb = r \iff (a - p)(b - q) = r + pq$ (se suma $pq$); con el factor a la vista, como $b + 1$, basta escribir $2(b + 4) = 2(b + 1) + 6$.
+\Regla Si el producto de dos enteros es $N \neq 0$, cada factor divide a $N$, con los dos signos, y ninguno es 0 (aquí, $b \neq -1$): hay $2\,d(N)$ casos.
+\Regla Con las incógnitas en todos los enteros, los extremos de un factor son $\pm \lvert N \rvert$ (el otro vale $\pm 1$); después se deshace el desplazamiento: $b = (b + 1) - 1$.
+\end{LoQueTeLlevas}

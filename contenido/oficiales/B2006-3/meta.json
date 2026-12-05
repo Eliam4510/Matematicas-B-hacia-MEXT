@@ -1,0 +1,29 @@
+{
+  "id": "B2006-3",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "profundizar": false,
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "CAL.TANGEN",
+    "TRI.ANGREC",
+    "ALG.AMGM",
+    "ALG.VIETA3",
+    "CAL.EXTR"
+  ],
+  "problemas_citados": [
+    "B2010-7",
+    "B2025-2",
+    "B2023-1-4",
+    "B2012-2",
+    "B2010-5",
+    "B2017-2"
+  ],
+  "dificultad_propuesta": null,
+  "notas": ""
+}

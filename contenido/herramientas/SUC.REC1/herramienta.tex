@@ -1,0 +1,25 @@
+\begin{Herramienta}
+\begin{Resultado}
+Si $a_k=r a_{k-1}+h_k$ para $k\ge2$, con $a_1$ dado y $r\ne0$ constante, definir $b_k=a_k/r^{k-1}$. Entonces
+\[
+b_n=a_1+\sum_{k=2}^{n}\frac{h_k}{r^{k-1}},\qquad a_n=r^{n-1}b_n.
+\]
+Para $n=1$ la suma es vacía. Si $h_k/r^{k-1}$ es constante, los $b_k$ forman una progresión aritmética.
+\end{Resultado}
+\begin{Demostracion}
+\begin{Cuenta}
+\F{\M{\dfrac{a_k}{r^{k-1}}-\dfrac{a_{k-1}}{r^{k-2}}=\dfrac{h_k}{r^{k-1}}}}{dividir por $r^{k-1}$}
+\F{\M{b_n-b_1=\sum_{k=2}^n(b_k-b_{k-1})}}{se cancelan los términos interiores}
+\F{\M{b_n=a_1+\sum_{k=2}^n\dfrac{h_k}{r^{k-1}}}}{se sustituye $b_1=a_1$ y cada diferencia}
+\F{\M{a_n=r^{n-1}b_n}\FinDemostracion}{definición de $b_n$}
+\end{Cuenta}
+\end{Demostracion}
+\begin{CuandoSirve}
+\item Cada término depende solo del anterior, con un multiplicador constante. Al quitar la potencia acumulada queda una diferencia. Si la relación es $p\,a_k+q\,a_{k-1}=g_k$ con $p\ne0$, despejar $a_k$ da $r=-q/p$ y $h_k=g_k/p$.
+\item Si $h_k=c\,r^k$, los incrementos $h_k/r^{k-1}$ son constantes e iguales a $cr$, así que los $b_k$ forman una progresión aritmética. Si $h_k=c\,s^k$ con $c\ne0$, $s\ne0$ y $s\ne r$, los incrementos forman una progresión geométrica de razón $s/r$.
+\item Para comprobar el término general, sustituirlo en un paso de la recurrencia y verificar el valor inicial.
+\end{CuandoSirve}
+\begin{CuandoNoSirve}
+Si $r=0$, se lee $a_k=h_k$ para $k\ge2$. Si el multiplicador cambia con $k$, se usa el producto de los multiplicadores sucesivos siempre que sean distintos de cero. Ante un multiplicador nulo se reinicia el cálculo en ese índice.
+\end{CuandoNoSirve}
+\end{Herramienta}

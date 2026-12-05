@@ -1,0 +1,116 @@
+% =====================================================================
+%  Pistas y respuestas · MEXT 2018 · Sección 2 (B2018-2)
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Sustituir $y = 2x^2$ en la ecuación de la circunferencia: queda un polinomio de grado $4$ en $x$, ahora con coeficiente principal $4$. Cada contacto es una raíz doble.}
+\Pista{Dos raíces dobles agotan las cuatro raíces: $F = 4(x - t)^2(x - u)^2$. El coeficiente de $x^3$ da $u = -t$; los demás coeficientes dan $a$, $b$ y $r$.}
+\Pista{En (2), con $t = \frac{\sqrt{3}}{4}$ el radio es un número sencillo. El sector circular tiene ángulo $\frac{2\pi}{3}$, y conviene comprobar en $x = 0$ qué arco queda sobre la parábola.}
+\Respuesta{\Valor{1}{0}\Valor{2}{$2t^2 + \dfrac{1}{4}$}\Valor{3}{$\sqrt{t^2 + \dfrac{1}{16}}$}\Valor{4}{$\dfrac{3\sqrt{3}}{16} - \dfrac{\pi}{12}$}}
+% verif dato: F(x) = (x - a)**2 + (2*x**2 - b)**2 - r**2
+\begin{Cuenta}
+\F{\Ini[(1)]{F(x)}{= (x - a)^2 + (2x^2 - b)^2 - r^2}}{se sustituye $y = 2x^2$; cada contacto es raíz doble de $F$}
+\F{\Sig{= 4x^4 + (1 - 4b)\,x^2 - 2a\,x + a^2 + b^2 - r^2}}{polinomio de grado $4$ con coeficiente principal $4$}
+\F{Con dos contactos, de abscisas $t$ y $u \neq t$, $F(x) = 4(x - t)^2(x - u)^2$, y sin término en $x^3$ resulta $u = -t$:\newline
+   \M{F(x) = 4(x^2 - t^2)^2 = 4x^4 - 8t^2x^2 + 4t^4}}{coeficiente de $x^3$ en $4(x - t)^2(x - u)^2$: $-8(t + u)$}
+\F{\M{-2a = 0},\qquad \M{1 - 4b = -8t^2},\qquad \M{a^2 + b^2 - r^2 = 4t^4}}{coeficientes de $x$, $x^2$ y $x^0$}
+\F{\M{a = 0},\qquad \M{b = 2t^2 + \dfrac{1}{4}}}{se despejan $a$ y $b$}
+\F{\M{r^2 = b^2 - 4t^4 = \left(2t^2 + \dfrac{1}{4}\right)^2 - 4t^4 = t^2 + \dfrac{1}{16}}}{$\left(2t^2 + \frac{1}{4}\right)^2 = 4t^4 + t^2 + \frac{1}{16}$}
+\F{\M{r = \sqrt{t^2 + \dfrac{1}{16}}}}{raíz positiva}
+\F{(2) Con $t = \dfrac{\sqrt{3}}{4}$ se tiene $t^2 = \dfrac{3}{16}$ y\newline
+   \M{b = \dfrac{3}{8} + \dfrac{1}{4} = \dfrac{5}{8},\qquad r^2 = \dfrac{3}{16} + \dfrac{1}{16} = \dfrac{1}{4}}}{$r = \frac{1}{2}$; el punto $\left(\frac{\sqrt{3}}{4}, \frac{3}{8}\right)$ está en $y = 2x^2$}
+\F{El arco inferior es $y = \dfrac{5}{8} - \sqrt{\dfrac{1}{4} - x^2}$, y en $y = \dfrac{3}{8}$ da $x^2 = \dfrac{1}{4} - \left(\dfrac{3}{8} - \dfrac{5}{8}\right)^2 = \dfrac{3}{16}$}{llega a los contactos en $x = \pm\frac{\sqrt{3}}{4}$}
+\F{En $x = 0$: \M{\dfrac{5}{8} - \dfrac{1}{2} - 0 = \dfrac{1}{8} > 0}}{el arco queda sobre la parábola entre los contactos}
+\F{\M{S = \int_{-\sqrt{3}/4}^{\sqrt{3}/4} \left(\dfrac{5}{8} - \sqrt{\dfrac{1}{4} - x^2} - 2x^2\right)dx}}{curva de arriba menos curva de abajo}
+\F{\Ini[Parte polinómica:]{\int_{-\sqrt{3}/4}^{\sqrt{3}/4} \left(\dfrac{5}{8} - 2x^2\right)dx}{= 2\left(\dfrac{5\sqrt{3}}{32} - \dfrac{\sqrt{3}}{32}\right) = \dfrac{\sqrt{3}}{4}}}{$\left[\frac{5x}{8} - \frac{2x^3}{3}\right]_0^{\sqrt{3}/4}$, con $x^3 = \frac{3\sqrt{3}}{64}$}
+\F{Parte circular: los radios a los contactos forman con el eje $y$ un ángulo de $\dfrac{\pi}{3}$, porque $\sin\dfrac{\pi}{3} = \dfrac{\sqrt{3}/4}{1/2} = \dfrac{\sqrt{3}}{2}$. El sector tiene ángulo $\dfrac{2\pi}{3}$:\newline
+   \M{\dfrac{1}{2}\cdot\dfrac{1}{4}\cdot\dfrac{2\pi}{3} = \dfrac{\pi}{12}}}{área del sector: $\frac{1}{2}r^2\theta$}
+\F{Los dos triángulos tienen catetos $\dfrac{\sqrt{3}}{4}$ y $\dfrac{1}{4}$:\newline
+   \M{2\cdot\dfrac{1}{2}\cdot\dfrac{\sqrt{3}}{4}\cdot\dfrac{1}{4} = \dfrac{\sqrt{3}}{16}}}{el otro cateto es $\sqrt{\frac{1}{4} - \frac{3}{16}} = \frac{1}{4}$}
+\F{\Ini{S}{= \dfrac{\sqrt{3}}{4} - \left(\dfrac{\pi}{12} + \dfrac{\sqrt{3}}{16}\right)}}{parte polinómica menos parte circular}
+\F{\Sig{= \dfrac{3\sqrt{3}}{16} - \dfrac{\pi}{12}}}{$\frac{1}{4} - \frac{1}{16} = \frac{3}{16}$}
+\end{Cuenta}
+\SiSeObtuvo{$b = 2t^2 + \frac{1}{2}$}{se trasladó el $\frac{1}{2}$ de la parábola $y = x^2$. Aquí la normal en $(t, 2t^2)$ tiene pendiente $-\frac{1}{4t}$ y corta el eje $y$ a $\frac{1}{4}$ de altura sobre el contacto, no a $\frac{1}{2}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{variacion}
+\Pista{Con $a = 0$, $b = t^2 + \frac{1}{2}$ y $r = \sqrt{t^2 + \frac{1}{4}}$ (inciso (1) del problema), basta imponer que la circunferencia toque la recta horizontal $y = 1$.}
+\Pista{Una circunferencia es tangente a $y = 1$ si y solo si la distancia de su centro a la recta es $r$: $\lvert b - 1\rvert = r$. Decidir el signo con $b + r > 1$.}
+\Pista{Elevar al cuadrado, descartar $t = 0$ (un solo contacto) y comprobar que la raíz hallada cumple la ecuación sin elevar.}
+\Respuesta{Centro $\left(0, \frac{5}{2}\right)$, radio $\frac{3}{2}$ y puntos de tangencia $\left(\pm\sqrt{2}, 2\right)$.}
+% verif dato: b = t**2 + 1/2; r = sqrt(t**2 + 1/4)
+\begin{Cuenta}
+\F{Por el inciso (1), la circunferencia con contactos en $(\pm t, t^2)$, $t > 0$, tiene $a = 0$,\newline
+   \M{b = t^2 + \dfrac{1}{2},\qquad r = \sqrt{t^2 + \dfrac{1}{4}}}}{resultado de (1)}
+\F{Es tangente a la recta horizontal $y = 1$ si y solo si la distancia del centro a la recta es $r$: \M{\lvert b - 1\rvert = r}}{distancia de $(0, b)$ a $y = 1$}
+\F{Para $t > 0$: \M{b + r = t^2 + \dfrac{1}{2} + \sqrt{t^2 + \dfrac{1}{4}} > \dfrac{1}{2} + \dfrac{1}{2} = 1}}{$1 - b = r$ equivale a $b + r = 1$: queda descartado}
+\F{Luego $b - 1 = r$:\newline
+   \M{t^2 - \dfrac{1}{2} = \sqrt{t^2 + \dfrac{1}{4}}}}{la circunferencia queda sobre la recta y la toca por debajo}
+\F{Elevando al cuadrado (con $t^2 - \frac{1}{2} \ge 0$):\newline
+   \M{t^4 - t^2 + \dfrac{1}{4} = t^2 + \dfrac{1}{4}}\newline
+   \M{\iff t^4 - 2t^2 = 0 \iff t^2(t^2 - 2) = 0}}{$\left(t^2 - \frac{1}{2}\right)^2 = t^4 - t^2 + \frac{1}{4}$}
+\F{Como $t > 0$ (contactos distintos), $t^2 = 2$ y $t = \sqrt{2}$}{$t = 0$ es una solución extraña: daría un solo contacto}
+\F{\M{b = 2 + \dfrac{1}{2} = \dfrac{5}{2},\qquad r = \sqrt{2 + \dfrac{1}{4}} = \dfrac{3}{2}}}{$\sqrt{\frac{9}{4}} = \frac{3}{2}$}
+\F{Comprobación: \M{t^2 - \dfrac{1}{2} = \dfrac{3}{2} = r}, y los contactos son $\left(\pm\sqrt{2}, 2\right)$}{la ecuación sin elevar al cuadrado}
+\end{Cuenta}
+\SiSeObtuvo{$t = 0$ además de $t^2 = 2$}{elevar al cuadrado introduce una solución extraña: con $t = 0$, $t^2 - \frac{1}{2} = -\frac{1}{2}$ no es igual a $r = \frac{1}{2}$, y además sería un solo contacto, con la circunferencia osculatriz.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{transferencia}
+\Pista{Escribir $F(x) = f(x) - (mx + n)$ para $f(x) = x^4 - 4x^3 + 2x^2$: es mónico de grado $4$, y cada punto de tangencia de la recta es una raíz doble de $F$.}
+\Pista{Dos raíces dobles agotan las cuatro raíces: $F(x) = (x^2 + px + q)^2$, con $p = -(t + u)$ y $q = tu$. Comparar los coeficientes de $x^3$ y de $x^2$ para hallar $p$ y $q$, y después los de $x$ y $x^0$ para hallar $m$ y $n$.}
+\Pista{Como $F$ es un cuadrado, la curva queda sobre la recta. El área es la integral de $F$ entre los dos contactos; el cambio $w = x - 1$ simplifica el integrando.}
+\Respuesta{\Valor{1}{$-4$}\Valor{2}{$-1$}\Valor{3}{$\dfrac{64\sqrt{2}}{15}$}}
+% verif dato: f(x) = x**4 - 4*x**3 + 2*x**2
+\begin{Cuenta}
+\F{(1) \M{F(x) = f(x) - (mx + n) = x^4 - 4x^3 + 2x^2 - mx - n}}{raíz doble en cada contacto}
+\F{Con dos contactos distintos, de abscisas $t$ y $u$: $F(x) = \bigl((x - t)(x - u)\bigr)^2 = (x^2 + px + q)^2$, con $p = -(t + u)$ y $q = tu$}{dos raíces dobles agotan el grado $4$}
+\F{\Ini{F(x)}{= (x^2 + px + q)^2}}{cuadrado de $(x - t)(x - u)$}
+\F{\Sig{= x^4 + 2p\,x^3 + (p^2 + 2q)\,x^2 + 2pq\,x + q^2}}{desarrollo del cuadrado}
+\F{\M{2p = -4},\qquad \M{p^2 + 2q = 2}}{coeficientes de $x^3$ y de $x^2$}
+\F{\M{p = -2},\qquad \M{q = \dfrac{2 - 4}{2} = -1}}{se despejan $p$ y $q$}
+\F{\M{-m = 2pq = 4},\qquad \M{-n = q^2 = 1}}{coeficientes de $x$ y de $x^0$}
+\F{\M{m = -4},\qquad \M{n = -1}}{la recta es $y = -4x - 1$}
+\F{Los contactos son las raíces de $x^2 - 2x - 1 = 0$, $x = 1 \pm \sqrt{2}$, distintas porque $4 + 4 > 0$}{coinciden con $t$ y $u$: $t + u = 2$, $tu = -1$}
+\F{(2) $F(x) = (x^2 - 2x - 1)^2 \ge 0$: la curva queda sobre la recta, y\newline
+   \M{S = \int_{1 - \sqrt{2}}^{1 + \sqrt{2}} (x^2 - 2x - 1)^2\,dx}}{curva de arriba menos recta}
+\F{Con $w = x - 1$: $x^2 - 2x - 1 = w^2 - 2$, y los límites pasan a $\mp\sqrt{2}$:\newline
+   \M{S = \int_{-\sqrt{2}}^{\sqrt{2}} (w^2 - 2)^2\,dw = \int_{-\sqrt{2}}^{\sqrt{2}} (w^4 - 4w^2 + 4)\,dw}}{$x^2 - 2x - 1 = (x - 1)^2 - 2$}
+% verif: variable w
+\F{\Ini{S}{= 2\left[\dfrac{w^5}{5} - \dfrac{4w^3}{3} + 4w\right]_0^{\sqrt{2}}}}{integrando par}
+\F{\Sig{= 2\left(\dfrac{4\sqrt{2}}{5} - \dfrac{8\sqrt{2}}{3} + 4\sqrt{2}\right)}}{$(\sqrt{2})^5 = 4\sqrt{2}$ y $(\sqrt{2})^3 = 2\sqrt{2}$}
+\F{\Sig{= 2\sqrt{2}\cdot\dfrac{12 - 40 + 60}{15} = \dfrac{64\sqrt{2}}{15}}}{denominador común $15$}
+\end{Cuenta}
+\SiSeObtuvo{$S = \frac{32\sqrt{2}}{15}$}{se integró solo entre $0$ y $\sqrt{2}$ y se olvidó duplicar: el integrando $(w^2 - 2)^2$ es par y la región llega hasta $w = -\sqrt{2}$.}
+\end{SolucionPractica}
+
+\begin{SolucionPractica}{combinada}
+\Pista{La tangente a $y = x^2$ en el punto de abscisa $t$ es $y = 2tx - t^2$ (\VerHerramienta{CAL.TANGEN}). Imponer que pase por $\mathrm{A}$ da una ecuación en $t$ cuyas raíces son las abscisas de contacto.}
+\Pista{Las dos tangentes se cortan en $\mathrm{A}$: la frontera inferior de la región pasa de una tangente a la otra en la abscisa de $\mathrm{A}$, y la integral del área se parte en ese punto (\VerHerramienta{CAL.AREA}).}
+\Pista{En cada tramo, la parábola menos su tangente en $t$ es $x^2 - (2tx - t^2) = (x - t)^2$: el integrando es un cuadrado perfecto.}
+\Respuesta{(1) Los contactos tienen abscisas $-1$ y $3$, y las tangentes son $y = -2x - 1$ e $y = 6x - 9$. (2) $S = \dfrac{16}{3}$.}
+% verif dato: f(x) = x**2
+% verif: y = 2*t*x - t**2
+\begin{Cuenta}
+\F{(1) \Ini[Tangente en el punto de abscisa $t$:]{y}{= 2t(x - t) + t^2}}{$y = f'(t)(x - t) + f(t)$, con $f'(t) = 2t$}
+\F{\Sig{= 2t\,x - t^2}}{}
+\F{Pasa por $\mathrm{A}(1, -3)$ si \M{-3 = 2t - t^2 \iff t^2 - 2t - 3 = 0}}{se sustituye $x = 1$, $y = -3$}
+\F{\M{t^2 - 2t - 3 = (t + 1)(t - 3) = 0}, de donde $t = -1$ o $t = 3$}{factorización}
+\F{Hay exactamente dos tangentes: $\mathrm{A}$ queda fuera de la parábola ($-3 < 1^2$) y el discriminante $4 + 12 = 16$ es positivo}{dos raíces reales distintas; ninguna tangente es vertical}
+\F{Con $t = -1$: \M{y = -2x - 1}, de contacto $(-1, 1)$}{se sustituye $t$ en $y = 2tx - t^2$}
+\F{Con $t = 3$: \M{y = 6x - 9}, de contacto $(3, 9)$}{se sustituye $t$ en $y = 2tx - t^2$}
+\F{Comprobación en $x = 1$: $-2 \cdot 1 - 1 = -3$ y $6 \cdot 1 - 9 = -3$}{las dos rectas pasan por $\mathrm{A}$}
+\end{Cuenta}
+% verif: limpiar
+\begin{Cuenta}
+\F{(2) Las tangentes se cortan donde \M{-2x - 1 = 6x - 9 \iff x = 1}, es decir, en $\mathrm{A}$}{$8x = 8$}
+\F{Para la tangente en $t$: \M{x^2 - (2tx - t^2) = (x - t)^2 \ge 0}}{la parábola queda por encima de sus tangentes}
+\F{La región tiene la parábola arriba y, abajo, la tangente más alta en cada $x$: $y = -2x - 1$ si $-1 \le x \le 1$ e $y = 6x - 9$ si $1 \le x \le 3$}{en $x = 0$ se cumple $-1 > -9$, y en $x = 2$, $3 > -5$}
+\F{\M{S = \int_{-1}^{1}\bigl(x^2 + 2x + 1\bigr)\,dx + \int_{1}^{3}\bigl(x^2 - 6x + 9\bigr)\,dx}}{parábola menos tangente en cada tramo}
+\F{\Ini{S}{= \int_{-1}^{1}(x + 1)^2\,dx + \int_{1}^{3}(x - 3)^2\,dx}}{cuadrados perfectos}
+\F{\Sig{= \left[\dfrac{(x + 1)^3}{3}\right]_{-1}^{1} + \left[\dfrac{(x - 3)^3}{3}\right]_{1}^{3}}}{primitivas}
+\F{\Sig{= \dfrac{2^3}{3} + \dfrac{2^3}{3} = \dfrac{16}{3}}}{$\frac{2^3 - 0}{3}$ y $\frac{0 - (-2)^3}{3}$}
+\F{Comprobación: si las tangentes tocan en $p < q$, se cortan en $x = \frac{p + q}{2}$ y cada tramo mide $\frac{q - p}{2}$, de modo que\newline
+   \M{S = 2 \cdot \dfrac{1}{3}\left(\dfrac{q - p}{2}\right)^3 = \dfrac{(q - p)^3}{12} = \dfrac{4^3}{12} = \dfrac{16}{3}}}{misma integral de $(x - t)^2$ en cada tramo}
+\end{Cuenta}
+\SiSeObtuvo{$S = \frac{64}{3}$}{se tomó una sola tangente, $y = -2x - 1$, como frontera inferior en todo $[-1, 3]$: $\int_{-1}^{3}(x + 1)^2\,dx = \frac{64}{3}$. A partir de $x = 1$ la otra tangente queda por encima, y la región acotada es más pequeña.}
+\end{SolucionPractica}

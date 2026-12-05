@@ -1,0 +1,37 @@
+% =====================================================================
+%  Herramienta · Ecuaciones e inecuaciones trigonométricas (TRI.ECTRI)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2017 · Sección 1 · Pregunta 2).
+%  Anatomía: Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\FiguraLateral{herramienta}
+\begin{Resultado}
+En la circunferencia unitaria $X^2 + Y^2 = 1$, cada ángulo $\theta$ corresponde al punto $\mathrm{P}(\cos\theta, \sin\theta)$. Resolver $\cos\theta = c$ (o $\cos\theta < c$, $\cos\theta > c$) equivale a cortar la circunferencia con la recta vertical $X = c$; resolver $\sin\theta = c$ (o sus desigualdades), con la recta horizontal $Y = c$. \idea{Para el seno y el coseno, el conjunto solución es la unión de los arcos que quedan en el semiplano correspondiente}, recorridos dentro del intervalo dado para $\theta$. La ecuación $\tan\theta = c$ se resuelve cortando con la recta $Y = cX$ por el origen; sus desigualdades no se leen por semiplano, sino por la monotonía de la tangente en $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$.
+\end{Resultado}
+
+% verif dato: X = cos(theta); Y = sin(theta)
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Por definición en la circunferencia unitaria $X^2 + Y^2 = 1$, el ángulo $\theta$ determina $\mathrm{P}(X, Y) = (\cos\theta, \sin\theta)$}{$\cos^2\theta + \sin^2\theta = 1$}
+\F{Si $-1 < c < 1$, la recta $X = c$ corta la circunferencia en dos puntos con $Y = \pm\sqrt{1 - c^2}$}{$X^2 + Y^2 = 1$ con $X = c$}
+\F{Estos puntos corresponden en $[0, 2\pi)$ a $\theta_0 \in (0, \pi)$ y $2\pi - \theta_0$, con $\cos\theta_0 = c$}{simetría respecto del eje $X$}
+\F{Para $\cos\theta < c$ ($X < c$), el arco solución en $[0, 2\pi)$ es $\theta_0 < \theta < 2\pi - \theta_0$; para $\cos\theta > c$ es el arco que cruza $\theta = 0$: $[0, \theta_0) \cup (2\pi - \theta_0, 2\pi)$}{extremos huecos si $<$ o $>$; sólidos si $\le$ o $\ge$}
+\F{Para $\sin\theta = c$ con $-1 < c < 1$, la recta $Y = c$ corta en $\theta_1 \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ y en $\pi - \theta_1$; $\sin\theta > c$ es el arco superior, de $\theta_1$ a $\pi - \theta_1$, y $\sin\theta < c$ el inferior, ambos módulo $2\pi$}{simetría respecto del eje $Y$, no del eje $X$}
+\F{Si $\lvert c \rvert > 1$, la recta no corta la circunferencia y la desigualdad se cumple en todo el intervalo o en ninguno de sus puntos; si $\lvert c \rvert = 1$, es tangente y la igualdad se cumple solo en el punto de tangencia}{con $\lvert c \rvert = 1$, además: solo ese punto o todo salvo él}
+\F{Para $\tan\theta = c$ ($\cos\theta \neq 0$), $\dfrac{Y}{X} = c$ equivale a cortar con $Y = cX$, que corta la circunferencia en dos puntos opuestos, $\mathrm{P}$ y $-\mathrm{P}$}{corresponden a $\theta$ y $\theta + \pi$: periodo $\pi$}
+\F{Para $\tan\theta < c$ no vale el semiplano: $\dfrac{Y}{X} < c$ equivale a $Y < cX$ si $X > 0$, pero a $Y > cX$ si $X < 0$, y $X = 0$ queda excluido}{multiplicar por $X < 0$ invierte el sentido}
+\F{Por eso se usa la monotonía: en $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, $\tan\theta < c \iff -\frac{\pi}{2} < \theta < \theta_2$, donde $\theta_2$ es el único ángulo de ese intervalo con $\tan\theta_2 = c$, y el patrón se repite cada $\pi$.\FinDemostracion}{la tangente es creciente}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item En toda ecuación o inecuación elemental reducida a $\cos u = c$ o $\sin u = c$ (o sus desigualdades), y en la ecuación $\tan u = c$; las desigualdades de tangente se leen por monotonía en $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$.
+\item Cuando el argumento es compuesto ($u = 2x$ o $u = x - \frac{\pi}{6}$): primero se transforma el intervalo de $x$ al intervalo de $u$, y después se leen los arcos en la circunferencia unitaria (\VerProblema{B2024-1-3}, con $u = 2x$; \VerProblema{B2018-1-4}, con $u = 3x$).
+\item Para distinguir con seguridad las desigualdades estrictas ($<, >$, extremos huecos) de las cerradas ($\le, \ge$, extremos sólidos) y no omitir los extremos del dominio dado.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si aparecen distintas razones o ángulos mezclados (como $\cos 2x$ y $\cos x$ en \VerProblema{B2012-1-4}, o $\sin x$ y $\cos x$), antes conviene reducir la expresión a una sola razón de un único argumento mediante identidades (\VerHerramienta{TRI.PIT}, \VerHerramienta{TRI.DOBLE}). Si aparece una combinación lineal $a\sin x + b\cos x$, como en \VerProblema{B2019-1-5}, primero se agrupa en un solo seno o coseno mediante amplitud y ángulo auxiliar.
+\end{CuandoNoSirve}
+\end{Herramienta}

@@ -1,0 +1,65 @@
+\begin{Estrategia}
+El denominador cuadrado se repite y los numeradores impares vuelven a empezar en $1$ al cambiar de denominador. Esa señal permite leer la sucesión por bloques, como en la \VerHerramienta{SUC.BLOQ}. MEXT evalúa el paso del índice global a la posición local y el uso de la misma estructura para sumar y para acotar. Localizamos el bloque que contiene a $a_{50}$ y usamos el máximo de cada bloque para buscar el último índice admisible.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Bloque y posición}
+\begin{Cuenta}
+\F{\M{T_k=\dfrac{k(k+1)}2,\qquad a_{T_{k-1}+j}=\dfrac{2j-1}{k^2}}}{bloque $k\ge 1$, con $1\le j\le k$}
+\F{\M{T_9=45<50\le 55=T_{10}}}{el índice $50$ pertenece al bloque $10$}
+\F{\M{j=50-45=5,\qquad a_{50}=\dfrac{2\cdot 5-1}{10^2}=\dfrac9{100}}}{quinto término del bloque}
+\end{Cuenta}
+\Parte{(2)}{Bloques completos y bloque parcial}
+\begin{Cuenta}
+\F{\M{\sum_{j=1}^{r}(2j-1)=r^2}}{suma de los primeros $r$ impares}
+\F{\M{\sum_{j=1}^k\dfrac{2j-1}{k^2}=\dfrac{k^2}{k^2}=1}}{suma de un bloque completo}
+\F{\M{\sum_{n=1}^{50}a_n=9+\dfrac{5^2}{10^2}=\dfrac{37}{4}}}{nueve bloques y cinco términos}
+\end{Cuenta}
+\Parte{(3)}{Último índice admisible}
+Dentro del bloque los numeradores crecen con el mismo denominador. Basta estudiar su último término.
+\begin{Cuenta}
+\F{\M{a_{T_k}=\dfrac{2k-1}{k^2}=\dfrac2k-\dfrac1{k^2}}}{máximo del bloque $k$}
+\F{\M{k\ge 20\ \Longrightarrow\ \dfrac2k-\dfrac1{k^2}<\dfrac1{10}}}{$2/k\le 1/10$ y se resta un positivo}
+\F{\M{\dfrac{37}{361}\ge \dfrac1{10}}}{$370\ge 361$, máximo del bloque $19$}
+\F{\M{n=T_{19}=\dfrac{19\cdot 20}{2}=190}}{último término del bloque admisible}
+\end{Cuenta}
+\end{Solucion}
+\Respuesta[La clave oficial da $9.25$ en la casilla 2, igual a $37/4$.]{\Valor{1}{$\frac9{100}$}\Valor{2}{$\frac{37}{4}$}\Valor{3}{190}}
+
+\begin{Discusion}
+\Apartado{Una cota distinta}
+Con un umbral positivo $c$ en lugar de $\frac1{10}$, el mismo argumento comienza en el máximo de cada bloque. Si un bloque admite algún término, su último término también satisface la cota. Si $c>1$, no hay índices admisibles: el máximo del primer bloque es $1$ y ningún bloque supera ese valor.
+\begin{Cuenta}
+\F{\M{\dfrac{2k-1}{k^2}\ge c\ \iff\ ck^2-2k+1\le0}}{$k^2>0$}
+\F{\M{1-\dfrac{2k-1}{k^2}=\dfrac{(k-1)^2}{k^2}\ge0}}{cota superior válida para todo bloque}
+\end{Cuenta}
+\Apartado{Los impares como diferencias}
+La suma de impares se explica por telescopaje: cada sumando es el aumento de un cuadrado al siguiente. La misma identidad se aplica al bloque entero y al prefijo incompleto.
+\begin{Cuenta}
+\F{\M{2j-1=j^2-(j-1)^2}}{diferencia de cuadrados}
+\end{Cuenta}
+\Apartado{Elección bajo reloj}
+\begin{MetodoDirecto}{Método directo}{≈ 3 min para el inciso (3)}
+El numerador es menor que $2k$. Comparar primero $2/k$ con la cota excluye todos los bloques desde $20$. La comprobación en $19$ cierra la búsqueda.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 5 min para el inciso (3)}
+Si el bloque inmediatamente anterior al corte de $2/k$ no cumpliera la cota, habría que seguir bajando; la desigualdad cuadrática de «Una cota distinta» da el bloque máximo de una vez. Para ubicar el mayor bloque basta comparar la raíz superior con enteros mediante cuadrados. Con $c=\frac1{10}$ se multiplica por $10$:
+\begin{Cuenta}
+\F{\M{k^2-20k+10\le0\ \iff\ 10-\sqrt{90}\le k\le10+\sqrt{90}}}{raíces $10\pm\sqrt{90}$ de la cuadrática}
+\F{\M{9<\sqrt{90}<10\ \Longrightarrow\ 19<10+\sqrt{90}<20}}{$81<90<100$}
+\F{\M{k\le19}}{el mayor bloque admisible es el $19$}
+\end{Cuenta}
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Los primeros términos de cada bloque, $1,\frac14,\frac19,\frac1{16},\ldots$, decrecen; como $a_7=\frac1{16}<\frac1{10}$, desde ahí todo queda por debajo de la cota y se responde $n=6$.}
+\DondeError{Se estudió solo el primer término de cada bloque, que es su mínimo, y se supuso que $a_7<\frac1{10}$ descarta los términos que le siguen. Pero la sucesión no es monótona: dentro de cada bloque los numeradores crecen, y un término por debajo de la cota no descarta a los posteriores. La cota se decide con el máximo de cada bloque, $(2k-1)/k^2$: el bloque $4$ termina en $a_{10}=\frac7{16}$.}
+\Comprobacion{Evaluar el último término del primer bloque descartado, el $4$: $a_{10}=\frac7{16}\ge\frac1{10}$ y $10>6$. Hay un término posterior a la respuesta propuesta que también cumple la cota, así que $6$ no es el mayor índice.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para pasar del índice global a la posición en un bloque, restar el total de términos anteriores al bloque.
+\Regla Para una suma parcial, separar bloques completos y prefijo.
+\Regla Para una cota inferior, examinar primero el máximo de cada bloque.
+\end{LoQueTeLlevas}

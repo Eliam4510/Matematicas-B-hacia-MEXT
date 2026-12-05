@@ -1,0 +1,73 @@
+% =====================================================================
+%  Cara B · MEXT 2023 · Sección 1 · Pregunta 3 (B2023-1-3)
+% =====================================================================
+% verif dato: AB = 1; alpha = pi/6; theta = 5*pi/12
+\FiguraLateral[Rectángulo $\mathrm{ABCD}$ en sentido antihorario a escala exacta, con $\mathrm{AB} = 1$, $\angle\mathrm{DAC} = \frac{\pi}{6}$ y $\angle\mathrm{AQP} = \frac{5}{12}\pi$.]{solucion}
+\begin{Estrategia}
+Del triángulo rectángulo $\triangle\mathrm{ACD}$ sale $\mathrm{AD}$. La señal del dato: $\frac{5}{12}\pi$ no es notable, pero es el ángulo exterior en $\mathrm{Q}$ de $\triangle\mathrm{AQD}$, cuyo ángulo interior en $\mathrm{A}$, $\frac{\pi}{6}$, sí lo es, y $\frac{5}{12}\pi - \frac{\pi}{6} = \frac{\pi}{4}$: el teorema del \idea{ángulo exterior} lleva el problema al triángulo rectángulo isósceles $\triangle\mathrm{PCD}$, sin las leyes de senos ni de cosenos (\VerHerramienta{GEO.TRIANG}). MEXT evalúa leer con precisión la figura y evitar calcular razones trigonométricas de ángulos no notables.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: AD = sqrt(3); beta = pi/4; PC = 1; PD = sqrt(2)
+\begin{Cuenta}
+\F{Por el orden consecutivo antihorario de $\mathrm{ABCD}$, $\mathrm{CD} = \mathrm{AB} = 1$, $\mathrm{BC} = \mathrm{AD}$ y todos los ángulos miden $\dfrac{\pi}{2}$.}{$\mathrm{AC}$ es diagonal; $\mathrm{P}$ está en $\mathrm{BC}$}
+\F{\Ini[En $\triangle\mathrm{ACD}$ ($\angle\mathrm{ADC} = \dfrac{\pi}{2}$):]{\mathrm{AD}}{= \dfrac{\mathrm{CD}}{\tan\angle\mathrm{DAC}} = \dfrac{1}{\tan(\pi/6)}}}{$\tan\alpha = \dfrac{\text{opuesto}}{\text{adyacente}}$}
+\F{\Sig{= \dfrac{1}{1/\sqrt{3}} = \sqrt{3}}}{$\tan\dfrac{\pi}{6} = \dfrac{1}{\sqrt{3}}$}
+\F{$\mathrm{D}$ y $\mathrm{P}$ quedan en lados opuestos de la diagonal $\mathrm{AC}$ ($\mathrm{P}$, del lado de $\mathrm{B}$): $\mathrm{DP}$ corta a $\mathrm{AC}$ en $\mathrm{Q}$, entre $\mathrm{D}$ y $\mathrm{P}$, y $\angle\mathrm{AQP}$ es exterior a $\triangle\mathrm{AQD}$.}{$\mathrm{P}$ entre $\mathrm{B}$ y $\mathrm{C}$, distinto de $\mathrm{C}$}
+\F{\M{\angle\mathrm{AQP} = \angle\mathrm{QAD} + \angle\mathrm{QDA}}}{teorema del ángulo exterior}
+\F{\M{\angle\mathrm{QDA} = \angle\mathrm{AQP} - \angle\mathrm{QAD} = \dfrac{5}{12}\pi - \dfrac{\pi}{6} = \dfrac{\pi}{4}}}{$\angle\mathrm{QAD} = \frac{\pi}{6}$}
+\F{Como $\mathrm{Q}$ está en $\mathrm{DP}$, $\angle\mathrm{ADP} = \dfrac{\pi}{4}$, y por ser $\angle\mathrm{ADC} = \dfrac{\pi}{2}$:\newline
+   \M{\angle\mathrm{PDC} = \dfrac{\pi}{2} - \dfrac{\pi}{4} = \dfrac{\pi}{4}}}{$\angle\mathrm{ADP} + \angle\mathrm{PDC} = \angle\mathrm{ADC}$}
+\F{En $\triangle\mathrm{PCD}$ ($\angle\mathrm{PCD} = \dfrac{\pi}{2}$): $\mathrm{PC} = \mathrm{CD}\tan\dfrac{\pi}{4} = 1 \cdot 1 = 1$.}{$\mathrm{CD} = 1$ y $\tan\dfrac{\pi}{4} = 1$}
+\F{Como $\mathrm{PC} = 1 < \sqrt{3} = \mathrm{BC}$, se confirma que $\mathrm{P}$ cae entre~$\mathrm{B}$ y~$\mathrm{C}$.}{comprobación sobre el segmento}
+\F{\Ini[Por Pitágoras en $\triangle\mathrm{PCD}$:]{\mathrm{PD}}{= \sqrt{\mathrm{PC}^2 + \mathrm{CD}^2} = \sqrt{1^2 + 1^2} = \sqrt{2}}}{}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La clave oficial asigna 4 puntos por casilla (8 en total) y acepta también $3^{1/2}$ o $3^{0.5}$ en \cnum{1}, y $2^{1/2}$ o $2^{0.5}$ en \cnum{2}.]{\Valor{1}{$\sqrt{3}$}\Valor{2}{$\sqrt{2}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Si en $\mathrm{ABCD}$ con $\mathrm{AB} = h$ se tienen $\angle\mathrm{DAC} = \alpha \in (0, \frac{\pi}{2})$ y $\angle\mathrm{AQP} = \theta$:
+\begin{Cuenta}
+\F{\M{\mathrm{AD} = h\cot\alpha,\qquad \angle\mathrm{ADP} = \theta - \alpha}}{ángulo exterior en $\triangle\mathrm{AQD}$}
+\F{\M{\angle\mathrm{PDC} = \dfrac{\pi}{2} - (\theta - \alpha),\qquad \mathrm{PC} = h\cot(\theta - \alpha)}}{en $\triangle\mathrm{PCD}$}
+\F{\M{\mathrm{PD} = \dfrac{h}{\sin(\theta - \alpha)}}}{}
+\end{Cuenta}
+El punto $\mathrm{P}$ cae entre $\mathrm{B}$ y $\mathrm{C}$ si y solo si $0 < \mathrm{PC} < \mathrm{BC} = h\cot\alpha$, esto es, $2\alpha < \theta < \frac{\pi}{2} + \alpha$; aquí $\frac{\pi}{3} < \frac{5}{12}\pi < \frac{2}{3}\pi$.
+
+\Apartado{La matemática detrás}Un ángulo no notable ($\frac{5}{12}\pi = 75^\circ$) se combina con otro notable ($\frac{\pi}{6} = 30^\circ$) por el ángulo exterior de $\triangle\mathrm{AQD}$ para dar $\frac{\pi}{4} = 45^\circ$, evitando fórmulas de suma para $\sin\frac{5}{12}\pi$. El mismo diseño, un múltiplo de $\frac{\pi}{12}$ que se vuelve notable al determinar los ángulos, reaparece en \VerProblema{B2023-1-2} (ángulo inscrito de $\frac{11}{12}\pi$) y en \VerProblema{B2020-1-5} (rectas a $\pm\frac{\pi}{12}$ del eje); agotar las relaciones entre ángulos antes de la trigonometría es también la clave de \VerProblema{B2025-1-4}.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · ángulo exterior y triángulos rectángulos}
+\begin{Cuenta}
+\F{\M{\mathrm{AD} = \dfrac{1}{\tan(\pi/6)} = \sqrt{3}}}{$\triangle\mathrm{ACD}$ rectángulo en $\mathrm{D}$}
+\F{\M{\angle\mathrm{QDA} = \dfrac{5}{12}\pi - \dfrac{\pi}{6} = \dfrac{\pi}{4}}}{ángulo exterior, sin pasar por $\angle\mathrm{AQD}$}
+\F{\M{\angle\mathrm{PDC} = \dfrac{\pi}{4} \implies \mathrm{PD} = \sqrt{2}}}{$\triangle\mathrm{PCD}$ rectángulo isósceles}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · coordenadas e inclinaciones}
+Con $\mathrm{B}(0, 0)$, $\mathrm{C}(\sqrt{3}, 0)$, $\mathrm{D}(\sqrt{3}, 1)$, $\mathrm{A}(0, 1)$ y $\mathrm{P}(p, 0)$, $0 < p < \sqrt{3}$, el ángulo entre rectas sale de sus inclinaciones (\VerProblema{B2020-1-5}); sirve cuando no se ve la relación entre los ángulos:
+% verif: limpiar
+% verif dato: alpha = pi/6; theta = 5*pi/12
+% verif: varphi = pi/4; p = sqrt(3) - 1
+\begin{Cuenta}
+\F{$\mathrm{AC}$ tiene pendiente $-\dfrac{1}{\sqrt{3}}$ (inclinación $-\dfrac{\pi}{6}$) y $\mathrm{DP}$, pendiente $\dfrac{1}{\sqrt{3} - p} > 0$ (inclinación $\varphi \in \left(0, \dfrac{\pi}{2}\right)$).}{$\mathrm{AC}$ pasa por $\mathrm{A}(0, 1)$ y $\mathrm{C}(\sqrt{3}, 0)$; $\mathrm{DP}$, por $\mathrm{D}$ y $\mathrm{P}$}
+\F{\M{\angle\mathrm{AQP} = \varphi + \dfrac{\pi}{6} = \dfrac{5}{12}\pi, \quad\text{luego}\quad \varphi = \dfrac{\pi}{4}}}{rayos $\mathrm{QA}$ y $\mathrm{QP}$ de direcciones $\frac{5\pi}{6}$ y $\varphi + \pi$}
+\F{\M{\dfrac{1}{\sqrt{3} - p} = \tan\dfrac{\pi}{4} = 1 \iff p = \sqrt{3} - 1}}{pendiente de $\mathrm{DP}$}
+\F{\M{\mathrm{PD} = \sqrt{(\sqrt{3} - p)^2 + 1^2} = \sqrt{1 + 1} = \sqrt{2}}}{distancia entre $\mathrm{P}$ y $\mathrm{D}$}
+\end{Cuenta}
+La ley de senos en $\triangle\mathrm{AQD}$ no es una alternativa real: exige $\angle\mathrm{QDA}$, y con él el método directo ya terminó.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Tomar $\angle\mathrm{AQP} = \frac{5}{12}\pi$ como el ángulo interior $\angle\mathrm{AQD}$ de $\triangle\mathrm{AQD}$: $\angle\mathrm{QDA} = \pi - \frac{\pi}{6} - \frac{5}{12}\pi = \frac{5}{12}\pi$, luego $\angle\mathrm{PDC} = \frac{\pi}{12}$ y $\mathrm{PD} = \frac{1}{\cos(\pi/12)}$.}
+\DondeError{Como $\mathrm{P}$ está en $\mathrm{BC}$, $\mathrm{Q}$ cae entre $\mathrm{D}$ y $\mathrm{P}$: el ángulo interior de $\triangle\mathrm{AQD}$ es el suplementario $\pi - \frac{5}{12}\pi = \frac{7}{12}\pi$, no $\frac{5}{12}\pi$.}
+\Comprobacion{Leer el nombre del ángulo: $\angle\mathrm{AQP}$ tiene lados $\mathrm{QA}$ y $\mathrm{QP}$, no $\mathrm{QD}$; conviene marcarlo en la figura, del lado de $\mathrm{P}$. La lectura errónea no se delata con $\mathrm{PC} < \mathrm{BC}$ (da $\mathrm{PC} = 2 - \sqrt{3}$), pero deja el ángulo no notable $\frac{\pi}{12}$ (con $\mathrm{PD} = \sqrt{6} - \sqrt{2}$) en lugar de la diferencia notable $\frac{\pi}{4}$ que sugiere el dato.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Con los vértices nombrados consecutivamente, $\mathrm{AC}$ y $\mathrm{BD}$ son las diagonales; el sentido (horario o antihorario) solo refleja la figura y no cambia las longitudes.
+\Regla El ángulo exterior en un vértice de un triángulo, formado por un lado y la prolongación del otro, es la suma de los dos interiores no adyacentes; el interior adyacente es su suplementario y no hace falta pasar por él.
+\Regla Si un ángulo dado no notable (como $\frac{5}{12}\pi$) es el exterior en un vértice de un triángulo y uno de los interiores no adyacentes es notable ($\frac{\pi}{6}$), el otro interior no adyacente es la diferencia ($\frac{5}{12}\pi - \frac{\pi}{6} = \frac{\pi}{4}$) y se evitan las fórmulas de adición. Después, comprobar que el punto cae en el segmento indicado.
+\end{LoQueTeLlevas}

@@ -1,0 +1,40 @@
+% =====================================================================
+%  Herramienta · Ecuaciones con radicales y raíces extrañas (ALG.RAD)
+%  Va ANTES del primer oficial de su sub-tema (MEXT 2017 · Sección 1 · Pregunta 3). Anatomía:
+%  Resultado · Demostración · Cuándo sirve en el examen · Cuándo no sirve.
+%  Modelo: contenido/herramientas/CAL.TANGEN/.
+% =====================================================================
+\begin{Herramienta}
+\begin{Resultado}
+Sean $A$ y $B$ expresiones reales. Entonces
+\[ \sqrt{A} = B \iff A = B^2 \ \text{y}\ B \ge 0. \]
+Con un solo radical, la condición $A \ge 0$ no hace falta escribirla: la garantiza $A = B^2$. Elevar al cuadrado sin la condición $B \ge 0$ añade las soluciones de $\sqrt{A} = -B$, que son las \idea{raíces extrañas}. En general, si $U, V \ge 0$,
+\[ U = V \iff U^2 = V^2, \qquad U \le V \iff U^2 \le V^2, \]
+de modo que antes de cada elevación al cuadrado se anota que los dos miembros son no negativos. Con dos o más radicales (o con radicales anidados) se usa, para $P, Q \ge 0$,
+\[ \bigl(\sqrt{P} + \sqrt{Q}\bigr)^2 = P + Q + 2\sqrt{PQ}, \]
+y se eleva al cuadrado las veces que haga falta. Una suma de raíces ya es no negativa: $\sqrt{P} + \sqrt{Q} = C$ exige $C \ge 0$ y el dominio $P, Q \ge 0$, que debe comprobarse en la solución para todos los radicandos originales.
+\end{Resultado}
+
+\begin{Demostracion}
+\begin{Cuenta}
+\F{Si $\sqrt{A} = B$, entonces $B \ge 0$ y $A = \bigl(\sqrt{A}\bigr)^2 = B^2$}{$\sqrt{A}$ denota la raíz no negativa}
+\F{Si $A = B^2$ y $B \ge 0$, entonces $\sqrt{A} = \sqrt{B^2} = |B| = B$}{$\sqrt{B^2} = |B|$ para todo $B$ real}
+\F{Sin la condición: $A = B^2 \iff \sqrt{A} = |B| \iff \sqrt{A} = B$ o $\sqrt{A} = -B$}{la ecuación elevada al cuadrado junta las dos}
+\F{$U^2 - V^2 = (U - V)(U + V)$, con $U + V \ge 0$ y $U + V = 0$ solo si $U = V = 0$}{diferencia de cuadrados}
+\F{Por tanto, $U^2 = V^2 \iff U = V$ y $U^2 \le V^2 \iff U \le V$}{$U + V > 0$, salvo $U = V = 0$}
+\F{\Ini{\bigl(\sqrt{P} + \sqrt{Q}\bigr)^2}{= P + 2\sqrt{P}\sqrt{Q} + Q}}{cuadrado de una suma}
+\F{\Sig{= P + Q + 2\sqrt{PQ}}\FinDemostracion}{$\sqrt{P}\sqrt{Q} = \sqrt{PQ}$ si $P, Q \ge 0$}
+\end{Cuenta}
+\end{Demostracion}
+
+\begin{CuandoSirve}
+\item Una raíz cuadrada igualada a una expresión en la incógnita: se eleva al cuadrado, se resuelve la ecuación polinómica y se conservan solo las soluciones con $B \ge 0$. La condición se comprueba con una desigualdad, sin sustituir radicales.
+\item Una suma de radicales conjugados, $\sqrt{m + \sqrt{a}} + \sqrt{m - \sqrt{a}}$: al elevar al cuadrado, el doble producto es $2\sqrt{m^2 - a}$ y el radical interior desaparece.
+\item Entre cantidades no negativas, elevar al cuadrado conserva también el orden: reduce condiciones con raíces, como en el inciso (1) de \VerProblema{B2020-2}, donde $\sqrt{a} \ge \sqrt{b} + \sqrt{c} \iff a \ge b + c + 2\sqrt{bc}$, y permite comparar números con radicales, como en \VerProblema{B2025-1-1}.
+\item Como comprobación: una raíz extraña incumple la condición de signo de algún paso en que se elevó al cuadrado, o deja negativo algún radicando original. Con un solo radical basta $B \ge 0$. Con varios, mirar el dominio de la ecuación original no basta: $\sqrt{2x + 1} - \sqrt{x + 4} = 1$ lleva a $x - 4 = 2\sqrt{x + 4}$ y a $x = 0$ o $x = 12$, y $x = 0$ deja positivos todos los radicandos; de las condiciones de signo y de dominio, solo $x - 4 \ge 0$ lo descarta (al sustituir, $1 - 2 = -1 \neq 1$). Si no se anotó la condición de cada paso, lo más seguro es sustituir.
+\end{CuandoSirve}
+
+\begin{CuandoNoSirve}
+Si los radicales tienen índices distintos y elevar al cuadrado no reduce su número, como en $\sqrt{x} + \sqrt[4]{x} = 6$, cuyo cuadrado es $x + 2\sqrt[4]{x^3} + \sqrt{x} = 36$, conviene el cambio $t = \sqrt[4]{x}$ con la condición $t \ge 0$: como $\sqrt{x} = t^2$, queda $t^2 + t - 6 = 0$, de raíces $t = 2$ y $t = -3$, y solo vale $t = 2$, es decir, $x = 2^4 = 16$. Con raíces cúbicas no hay raíces extrañas: $\sqrt[3]{A} = B \iff A = B^3$, porque elevar al cubo es una operación reversible. Con desigualdades la equivalencia cambia: $\sqrt{A} \le B \iff A \ge 0,\ B \ge 0$ y $A \le B^2$, y la condición $A \ge 0$ ya no es gratuita.
+\end{CuandoNoSirve}
+\end{Herramienta}

@@ -1,0 +1,10 @@
+{
+  "codigo": "GEO.SECANT",
+  "tipo": "herramienta",
+  "nombre": "Circunferencias secantes",
+  "estado": "terminado",
+  "figuras": [
+    "herramienta"
+  ],
+  "notas": ""
+}

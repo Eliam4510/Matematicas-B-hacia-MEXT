@@ -1,0 +1,71 @@
+% =====================================================================
+%  Solución · MEXT 2017 · Sección 1 · Pregunta 6 (B2017-1-6)
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Los comentarios «% verif» declaran los
+%  valores con los que verificar.py comprueba cada renglón.
+% =====================================================================
+\begin{Estrategia}
+Tres incógnitas y una sola ecuación parecen poco, pero el orden $x < y < z$ deja una única terna. MEXT evalúa que se reconozca ese hecho: como $1/x > 1/y > 1/z$, \idea{la menor incógnita queda acotada} (\VerHerramienta{ALG.ENT}). Con suma 1 la cota es $x < 3$, y $x = 1$ se descarta porque $1/1$ ya vale 1. Con $x$ fijo se repite el argumento para $y$, y $z$ se despeja. Al final se comprueban la ecuación y el orden estricto.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: x = 2; y = 3; z = 6
+\begin{Cuenta}
+\F{Como $x < y < z$ son naturales, $\dfrac{1}{x} > \dfrac{1}{y} > \dfrac{1}{z}$}{$t \mapsto 1/t$ decrece en los positivos}
+\F{\M{1 = \dfrac{1}{x} + \dfrac{1}{y} + \dfrac{1}{z} < \dfrac{3}{x}}, de donde $x < 3$}{cada sumando es menor que $1/x$, salvo el primero}
+\F{$x \neq 1$, porque $1/1 = 1$ y los otros dos sumandos son positivos; queda $x = 2$}{la suma superaría 1; único natural restante}
+\F{\M{\dfrac{1}{y} + \dfrac{1}{z} = 1 - \dfrac{1}{2} = \dfrac{1}{2}}, con $2 < y < z$}{sustituir $x = 2$}
+\F{\M{\dfrac{1}{2} = \dfrac{1}{y} + \dfrac{1}{z} < \dfrac{2}{y}}, de donde $y < 4$; con $2 < y < 4$ queda $y = 3$}{la misma acotación, con dos sumandos}
+\F{\M{\dfrac{1}{z} = \dfrac{1}{2} - \dfrac{1}{3} = \dfrac{1}{6}}, de donde $z = 6$}{despejar $z$; $6 > 3$}
+\F{Comprobación: $2 < 3 < 6$ y\newline
+   \M{\dfrac{1}{2} + \dfrac{1}{3} + \dfrac{1}{6} = \dfrac{3 + 2 + 1}{6} = 1}}{común denominador 6}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{2}\Valor{2}{3}\Valor{3}{6}}
+
+\begin{Discusion}
+\Apartado{Generalización}Si el enunciado pidiera $x \le y \le z$, la cota pasaría a $x \le 3$ y aparecerían tres ternas en lugar de una:
+% verif: limpiar
+\begin{Cuenta}
+% verif dato: x = 3; y = 3; z = 3
+\F{$x = 3$: $\frac{1}{y} + \frac{1}{z} = \frac{2}{3}$ con $y \ge 3$, y $\frac{2}{3} \le \frac{2}{y}$ da $y \le 3$: $y = z = 3$}{terna $(3, 3, 3)$}
+% verif dato: x = 2; y = 3; z = 6
+\F{$x = 2$: $\frac{1}{y} + \frac{1}{z} = \frac{1}{2}$ e $y \ne 2$, pues $\frac{1}{2} + \frac{1}{z} > \frac{1}{2}$; así $y \ge 3$, y $\frac{1}{2} \le \frac{2}{y}$ da $y \le 4$}{$1/z > 0$; la misma acotación}
+\F{$y = 3$ da $z = 6$; $y = 4$ da $z = 4$; ternas $(2, 3, 6)$ y $(2, 4, 4)$}{$\frac{1}{z} = \frac{1}{2} - \frac{1}{y}$, con $z \ge y$}
+\end{Cuenta}
+Las dos ternas nuevas, $(3, 3, 3)$ y $(2, 4, 4)$, repiten un número: el orden estricto del enunciado sirve justamente para que quede solo $(2, 3, 6)$.
+
+\Apartado{La matemática detrás}En una suma de recíprocos de naturales, las fracciones «egipcias», acotar el primer término deja una ecuación del mismo tipo con un sumando menos; por inducción, para cada $n$ y cada $c > 0$ hay solo un número finito de soluciones, aunque los denominadores crecen deprisa: $\frac{1}{2} + \frac{1}{3} + \frac{1}{7} + \frac{1}{42} = 1$.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · da una terna, no prueba que sea la única}
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\dfrac{1}{m} = \dfrac{1}{m + 1} + \dfrac{1}{m(m + 1)}}}{común denominador $m(m + 1)$}
+\F{\M{1 = \dfrac{1}{2} + \dfrac{1}{2} = \dfrac{1}{2} + \dfrac{1}{3} + \dfrac{1}{6}}, es decir, $(2, 3, 6)$}{la identidad, aplicada a $1/2$, parte la segunda mitad}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · acotar la menor incógnita y, al final, factorizar}
+% verif dato: x = 2; y = 3; z = 6
+\begin{Cuenta}
+\F{Con $x = 2$: \M{\dfrac{1}{y} + \dfrac{1}{z} = \dfrac{1}{2} \iff yz - 2y - 2z = 0}}{multiplicar por $2yz$}
+\F{\M{yz - 2y - 2z + 4 = 4 \iff (y - 2)(z - 2) = 4}}{sumar 4 a los dos miembros}
+\F{$0 < y - 2 < z - 2$, de donde $y - 2 = 1$ y $z - 2 = 4$}{de $4 = 1 \cdot 4 = 2 \cdot 2$ solo $1 \cdot 4$ tiene factores distintos}
+\end{Cuenta}
+El atajo basta si solo se piden las casillas, pues el enunciado asegura la unicidad; la doble acotación de la Solución (unos 2 min) prueba además que la terna es la única. La factorización conviene si la cota deja varios candidatos para $y$ o el orden no es estricto: es la técnica de \VerProblema{B2025-1-6}, con divisores de ambos signos en \VerProblema{B2012-1-5}; \VerProblema{B2008-1-5} también reduce a pocos casos y filtra.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Se parte de una descomposición conocida de 1, $\frac{1}{2} + \frac{1}{4} + \frac{1}{4} = 1$, y como la ecuación se cumple se responde $(x, y, z) = (2, 4, 4)$, sin mirar el orden.}
+\DondeError{La terna cumple la ecuación, pero no el orden: el enunciado exige $y < z$, y aquí $y = z = 4$. Con $x = 2$ y el orden estricto, $\frac{1}{y} + \frac{1}{z} = \frac{1}{2}$ con $2 < y < z$ solo admite $y = 3$ y $z = 6$: la segunda y la tercera casilla quedan mal.}
+\Comprobacion{Verificar en la terna final la ecuación y la cadena $x < y < z$: en $(2, 4, 4)$, $4 < 4$ es falsa; en $(2, 3, 6)$, $2 < 3 < 6$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Con $n \ge 2$ naturales $x_1 < \dots < x_n$ y suma de recíprocos $c$, la menor cumple $x_1 < n/c$ (y $x_1 > 1/c$): se acota la menor, se fija y se repite con la siguiente.
+\Regla Con $y$, $z$, $m$ naturales, $\frac{1}{y} + \frac{1}{z} = \frac{1}{m}$ equivale a $(y - m)(z - m) = m^2$; y la identidad $\frac{1}{m} = \frac{1}{m + 1} + \frac{1}{m(m + 1)}$ da el atajo $1 = \frac{1}{2} + \frac{1}{3} + \frac{1}{6}$.
+\Regla La terna final se comprueba en la ecuación y en el orden estricto: las ternas $(2, 4, 4)$ y $(3, 3, 3)$ cumplen la ecuación, pero no el enunciado.
+\end{LoQueTeLlevas}

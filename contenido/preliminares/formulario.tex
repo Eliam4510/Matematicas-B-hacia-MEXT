@@ -1,0 +1,843 @@
+% =====================================================================
+%  Parte 0 · Formulario (hojas de fórmulas por tema, al estilo del Chart)
+%  Cubre los temas de los
+%  125 problemas oficiales (datos/problemas.csv) y de las 72 Herramientas
+%  (datos/herramientas.csv), con prioridad a lo que el examen usa.
+%  API: clase/mextformulario.sty (\FTema, \FApartado, \FSub, \FFormula,
+%  \FY, \FTexto, \FNota, \FAtencion, \FRemite, FTabla).
+%  Verificación: contenido/preliminares/verificar_formulario.py
+%    · cada relación de cada fórmula se comprueba sola con SymPy
+%      (scripts/latexsym.py); \FY separa fórmulas independientes;
+%    · lo que no se interpreta solo lleva debajo «% verif: <expresión
+%      de Python/SymPy que debe valer True>»;
+%    · «% verif-exento: motivo» solo en definiciones y procedimientos.
+%  \FRemite solo nombra Herramientas que ya existen en contenido/herramientas/.
+%  Los temas 10 (Números complejos), 12 (Integrales, áreas y volúmenes),
+%  13 (Sucesiones) y 14 (Conteo, probabilidad y estadística) no tienen
+%  \FRemite.
+% =====================================================================
+\begin{Formulario}
+
+% ---------------------------------------------------------------------
+\FTema{Álgebra}
+
+\FApartado{Productos notables}
+\FFormula{(a \pm b)^2 = a^2 \pm 2ab + b^2}
+% verif: I((a+b)**2, a**2+2*a*b+b**2) and I((a-b)**2, a**2-2*a*b+b**2)
+\FFormula{(a \pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3}
+% verif: I((a+b)**3, a**3+3*a**2*b+3*a*b**2+b**3) and I((a-b)**3, a**3-3*a**2*b+3*a*b**2-b**3)
+\FFormula{a^3 \pm b^3 = (a \pm b)(a^2 \mp ab + b^2)}
+% verif: I(a**3+b**3, (a+b)*(a**2-a*b+b**2)) and I(a**3-b**3, (a-b)*(a**2+a*b+b**2))
+\FFormula{(a + b + c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca)}
+\FFormula{a^3 + b^3 + c^3 - 3abc = (a + b + c)(a^2 + b^2 + c^2 - ab - bc - ca)}
+
+\FApartado{Expresiones simétricas}
+\FSub{En la suma y el producto}
+\FFormula{a^2 + b^2 = (a + b)^2 - 2ab \FY (a - b)^2 = (a + b)^2 - 4ab}
+\FFormula{a^3 + b^3 = (a + b)^3 - 3ab(a + b)}
+\FSub{Un número y su inverso}
+\FFormula[$x \neq 0$]{x^2 + \frac{1}{x^2} = \Bigl(x + \frac{1}{x}\Bigr)^2 - 2 = \Bigl(x - \frac{1}{x}\Bigr)^2 + 2}
+\FFormula{x^3 + \frac{1}{x^3} = \Bigl(x + \frac{1}{x}\Bigr)^3 - 3\Bigl(x + \frac{1}{x}\Bigr)}
+\FTexto[$x$ real]{$t = x + \frac{1}{x} \Rightarrow |t| \ge 2$}
+% verif: I(Abs(x+1/x) - 2, (Abs(x)-1)**2/Abs(x), x=(-3,-0.2)) and I(Abs(x+1/x) - 2, (Abs(x)-1)**2/Abs(x))
+\FTexto{Ecuación recíproca: dividir entre $x^2$ y tomar $t = x + \frac{1}{x}$.}
+% verif: I((x**4+3*x**3+5*x**2+3*x+1)/x**2, (x+1/x)**2 - 2 + 3*(x+1/x) + 5)
+\FRemite{ALG.SIM}
+
+\FApartado{Radicales}
+\FFormula[$a$ real]{\sqrt{a^2} = |a|}
+% verif: sp.sqrt(a**2) == Abs(a) and sp.sqrt((-3)**2) == Abs(-3)
+\FFormula[$a, b \ge 0$]{\sqrt{a}\,\sqrt{b} = \sqrt{ab}}
+\FFormula[$a, b \ge 0$, $a \neq b$]{\frac{1}{\sqrt{a} + \sqrt{b}} = \frac{\sqrt{a} - \sqrt{b}}{a - b}}
+\FFormula[$a \ge b \ge 0$]{\sqrt{a + b \pm 2\sqrt{ab}} = \sqrt{a} \pm \sqrt{b}}
+% verif: I(sp.sqrt(ap+bp+2*sp.sqrt(ap*bp)), sp.sqrt(ap)+sp.sqrt(bp)) and I(sp.sqrt(a+b-2*sp.sqrt(a*b)), sp.sqrt(a)-sp.sqrt(b), a=(2,4), b=(0.1,1.9))
+\FTexto[raíces extrañas]{$\sqrt{A} = B \iff A = B^2$ y $B \ge 0$}
+% verif: sp.solveset(sp.sqrt(x+6) - x, x, sp.S.Reals) == sp.FiniteSet(3) and sp.solveset((x+6) - x**2, x, sp.S.Reals) == sp.FiniteSet(-2, 3)
+\FRemite{ALG.RAD,ALG.RACI}
+
+\FApartado{Valor absoluto}
+\FTexto[$a > 0$]{$|x| < a \iff -a < x < a$}
+% verif: sp.solveset(Abs(x) < ap, x, sp.S.Reals) == sp.Interval.open(-ap, ap)
+\FTexto[$a \ge 0$]{$|x| > a \iff x < -a$ o $x > a$}
+% verif: sp.solveset(Abs(x) > ap, x, sp.S.Reals) == sp.Union(sp.Interval.open(-sp.oo, -ap), sp.Interval.open(ap, sp.oo))
+\FTexto{$|A| < B \iff -B < A < B$}
+% verif: all((abs(u) < v) == (-v < u < v) for u in range(-4, 5) for v in range(-4, 5))
+\FFormula{|ab| = |a|\,|b| \FY |a + b| \le |a| + |b|}
+% verif: I(Abs(a*b), Abs(a)*Abs(b), a=(-3,3), b=(-3,3)) and all(abs(u+v) <= abs(u)+abs(v) for u in range(-4,5) for v in range(-4,5))
+\FRemite{ALG.VABS}
+
+\FApartado{Medias aritmética y geométrica}
+\FFormula[$a, b \ge 0$; igualdad si $a = b$]{\frac{a + b}{2} \ge \sqrt{ab}}
+% verif: I((ap+bp)/2 - sp.sqrt(ap*bp), (sp.sqrt(ap)-sp.sqrt(bp))**2/2)
+\FFormula[$a > 0$; igualdad si $a = 1$]{a + \frac{1}{a} \ge 2}
+% verif: I(ap + 1/ap - 2, (ap-1)**2/ap)
+\FFormula[$a, b, c \ge 0$; igualdad si $a = b = c$]{\frac{a + b + c}{3} \ge \sqrt[3]{abc}}
+% verif: I(u**3+v**3+w**3-3*u*v*w, (u+v+w)*((u-v)**2+(v-w)**2+(w-u)**2)/2)
+\FAtencion{La cota es el máximo o el mínimo solo si la igualdad se alcanza en el dominio.}
+% verif-exento: advertencia de uso, sin relación que comprobar
+\FRemite{ALG.AMGM}
+
+\FApartado{Condiciones y funciones}
+\FTexto{$p \Rightarrow q$: $p$ es suficiente para $q$; $q$ es necesaria para $p$.}
+% verif-exento: definición
+\FTexto[$P$, $Q$: conjuntos de verdad]{$p \Rightarrow q \iff P \subseteq Q$}
+% verif-exento: definición
+\FTexto{$p \Rightarrow q$ equivale a su contrapositiva $\bar{q} \Rightarrow \bar{p}$, no a su recíproca $q \Rightarrow p$.}
+% verif: all(((not p_) or q_) == (q_ or (not p_)) for p_ in (True, False) for q_ in (True, False)) and not all(((not p_) or q_) == ((not q_) or p_) for p_ in (True, False) for q_ in (True, False))
+\FFormula[$f$ inyectiva]{(f \circ g)(x) = f\bigl(g(x)\bigr) \FY y = f(x) \iff x = f^{-1}(y)}
+% verif-exento: definiciones de composición e inversa
+\FFormula[$ad - bc \neq 0$; $x \neq \frac{a}{c}$ ($c \neq 0$)]{f(x) = \frac{ax + b}{cx + d} \;\Rightarrow\; f^{-1}(x) = \frac{dx - b}{-cx + a}}
+% verif: I(((a*x+b)/(c*x+d)).subs(x, (d*x-b)/(-c*x+a)), x)
+\FTexto{$f$ creciente en $[m, M]$: mínimo $f(m)$, máximo $f(M)$.}
+% verif-exento: consecuencia directa de la definición de monotonía
+\FRemite{ALG.LOGICA,ALG.COMP,ALG.MONO}
+
+% ---------------------------------------------------------------------
+\FTema{Polinomios y ecuaciones}
+
+\FApartado{División y teorema del resto}
+\FFormula[grado de $R <$ grado de $A$]{P(x) = A(x)\,Q(x) + R(x)}
+% verif: sp.degree(sp.rem(x**5+2*x+1, x**2+x+1, x), x) < 2 and I(sp.quo(x**5+2*x+1, x**2+x+1, x)*(x**2+x+1) + sp.rem(x**5+2*x+1, x**2+x+1, x), x**5+2*x+1)
+\FTexto{Resto entre $x - a$: $P(a)$; entre $ax + b$: $P\bigl(-\frac{b}{a}\bigr)$}
+% verif: sp.rem(x**4-3*x+7, x-2, x) == (x**4-3*x+7).subs(x, 2) and sp.rem(x**4-3*x+7, 3*x+2, x) == (x**4-3*x+7).subs(x, sp.Rational(-2, 3))
+\FTexto{$x - a$ divide a $P(x) \iff P(a) = 0$}
+% verif: sp.rem(x**3-6*x**2+11*x-6, x-3, x) == 0 and (x**3-6*x**2+11*x-6).subs(x, 3) == 0
+\FTexto[$a \neq b$]{Resto entre $(x - a)(x - b)$: $px + q$, con $pa + q = P(a)$ y $pb + q = P(b)$}
+% verif: I(sp.rem(x**5+x+1, (x-2)*(x+1), x).subs(x, 2), (x**5+x+1).subs(x, 2)) and I(sp.rem(x**5+x+1, (x-2)*(x+1), x).subs(x, -1), (x**5+x+1).subs(x, -1))
+\FTexto{$(x - r)^2$ divide a $P(x) \iff P(r) = P'(r) = 0$}
+% verif: (lambda P: P.subs(x, 1) == 0 and sp.diff(P, x).subs(x, 1) == 0 and sp.rem(P, (x-1)**2, x) == 0)(x**3 - 3*x + 2)
+\FTexto*[coeficientes enteros]{Raíces racionales posibles de $a_nx^n + \cdots + a_0$:}
+% verif-exento: hipótesis de la fórmula que sigue
+\FFormula{\pm\frac{\text{divisor de } a_0}{\text{divisor de } a_n}}
+% verif: set(r for r in sp.roots(6*x**3 - 5*x**2 - 2*x + 1, x) if r.is_rational) <= set(sp.Rational(s*p, q) for s in (1, -1) for p in sp.divisors(1) for q in sp.divisors(6))
+\FRemite{ALG.RESTO}
+
+\FApartado{Polinomio mínimo de un radical}
+\FFormula{\alpha = \sqrt{p} + \sqrt{q} \;\Rightarrow\; (\alpha^2 - p - q)^2 = 4pq}
+% verif: I(((sp.sqrt(ap)+sp.sqrt(bp))**2 - ap - bp)**2, 4*ap*bp)
+\FFormula{\alpha = \sqrt{2} + \sqrt{3} \;\Rightarrow\; \alpha^4 - 10\alpha^2 + 1 = 0}
+% verif: sp.expand((sp.sqrt(2)+sp.sqrt(3))**4 - 10*(sp.sqrt(2)+sp.sqrt(3))**2 + 1) == 0
+\FTexto[$M(\alpha) = 0$; $M$, $P$ racionales]{$P(x) = M(x)\,Q(x) + R(x) \Rightarrow P(\alpha) = R(\alpha)$}
+% verif: (lambda P, M: sp.simplify(P.subs(x, sp.sqrt(2)+sp.sqrt(3)) - sp.rem(P, M, x).subs(x, sp.sqrt(2)+sp.sqrt(3))) == 0)(x**6 + 2*x**3 - x + 4, x**4 - 10*x**2 + 1)
+\FRemite{ALG.PMIN}
+
+\FApartado{Raíces y coeficientes de una cúbica}
+\FTexto*{Raíces $\alpha$, $\beta$, $\gamma$ de $ax^3 + bx^2 + cx + d = 0$:}
+% verif-exento: hipótesis de las fórmulas que siguen
+\FFormula{\alpha + \beta + \gamma = -\frac{b}{a} \FY \alpha\beta + \beta\gamma + \gamma\alpha = \frac{c}{a} \FY \alpha\beta\gamma = -\frac{d}{a}}
+% verif: (lambda E: I(E.coeff(x, 2), -a*(u+v+w)) and I(E.coeff(x, 1), a*(u*v+v*w+w*u)) and I(E.coeff(x, 0), -a*u*v*w))(sp.expand(a*(x-u)*(x-v)*(x-w)))
+\FTexto{Cúbica y recta no vertical: las tres abscisas de corte, con multiplicidad, suman $-\frac{b}{a}$.}
+% verif: sp.expand(a*x**3+b*x**2+c*x+d - (m*x+n)).coeff(x, 2) == b
+\FRemite{ALG.VIETA3}
+
+\FApartado{Binomio de Newton}
+\FFormula[$n \ge 0$ entero]{(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^k}
+% verif: all(sp.expand((a+b)**n_ - sum(sp.binomial(n_, k_)*a**(n_-k_)*b**k_ for k_ in range(n_+1))) == 0 for n_ in range(1, 9))
+\FFormula{\binom{n}{k} = \frac{n!}{k!\,(n - k)!} = \binom{n}{n - k}}
+% verif: all(sp.binomial(n_, k_) == sp.factorial(n_)/(sp.factorial(k_)*sp.factorial(n_-k_)) == sp.binomial(n_, n_-k_) for n_ in range(10) for k_ in range(n_+1))
+\FFormula[$1 \le k \le n - 1$]{\binom{n}{k} = \binom{n - 1}{k - 1} + \binom{n - 1}{k}}
+% verif: all(sp.binomial(n_, k_) == sp.binomial(n_-1, k_-1) + sp.binomial(n_-1, k_) for n_ in range(2, 12) for k_ in range(1, n_))
+\FFormula{\sum_{k=0}^{n} \binom{n}{k} = 2^n}
+% verif: all(sum(sp.binomial(n_, k_) for k_ in range(n_+1)) == 2**n_ for n_ in range(12))
+\FRemite{ALG.BINOM}
+
+% ---------------------------------------------------------------------
+\FTema{Números enteros}
+
+\FApartado{Divisores}
+\FTexto*{Con $n \ge 2$, $n = p_1^{a_1} \cdots p_k^{a_k}$ (primos distintos, $a_i \ge 1$):}
+% verif-exento: hipótesis de las fórmulas que siguen
+\FFormula[número de divisores]{\tau(n) = (a_1 + 1)(a_2 + 1) \cdots (a_k + 1)}
+% verif: all(len(sp.divisors(n_)) == sp.prod([e + 1 for e in sp.factorint(n_).values()]) for n_ in range(1, 400))
+\FFormula[suma de divisores]{\sigma(n) = \prod_i \bigl(1 + p_i + \cdots + p_i^{a_i}\bigr) = \prod_i \frac{p_i^{a_i + 1} - 1}{p_i - 1}}
+% verif: all(sum(sp.divisors(n_)) == sp.prod([sum(p_**j_ for j_ in range(e + 1)) for p_, e in sp.factorint(n_).items()]) == sp.prod([(p_**(e+1) - 1)//(p_ - 1) for p_, e in sp.factorint(n_).items()]) for n_ in range(1, 400))
+\FTexto[$a, b > 0$]{$\operatorname{mcd}(a, b) \cdot \operatorname{mcm}(a, b) = ab$}
+% verif: all(sp.gcd(u_, v_)*sp.lcm(u_, v_) == u_*v_ for u_ in range(1, 60) for v_ in range(1, 60))
+\FTexto[$g = \operatorname{mcd}(a, b)$]{$a = ga'$, $b = gb'$ con $\operatorname{mcd}(a', b') = 1$}
+% verif: all(sp.gcd(u_//sp.gcd(u_, v_), v_//sp.gcd(u_, v_)) == 1 for u_ in range(1, 60) for v_ in range(1, 60))
+\FTexto{Un primo $p = uv$ con $u$, $v$ enteros $\Rightarrow u = \pm 1$ o $v = \pm 1$}
+% verif: all(any(abs(f_) == 1 for f_ in (u_, p_//u_)) for p_ in sp.primerange(2, 200) for u_ in (1, -1, p_, -p_))
+\FRemite{ALG.DIV}
+
+\FApartado{Ecuaciones en enteros}
+\FFormula{m^2 - k^2 = (m - k)(m + k)}
+\FFormula{xy - qx - py = (x - p)(y - q) - pq}
+% verif: I((x-p)*(y-q) - p*q, x*y - q*x - p*y)
+\FTexto[$0 < x \le y \le z$]{Acotar: $\frac{1}{x} + \frac{1}{y} + \frac{1}{z} \le \frac{3}{x}$}
+% verif: all(sp.Rational(1, u_) + sp.Rational(1, v_) + sp.Rational(1, w_) <= sp.Rational(3, u_) for u_ in range(1, 9) for v_ in range(u_, 9) for w_ in range(v_, 9))
+\FTexto{$ax + by = c$ tiene soluciones enteras $\iff \operatorname{mcd}(a, b)$ divide a $c$}
+% verif: all((any((c_ - a_*x_) % b_ == 0 for x_ in range(-40, 41))) == (c_ % sp.gcd(a_, b_) == 0) for a_ in range(1, 9) for b_ in range(1, 9) for c_ in range(0, 20))
+\FTexto[$a \equiv b \pmod{m}$]{$a + c \equiv b + c$, \ $ac \equiv bc$, \ $a^k \equiv b^k$}
+% verif: all(((u_+c_) - (v_+c_)) % 7 == 0 and (u_*c_ - v_*c_) % 7 == 0 and (u_**3 - v_**3) % 7 == 0 for u_ in range(30) for v_ in range(30) if (u_ - v_) % 7 == 0 for c_ in range(5))
+\FRemite{ALG.ENT}
+
+% ---------------------------------------------------------------------
+\FTema{Funciones cuadráticas}
+
+\FApartado{Forma canónica y vértice}
+\FFormula[$a \neq 0$]{ax^2 + bx + c = a\Bigl(x + \frac{b}{2a}\Bigr)^2 - \frac{b^2 - 4ac}{4a}}
+\FTexto{Vértice $\Bigl(-\frac{b}{2a},\, -\frac{b^2 - 4ac}{4a}\Bigr)$; eje $x = -\frac{b}{2a}$}
+% verif: sp.solve(sp.diff(a*x**2+b*x+c, x), x) == [-b/(2*a)] and I((a*x**2+b*x+c).subs(x, -b/(2*a)), -(b**2-4*a*c)/(4*a))
+\FTexto[traslación $(p, q)$]{$y = f(x) \;\to\; y - q = f(x - p)$}
+% verif: (lambda f: I(f(x - 2) + 3 - (2*(x-2)**2 + 3), 0))(lambda s: 2*s**2)
+\FTexto{En $m \le x \le M$: situar el eje respecto del intervalo.}
+% verif-exento: procedimiento
+\FRemite{CUA.VERT}
+
+\FApartado{Fórmula general y discriminante}
+\FFormula{x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}}
+% verif: all(I((a*x**2+b*x+c).subs(x, (-b + s_*sp.sqrt(b**2-4*a*c))/(2*a)), 0, b=(4,6), a=(0.2,1), c=(0.2,1)) for s_ in (1, -1))
+\FFormula[$b = 2b'$]{x = \frac{-b' \pm \sqrt{b'^2 - ac}}{a}}
+% verif: I((-2*b + sp.sqrt(4*b**2 - 4*a*c))/(2*a), (-b + sp.sqrt(b**2 - a*c))/a, b=(3,5), a=(0.2,1), c=(0.2,1)) and I((-2*b - sp.sqrt(4*b**2 - 4*a*c))/(2*a), (-b - sp.sqrt(b**2 - a*c))/a, b=(3,5), a=(0.2,1), c=(0.2,1))
+\FSub{$D = b^2 - 4ac$}
+\FTexto{$D > 0$: dos raíces reales; $D = 0$: una doble; $D < 0$: ninguna real}
+% verif: len(sp.solveset(x**2 - 3*x + 1, x, sp.S.Reals)) == 2 and sp.solveset(x**2 - 4*x + 4, x, sp.S.Reals) == sp.FiniteSet(2) and sp.solveset(x**2 + x + 1, x, sp.S.Reals) == sp.S.EmptySet
+\FTexto[recta no vertical]{Recta tangente a la parábola $\iff D = 0$ en la ecuación de corte}
+% verif: sp.discriminant(x**2 - (2*x - 1), x) == 0 and sp.solveset(x**2 - (2*x - 1), x, sp.S.Reals) == sp.FiniteSet(1)
+\FRemite{CUA.DISC}
+
+\FApartado{Raíces y coeficientes}
+\FTexto*{Raíces $\alpha$, $\beta$ de $ax^2 + bx + c = 0$:}
+% verif-exento: hipótesis de las fórmulas que siguen
+\FFormula{\alpha + \beta = -\frac{b}{a} \FY \alpha\beta = \frac{c}{a}}
+% verif: (lambda E: I(E.coeff(x, 1), -a*(u+v)) and I(E.coeff(x, 0), a*u*v))(sp.expand(a*(x-u)*(x-v)))
+\FFormula{ax^2 + bx + c = a(x - \alpha)(x - \beta)}
+% verif: (lambda r: I(a*(x-r[0])*(x-r[1]), a*x**2+b*x+c, b=(4,6), a=(0.2,1), c=(0.2,1)))(sp.solve(a*x**2+b*x+c, x))
+\FFormula{(\alpha - \beta)^2 = (\alpha + \beta)^2 - 4\alpha\beta \FY |\alpha - \beta| = \frac{\sqrt{D}}{|a|}}
+% verif: I((u-v)**2, (u+v)**2 - 4*u*v) and (lambda r: I(Abs(r[0]-r[1]), sp.sqrt(b**2-4*a*c)/Abs(a), b=(4,6), a=(0.2,1), c=(0.2,1)))(sp.solve(a*x**2+b*x+c, x))
+\FTexto{$\alpha + \beta = s$, $\alpha\beta = p \iff \alpha$, $\beta$ son raíces de $x^2 - sx + p = 0$}
+% verif: I(sp.expand((x-u)*(x-v)), x**2 - (u+v)*x + u*v)
+\FAtencion{Valen también con raíces no reales.}
+% verif: (lambda r: sp.simplify(r[0] + r[1]) == -1 and sp.simplify(r[0]*r[1]) == 1)(list(sp.roots(sp.Poly(x**2 + x + 1, x)).keys()))
+\FRemite{CUA.VIETA}
+
+\FApartado{Desigualdades cuadráticas}
+\FSub{$a > 0$, $D > 0$, raíces $\alpha < \beta$}
+\FTexto{$a(x - \alpha)(x - \beta) < 0 \iff \alpha < x < \beta$}
+% verif: sp.solveset(2*(x-1)*(x-4) < 0, x, sp.S.Reals) == sp.Interval.open(1, 4)
+\FTexto{$a(x - \alpha)(x - \beta) > 0 \iff x < \alpha$ o $x > \beta$}
+% verif: sp.solveset(2*(x-1)*(x-4) > 0, x, sp.S.Reals) == sp.Union(sp.Interval.open(-sp.oo, 1), sp.Interval.open(4, sp.oo))
+\FTexto{$ax^2 + bx + c > 0$ para todo $x \iff a > 0$ y $D < 0$}
+% verif: sp.solveset(x**2 + x + 1 > 0, x, sp.S.Reals) == sp.S.Reals and sp.solveset(x**2 + 3*x + 1 > 0, x, sp.S.Reals) != sp.S.Reals
+\FSub{Raíces de $f(x) = ax^2 + bx + c$ ($a > 0$) y un número $k$}
+\FTexto{Una a cada lado de $k \iff f(k) < 0$}
+% verif: all(((x**2 - s_*x + p_).subs(x, 1) < 0) == (s_**2 - 4*p_ > 0 and min(sp.N(r_) for r_ in sp.solve(x**2 - s_*x + p_, x)) < 1 < max(sp.N(r_) for r_ in sp.solve(x**2 - s_*x + p_, x))) for s_ in range(-6, 9) for p_ in range(-6, 12))
+\FTexto{Ambas mayores que $k \iff D \ge 0$, $-\frac{b}{2a} > k$ y $f(k) > 0$}
+% verif: all((all(r_ > 1 for r_ in sp.solve(x**2 - s_*x + p_, x)) if s_**2 - 4*p_ >= 0 else None) == ((s_**2 - 4*p_ >= 0 and sp.Rational(s_, 2) > 1 and 1 - s_ + p_ > 0) if s_**2 - 4*p_ >= 0 else None) for s_ in range(-6, 9) for p_ in range(-6, 12))
+\FRemite{CUA.DESIG}
+
+% ---------------------------------------------------------------------
+\FTema{Exponentes y logaritmos}
+
+\FApartado{Leyes de los exponentes}
+\FTexto[$a, b > 0$; $r, s$ reales]{$a^r a^s = a^{r + s}$, \ $(a^r)^s = a^{rs}$, \ $(ab)^r = a^r b^r$}
+% verif: I(ap**r*ap**s, ap**(r+s)) and I((ap**r)**s, ap**(r*s)) and I((ap*bp)**r, ap**r*bp**r)
+\FTexto[$n \ge 2$ entero]{$a^{-r} = \frac{1}{a^r}$, \ $a^0 = 1$, \ $a^{\frac{m}{n}} = \sqrt[n]{a^m}$}
+% verif: I(ap**(-r), 1/ap**r) and ap**0 == 1 and I(ap**(m/n), sp.root(ap**m, n))
+\FTexto[$a > 0$, $a \neq 1$]{$a^x = a^y \iff x = y$}
+% verif: sp.solveset(2**x - 2**3, x, sp.S.Reals) == sp.FiniteSet(3)
+\FAtencion{Con $t = a^x$, solo valen las raíces $t > 0$.}
+% verif: sp.solveset(4*t**2 + 3*t - 1, t, sp.Interval.open(0, sp.oo)) == sp.FiniteSet(sp.Rational(1, 4)) and sp.solveset(4*t**2 + 3*t - 1, t, sp.S.Reals) == sp.FiniteSet(-1, sp.Rational(1, 4))
+\FRemite{EXP.ECEXP}
+
+\FApartado{Logaritmos}
+\FTexto[$a > 0$, $a \neq 1$, $M > 0$]{$a^x = M \iff x = \log_a M$}
+% verif: I(ap**(sp.log(Mp)/sp.log(ap)), Mp)
+\FFormula{\log_a 1 = 0 \FY \log_a a = 1 \FY a^{\log_a M} = M}
+\FFormula[$M, N > 0$]{\log_a MN = \log_a M + \log_a N}
+\FFormula[$M, N > 0$; $r$ real]{\log_a \frac{M}{N} = \log_a M - \log_a N \FY \log_a M^r = r\log_a M}
+\FRemite{LOG.PROP}
+
+\FApartado{Cambio de base}
+\FFormula[$a, b, c > 0$; $a, c \neq 1$]{\log_a b = \frac{\log_c b}{\log_c a}}
+\FFormula[$a, b \neq 1$]{\log_a b \cdot \log_b c = \log_a c \FY \log_a b = \frac{1}{\log_b a}}
+\FFormula[$n \neq 0$; $b \neq 1$ en la segunda]{\log_{a^n} b^m = \frac{m}{n}\log_a b \FY a^{\log_b c} = c^{\log_b a}}
+\FRemite{LOG.BASE}
+
+\FApartado{Ecuaciones e inecuaciones}
+\FAtencion{Primero el dominio: argumentos positivos; bases positivas y distintas de 1. Con logaritmos anidados, cada capa exige el suyo.}
+% verif-exento: advertencia de procedimiento
+\FTexto[$a > 1$]{$\log_a x < \log_a y \iff 0 < x < y$}
+% verif: sp.solveset(sp.log(x, 2) < sp.log(5, 2), x, sp.Interval.open(0, sp.oo)) == sp.Interval.open(0, 5)
+\FTexto[$0 < a < 1$]{$\log_a x < \log_a y \iff x > y > 0$}
+% verif: sp.solveset(sp.log(x)/sp.log(sp.Rational(1, 2)) < sp.log(5)/sp.log(sp.Rational(1, 2)), x, sp.Interval.open(0, sp.oo)) == sp.Interval.open(5, sp.oo)
+\FTexto{Con $a^x < a^y$, igual: el sentido se conserva si $a > 1$ y se invierte si $0 < a < 1$.}
+% verif: sp.solveset(2**x < 2**3, x, sp.S.Reals) == sp.Interval.open(-sp.oo, 3) and sp.solveset(sp.Rational(1, 2)**x < sp.Rational(1, 2)**3, x, sp.S.Reals) == sp.Interval.open(3, sp.oo)
+\FRemite{LOG.ECLOG,LOG.INEC}
+
+\FApartado{Número de cifras y comparaciones}
+\FTexto[$N \ge 1$]{$N$ tiene $n$ cifras $\iff n - 1 \le \log_{10} N < n$}
+% verif: all(len(str(N_)) == sp.floor(sp.log(N_, 10)) + 1 for N_ in list(range(1, 2000)) + [6**100, 2**64, 10**12, 10**12 - 1])
+\FTexto{Primera cifra $k \iff \log_{10} k \le$ parte decimal de $\log_{10} N < \log_{10}(k + 1)$}
+% verif: all(int(str(N_)[0]) == next(k_ for k_ in range(1, 10) if sp.log(k_, 10) <= sp.log(N_, 10) - sp.floor(sp.log(N_, 10)) < sp.log(k_ + 1, 10)) for N_ in [6**100, 7**50, 3**40, 2**64, 999, 1000, 4567])
+\FTexto[$0 < N < 1$]{Primera cifra no nula en el decimal $n \iff -n \le \log_{10} N < -n + 1$}
+% verif: all(-n_ <= sp.log(sp.Rational(d_, 10**n_), 10) < -n_ + 1 for n_ in range(1, 8) for d_ in range(1, 10))
+\FFormula{\log_{10} 2 \approx 0.3010 \FY \log_{10} 3 \approx 0.4771 \FY \log_{10} 7 \approx 0.8451}
+\FFormula{\log_{10} 5 = 1 - \log_{10} 2}
+\FTexto*[$A, B > 0$; $n > 0$]{Comparar positivos:}
+% verif-exento: hipótesis de las fórmulas que siguen
+\FFormula{A < B \iff A^n < B^n}
+% verif: all(((A_ < B_) == (A_**3 < B_**3) == (A_**sp.Rational(1, 2) < B_**sp.Rational(1, 2))) for A_ in (sp.Rational(1, 3), 2, sp.sqrt(3), 7) for B_ in (sp.Rational(1, 2), 3, sp.sqrt(2), 5))
+\FFormula{A < B \iff \log_{10} A < \log_{10} B}
+% verif: all(((A_ < B_) == (A_**3 < B_**3) == (sp.log(A_, 10) < sp.log(B_, 10))) for A_ in (sp.Rational(1, 3), 2, sp.sqrt(3), 7) for B_ in (sp.Rational(1, 2), 3, sp.sqrt(2), 5))
+\FRemite{LOG.DIG,LOG.COMPAR}
+
+% ---------------------------------------------------------------------
+\FTema{Trigonometría}
+
+\FApartado{Relaciones fundamentales}
+\FFormula{\sin^2\theta + \cos^2\theta = 1 \FY \tan\theta = \frac{\sin\theta}{\cos\theta}}
+\FFormula[$\cos\theta \neq 0$]{1 + \tan^2\theta = \frac{1}{\cos^2\theta}}
+\begin{FTabla}{>{$}c<{$}|>{$}c<{$}>{$}c<{$}>{$}c<{$}>{$}c<{$}>{$}c<{$}}
+\theta & 0 & \frac{\pi}{6} & \frac{\pi}{4} & \frac{\pi}{3} & \frac{\pi}{2} \\ \hline
+\sin\theta & 0 & \frac{1}{2} & \frac{\sqrt{2}}{2} & \frac{\sqrt{3}}{2} & 1 \\
+\cos\theta & 1 & \frac{\sqrt{3}}{2} & \frac{\sqrt{2}}{2} & \frac{1}{2} & 0 \\
+\tan\theta & 0 & \frac{\sqrt{3}}{3} & 1 & \sqrt{3} & \text{---} \\
+\end{FTabla}
+% verif: [sp.sin(s_) for s_ in (0, sp.pi/6, sp.pi/4, sp.pi/3, sp.pi/2)] == [0, sp.Rational(1, 2), sp.sqrt(2)/2, sp.sqrt(3)/2, 1]
+% verif: [sp.cos(s_) for s_ in (0, sp.pi/6, sp.pi/4, sp.pi/3, sp.pi/2)] == [1, sp.sqrt(3)/2, sp.sqrt(2)/2, sp.Rational(1, 2), 0]
+% verif: [sp.tan(s_) for s_ in (0, sp.pi/6, sp.pi/4, sp.pi/3)] == [0, sp.sqrt(3)/3, 1, sp.sqrt(3)] and sp.tan(sp.pi/2) == sp.zoo
+\FSub{Reducción}
+\FFormula{\sin(-\theta) = -\sin\theta \FY \cos(-\theta) = \cos\theta}
+\FFormula{\sin(\pi - \theta) = \sin\theta \FY \cos(\pi - \theta) = -\cos\theta}
+\FFormula{\sin\Bigl(\frac{\pi}{2} - \theta\Bigr) = \cos\theta \FY \cos\Bigl(\frac{\pi}{2} - \theta\Bigr) = \sin\theta}
+\FFormula{\sin(\theta + \pi) = -\sin\theta \FY \cos(\theta + \pi) = -\cos\theta \FY \tan(\theta + \pi) = \tan\theta}
+\FSub{Seno más coseno}
+\FFormula{(\sin\theta \pm \cos\theta)^2 = 1 \pm 2\sin\theta\cos\theta}
+% verif: I((sp.sin(th)+sp.cos(th))**2, 1 + 2*sp.sin(th)*sp.cos(th)) and I((sp.sin(th)-sp.cos(th))**2, 1 - 2*sp.sin(th)*sp.cos(th))
+\FTexto[$-\sqrt{2} \le t \le \sqrt{2}$]{$t = \sin\theta + \cos\theta \Rightarrow \sin\theta\cos\theta = \frac{t^2 - 1}{2}$}
+% verif: I(((sp.sin(th)+sp.cos(th))**2 - 1)/2, sp.sin(th)*sp.cos(th)) and sp.maximum(sp.sin(x)+sp.cos(x), x, sp.Interval(0, 2*sp.pi)) == sp.sqrt(2) and sp.minimum(sp.sin(x)+sp.cos(x), x, sp.Interval(0, 2*sp.pi)) == -sp.sqrt(2)
+\FRemite{TRI.PIT}
+
+\FApartado{Fórmulas de adición}
+\FFormula{\sin(\alpha \pm \beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta}
+% verif: I(sp.sin(al+be), sp.sin(al)*sp.cos(be) + sp.cos(al)*sp.sin(be)) and I(sp.sin(al-be), sp.sin(al)*sp.cos(be) - sp.cos(al)*sp.sin(be))
+\FFormula{\cos(\alpha \pm \beta) = \cos\alpha\cos\beta \mp \sin\alpha\sin\beta}
+% verif: I(sp.cos(al+be), sp.cos(al)*sp.cos(be) - sp.sin(al)*sp.sin(be)) and I(sp.cos(al-be), sp.cos(al)*sp.cos(be) + sp.sin(al)*sp.sin(be))
+\FFormula[$\cos\alpha\cos\beta\cos(\alpha \pm \beta) \neq 0$]{\tan(\alpha \pm \beta) = \frac{\tan\alpha \pm \tan\beta}{1 \mp \tan\alpha\tan\beta}}
+% verif: I(sp.tan(al+be), (sp.tan(al)+sp.tan(be))/(1-sp.tan(al)*sp.tan(be)), al=(0.1,0.6), be=(0.1,0.6)) and I(sp.tan(al-be), (sp.tan(al)-sp.tan(be))/(1+sp.tan(al)*sp.tan(be)), al=(0.1,0.6), be=(0.1,0.6))
+\FRemite{TRI.TANSUM}
+
+\FApartado{Ángulo doble, mitad y triple}
+\FFormula{\sin 2\alpha = 2\sin\alpha\cos\alpha}
+\FFormula{\cos 2\alpha = \cos^2\alpha - \sin^2\alpha}
+\FFormula{\cos 2\alpha = 2\cos^2\alpha - 1 = 1 - 2\sin^2\alpha}
+\FFormula[$\cos\alpha \neq 0$, $\cos 2\alpha \neq 0$]{\tan 2\alpha = \frac{2\tan\alpha}{1 - \tan^2\alpha}}
+% verif: I(sp.tan(2*al), 2*sp.tan(al)/(1 - sp.tan(al)**2), al=(0.1,0.7))
+\FFormula{\sin^2\frac{\alpha}{2} = \frac{1 - \cos\alpha}{2} \FY \cos^2\frac{\alpha}{2} = \frac{1 + \cos\alpha}{2}}
+\FFormula{\sin 3\alpha = 3\sin\alpha - 4\sin^3\alpha \FY \cos 3\alpha = 4\cos^3\alpha - 3\cos\alpha}
+\FRemite{TRI.DOBLE}
+
+\FApartado{Ángulo auxiliar}
+\FFormula[$(a, b) \neq (0, 0)$]{a\sin\theta + b\cos\theta = \sqrt{a^2 + b^2}\,\sin(\theta + \varphi)}
+% verif: I(sp.sqrt(a**2+b**2)*sp.sin(th + sp.atan2(b, a)), a*sp.sin(th) + b*sp.cos(th), a=(-3,3), b=(-3,3), th=(-3,3))
+\FFormula{\cos\varphi = \frac{a}{\sqrt{a^2 + b^2}} \FY \sin\varphi = \frac{b}{\sqrt{a^2 + b^2}}}
+% verif: I(sp.cos(sp.atan2(b, a)), a/sp.sqrt(a**2+b**2), a=(-3,3), b=(-3,3)) and I(sp.sin(sp.atan2(b, a)), b/sp.sqrt(a**2+b**2), a=(-3,3), b=(-3,3))
+\FTexto[$\theta$ real]{Máximo $\sqrt{a^2 + b^2}$, mínimo $-\sqrt{a^2 + b^2}$}
+% verif: sp.maximum(3*sp.sin(x) + 4*sp.cos(x), x, sp.Interval(0, 2*sp.pi)) == 5 and sp.minimum(3*sp.sin(x) + 4*sp.cos(x), x, sp.Interval(0, 2*sp.pi)) == -5
+\FAtencion{Con $\theta$ en un intervalo, primero el recorrido de $\theta + \varphi$.}
+% verif: sp.minimum(sp.sin(x) + sp.cos(x), x, sp.Interval(-sp.pi/2, sp.pi/2)) == -1
+\FTexto[$t$ en un subintervalo de ${[-1, 1]}$]{Solo $\sin x$: cuadrática en $t = \sin x$}
+% verif: sp.minimum((2 + t)*(5 - t), t, sp.Interval(-1, 1)) == 6 and sp.minimum((2 + sp.sin(x))*(5 - sp.sin(x)), x, sp.Interval(0, 2*sp.pi)) == 6
+\FRemite{TRI.MAXMIN}
+
+\FApartado{Producto y suma}
+\FFormula{\sin\alpha\cos\beta = \frac{1}{2}\bigl\{\sin(\alpha + \beta) + \sin(\alpha - \beta)\bigr\}}
+\FFormula{\cos\alpha\cos\beta = \frac{1}{2}\bigl\{\cos(\alpha + \beta) + \cos(\alpha - \beta)\bigr\}}
+\FFormula{\sin\alpha\sin\beta = -\frac{1}{2}\bigl\{\cos(\alpha + \beta) - \cos(\alpha - \beta)\bigr\}}
+\FFormula{\sin A + \sin B = 2\sin\frac{A + B}{2}\cos\frac{A - B}{2}}
+\FFormula{\sin A - \sin B = 2\cos\frac{A + B}{2}\sin\frac{A - B}{2}}
+\FFormula{\cos A + \cos B = 2\cos\frac{A + B}{2}\cos\frac{A - B}{2}}
+\FFormula{\cos A - \cos B = -2\sin\frac{A + B}{2}\sin\frac{A - B}{2}}
+
+\FApartado{Ecuaciones trigonométricas}
+\FTexto[$n$ entero]{$\sin x = \sin a \iff x = a + 2n\pi$ o $x = \pi - a + 2n\pi$}
+% verif: sp.solveset(sp.sin(x) - sp.sin(sp.pi/5), x, sp.Interval(0, 2*sp.pi, False, True)) == sp.FiniteSet(sp.pi/5, sp.pi - sp.pi/5)
+\FTexto{$\cos x = \cos a \iff x = \pm a + 2n\pi$}
+% verif: sp.solveset(sp.cos(x) - sp.cos(sp.pi/5), x, sp.Interval(0, 2*sp.pi, False, True)) == sp.FiniteSet(sp.pi/5, 2*sp.pi - sp.pi/5)
+\FTexto{$\tan x = \tan a \iff x = a + n\pi$}
+% verif: sp.solveset(sp.tan(x) - sp.tan(sp.pi/5), x, sp.Interval(0, 2*sp.pi, False, True)) == sp.FiniteSet(sp.pi/5, sp.pi + sp.pi/5)
+\FRemite{TRI.ECTRI}
+
+\FApartado{Ángulo entre dos rectas}
+\FTexto{Pendiente de una recta no vertical que forma el ángulo $\theta$ con el eje $x$: $m = \tan\theta$}
+% verif-exento: definición de pendiente
+\FFormula[$m_1 m_2 \neq -1$]{\tan\theta = \left|\frac{m_1 - m_2}{1 + m_1 m_2}\right|}
+% verif: I(sp.tan(sp.atan(a) - sp.atan(b)), (a - b)/(1 + a*b), a=(0.1,2), b=(0.1,2))
+\FTexto{Perpendiculares $\iff m_1 m_2 = -1$}
+% verif: I(sp.cos(sp.atan(a) - sp.atan(-1/a)), 0, a=(0.2,3))
+\FRemite{TRI.ANGREC}
+
+% ---------------------------------------------------------------------
+\FTema{Triángulos, círculos y sólidos}
+
+\FApartado{Leyes de senos y de cosenos}
+\FTexto*{Lados $a$, $b$, $c$ opuestos a A, B, C:}
+% verif-exento: notación
+\FFormula[$R$: circunradio]{\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R}
+% verif: (lambda Pt: all(sp.Abs(sp.N(dist(Pt[(i_+1) % 3], Pt[(i_+2) % 3])/sp.sin(ang(Pt[i_], Pt[(i_+1) % 3], Pt[(i_+2) % 3])) - 3, 30)) < 1e-20 for i_ in range(3)))([sp.Rational(3, 2)*P2(sp.cos(s_), sp.sin(s_)) for s_ in (sp.Rational(3, 10), sp.Rational(21, 10), 4)])
+\FFormula{a^2 = b^2 + c^2 - 2bc\cos A \FY \cos A = \frac{b^2 + c^2 - a^2}{2bc}}
+% verif: I(dist(P2(bp*sp.cos(th), bp*sp.sin(th)), P2(cp, 0))**2, bp**2 + cp**2 - 2*bp*cp*sp.cos(th), th=(0.1,3))
+\FTexto{A es obtuso $\iff a^2 > b^2 + c^2$}
+% verif: all((sp.cos(A_) < 0) == (2**2 + 3**2 - 12*sp.cos(A_) > 2**2 + 3**2) for A_ in (sp.pi/6, sp.pi/3, 2*sp.pi/3, 5*sp.pi/6))
+\FRemite{GEO.TRIANG}
+
+\FApartado{Área del triángulo}
+\FTexto*{Con $s = \frac{a + b + c}{2}$ e inradio $r$:}
+% verif-exento: notación
+\FFormula{S = \frac{1}{2}bc\sin A = \frac{abc}{4R}}
+% verif: (lambda A_, B_, C_: (lambda a_, b_, c_, S_, O_: I(dist(O_, A_), dist(O_, B_)) and I(dist(O_, A_), dist(O_, C_)) and I(S_, b_*c_*sp.sin(ang(A_, B_, C_))/2) and I(S_, a_*b_*c_/(4*dist(O_, A_))))(dist(B_, C_), dist(C_, A_), dist(A_, B_), area(A_, B_, C_), P2(sp.Rational(7, 2), sp.Rational(1, 2))))(P2(0, 0), P2(7, 0), P2(3, 4))
+\FFormula{S = \sqrt{s(s - a)(s - b)(s - c)} = rs}
+% verif: (lambda A_, B_, C_: (lambda a_, b_, c_, S_: (lambda s_, O_, In_: I(dist(O_, A_), dist(O_, C_)) and I(S_, b_*c_*sp.sin(ang(A_, B_, C_))/2) and I(S_, sp.sqrt(s_*(s_ - a_)*(s_ - b_)*(s_ - c_))) and I(S_, In_[1]*s_) and I(S_, a_*b_*c_/(4*dist(O_, A_))))((a_ + b_ + c_)/2, P2(sp.Rational(7, 2), sp.Rational(1, 2)), (a_*A_ + b_*B_ + c_*C_)/(a_ + b_ + c_)))(dist(B_, C_), dist(C_, A_), dist(A_, B_), area(A_, B_, C_)))(P2(0, 0), P2(7, 0), P2(3, 4))
+\FTexto[vértices $(0, 0)$, $(x_1, y_1)$, $(x_2, y_2)$]{$S = \frac{1}{2}|x_1y_2 - x_2y_1|$}
+% verif: (lambda P, Q: I(sp.Rational(1, 2)*Abs(P[0]*Q[1] - Q[0]*P[1]), sp.Rational(1, 2)*sp.sqrt(P.dot(P)*Q.dot(Q) - P.dot(Q)**2), a=(-3,3), b=(-3,3), c=(-3,3), d=(-3,3)))(sp.Matrix([a, b]), sp.Matrix([c, d]))
+\FTexto{Bisectriz de A: corta BC en D con $\mathrm{BD} : \mathrm{DC} = c : b$}
+% verif: (lambda A_, B_, C_: (lambda D_: I(ang(A_, B_, D_), ang(A_, D_, C_)))(B_ + (C_ - B_)*dist(A_, B_)/(dist(A_, B_) + dist(A_, C_))))(P2(3, 4), P2(0, 0), P2(7, 0))
+\FTexto{Misma altura: la razón de áreas es la razón de bases.}
+% verif: I(sp.Rational(1, 2)*a*h / (sp.Rational(1, 2)*b*h), a/b)
+\FRemite{GEO.TRIANG}
+
+\FApartado{Circunferencia}
+\FTexto{Ángulo central $= 2 \times$ inscrito (mismo arco)}
+% verif: (lambda O_, B_, C_, A_: I(ang(O_, B_, C_), 2*ang(A_, B_, C_)))(P2(0, 0), P2(sp.cos(sp.pi/6), sp.sin(sp.pi/6)), P2(sp.cos(5*sp.pi/6), sp.sin(5*sp.pi/6)), P2(0, -1))
+\FAtencion{Si el inscrito A es obtuso, el central $\angle\mathrm{BOC} \in (0, \pi]$ vale $2(\pi - A)$; si es recto, $\pi$.}
+% verif: (lambda O_, B_, C_, A_: I(ang(O_, B_, C_), 2*(sp.pi - ang(A_, B_, C_))))(P2(0, 0), P2(sp.cos(sp.pi/6), sp.sin(sp.pi/6)), P2(sp.cos(5*sp.pi/6), sp.sin(5*sp.pi/6)), P2(0, 1)) and I(ang(P2(0, 0), P2(1, 0), P2(-1, 0)), sp.pi) and I(ang(P2(0, 1), P2(1, 0), P2(-1, 0)), sp.pi/2)
+\FTexto[ángulo $\theta$ en radianes]{Sector: arco $\ell = r\theta$, área $\frac{1}{2}r^2\theta$}
+% verif: sp.integrate(r, (r, 0, rp), (th, 0, b)) == rp**2*b/2 and sp.integrate(rp, (th, 0, b)) == rp*b
+\FTexto{Segmento circular: $\frac{1}{2}r^2(\theta - \sin\theta)$}
+% verif: I(sp.Rational(1, 2)*rp**2*b - sp.Rational(1, 2)*rp**2*sp.sin(b), sp.Rational(1, 2)*rp**2*(b - sp.sin(b)))
+\FTexto{Cuadrilátero inscrito: ángulos opuestos suman $\pi$}
+% verif: (lambda P: I(ang(P[0], P[3], P[1]) + ang(P[2], P[1], P[3]), sp.pi))([P2(sp.cos(s_), sp.sin(s_)) for s_ in (sp.Rational(1, 5), sp.Rational(3, 2), sp.Rational(31, 10), sp.Rational(9, 2))])
+\FTexto[ABCD inscrito]{$\mathrm{AC} \cdot \mathrm{BD} = \mathrm{AB} \cdot \mathrm{CD} + \mathrm{AD} \cdot \mathrm{BC}$}
+% verif: (lambda P: sp.Abs(sp.N(dist(P[0], P[2])*dist(P[1], P[3]) - dist(P[0], P[1])*dist(P[2], P[3]) - dist(P[0], P[3])*dist(P[1], P[2]), 30)) < 1e-20)([P2(sp.cos(s_), sp.sin(s_)) for s_ in (sp.Rational(1, 5), sp.Rational(3, 2), sp.Rational(31, 10), sp.Rational(9, 2))])
+\FTexto[$d$: distancia de P al centro]{$\mathrm{PA} \cdot \mathrm{PB} = \mathrm{PC} \cdot \mathrm{PD} = |d^2 - r^2|$}
+% verif: (lambda dd, rr: all(I(sp.Mul(*[abs(s_) for s_ in sp.solve((dd + t*sp.cos(k_))**2 + (t*sp.sin(k_))**2 - rr**2, t)]), abs(dd**2 - rr**2)) for k_ in (sp.Rational(1, 10), sp.Rational(1, 5))))(5, 3) and (lambda dd, rr: all(I(sp.Mul(*[abs(s_) for s_ in sp.solve((dd + t*sp.cos(k_))**2 + (t*sp.sin(k_))**2 - rr**2, t)]), abs(dd**2 - rr**2)) for k_ in (sp.Rational(1, 10), 2)))(1, 3)
+\FTexto{Tangente desde P: $\mathrm{PT}^2 = d^2 - r^2$}
+% verif: (lambda dd, rr: I(dd**2 - rr**2, dist(P2(dd, 0), P2(rr**2/dd, rr*sp.sqrt(dd**2 - rr**2)/dd))**2) and I(P2(rr**2/dd, rr*sp.sqrt(dd**2 - rr**2)/dd).dot(P2(dd, 0) - P2(rr**2/dd, rr*sp.sqrt(dd**2 - rr**2)/dd)), 0))(sp.Integer(5), sp.Integer(3))
+\FFormula[$n$ lados, circunradio $R$]{S_n = \frac{n}{2}R^2\sin\frac{2\pi}{n}}
+% verif: all(I(n_*sp.Rational(1, 2)*rp**2*sp.sin(2*sp.pi/n_), sp.Rational(1, 2)*Abs(sum(rp**2*(sp.cos(2*sp.pi*j_/n_)*sp.sin(2*sp.pi*(j_+1)/n_) - sp.cos(2*sp.pi*(j_+1)/n_)*sp.sin(2*sp.pi*j_/n_)) for j_ in range(n_)))) for n_ in (3, 4, 6, 8))
+\FRemite{GEO.CIRCUNS}
+
+\FApartado{Sólidos}
+\FTexto{Pirámide y cono: $V = \frac{1}{3}Sh$; \ cilindro: $V = \pi r^2 h$}
+% verif: sp.integrate(sp.pi*(rp*z/h)**2, (z, 0, h)) == sp.pi*rp**2*h/3 and sp.integrate(sp.pi*rp**2, (z, 0, h)) == sp.pi*rp**2*h
+\FTexto{Esfera: $V = \frac{4}{3}\pi r^3$, \ superficie $4\pi r^2$}
+% verif: sp.integrate(sp.pi*(rp**2 - z**2), (z, -rp, rp)) == sp.Rational(4, 3)*sp.pi*rp**3 and sp.diff(sp.Rational(4, 3)*sp.pi*rp**3, rp) == 4*sp.pi*rp**2
+\FTexto[aristas $a$, $b$, $c$]{Diagonal del ortoedro: $\sqrt{a^2 + b^2 + c^2}$}
+% verif: sp.Matrix([a, b, c]).norm() == sp.sqrt(Abs(a)**2 + Abs(b)**2 + Abs(c)**2)
+\FTexto[aristas perpendiculares en un vértice]{Tetraedro de aristas $a$, $b$, $c$: $V = \frac{abc}{6}$}
+% verif: sp.integrate(1, (z, 0, cp*(1 - x/ap - y/bp)), (y, 0, bp*(1 - x/ap)), (x, 0, ap)).simplify() == ap*bp*cp/6
+
+% ---------------------------------------------------------------------
+\FTema{Geometría analítica}
+
+\FApartado{Puntos}
+\FFormula{\mathrm{AB} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}}
+% verif-exento: definición de distancia euclídea
+\FFormula[interior, $m : n$]{\Bigl(\frac{nx_1 + mx_2}{m + n},\, \frac{ny_1 + my_2}{m + n}\Bigr)}
+% verif: (lambda A_, B_: (lambda P_: I(dist(P_, A_)/dist(B_, P_), m/n, a=(-3,3), b=(-3,3), c=(4,6), d=(4,6)) and I(dist(A_, P_) + dist(P_, B_), dist(A_, B_), a=(-3,3), b=(-3,3), c=(4,6), d=(4,6)))((n*A_ + m*B_)/(m + n)))(P2(a, b), P2(c, d))
+\FFormula[baricentro]{\Bigl(\frac{x_1 + x_2 + x_3}{3},\, \frac{y_1 + y_2 + y_3}{3}\Bigr)}
+% verif: (lambda A_, B_, C_: (lambda G_, M_: sp.simplify(G_ - (A_ + 2*M_)/3) == sp.zeros(2, 1))((A_ + B_ + C_)/3, (B_ + C_)/2))(P2(a, b), P2(c, d), P2(e, f))
+
+\FApartado{Rectas}
+\FFormula[$m = \frac{y_2 - y_1}{x_2 - x_1}$]{y - y_1 = m(x - x_1)}
+% verif-exento: definición de pendiente (forma punto-pendiente)
+\FTexto*{$a_1x + b_1y + c_1 = 0$ y $a_2x + b_2y + c_2 = 0$ son}
+% verif-exento: notación
+\FTexto{paralelas $\iff a_1b_2 - a_2b_1 = 0$; \ perpendiculares $\iff a_1a_2 + b_1b_2 = 0$}
+% verif: sp.Matrix([a1, b1]).dot(sp.Matrix([b1, -a1])) == 0 and I(sp.Matrix([[a1, b1], [k*a1, k*b1]]).det(), 0) and sp.Matrix([a1, b1]).dot(sp.Matrix([-b1, a1])) == 0
+\FFormula[distancia de $(x_0, y_0)$]{d = \frac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}}}
+% verif: (lambda T: I(sp.sqrt((x - T[0])**2 + (y - T[1])**2), Abs(a*x + b*y + c)/sp.sqrt(a**2 + b**2), a=(-3,3), b=(1,3), c=(-3,3), x=(-3,3), y=(-3,3)))(sp.Matrix([x, y]) - (a*x + b*y + c)/(a**2 + b**2)*sp.Matrix([a, b]))
+\FTexto[$k$ real]{$k(a_1x + b_1y + c_1) + (a_2x + b_2y + c_2) = 0$ pasa por el corte de ambas}
+% verif: (lambda S: I((k*(2*x - y + 3) + (x + 2*y - 1)).subs({x: S[x], y: S[y]}), 0))(sp.solve([2*x - y + 3, x + 2*y - 1], [x, y]))
+\FTexto{Simétrico B$'$ de B respecto de $\ell$: punto medio de BB$'$ en $\ell$ y $\mathrm{BB}' \perp \ell$}
+% verif-exento: definición de simetría axial
+\FTexto[A, B del mismo lado de $\ell$]{P en $\ell$: $\min(\mathrm{AP} + \mathrm{PB}) = \mathrm{AB}'$}
+% verif: (lambda A_, B_, Bp_: (lambda F_: I(F_.subs(x, 3), dist(A_, Bp_)) and sp.simplify(sp.diff(F_, x).subs(x, 3)) == 0 and all(F_.subs(x, sp.Rational(v_, 4)) >= F_.subs(x, 3) for v_ in range(-20, 40)))(dist(A_, P2(x, 0)) + dist(P2(x, 0), B_)))(P2(0, 3), P2(4, 1), P2(4, -1))
+
+\FApartado{Circunferencia}
+\FTexto{$(x - a)^2 + (y - b)^2 = r^2$: centro $(a, b)$, radio $r$}
+% verif-exento: definición
+\FTexto[$\frac{l^2 + m^2}{4} - n > 0$]{$x^2 + y^2 + lx + my + n = 0$: centro $\bigl(-\frac{l}{2}, -\frac{m}{2}\bigr)$}
+% verif: I((x + l/2)**2 + (y + m/2)**2 - ((l**2 + m**2)/4 - n), x**2 + y**2 + l*x + m*y + n)
+\FTexto{Tangente a $x^2 + y^2 = r^2$ en $(x_1, y_1)$: $x_1x + y_1y = r^2$}
+% verif: (lambda P: sp.Matrix([P[0], P[1]]).dot(sp.Matrix([-P[1], P[0]])) == 0 and I(P[0]*P[0] + P[1]*P[1], rp**2))(sp.Matrix([rp*sp.cos(th), rp*sp.sin(th)]))
+\FSub{Recta a distancia $d$ del centro}
+\FTexto{$d < r$: secante; $d = r$: tangente; $d > r$: exterior}
+% verif: [len(sp.solveset(x**2 + k_**2 - 4, x, sp.S.Reals)) for k_ in (1, 2, 3)] == [2, 1, 0]
+\FFormula[$d < r$]{\text{cuerda} = 2\sqrt{r^2 - d^2}}
+% verif: (lambda S: I(Abs(S[0][0] - S[1][0]), 2*sp.sqrt(rp**2 - dp**2), r=(1,2), d=(0.1,0.9)))(sp.solve([x**2 + y**2 - rp**2, y - dp], [x, y]))
+\FSub{Dos circunferencias, centros a distancia $d$}
+\FTexto{Secantes $\iff |r_1 - r_2| < d < r_1 + r_2$}
+% verif: [len([s_ for s_ in sp.solve([x**2 + y**2 - 4, (x - d_)**2 + y**2 - 1], [x, y]) if all(v_.is_real for v_ in s_)]) for d_ in (2, 3, 1, 4)] == [2, 1, 1, 0]
+\FTexto{Tangentes: exteriores $d = r_1 + r_2$; interiores $d = |r_1 - r_2|$}
+% verif: [len([s_ for s_ in sp.solve([x**2 + y**2 - 4, (x - d_)**2 + y**2 - 1], [x, y]) if all(v_.is_real for v_ in s_)]) for d_ in (3, 1)] == [1, 1]
+\FTexto{Cuerda común: restar las dos ecuaciones en forma general.}
+% verif: (lambda S: all(sp.simplify((x**2 + y**2 - 4 - ((x - 2)**2 + y**2 - 1)).subs({x: s_[0], y: s_[1]})) == 0 for s_ in S))(sp.solve([x**2 + y**2 - 4, (x - 2)**2 + y**2 - 1], [x, y]))
+\FRemite{GEO.CIRCUNS}
+
+\FApartado{Parábola y elipse}
+\FTexto[$p \neq 0$]{$x^2 = 4py$: foco $(0, p)$, directriz $y = -p$}
+% verif: I(sp.sqrt(x**2 + (x**2/(4*p) - p)**2), Abs(x**2/(4*p) + p), p=(0.2,3)) and I(sp.sqrt(x**2 + (x**2/(4*p) - p)**2), Abs(x**2/(4*p) + p), p=(-3,-0.2))
+\FTexto[$p \neq 0$]{$y^2 = 4px$: foco $(p, 0)$, directriz $x = -p$}
+% verif: I(sp.sqrt((y**2/(4*p) - p)**2 + y**2), Abs(y**2/(4*p) + p), p=(0.2,3)) and I(sp.sqrt((y**2/(4*p) - p)**2 + y**2), Abs(y**2/(4*p) + p), p=(-3,-0.2))
+\FTexto{Cada punto equidista del foco y de la directriz.}
+% verif-exento: definición
+\FFormula[$a > b > 0$]{\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1}
+% verif-exento: definición (ecuación de la elipse)
+\FTexto{Focos $(\pm c, 0)$ con $c^2 = a^2 - b^2$; \ $\mathrm{PF} + \mathrm{PF}' = 2a$}
+% verif: (lambda P, cc: I(dist(P, P2(cc, 0)) + dist(P, P2(-cc, 0)), 2*a, a=(2,3), b=(0.5,1.5), th=(0,6)))(P2(a*sp.cos(th), b*sp.sin(th)), sp.sqrt(a**2 - b**2))
+\FTexto{Del extremo del eje menor a cada foco hay $a$.}
+% verif: I(sp.sqrt((a**2 - b**2) + b**2), a, a=(2,3), b=(0.5,1.5))
+\FTexto{Al trasladar la curva en $(p, q)$, el foco se traslada en $(p, q)$.}
+% verif-exento: propiedad de las traslaciones (isometrías)
+
+% ---------------------------------------------------------------------
+\FTema{Vectores}
+
+\FApartado{Operaciones}
+\FFormula{\overrightarrow{\mathrm{AB}} = \vec{b} - \vec{a} \FY |\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}}
+% verif-exento: definiciones
+\FFormula{\vec{a} \cdot \vec{b} = |\vec{a}|\,|\vec{b}|\cos\theta = a_1b_1 + a_2b_2 + a_3b_3}
+% verif: (lambda U, V: I(U.dot(V), U.norm()*V.norm()*sp.cos(sp.atan2(V[1], V[0]) - sp.atan2(U[1], U[0])), a=(0.5,3), b=(0.5,3), c=(0.5,3), d=(0.5,3)))(sp.Matrix([a, b]), sp.Matrix([c, d]))
+\FFormula{|\vec{a} + \vec{b}|^2 = |\vec{a}|^2 + 2\,\vec{a} \cdot \vec{b} + |\vec{b}|^2}
+% verif: (lambda U, V: I((U + V).dot(U + V), U.dot(U) + 2*U.dot(V) + V.dot(V)))(sp.Matrix([a1, a2, a3]), sp.Matrix([b1, b2, b3]))
+\FSub{Paralelos y perpendiculares ($\vec{a}, \vec{b} \neq \vec{0}$)}
+\FTexto{$\vec{a} \parallel \vec{b} \iff \vec{b} = k\vec{a}$; \ en el plano, $a_1b_2 - a_2b_1 = 0$}
+% verif: I(a1*(k*a2) - a2*(k*a1), 0)
+\FTexto{$\vec{a} \perp \vec{b} \iff \vec{a} \cdot \vec{b} = 0$}
+% verif: sp.Matrix([1, 3, 2]).dot(sp.Matrix([2, 0, -1])) == 0 and I(sp.cos(sp.acos(0)), 0)
+\FTexto{Recta por A con dirección $\vec{d}$: $\vec{p} = \vec{a} + t\vec{d}$}
+% verif: sp.Matrix([1, 2, 4]) + 3*sp.Matrix([1, 3, 2]) == sp.Matrix([4, 11, 10])
+
+\FApartado{Vectores de posición y áreas}
+\FFormula[interior, $m : n$]{\vec{p} = \frac{n\vec{a} + m\vec{b}}{m + n}}
+% verif: (lambda A_, B_: (lambda P_: I(dist(P_, A_)/dist(B_, P_), m/n, a=(-3,3), b=(-3,3), c=(4,6), d=(4,6)))((n*A_ + m*B_)/(m + n)))(P2(a, b), P2(c, d))
+\FTexto*{$\vec{p} = s\vec{a} + t\vec{b}$ (O, A, B no alineados):}
+% verif-exento: notación
+\FTexto{P en la recta AB $\iff s + t = 1$}
+% verif: (lambda A_, B_: I((1 - t)*A_ + t*B_ - (s*A_ + t*B_).subs(s, 1 - t), sp.zeros(2, 1)))(P2(a, b), P2(c, d)) and sp.Matrix([[2, 1], [0, 3]]).det() != 0
+\FTexto{P en el triángulo OAB $\iff s, t \ge 0$ y $s + t \le 1$}
+% verif: (lambda A_, B_: all((area(P2(0, 0), A_, B_) == area(s_*A_ + t_*B_, A_, B_) + area(P2(0, 0), s_*A_ + t_*B_, B_) + area(P2(0, 0), A_, s_*A_ + t_*B_)) == (s_ >= 0 and t_ >= 0 and s_ + t_ <= 1) for s_ in [sp.Rational(v_, 4) for v_ in range(-2, 6)] for t_ in [sp.Rational(v_, 4) for v_ in range(-2, 6)]))(P2(4, 1), P2(1, 3))
+\FFormula{S_{\mathrm{OAB}} = \frac{1}{2}\sqrt{|\vec{a}|^2|\vec{b}|^2 - (\vec{a} \cdot \vec{b})^2} = \frac{1}{2}|a_1b_2 - a_2b_1|}
+% verif: (lambda U, V: I(sp.Rational(1, 2)*sp.sqrt(U.dot(U)*V.dot(V) - U.dot(V)**2), sp.Rational(1, 2)*Abs(U[0]*V[1] - U[1]*V[0]), a=(-3,3), b=(-3,3), c=(-3,3), d=(-3,3)))(sp.Matrix([a, b]), sp.Matrix([c, d]))
+\FTexto*[$\alpha, \beta, \gamma > 0$]{Si $\alpha\overrightarrow{\mathrm{PA}} + \beta\overrightarrow{\mathrm{PB}} + \gamma\overrightarrow{\mathrm{PC}} = \vec{0}$:}
+% verif-exento: hipótesis de la fórmula que sigue
+\FFormula{\triangle\mathrm{PBC} : \triangle\mathrm{PCA} : \triangle\mathrm{PAB} = \alpha : \beta : \gamma}
+% verif: (lambda A_, B_, C_, al_, be_, ga_: (lambda P_: sp.simplify(al_*(A_ - P_) + be_*(B_ - P_) + ga_*(C_ - P_)) == sp.zeros(2, 1) and sp.simplify(area(P_, B_, C_)/area(P_, C_, A_) - sp.Rational(al_, be_)) == 0 and sp.simplify(area(P_, C_, A_)/area(P_, A_, B_) - sp.Rational(be_, ga_)) == 0)((al_*A_ + be_*B_ + ga_*C_)/(al_ + be_ + ga_)))(P2(0, 0), P2(10, 0), P2(3, 7), 3, 5, 2)
+
+\FApartado{Determinantes y sistemas homogéneos}
+\FFormula{\begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc}
+% verif: sp.Matrix([[a, b], [c, d]]).det() == a*d - b*c
+\FFormula{\begin{vmatrix} a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \\ a_3 & b_3 & c_3 \end{vmatrix} = \begin{aligned} &a_1b_2c_3 + b_1c_2a_3 + c_1a_2b_3 \\ &- c_1b_2a_3 - b_1a_2c_3 - a_1c_2b_3 \end{aligned}}
+% verif: I(sp.Matrix([[a1, b1, c1], [a2, b2, c2], [a3, b3, c3]]).det(), a1*b2*c3 + b1*c2*a3 + c1*a2*b3 - c1*b2*a3 - b1*a2*c3 - a1*c2*b3)
+\FTexto{Sumar a una fila un múltiplo de otra no cambia el determinante.}
+% verif: I(sp.Matrix([[a1, b1, c1], [a2 + k*a1, b2 + k*b1, c2 + k*c1], [a3, b3, c3]]).det(), sp.Matrix([[a1, b1, c1], [a2, b2, c2], [a3, b3, c3]]).det())
+\FTexto{Sistema homogéneo cuadrado: tiene solución no nula $\iff \det = 0$.}
+% verif: sp.Matrix([[1, 2], [2, 4]]).det() == 0 and sp.Matrix([[1, 2], [2, 4]]).nullspace() != [] and sp.Matrix([[1, 2], [3, 4]]).nullspace() == []
+\FRemite{ALG.SISH}
+
+% ---------------------------------------------------------------------
+\FTema{Números complejos}
+
+\FApartado{Forma binómica y módulo}
+\FFormula{i^2 = -1 \FY z = a + bi \FY \bar{z} = a - bi}
+% verif: sp.I**2 == -1 and sp.conjugate(a + b*sp.I) == a - b*sp.I
+\FFormula{|z|^2 = z\bar{z} = a^2 + b^2 \FY |zw| = |z|\,|w|}
+% verif: sp.expand((a + b*sp.I)*(a - b*sp.I)) == a**2 + b**2 and I(Abs((a + b*sp.I)*(c + d*sp.I)), Abs(a + b*sp.I)*Abs(c + d*sp.I))
+\FFormula[$z \neq 0$]{\frac{1}{z} = \frac{\bar{z}}{|z|^2}}
+% verif: I(1/(a + b*sp.I), (a - b*sp.I)/(a**2 + b**2))
+\FTexto{$|z - \alpha| = r$: circunferencia de centro $\alpha$ y radio $r$}
+% verif-exento: definición de módulo como distancia
+\FTexto{$|z - \alpha| = |z - \beta|$: mediatriz del segmento de $\alpha$ a $\beta$}
+% verif-exento: definición de módulo como distancia
+
+\FApartado{Forma polar y raíces de la unidad}
+\FTexto[$r = |z|$]{$z = r(\cos\theta + i\sin\theta)$: al multiplicar, los módulos se multiplican y los argumentos se suman.}
+% verif: I(sp.expand((sp.cos(al) + sp.I*sp.sin(al))*(sp.cos(be) + sp.I*sp.sin(be))), sp.cos(al + be) + sp.I*sp.sin(al + be))
+\FFormula[$n$ entero]{(\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta}
+% verif: all(I(sp.expand((sp.cos(th) + sp.I*sp.sin(th))**n_), sp.cos(n_*th) + sp.I*sp.sin(n_*th)) for n_ in (2, 3, 5, -1, -2))
+\FTexto[$k = 0, 1, \dots, n - 1$]{$z^n = 1 \iff z = \cos\frac{2k\pi}{n} + i\sin\frac{2k\pi}{n}$}
+% verif: all(sp.simplify(sp.expand_complex((sp.cos(2*sp.pi*k_/n_) + sp.I*sp.sin(2*sp.pi*k_/n_))**n_)) == 1 for n_ in (3, 4, 6) for k_ in range(n_)) and all(sp.degree(z**n_ - 1, z) == n_ for n_ in (3, 4, 6))
+\FTexto[$z \neq 1$]{$z^n = 1 \Rightarrow 1 + z + z^2 + \dots + z^{n-1} = 0$}
+% verif: all(sp.simplify(sum((sp.cos(2*sp.pi*k_/n_) + sp.I*sp.sin(2*sp.pi*k_/n_))**j_ for j_ in range(n_))) == 0 for n_ in (3, 4, 5, 6) for k_ in range(1, n_))
+\FTexto[$\omega^3 = 1$, $\omega \neq 1$]{$\omega^2 + \omega + 1 = 0$, \ $\bar{\omega} = \omega^2$}
+% verif: (lambda w: sp.simplify(w**3) == 1 and sp.simplify(w**2 + w + 1) == 0 and sp.simplify(sp.conjugate(w) - w**2) == 0)(sp.Rational(-1, 2) + sp.sqrt(3)/2*sp.I)
+
+% ---------------------------------------------------------------------
+\FTema{Límites y derivadas}
+
+\FApartado{Límites notables}
+\FFormula{\lim_{x \to 0}\frac{\sin x}{x} = 1 \FY \lim_{x \to 0}\frac{1 - \cos x}{x^2} = \frac{1}{2}}
+% verif: sp.limit(sp.sin(x)/x, x, 0) == 1 and sp.limit((1 - sp.cos(x))/x**2, x, 0) == sp.Rational(1, 2)
+\FFormula{\lim_{x \to 0}\frac{e^x - 1}{x} = 1 \FY \lim_{x \to 0}\frac{\ln(1 + x)}{x} = 1}
+% verif: sp.limit((sp.exp(x) - 1)/x, x, 0) == 1 and sp.limit(sp.log(1 + x)/x, x, 0) == 1
+\FFormula[$a > 0$]{\lim_{x \to 0}\frac{a^x - 1}{x} = \ln a \FY \lim_{n \to \infty}\Bigl(1 + \frac{1}{n}\Bigr)^n = e}
+% verif: sp.simplify(sp.limit((ap**x - 1)/x, x, 0) - sp.log(ap)) == 0 and sp.limit((1 + 1/n)**n, n, sp.oo) == sp.E
+\FFormula{\lim_{x \to a}\frac{f(x) - f(a)}{x - a} = f'(a)}
+% verif: sp.limit((2**x - 2**(-1))/(x + 1), x, -1) == sp.diff(2**x, x).subs(x, -1)
+\FAtencion{Si $\lim \frac{f(x)}{g(x)}$ es finito y $g(x) \to 0$, entonces $f(x) \to 0$: esa condición fija el parámetro.}
+% verif: sp.solve((x**2 + a*x - 2).subs(x, 1), a) == [1] and sp.limit((x**2 + x - 2)/(x - 1), x, 1) == 3
+\FTexto{Forma $\frac{0}{0}$ con polinomios: factorizar y simplificar.}
+% verif: sp.limit((t**2 - 2*t - 15)/(t**2 - 25), t, 5) == sp.Rational(4, 5) and sp.cancel((t**2 - 2*t - 15)/(t**2 - 25)) == (t + 3)/(t + 5)
+\FRemite{CAL.LIM}
+
+\FApartado{Derivadas}
+\FFormula{(x^r)' = rx^{r-1} \FY (e^x)' = e^x \FY (a^x)' = a^x\ln a}
+% verif: I(sp.diff(x**r, x), r*x**(r - 1)) and sp.diff(sp.exp(x), x) == sp.exp(x) and I(sp.diff(ap**x, x), ap**x*sp.log(ap))
+\FFormula{(\ln|x|)' = \frac{1}{x} \FY (\log_a x)' = \frac{1}{x\ln a}}
+% verif: I(sp.diff(sp.log(Abs(x)), x), 1/x, x=(-3,-0.2)) and I(sp.diff(sp.log(Abs(x)), x), 1/x) and I(sp.diff(sp.log(x)/sp.log(ap), x), 1/(x*sp.log(ap)))
+\FFormula{(\sin x)' = \cos x \FY (\cos x)' = -\sin x \FY (\tan x)' = \frac{1}{\cos^2 x}}
+% verif: sp.diff(sp.sin(x), x) == sp.cos(x) and sp.diff(sp.cos(x), x) == -sp.sin(x) and I(sp.diff(sp.tan(x), x), 1/sp.cos(x)**2)
+\FFormula{(fg)' = f'g + fg' \FY \Bigl(\frac{f}{g}\Bigr)' = \frac{f'g - fg'}{g^2}}
+% verif: (lambda F, G: sp.simplify(sp.diff(F*G, x) - (sp.diff(F, x)*G + F*sp.diff(G, x))) == 0 and sp.simplify(sp.diff(F/G, x) - (sp.diff(F, x)*G - F*sp.diff(G, x))/G**2) == 0)(sp.Function('f')(x), sp.Function('g')(x))
+\FFormula{\bigl\{f\bigl(g(x)\bigr)\bigr\}' = f'\bigl(g(x)\bigr)\,g'(x)}
+% verif: (lambda F, G: sp.simplify(sp.diff(F(G(x)), x) - sp.Subs(sp.diff(F(y), y), y, G(x)).doit()*sp.diff(G(x), x)) == 0)(sp.Function('f'), sp.Function('g')) and I(sp.diff(sp.sin(x**3 + 1), x), sp.cos(x**3 + 1)*3*x**2)
+\FFormula[$\frac{dx}{dt} \neq 0$]{\frac{dy}{dx} = \frac{dy/dt}{dx/dt}}
+% verif: (lambda X, Y: I(sp.diff(Y, t)/sp.diff(X, t), (sp.diff(sp.sqrt(1 - x**2), x)).subs(x, X), t=(0.2,1.3)))(sp.cos(t), sp.sin(t))
+
+\FApartado{Recta tangente}
+\FFormula{y = f'(a)(x - a) + f(a)}
+% verif-exento: definición de recta tangente
+\FFormula[normal, $f'(a) \neq 0$]{y = -\frac{1}{f'(a)}(x - a) + f(a)}
+% verif-exento: definición de recta normal (perpendicular a la tangente)
+\FTexto{Desde un punto exterior: tangente en $x = t$, sustituir el punto, despejar $t$.}
+% verif: sp.expand(2*p**3 - (6*t**2*(p - t) + 2*t**3) - 2*(t - p)**2*(2*t + p)) == 0
+\FTexto{Parábola: la tangente paralela a la cuerda de abscisas $\alpha$, $\beta$ toca en $x = \frac{\alpha + \beta}{2}$.}
+% verif: I(sp.diff(a*x**2 + b*x + c, x).subs(x, (u + v)/2), ((a*v**2 + b*v + c) - (a*u**2 + b*u + c))/(v - u))
+\FTexto{Cúbica $ax^3 + bx^2 + \cdots$: la tangente en $x = t$ vuelve a cortar en $x = s$, con $2t + s = -\frac{b}{a}$.}
+% verif: (lambda f: sp.factor(sp.expand(f - (sp.diff(f, x).subs(x, t)*(x - t) + f.subs(x, t))) - a*(x - t)**2*(x - (-b/a - 2*t))) == 0)(a*x**3 + b*x**2 + c*x + d)
+\FRemite{CAL.TANGEN}
+
+\FApartado{Teorema del valor medio}
+\FTexto[$f$ continua en ${[a, b]}$, derivable en $(a, b)$]{Existe $c \in (a, b)$ con $f'(c) = \frac{f(b) - f(a)}{b - a}$}
+% verif: (lambda f: any(sp.Interval.open(-1, 1).contains(c_) == True for c_ in sp.solve(sp.diff(f, x) - (f.subs(x, 1) - f.subs(x, -1))/2, x)))(x**3 - x/2)
+\FTexto{En una parábola, $c = \frac{a + b}{2}$.}
+% verif: I(sp.diff(p*x**2 + q*x + r, x).subs(x, (a + b)/2), ((p*b**2 + q*b + r) - (p*a**2 + q*a + r))/(b - a))
+\FRemite{CAL.TVM}
+
+\FApartado{Crecimiento y extremos}
+\FTexto{$f' > 0$ en un intervalo: $f$ creciente; $f' < 0$: decreciente}
+% verif-exento: teorema (consecuencia del valor medio)
+\FTexto{Extremo local en $a$: $f'(a) = 0$, y lo hay si $f'$ cambia de signo ($+ \to -$: máximo)}
+% verif: (lambda f: sp.diff(f, x).subs(x, -1) == 0 and sp.diff(f, x).subs(x, sp.Rational(-3, 2)) > 0 and sp.diff(f, x).subs(x, sp.Rational(-1, 2)) < 0)(x**3 - 3*x)
+\FTexto[$f'(a) = 0$]{$f''(a) < 0$: máximo local; \ $f''(a) > 0$: mínimo local}
+% verif: (lambda f: sp.diff(f, x, 2).subs(x, -1) < 0 and f.subs(x, -1) > f.subs(x, sp.Rational(-11, 10)) and f.subs(x, -1) > f.subs(x, sp.Rational(-9, 10)) and sp.diff(f, x, 2).subs(x, 1) > 0)(x**3 - 3*x)
+\FAtencion{En $[a, b]$, comparar los valores en los puntos críticos con $f(a)$ y $f(b)$.}
+% verif: sp.maximum(x**3 - 3*x, x, sp.Interval(-2, 3)) == 18 and (x**3 - 3*x).subs(x, -1) == 2
+\FRemite{CAL.EXTR}
+
+\FApartado{La cúbica $f(x) = ax^3 + bx^2 + cx + d$}
+\FTexto[$a \neq 0$]{Máximo y mínimo locales $\iff b^2 - 3ac > 0$}
+% verif: sp.discriminant(sp.diff(a*x**3 + b*x**2 + c*x + d, x), x) == 4*(b**2 - 3*a*c)
+\FTexto{Inflexión en $x = -\frac{b}{3a}$: centro de simetría de la gráfica}
+% verif: sp.solve(sp.diff(a*x**3 + b*x**2 + c*x + d, x, 2), x) == [-b/(3*a)] and (lambda f, x0: I(f.subs(x, x0 + h) + f.subs(x, x0 - h), 2*f.subs(x, x0)))(a*x**3 + b*x**2 + c*x + d, -b/(3*a))
+\FFormula{f(x + \alpha) - f(\alpha) = ax^3 + \frac{f''(\alpha)}{2}x^2 + f'(\alpha)\,x}
+% verif: (lambda f: I(f.subs(x, x + al) - f.subs(x, al), a*x**3 + sp.diff(f, x, 2).subs(x, al)/2*x**2 + sp.diff(f, x).subs(x, al)*x))(a*x**3 + b*x**2 + c*x + d)
+\FTexto[$f'(x_0) = 0$]{$f(x) - f(x_0) = a(x - x_0)^2(x - x_1)$, $2x_0 + x_1 = -\frac{b}{a}$}
+% verif: (lambda f: sp.expand(f - f.subs(x, 1) - 2*(x - 1)**2*(x - (-sp.Rational(-9, 2) - 2))) == 0 and sp.diff(f, x).subs(x, 1) == 0)(2*x**3 - 9*x**2 + 12*x)
+\FRemite{CAL.CUBICA,CAL.INFLEX}
+
+\FApartado{Comparar funciones}
+\FTexto[$x \ge a$]{$f(a) = g(a)$ y $f' \ge g' \Rightarrow f(x) \ge g(x)$}
+% verif: (lambda F, G: F.subs(x, 0) == G.subs(x, 0) and sp.minimum(sp.diff(F - G, x), x, sp.Interval(0, sp.oo)) >= 0 and sp.minimum(F - G, x, sp.Interval(0, 5)) >= 0)(sp.exp(x), 1 + x)
+\FTexto[igualdad solo en $x = 0$]{$e^x \ge 1 + x$}
+% verif: (lambda F: sp.solveset(sp.diff(F, x), x, sp.S.Reals) == sp.FiniteSet(0) and F.subs(x, 0) == 0 and sp.diff(F, x, 2).is_positive)(sp.exp(x) - 1 - x)
+\FTexto[$x > 0$; igualdad solo en $x = 1$]{$\ln x \le x - 1$}
+% verif: (lambda F: sp.solveset(sp.diff(F, x), x, sp.Interval.open(0, sp.oo)) == sp.FiniteSet(1) and F.subs(x, 1) == 0 and all(sp.diff(F, x, 2).subs(x, sp.Rational(v_, 4)) < 0 for v_ in range(1, 40)))(sp.log(x) - x + 1)
+\FRemite{CAL.COMPF}
+
+% ---------------------------------------------------------------------
+\FTema{Integrales, áreas y volúmenes}
+
+\FApartado{Primitivas}
+\FFormula[$r \neq -1$]{\int x^r\,dx = \frac{x^{r+1}}{r + 1} + C}
+% verif: I(sp.diff(x**(r + 1)/(r + 1), x), x**r)
+\FFormula{\int \frac{dx}{x} = \ln|x| + C \FY \int e^x\,dx = e^x + C}
+% verif: I(sp.diff(sp.log(Abs(x)), x), 1/x, x=(-3,-0.2)) and I(sp.diff(sp.log(Abs(x)), x), 1/x) and sp.diff(sp.exp(x), x) == sp.exp(x)
+\FFormula{\int a^x\,dx = \frac{a^x}{\ln a} + C}
+% verif: I(sp.diff(ap**x/sp.log(ap), x), ap**x)
+\FFormula{\int \sin x\,dx = -\cos x + C \FY \int \cos x\,dx = \sin x + C}
+% verif: sp.diff(-sp.cos(x), x) == sp.sin(x) and sp.diff(sp.sin(x), x) == sp.cos(x)
+\FFormula{\int \frac{dx}{\cos^2 x} = \tan x + C}
+% verif: I(sp.diff(sp.tan(x), x), 1/sp.cos(x)**2)
+\FFormula[$a \neq 0$, $r \neq -1$]{\int (ax + b)^r\,dx = \frac{(ax + b)^{r+1}}{a(r + 1)} + C}
+% verif: I(sp.diff((a*x + b)**(r + 1)/(a*(r + 1)), x), (a*x + b)**r)
+\FFormula{\int \frac{f'(x)}{f(x)}\,dx = \ln|f(x)| + C}
+% verif: I(sp.diff(sp.log(Abs(x**2 - 4)), x), 2*x/(x**2 - 4), x=(-1.9,1.9)) and I(sp.diff(sp.log(Abs(x**2 - 4)), x), 2*x/(x**2 - 4), x=(2.1,4))
+
+\FApartado{Integral definida}
+\FFormula[$F' = f$]{\int_a^b f(x)\,dx = \Bigl[F(x)\Bigr]_a^b = F(b) - F(a)}
+% verif: sp.integrate(3*x**2 + 1, (x, 1, 2)) == (2**3 + 2) - (1**3 + 1)
+\FTexto{$f$ impar: $\int_{-a}^{a} f\,dx = 0$; \ $f$ par: $\int_{-a}^{a} f\,dx = 2\int_0^a f\,dx$}
+% verif: sp.integrate(x**3 - sp.sin(x), (x, -ap, ap)) == 0 and sp.simplify(sp.integrate(x**4 + sp.cos(x), (x, -ap, ap)) - 2*sp.integrate(x**4 + sp.cos(x), (x, 0, ap))) == 0
+\FFormula[por partes]{\int_a^b f g'\,dx = \Bigl[fg\Bigr]_a^b - \int_a^b f'g\,dx}
+% verif: sp.integrate(x*sp.sin(x), (x, 0, sp.pi/2)) == (-x*sp.cos(x)).subs(x, sp.pi/2) - (-x*sp.cos(x)).subs(x, 0) - sp.integrate(-sp.cos(x), (x, 0, sp.pi/2))
+\FFormula[$u = g(x)$]{\int_a^b f\bigl(g(x)\bigr)g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du}
+% verif: sp.integrate(sp.cos(x**2)*2*x, (x, 0, 1)) == sp.integrate(sp.cos(u), (u, 0, 1))
+\FTexto{Con $|f(x)|$: partir el intervalo en los ceros de $f$.}
+% verif: (lambda Pw: all(Pw.subs(x, sp.Rational(v_, 10)) == Abs(x**2 - x).subs(x, sp.Rational(v_, 10)) for v_ in range(0, 21)) and sp.integrate(Pw, (x, 0, 2)) == sp.integrate(x - x**2, (x, 0, 1)) + sp.integrate(x**2 - x, (x, 1, 2)) == 1)(sp.Piecewise((x - x**2, x < 1), (x**2 - x, True)))
+\FTexto[$n \ge 2$]{$I_n = \int_0^{\pi/2} \sin^n x\,dx$: \ $I_n = \frac{n - 1}{n}I_{n-2}$}
+% verif: all(sp.integrate(sp.sin(x)**n_, (x, 0, sp.pi/2)) == sp.Rational(n_ - 1, n_)*sp.integrate(sp.sin(x)**(n_ - 2), (x, 0, sp.pi/2)) for n_ in range(2, 9))
+
+\FApartado{Funciones definidas por una integral}
+\FFormula{\frac{d}{dx}\int_a^x f(t)\,dt = f(x) \FY \int_a^a f(t)\,dt = 0}
+% verif: sp.diff(sp.integrate(sp.cos(t)*t**2, (t, 1, x)), x) == sp.cos(x)*x**2 and sp.integrate(t**2, (t, a, a)) == 0
+\FFormula{\frac{d}{dx}\int_{g(x)}^{h(x)} f(t)\,dt = f\bigl(h(x)\bigr)h'(x) - f\bigl(g(x)\bigr)g'(x)}
+% verif: I(sp.diff(sp.integrate(t**3, (t, x**2, sp.sin(x))), x), sp.sin(x)**3*sp.cos(x) - (x**2)**3*2*x)
+\FAtencion*{Si $x$ está en el integrando, se saca antes de derivar:}
+% verif-exento: advertencia; la fórmula que sigue lleva su comprobación
+\FFormula{\int_a^x (x - t)f(t)\,dt = x\int_a^x f(t)\,dt - \int_a^x tf(t)\,dt}
+% verif: I(sp.integrate((x - t)*t**2, (t, a, x)), x*sp.integrate(t**2, (t, a, x)) - sp.integrate(t**3, (t, a, x))) and I(sp.diff(sp.integrate((x - t)*t**2, (t, a, x)), x), sp.integrate(t**2, (t, a, x)))
+
+\FApartado{Áreas}
+\FFormula[$a \le x \le b$]{S = \int_a^b \bigl|f(x) - g(x)\bigr|\,dx}
+% verif-exento: definición del área entre dos gráficas
+\FFormula{\int_\alpha^\beta (x - \alpha)(x - \beta)\,dx = -\frac{(\beta - \alpha)^3}{6}}
+\FTexto*[$\alpha < \beta$]{Parábola y recta que se cortan en $\alpha$, $\beta$:}
+% verif-exento: hipótesis de la fórmula que sigue
+\FFormula[$a$: coeficiente de $x^2$]{S = \frac{|a|}{6}(\beta - \alpha)^3}
+% verif: I(Abs(sp.integrate(a*(x - u)*(x - v), (x, u, v))), Abs(a)*(v - u)**3/6, a=(-3,3), u=(-2,0), v=(0.5,2))
+\FFormula{\int_\alpha^\beta (x - \alpha)^2\,dx = \frac{(\beta - \alpha)^3}{3}}
+\FFormula{\int_\alpha^\beta (x - \alpha)^2(x - \beta)\,dx = -\frac{(\beta - \alpha)^4}{12}}
+\FTexto*[$\alpha < \beta$]{Cúbica tangente en $\alpha$ a una recta que la corta en $\beta$:}
+% verif-exento: hipótesis de la fórmula que sigue
+\FFormula[$a$: coeficiente de $x^3$]{S = \frac{|a|}{12}(\beta - \alpha)^4}
+% verif: I(Abs(sp.integrate(a*(x - u)**2*(x - v), (x, u, v))), Abs(a)*(v - u)**4/12, a=(-3,3), u=(-2,0), v=(0.5,2))
+\FFormula[$m, n$ naturales]{\int_0^1 x^m(1 - x)^n\,dx = \frac{m!\,n!}{(m + n + 1)!}}
+% verif: all(sp.integrate(x**m_*(1 - x)**n_, (x, 0, 1)) == sp.factorial(m_)*sp.factorial(n_)/sp.factorial(m_ + n_ + 1) for m_ in range(5) for n_ in range(5))
+
+\FApartado{Volúmenes}
+\FFormula[$S(x)$: área de la sección]{V = \int_a^b S(x)\,dx}
+% verif: sp.integrate(4*(rp**2 - x**2), (x, -rp, rp)) == sp.Rational(16, 3)*rp**3 and sp.integrate(sp.pi*(rp**2 - x**2), (x, -rp, rp)) == sp.Rational(4, 3)*sp.pi*rp**3
+\FFormula[giro en torno al eje $x$]{V = \pi\int_a^b f(x)^2\,dx}
+% verif: sp.integrate(sp.pi*(rp*x/h)**2, (x, 0, h)) == sp.pi*rp**2*h/3
+\FFormula[eje $y$, $0 \le a < b$]{V = 2\pi\int_a^b x\,|f(x)|\,dx}
+% verif: sp.integrate(2*sp.pi*x*(x - x**2), (x, 0, 1)) == sp.pi/6 and sp.integrate(sp.pi*((1 + sp.sqrt(1 - 4*y))/2)**2 - sp.pi*((1 - sp.sqrt(1 - 4*y))/2)**2, (y, 0, sp.Rational(1, 4))).simplify() == sp.pi/6
+
+\FApartado{Curvas paramétricas}
+\FFormula[$x = x(t)$, $y = y(t)$]{S = \int_{t_1}^{t_2} y(t)\,x'(t)\,dt}
+% verif: sp.integrate((1 - sp.cos(t))*(1 - sp.cos(t)), (t, 0, 2*sp.pi)) == 3*sp.pi
+\FFormula{V = \pi\int_{t_1}^{t_2} y(t)^2\,x'(t)\,dt}
+% verif: sp.integrate(sp.pi*(1 - sp.cos(t))**2*(1 - sp.cos(t)), (t, 0, 2*sp.pi)) == 5*sp.pi**2
+\FAtencion{Si $x(t)$ decrece, los límites se invierten: área y volumen deben salir positivos.}
+% verif: sp.integrate(sp.sin(t)*(-sp.sin(t)), (t, sp.pi, 0)) == sp.pi/2 and sp.integrate(sp.sin(t)*(-sp.sin(t)), (t, 0, sp.pi)) == -sp.pi/2
+
+% ---------------------------------------------------------------------
+\FTema{Sucesiones}
+
+\FApartado{Progresiones}
+\FSub{Aritmética: primer término $a_1$, diferencia $d$}
+\FFormula{a_n = a_1 + (n - 1)d}
+% verif-exento: definición de progresión aritmética
+\FFormula{S_n = \frac{n(a_1 + a_n)}{2} = \frac{n\{2a_1 + (n - 1)d\}}{2}}
+% verif: (lambda A: all(sum(A(k_) for k_ in range(1, n_ + 1)) - n_*(A(1) + A(n_))/2 == 0 for n_ in range(1, 12)) and I(n*(A(1) + A(n))/2, n*(2*A(1) + (n - 1)*d)/2))(lambda k_: a + (k_ - 1)*d)
+\FTexto{$a$, $b$, $c$ en progresión aritmética $\iff 2b = a + c$}
+% verif: I(2*(a + d), a + (a + 2*d))
+\FSub{Geométrica: primer término $a_1$, razón $r$}
+\FFormula[$r \neq 1$]{a_n = a_1r^{n-1} \FY S_n = \frac{a_1(r^n - 1)}{r - 1}}
+% verif: all(sp.simplify(sum(a*r**(k_ - 1) for k_ in range(1, n_ + 1)) - a*(r**n_ - 1)/(r - 1)) == 0 for n_ in range(1, 10))
+\FTexto{$a$, $b$, $c$ en progresión geométrica $\Rightarrow b^2 = ac$}
+% verif: I((a*r)**2, a*(a*r**2))
+\FFormula[$|r| < 1$]{\sum_{n=1}^{\infty} a_1r^{n-1} = \frac{a_1}{1 - r}}
+% verif: sp.summation(a*sp.Rational(1, 3)**(n - 1), (n, 1, sp.oo)) == a/(1 - sp.Rational(1, 3)) and sp.summation(a*sp.Rational(-1, 2)**(n - 1), (n, 1, sp.oo)) == a/(1 + sp.Rational(1, 2))
+
+\FApartado{Sumas}
+\FFormula{\sum_{k=1}^{n} k = \frac{n(n + 1)}{2} \FY \sum_{k=1}^{n} k^2 = \frac{n(n + 1)(2n + 1)}{6}}
+\FFormula{\sum_{k=1}^{n} k^3 = \Bigl\{\frac{n(n + 1)}{2}\Bigr\}^2 \FY \sum_{k=1}^{n} \frac{1}{k(k + 1)} = 1 - \frac{1}{n + 1}}
+\FTexto[$n \ge 2$]{$a_1 = S_1$, \ $a_n = S_n - S_{n-1}$}
+% verif: (lambda S: all(sum([S(1)] + [S(k_) - S(k_ - 1) for k_ in range(2, n_ + 1)]) == S(n_) for n_ in range(1, 10)))(lambda m_: 3*m_**2 + m_)
+\FFormula[$n \ge 2$, $b_n = a_{n+1} - a_n$]{a_n = a_1 + \sum_{k=1}^{n-1} b_k}
+% verif: (lambda A: all(A(n_) == A(1) + sum(A(k_ + 1) - A(k_) for k_ in range(1, n_)) for n_ in range(2, 10)))(lambda m_: m_**3 - 2*m_ + 5)
+
+\FApartado{Recurrencias e iteración}
+\FFormula[$p \neq 1$, $\alpha = \frac{q}{1 - p}$]{a_{n+1} = pa_n + q \iff a_{n+1} - \alpha = p(a_n - \alpha)}
+% verif: I((p*x + q) - q/(1 - p), p*(x - q/(1 - p)))
+\FFormula{a_n = \alpha + (a_1 - \alpha)p^{n-1}}
+% verif: (lambda al_: (lambda A: all(sp.simplify(A(k_ + 1) - (p*A(k_) + q)) == 0 for k_ in range(1, 6)))(lambda k_: al_ + (a - al_)*p**(k_ - 1)))(q/(1 - p))
+\FTexto{$a_{n+1} = pa_n + qr^{n+1}$: dividir entre $r^{n+1}$; \ $b_n = \frac{a_n}{r^n}$}
+% verif: I((p*x*r**n + q*r**(n + 1))/r**(n + 1), (p/r)*x + q)
+\FTexto*{Iteración de $f(x) = ax + b$:}
+% verif-exento: notación
+\FFormula[$a \neq 1$]{f^n(x) = a^nx + \frac{b(a^n - 1)}{a - 1}}
+% verif: (lambda F: all(sp.simplify(F(n_ + 1) - (a*F(n_) + b)) == 0 for n_ in range(0, 6)))(lambda n_: a**n_*x + b*(a**n_ - 1)/(a - 1))
+\FTexto[$|a| < 1$]{$f^n(x) \to \frac{b}{1 - a}$}
+% verif: sp.limit(sp.Rational(1, 2)**n*x + b*(sp.Rational(1, 2)**n - 1)/(sp.Rational(1, 2) - 1), n, sp.oo) == b/(1 - sp.Rational(1, 2))
+
+\FApartado{Parte entera y bloques}
+\FTexto[$n$ entero]{$\lfloor x \rfloor = n \iff n \le x < n + 1$}
+% verif: all(sp.floor(sp.Rational(v_, 7)) == next(m_ for m_ in range(-10, 10) if m_ <= sp.Rational(v_, 7) < m_ + 1) for v_ in range(-60, 60))
+\FTexto{Múltiplos de $m$ entre $1$ y $N$: $\bigl\lfloor \frac{N}{m} \bigr\rfloor$}
+% verif: all(len([j_ for j_ in range(1, N_ + 1) if j_ % m_ == 0]) == N_ // m_ for N_ in range(1, 80) for m_ in range(1, 9))
+\FTexto{Bloques de $1, 2, 3, \dots$ términos: el bloque $k$ acaba en el término $\frac{k(k + 1)}{2}$}
+% verif: all(sum(range(1, k_ + 1)) == k_*(k_ + 1)//2 for k_ in range(1, 30))
+
+% ---------------------------------------------------------------------
+\FTema{Conteo, probabilidad y estadística}
+
+\FApartado{Permutaciones y combinaciones}
+\FTexto*{Elegir $r$ de $n$, en orden y sin orden:}
+% verif-exento: presentación de las fórmulas que siguen
+\FFormula{\frac{n!}{(n - r)!} \FY \binom{n}{r} = \frac{n!}{r!\,(n - r)!}}
+% verif: all(len(list(itertools.permutations(range(n_), r_))) == sp.factorial(n_)/sp.factorial(n_ - r_) for n_ in range(1, 7) for r_ in range(0, n_ + 1))
+% verif: all(len(list(itertools.combinations(range(n_), r_))) == sp.binomial(n_, r_) == sp.factorial(n_)/(sp.factorial(r_)*sp.factorial(n_ - r_)) for n_ in range(1, 7) for r_ in range(0, n_ + 1))
+\FTexto{En círculo: $(n - 1)!$}
+% verif: len({min(tuple(s_[i_:] + s_[:i_]) for i_ in range(5)) for s_ in itertools.permutations(range(5))}) == sp.factorial(4)
+\FFormula[con repetidos, $p + q + r = n$]{\frac{n!}{p!\,q!\,r!}}
+% verif: len(set(itertools.permutations('aabbbc'))) == sp.factorial(6)/(sp.factorial(2)*sp.factorial(3)*sp.factorial(1))
+\FFormula[con repetición, $r$ de $n$ tipos]{\binom{n + r - 1}{r}}
+% verif: all(len(list(itertools.combinations_with_replacement(range(n_), r_))) == sp.binomial(n_ + r_ - 1, r_) for n_ in range(1, 6) for r_ in range(0, 5))
+
+\FApartado{Funciones, conjuntos y caminos}
+\FTexto*{Funciones de $A$ en $B$:}
+% verif-exento: presentación de las fórmulas que siguen
+\FFormula[todas]{|B|^{|A|}}
+% verif: len(list(itertools.product(range(4), repeat=3))) == 4**3
+\FFormula[inyectivas, $|A| \le |B|$]{\frac{|B|!}{(|B| - |A|)!}}
+% verif: len([f_ for f_ in itertools.product(range(4), repeat=3) if len(set(f_)) == 3]) == sp.factorial(4)/sp.factorial(1)
+\FFormula{|A \cup B| = |A| + |B| - |A \cap B|}
+% verif: (lambda A_, B_: len(A_ | B_) == len(A_) + len(B_) - len(A_ & B_))(set(range(0, 100, 4)), set(range(0, 100, 6)))
+\FSub{Caminos}
+\FTexto*{Mínimos en una cuadrícula:}
+% verif-exento: presentación de la fórmula que sigue
+\FFormula[$m$ a la derecha, $n$ hacia arriba]{\binom{m + n}{m}}
+% verif: all(len(set(itertools.permutations('R'*m_ + 'U'*n_))) == sp.binomial(m_ + n_, m_) for m_ in range(0, 5) for n_ in range(0, 4))
+\FTexto{En una red: los que llegan a un vértice suman los que llegan a sus predecesores.}
+% verif: all(caminos(m_, n_) == sp.binomial(m_ + n_, m_) for m_ in range(0, 6) for n_ in range(0, 6))
+\FTexto*{Regiones de un círculo con $n$ puntos unidos dos a dos:}
+% verif-exento: presentación de la fórmula que sigue
+\FFormula[sin tres cuerdas concurrentes]{1 + \binom{n}{2} + \binom{n}{4}}
+% verif: [1 + sp.binomial(n_, 2) + sp.binomial(n_, 4) for n_ in range(1, 7)] == [1, 2, 4, 8, 16, 31]
+
+\FApartado{Probabilidad}
+\FFormula[casos igualmente probables]{P(A) = \frac{n(A)}{n(\Omega)}}
+% verif-exento: definición de probabilidad clásica
+\FTexto{$k$ dados: $n(\Omega) = 6^k$ (resultados ordenados)}
+% verif: len(list(itertools.product(range(1, 7), repeat=3))) == 6**3
+\FFormula{P(\bar{A}) = 1 - P(A)}
+% verif: (lambda O_, A_: sp.Rational(len(O_ - A_), len(O_)) == 1 - sp.Rational(len(A_), len(O_)))(set(itertools.product(range(1, 7), repeat=2)), {s_ for s_ in itertools.product(range(1, 7), repeat=2) if sum(s_) >= 9})
+\FFormula{P(A \cup B) = P(A) + P(B) - P(A \cap B)}
+% verif: (lambda O_, A_, B_: sp.Rational(len(A_ | B_), len(O_)) == sp.Rational(len(A_), len(O_)) + sp.Rational(len(B_), len(O_)) - sp.Rational(len(A_ & B_), len(O_)))(set(itertools.product(range(1, 7), repeat=2)), {s_ for s_ in itertools.product(range(1, 7), repeat=2) if sum(s_) >= 9}, {s_ for s_ in itertools.product(range(1, 7), repeat=2) if s_[0] == 6})
+\FFormula[independientes]{P(A \cap B) = P(A)\,P(B)}
+% verif: (lambda O_: (lambda A_, B_: sp.Rational(len(A_ & B_), len(O_)) == sp.Rational(len(A_), len(O_))*sp.Rational(len(B_), len(O_)))({s_ for s_ in O_ if s_[0] % 2 == 0}, {s_ for s_ in O_ if s_[1] >= 5}))(set(itertools.product(range(1, 7), repeat=2)))
+\FFormula{P(B \mid A) = \frac{P(A \cap B)}{P(A)}}
+% verif: (lambda O_: (lambda A_, B_: sp.Rational(len(A_ & B_), len(A_)) == sp.Rational(len(A_ & B_), len(O_))/sp.Rational(len(A_), len(O_)))({s_ for s_ in O_ if sum(s_) >= 9}, {s_ for s_ in O_ if s_[0] == 6}))(set(itertools.product(range(1, 7), repeat=2)))
+\FFormula[$n$ ensayos independientes]{P(k \text{ éxitos}) = \binom{n}{k}p^k(1 - p)^{n-k}}
+% verif: (lambda O_: sp.Rational(len([s_ for s_ in O_ if s_.count(6) == 2]), len(O_)) == sp.binomial(4, 2)*sp.Rational(1, 6)**2*sp.Rational(5, 6)**2)(list(itertools.product(range(1, 7), repeat=4)))
+\FFormula[esperanza]{E[X] = \sum_i x_i\,p_i}
+% verif: sum(sp.Rational(v_, 6) for v_ in range(1, 7)) == sp.Rational(7, 2)
+
+\FApartado{Media y varianza}
+\FFormula[media]{\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i}
+% verif-exento: definición de media
+\FFormula{s^2 = \frac{1}{n}\sum_{i=1}^{n}(x_i - \bar{x})^2 = \overline{x^2} - \bar{x}^2}
+% verif: (lambda X: (lambda m_: sp.Rational(sum((v_ - m_)**2 for v_ in X), len(X)) == sp.Rational(sum(v_**2 for v_ in X), len(X)) - m_**2)(sp.Rational(sum(X), len(X))))([45, 55, 55, 65, 65, 65, 75, 85, 50, 60])
+\FTexto*[$N = \sum f_k$]{Con frecuencias $f_k$:}
+% verif-exento: notación
+\FFormula{\bar{x} = \frac{1}{N}\sum_k x_k f_k \FY s^2 = \frac{1}{N}\sum_k (x_k - \bar{x})^2 f_k}
+% verif: (lambda X, F: (lambda N_, m_: m_ == 60 and sp.Rational(sum((x_ - m_)**2*f_ for x_, f_ in zip(X, F)), N_) == 125)(sum(F), sp.Rational(sum(x_*f_ for x_, f_ in zip(X, F)), sum(F))))([45, 55, 65, 75, 85], [3, 6, 4, 2, 1])
+\FTexto{Desviación típica: $s = \sqrt{s^2}$}
+% verif-exento: definición
+\FTexto{$y = ax + b$: \ $\bar{y} = a\bar{x} + b$, \ $s_y = |a|\,s_x$}
+% verif: (lambda X: (lambda Y: (lambda mx, my: my == -3*mx + 2 and sp.sqrt(sp.Rational(sum((v_ - my)**2 for v_ in Y), len(Y))) == 3*sp.sqrt(sp.Rational(sum((v_ - mx)**2 for v_ in X), len(X))))(sp.Rational(sum(X), len(X)), sp.Rational(sum(Y), len(Y))))([-3*v_ + 2 for v_ in X]))([1, 4, 4, 6, 10])
+\end{Formulario}

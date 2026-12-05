@@ -1,0 +1,23 @@
+{
+  "id": "B2014-1-1",
+  "tipo": "oficial",
+  "estado": "terminado",
+  "profundizar": false,
+  "figuras": [],
+  "herramientas_citadas": [
+    "TRI.PIT",
+    "CUA.VIETA"
+  ],
+  "problemas_citados": [
+    "B2009-1-5",
+    "B2019-1-5",
+    "B2024-1-3",
+    "B2007-1-5"
+  ],
+  "nivel_variacion": 3,
+  "nivel_transferencia": 3,
+  "nivel_combinada": 3,
+  "nivel_intencion": 2,
+  "dificultad_propuesta": null,
+  "notas": ""
+}

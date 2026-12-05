@@ -1,0 +1,106 @@
+% =====================================================================
+%  Cara B · MEXT 2020 · Sección 3 (B2020-3)
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+% =====================================================================
+\FiguraLateral[Un arco de la cicloide $\mathrm{C}$ y la región $\mathrm{A}$ (en rosa) que limita con el eje $x$, de $x = 0$ a $x = 2\pi$; la cima es $(\pi, 2)$. La franja azul, de altura $y$ y ancho $dx$, genera al girar un disco de área $\pi y^2$.]{solucion}
+\begin{Estrategia}
+Se da un arco de cicloide por ecuaciones paramétricas y se piden tres cosas: la pendiente de la tangente, el área bajo el arco y el volumen que engendra al girar alrededor del eje $x$. Despejar $\theta$ en $x = \theta - \sin\theta$ no es posible con funciones elementales; la \idea{sustitución $dx = x'(\theta)\,d\theta$} lo evita: la pendiente es $y'/x'$, el área es $\int y\,x'\,d\theta$ y el volumen es $\pi\int y^2\,x'\,d\theta$, con los extremos medidos en $\theta$ (\VerHerramienta{CAL.PARAM}). Aquí $x' = 1 - \cos\theta \ge 0$ solo se anula en $\theta = 0$ y $\theta = 2\pi$, de modo que $x$ crece de $0$ a $2\pi$ y $\mathrm{C}$ es la gráfica de una función. MEXT evalúa, además, que los integrandos $(1 - \cos\theta)^2$ y $(1 - \cos\theta)^3$ se reduzcan con el ángulo doble (\VerHerramienta{TRI.DOBLE}) y que en (3) se vea cada sección perpendicular al eje como un disco (\VerHerramienta{CAL.VOLSEC}). Procedemos por incisos: (1) con el cociente de derivadas; (2) y (3) con la sustitución y el desarrollo de las potencias.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Pendiente de la tangente en función de $\theta$}
+\begin{Cuenta}
+\F{Derivamos respecto del parámetro:\newline
+   \M{x'(\theta) = 1 - \cos\theta, \qquad y'(\theta) = \sin\theta}}{derivadas de $x(\theta)$ y de $y(\theta)$}
+\F{Donde $x'(\theta) \neq 0$, es decir, para $0 < \theta < 2\pi$,\newline
+   \M{\dfrac{dy}{dx} = \dfrac{y'(\theta)}{x'(\theta)} = \dfrac{\sin\theta}{1 - \cos\theta}}}{pendiente en el parámetro (\VerHerramienta{CAL.PARAM})}
+\F{Con $\sin\theta = 2\sin\frac{\theta}{2}\cos\frac{\theta}{2}$ y $1 - \cos\theta = 2\sin^2\frac{\theta}{2}$, la misma pendiente se escribe\newline
+   \M{\dfrac{dy}{dx} = \dfrac{2\sin\frac{\theta}{2}\cos\frac{\theta}{2}}{2\sin^2\frac{\theta}{2}} = \cot\dfrac{\theta}{2}}}{ángulo doble (\VerHerramienta{TRI.DOBLE})}
+\F{En $\theta = \pi$ la pendiente es $\cot\frac{\pi}{2} = 0$: tangente horizontal en la cima $(\pi, 2)$. Cuando $\theta \to 0^+$ crece sin cota y cuando $\theta \to 2\pi^-$ decrece sin cota}{las tangentes son verticales en los extremos del arco}
+\end{Cuenta}
+
+\Parte{(2)}{Área $S$ de la región $\mathrm{A}$}
+\begin{Cuenta}
+\F{En $[0, 2\pi]$, $y = 0 \iff \cos\theta = 1 \iff \theta = 0$ o $\theta = 2\pi$, con $x(0) = 0$ y $x(2\pi) = 2\pi$}{la curva toca el eje $x$ solo en los extremos}
+\F{$x'(\theta) = 1 - \cos\theta \ge 0$ y solo se anula en $0$ y $2\pi$; además $y \ge 0$}{$x$ crece de $0$ a $2\pi$: $\mathrm{C}$ es la gráfica de una función no negativa}
+\F{\Ini{S}{= \int_0^{2\pi} y\,dx = \int_0^{2\pi} (1 - \cos\theta)(1 - \cos\theta)\,d\theta}}{$dx = x'(\theta)\,d\theta$, de $\theta = 0$ a $\theta = 2\pi$}
+\F{\Sig{= \int_0^{2\pi} (1 - 2\cos\theta + \cos^2\theta)\,d\theta}}{cuadrado del binomio}
+\F{\Sig{= \int_0^{2\pi} \left(\dfrac{3}{2} - 2\cos\theta + \dfrac{1}{2}\cos 2\theta\right)d\theta}}{$\cos^2\theta = \frac{1}{2}(1 + \cos 2\theta)$}
+\F{\Sig{= \left[\dfrac{3}{2}\,\theta - 2\sin\theta + \dfrac{1}{4}\sin 2\theta\right]_0^{2\pi}}}{primitiva término a término}
+\F{\Sig{= 3\pi - 0 + 0 = 3\pi}}{$\sin 2\pi = \sin 4\pi = 0$}
+\end{Cuenta}
+
+\Parte{(3)}{Volumen $V$ del sólido de revolución}
+\begin{Cuenta}
+\F{Un plano perpendicular al eje $x$ corta $\mathrm{A}$ en un segmento vertical de longitud $y$ que, al girar, barre un disco de radio $y$:\newline
+   \M{V = \int_0^{2\pi} \pi\,y^2\,dx = \pi\int_0^{2\pi} (1 - \cos\theta)^2(1 - \cos\theta)\,d\theta}}{sección de área $\pi y^2$; $dx = (1 - \cos\theta)\,d\theta$}
+\F{\Ini{V}{= \pi\int_0^{2\pi} (1 - 3\cos\theta + 3\cos^2\theta - \cos^3\theta)\,d\theta}}{cubo del binomio}
+\F{$\displaystyle\int_0^{2\pi} \cos^2\theta\,d\theta = \pi$ y $\displaystyle\int_0^{2\pi} \cos\theta\,d\theta = 0$}{ya calculadas en (2): $\int_0^{2\pi}\frac{1}{2}(1 + \cos 2\theta)\,d\theta = \pi$}
+\F{Para la potencia impar, $\cos^3\theta = \cos\theta\,(1 - \sin^2\theta)$ y\newline
+   \M{\int_0^{2\pi} \cos^3\theta\,d\theta = \left[\sin\theta - \dfrac{\sin^3\theta}{3}\right]_0^{2\pi} = 0}}{primitiva con $u = \sin\theta$; $\sin 0 = \sin 2\pi = 0$}
+\F{\Ini[Sustituyendo:]{V}{= \pi\,(2\pi - 3\cdot 0 + 3\cdot\pi - 0)}}{cada integral, sobre $[0, 2\pi]$}
+\F{\Sig{= \pi \cdot 5\pi = 5\pi^2}}{$2\pi + 3\pi = 5\pi$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{\sin\theta}{1 - \cos\theta}$}\Valor{2}{$3\pi$}\Valor{3}{$5\pi^2$}}
+
+\begin{Discusion}
+\Apartado{Cicloide de radio cualquiera y significado geométrico}
+La curva es la trayectoria de un punto de una circunferencia de radio $1$ que rueda sin deslizar sobre el eje $x$: con el centro en $(\theta, 1)$, el punto está en $(\theta - \sin\theta,\ 1 - \cos\theta)$. Con radio $a > 0$, $x = a(\theta - \sin\theta)$, $y = a(1 - \cos\theta)$, y los pasos de la Solución se repiten con factores de $a$:
+\begin{Cuenta}
+\F{\Ini{\dfrac{dy}{dx}}{= \dfrac{a\sin\theta}{a\,(1 - \cos\theta)} = \dfrac{\sin\theta}{1 - \cos\theta}}}{$a$ se simplifica: la pendiente no depende del radio}
+\F{\Ini{S}{= \int_0^{2\pi} a\,(1 - \cos\theta) \cdot a\,(1 - \cos\theta)\,d\theta = a^2 \cdot 3\pi}}{la integral de (2) multiplicada por $a^2$}
+\F{\Ini{V}{= \pi\int_0^{2\pi} a^2 (1 - \cos\theta)^2 \cdot a\,(1 - \cos\theta)\,d\theta = a^3 \cdot 5\pi^2}}{la integral de (3) multiplicada por $a^3$}
+\end{Cuenta}
+Así, $S = 3\pi a^2$ es el triple del área $\pi a^2$ del círculo que rueda, y la base del arco, $2\pi a$, es su circunferencia; el área crece como $a^2$ y el volumen como $a^3$, porque cada longitud se multiplica por $a$.
+
+\Apartado{Cotas de coherencia para (2) y (3)}
+Un resultado de integral se contrasta con cotas elementales. La pendiente $\cot\frac{\theta}{2}$ decrece al crecer $\theta$ y $x$ crece con $\theta$, de modo que la pendiente decrece al avanzar en $x$ y el arco es cóncavo: queda sobre sus cuerdas, es decir, sobre el triángulo de vértices $(0, 0)$, $(\pi, 2)$ y $(2\pi, 0)$, y bajo el rectángulo $[0, 2\pi] \times [0, 2]$. Para el volumen se usan la desigualdad $y^2 \le 2y$ (porque $0 \le y \le 2$) y la desigualdad de Cauchy--Schwarz para integrales, $\left(\int_0^{2\pi} y\,dx\right)^2 \le \int_0^{2\pi} y^2\,dx \cdot \int_0^{2\pi} dx$, que dice que el cuadrado de la integral de $y$ no supera el producto de las integrales de $y^2$ y de $1$:
+% verif dato: S = 3*pi; V = 5*pi**2
+\begin{Cuenta}
+\F{Triángulo $\subset \mathrm{A} \subset$ rectángulo:\newline
+   \M{\dfrac{1}{2}\cdot 2\pi \cdot 2 = 2\pi < S = 3\pi < 2\pi \cdot 2 = 4\pi}}{base por altura sobre 2, y base por altura}
+\F{$V = \pi\displaystyle\int y^2\,dx \le \pi\int 2y\,dx = 2\pi S = 6\pi^2$}{$y^2 \le 2y$ porque $0 \le y \le 2$}
+\F{$S^2 \le \displaystyle\int y^2\,dx \cdot 2\pi = 2V$, de donde $V \ge \dfrac{S^2}{2} = \dfrac{9\pi^2}{2}$}{Cauchy--Schwarz con $\int_0^{2\pi} dx = 2\pi$}
+\F{\M{\dfrac{9\pi^2}{2} \le V = 5\pi^2 \le 6\pi^2}}{$4.5 \le 5 \le 6$}
+\end{Cuenta}
+
+\Apartado{Método directo frente a método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · vuelta completa}
+En (3), al emparejar $\theta$ con $\theta+\pi$, el coseno cambia de signo. Esto cancela los términos impares antes de integrar:
+\begin{Cuenta}
+\F{\M{(1-\cos\theta)^3+(1+\cos\theta)^3=2+6\cos^2\theta}}{sumar los dos integrandos en $0\le\theta\le\pi$}
+\F{\M{V=\pi\int_0^\pi (2+6\cos^2\theta)\,d\theta}}{$\theta$ recorre media vuelta con el integrando emparejado}
+\F{\M{V=\pi\left(2\pi+6\cdot\dfrac{\pi}{2}\right)=5\pi^2}}{ángulo doble: $\int_0^\pi \cos^2\theta\,d\theta=\pi/2$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Generalización con Wallis}{potencias mayores de $1-\cos\theta$ en una vuelta completa}
+Con $1 - \cos\theta = 2\sin^2\frac{\theta}{2}$ y $u = \frac{\theta}{2}$, la vuelta $[0, 2\pi]$ pasa a $[0, \pi]$ y las dos integrales son integrales de Wallis, $W_m = \int_0^\pi \sin^m u\,du$:
+\begin{Cuenta}
+\F{\Ini{\int_0^{2\pi} (1 - \cos\theta)^n\,d\theta}{= 2^n \int_0^{2\pi} \sin^{2n}\dfrac{\theta}{2}\,d\theta}}{$1 - \cos\theta = 2\sin^2\frac{\theta}{2}$}
+\F{\Sig{= 2^{n+1}\,W_{2n}}}{$u = \frac{\theta}{2}$, $d\theta = 2\,du$}
+\F{Por partes, con $m \ge 2$, derivando $\sin^{m-1}u$ e integrando $\sin u$, el término integrado se anula y queda $m - 1$ veces la integral de $\sin^{m-2}u\,\cos^2 u$:\newline
+   \M{W_m = (m - 1)\,(W_{m-2} - W_m)}}{$\cos^2 u = 1 - \sin^2 u$}
+\F{\M{W_m = \dfrac{m - 1}{m}\,W_{m-2}, \qquad W_0 = \pi}}{despejar $W_m$ de $m\,W_m = (m - 1)\,W_{m-2}$}
+\F{$W_2 = \dfrac{\pi}{2}$, $W_4 = \dfrac{3}{4}\cdot\dfrac{\pi}{2} = \dfrac{3\pi}{8}$, $W_6 = \dfrac{5}{6}\cdot\dfrac{3\pi}{8} = \dfrac{5\pi}{16}$}{recurrencia}
+\F{$S = 2^{3}\,W_4 = 8\cdot\dfrac{3\pi}{8} = 3\pi$ y $V = \pi\cdot 2^{4}\,W_6 = 16\pi\cdot\dfrac{5\pi}{16} = 5\pi^2$}{$n = 2$ y $n = 3$}
+\end{Cuenta}
+\TituloMetodo{Método general}{≈ 6 min · cualquier polinomio trigonométrico}
+El desarrollo término a término de la Solución también sirve en intervalos donde no se pueden emparejar puntos separados por $\pi$. Para potencias altas en una vuelta completa, la recurrencia de Wallis evita desarrollar todo el binomio.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{El eje horizontal es el del parámetro, de modo que el área es $S = \int_0^{2\pi} y\,d\theta = \int_0^{2\pi} (1 - \cos\theta)\,d\theta = 2\pi$.}
+\DondeError{El área es $\int y\,dx$ y $dx = x'(\theta)\,d\theta = (1 - \cos\theta)\,d\theta$, no $d\theta$. Omitir el factor $x'(\theta)$ equivale a integrar $y$ sobre el eje $\theta$ y no sobre el eje $x$, y ambos coinciden solo si $x' = 1$. El mismo olvido en (3) da $\pi\int_0^{2\pi} (1 - \cos\theta)^2\,d\theta = 3\pi^2$.}
+\Comprobacion{El arco sobre $[0, 2\pi]$ contiene el triángulo de vértices $(0, 0)$, $(\pi, 2)$ y $(2\pi, 0)$, de área $2\pi$ (apartado 2 de la Discusión). El valor $2\pi$ solo igualaría al triángulo, que no llena la región: falta área.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $x$ es de clase $C^1$ y estrictamente monótona en una rama e $y$ es continua y no negativa, entonces el área entre la gráfica y el eje $x$ es $S=\int y\,\lvert x'\rvert\,d\theta$ y el volumen de su giro es $V=\pi\int y^2\,\lvert x'\rvert\,d\theta$, integrando de menor a mayor $\theta$. Si $x'$ cambia de signo, solo se suman las áreas de regiones con interiores disjuntos o los volúmenes de sólidos con interiores disjuntos. Si se pide la unión de regiones que se solapan, se cuenta una sola vez lo que tienen en común. Si se pide la región entre dos ramas no negativas, se resta la altura inferior para el área y el área del disco interior para el volumen, como se explica en la \VerHerramienta{CAL.PARAM}. Donde $y$ es diferenciable y $x'\ne 0$, la pendiente es $y'/x'$.
+\Regla Al girar alrededor del eje $x$ una región pegada al eje, la sección en $x$ es un disco de área $\pi y^2$, y el volumen es la integral de esas áreas; el esquema es el de \VerProblema{B2017-3}, aunque allí la sección sea otra figura. Pasar al parámetro con $dx = x'(\theta)\,d\theta$ es el mismo cambio de variable que el inciso (4) de \VerProblema{B2016-2}, donde el área lateral $\int b\,da$ se calcula con $da = r\,d\theta$.
+\Regla En una vuelta completa, al emparejar $\theta$ y $\theta+\pi$ desaparecen los términos de potencia impar en $\cos\theta$. Para potencias altas de $1-\cos\theta$ se puede usar Wallis: $\int_0^{2\pi} (1-\cos\theta)^n\,d\theta=2^{n+1}\int_0^\pi \sin^{2n}u\,du$ para $n\ge 0$ entero.
+\end{LoQueTeLlevas}
