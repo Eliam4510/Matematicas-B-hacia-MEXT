@@ -55,10 +55,10 @@
 8,5,contenido,Conjuntos y progresiones · Recurrencia de primer orden / telescópica,U11,SUC.CONJ B2025-3 SUC.REC1 B2025-1-5,B2020-2 B2024-1-6,,,113,132,
 8,6,contenido,Iteración de funciones,U11,SUC.ITER B2016-3,B2010-4 B2007-3,,,90,103,
 8,7,simulacro,Simulacro 1 · Era 2006–2009,,,,,,80,80,
-9,1,simulacro,Simulacro 2 · Era 2010 · Análisis del simulacro 1,,,B2012-3,,,128,128,sí
+9,1,simulacro,Simulacro 2 · Era 2010 · Análisis del simulacro 1,,,B2025-1-5,,,126,126,sí
 9,2,simulacro,Simulacro 3 · Era 2012–2016 · Análisis del simulacro 2,,,,,,120,120,
-9,3,simulacro,Simulacro 4 · Era 2017–2020 · Análisis del simulacro 3,,,B2025-3,,,128,128,sí
+9,3,simulacro,Simulacro 4 · Era 2017–2020 · Análisis del simulacro 3,,,B2016-3,,,128,128,sí
 9,4,simulacro,Simulacro 5 · Era 2021–2023 · Análisis del simulacro 4,,,,,,120,120,
-9,5,simulacro,Simulacro 6 · Era 2024–2027 · Análisis del simulacro 5,,,B2016-3,,,128,128,sí
-9,6,cierre,Análisis del simulacro 6 y cierre,,,B2025-1-5,,,81,81,
+9,5,simulacro,Simulacro 6 · Era 2024–2027 · Análisis del simulacro 5,,,B2012-3,,,128,128,sí
+9,6,cierre,Análisis del simulacro 6 y cierre,,,B2025-3,,,83,83,
 9,7,descanso,Descanso: solo la hoja de fórmulas,,,,,,15,15,
