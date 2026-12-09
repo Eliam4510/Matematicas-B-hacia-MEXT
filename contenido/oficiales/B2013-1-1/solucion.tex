@@ -4,7 +4,7 @@
 % verif dato: f(x) = (2 + sin(x))*(5 - sin(x))
 \FiguraLateral[La parábola $g(t) = -t^2 + 3t + 10$ sobre $t \in [-1, 1]$ (tramo azul). El vértice $(\frac{3}{2}, \frac{49}{4})$ cae fuera del dominio; sobre $[-1, 1]$, $g$ es creciente y su mínimo ocurre en $(-1, 6)$.]{solucion}
 \begin{Estrategia}
-El problema pide el mínimo de la función $f(x) = (2 + \sin x)(5 - \sin x)$ para $x \in \mathbb{R}$. MEXT evalúa la reducción a una función cuadrática mediante cambio de variable y la lectura correcta del recorrido cuando el vértice cae fuera del intervalo permitido. La señal: $x$ solo aparece en $\sin x$ y no se acota, y el término en $t^2$ es negativo, de modo que el mínimo cae en un borde y no en el vértice. Ponemos $t = \sin x \in [-1, 1]$ (\VerHerramienta{TRI.MAXMIN}), completamos el cuadrado (\VerHerramienta{CUA.VERT}) y \idea{comprobamos la posición del vértice respecto de $[-1, 1]$}.
+El problema pide el mínimo de la función $f(x) = (2 + \sin x)(5 - \sin x)$ para $x \in \mathbb{R}$. MEXT evalúa la reducción a una función cuadrática mediante cambio de variable y la lectura correcta del recorrido cuando el vértice cae fuera del intervalo permitido. La señal: $x$ solo aparece en $\sin x$ y no se acota, y el término en $\sin^2 x$ es negativo, de modo que el mínimo cae en un borde y no en el vértice. Ponemos $t = \sin x \in [-1, 1]$ (\VerHerramienta{TRI.MAXMIN}), completamos el cuadrado (\VerHerramienta{CUA.VERT}) y \idea{comprobamos la posición del vértice respecto de $[-1, 1]$}.
 \end{Estrategia}
 
 \begin{Solucion}

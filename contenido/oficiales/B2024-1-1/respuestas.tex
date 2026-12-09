@@ -77,7 +77,7 @@
 \F{Si $x \to 0^{+}$, $\frac{1}{x} \to +\infty$ y el cociente tiende a $+\infty$; si $x \to 0^{-}$, tiende a $-\infty$}{signo de $x$ a cada lado}
 \F{Los límites laterales no coinciden y ninguno es finito: $\lim_{x \to 0} \frac{P(x)}{D(x)}$ no existe}{}
 \end{Cuenta}
-\SiSeObtuvo{$0$ en (1)}{se canceló un solo factor $(x - 2)$, de modo que queda $\frac{(x - 2)(x + 1)}{x(x - 2)}$ y, al ver que el numerador $x^2 - x - 2$ se anula en $2$, se concluyó que el cociente vale $0$. El denominador $x^2 - 2x$ también se anula en $2$: hay que cancelar el segundo factor.}
+\SiSeObtuvo{$0$ en (1)}{se dividió una sola vez entre $x - 2$, de modo que queda $\frac{x^2 - x - 2}{x^2 - 2x}$ y, al ver que el numerador se anula en $2$, se concluyó que el cociente vale $0$. El denominador $x^2 - 2x$ también se anula en $2$: hay que dividir una segunda vez entre $x - 2$.}
 \SiSeObtuvo{$+\infty$ en (2)}{se estudió solo el lado derecho de $0$. Por la izquierda el cociente tiende a $-\infty$, de modo que no existe límite.}
 \end{SolucionPractica}
 
@@ -101,7 +101,7 @@
 \F{(2) $L(a) = 0$ si $a \neq 4$ y $a \neq -3$, $L(4) = \frac{1}{7}$ y $L(-3) = -\frac{1}{7}$}{los tres casos del inciso (1)}
 \F{El conjunto de valores es $\left\{-\frac{1}{7},\ 0,\ \frac{1}{7}\right\}$: el $0$ lo da todo real distinto de $4$ y de $-3$, y cada uno de los otros dos, un único $a$}{infinitos valores de $a$ para el $0$; uno solo para $\pm\frac{1}{7}$}
 \end{Cuenta}
-\SiSeObtuvo{$a = 4$ en (1)}{se tomó la raíz equivocada del denominador. Con $a = 4$ el límite es $+\frac{1}{7}$, no $-\frac{1}{7}$: el signo lo da $g'(a) = 2a - 1$, que es negativa solo en $a = -3$.}
+\SiSeObtuvo{$a = 4$ en (1)}{se tomó la raíz equivocada del denominador. Con $a = 4$ el límite es $+\frac{1}{7}$, no $-\frac{1}{7}$: el signo lo da $g'(a) = 2a - 1$, que vale $7$ en $a = 4$ y $-7$ en $a = -3$.}
 \SiSeObtuvo{$a = 4$ o $a = -3$ en (1)}{se aceptaron las dos raíces de $g$ sin calcular el límite en cada una. Ambas anulan el denominador, pero solo $a = -3$ da $-\frac{1}{7}$.}
 \end{SolucionPractica}
 
@@ -116,7 +116,7 @@
 \F{\M{t^2 - 2t - 15 = (t - 5)(t + 3)}, de modo que el denominador se anula en $t = 5$ y en $t = -3$}{$5 + (-3) = 2$ y $5 \cdot (-3) = -15$}
 \F{Los dos se anulan a la vez solo en $a = 5$: allí aparece $\frac{0}{0}$, y el límite es $\frac{1}{8}$}{la raíz $5$ del numerador es también raíz del denominador}
 \F{En $a = -3$ solo se anula el denominador, pues $-3 - 5 = -8 \neq 0$}{no hay $\frac{0}{0}$}
-\Fsolo{Propiedad de los números del problema: la raíz del numerador es también raíz del denominador, y este se descompone en factores enteros, $(t - 5)(t + 3)$. Sin ella no hay $\frac{0}{0}$ ni nada que cancelar.}
+\Fsolo{Propiedad de los números del problema: la raíz del numerador es también raíz del denominador, que se descompone en factores enteros, $(t - 5)(t + 3)$. Sin esa raíz común no hay $\frac{0}{0}$ ni nada que cancelar.}
 \F{(2) Con $a = 3$: $3^2 - 2 \cdot 3 - 15 = -12 \neq 0$, de modo que\newline
    \M{R(3) = \dfrac{3 - 5}{-12} = \dfrac{1}{6}}}{el denominador no se anula: sustitución directa}
 \F{Con $a = 1$: $1^2 - 2 \cdot 1 - 15 = -16 \neq 0$, de modo que\newline
@@ -125,7 +125,7 @@
 \F{Con $a = -3$: $R(t) = \frac{1}{t + 3}$ crece sin cota en valor absoluto, hacia $+\infty$ si $t \to -3^{+}$ y hacia $-\infty$ si $t \to -3^{-}$}{numerador $-8 \neq 0$ y denominador de signo distinto a cada lado}
 \F{(3) Sea $h(t) = t^2 - 3t - 5$: $h(5) = 25 - 15 - 5 = 5 \neq 0$, mientras que el numerador $5 - 5 = 0$}{solo se anula el numerador}
 \F{\M{\lim_{t \to 5} \dfrac{t - 5}{h(t)} = \dfrac{0}{5} = 0}}{sustitución directa: el denominador no es nulo}
-\F{El discriminante de $h$ es $9 + 20 = 29$, que no es un cuadrado: $h$ no se descompone en factores enteros y su raíz no es $5$}{raíces $\frac{3 \pm \sqrt{29}}{2}$}
+\F{El discriminante de $h$ es $9 + 20 = 29$, que no es un cuadrado: $h$ no se descompone en factores enteros y $5$ no es raíz de $h$}{raíces $\frac{3 \pm \sqrt{29}}{2}$}
 \end{Cuenta}
 \SiSeObtuvo{$a = 5$ y $a = -3$ en (1)}{el denominador se anula en los dos, pero el numerador solo en $a = 5$: en $a = -3$ no hay $\frac{0}{0}$, sino $\frac{-8}{0}$.}
 \SiSeObtuvo{forma $\frac{0}{0}$ en (3)}{se anuló el numerador sin comprobar el denominador. Como $h(5) = 5 \neq 0$, el cociente vale $\frac{0}{5} = 0$ y no hay nada que cancelar.}

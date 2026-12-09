@@ -133,6 +133,21 @@ V.ok(tr == {a: sp.Rational(-3, 7), q: 41} and 7**2 == 49 and tr[a] < 0 and tr[q]
      and sp.solve(sp.diff(a * (x + 2)**2 + q, x), x) == [-2],
      "Trampa: con a(x + 2)² + q el vértice queda en x = −2; f(−2) = q = 41 y f(5) = 49a + 41 = 20 ⇒ a = −3/7 < 0, q = 41 > 20")
 V.ok(-7 < 20 < 41, "comprobación de la Trampa: −7 < 20 < 41")
+# Eje del resultado: 3x² − 12x + 5 da −b/(2a) = 12/6 = 2; la forma errónea, desarrollada, da eje −2
+eje = lambda pol: -sp.Poly(pol, x).coeff_monomial(x) / (2 * sp.Poly(pol, x).coeff_monomial(x**2))  # noqa: E731
+y_mal = sp.expand(tr[a] * (x + 2)**2 + tr[q])
+TEX_TRA = Path(__file__).with_name("solucion.tex").read_text(encoding="utf-8")
+V.ok(sp.Poly(y0, x).all_coeffs() == [3, -12, 5] and eje(y0) == sp.Rational(12, 6) == 2
+     and r"el eje del resultado, siempre: $-b/(2a) = 12/6 = 2$" in TEX_TRA,
+     "comprobación de la Trampa: con y = 3x² − 12x + 5, −b/(2a) = 12/6 = 2, el eje dado (texto de la Trampa)")
+V.ok(sp.expand(a * (x + 2)**2 + q).coeff(x, 1) == 4 * a and eje(y_mal) == -2 != 2
+     and sp.Poly(y_mal, x).coeff_monomial(x) == sp.Rational(-12, 7),
+     "comprobación de la Trampa: la forma errónea a(x + 2)² + q tiene b = 4a y eje −b/(2a) = −2 ≠ 2 "
+     "(con a = −3/7, q = 41: b = −12/7)")
+V.ok(y0.subs(x, -2) == 41 and eje(y0) == 2 and y_mal.subs(x, -2) == 41 and eje(y_mal) != 2
+     and r"un dato, $f(-2) = 41$, y el eje, $-b/(2a) = 2$, que delata la Trampa" in TEX_TRA,
+     "Discusión: en la forma desarrollada, el dato f(−2) = 41 lo cumplen la forma correcta y la errónea; "
+     "solo el eje, −b/(2a) = 2, separa la Trampa (texto de la Discusión)")
 
 # =============================================================================================
 # 3 bis. Lo que te llevas (regla 1) y forma de la pieza: notación (§11) y extensión (§8, nivel 1)
@@ -255,7 +270,8 @@ V.ok(all(v not in OFICIAL for v in (2, 16, 27, -5)) or [2, 16, 27, -5] != OFICIA
 # =============================================================================================
 probs = {r["id"]: r for r in comun.leer_csv(Path(__file__).resolve().parents[3] / "datos" / "problemas.csv")}
 clave_de = lambda i: [c_.strip() for c_ in probs[i]["clave"].split("|")]  # noqa: E731
-# Comprobación sobre los datos, en la forma desarrollada (la identidad −b/(2a) = 2 no prueba nada: b = −4a la impone)
+# Comprobación sobre los datos, en la forma desarrollada. En el método general, −b/(2a) = 2 no prueba nada
+# (b = −4a la impone); en el directo sí comprueba la forma canónica elegida (la errónea da eje −2, sección 3)
 V.ok(y0.subs(x, -2) == 12 + 24 + 5 == 41 and y0.subs(x, 5) == 75 - 60 + 5 == 20,
      "comprobación sobre los datos: f(−2) = 12 + 24 + 5 = 41 y f(5) = 75 − 60 + 5 = 20 con y = 3x² − 12x + 5",
      en=("solucion", r"Comprobación: $f(-2) = 12 + 24 + 5 = 41$"))

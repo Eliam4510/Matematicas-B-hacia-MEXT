@@ -148,15 +148,19 @@ V.ok(r"\log_{10}2 \approx 0.3010" in _e19 and r"\log_{10}3 \approx 0.4771" in _e
 # =============================================================================================
 # 4. Prácticas
 # =============================================================================================
-# Gemela: log₁₀(5/4) + 2 log₁₀ 2√2 = 1
-G = L10(sp.Rational(5, 4)) + 2 * L10(2 * sp.sqrt(2))
-V.ok(cero(G - 1) and sp.expand((2 * sp.sqrt(2))**2) == 8 and sp.Rational(5, 4) * 8 == 10,
-     "gemela: 2 log₁₀ 2√2 = log₁₀ 8; (5/4)·8 = 10; el total es log₁₀ 10 = 1")
-V.ok(sp.Rational(5, 4) > 0 and 2 * sp.sqrt(2) > 0 and 1 != 2,
-     "gemela: dominio positivo y respuesta 1 ≠ 2 (la del oficial)")
-V.ok(not cero(L10(5 * sp.sqrt(2)) - 1) and 2 * 2 * sp.sqrt(2) == 4 * sp.sqrt(2)
-     and sp.Rational(5, 4) * 4 * sp.sqrt(2) == 5 * sp.sqrt(2),
-     "gemela, «Si se obtuvo log₁₀ 5√2»: 2·2√2 = 4√2, (5/4)·4√2 = 5√2 y log₁₀ 5√2 no es 1"
+# Gemela: log₁₀(5/4) + 2 log₁₀ 40√5 = 4
+G = L10(sp.Rational(5, 4)) + 2 * L10(40 * sp.sqrt(5))
+V.ok(cero(G - 4) and sp.expand((40 * sp.sqrt(5))**2) == 8000 == 1600 * 5 and sp.Rational(5, 4) * 8000 == 10**4
+     and 8000 / sp.Integer(4) == 2000,
+     "gemela: 2 log₁₀ 40√5 = log₁₀ 8000; (5/4)·8000 = 10⁴; el total es log₁₀ 10⁴ = 4")
+V.ok(sp.Rational(5, 4) > 0 and 40 * sp.sqrt(5) > 0 and sp.simplify(G) != 2,
+     "gemela: dominio positivo y respuesta 4 ≠ 2 (la del oficial)")
+from claves_oficiales import clave_de_algun_oficial as _clave_gem  # noqa: E402
+V.ok(_clave_gem(4) == [] and "B2007-1-3" in _clave_gem(1),
+     "gemela: la respuesta 4 no es la clave de ningún oficial (la respuesta 1 sería la clave de MEXT 2007 · Sección 1 · Pregunta 3)")
+V.ok(not cero(L10(100 * sp.sqrt(5)) - 4) and 2 * 40 * sp.sqrt(5) == 80 * sp.sqrt(5)
+     and sp.Rational(5, 4) * 80 * sp.sqrt(5) == 100 * sp.sqrt(5),
+     "gemela, «Si se obtuvo log₁₀ 100√5»: 2·40√5 = 80√5, (5/4)·80√5 = 100√5 y log₁₀ 100√5 no es 4"
 )
 # Variación: log₁₀(9√2/5) = (3/2)a + 2b − 1, con a = log₁₀ 2 y b = log₁₀ 3
 aa, bb = L10(2), L10(3)
@@ -195,10 +199,11 @@ xp, yp, kp, cp, ap, up, mp = (sp.Symbol(n_, positive=True) for n_ in ("xp", "yp"
 tq = sp.Symbol("tq")
 
 # La gemela conserva la propiedad del oficial: el producto de los argumentos, tras pasar el coeficiente 2 al
-# exponente, es una potencia de 10 (oficial: 4/5 · (5√5)² = 100; gemela: 5/4 · (2√2)² = 10).
-V.ok(sp.Rational(4, 5) * (5 * sp.sqrt(5))**2 == 100 == 10**2 and sp.Rational(5, 4) * (2 * sp.sqrt(2))**2 == 10 == 10**1
-     and sp.factorint(100) == {2: 2, 5: 2} and sp.factorint(10) == {2: 1, 5: 1},
-     "gemela: el producto de los argumentos es una potencia de 10, como en el oficial (oficial 100 = 2²·5², gemela 10 = 2·5)")
+# exponente, es una potencia de 10 (oficial: 4/5 · (5√5)² = 100; gemela: 5/4 · (40√5)² = 10⁴).
+V.ok(sp.Rational(4, 5) * (5 * sp.sqrt(5))**2 == 100 == 10**2
+     and sp.expand(sp.Rational(5, 4) * (40 * sp.sqrt(5))**2) == 10**4
+     and sp.factorint(100) == {2: 2, 5: 2} and sp.factorint(10**4) == {2: 4, 5: 4},
+     "gemela: el producto de los argumentos es una potencia de 10, como en el oficial (oficial 100 = 2²·5², gemela 10⁴ = 2⁴·5⁴)")
 
 # ---- Combinada (1 d): log₁₀ x + log₁₀ y = 2 y x + y = 29, con x, y > 0 -------------------------
 V.ok(cero(sp.expand_log(L10(xp) + L10(yp) - L10(xp * yp), force=True)) and sp.solve(sp.Eq(L10(up), 2), up) == [100],

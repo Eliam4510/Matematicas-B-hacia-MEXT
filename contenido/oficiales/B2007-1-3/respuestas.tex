@@ -19,19 +19,19 @@
 \end{SolucionPractica}
 
 \begin{SolucionPractica}{variacion}
-\Pista{Los dos primeros términos y el $-1$ del tercero no dependen de $a$: sumarlos.}
+\Pista{El primer término y el $-1$ del tercero son enteros y no dependen de $a$: sumarlos.}
 \Pista{Lo que queda es $\frac{1}{2}\log_2 a - \frac{1}{2}\log_2 3$: agruparlo en un solo logaritmo.}
 \Pista{Despejar $\log_2 (a/3)$ y aplicar la definición de logaritmo.}
-\Respuesta{$a = 12$.}
-% verif: a = 12
+\Respuesta{$a = 48$.}
+% verif: a = 48
 \begin{Cuenta}
 \F{\M{\log_2 \dfrac{\sqrt{a}}{2} = \dfrac{1}{2}\log_2 a - 1}}{cociente; $\sqrt{a} = a^{1/2}$, con $a > 0$}
 \F{\M{2 - \dfrac{1}{2}\log_2 3 + \dfrac{1}{2}\log_2 a - 1 = 1 + \dfrac{1}{2}\log_2 \dfrac{a}{3}}}{$4\log_2 \sqrt{2} = 2$; diferencia de logaritmos}
-\F{\M{1 + \dfrac{1}{2}\log_2 \dfrac{a}{3} = 2 \iff \log_2 \dfrac{a}{3} = 2}}{restar 1 y multiplicar por 2}
-\F{\M{\dfrac{a}{3} = 2^2 = 4}, de donde $a = 12$}{definición de logaritmo}
-\F{Comprobación: \M{\dfrac{\sqrt{12}}{2} = \sqrt{3}}, y entonces la expresión es $2 - \dfrac{1}{2}\log_2 3 + \dfrac{1}{2}\log_2 3 = 2$}{se cancela el $\log_2 3$}
+\F{\M{1 + \dfrac{1}{2}\log_2 \dfrac{a}{3} = 3 \iff \log_2 \dfrac{a}{3} = 4}}{restar 1 y multiplicar por 2}
+\F{\M{\dfrac{a}{3} = 2^4 = 16}, de donde $a = 48$}{definición de logaritmo}
+\F{Comprobación: \M{\dfrac{\sqrt{48}}{2} = 2\sqrt{3}}, y entonces la expresión es $2 - \dfrac{1}{2}\log_2 3 + 1 + \dfrac{1}{2}\log_2 3 = 3$}{$\log_2 2\sqrt{3} = 1 + \frac{1}{2}\log_2 3$}
 \end{Cuenta}
-\SiSeObtuvo{$a = 6$}{se olvidó el factor $\frac{1}{2}$: de $\frac{1}{2}\log_2 \frac{a}{3} = 1$ sale $\log_2 \frac{a}{3} = 2$, no $1$. Con $a = 6$ la expresión vale $1 + \frac{1}{2} = \frac{3}{2}$.}
+\SiSeObtuvo{$a = 12$}{se olvidó el factor $\frac{1}{2}$: de $\frac{1}{2}\log_2 \frac{a}{3} = 2$ sale $\log_2 \frac{a}{3} = 4$, no $2$. Con $a = 12$ la expresión vale $1 + 1 = 2$.}
 \end{SolucionPractica}
 
 \begin{SolucionPractica}{transferencia}

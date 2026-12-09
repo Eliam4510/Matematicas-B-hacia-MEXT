@@ -70,13 +70,13 @@
 
 \begin{SolucionPractica}{combinada}
 \Pista{Si las raíces son $r - d$, $r$ y $r + d$, su suma vale $3r$; la suma de las raíces de una cúbica sale de sus coeficientes (\VerHerramienta{ALG.VIETA3}, con la recta $y = 0$).}
-\Pista{La raíz media es el centro de simetría de la gráfica, es decir, el punto de inflexión (\VerHerramienta{CAL.INFLEX}): ahí $f$ se anula.}
+\Pista{La raíz media es la abscisa del punto de inflexión, centro de simetría de la gráfica (\VerHerramienta{CAL.INFLEX}): ahí $f$ se anula.}
 \Pista{Al trasladar el punto de inflexión al origen queda una cúbica impar, $Y = X^3 + pX$; sus raíces se leen sacando $X$ como factor. En (2), el coeficiente $p$ decide si hay tres raíces reales.}
-\Respuesta{(1) $k = -16$; las raíces son $4 - 2\sqrt{3}$, $4$ y $4 + 2\sqrt{3}$, de razón $2\sqrt{3}$. (2) $m < 48$, con $k = 128 - 4m$.}
+\Respuesta{(1) $k = -16$; las raíces son $4 - 2\sqrt{3}$, $4$ y $4 + 2\sqrt{3}$, de diferencia $2\sqrt{3}$. (2) $m < 48$, con $k = 128 - 4m$.}
 % verif dato: f(x) = x**3 - 12*x**2 + 36*x + k
 \begin{Cuenta}
 \F{(1) Sean $r - d$, $r$ y $r + d$ las raíces, con $d > 0$. La suma de las tres raíces es $12$, el coeficiente de $x^2$ con signo contrario}{\VerHerramienta{ALG.VIETA3} con $y = 0$: $-b/a$}
-\F{\Ini{(r - d) + r + (r + d)}{= 3r}}{la razón $d$ se cancela}
+\F{\Ini{(r - d) + r + (r + d)}{= 3r}}{$d$ se cancela}
 \F{\Sig{= 12}}{suma de las raíces}
 \F{De $3r = 12$ resulta $r = 4$: la raíz media es $4$}{no depende de $k$}
 \F{Como $4$ es raíz, $f(4) = 4^3 - 12 \cdot 4^2 + 36 \cdot 4 + k = 16 + k = 0$}{la raíz media anula $f$}
@@ -85,7 +85,7 @@
 \F{$f'(x) = 3x^2 - 24x + 36$, luego $f'(4) = 48 - 96 + 36 = -12$}{pendiente en el punto de inflexión}
 \F{Al trasladar $(4, 0)$ al origen: \M{f(4 + X) = X^3 + f'(4)\,X = X^3 - 12X = X(X^2 - 12)}}{$f''(4) = 0$ y $f(4) = 0$}
 \F{$X(X^2 - 12) = 0 \iff X = 0$ o $X = \pm 2\sqrt{3}$}{$\sqrt{12} = 2\sqrt{3}$}
-\F{Raíces: $4 - 2\sqrt{3} \approx 0.54$, $\;4$ y $4 + 2\sqrt{3} \approx 7.46$; razón $2\sqrt{3}$}{$x = 4 + X$: tres reales distintas, simétricas respecto de $4$}
+\F{Raíces: $4 - 2\sqrt{3} \approx 0.54$, $\;4$ y $4 + 2\sqrt{3} \approx 7.46$; diferencia $2\sqrt{3}$}{$x = 4 + X$: tres reales distintas, simétricas respecto de $4$}
 \F{Comprobación: \M{(x - 4)(x^2 - 8x + 4) = x^3 - 12x^2 + 36x - 16}}{las raíces de $x^2 - 8x + 4$ son $4 \pm 2\sqrt{3}$}
 % verif: limpiar
 % verif dato: f(x) = x**3 - 12*x**2 + m*x + k
@@ -95,8 +95,8 @@
 \F{Si las raíces son $4 - d$, $4$ y $4 + d$, entonces $f(4) = 0$, es decir, \M{k = 128 - 4m}}{la raíz media anula $f$}
 \F{Entonces $f(4 + X) = X^3 - (48 - m)\,X = X\bigl(X^2 - (48 - m)\bigr)$}{desaparece el término independiente}
 \F{Las otras dos raíces, $X = \pm\sqrt{48 - m}$, son reales y distintas de $0$ si y solo si $48 - m > 0$}{es decir, $m < 48$}
-\F{Recíprocamente, con $m < 48$ y $k = 128 - 4m$ las raíces $4$ y $4 \pm \sqrt{48 - m}$ son tres números reales distintos en progresión aritmética}{razón $\sqrt{48 - m}$}
-\F{Con $m = 36$: $k = 128 - 4 \cdot 36 = -16$ y razón $\sqrt{48 - 36} = 2\sqrt{3}$}{coincide con (1)}
+\F{Recíprocamente, con $m < 48$ y $k = 128 - 4m$ las raíces $4$ y $4 \pm \sqrt{48 - m}$ son tres números reales distintos en progresión aritmética}{diferencia $\sqrt{48 - m}$}
+\F{Con $m = 36$: $k = 128 - 4 \cdot 36 = -16$ y diferencia $\sqrt{48 - 36} = 2\sqrt{3}$}{coincide con (1)}
 \end{Cuenta}
 La respuesta de (1) es única: la suma de las raíces obliga a que la raíz media sea $4$, y entonces $k$ queda determinado por $f(4) = 0$. En (2), con $m = 48$ (y $k = -64$) resulta $f(4 + X) = X^3$ y las tres raíces coinciden en $4$; con $m > 48$ la derivada $3x^2 - 24x + m$ no tiene raíces reales, $f$ es estrictamente creciente y solo corta el eje una vez. En ambos casos no hay tres raíces distintas.
 \SiSeObtuvo{(2) $m \le 48$}{se admitió $m = 48$: con $k = -64$ es $f(x) = (x - 4)^3$ y las tres raíces son iguales, no distintas.}

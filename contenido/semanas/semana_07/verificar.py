@@ -7,11 +7,130 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 import comun as C  # noqa: E402
-from verif import Item, sp  # noqa: E402
+from verif import Item, sp, _grupo  # noqa: E402
 
 V = Item(__file__)
 x, t = V.simbolos("x t")
 sol = "respuestas_dia7"
+
+
+def norm(s):
+    """Texto sin espacios, `\\,`, `\\!` ni `~`, para comparar fragmentos entre archivos."""
+    return re.sub(r"\s+|\\,|\\!|~", "", s)
+
+
+# «Lo esencial» sincronizado con las piezas de la semana: cada hipótesis de una regla aparece en la
+# regla y en su fuente (la Herramienta y la solución del oficial que la usa). Un par (regla, fuente)
+# recoge la misma hipótesis cuando la redacción difiere; si la fuente cambia, la comprobación falla.
+dia7 = Path(__file__).with_name("dia7.tex").read_text(encoding="utf-8")
+esencial_tex = re.search(r"\\begin\{LoEsencial\}(.*?)\\end\{LoEsencial\}", dia7, re.S).group(1)
+entradas = [norm(_grupo(esencial_tex, m.end() - 1)[0]) for m in re.finditer(r"\\Esencial\{", esencial_tex)]
+V.ok(8 <= len(entradas) <= 12, f"«Lo esencial» lleva {len(entradas)} reglas (8–12)")
+H = lambda c: (C.CONTENIDO / "herramientas" / c / "herramienta.tex").read_text(encoding="utf-8")  # noqa: E731
+S = lambda i: (C.CONTENIDO / "oficiales" / i / "solucion.tex").read_text(encoding="utf-8")  # noqa: E731
+COPIAS = [
+    (0, "CAL.VOLSEC", H("CAL.VOLSEC") + S("B2017-3"),
+     [("planos perpendiculares al eje $x$", "perpendiculares al eje de integración"),
+      ("tienen área continua $A(x)$", r"continua en $[p, q]$"),
+      ("comprendido entre los planos extremos", "Si el sólido está entre los planos"),
+      (r"$\int_a^b A(x)\,dx$", r"V = \int_a^b A(t)\,dt")]),
+    (1, "CAL.PARAM", H("CAL.PARAM") + S("B2020-3"),
+     [r"y $x'\ne 0$, la pendiente es $y'/x'$",
+      "de clase $C^1$ y estrictamente monótona",
+      ("e $y$ continua", "e $y$ es continua"),
+      (r"$\lvert y\rvert", r"la altura $\lvert y\rvert$"),
+      r"\lvert x'\rvert",
+      ("se pide su unión", "se mide su unión"),
+      ("la parte común se cuenta una vez", "parte común se cuenta una sola vez"),
+      "entre dos ramas no negativas",
+      ("la altura superior menos la inferior", "se resta la altura de la rama inferior de la superior"),
+      "en el tramo común"]),
+    (2, "VEC.PARAL", H("VEC.PARAL") + S("B2023-1-6"),
+     ["vectores no nulos del plano",
+      ("paralelos si y solo si su determinante es nulo", r"$u_1 v_2 - u_2 v_1 = 0$"),
+      ("perpendiculares si y solo si su producto escalar es nulo",
+       r"$\vec{u} \perp \vec{v}$ si y solo si $\vec{u} \cdot \vec{v} = 0$")]),
+    (3, "VEC.PARAL (alineación)", H("VEC.PARAL") + S("B2006-1-4"),
+     [(r"Para puntos distintos $\mathrm{A}$ y $\mathrm{B}$", r"si $\mathrm{A} \neq \mathrm{B}$"),
+      r"$\mathrm{C}$ está en la recta $\mathrm{AB}$ si y solo si $\overrightarrow{\mathrm{AC}}=t\,\overrightarrow{\mathrm{AB}}$ para algún",
+      ("también en el espacio", "vectores no nulos del plano o del espacio"),
+      (r"Una componente no nula de $\overrightarrow{\mathrm{AB}}$ fija $t$",
+       "en la que la dirección no sea nula, fija $t$")]),
+    (4, "CPX.OPER", H("CPX.OPER") + S("B2018-1-5"),
+     ["Si $z^n = 1$",
+      ("$z^{k+n} = z^k$ para todo entero $k$", "$z^{qn + r} = z^r$ para todo entero $q$"),
+      (r"Si además $z \ne 1$", r"si $z \neq 1$"),
+      "$n$ potencias consecutivas"]),
+    (5, "VEC.AREAS", H("VEC.AREAS") + S("B2009-3"),
+     [r"Si $\mathrm{P}$ es interior a",
+      r"triángulo no degenerado $\mathrm{ABC}$, su vector de posición es",
+      "suma ponderada de los",
+      ("el área del triángulo formado por $\\mathrm{P}$ y el lado opuesto", "pesa el área del triángulo opuesto"),
+      r"por el área de $\mathrm{ABC}$"]),
+    (6, "CPX.MOD", H("CPX.MOD") + S("B2024-1-4"),
+     ["plano complejo",
+      (r"su distancia es $\lvert z - u\rvert$", "$|z-w|$ es la distancia entre $z$ y $w$"),
+      ("Para $r > 0$", "con $r>0$"),
+      "la circunferencia de centro $u$"]),
+    (7, "CPX.MOD (dos circunferencias)", H("CPX.MOD") + S("B2024-1-4"),
+     ["centros distintos", "radios positivos $r$ y $R$", "tienen un único punto común",
+      "r + R$ (tangencia exterior)", "(tangencia interior)",
+      (r"dos puntos comunes si $\lvert r - R\rvert < d < r + R$", "dos soluciones si $|r-R|<d<r+R$"),
+      ("ninguno en los demás casos", "ninguna si $d$ queda fuera de ese intervalo cerrado")]),
+    (8, "CMB.PERM", H("CMB.PERM") + S("B2015-1-5"),
+     ["con cifras prescritas", "la diferencia al sustraendo", "desde las unidades",
+      ("se conservan las cifras ya usadas y el acarreo", "conservar las cifras usadas y el acarreo"),
+      ("se excluye el cero inicial", "ningún orden deja un cero inicial")]),
+    (9, "CMB.GRAFO", H("CMB.GRAFO") + S("B2016-1-5"),
+     [("Con inicio fijo y repeticiones permitidas", "Con un inicio fijo, repeticiones permitidas"),
+      ("los recorridos de $k-1$ pasos", "los recorridos de $j-1$ pasos"),
+      "se prohíbe repetir vértices",
+      ("el avance de la red no lo impide por sí solo", "el avance por columnas no es forzoso"),
+      "registrar también los vértices",
+      ("Un cruce sin vértice no permite cambiar de arista", "prohíbe cambiar de arista en un cruce")]),
+    (10, "CMB.PASCAL", H("CMB.PASCAL") + S("B2019-2"),
+     [("$T_{i,0}=T_{0,j}=1$", "$T(a,0)=T(0,b)=1$"),
+      (r"para $i,j\ge 0$", r"índices enteros $a,b\geq 0$"),
+      ("$T_{i,j}=T_{i-1,j}+T_{i,j-1}$", "la suma de las dos vecinas inmediatas $T(a-1,b)$ y $T(a,b-1)$"),
+      (r"$T_{i,j}=\binom{i+j}{i}$", r"T(a,b)=\binom{a+b}{a}"),
+      ("cuenta los caminos con $i$ pasos al este y $j$ al norte", "Los índices cuentan pasos a partir del origen")]),
+    (11, "CMB.CUERDAS", H("CMB.CUERDAS") + S("B2015-2"),
+     ["una cuerda nueva", "$k+1$ regiones", "$k$ puntos de corte",
+      ("interiores distintos", "distintos en su interior"),
+      "Dos cuerdas con cuatro extremos distintos se",
+      "si y solo si sus extremos se alternan en la circunferencia"]),
+]
+V.ok([idx for idx, *_ in COPIAS] == list(range(len(entradas))),
+     f"cada una de las {len(entradas)} reglas de «Lo esencial» tiene su lista de hipótesis a comprobar")
+for idx, nombre, fuente, pares in COPIAS:
+    nf = norm(fuente)
+    pares = [(p, p) if isinstance(p, str) else p for p in pares]
+    falt_regla = [e for e, _ in pares if norm(e) not in entradas[idx]]
+    falt_fuente = [f for _, f in pares if norm(f) not in nf]
+    V.ok(not falt_regla and not falt_fuente,
+         f"«Lo esencial» {idx + 1} ({nombre}): {len(pares)} hipótesis presentes en la regla y en su fuente"
+         + (f" · faltan en la regla: {falt_regla}" if falt_regla else "")
+         + (f" · faltan en la fuente: {falt_fuente}" if falt_fuente else ""))
+
+# Diferencias de redacción que no cambian la regla.
+# Con n = 1, z^n = 1 solo admite z = 1: la periodicidad vale y la suma con z ≠ 1 queda vacía (la Herramienta pide n ≥ 2).
+w = sp.Symbol("w")
+V.ok([len(sp.solveset(w**n - 1, w, sp.S.Complexes) - {1}) for n in range(1, 5)] == [0, 1, 2, 3],
+     "Raíces de la unidad: solo con n ≥ 2 hay soluciones z ≠ 1, así que «n ≥ 1» no añade casos con z ≠ 1")
+# La recurrencia de Pascal con bordes unitarios da los binomiales; un obstáculo en la retícula la rompe.
+tabla = {}
+for i in range(9):
+    for j in range(9):
+        tabla[i, j] = 1 if i == 0 or j == 0 else tabla[i - 1, j] + tabla[i, j - 1]
+bloqueado = {(1, 1)}
+caminos_obst = {}
+for i in range(3):
+    for j in range(3):
+        caminos_obst[i, j] = (0 if (i, j) in bloqueado else 1 if (i, j) == (0, 0)
+                              else caminos_obst.get((i - 1, j), 0) + caminos_obst.get((i, j - 1), 0))
+V.ok(all(tabla[i, j] == comb(i + j, i) for i in range(9) for j in range(9))
+     and caminos_obst[2, 2] == 2 != comb(4, 2),
+     "Pascal: la tabla con bordes unitarios es binomial; con el punto (1, 1) bloqueado hay 2 caminos a (2, 2) y no 6")
 
 # Curva y volumen. La integración en x confirma la sustitución en t.
 abscisa, altura = 3 * t, 4 - t**2

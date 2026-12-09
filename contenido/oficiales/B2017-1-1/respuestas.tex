@@ -4,15 +4,15 @@
 % =====================================================================
 \begin{SolucionPractica}{gemela}
 \Pista{El coeficiente 2 pasa al exponente del argumento.}
-\Pista{Con $\bigl(2\sqrt{2}\bigr)^2 = 8$, reunir los dos logaritmos en uno: el argumento es una potencia de 10.}
-\Respuesta{\Valor{1}{1}}
+\Pista{Con $\bigl(40\sqrt{5}\bigr)^2 = 8000$, reunir los dos logaritmos en uno: el argumento es una potencia de 10.}
+\Respuesta{\Valor{1}{4}}
 \begin{Cuenta}
-\F{\Ini{2\log_{10} 2\sqrt{2}}{= \log_{10}\bigl[\bigl(2\sqrt{2}\bigr)^2\bigr] = \log_{10} 8}}{$n\log_b u = \log_b u^n$ y $\bigl(2\sqrt{2}\bigr)^2 = 4 \cdot 2$}
-\F{\M{\log_{10}\dfrac{5}{4} + \log_{10} 8 = \log_{10}\left(\dfrac{5}{4} \cdot 8\right)}}{suma de logaritmos: logaritmo del producto}
-\F{\M{\dfrac{5}{4} \cdot 8 = 10}}{$8 / 4 = 2$}
-\F{\M{\log_{10} 10 = 1}}{$\log_b b = 1$}
+\F{\Ini{2\log_{10} 40\sqrt{5}}{= \log_{10}\bigl[\bigl(40\sqrt{5}\bigr)^2\bigr] = \log_{10} 8000}}{$n\log_b u = \log_b u^n$ y $\bigl(40\sqrt{5}\bigr)^2 = 1600 \cdot 5$}
+\F{\M{\log_{10}\dfrac{5}{4} + \log_{10} 8000 = \log_{10}\left(\dfrac{5}{4} \cdot 8000\right)}}{suma de logaritmos: logaritmo del producto}
+\F{\M{\dfrac{5}{4} \cdot 8000 = 10^4}}{$8000 / 4 = 2000$ y $5 \cdot 2000 = 10^4$}
+\F{\M{\log_{10} 10^4 = 4}}{$\log_b b^n = n$}
 \end{Cuenta}
-\SiSeObtuvo{$\log_{10} 5\sqrt{2}$}{el coeficiente 2 multiplicó al argumento, $2 \cdot 2\sqrt{2} = 4\sqrt{2}$, en lugar de pasar al exponente.}
+\SiSeObtuvo{$\log_{10} 100\sqrt{5}$}{el coeficiente 2 multiplicó al argumento, $2 \cdot 40\sqrt{5} = 80\sqrt{5}$, en lugar de pasar al exponente.}
 \end{SolucionPractica}
 
 \begin{SolucionPractica}{variacion}

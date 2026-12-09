@@ -188,15 +188,17 @@ V.ok(sp.solveset(sp.diff(f, X) >= 0, X, sp.Interval(1, sp.oo)) == sp.Interval(1,
 sn = sp.Symbol("sn", real=True)
 fp = (2 + sn) * (5 - sn)
 V.ok(sp.expand((2 + sn) + (5 - sn)) == 7 and sp.solve(2 + sn - (5 - sn), sn) == [sp.Rational(3, 2)]
+     and sp.solveset(sp.Eq(2 + sn, 5 - sn), sn, sp.Interval(-1, 1)) == sp.S.EmptySet
      and sp.Rational(3, 2) > 1 and sp.Rational(49, 4) > 6
      and sp.minimum(fp, sn, sp.Interval(-1, 1)) == 6 and r["B2013-1-1"]["respuesta_oficial"].strip() == "6"
      and "minimum" in r["B2013-1-1"]["enunciado"],
-     "un solo sentido: en 2013 · 1 (1) los factores 2 + sin x y 5 − sin x suman 7 (producto ≤ 49/4, igualdad en sin x = 3/2 ∉ [−1, 1]); se pide el mínimo, 6 (clave)")
+     "un solo sentido: en 2013 · 1 (1) los factores 2 + sin x y 5 − sin x suman 7, suma fija (producto ≤ 49/4, igualdad en sin x = 3/2 ∉ [−1, 1]: 2 + sin x = 5 − sin x no tiene solución, la igualdad no se alcanza); se pide el mínimo, 6 (clave)")
 texto = (V.carpeta / "herramienta.tex").read_text(encoding="utf-8")
 V.ok(all(f_ in texto for f_ in ("$3 + 1/3 = 10/3$", "$x + 1/x \\le -2$", "$x + 1/x \\ge 2$", "$x \\ge 3$", "$x \\ge 1$",
-                                "$2x + 5y = 20$", "$x^3 = 1/2$", "$\\sin x = 3/2$", "$x^2 + y^2 \\ge 2xy$"))
+                                "$2x + 5y = 20$", "$x^3 = 1/2$", "$x^2 + y^2 \\ge 2xy$"))
+     and "\\VerProblema{B2013-1-1} la suma de los factores es fija, pero se pide el mínimo del producto y la igualdad no se alcanza" in texto
      and all(k_ in texto for k_ in ("B2017-2", "B2006-3", "B2008-2", "B2013-1-1", "\\VerProfundizar{B2018-1-1}", "$a, b, t > 0$"))
      and not any(k_ in texto for k_ in ("B2007-2", "B2010-5")),
-     "el texto usa las cifras y remisiones comprobadas arriba (10/3, −2, 2, x ≥ 3, x ≥ 1, 2x + 5y = 20, x³ = 1/2, sin x = 3/2, a, b, t > 0, B2017-2, B2006-3, B2008-2, B2013-1-1) y deja B2007-2 y B2010-5 al Para profundizar")
+     "el texto usa las cifras y remisiones comprobadas arriba (10/3, −2, 2, x ≥ 3, x ≥ 1, 2x + 5y = 20, x³ = 1/2, a, b, t > 0, B2017-2, B2006-3, B2008-2, B2013-1-1; en 2013 · 1, suma fija e igualdad no alcanzada) y deja B2007-2 y B2010-5 al Para profundizar")
 
 V.fin()

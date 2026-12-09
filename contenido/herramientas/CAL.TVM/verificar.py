@@ -101,12 +101,17 @@ V.ok(sp.simplify(sp.diff(f18, x) + sp.diff(g18, x)) == 0
      and sp.simplify(f18.subs(x, 1) + g18.subs(x, 1) - sp.pi / 2) == 0
      and claves["B2018-3"][-2] == r"\dfrac{1}{2}\pi",
      "cita B2018-3: (f + g)' = 0 con f = arctan x, g = arctan(1/x); la constante, evaluada en x = 1, es π/2 (clave oficial)")
-# B2019-3: e^x > 1 + x si x < 0 (por el TVM) y el orden de las funciones sale del de sus derivadas
-xs = -R(1, 2)
-c_tvm = sp.log((sp.exp(xs) - 1) / xs)    # el c ∈ (x, 0) del TVM para e^t en [x, 0]
-V.ok(xs < c_tvm < 0 and sp.simplify(sp.exp(xs) - 1 - sp.exp(c_tvm) * xs) == 0 and sp.exp(c_tvm) < 1
-     and sp.exp(c_tvm) * xs > xs and sp.exp(xs) > 1 + xs,
-     "cuándo sirve: para x = −1/2, e^x − 1 = e^c x con c ∈ (x, 0), e^c < 1, e^c·x > x y e^x > 1 + x")
+# Cuándo sirve: ln x < x − 1 si 0 < x < 1 (por el TVM para ln t en [x, 1]); B2019-3: el orden de las funciones sale del de sus derivadas
+xs = R(1, 2)
+c_tvm = (1 - xs) / (-sp.log(xs))    # el c ∈ (x, 1) del TVM para ln t en [x, 1]: −ln x = (1 − x)/c
+xl = sp.Symbol("xl", positive=True)
+V.ok(xs < c_tvm < 1 and sp.simplify(sp.log(1) - sp.log(xs) - (1 - xs) / c_tvm) == 0 and 1 / c_tvm > 1
+     and -sp.log(xs) > 1 - xs and sp.log(xs) < xs - 1
+     and sp.solve_univariate_inequality(sp.diff(xl - 1 - sp.log(xl), xl) < 0, xl, relational=False,
+                                        domain=sp.Interval.open(0, 1)) == sp.Interval.open(0, 1)
+     and (xl - 1 - sp.log(xl)).subs(xl, 1) == 0,
+     "cuándo sirve: para x = 1/2, ln 1 − ln x = (1 − x)/c con c ∈ (x, 1) y 1/c > 1, luego −ln x > 1 − x y ln x < x − 1; "
+     "en general, x − 1 − ln x decrece en (0, 1) hasta 0 en x = 1")
 xr = sp.Symbol("xr", real=True)
 fB, gB, hB = sp.exp(xr), 1 + xr, 1 + xr + xr**2 / 2
 neg = sp.Interval.open(-sp.oo, 0)

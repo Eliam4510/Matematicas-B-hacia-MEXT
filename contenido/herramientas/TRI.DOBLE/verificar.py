@@ -109,16 +109,12 @@ V.ok(r"y = (2 - \sqrt{3})x" in e20["enunciado"] and r"y = (\sqrt{3} - 2)x" in e2
      and sp.simplify(sp.tan(sp.pi / 12) - m) == 0 and 0 < sp.pi / 12 < sp.pi / 4,
      "cita B2020-1-5: y = ±mx con m = tan(π/12) ⇒ tan 2φ = 2m/(1 − m²) = 1/√3 ⇒ 2φ = π/6")
 
-# B2006-2: α = π − 2β ⇒ sin α = sin 2β = 2 sin β cos β; sin α : sin β = 1 : 2 ⇔ cos β = 1/4
-e06 = r_csv["B2006-2"]
-cb = sp.Rational(1, 4)
-sb = sp.sqrt(1 - cb**2)
-sa = 2 * sb * cb
-V.ok(r"\sin \alpha : \sin \beta" in e06["enunciado"] and r"1 : 2" in e06["clave"]
-     and sp.simplify(sa / sb - sp.Rational(1, 2)) == 0
-     and sp.simplify(sp.Rational(1, 2) * (sa + 2 * sb) - 5 * sp.sqrt(15) / 16) == 0
-     and r"\dfrac{5\sqrt{15}}{16}" in e06["clave"],
-     "cita B2006-2: sin α = sin 2β = 2 sin β cos β da sin α : sin β = 2 cos β = 1 : 2 (cos β = 1/4) y el área 5√15/16")
+# Cuándo sirve, con el seno: α = π − 2β ⇒ sin α = sin 2β = 2 sin β cos β y, si sin β ≠ 0, sin α/sin β = 2 cos β
+be = sp.Symbol("be", real=True)
+V.ok(sp.simplify(sp.sin(sp.pi - 2 * be) - 2 * sp.sin(be) * sp.cos(be)) == 0
+     and sp.simplify(sp.sin(sp.pi - 2 * be) / sp.sin(be) - 2 * sp.cos(be)) == 0
+     and sp.simplify((sp.sin(sp.pi - 2 * be) / sp.sin(be)).subs(be, sp.pi / 3) - 1) == 0,
+     "cuándo sirve: α = π − 2β da sin α = sin 2β = 2 sin β cos β y, con sin β ≠ 0, sin α/sin β = 2 cos β (β = π/3: cociente 1 = 2·1/2)")
 
 # B2020-3: S = ∫(1 − cos θ)² dθ exige cos²θ = (1 + cos 2θ)/2; vale 3π
 e203 = r_csv["B2020-3"]

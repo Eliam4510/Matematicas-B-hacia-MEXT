@@ -109,10 +109,10 @@ for nv in range(2, 31):
     por_divisor = sorted((2 + Nv // u, u - 1) for u in divisores_con_signo(Nv))
     gen_ok &= sorted(s_n) == por_divisor and len(s_n) == 2 * sp.divisor_count(Nv)
     gen_ok &= min(p[1] for p in s_n) == -Nv - 1 and max(p[1] for p in s_n) == Nv - 1
-V.ok(gen_ok, "n = 2, …, 30: las soluciones son exactamente (a, b) = (2 + N/u, u − 1) con u divisor de N de cualquier signo, hay 2·d(N) "
+V.ok(gen_ok, "n = 2, …, 30: las soluciones son exactamente (a, b) = (2 + N/u, u − 1) con u divisor de N de cualquier signo, hay 2·τ(N) "
              "y b va de −N − 1 a N − 1 (búsqueda directa)")
 V.ok(2 * (4 - 1) == 6 and sp.divisor_count(6) == 4 and 2 * sp.divisor_count(6) == 8 and len(sol) == 8,
-     "número de soluciones: para n = 4, N = 6 y 2·d(6) = 2 · 4 = 8")
+     "número de soluciones: para n = 4, N = 6 y 2·τ(6) = 2 · 4 = 8")
 V.ok(2 * (1 - 1) == 0 and sp.expand(a * (b + 1) - 2 * (b + 1)).subs(b, -1) == 0
      and sp.expand(a * (b + 1) - 2 * (b + 1)).subs(a, 2) == 0,
      "n = 1: N = 0 y a(b + 1) = 2(b + 1) se cumple con b = −1 (cualquier a) y con a = 2 (cualquier b): sin extremos")
@@ -430,7 +430,7 @@ V.ok([av for av, _ in p3] == [2, 0, -6, 12, 6, 4]
      en=("respuestas:inversa", r"a = 3 + \dfrac{9}{b + 1}"))
 V.ok(min(bv for _, bv in p3) == -10 and (2, -10) in p3 and len(p3) == 6 == 2 * len(sp.divisors(9))
      and all(av * (bv + 1) == 3 * (bv + 4) for av, bv in p3),
-     "inversa (2): el menor b es −10 (con a = 2) y hay 6 = 2·d(9) pares; los seis cumplen a(b + 1) = 3(b + 4)",
+     "inversa (2): el menor b es −10 (con a = 2) y hay 6 = 2·τ(9) pares; los seis cumplen a(b + 1) = 3(b + 4)",
      en=("respuestas:inversa", "El menor $b$ es $-10$"))
 V.ok(4 * 9 == 36 == 3 * 12 and 2 * (-9) == -18 == 3 * (-6) and (4, 8) in p3 and (2, -10) in p3,
      "inversa: comprobación (4, 8): 4·9 = 36 = 3·12; (2, −10): 2·(−9) = −18 = 3·(−6)",

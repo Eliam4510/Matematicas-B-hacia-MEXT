@@ -58,7 +58,7 @@
 \end{SolucionPractica}
 
 \begin{SolucionPractica}{combinada}
-\Pista{Son una condición necesaria y otra suficiente (\VerHerramienta{ALG.LOGICA}): para (1) basta una propiedad del máximo común divisor; para (2), un contraejemplo.}
+\Pista{La condición es necesaria, pero no suficiente (\VerHerramienta{ALG.LOGICA}): para (1) basta una propiedad del máximo común divisor; para (2), un contraejemplo.}
 \Pista{Escribir $x = gm$, $y = gn$ con $m$ y $n$ coprimos (\VerHerramienta{ALG.ENT}): la suma queda $g(m + n) = 90$, y $m + n$ es un número natural.}
 \Pista{Para (3), ¿cuánto vale como mínimo $m + n$ si $m < n$? Y si $g$ divide a 90 y es menor que 45, probar con el par $x = g$, $y = 90 - g$.}
 \Respuesta{(1) $g(m + n) = 90$, luego $g$ divide a 90. (2) $g = 45$ (también $g = 90$). (3) Los divisores de 90 menores que 45: $g \in \{1, 2, 3, 5, 6, 9, 10, 15, 18, 30\}$.}
@@ -101,5 +101,5 @@ La condición necesaria y suficiente es, pues, «$g$ divide a 90 y $g < 45$».
 \F{Comprobación: $45 + 55 = 100$ y $\operatorname{mcd}(45, 55) = \operatorname{mcd}(5 \cdot 9,\ 5 \cdot 11) = 5$}{9 y 11 son coprimos}
 \end{Cuenta}
 El valor es único: de los nueve divisores de 100, solo $N = 20$ cumple $\varphi(N) = 8$.
-\SiSeObtuvo{$g = 10$}{se contaron los coprimos con $N$, que son $\varphi(N)$, como si fueran pares, sin exigir $x < y$: con $g = 10$ ($N = 10$) hay $\varphi(10) = 4$ coprimos, pero solo dos pares con $x < y$, $(10, 90)$ y $(30, 70)$.}
+\SiSeObtuvo{$g = 10$ y $g = 20$}{se contaron los coprimos con $N$, que son $\varphi(N)$, como si fueran pares, sin exigir $x < y$: $\varphi(10) = \varphi(5) = 4$, pero $g = 10$ ($N = 10$) da solo dos pares, $(10, 90)$ y $(30, 70)$, y $g = 20$ ($N = 5$), otros dos, $(20, 80)$ y $(40, 60)$.}
 \end{SolucionPractica}

@@ -27,7 +27,7 @@ La ecuación $a(b + 1) = 2(b + 4)$ tiene dos incógnitas y una sola relación. L
 \Respuesta[La clave oficial asigna 5 puntos a cada casilla.]{\Valor{1}{$-7$}\Valor{2}{5}}
 
 \begin{Discusion}
-\Apartado{Generalización}Con un entero $n > 1$ en lugar del 4, la ecuación $a(b + 1) = 2(b + n)$ equivale a $(a - 2)(b + 1) = N$, con $N = 2(n - 1)$. Cada divisor $u$ de $N$, positivo o negativo, da exactamente una solución, $b = u - 1$ y $a = 2 + N/u$, de modo que hay $2\,d(N)$ soluciones, con $d(N)$ los divisores positivos de $N$: para $n = 4$, $N = 6$ y son $2 \cdot 4 = 8$.
+\Apartado{Generalización}Con un entero $n > 1$ en lugar del 4, la ecuación $a(b + 1) = 2(b + n)$ equivale a $(a - 2)(b + 1) = N$, con $N = 2(n - 1)$. Cada divisor $u$ de $N$, positivo o negativo, da exactamente una solución, $b = u - 1$ y $a = 2 + N/u$, de modo que hay $2\,\tau(N)$ soluciones, con $\tau$ el número de divisores positivos: para $n = 4$, $N = 6$ y son $2 \cdot 4 = 8$.
 
 \Apartado{La matemática detrás}La ecuación desarrollada, $ab + a - 2b = 8$, se completa sumando $-2$ (regla 1, el \ingles{Simon's Favorite Factoring Trick}); sacar el factor común $b + 1$, como en la Solución, es el atajo. Queda $(a - 2)(b + 1) = 6$: una hipérbola equilátera de asíntotas $b = -1$ y $a = 2$, cuyos puntos enteros son las soluciones (figura). Son finitas porque en un punto entero los dos factores son enteros no nulos y su valor absoluto queda entre 1 y 6. MEXT reduce a pocos casos factorizando (aquí y, con factores negativos, en \VerProblema{B2012-1-5}), con el máximo común divisor (\VerProblema{B2008-1-5}) o acotando por el orden (\VerProblema{B2017-1-6}). Separar la parte entera de un cociente, como en $a = 2 + 6/(b + 1)$, es además el primer paso de \VerProblema{B2007-3}.
 
@@ -56,6 +56,6 @@ Recíprocamente, si $b + 1$ divide a 6, divide a $2(b + 1) + 6 = 2(b + 4)$ y $a$
 
 \begin{LoQueTeLlevas}
 \Regla Con $p$, $q$, $r$ constantes, $ab - qa - pb = r \iff (a - p)(b - q) = r + pq$ (se suma $pq$); con el factor a la vista, como $b + 1$, basta escribir $2(b + 4) = 2(b + 1) + 6$.
-\Regla Si el producto de dos enteros es $N \neq 0$, cada factor divide a $N$, con los dos signos, y ninguno es 0 (aquí, $b \neq -1$): hay $2\,d(N)$ casos.
+\Regla Si el producto de dos enteros es $N \neq 0$, cada factor divide a $N$, con los dos signos, y ninguno es 0 (aquí, $b \neq -1$): hay $2\,\tau(\lvert N \rvert)$ casos.
 \Regla Con las incógnitas en todos los enteros, los extremos de un factor son $\pm \lvert N \rvert$ (el otro vale $\pm 1$); después se deshace el desplazamiento: $b = (b + 1) - 1$.
 \end{LoQueTeLlevas}

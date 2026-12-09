@@ -66,7 +66,7 @@ V.ok(r"\deg D \ge 1" in esencial and r"\deg r < n" in esencial and "u, v \\in \\
      and "entero $n \\ge 0$" in esencial and "0 \\le k \\le n" in esencial
      and "p_i$ primos distintos, $a_i \\ge 1$" in esencial
      and "enteros $p, q, r$ con $k = r + pq \\neq 0$" in esencial and "$ab - qa - pb = r$ si y solo si $(a - p)(b - q) = k$" in esencial
-     and "$2N$ divisores" in esencial and "\\cdots + p_i^{a_i}) = \\prod (p_i^{a_i + 1} - 1)/(p_i - 1)" in esencial
+     and "$2\\,\\tau(\\lvert k \\rvert)$ divisores" in esencial and "con $\\tau$ el número de divisores positivos" in esencial and "\\cdots + p_i^{a_i}) = \\prod (p_i^{a_i + 1} - 1)/(p_i - 1)" in esencial
      and "con multiplicidad, de modo que la tangencia cuenta doble, y complejas si las hay" in esencial and "las reales son las abscisas de los puntos comunes" in esencial and "si dos son reales, la tercera" in esencial
      and "$A$ real y cuadrada" in esencial and "discriminante $D > 0$" in esencial
      and "$k$ asignado al mismo sumando" in esencial and "su coeficiente es $0$" in esencial
@@ -81,6 +81,15 @@ _a, _b, _p, _q, _r, _al, _be, _X = sp.symbols("a b p q r alpha beta X")
 V.ok(sp.expand((_a - _p) * (_b - _q) - _p * _q - (_a * _b - _q * _a - _p * _b)) == 0
      and sp.simplify(((_a - _p) * (_b - _q)).subs(_a, _p + (_r + _p * _q) / (_b - _q)) - (_r + _p * _q)) == 0,
      "ALG.ENT: ab − qa − pb = r ⇔ (a − p)(b − q) = r + pq, y a = p + k/(b − q)")
+# Regla 7 del día 7: las soluciones enteras son exactamente 2·τ(|k|) (una por divisor ± de k)
+def _n_sol_ent(pp, qq, rr):
+    kk = rr + pp * qq
+    return sum(1 for bb in range(qq - abs(kk), qq + abs(kk) + 1) if bb != qq
+               for aa in [pp + kk // (bb - qq)] if kk % (bb - qq) == 0 and aa * bb - qq * aa - pp * bb == rr)
+V.ok(all(_n_sol_ent(pp, qq, rr) == 2 * len(sp.divisors(abs(rr + pp * qq)))
+         for pp in range(-3, 4) for qq in range(-3, 4) for rr in range(-20, 21) if rr + pp * qq != 0)
+     and _n_sol_ent(-2, 3, 42) == 2 * len(sp.divisors(36)) == 18,
+     "regla 7 del día 7: ab − qa − pb = r tiene exactamente 2·τ(|k|) soluciones enteras (k = r + pq ≠ 0; τ(1) = 1 incluido)")
 V.ok(all(sum(sp.divisors(m)) == sp.prod([sum(pp ** j for j in range(e + 1)) for pp, e in sp.factorint(m).items()])
          == sp.prod([(pp ** (e + 1) - 1) // (pp - 1) for pp, e in sp.factorint(m).items()]) for m in range(2, 600)),
      "ALG.DIV: σ(n) = ∏ (1 + p + ⋯ + p^a) = ∏ (p^(a+1) − 1)/(p − 1), para 2 ≤ n < 600")

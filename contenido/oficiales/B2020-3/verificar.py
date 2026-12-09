@@ -3,7 +3,7 @@
 Comprueba la pendiente, el área y el volumen de la cicloide (clave oficial de 3 casillas), la hipótesis
 de la sustitución (x' >= 0, nula solo en los extremos), la generalización al radio a, las cotas de la
 Discusión (concavidad, triángulo y rectángulo, Cauchy–Schwarz), el método directo con integrales de
-Wallis, el error de la Trampa, las cuatro prácticas (gemela, variación, transferencia y combinada, con sus
+Wallis, la regla de la región entre dos ramas (por cortes horizontales), el error de la Trampa, las cuatro prácticas (gemela, variación, transferencia y combinada, con sus
 respuestas únicas y distintas de cualquier clave oficial), la propiedad que conserva la gemela, las
 coordenadas de la figura y las citas a otros oficiales.
 
@@ -239,6 +239,39 @@ cubre("solucion", [r"$S = 2^{3}\,W_4"],
 V.ok(all(sp.simplify(I((1 - C) ** n_, 0, 2 * pi) - 2 ** (n_ + 1) * pi * sp.factorial2(2 * n_ - 1) / sp.factorial2(2 * n_)) == 0
          for n_ in range(1, 7)),
      "Wallis: ∫_0^{2π} (1 - cos θ)ⁿ dθ = 2^{n+1} π (2n - 1)!!/(2n)!!, con n = 1, ..., 6")
+
+# Regla 1, región entre dos ramas, con el ejemplo de CAL.PARAM: x = 4θ - θ², y = 3θ - θ², 0 <= θ <= 3.
+# La región la cierran la curva y el segmento del eje x de (0, 0) a (3, 0). Se mide por cortes horizontales
+# (sin usar ramas ni discos) y se contrasta con la regla: restar la altura inferior (área) y el área del disco
+# interior (volumen); elevar al cuadrado la diferencia de alturas da otro valor.
+xr, yr = 4 * th - th**2, 3 * th - th**2
+h_ = sp.Symbol("h", positive=True)
+ida, vuelta = 2 - sp.sqrt(4 - x), 2 + sp.sqrt(4 - x)           # inversas de x(θ) en [0, 2] y en [2, 3]
+y_sup, y_inf = yr.subs(th, ida), yr.subs(th, vuelta)
+_hs = [R(k, 40) for k in range(1, 90)]                          # alturas en (0, 9/4)
+_xs = [3 + R(k, 40) for k in range(1, 40)]                      # abscisas en (3, 4)
+raices = sorted(sp.solve(sp.Eq(yr, h_), th), key=lambda e: float(e.subs(h_, 1)))
+ancho = sp.simplify(xr.subs(th, raices[1]) - xr.subs(th, raices[0]))
+A_cortes = sp.integrate(ancho, (h_, 0, R(9, 4)))
+V_cascarones = 2 * pi * sp.integrate(h_ * ancho, (h_, 0, R(9, 4)))
+A_regla = sp.simplify(sp.integrate(y_sup, (x, 0, 4)) - sp.integrate(y_inf, (x, 3, 4)))
+V_regla = sp.simplify(pi * sp.integrate(y_sup**2, (x, 0, 4)) - pi * sp.integrate(y_inf**2, (x, 3, 4)))
+_sol = (Path(__file__).parent / "solucion.tex").read_text(encoding="utf-8")
+V_dif2 = sp.simplify(pi * sp.integrate(y_sup**2, (x, 0, 3)) + pi * sp.integrate(sp.expand((y_sup - y_inf) ** 2), (x, 3, 4)))
+V.ok(sp.simplify(xr.subs(th, ida) - x) == 0 and sp.simplify(xr.subs(th, vuelta) - x) == 0
+     and xr.subs(th, 2) == 4 and xr.subs(th, 3) == 3 and sp.solve(sp.Eq(yr, 0), th) == [0, 3]
+     and all(float(y_inf.subs(x, xv)) > 0 and float(y_sup.subs(x, xv)) > float(y_inf.subs(x, xv)) for xv in _xs)
+     and all(0 <= float(raices[0].subs(h_, hv)) < 1.5 < float(raices[1].subs(h_, hv)) <= 3 for hv in _hs)
+     and sp.simplify(ancho - sp.sqrt(9 - 4 * h_)) == 0
+     and A_cortes == R(9, 2) == A_regla and V_cascarones == R(81, 10) * pi == V_regla
+     and pi * I(yr**2 * sp.diff(xr, th), 0, 3) == V_regla
+     and V_dif2 == R(191, 30) * pi and V_dif2 != V_regla
+     and "se resta la altura inferior para el área y el área del disco interior para el volumen" in _sol,
+     "Regla (dos ramas): con x = 4θ - θ², y = 3θ - θ² (0 <= θ <= 3), las inversas 2 ∓ √(4 - x) cumplen x(θ) = x y "
+     "en (3, 4) la rama de vuelta es positiva y queda bajo la de ida; cada altura h de (0, 9/4) corta la curva en "
+     "dos puntos a distancia √(9 - 4h), de donde área ∫√(9 - 4h) dh = 9/2 y volumen 2π∫h√(9 - 4h) dh = 81π/10. "
+     "Restar la altura inferior da 9/2 y restar el disco interior, π∫(y_sup² - y_inf²) dx, da 81π/10 (igual que "
+     "π∫y² x' dθ); elevar al cuadrado la diferencia de alturas daría 191π/30 (la frase está en «Lo que te llevas»)")
 
 # =============================================================================================
 # 3. Trampa

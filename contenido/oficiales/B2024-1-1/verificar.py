@@ -293,8 +293,9 @@ V.ok(valores_L == {R(-1, 7), 0, R(1, 7)} and sum(1 for av in muestra if L_de(av)
      and [av for av in muestra if L_de(av) == R(1, 7)] == [4],
      "inversa (2): el conjunto de valores es {−1/7, 0, 1/7}; el 0 se alcanza en 47 de los 49 valores de la malla (todos salvo 4 y −3) y 1/7 solo en a = 4",
      en=("respuestas:inversa", r"El conjunto de valores es"))
-V.ok(L_de(4) == R(1, 7) > 0 and gip.subs(t, 4) > 0 and gip.subs(t, -3) < 0 and L_de(-3) == R(-1, 7),
-     "inversa, «Si se obtuvo a = 4»: da +1/7; g′(4) = 7 > 0 y solo g′(−3) = −7 < 0")
+V.ok(L_de(4) == R(1, 7) > 0 and gip.subs(t, 4) == 7 and gip.subs(t, -3) == -7 and L_de(-3) == R(-1, 7)
+     and gip.subs(t, 0) == -1,
+     "inversa, «Si se obtuvo a = 4»: da +1/7; g′(4) = 7 y g′(−3) = −7 (g′ < 0 no solo en −3: g′(0) = −1)")
 V.ok(sorted(sp.solve(gi, t)) == [-3, 4] and L_de(4) != R(-1, 7) and L_de(-3) == R(-1, 7),
      "inversa, «Si se obtuvo a = 4 o a = −3»: las dos anulan g, pero solo a = −3 da −1/7")
 V.ok(oficiales_con_clave([-3, R(-1, 7)]) == [] and oficiales_con_clave([R(1, 7), R(-1, 7), 0]) == []

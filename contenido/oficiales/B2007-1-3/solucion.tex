@@ -26,13 +26,13 @@ Llamamos $E$ a la expresión del enunciado: suma tres logaritmos de base 2 de ar
 \Respuesta{\Valor{1}{1}}
 
 \begin{Discusion}
-\Apartado{Generalización}Todos los argumentos del problema son de la forma $2^r 3^s$, y entonces el logaritmo se separa en una parte entera y una parte en $\log_2 3$:
+\Apartado{Generalización}Todos los argumentos del problema son de la forma $2^r 3^s$, y entonces el logaritmo se separa en una parte racional y una parte en $\log_2 3$:
 % verif dato: r = 1/2; s = 0
 \begin{Cuenta}
 \F{\M{\log_2 (2^r 3^s) = r + s\log_2 3}}{logaritmo de un producto y de una potencia}
 \F{$\sqrt{2} = 2^{1/2}\,3^{0}$, $3 = 2^{0}\,3^{1}$ y $\dfrac{\sqrt{3}}{2} = 2^{-1}\,3^{1/2}$}{se leen los exponentes $(r, s)$ de cada argumento}
 \F{Coeficiente de $\log_2 3$: $4 \cdot 0 - \dfrac{1}{2} \cdot 1 + 1 \cdot \dfrac{1}{2} = 0$}{coeficiente de cada término por su exponente $s$}
-\F{Parte entera: $4 \cdot \dfrac{1}{2} - \dfrac{1}{2} \cdot 0 + 1 \cdot (-1) = 1$}{coeficiente de cada término por su exponente $r$}
+\F{Parte racional: $4 \cdot \dfrac{1}{2} - \dfrac{1}{2} \cdot 0 + 1 \cdot (-1) = 1$}{coeficiente de cada término por su exponente $r$}
 \end{Cuenta}
 Que el $\log_2 3$ se cancele es elección del examen, no una ley: en \VerProblema{B2014-3} una casilla vale un logaritmo.
 
@@ -71,5 +71,5 @@ El general no exige ver la cancelación y sirve de comprobación. Es la mecánic
 
 \begin{LoQueTeLlevas}
 \Regla Para $b > 0$, $b \neq 1$ y $x, y > 0$: $r\log_b x = \log_b x^r$ (el coeficiente es un exponente), $\log_b (x/y) = \log_b x - \log_b y$ y $\log_b b = 1$.
-\Regla Escribir cada argumento como $2^r 3^s$ y sumar por separado los exponentes; si el coeficiente de $\log_2 3$ no se anula, revisar los exponentes antes de aceptar el resultado.
+\Regla Escribir cada argumento como $2^r 3^s$ y sumar por separado los exponentes $r$ y los $s$, cada uno por el coeficiente de su logaritmo; si el coeficiente de $\log_2 3$ no se anula, revisar los exponentes antes de aceptar el resultado.
 \end{LoQueTeLlevas}

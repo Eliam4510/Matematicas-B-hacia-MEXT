@@ -245,7 +245,7 @@ V.ok(raices_c == [4 - 2 * sp.sqrt(3), 4, 4 + 2 * sp.sqrt(3)] and all(sp.im(rr) =
      and sp.simplify(raices_c[2] - raices_c[1] - (raices_c[1] - raices_c[0])) == 0
      and abs(float(raices_c[0]) - 0.54) < 0.005 and abs(float(raices_c[2]) - 7.46) < 0.005
      and sp.simplify(raices_c[1] - raices_c[0] - 2 * sp.sqrt(3)) == 0,
-     "combinada (1): raíces 4 - 2√3 ≈ 0.54, 4 y 4 + 2√3 ≈ 7.46, reales distintas y en progresión aritmética de razón 2√3",
+     "combinada (1): raíces 4 - 2√3 ≈ 0.54, 4 y 4 + 2√3 ≈ 7.46, reales distintas y en progresión aritmética de diferencia 2√3",
      en=("respuestas:combinada", "Raíces: $4 - 2\\sqrt{3} \\approx 0.54$"))
 V.ok(sp.expand((x - 4) * (x**2 - 8 * x + 4) - fk) == 0 and sorted(sp.solve(x**2 - 8 * x + 4, x)) == [4 - 2 * sp.sqrt(3), 4 + 2 * sp.sqrt(3)],
      "combinada (1): f = (x - 4)(x² - 8x + 4) con k = -16, y las raíces de x² - 8x + 4 son 4 ± 2√3",
@@ -291,9 +291,9 @@ V.ok(all(len(_raices_distintas(mv)) == 3 for mv in (47, R(479, 10), 40, 36, 0, -
 V.ok(all(_raices_distintas(mv)[1] == 4
          and _raices_distintas(mv)[2] - _raices_distintas(mv)[1] == _raices_distintas(mv)[1] - _raices_distintas(mv)[0] == sp.sqrt(48 - mv)
          for mv in (47, 40, 36, 0, -20)),
-     "combinada (2): para m < 48 las raíces son 4 y 4 ± √(48 - m), de razón √(48 - m) (m = 47, 40, 36, 0, -20)")
+     "combinada (2): para m < 48 las raíces son 4 y 4 ± √(48 - m), de diferencia √(48 - m) (m = 47, 40, 36, 0, -20)")
 V.ok(128 - 4 * 36 == -16 and sp.sqrt(48 - 36) == 2 * sp.sqrt(3) and sp.expand(fmk.subs(m, 36) - fk) == 0,
-     "combinada (2): m = 36 da k = 128 - 4·36 = -16 y razón √12 = 2√3, como en (1)",
+     "combinada (2): m = 36 da k = 128 - 4·36 = -16 y diferencia √12 = 2√3, como en (1)",
      en=("respuestas:combinada", "Con $m = 36$"))
 # Unicidad de (2): con m ≥ 48 ningún k da tres raíces distintas (f' sin raíces reales si m > 48; con m = 48, f = (x - 4)³ si k = -64)
 V.ok(sp.discriminant(3 * x**2 - 24 * x + m, x) == 576 - 12 * m and sp.expand(sp.diff(fm, x).subs(m, 48) - 3 * (x - 4)**2) == 0

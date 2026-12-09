@@ -170,26 +170,11 @@ V.ok(V_R_min == 2 * V_esfera and sp.simplify(r_R_alt.subs(u, 2 * R) - sp.sqrt(2)
 
 # Remisiones al corpus (Discusión, «Problemas con el mismo esquema»): comparten la idea y sus claves salen de ella
 PROBS = {r["id"]: r for r in comun.leer_csv(Path(__file__).resolve().parents[3] / "datos" / "problemas.csv")}
-b_ = sp.Symbol("b", positive=True)
-p_ = sp.Symbol("p", positive=True)
-t_ = sp.Symbol("t", real=True)
-# B2017-2: b − a = 2b + 1/(2b) con a = −b − 1/(2b); (b − a) − 2 = (2b − 1)²/(2b) ≥ 0, S = (b − a)³/6 ≥ 4/3 en b = 1/2
-a_17 = -b_ - 1 / (2 * b_)
-V.ok(sp.simplify((a_17 + b_) * 2 * b_ + 1) == 0
-     and sp.simplify((b_ - a_17) - (2 * b_ + 1 / (2 * b_))) == 0
-     and sp.simplify((b_ - a_17) - 2 - (2 * b_ - 1)**2 / (2 * b_)) == 0
-     and sp.solve(sp.Eq(2 * b_, 1 / (2 * b_)), b_) == [sp.Rational(1, 2)]
-     and ((b_ - a_17)**3 / 6).subs(b_, sp.Rational(1, 2)) == sp.Rational(4, 3)
-     and PROBS["B2017-2"]["clave"].replace(" ", "").endswith(r"\dfrac{4}{3}|\dfrac{1}{2}"),
-     "cita B2017-2 (3): b − a = 2b + 1/(2b) ≥ 2 por MA–MG, S = (b − a)³/6 ≥ 4/3 con igualdad en b = 1/2 (clave oficial)")
-# B2006-3: tan θ = 9p²/(2(9p⁴ + 1)) = 9/(2(9p² + p⁻²)) ≤ 3/4 por MA–MG (9p² + p⁻² ≥ 6), igualdad en p⁴ = 1/9
-tan_06 = 9 * p_**2 / (2 * (9 * p_**4 + 1))
-V.ok(sp.simplify(tan_06 - 9 / (2 * (9 * p_**2 + p_**-2))) == 0
-     and sp.simplify(sp.Rational(3, 4) - tan_06 - 3 * (3 * p_**2 - 1)**2 / (4 * (9 * p_**4 + 1))) == 0
-     and sp.simplify(tan_06.subs(p_, 1 / sp.sqrt(3)) - sp.Rational(3, 4)) == 0
-     and r"\dfrac{9p^2}{2(9p^4 + 1)}" in PROBS["B2006-3"]["clave"]
-     and PROBS["B2006-3"]["clave"].strip().endswith(r"\dfrac{3}{4}"),
-     "cita B2006-3 (3): tan θ = 9/(2(9p² + p⁻²)) con 9p² + p⁻² ≥ 6 (MA–MG): máximo 3/4 en p = 1/√3 (clave oficial)")
+# Discusión: ante m·u + k/u con m, k, u > 0, MA–MG da m·u + k/u ≥ 2√(mk), con igualdad solo en u = √(k/m) (hay que comprobar que cae en el dominio)
+m_, k_, u_ = sp.symbols("m_ k_ u_", positive=True)
+V.ok(sp.simplify(m_ * u_ + k_ / u_ - 2 * sp.sqrt(m_ * k_) - (sp.sqrt(m_) * u_ - sp.sqrt(k_))**2 / u_) == 0
+     and [sp.simplify(s - sp.sqrt(k_ / m_)) for s in sp.solve(sp.Eq(m_ * u_, k_ / u_), u_)] == [0],
+     "Discusión: con m, k, u > 0, m·u + k/u − 2√(mk) = (√m·u − √k)²/u ≥ 0, con igualdad solo en u = √(k/m)")
 # B2012-2: S(a) = (1/2)(a + 1)² e^(−a) en (−1, ∞) con un único crítico a = 1 (de + a −), máximo 2/e
 S_12 = sp.Rational(1, 2) * (x_ + 1)**2 * sp.exp(-x_)
 dS_12 = sp.simplify(sp.diff(S_12, x_))
@@ -200,24 +185,6 @@ V.ok(sp.simplify(dS_12 + sp.Rational(1, 2) * (x_ + 1) * (x_ - 1) * sp.exp(-x_)) 
      and "(a > -1)" in PROBS["B2012-2"]["enunciado"].replace(" ", "").replace("(a>-1)", "(a > -1)")
      and PROBS["B2012-2"]["clave"].replace(" ", "").endswith(r"\dfrac{2}{e}"),
      "cita B2012-2: S(a) = (1/2)(a + 1)²e^(−a) en (−1, ∞) tiene un único crítico a = 1, de + a −, y máximo 2/e (clave oficial)")
-# B2010-5: tan θ = (t + 3)/(t² + 1), derivada −(t² + 6t − 1)/(t² + 1)²; en (−1, 1) un único crítico t = √10 − 3 (de + a −)
-tan_10 = (t_ + 3) / (t_**2 + 1)
-d_10 = sp.simplify(sp.diff(tan_10, t_))
-V.ok(sp.simplify(sp.tan(sp.pi - sp.atan(2 / (1 - t_)) - sp.atan(1 / (1 + t_))).subs(t_, sp.Rational(1, 3)) - tan_10.subs(t_, sp.Rational(1, 3))) == 0
-     and sp.simplify(d_10 + (t_**2 + 6 * t_ - 1) / (t_**2 + 1)**2) == 0
-     and [c for c in sp.solve(d_10, t_) if -1 < c < 1] == [sp.sqrt(10) - 3]
-     and d_10.subs(t_, 0) > 0 and d_10.subs(t_, sp.Rational(1, 2)) < 0
-     and PROBS["B2010-5"]["clave"].replace(" ", "").endswith(r"\sqrt{10}-3"),
-     "cita B2010-5: tan θ = (t + 3)/(t² + 1) es un cociente con un único crítico t = √10 − 3 en (−1, 1), de + a − (clave oficial)")
-
-# B2010-5, segunda vía citada en la Discusión: con u = t + 3 (el numerador de tan θ), el inverso cot θ = (t² + 1)/(t + 3) = u − 6 + 10/u
-# tiene la forma m·u + k/u más una constante (m = 1, k = 10, constante −6), con √10 admisible (u ∈ (2, 4))
-u_pos = sp.Symbol("u", positive=True)
-V.ok(sp.simplify(tan_10.subs(t_, u_pos - 3) - 1 / (u_pos - 6 + 10 / u_pos)) == 0
-     and sp.simplify(((t_**2 + 1) / (t_ + 3)).subs(t_, u_pos - 3) - (u_pos - 6 + 10 / u_pos)) == 0
-     and sp.solve(sp.Eq(u_pos, 10 / u_pos), u_pos) == [sp.sqrt(10)]
-     and 2 < sp.sqrt(10) < 4,
-     "cita B2010-5, segunda vía: con u = t + 3, el inverso de tan θ es u − 6 + 10/u (forma m·u + k/u más una constante) y se minimiza en u = √10 ∈ (2, 4), es decir, t = √10 − 3")
 # B2018-1-1: su «Para profundizar» demuestra la forma a·t + b/t y remite de vuelta a B2007-2
 _prof = (Path(__file__).resolve().parents[1] / "B2018-1-1" / "profundizar.tex").read_text(encoding="utf-8")
 V.ok(r"a\,t + \frac{b}{t} \ge 2\sqrt{ab}" in _prof and r"\VerProblema{B2007-2}" in _prof

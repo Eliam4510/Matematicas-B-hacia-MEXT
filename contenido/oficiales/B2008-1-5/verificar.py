@@ -331,9 +331,12 @@ V.ok(par100[5] == [(5, 95), (15, 85), (35, 65), (45, 55)] == [(5 * m_, 5 * (20 -
 V.ok(45 + 55 == 100 and 45 == 5 * 9 and 55 == 5 * 11 and gcd(9, 11) == 1 and gcd(45, 55) == gcd(5 * 9, 5 * 11) == 5,
      "inversa: comprobación mcd(45, 55) = mcd(5 · 9, 5 · 11) = 5 y 45 + 55 = 100",
      en=("respuestas:inversa", "Comprobación: $45 + 55 = 100$"))
-V.ok(par100[10] == [(10, 90), (30, 70)] and sp.totient(10) == 4 and 100 // 10 == 10
-     and len([(m_, 10 - m_) for m_ in range(1, 10) if gcd(m_, 10) == 1]) == 4,
-     "inversa, «Si se obtuvo g = 10»: con g = 10 (N = 10) hay φ(10) = 4 coprimos (ordenados) pero solo 2 pares x < y: (10, 90) y (30, 70)")
+V.ok([100 // N_ for N_ in sp.divisors(100) if sp.totient(N_) == 4] == [20, 10]
+     and par100[10] == [(10, 90), (30, 70)] and par100[20] == [(20, 80), (40, 60)]
+     and sp.totient(10) == sp.totient(5) == 4
+     and len([(m_, 10 - m_) for m_ in range(1, 10) if gcd(m_, 10) == 1]) == 4
+     and len([(m_, 5 - m_) for m_ in range(1, 5) if gcd(m_, 5) == 1]) == 4,
+     "inversa, «Si se obtuvo g = 10 y g = 20»: tomar φ(N) por el número de pares lleva a φ(N) = 4, que entre los divisores de 100 da N = 5 y N = 10 (g = 20 y g = 10); cada uno tiene 4 coprimos (ordenados) pero solo 2 pares x < y: (10, 90) y (30, 70); (20, 80) y (40, 60)")
 
 # Ninguna respuesta nueva coincide con la clave de un oficial (ni la contiene, si tiene varias casillas)
 import csv  # noqa: E402

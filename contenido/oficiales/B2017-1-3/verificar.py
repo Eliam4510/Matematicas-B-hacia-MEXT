@@ -202,10 +202,13 @@ V.ok(sp.expand(x**2 - 6 * x + 9 - (x - 3)**2) == 0 and sp.simplify(sp.sqrt((x - 
 V.ok(sp.simplify(sp.sqrt((x - 3)**2) - (x - 3)) != 0 and sp.sqrt((-1 - 3)**2) == 4 != -1 - 3,
      "combinada: √((x − 3)²) no es x − 3 en general (x = −1: √16 = 4, no −4)",
      en=("respuestas:combinada", r"\M{\sqrt{(x - 3)^2} = |x - 3|}"))
-V.ok(sols(sp.Abs(x - 3) - (10 - 4 * x), x) == SD
-     and SD == sp.FiniteSet(*[r for r in sols((x - 3 - (10 - 4 * x)) * (x - 3 + (10 - 4 * x)), x) if 10 - 4 * r >= 0]),
-     "combinada: |x − 3| = 10 − 4x ⇔ (x − 3 = 10 − 4x o x − 3 = −(10 − 4x)) y 10 − 4x ≥ 0; el conjunto solución coincide",
-     en=("respuestas:combinada", r"|x - 3| = 10 - 4x \iff"))
+SAbs = sols(sp.Abs(x - 3) - (10 - 4 * x), x)
+ramas = sols((x - 3 - (10 - 4 * x)) * (x - 3 + (10 - 4 * x)), x)
+V.ok(SAbs == SD and SAbs.is_subset(ramas) and not ramas.is_subset(SAbs)
+     and SD == sp.FiniteSet(*[r for r in ramas if 10 - 4 * r >= 0]),
+     "combinada: |x − 3| = 10 − 4x ⇒ x − 3 = ±(10 − 4x) (implicación, no equivalencia: 13/5 cumple una rama y no la original); "
+     "con la condición 10 − 4x ≥ 0 sí hay equivalencia y el conjunto solución coincide",
+     en=("respuestas:combinada", r"|x - 3| = 10 - 4x \Rightarrow"))
 V.ok(sols(x - 3 - (10 - 4 * x), x) == sp.FiniteSet(sp.Rational(13, 5)) and sp.expand(x - 3 - (10 - 4 * x) - (5 * x - 13)) == 0,
      "combinada: x − 3 = 10 − 4x ⇔ 5x = 13 ⇔ x = 13/5", en=("respuestas:combinada", "Primera rama"))
 V.ok(sols(x - 3 + (10 - 4 * x), x) == sp.FiniteSet(sp.Rational(7, 3)) and sp.expand(x - 3 - (-10 + 4 * x) - (7 - 3 * x)) == 0,

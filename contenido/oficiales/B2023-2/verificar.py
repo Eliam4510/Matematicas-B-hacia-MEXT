@@ -129,11 +129,6 @@ V.ok(sp.diff(f10, x).subs(x, 4) == 0 and sp.diff(f10, x, 2).subs(x, 4) == 0 and 
      and sp.expand(f10.subs(x, x + 4) + 4) == x**3
      and datos["B2010-6"]["clave"].replace(" ", "") == "3|2|6|2|2|4|4|4|-4",
      "cita B2010-6: la traslación del punto de inflexión al origen da una cúbica impar (x³ − 12x² + 48x − 68 → x³) (clave oficial)")
-y14 = x**3 - 9 * x**2 + 15 * x
-V.ok(sp.expand(sp.diff(y14, x) - 3 * (x - 1) * (x - 5)) == 0 and y14.subs(x, 1) == 7 and y14.subs(x, 5) == -25
-     and sp.factor(y14 - 7) == (x - 1)**2 * (x - 7)
-     and datos["B2014-3"]["clave"].replace(" ", "").startswith("X^3-9X^2+15X|7|1|-25|5|7|0or"),
-     "cita B2014-3: y' = 3(X − 1)(X − 5) (crece–decrece–crece) y el máximo local 7 se repite en X = 7 (clave oficial)")
 
 # =============================================================================================
 # 3. Prácticas (practica.tex y respuestas.tex)

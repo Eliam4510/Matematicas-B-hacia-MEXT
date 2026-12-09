@@ -95,7 +95,7 @@ V.ok(sp.sqrt(2) == 2**R(1, 2) * 3**0 and 3 == 2**0 * 3**1 and cero(sp.sqrt(3) / 
 V.ok(sum(ci * ss for ci, (_, ss) in zip(c, exps)) == 0 and 4 * 0 - R(1, 2) * 1 + 1 * R(1, 2) == 0,
      "coeficiente de log₂3: 4·0 − ½·1 + 1·½ = 0", en=("solucion", "Coeficiente de $\\log_2 3$"))
 V.ok(sum(ci * rr for ci, (rr, _) in zip(c, exps)) == 1 and 4 * R(1, 2) - R(1, 2) * 0 + 1 * (-1) == 1,
-     "parte entera: 4·½ − ½·0 + 1·(−1) = 1", en=("solucion", "Parte entera"))
+     "parte racional: 4·½ − ½·0 + 1·(−1) = 1", en=("solucion", "Parte racional"))
 
 # 2.2 La matemática detrás: irracionalidad de log₂3
 pp, qq = V.simbolos("pp qq", positive=True)
@@ -171,6 +171,8 @@ V.ok(sp.simplify(sp.sqrt(2)**4 * 3**R(-1, 2) * sp.sqrt(3) / 2) == 2 and lg2(2) =
 # =============================================================================================
 # 4. Prácticas
 # =============================================================================================
+from claves_oficiales import casilla_de_algun_oficial, clave_de_algun_oficial  # noqa: E402
+
 # Gemela: 10 log₃√3 − ½ log₃5 + log₃(√5/9) = 3
 G = 10 * l3(sp.sqrt(3)) - R(1, 2) * l3(5) + l3(sp.sqrt(5) / 9)
 V.ok(cero(G - 3) and abs(float(G) - 3) < 1e-12, "gemela: 10 log₃√3 − ½ log₃5 + log₃(√5/9) = 3")
@@ -182,9 +184,9 @@ V.ok(cero(l3((sp.sqrt(3))**10 * 5**R(-1, 2) * sp.sqrt(5) / 9) - 3) and (sp.sqrt(
 V.ok(cero(l3(9) - 2) and cero(5 - l3(9) - 3) and 5 != 3,
      "gemela, «Si se obtuvo 5»: sin el −log₃9 = −2 el valor sería 5, no 3")
 
-# Variación: a = 12
-a_sol = sp.solve(sp.Eq(1 + R(1, 2) * sp.log(a / 3, 2), 2), a)
-V.ok(a_sol == [12], "variación: 1 + ½ log₂(a/3) = 2 tiene solución única a = 12 (a > 0)")
+# Variación: a = 48
+a_sol = sp.solve(sp.Eq(1 + R(1, 2) * sp.log(a / 3, 2), 3), a)
+V.ok(a_sol == [48], "variación: 1 + ½ log₂(a/3) = 3 tiene solución única a = 48 (a > 0)")
 V.confirmar("respuestas", "a", a_sol[0])
 
 
@@ -192,10 +194,15 @@ def Ev(av):
     return 4 * lg2(sp.sqrt(2)) - R(1, 2) * lg2(3) + lg2(sp.sqrt(av) / 2)
 
 
-V.ok(cero(Ev(12) - 2) and cero(Ev(6) - R(3, 2)) and sp.sqrt(12) / 2 == sp.sqrt(3),
-     "variación: con a = 12 la expresión vale 2 (√12/2 = √3); con a = 6 vale 3/2")
-V.ok(not cero(Ev(6) - 2) and sp.solve(sp.Eq(1 + R(1, 2) * sp.Symbol("u"), 2), sp.Symbol("u")) == [2],
-     "variación, «Si se obtuvo a = 6»: de ½ u = 1 sale u = 2, no 1")
+V.ok(cero(lg2(sp.sqrt(a) / 2) - (R(1, 2) * lg2(a) - 1)) and cero(Ev(a) - (1 + R(1, 2) * lg2(a / 3))),
+     "variación: log₂(√a/2) = ½ log₂ a − 1 y la expresión es 1 + ½ log₂(a/3) (a > 0)",
+     en=[("respuestas:variacion", r"\M{\log_2 \dfrac{\sqrt{a}}{2} = \dfrac{1}{2}\log_2 a - 1}"),
+         ("respuestas:variacion", r"= 1 + \dfrac{1}{2}\log_2 \dfrac{a}{3}}")])
+V.ok(cero(Ev(48) - 3) and sp.sqrt(48) / 2 == 2 * sp.sqrt(3) and cero(lg2(2 * sp.sqrt(3)) - (1 + R(1, 2) * lg2(3))),
+     "variación, comprobación: con a = 48 la expresión vale 3 (√48/2 = 2√3 y log₂ 2√3 = 1 + ½ log₂ 3)",
+     en=("respuestas:variacion", "Comprobación"))
+V.ok(cero(Ev(12) - 2) and not cero(Ev(12) - 3) and sp.solve(sp.Eq(1 + R(1, 2) * sp.Symbol("u"), 3), sp.Symbol("u")) == [4],
+     "variación, «Si se obtuvo a = 12»: de ½ u = 2 sale u = 4, no 2; con a = 12 la expresión vale 2, no 3")
 
 # Transferencia
 p_, q_ = l10(2), l10(3)
@@ -211,14 +218,15 @@ V.ok(abs(float(p_) - 0.30103) < 1e-5 and abs(float(q_) - 0.47712) < 1e-5 and abs
 
 V.exento("respuestas", "Inciso (2):", "reproduce la expresión del enunciado de la transferencia; su cadena se verifica en los renglones siguientes")
 
-# Ninguna práctica da la respuesta de un oficial del subtema (1, 2, 2, 15/16)
-V.ok(all(v not in (1, 2, R(15, 16)) for v in (3, 12, 4)),
-     "las respuestas de las tres prácticas (3, 12, 4) no coinciden con las de los oficiales del subtema (1, 2, 2, 15/16)")
+# Ninguna práctica da la respuesta de un oficial del subtema (1, 2, 2, 15/16) ni de ningún otro oficial
+V.ok(all(v not in (1, 2, R(15, 16)) for v in (3, 48, 4)),
+     "las respuestas de las tres prácticas (3, 48, 4) no coinciden con las de los oficiales del subtema (1, 2, 2, 15/16)")
+V.ok(not any(clave_de_algun_oficial(v) for v in (3, 48, 4)) and not casilla_de_algun_oficial(48),
+     "las respuestas de la gemela, la variación y la transferencia (3, 48, 4) no son la clave de ningún oficial; 48 tampoco es casilla de ninguno")
 
 # =============================================================================================
 # 5. Prácticas adicionales: combinada (d) e inversa (e)
 # =============================================================================================
-from claves_oficiales import clave_de_algun_oficial  # noqa: E402
 
 xp, yp, bp, up = (sp.Symbol(n_, positive=True) for n_ in ("xp", "yp", "bp", "up"))
 ar = sp.Symbol("ar", real=True)

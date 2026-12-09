@@ -99,18 +99,25 @@ V.ok(r"\cos \theta = \sqrt" in e15["enunciado"] and r"\sin \theta = -\sqrt" in e
 # Oficiales del sub-tema TRI.PIT: B2009-1-5 (√2) y B2014-1-1 (√2/4)
 claves_subtema = {sp.sqrt(2), sp.sqrt(2) / 4}
 
-# Gemela: suma = 10 en (0, π/2) ⇒ tan θ = 2
+# Gemela: suma = 12 en (0, π/2) ⇒ tan θ = √5 (irracional, como la clave √2 del oficial)
+from claves_oficiales import clave_de_algun_oficial, casilla_de_algun_oficial  # noqa: E402
 V.exento("respuestas", "En $0 < \\theta < \\dfrac{\\pi}{2}$ vale", "dominio en (0, π/2)")
-th_g = sp.atan(2)
-V.ok(0 < float(th_g) < float(sp.pi / 2)
-     and sp.simplify(lhs.subs(th, th_g) - 10) == 0
-     and sp.Integer(2) not in claves_subtema
-     and sp.simplify(lhs.subs(th, sp.atan(sp.sqrt(5))) - 12) == 0,
-     "gemela: 2/cos²θ = 10 ⇔ 1 + tan²θ = 5 ⇔ tan θ = 2 en (0, π/2); distinta de oficiales; √5 da 12 ≠ 10",
+c2_g = sp.solve(sp.Eq(2 / t, 12), t)[0]  # t = cos²θ
+tan2_g = sp.solve(sp.Eq(1 + t, 1 / c2_g), t)[0]
+tan_g = sp.sqrt(tan2_g)
+th_g = sp.atan(tan_g)
+V.ok(c2_g == R(1, 6) and tan2_g == 5 and tan_g == sp.sqrt(5)
+     and 0 < float(th_g) < float(sp.pi / 2)
+     and sp.simplify(lhs.subs(th, th_g) - 12) == 0
+     and sp.simplify(sp.cos(th_g)**2 - R(1, 6)) == 0
+     and sp.simplify(lhs.subs(th, sp.atan(sp.sqrt(6))) - 14) == 0,
+     "gemela: 2/cos²θ = 12 ⇔ 1/cos²θ = 6 ⇔ tan²θ = 5 ⇔ tan θ = √5 en (0, π/2); comprobación cos²θ = 1/6; √6 da 14 ≠ 12",
      en=[("respuestas:gemela", "\\dfrac{1}{1 - \\sin\\theta} + \\dfrac{1}{1 + \\sin\\theta} = \\dfrac{2}{1 - \\sin^2\\theta}"),
-         ("respuestas", "En el dominio $\\cos\\theta \\neq 0$: $\\dfrac{2}{\\cos^2\\theta} = 10"),
-         ("respuestas", "$1 + \\tan^2\\theta = 5 \\iff \\tan^2\\theta = 4$"),
-         ("respuestas", "Como $0 < \\theta < \\dfrac{\\pi}{2}$, $\\tan\\theta > 0$")])
+         ("respuestas", "En el dominio $\\cos\\theta \\neq 0$: $\\dfrac{2}{\\cos^2\\theta} = 12"),
+         ("respuestas", "$1 + \\tan^2\\theta = 6 \\iff \\tan^2\\theta = 5$"),
+         ("respuestas", "Como $0 < \\theta < \\dfrac{\\pi}{2}$, $\\tan\\theta > 0$, luego $\\tan\\theta = \\sqrt{5}$")])
+V.ok(not clave_de_algun_oficial(tan_g) and not casilla_de_algun_oficial(tan_g) and tan_g not in claves_subtema,
+     "gemela: √5 no es la clave ni una casilla de ningún oficial (scripts/claves_oficiales.py)")
 
 # Variación: 1/(1-cos θ) + 1/(1+cos θ) = 8 en (π/2, π) ⇒ tan θ = -√3/3
 V.exento("respuestas", "En $\\dfrac{\\pi}{2} < \\theta < \\pi$ se tiene", "dominio en el segundo cuadrante (π/2, π)")
@@ -289,7 +296,7 @@ for _nombre, _resp in _nuevas.items():
     _contenidas = [i_ for i_, cl in _claves.items() if len(cl) > 1 and set(cl) <= _resp]
     V.ok(not _iguales and not _contenidas,
          f"práctica {_nombre}: ninguna de las {len(_claves)} claves oficiales coincide con sus respuestas ni está contenida en ellas")
-V.ok(len({sp.sqrt(15), R(1, 4), R(52, 5), R(1, 5), sp.Integer(2), -sp.sqrt(3) / 3, R(12, 25), R(7, 5), sp.sqrt(2)}) == 9,
+V.ok(len({sp.sqrt(15), R(1, 4), R(52, 5), R(1, 5), sp.sqrt(5), -sp.sqrt(3) / 3, R(12, 25), R(7, 5), sp.sqrt(2)}) == 9,
      "prácticas nuevas: sus respuestas son distintas de las de la gemela, la variación, la transferencia y el oficial")
 
 V.fin()

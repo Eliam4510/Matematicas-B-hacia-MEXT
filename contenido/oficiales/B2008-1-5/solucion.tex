@@ -34,7 +34,7 @@ Hay que hallar dos naturales a partir de su suma y de su máximo común divisor 
 \F{Pares $m < n$ de suma $N$ y coprimos: $\dfrac{\varphi(N)}{2}$, para $N > 2$}{cada par $\{m, N - m\}$ aporta dos coprimos distintos}
 \F{Aquí $\varphi(6) = 2$: los coprimos con 6 son 1 y 5, y queda un solo par, $(1, 5)$}{$\varphi(6)/2 = 1$}
 \end{Cuenta}
-La respuesta es única justo cuando $\varphi(N) = 2$, es decir, $N \in \{3, 4, 6\}$ ($g = 32$, $24$ y $16$). Con $g = 48$ ($N = 2$) la pareja degenera en $m = n = 1$, y con $g = 96$ ($N = 1$) no hay naturales con $m + n = 1$: sin solución. Los valores posibles de $g$ son los divisores de $96 = 2^5 \cdot 3$, como en \VerProblema{B2014-1-5}.
+La respuesta es única justo cuando $\varphi(N) = 2$, es decir, $N \in \{3, 4, 6\}$ ($g = 32$, $24$ y $16$). Con $g = 48$ ($N = 2$) la pareja degenera en $m = n = 1$, y con $g = 96$ ($N = 1$) no hay naturales con $m + n = 1$: sin solución. Los valores posibles de $g$ son los demás divisores de $96 = 2^5 \cdot 3$, como en \VerProblema{B2014-1-5}.
 
 \Apartado{La matemática detrás}El mcd y el mínimo común múltiplo (mcm) se reparten los exponentes de cada primo: el primero toma el menor y el segundo el mayor, de modo que $\operatorname{mcd}(x, y) \cdot \mathrm{mcm}(x, y) = xy$. Con $x = gm$, $y = gn$ y $m$, $n$ coprimos, el mínimo común múltiplo es $gmn$: para 24 y 36, $g = 12$, $m = 2$, $n = 3$ y el mcm es $12 \cdot 6 = 72$. Por eso un enunciado que da el mcd y el mcm, en lugar de la suma, se reduce a $mn = \mathrm{mcm}/g$.
 

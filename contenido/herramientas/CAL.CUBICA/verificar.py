@@ -114,12 +114,12 @@ V.ok(sol20 == {p20: -3, q20: 2, t20: 3}
      and sp.expand(sp.rem(x**3 + 5 * x - 7, (x - 1)**2, x) - (sp.diff(x**3 + 5 * x - 7, x).subs(x, 1) * (x - 1) + (x**3 + 5 * x - 7).subs(x, 1))) == 0
      and datos["B2020-1-4"]["clave"].replace(" ", "") == "-3|2|3",
      "cita B2020-1-4: restos x + 1 (mod (x − 1)²: f(1) = 2) y 2x + 3 (mod x²: f(0) = 3, f'(0) = 2) dan −3x² + 2x + 3 (clave oficial)")
-# B2014-3: y = X³ − 9X² + 15X; máximo local 7 en X = 1 que se repite en X = 7; mínimo local −25 en X = 5
-y14 = x**3 - 9 * x**2 + 15 * x
-V.ok(sp.expand(sp.diff(y14, x) - 3 * (x - 1) * (x - 5)) == 0 and y14.subs(x, 1) == 7 and y14.subs(x, 7) == 7
-     and y14.subs(x, 5) == -25 and sp.factor(y14 - 7) == (x - 1)**2 * (x - 7)
-     and datos["B2014-3"]["clave"].replace(" ", "").startswith("X^3-9X^2+15X|7|1|-25|5|7|0or"),
-     "cita B2014-3: y = X³ − 9X² + 15X, y − 7 = (X − 1)²(X − 7): el valor 7 del máximo local se repite en X = 7 (clave oficial)")
+# Cuándo sirve (3): si f'(α) = 0, f(x) − f(α) = a(x − α)²(x − s) con 2α + s = −b/a: el valor del extremo se repite en x = s
+c_al = -3 * a * al**2 - 2 * b * al                       # impone f'(α) = 0
+f_al = a * x**3 + b * x**2 + c_al * x + d
+V.ok(sp.expand(sp.diff(f_al, x).subs(x, al)) == 0
+     and sp.expand(f_al - f_al.subs(x, al) - (x - al)**2 * (a * x + b + 2 * a * al)) == 0,
+     "cuándo sirve: si f'(α) = 0, f(x) − f(α) = a(x − α)²(x − s) con s = −b/a − 2α (suma de raíces 2α + s = −b/a): ahí se repite el valor del extremo")
 # B2024-2: f_a = (x + 1)(x² + (2a − 1)x + 1): raíz entera −1 y discriminante (2a − 1)² − 4 del factor cuadrático
 aa = sp.Symbol("aa")
 fa24 = x**3 + 2 * aa * x**2 + 2 * aa * x + 1

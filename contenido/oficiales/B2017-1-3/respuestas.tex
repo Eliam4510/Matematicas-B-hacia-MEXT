@@ -55,14 +55,14 @@ Es la idea del problema: elevar al cuadrado solo es reversible cuando los dos la
 \end{SolucionPractica}
 
 \begin{SolucionPractica}{combinada}
-\Pista{El radicando es un cuadrado perfecto, $x^2 - 6x + 9 = (x - 3)^2$. La raíz de un cuadrado no es la base, sino su valor absoluto (\VerHerramienta{ALG.VABS}).}
+\Pista{El radicando es un cuadrado perfecto, $x^2 - 6x + 9 = (x - 3)^2$. La raíz de un cuadrado no es la base, sino su valor absoluto: $\sqrt{t^2} = |t|$.}
 \Pista{Queda $|x - 3| = 10 - 4x$: dos ramas, $x - 3 = 10 - 4x$ y $x - 3 = -(10 - 4x)$, y la condición de que el lado derecho no sea negativo.}
 \Pista{Resolver las dos ramas y quedarse solo con la que cumple $10 - 4x \ge 0$.}
 \Respuesta{$x = \dfrac{7}{3}$.}
 \begin{Cuenta}
 \F{\M{x^2 - 6x + 9 = (x - 3)^2}}{trinomio cuadrado perfecto}
 \F{\M{\sqrt{(x - 3)^2} = |x - 3|}}{$\sqrt{t^2} = |t|$}
-\F{\M{|x - 3| = 10 - 4x \iff x - 3 = \pm (10 - 4x)}}{$|A| = B \iff A = \pm B$, con $B \ge 0$}
+\F{\M{|x - 3| = 10 - 4x \Rightarrow x - 3 = \pm (10 - 4x)}}{$|A| = B \iff A = \pm B$ y $B \ge 0$}
 \F{Primera rama: $x - 3 = 10 - 4x$, de donde $5x = 13$ y $x = \dfrac{13}{5}$}{pasar los $x$ a la izquierda}
 \F{Segunda rama: $x - 3 = -10 + 4x$, de donde $7 = 3x$ y $x = \dfrac{7}{3}$}{pasar los $x$ a la derecha}
 \F{Condición: $10 - 4x \ge 0$, es decir, $x \le \dfrac{5}{2}$}{lado derecho no negativo}
