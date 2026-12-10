@@ -19,6 +19,7 @@ OFICIALES = CONTENIDO / "oficiales"
 HERRAMIENTAS = CONTENIDO / "herramientas"
 SEMANAS = CONTENIDO / "semanas"
 SIMULACROS = CONTENIDO / "simulacros"      # semana 9: los scripts no imprimen su contenido
+RECONSTRUCCIONES = CONTENIDO / "reconstrucciones"   # parte final: exámenes no publicados reconstruidos
 SALIDA = LIBRO / "salida"
 
 # Fuentes de solo lectura
