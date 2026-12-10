@@ -13,13 +13,26 @@ Uso (Git Bash, PYTHONIOENCODING=utf-8):
   python scripts/build.py --item B2019-1-3              vista previa de un ítem (con su Herramienta si es
                                                         el primer oficial de su sub-tema) y PNG por página
                                                         en salida/previa/<id>/
+  python scripts/build.py --item R2026-1-3              vista previa de una pieza de la parte final
+                                                        (reconstrucción) con sus pistas y respuestas
+  python scripts/build.py --reconstrucciones            vista previa de la parte final completa con los
+                                                        folios del libro: salida/previa/reconstrucciones/
 Opciones:
   --folio N          primer folio (por omisión: el que tiene en el libro, de salida/folios.json; con --item,
                      si ese archivo no existe o no trae el día, el folio impar FOLIO_PREVIA)
-  --png [CARPETA]    renderiza cada página a 110 ppp (pagina_N.png); por omisión, solo con --item
+  --png [CARPETA]    renderiza cada página a 110 ppp (pagina_N.png); por omisión, solo con --item y
+                     --reconstrucciones
   --sin-dia          con --item: sin la cabecera ni el plan del día
   --borradores       incluye los ítems que aún tienen «TODO» (por omisión se omiten con un aviso)
+  --sin-reconstrucciones   con --libro: compone el libro sin la parte final aunque esté lista
   --sin-compilar     solo escribe el .tex
+
+Parte final «Reconstrucciones» (contenido/reconstrucciones/, datos en reconstrucciones.csv): problemas de
+los exámenes no publicados, después del solucionario de los simulacros. En --libro entra solo completa
+(todas las piezas con meta.json «terminado» y la introducción escrita); con --borradores, las piezas que
+tengan contenido. Las vistas previas (--item R…, --reconstrucciones) toman los folios del último libro
+compuesto (salida/folios.json y salida/build/libro/libro.aux): las remisiones al cuerpo imprimen las
+mismas páginas que en el libro.
 
 Un ítem sin contenido todavía (carpeta que falta, archivo obligatorio que falta, plantilla con TODO o
 figura que no existe) se omite con un aviso, sin romper la compilación.
@@ -56,6 +69,7 @@ import sys
 from pathlib import Path
 
 import comun as C
+import reconstrucciones as R
 
 C.consola_utf8()
 
@@ -115,6 +129,8 @@ TEMA_COLOR = {"Cálculo": "calculo", "Logaritmos": "logaritmos", "Exponentes": "
               "Vectores": "geometria", "Sucesiones": "sucesiones", "Combinatoria": "probabilidad",
               "Probabilidad": "probabilidad", "Estadística": "probabilidad"}
 OBLIG_OFICIAL = ["enunciado.tex", "solucion.tex", "practica.tex", "respuestas.tex"]
+OBLIG_RECONS = ["enunciado.tex", "solucion.tex", "practica.tex", "respuestas.tex"]   # pieza de la parte final
+VERSION_CON_PARTE = (1, 1, 0)   # desde esta versión (archivo VERSION), --libro sin la parte final es [FALLA]
 LETRAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 # Prácticas nuevas, opcionales y tras a, b y c, en este orden (ESTANDAR.md §4.5): tipo, macro y clave de
 # meta.json con su nivel. Su letra sigue a la c por orden de aparición (d, e, f solo para las que existan).
@@ -139,6 +155,12 @@ class Datos:
         self.plan = sorted(C.leer_csv(C.DATOS / "plan.csv"), key=lambda r: int(r["orden_global"]))
         self.dias = {(int(r["semana"]), int(r["dia"])): r for r in C.leer_csv(C.DATOS / "dias.csv")}
         self.plan_id = {r["id"]: r for r in self.plan}
+        # parte final: un CSV mal formado no rompe el cuerpo (se compone sin la parte, con un aviso)
+        try:
+            self.recons, self.recons_error = {r["id"]: r for r in R.leer()}, None
+        except ValueError as e:
+            aviso(f"{e}: se compone sin la parte final")
+            self.recons, self.recons_error = {}, str(e)
 
     def filas_dia(self, s, d):
         return [r for r in self.plan if int(r["semana"]) == s and int(r["dia"]) == d]
@@ -307,6 +329,100 @@ def semana_tiene_contenido(D, s, borradores=False):
     return (D.semana_json(s).get("estado") or "").strip() == "terminado"
 
 
+def reconstruccion_meta(rid):
+    return C.leer_json(C.RECONSTRUCCIONES / rid / "meta.json", {}) or {}
+
+
+def reconstruccion_con_contenido(rid, args):
+    """None si la pieza de la parte final tiene contenido (sin «TODO», salvo con --borradores); si no, el motivo."""
+    return motivo_sin_contenido(C.RECONSTRUCCIONES / rid, OBLIG_RECONS, [], args.borradores)
+
+
+def reconstruccion_lista(rid, args):
+    """None si la pieza entra en --libro (con contenido y, sin --borradores, meta.json «terminado»)."""
+    m = reconstruccion_con_contenido(rid, args)
+    if m or args.borradores:
+        return m
+    estado = (reconstruccion_meta(rid).get("estado") or "").strip()
+    return None if estado == "terminado" else f"meta.json en «{estado or 'sin estado'}»"
+
+
+def reconstrucciones_listas(D, args):
+    """Ids de la parte final que entran en --libro, en el orden de reconstrucciones.csv. Sin --borradores la
+    parte entra solo completa: todas las piezas listas y la introducción escrita. Con --borradores, las que
+    tengan contenido (también las plantillas). Vacía con --sin-reconstrucciones o sin reconstrucciones.csv."""
+    if getattr(args, "sin_reconstrucciones", False) or not D.recons:
+        return []
+    if motivo_sin_contenido(C.RECONSTRUCCIONES, ["introduccion.tex"], [], args.borradores):
+        return []
+    listas = [r for r in D.recons if reconstruccion_lista(r, args) is None]
+    return listas if (args.borradores or len(listas) == len(D.recons)) else []
+
+
+def version_tupla(v):
+    return tuple(int(x) for x in re.findall(r"\d+", v or "")[:3])
+
+
+def parte_final_omitida(D, args, rec_listas):
+    """Si existe la fuente de la parte final y el libro se compone sin ella: aviso, o [FALLA] desde la versión
+    VERSION_CON_PARTE (salvo con --sin-reconstrucciones, que la omite a propósito). Devuelve las fallas."""
+    if rec_listas or getattr(args, "sin_reconstrucciones", False) or not (D.recons or D.recons_error):
+        return []
+    if D.recons_error:
+        msg = f"la parte final no entra: {D.recons_error}"
+    else:
+        pendientes = [r for r in D.recons if reconstruccion_lista(r, args) is not None]
+        partes = []
+        if pendientes:
+            partes.append(f"{len(pendientes)} de {len(D.recons)} piezas sin terminar: "
+                          + " ".join(pendientes[:10]) + (" …" if len(pendientes) > 10 else ""))
+        intro = motivo_sin_contenido(C.RECONSTRUCCIONES, ["introduccion.tex"], [], args.borradores)
+        if intro:
+            partes.append(f"introducción de la parte: {intro}")
+        msg = "la parte final no entra: " + "; ".join(partes or ["ninguna pieza tiene contenido"])
+    if version_tupla(VERSION_LIBRO[0]) >= VERSION_CON_PARTE:
+        msg += (f" (desde la versión {'.'.join(map(str, VERSION_CON_PARTE))} el libro lleva la parte final; "
+                f"--sin-reconstrucciones la omite a propósito)")
+        print(f"[FALLA] {msg}")
+        return [msg]
+    aviso(msg)
+    return []
+
+
+def primer_folio_parte(folios):
+    """Primer folio de la parte final en el último libro compuesto: el de salida/folios.json o, si ese libro
+    no la llevaba, el recto que sigue a su última página (salida/build/libro/libro.aux). None sin libro."""
+    f = (folios.get("reconstrucciones") or {}).get("primera")
+    if f:
+        return f
+    aux = C.SALIDA / "build" / "libro" / "libro.aux"
+    etq = leer_etiquetas(aux)
+    if "reconstrucciones" in etq:
+        return etq["reconstrucciones"]
+    m = re.search(r"\\gdef\s*\\@abspage@last\{(\d+)\}", aux.read_text(encoding="utf-8", errors="replace")) \
+        if aux.exists() else None
+    if not m:
+        return None
+    siguiente = int(m.group(1)) + 1
+    return siguiente if siguiente % 2 else siguiente + 1
+
+
+def folio_reconstruccion(rid, folios):
+    """Folio del Problema de una pieza de la parte final en el último libro compuesto; si no lo tuvo, el recto
+    que sigue a la portadilla y a la introducción de la parte (impar, como una página de apertura)."""
+    f = ((folios.get("reconstrucciones") or {}).get("items") or {}).get(rid) \
+        or leer_etiquetas(C.SALIDA / "build" / "libro" / "libro.aux").get(f"prob:{rid}")
+    if f:
+        return f
+    p = primer_folio_parte(folios)
+    return p + 2 if p else None
+
+
+def es_etiqueta_parte(lbl):
+    """Etiquetas que pone la parte final (portadilla, introducción, piezas R… y sus pistas y respuestas)."""
+    return lbl in ("reconstrucciones", "intro-reconstrucciones") or re.search(r":R(?:\d{4}-|$)", lbl) is not None
+
+
 # ---------------------------------------------------------------------------------------------
 # Generación del .tex
 # ---------------------------------------------------------------------------------------------
@@ -335,8 +451,12 @@ class Generador:
     def carpeta(self, tipo, item):
         return f"{self.rel}/contenido/{tipo}/{item}"
 
+    def carpeta_recons(self, rid=""):
+        """Carpeta de la parte final (o de una de sus piezas), relativa a la de compilación."""
+        return os.path.relpath(C.RECONSTRUCCIONES / rid, self.dirb).replace("\\", "/")
+
     # -- refs.tex: citas, días y nombres de todo el libro
-    def refs(self):
+    def refs(self, recons=False):
         L = ["% Generado por scripts/build.py: datos de remisión de todo el libro"]
         for r in self.D.probs.values():
             L.append(rf"\RefProb{{{r['id']}}}{{{cita(r['cita'])}}}{{{r['semana']}}}{{{r['dia']}}}"
@@ -345,7 +465,22 @@ class Generador:
                 L.append(rf"\RefProf{{{r['id']}}}")       # \VerProfundizar a uno que no existe: [FALLA]
         for r in self.D.herrs.values():
             L.append(rf"\RefHerr{{{r['codigo']}}}{{{tex(r['nombre'])}}}{{{r['semana']}}}{{{r['dia']}}}")
+        if recons:          # solo si el documento carga mextreconstruccion (define \RefRecons)
+            for r in self.D.recons.values():
+                L.append(rf"\RefRecons{{{r['id']}}}{{{cita(r['cita'])}}}{{{r['numero']}}}{{{r['dificultad']}}}"
+                         rf"{{{tex(r['cita_breve'])}}}")
         return "\n".join(L) + "\n"
+
+    def refs_libro(self):
+        """Folios del cuerpo en el último libro compuesto (\\mx@ext@<etiqueta>): con ellos, la vista previa de la
+        parte final imprime las mismas remisiones al cuerpo («p. 205») que el libro."""
+        etq = leer_etiquetas(C.SALIDA / "build" / "libro" / "libro.aux")
+        if not etq:
+            aviso("no hay salida/build/libro/libro.aux: las remisiones al cuerpo salen como «día s.d» y los "
+                  "folios de la vista previa pueden no ser los del libro")
+        return "\n".join(["% Generado por scripts/build.py: folios del cuerpo en el libro"] +
+                         [rf"\csgdef{{mx@ext@{lbl}}}{{{p}}}" for lbl, p in sorted(etq.items())
+                          if re.match(r"(?:(?:prob|sol|prof|prac):B|herr:|dia:)", lbl)]) + "\n"
 
     # -- títulos de día
     def titulo_dia(self, s, d):
@@ -585,6 +720,79 @@ class Generador:
             L.append(rf"\input{{{car}/profundizar}}")
         L += [rf"\input{{{car}/respuestas}}", r"\FinOficial"]
         return L
+
+    # -- parte final: reconstrucciones (clase/mextreconstruccion.sty)
+    def datos_reconstruccion(self, rid, primero_del_examen):
+        """\\Dato de una pieza R…, como los de un oficial: ficha técnica sin puntaje oficial ni apariciones del
+        tema; todas las claves, también las vacías (\\Dato conserva el valor del último oficial)."""
+        D, r = self.D, self.D.recons[rid]
+        corto = "Problema corto" if r["seccion"] == "Corta" else "Problema largo"
+        cas = int(r["casillas"] or 1)
+        puntos = f"{num(r['puntos'])} puntos" if r["puntos"] else "sin puntaje conocido"
+        ficha = nb(rf"{corto} · {tex(r['tema'])} › {tex(r['subtema'])} · Tiempo objetivo \textbf{{{num(r['t_obj'])} min}} · "
+                   rf"Tiempo límite \textbf{{{num(r['t_techo'])} min}} · {puntos} · {cas} {'casilla' if cas == 1 else 'casillas'}")
+        partes = []
+        h = D.herrs.get(r["herramienta"])
+        if h:
+            partes.append(rf"Herramienta: {tex(h['nombre'])}, \PagODia{{herr:{h['codigo']}}}{{{h['semana']}.{h['dia']}}}")
+        afines = [a for a in r["similares"].split() if a in D.probs]
+        if afines:
+            partes.append("Problemas afines: " + y_lista(
+                [rf"{D.probs[a]['numero']}\pmedio {cita(D.probs[a]['cita'])} (\PagODia{{prob:{a}}}{{{D.probs[a]['semana']}.{D.probs[a]['dia']}}})"
+                 for a in afines]))
+        datos = {"id": rid, "num": r["numero"], "cita": cita(r["cita"]), "nivel": r["dificultad"], "dia": "",
+                 "ficha": ficha, "ficharef": nb(" · ".join(partes)), "techo": num(r["t_techo"]), "tobj": num(r["t_obj"]),
+                 "casillas": str(cas), "etiquetas": ",".join(str(k + 1) for k in range(cas)), "diac": "", "tvar": "",
+                 "tc": "", "nivelb": "", "nivelc": "", "nivelcombinada": "", "nivelinversa": "", "nivelintencion": "",
+                 "primero": "no", "herr": r["herramienta"], "marcaexamen": r["anio"] if primero_del_examen else ""}
+        return [rf"\Dato{{{k}}}{{{v}}}" for k, v in datos.items()]
+
+    def reconstruccion(self, rid, primero_del_examen=False):
+        """Pieza R…: Problema (recto), Solución al dorso y práctica gemela, como un oficial."""
+        r, car = self.D.recons[rid], self.carpeta_recons(rid)
+        L = [f"% ---------------- {r['numero']} · {rid}",
+             rf"\IniciarReconstruccion{{{rid}}}{{{r['anio']}}}{{{r['numero']}}}{{{cita(r['cita'])}}}"]
+        L += self.datos_reconstruccion(rid, primero_del_examen)
+        L += [rf"\IniciarProblema{{{rid}}}{{{car}}}", rf"\input{{{car}/enunciado}}", r"\FinCaraA",
+              r"\IniciarSolucion", rf"\input{{{car}/solucion}}", rf"\input{{{car}/practica}}",
+              rf"\input{{{car}/respuestas}}", r"\FinOficial"]
+        return L
+
+    def examenes_recons(self, ids):
+        """[(año, [ids])] en orden de año; los ids, en el de reconstrucciones.csv."""
+        grupos = {}
+        for rid in ids:
+            grupos.setdefault(int(self.D.recons[rid]["anio"]), []).append(rid)
+        return sorted(grupos.items())
+
+    def rango_recons(self, ids, rotulo=True):
+        """«Problemas R1 a R6» (o «R1 a R6» sin rótulo); «Problema R5» si es uno solo."""
+        a, b = self.D.recons[ids[0]]["numero"], self.D.recons[ids[-1]]["numero"]
+        if a == b:
+            return f"Problema {a}" if rotulo else a
+        return f"Problemas {a} a {b}" if rotulo else f"{a} a {b}"
+
+    def bloque_reconstrucciones(self, ids):
+        """Parte final, tras el solucionario de los simulacros: portadilla (recto) con índice por examen, «Qué es
+        una reconstrucción» al dorso, los problemas por examen (Problema en recto, Solución al dorso, práctica
+        gemela) y sus pistas y respuestas. Acaba en verso."""
+        filas = [r"\FilaIndiceRecons{Introducción}{Qué es una reconstrucción}{\PaginasDe{intro-reconstrucciones}}"]
+        for anio, grupo in self.examenes_recons(ids):
+            filas.append(rf"\FilaIndiceRecons{{MEXT {anio}}}{{{self.rango_recons(grupo)}}}"
+                         rf"{{\PaginasDe{{prob:{grupo[0]},finprac:{grupo[-1]}}}}}")
+        filas += [r"\FilaIndiceRecons{Pistas}{Papel crema}{\PaginasDe{pistas:R,finpistas:R}}",
+                  r"\FilaIndiceRecons{Respuestas}{Papel blanco}{\PaginasDe{respuestas:R,finresp:R}}"]
+        L = ["% ================ Parte final · Reconstrucciones", r"\IniciarReconstrucciones",
+             rf"\PortadillaReconstrucciones{{{''.join(filas)}}}",
+             r"\IntroduccionReconstrucciones{Qué es una reconstrucción}"]
+        if (C.RECONSTRUCCIONES / "introduccion.tex").exists():
+            L.append(rf"\input{{{self.carpeta_recons()}/introduccion}}")
+        else:
+            aviso("falta contenido/reconstrucciones/introduccion.tex: la introducción de la parte sale vacía")
+        for anio, grupo in self.examenes_recons(ids):
+            for k, rid in enumerate(grupo):
+                L += self.reconstruccion(rid, primero_del_examen=(k == 0))
+        return L + [r"\PistasYRespuestasReconstrucciones", r"\FinReconstrucciones"]
 
     def dia7(self, s):
         D = self.D
@@ -844,16 +1052,19 @@ class Generador:
         L.append(r"\FinSemana")
         return L
 
-    def preliminares(self, semanas_listas, sim_listos=()):
+    def preliminares(self, semanas_listas, sim_listos=(), rec_listas=()):
         """Parte 0 del libro (pp. 1 a PRIMER_FOLIO - 1), en el orden del Chart:
         portada en blanco y su dorso (pp. 1-2), Formulario (recto, p. 3), portada interior (recto) y
         colofón, índice general (recto), plan general de nueve semanas, introducción, «Cómo está
         organizado este libro» y «Símbolos y notación» (los dos en verso, para que cada pliego se vea
         entero) y relleno de paridad hasta la semana 1 (recto, PRIMER_FOLIO). Los saltos de paridad
-        (PreliminarEnRecto, PreliminarEnVerso) ponen una página en blanco limpia solo si hace falta."""
+        (PreliminarEnRecto, PreliminarEnVerso) ponen una página en blanco limpia solo si hace falta.
+        Con la parte final (rec_listas), la línea de edición, el colofón, el índice y el plan general la
+        mencionan; la introducción, con \\SiReconstrucciones (mextreconstruccion.sty)."""
         D = self.D
         prel = f"{self.rel}/contenido/preliminares"
-        if len(semanas_listas) == len(list(SEMANAS_LIBRO)) and len(sim_listos) == len(SIMULACROS):
+        completa = len(semanas_listas) == len(list(SEMANAS_LIBRO)) and len(sim_listos) == len(SIMULACROS)
+        if completa:
             ed = "Edición completa · Semanas 1 a 9 (125 problemas oficiales y seis simulacros)"
             colof = ("Incluye las ocho semanas de estudio, la semana de simulacros de examen y, al final del "
                      "volumen, el solucionario unificado y el de los simulacros.")
@@ -867,6 +1078,18 @@ class Generador:
             colof = (f"Volumen en construcción: incluye las semanas {sem_txt} completas "
                      f"({n_of} problemas oficiales, herramientas, prácticas y días de repaso), "
                      f"con el solucionario agrupado al final del libro.")
+        n_rec = len(rec_listas)
+        anios_rec = y_lista(str(a) for a, _ in self.examenes_recons(rec_listas)) if rec_listas else ""
+        if rec_listas:
+            parte = (f"la parte «Reconstrucciones»: {n_rec} {'problema' if n_rec == 1 else 'problemas'} de los "
+                     f"exámenes de {anios_rec}, sin cuadernillo publicado, reconstruidos de memoria por aspirantes y "
+                     f"reproducidos con su crédito.")
+            ed += f" · {n_rec} {'reconstrucción' if n_rec == 1 else 'reconstrucciones'}"
+            if completa:
+                colof = ("Incluye las ocho semanas de estudio, la semana de simulacros de examen y, al final del "
+                         "volumen, el solucionario unificado, el de los simulacros y " + parte)
+            else:
+                colof += " Al final del volumen va " + parte
         if PORTADA_EXTERIOR.exists():      # la portada va a la carpeta de compilación (su ruta tiene espacios)
             shutil.copy2(PORTADA_EXTERIOR, self.dirb / "portada_exterior.pdf")
             portada = r"\PortadaExterior{portada_exterior.pdf}"
@@ -922,9 +1145,25 @@ class Generador:
             L.append(rf"\IndiceDia{{Semana {s}}}{{Respuestas completas (papel blanco)}}{{\PaginasDe{{respuestas:{s},finresp:{s}}}}}")
         if sim_listos:
             L.append(r"\IndiceEntrada{Soluciones de los simulacros · Portadilla (sellada)}{\PaginasDe{solsimulacros}}")
+        if rec_listas:
+            L.append(r"\IndiceGrupo{RECONSTRUCCIONES (AL FINAL DEL LIBRO)}")
+            L.append(r"\IndiceEntrada{Reconstrucciones · Portadilla}{\PaginasDe{reconstrucciones}}")
+            L.append(r"\IndiceDia{Introducción}{Qué es una reconstrucción}{\PaginasDe{intro-reconstrucciones}}")
+            for anio, grupo in self.examenes_recons(rec_listas):
+                L.append(rf"\IndiceDia{{MEXT {anio}}}{{{self.rango_recons(grupo)}}}"
+                         rf"{{\PaginasDe{{prob:{grupo[0]},finprac:{grupo[-1]}}}}}")
+            todas = self.rango_recons(rec_listas, rotulo=False)
+            L.append(rf"\IndiceDia{{{todas}}}{{Pistas (papel crema)}}{{\PaginasDe{{pistas:R,finpistas:R}}}}")
+            L.append(rf"\IndiceDia{{{todas}}}{{Respuestas completas (papel blanco)}}"
+                     r"{\PaginasDe{respuestas:R,finresp:R}}")
+        frase_rec = (rf" Al final del libro, fuera del plan, la parte \textbf{{Reconstrucciones}} ofrece {n_rec} "
+                     rf"{'problema' if n_rec == 1 else 'problemas'} de los exámenes de {anios_rec}, reconstruidos de "
+                     r"memoria por aspirantes; se trabajan después de la semana~8 y, de preferencia, al terminar "
+                     r"la semana~9.") if rec_listas else ""
         # plan general de las 9 semanas (una página, tras el índice)
         L += [r"\TituloPreliminar{mapa-semanas}{Plan general de nueve semanas}",
-              r"El estudio completo se organiza en ocho semanas de contenido, de seis días de trabajo y un séptimo día de repaso cronometrado, y una novena semana de simulacros de examen: seis simulacros inéditos de 60 minutos, uno por era del examen. El primero se presenta el día 8.7, en lugar del repaso de esa semana.\par\vspace{3mm}",
+              r"El estudio completo se organiza en ocho semanas de contenido, de seis días de trabajo y un séptimo día de repaso cronometrado, y una novena semana de simulacros de examen: seis simulacros inéditos de 60 minutos, uno por era del examen. El primero se presenta el día 8.7, en lugar del repaso de esa semana."
+              + frase_rec + r"\par\vspace{3mm}",
               r"{\fDatos\renewcommand\arraystretch{1}\setlength\tabcolsep{0pt}\arrayrulecolor{gris15}\setlength\arrayrulewidth{.4pt}",
               r"\noindent\begin{tabularx}{\linewidth}{@{}p{8mm}>{\bandera}X@{\hspace{2.5mm}}>{\raggedleft\arraybackslash\fTab}p{10mm}@{\hspace{2.5mm}}>{\raggedleft\arraybackslash\fTab}p{10mm}@{\hspace{3mm}}>{\raggedleft\arraybackslash\fTab}p{33mm}@{}}",
               r"{\fontsize{8}{10}\selectfont\color{gris60}Sem.} & {\fontsize{8}{10}\selectfont\color{gris60}Bloque temático} & {\fontsize{8}{10}\selectfont\color{gris60}Ofic.} & {\fontsize{8}{10}\selectfont\color{gris60}Herr.} & {\fontsize{8}{10}\selectfont\color{gris60}Duración / estado}\\[1mm]",
@@ -976,12 +1215,17 @@ class Generador:
             L.append(r"\FinSemana")
         return L
 
-    def documento(self, cuerpo, folio, titulo):
+    def documento(self, cuerpo, folio, titulo, recons=None):
+        """recons: None (sin la parte final), «libro» (el libro con la parte) o «previa» (vista previa de la
+        parte o de una pieza, con los folios del cuerpo en refs_libro.tex)."""
+        pre = {"libro": [r"\usepackage{mextreconstruccion}"],
+               "previa": [r"\usepackage[previa]{mextreconstruccion}"]}.get(recons, [])
+        ext = [r"\input{refs_libro}"] if recons == "previa" else []
         return "\n".join([
             "% Generado por scripts/build.py: no editar a mano",
             r"\documentclass{mextlibro}",
-            r"\usepackage{mextsimulacro}",
-            r"\input{refs}",
+            r"\usepackage{mextsimulacro}", *pre,
+            r"\input{refs}", *ext,
             rf"\hypersetup{{pdftitle={{{titulo}}}}}",
             r"\begin{document}",
             rf"\setcounter{{page}}{{{folio}}}",
@@ -1199,7 +1443,8 @@ def revisar_remisiones(doc, folios, etiquetas):
     Si el .aux no se estabilizó, el vínculo acierta (ancla) y el número impreso no (pasada anterior)."""
     import pymupdf as fitz
     patron = re.compile(r"^(pp?\.\s*)?(\d+)(?:\s*[–-]\s*\d+)?$")
-    con_numero = {etiquetas[e] for e in ("solucionario",) if e in etiquetas}   # portadilla del solucionario
+    # portadillas del solucionario y de la parte final (sus índices imprimen números sueltos)
+    con_numero = {etiquetas[e] for e in ("solucionario", "reconstrucciones") if e in etiquetas}
     malos = []
     for i, p in enumerate(doc):
         f = folios[i]
@@ -1209,8 +1454,8 @@ def revisar_remisiones(doc, folios, etiquetas):
                 continue
             txt = " ".join(p.get_textbox(ln["from"] + (.5, .5, -.5, -.5)).split())
             m = patron.match(txt)
-            # «p. N» en todo el libro; un número solo, en la Parte 0 y en la portadilla del solucionario (en
-            # el cuerpo, un número solo es el de un problema o de un día)
+            # «p. N» en todo el libro; un número solo, en la Parte 0 y en las portadillas del solucionario y
+            # de la parte final (en el cuerpo, un número solo es el de un problema o de un día)
             if not m or not (m.group(1) or (f is not None and (f < PRIMER_FOLIO or f in con_numero))):
                 continue
             if int(m.group(2)) != folios[dest]:
@@ -1275,6 +1520,21 @@ def revisar_pdf(pdf, etiquetas, folio_inicial, D, blancas_aux=None, es_libro=Fal
         fallas.append("folios duplicados en el PDF")
     if es_libro and "semana:1" in etiquetas and etiquetas["semana:1"] != PRIMER_FOLIO:
         fallas.append(f"Parte 0 desbordó el presupuesto pp. 1-{PRIMER_FOLIO - 1}: Semana 1 empieza en p. {etiquetas['semana:1']} (esperado p. {PRIMER_FOLIO})")
+    # parte final: empieza en recto, justo después de lo anterior (sin página en blanco de paridad delante:
+    # así nada de lo anterior cambia de folio ni de hoja), todo lo demás va antes y el documento acaba en verso
+    if "reconstrucciones" in etiquetas:
+        ini = etiquetas["reconstrucciones"]
+        if ini % 2 == 0:
+            fallas.append(f"la parte «Reconstrucciones» empieza en verso (p. {ini})")
+        if (blancas_aux or {}).get(ini - 1) == "portadilla-reconstrucciones":
+            fallas.append(f"la parte «Reconstrucciones» no empieza justo después de lo anterior: página en blanco "
+                          f"de paridad en la p. {ini - 1}")
+        despues = sorted(lbl for lbl, pag in etiquetas.items() if pag >= ini and not es_etiqueta_parte(lbl))
+        if despues:
+            fallas.append(f"{len(despues)} etiquetas de fuera de la parte final quedan en ella o después "
+                          f"(desde la p. {ini}): {', '.join(despues[:5])}")
+        if folios and folios[-1] is not None and folios[-1] % 2:
+            fallas.append(f"el documento acaba en recto (p. {folios[-1]}): falta la página en blanco final")
     # barrera: el problema ocupa un solo pliego (un recto o, si es de dos páginas, verso + recto) y la
     # solución empieza en verso, en el pliego siguiente; pista y respuesta, en pliegos distintos
     pliego = lambda f: f // 2
@@ -1314,7 +1574,7 @@ def revisar_pdf(pdf, etiquetas, folio_inicial, D, blancas_aux=None, es_libro=Fal
     exentas = set()
     saltos = set()
     prel_etq = ("formulario", "portada-interior", "colofon", "indice", "mapa-semanas", "introduccion", "organizado",
-                "simbolos", "solucionario")
+                "simbolos", "solucionario", "reconstrucciones", "intro-reconstrucciones")
     for lbl, pag in etiquetas.items():
         if lbl.startswith(("prob:", "finprob:", "prof:", "finprof:", "finpistas:", "semana:")) or lbl in prel_etq:
             exentas.add(pag)
@@ -1432,6 +1692,7 @@ def folio_semana(s, args):
     print(f"[--] semana {s - 1}: {motivo}; se compila antes para dar el primer folio de la semana {s}")
     sub = argparse.Namespace(**vars(args))
     sub.semana, sub.dias, sub.item, sub.libro, sub.folio, sub.png = s - 1, None, None, False, None, None
+    sub.reconstrucciones = False
     construir(sub)
     f = leer_folios().get(f"semana_{s - 1:02d}", {})
     return f.get("ultima_cuerpo", f.get("ultima", PRIMER_FOLIO - 1)) + 1
@@ -1530,6 +1791,7 @@ def asegurar_miniaturas(args, D):
               f"(primer folio {primera}); se compila la semana {s}", flush=True)
         sub = argparse.Namespace(**vars(args))
         sub.semana, sub.dias, sub.item, sub.libro, sub.folio, sub.png = s, None, None, False, None, None
+        sub.reconstrucciones = False
         construir(sub)
         if not pdf.exists() or primer_folio_pdf(pdf) != primera:
             return no_se_pudo(f"miniaturas: no se pudo obtener salida/semana_{s:02d}.pdf con el primer folio {primera}")
@@ -1550,20 +1812,27 @@ def asegurar_miniaturas(args, D):
 # ---------------------------------------------------------------------------------------------
 def construir(args):
     D = Datos()
+    parte = getattr(args, "reconstrucciones", False)      # vista previa de la parte final
     if args.simulacro:
         nombre = f"simulacro_S{args.simulacro}"
     elif args.item:
         item = args.item
-        if item in D.probs:
+        if item in D.recons:
+            s = d = None
+        elif item in D.probs:
             p = D.probs[item]
             s, d = int(p["semana"]), int(p["dia"])
         elif item in D.herrs:
             s, d = int(D.herrs[item]["semana"]), int(D.herrs[item]["dia"])
+        elif R.ID.fullmatch(item):
+            raise SystemExit(f"[FALLA] {item} no está en contenido/reconstrucciones/reconstrucciones.csv")
         else:
             raise SystemExit(f"[FALLA] {item} no está en datos/problemas.csv ni en datos/herramientas.csv")
         nombre = f"previa_{item}"
     elif args.libro:
         nombre = "libro"
+    elif parte:
+        nombre = "previa_reconstrucciones"
     else:
         s = args.semana
         if (s, 1) not in D.dias:
@@ -1573,6 +1842,8 @@ def construir(args):
     dirb.mkdir(parents=True, exist_ok=True)
     G = Generador(D, args, dirb)
     folios = leer_folios()
+    recons = None              # «libro» o «previa» si el documento compone la parte final
+    fallas_parte = []
 
     if args.simulacro:
         n = args.simulacro
@@ -1582,6 +1853,17 @@ def construir(args):
             G.solucionario_simulacros([n])
         folio = args.folio or 1001
         titulo = f"Simulacro {n} (vista previa sellada)"
+    elif args.item and item in D.recons:
+        m = reconstruccion_con_contenido(item, args)
+        if m:
+            raise SystemExit(f"[FALLA] {item}: {m}")
+        cuerpo = [r"\IniciarReconstrucciones"] + G.reconstruccion(item, primero_del_examen=True) + \
+            [r"\PistasYRespuestasReconstrucciones", r"\FinReconstrucciones"]
+        folio = args.folio or folio_reconstruccion(item, folios)
+        if not folio:
+            folio = FOLIO_PREVIA
+            aviso(f"no hay libro compuesto (salida/build/libro/libro.aux): la vista previa empieza en la p. {folio}")
+        titulo, recons = f"Vista previa {item}", "previa"
     elif args.item:
         solo = [item]
         if item in D.probs and D.probs[item]["primero_de_subtema"] == "sí":
@@ -1599,7 +1881,14 @@ def construir(args):
         semanas_listas = [s_ for s_ in SEMANAS_LIBRO if semana_tiene_contenido(D, s_, args.borradores)]
         fallas_previas, avisos_previos, miniaturas_al_dia = asegurar_miniaturas(args, D)
         sim_listos = [n for n in SIMULACROS if simulacro_listo(n, args)]
-        cuerpo = G.preliminares(semanas_listas, sim_listos)
+        rec_listas = reconstrucciones_listas(D, args)
+        fallas_parte = parte_final_omitida(D, args, rec_listas)
+        if rec_listas and args.borradores:
+            for rid in D.recons:
+                if rid not in rec_listas:
+                    G.omitidos.append(rid)
+                    aviso(f"se omite {rid}: {reconstruccion_lista(rid, args)}")
+        cuerpo = G.preliminares(semanas_listas, sim_listos, rec_listas)
         for s_ in semanas_listas:
             cuerpo += G.semana(s_, con_solucionario=False)
         if sim_listos:
@@ -1607,8 +1896,29 @@ def construir(args):
         cuerpo.append(r"\SolucionarioLibro")
         if sim_listos:
             cuerpo += G.solucionario_simulacros(sim_listos)
+        if rec_listas:                      # parte final, tras el solucionario de los simulacros
+            cuerpo += G.bloque_reconstrucciones(rec_listas)
+            recons = "libro"
         folio = args.folio or 1
         titulo = "Matemáticas B hacia MEXT"
+    elif parte:
+        ids = []
+        for rid in D.recons:
+            m = reconstruccion_con_contenido(rid, args)
+            if m:
+                G.omitidos.append(rid)
+                aviso(f"se omite {rid}: {m}")
+            else:
+                ids.append(rid)
+        if not ids:
+            raise SystemExit("[FALLA] ninguna reconstrucción tiene contenido todavía"
+                             + ("" if args.borradores else " (con --borradores entran también las plantillas)"))
+        cuerpo = G.bloque_reconstrucciones(ids)
+        folio = args.folio or primer_folio_parte(folios)
+        if not folio:
+            folio = FOLIO_PREVIA
+            aviso(f"no hay libro compuesto (salida/build/libro/libro.aux): la vista previa empieza en la p. {folio}")
+        titulo, recons = "Reconstrucciones (vista previa)", "previa"
     else:
         if args.dias:
             fs = folios.get(f"semana_{s:02d}", {})
@@ -1623,18 +1933,20 @@ def construir(args):
         cuerpo = G.semana(s, args.dias)
         titulo = f"Matemáticas B hacia MEXT · Semana {s}"
 
-    (dirb / "refs.tex").write_text(G.refs(), encoding="utf-8")
-    (dirb / f"{nombre}.tex").write_text(G.documento(cuerpo, folio, titulo), encoding="utf-8")
+    (dirb / "refs.tex").write_text(G.refs(recons=bool(recons)), encoding="utf-8")
+    if recons == "previa":
+        (dirb / "refs_libro.tex").write_text(G.refs_libro(), encoding="utf-8")
+    (dirb / f"{nombre}.tex").write_text(G.documento(cuerpo, folio, titulo, recons), encoding="utf-8")
     print(f"[--] {nombre}.tex escrito en {dirb.relative_to(C.LIBRO).as_posix()} (primer folio {folio})")
     if args.sin_compilar:
-        return 0
+        return 1 if fallas_parte else 0
 
     print(f"[--] compilando {nombre} con latexmk -lualatex …", flush=True)
     compilar(dirb, nombre)
     pdf = dirb / f"{nombre}.pdf"
     fallas, avisos_log = revisar_log(dirb / f"{nombre}.log")
     if args.libro:
-        fallas = fallas_previas + fallas
+        fallas = fallas_previas + fallas_parte + fallas
         avisos_log = avisos_previos + avisos_log
     etiquetas = leer_etiquetas(dirb / f"{nombre}.aux")
     blancas_aux = leer_blancas(dirb / f"{nombre}.aux")
@@ -1655,6 +1967,8 @@ def construir(args):
             destino = C.SALIDA / "previa" / args.item / "previa.pdf"
         elif args.libro:
             destino = C.SALIDA / NOMBRE_PDF_LIBRO
+        elif parte:
+            destino = C.SALIDA / "previa" / "reconstrucciones" / "previa.pdf"
         else:
             destino = C.SALIDA / f"{nombre}.pdf"
         destino.parent.mkdir(parents=True, exist_ok=True)
@@ -1668,7 +1982,8 @@ def construir(args):
             ruta_dig, quitadas, av_dig = version_digital.generar(destino, dirb / f"{nombre}.aux")
             avisos_log += av_dig
             print(f"[--] versión digital sin {len(quitadas)} páginas en blanco: {ruta_dig}")
-        carpeta_png = Path(args.png) if args.png else (C.SALIDA / "previa" / args.item if args.item else None)
+        carpeta_png = Path(args.png) if args.png else (C.SALIDA / "previa" / args.item if args.item else
+                                                       C.SALIDA / "previa" / "reconstrucciones" if parte else None)
         if args.simulacro and args.png:
             carpeta_png = C.SALIDA / "previa_SELLADO" / f"S{args.simulacro}"
         if carpeta_png:
@@ -1681,9 +1996,16 @@ def construir(args):
     # consecutivos y la compilación terminó), con la huella del contenido de cada semana
     errores = [x for x in fallas if x.startswith(("error:", "folios", "no se generó", "las remisiones"))]
     if pdf.exists() and not errores and info.get("folios") and not args.item and not args.dias \
-            and not args.simulacro:
+            and not args.simulacro and not parte:
         nuevos = registrar(etiquetas, info)
         if args.libro:
+            # folios de la parte final en el libro (los usan sus vistas previas); un libro sin la parte los borra
+            if "reconstrucciones" in etiquetas:
+                nuevos["reconstrucciones"] = {
+                    "primera": etiquetas["reconstrucciones"], "ultima": info["folios"][1],
+                    "items": {lbl[5:]: p for lbl, p in etiquetas.items() if lbl.startswith("prob:R")}}
+            elif "reconstrucciones" in leer_folios():
+                nuevos["reconstrucciones"] = {"primera": None, "ultima": None, "items": {}}
             sem_ini = {int(l.split(":")[1]): p for l, p in etiquetas.items() if l.startswith("semana:")}
             orden = sorted(sem_ini)
             fin_cuerpo = etiquetas.get("solucionario", info["folios"][1] + 1) - 1
@@ -1742,11 +2064,15 @@ def main():
     g.add_argument("--item")
     g.add_argument("--simulacro", type=int, choices=list(SIMULACROS),
                    help="vista previa sellada de un simulacro y sus soluciones (salida/previa_SELLADO/)")
+    g.add_argument("--reconstrucciones", action="store_true",
+                   help="vista previa de la parte final con los folios del libro (salida/previa/reconstrucciones/)")
     ap.add_argument("--dias", type=lambda x: [d.strip() for d in x.split(",") if d.strip()])
     ap.add_argument("--folio", type=int)
     ap.add_argument("--png", nargs="?", const="__defecto__")
     ap.add_argument("--sin-dia", action="store_true")
     ap.add_argument("--borradores", action="store_true")
+    ap.add_argument("--sin-reconstrucciones", action="store_true",
+                    help="con --libro: compone el libro sin la parte final aunque esté lista")
     ap.add_argument("--sin-compilar", action="store_true")
     args = ap.parse_args()
     if args.dias and args.semana is None:
@@ -1755,8 +2081,11 @@ def main():
         malos = [d for d in args.dias if not re.fullmatch(rf"{args.semana}\.\d", d)]
         if malos:
             ap.error(f"días que no son de la semana {args.semana}: {', '.join(malos)}")
+    if args.sin_reconstrucciones and not args.libro:
+        ap.error("--sin-reconstrucciones va con --libro")
     if args.png == "__defecto__":
-        args.png = (C.SALIDA / "previa" / args.item) if args.item else (C.SALIDA / "previa" / "png")
+        args.png = (C.SALIDA / "previa" / args.item) if args.item else \
+            (C.SALIDA / "previa" / "reconstrucciones") if args.reconstrucciones else (C.SALIDA / "previa" / "png")
     sys.exit(construir(args))
 
 
