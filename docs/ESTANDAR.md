@@ -28,12 +28,13 @@ Las citas del tipo «ESTANDAR §6» o «§4.5» que aparecen en el código del r
 16. Dudas abiertas
 17. Composición: `clase/mextlibro.cls` y `scripts/build.py`
 18. Simulacros de la semana 9
+19. Reconstrucciones (parte final)
 
 ---
 
 ## 1. Qué es el libro y quién decide qué
 
-- **Obra.** Libro público y gratuito, en español, para aspirantes a la beca MEXT. Enseña los **125 problemas oficiales** de Matemáticas B del examen MEXT de pregrado (17 exámenes: 2006–2010, 2012–2020, 2023–2025). Las reconstrucciones de exámenes de otros años no van en el libro.
+- **Obra.** Libro público y gratuito, en español, para aspirantes a la beca MEXT. Enseña los **125 problemas oficiales** de Matemáticas B del examen MEXT de pregrado (17 exámenes: 2006–2010, 2012–2020, 2023–2025). De los exámenes cuyos cuadernillos no se publicaron (2021, 2022, 2026 y 2027) solo existen reconstrucciones escritas de memoria por aspirantes: 29 de sus problemas van en una **parte final**, fuera del plan de nueve semanas y con la etiqueta «Reconstrucción» (§19). No cuentan entre los 125 oficiales, no están en `datos/` y el cuerpo del libro no remite a ellos.
 - **Formato.** 7 × 10 in, PDF a color, LuaLaTeX.
 - **Plan.** 9 semanas, día por día ([`datos/plan.csv`](../datos/plan.csv), [`datos/dias.csv`](../datos/dias.csv)). La herramienta de cada sub-tema va **antes** de su primer oficial; los demás problemas del sub-tema se intentan en frío.
 - **Entrega por semanas.** Cada semana se compila como PDF independiente (`salida/semana_01.pdf`, …), además del libro completo.
@@ -79,18 +80,23 @@ El lector **ya sabe**: derivar e integrar; manipulación algebraica, polinomios 
 │  ├─ semanas/semana_NN/       semana.json (título, lema, presentación), dia7.tex,
 │  │                           respuestas_dia7.tex, verificar.py
 │  ├─ preliminares/            Parte 0: formulario, introducción, «cómo está organizado», símbolos
-│  └─ simulacros/              simulacros de la semana 9 (§18)
-├─ plantillas/                 esqueletos que copia scripts/nuevo.py (oficial/, herramienta/, semana/)
+│  ├─ simulacros/              simulacros de la semana 9 (§18)
+│  └─ reconstrucciones/        parte final (§19): reconstrucciones.csv (sus datos, se edita a mano),
+│                              introduccion.tex y una carpeta por pieza (p. ej. R2026-1-3)
+├─ plantillas/                 esqueletos que copia scripts/nuevo.py (oficial/, herramienta/, semana/,
+│                              reconstruccion/)
 ├─ clase/                      mextlibro.cls (API y flujo) + mextestilo.sty (estilo gráfico);
-│                              mextformulario.sty, mextcomousar.sty (con comousar/), mextsimulacro.sty
+│                              mextformulario.sty, mextcomousar.sty (con comousar/), mextsimulacro.sty,
+│                              mextreconstruccion.sty (parte final)
 ├─ scripts/                    build.py (PDF por semana, libro, día o ítem), datos.py, verif.py,
 │                              latexsym.py, lint.py, verificar_todo.py, nuevo.py,
 │                              prueba_mutacion.py, comun.py, claves_oficiales.py,
-│                              verif_simulacro.py, version_digital.py, miniaturas_como_usar.py
+│                              verif_simulacro.py, version_digital.py, miniaturas_como_usar.py,
+│                              reconstrucciones.py (lee y valida reconstrucciones.csv)
 └─ salida/                     PDF y vistas previas (ignorado por git)
 ```
 
-**Ids.** Oficial: `B<año>-<sección>[-<pregunta>]` (`B2019-1-3` = 2019, sección 1, pregunta 3; `B2012-2` = 2012, problema largo 2). Herramienta: el código del sub-tema (`CAL.TANGEN`). Los ids y códigos son internos: **nunca se imprimen** (§5); para citar se usan las macros de §6.8.
+**Ids.** Oficial: `B<año>-<sección>[-<pregunta>]` (`B2019-1-3` = 2019, sección 1, pregunta 3; `B2012-2` = 2012, problema largo 2). Herramienta: el código del sub-tema (`CAL.TANGEN`). Reconstrucción: `R<año>-<sección>[-<pregunta>]` (`R2026-1-3`, `R2027-2`), con la misma lectura que un oficial; su número impreso es otro (R1 … R29, §19). Los ids y códigos son internos: **nunca se imprimen** (§5); para citar se usan las macros de §6.8.
 
 **Carpeta de un oficial** `contenido/oficiales/<id>/`:
 
@@ -110,7 +116,9 @@ El lector **ya sabe**: derivar e integrar; manipulación algebraica, polinomios 
 
 **`meta.json`** (oficial): `id`, `tipo`, `estado` (`redactando` · `verificado` · `terminado`), `profundizar` (true/false), `figuras`, `herramientas_citadas`, `problemas_citados`, `dificultad_propuesta` (null o un nivel con su motivo; no se imprime) y `notas`. De una herramienta: `codigo`, `tipo`, `nombre`, `estado`, `figuras`, `notas`. Tras cambiar el `nombre` de una herramienta hay que volver a ejecutar `python scripts/datos.py`.
 
-**Crear un ítem:** `python scripts/nuevo.py B2012-2` (o `--semana 4`, que crea además `contenido/semanas/semana_04/` con `semana.json` y el día 7). Copia las plantillas con el id y la cita ya puestos; nunca sobrescribe lo que existe.
+**Carpeta de una reconstrucción** `contenido/reconstrucciones/<id>/`: los mismos archivos que un oficial, salvo `profundizar.tex`, que no lleva; `resolucion_ciega.json` es obligatorio y doble (§7.6). Detalle en §19.
+
+**Crear un ítem:** `python scripts/nuevo.py B2012-2` (o `--semana 4`, que crea además `contenido/semanas/semana_04/` con `semana.json` y el día 7). Una reconstrucción se crea igual, desde su fila de `contenido/reconstrucciones/reconstrucciones.csv`: `python scripts/nuevo.py R2026-1-3`, o `--reconstrucciones` para todas las filas que aún no tienen carpeta. Copia las plantillas con el id y la cita (y, en una reconstrucción, el número R) ya puestos; nunca sobrescribe lo que existe.
 
 ## 4. Anatomía obligatoria y orden de cada pieza
 
@@ -264,6 +272,7 @@ Reglas generales:
 | `\cnum{n}` | Número en círculo ① (en español, en la reimpresión, en notas y respuestas) | `es $y = \cnum{1}\,x + \cnum{2}$` |
 | `\begin{Vocabulario} \Vocab{inglés}{español} … \end{Vocabulario}` | Tabla de vocabulario, 2–4 filas | `\Vocab{point of tangency}{punto de tangencia}` |
 | `\NotaEnunciado{texto}` | Nota breve bajo el enunciado | `\NotaEnunciado{En este examen, log denota el logaritmo natural.}` |
+| `\NotaReconstruccion{texto}` | Solo en las reconstrucciones (§19): «**Nota de reconstrucción.**» y el texto, en gris y en bandera. Va una vez como mucho, entre `\end{EnunciadoOriginal}` y `\begin{Traduccion}`. Dice en español qué se supuso o se corrigió del texto de la fuente y por qué, sin valores de la clave ni pasos de la solución. Fuera de una pieza de reconstrucción, el lint la rechaza | `\NotaReconstruccion{La versión mecanografiada no conserva la figura; se fija el rotulado de los vértices en sentido antihorario.}` |
 
 Ejemplo completo (oro):
 ```latex
@@ -521,7 +530,7 @@ Cada ítem tiene su `verificar.py`, que importa `scripts/verif.py`, y termina co
    - **exento**, con motivo: `V.exento("solucion", "fragmento", "motivo")`. Se usa solo para renglones sin afirmaciones (definiciones).
 
    Un renglón sin verificar es **[FALLA]**. Lo que la máquina no entiende sola (ecuaciones que se despejan, raíces dobles, `\triangle`, vectores, `\pm`, pertenencia a intervalos, funciones genéricas) se cubre con una comprobación explícita.
-4. **Clave oficial.** `V.clave([...])` compara los valores calculados con la clave de `datos/problemas.csv`, casilla por casilla y en el orden de la clave. Es obligatoria.
+4. **Clave oficial.** `V.clave([...])` compara los valores calculados con la clave de `datos/problemas.csv`, casilla por casilla y en el orden de la clave. Es obligatoria. En una reconstrucción compara con su clave consensuada y cambian varias reglas de este apartado (§7.6).
    - Las respuestas no numéricas se pasan como cadena LaTeX; «-2 or 3», como conjunto `{-2, 3}`.
    - `orden_libre=True` si la clave dice «en cualquier orden».
    - Si la extracción automática de casillas del CSV no sirve para un problema, se pasa `oficial=[...]`; cada elemento debe aparecer literalmente en la clave.
@@ -549,6 +558,14 @@ python scripts/build.py --libro                  # salida/Matematicas_B_hacia_ME
                                                  # y salida/Matematicas_B_hacia_MEXT_digital.pdf (sin las páginas en blanco)
 python scripts/verificar_todo.py --semana 3 --estricto
 python scripts/prueba_mutacion.py                # tras tocar verif.py o latexsym.py
+# parte final (§19)
+python scripts/reconstrucciones.py               # valida contenido/reconstrucciones/reconstrucciones.csv
+python contenido/reconstrucciones/R2026-1-3/verificar.py
+python scripts/lint.py contenido/reconstrucciones/R2026-1-3
+python scripts/build.py --item R2026-1-3         # la pieza y sus pistas y respuestas (salida/previa/R2026-1-3/)
+python scripts/build.py --reconstrucciones       # la parte completa (salida/previa/reconstrucciones/)
+python scripts/verificar_todo.py --reconstrucciones --estricto   # igual que --semana R
+python scripts/prueba_mutacion.py --reconstruccion R2026-1-3     # ramas propias, sobre una pieza en verde
 ```
 Desde Git Bash, con `PYTHONIOENCODING=utf-8`. `latexmk` solo funciona desde Bash.
 
@@ -582,6 +599,34 @@ Quien resuelve no participa en la redacción: solo ve el enunciado en inglés (`
 - Se hace **por semanas completas**: se resuelven de una vez todos los oficiales de una semana.
 - Si discrepa, se investiga: un error de transcripción del CSV, de la clave o del razonamiento. La causa se anota en `meta.json`.
 - En **2006**, sin clave oficial, es **obligatoria** antes de redactar, y la falta del archivo ya es [FALLA].
+- En las **reconstrucciones** es obligatoria y **doble**: dos resoluciones independientes del enunciado tal como se imprime (§7.6).
+
+### 7.6 Reconstrucciones
+
+Una reconstrucción (§19) no tiene clave oficial. Su `verificar.py` se escribe como el de un oficial (plantilla en `plantillas/reconstruccion/`), y `V.fin()` aplica §7.1 con estas diferencias:
+
+1. **Clave consensuada.** La columna `clave` de `contenido/reconstrucciones/reconstrucciones.csv` guarda la respuesta del enunciado impreso en la que coinciden las resoluciones independientes; `clave_fuente` lo dice con un texto fijo («clave consensuada de la reconstrucción»). `V.clave([...])` es obligatoria y compara con esa columna, casilla por casilla.
+   - `oficial=[...]` y `orden_libre=True` no valen ([FALLA]). Las casillas que pueden ir en cualquier orden las fija la columna `orden_libre` (grupos de números de casilla: «1 2», «4 5 ; 7 8»); dentro de un grupo vale cualquier permutación.
+   - Los `\Valor` de `\Respuesta` en `solucion.tex` deben coincidir con la clave, con los mismos grupos de orden libre.
+2. **Enunciado exacto.** El texto de `EnunciadoOriginal` debe ser la columna `enunciado` del CSV palabra por palabra y fórmula por fórmula. Los dos lados se reducen a una secuencia de elementos y las secuencias deben ser iguales:
+   - **cuentan**, en orden: las palabras y las cifras del texto; en las fórmulas, cada letra, cada cifra y cada nombre de comando (`\sin`, `\cos`, `\log`, `\ln`, `\pi`, `\frac`, `\sqrt`, `\mathbb`…); los signos `+ − = < > ≤ ≥ ≠ ± ^ _ ( ) [ ] | / ,` (en las fórmulas, también `'` y `!`), y cada casilla, como un mismo elemento (`\casilla{n}` y `\boxed{…}`, sea cual sea su número);
+   - **no cuentan** la forma ni la presentación: los delimitadores (`$…$`, `\(…\)`, `\[…\]`), los espacios, los demás signos (`.`, `:`, `;`, `&`, comillas; en el texto, también `'` y `!`), `\left`, `\right`, `\bigl` y sus parientes, `\,`, `\;`, `\quad`, `\displaystyle`, `\mathrm{…}` y `\text{…}` (cuenta su contenido), `\\`, las llaves que encierran un solo elemento (`x^{2}` = `x^2`, `\sqrt{3}` = `\sqrt3`), los rótulos de sección e inciso y el «<br>» del CSV; `\dfrac` y `\tfrac` cuentan como `\frac`, y `\le`, `\leq` y `≤` como un mismo signo.
+
+   Así, un signo cambiado, `\sin` por `\cos`, `\log` por `\ln` o un `\pi` quitado dentro de una fórmula son [FALLA], y el mensaje dice si la diferencia está en una fórmula o en el texto, tras qué elementos y qué dice cada lado. El número de casillas distintas debe ser el de la columna `casillas`. `V.enunciado_difiere(...)` no vale: el CSV guarda el texto que se imprime, y las diferencias con la fuente van en la columna `cambios_fuente`.
+3. **Nota de reconstrucción.** `enunciado.tex` lleva `\NotaReconstruccion{…}`, no vacía, si y solo si la columna `supuestos` dice «sí». `reconstrucciones.py` exige `supuestos` = «sí» siempre que `cambios_fuente` no esté vacía: toda corrección del texto de la fuente lleva nota.
+4. **Resolución ciega doble.** `resolucion_ciega.json` es obligatorio y lleva una lista `resoluciones` con dos resoluciones o más, cada una con un `resolutor` propio y distinto (no vacío) y sus `respuestas`, en el orden de las casillas. Todas deben coincidir con la clave:
+
+   ```json
+   {"resoluciones": [
+     {"resolutor": "primera resolución independiente, sin consultar la clave", "respuestas": ["2", "-1"]},
+     {"resolutor": "segunda resolución independiente, sin consultar la clave", "respuestas": ["2", "-1"]}]}
+   ```
+5. **Claves ajenas.** `V.clave_ajena([...])` es obligatoria y recibe la respuesta de la práctica gemela, casilla por casilla. Comprueba, por valor, que no es la clave completa de ningún oficial ni de ninguna reconstrucción, tampoco la de la propia pieza (con una sola casilla, tampoco la clave de una sola casilla de un oficial). `V.fin()` exige además que esos valores sean los `\Valor` que imprime la `\Respuesta` de la gemela en `respuestas.tex`; un valor que no se pueda comparar con lo impreso es [FALLA].
+6. **Archivos.** Se recorren `solucion.tex` y `respuestas.tex` (no hay `profundizar.tex`).
+
+**Validación del CSV.** `python scripts/reconstrucciones.py` aplica las reglas de §19 a `reconstrucciones.csv` y sale con código 1 si alguna falla. `verificar_todo.py` la ejecuta antes de verificar las piezas, exige que cada carpeta de `contenido/reconstrucciones/` sea una fila del CSV y, al final, **avisa** (sin fallar) si la respuesta impresa de alguna práctica del cuerpo o de un día 7 es la clave de una reconstrucción: el cuerpo no se cambia por la parte final.
+
+**Prueba de mutación.** `python scripts/prueba_mutacion.py --reconstruccion <id>` toma una pieza en verde, siembra de uno en uno estos errores y exige que cada uno dé un [FALLA] con su motivo: una sola resolución ciega; una resolución distinta de la clave; los dos `resolutor` iguales; la gemela con la clave de un oficial o con la de la propia pieza; `V.clave_ajena` con valores distintos de los impresos; `supuestos` = sí sin `\NotaReconstruccion`; `V.clave_ajena` sin llamar; una palabra del enunciado cambiada; un signo cambiado dentro de una fórmula del enunciado; una función por otra en una fórmula del enunciado (`\sin` por `\cos`, `\log` por `\ln`…); una constante quitada de una fórmula del enunciado (`\pi` o `\infty`). Estas tres últimas exigen que el [FALLA] sitúe la diferencia en una fórmula; si el enunciado de la pieza no tiene nada que cambiar, dan [AVISO] y se prueban con otra pieza. Al terminar, la pieza queda como estaba y en verde.
 
 ## 8. Extensión orientativa según la dificultad
 
@@ -746,6 +791,17 @@ Un ítem está **terminado** cuando:
 
 Una **semana** está terminada cuando todos sus ítems lo están, su `semana.json` y su día 7 también, y `verificar_todo.py --semana N --estricto` y `build.py --semana N` salen en verde.
 
+Una **reconstrucción** (§19) está terminada cuando cumple la lista anterior con estas diferencias:
+
+- [ ] Su fila de `reconstrucciones.csv` pasa `python scripts/reconstrucciones.py` sin errores.
+- [ ] `verificar.py` termina en verde con las reglas de §7.6: clave consensuada, respuesta impresa, enunciado igual a la columna `enunciado` palabra por palabra y fórmula por fórmula, `\NotaReconstruccion` si y solo si `supuestos` = sí, dos resoluciones ciegas que coinciden con la clave y `V.clave_ajena` con la respuesta impresa de la gemela.
+- [ ] Anatomía de §19: enunciado, Solución completa (como un oficial) y **solo** la práctica gemela, con sus pistas y su solución; sin «Para profundizar».
+- [ ] Remisiones solo al cuerpo del libro (`\VerProblema{B…}`, `\VerHerramienta{…}`); ningún número R ni id R escrito a mano.
+- [ ] `python scripts/build.py --item <id>` compila sin errores (§7.3).
+- [ ] `meta.json` con `estado: "terminado"`.
+
+La **parte final** está lista para el libro cuando todas las filas de `reconstrucciones.csv` tienen su pieza terminada, existe `contenido/reconstrucciones/introduccion.tex` y `verificar_todo.py --reconstrucciones --estricto` sale en verde.
+
 ## 15. Casos especiales
 
 - **2006:**
@@ -778,7 +834,7 @@ Puntos de diseño que admiten ajuste o que tienen una alternativa prevista. Ning
 La clase implementa el API de §6 tal cual sobre `clase/mextestilo.sty`, la hoja de estilo del diseño base con los ajustes documentados en su cabecera (marcas, rótulo de continuación por página y retirada de los folios a mano). `scripts/build.py` genera el `.tex` de cada semana desde `datos/` y lo compila con `latexmk -lualatex`.
 
 **Qué genera la clase, en el orden del plan:**
-- **En `--libro` (Parte 0 + Semanas + Solucionario al final):** Parte 0 (`pp. 1–24`, en el orden del Chart; `Generador.preliminares`): portada en blanco y su dorso `pp. 1–2` → **Formulario** (`clase/mextformulario.sty` y `contenido/preliminares/formulario.tex`; empieza en recto, `pp. 3–10`) → portada interior (recto, `p. 11`) y colofón `p. 12` → Índice general automático (recto, `pp. 13–14`; `pp. 13–15` con las ocho semanas) → Plan general de nueve semanas (una página) → Introducción (una página) → **Cómo está organizado este libro** (`clase/mextcomousar.sty`; cuatro páginas que empiezan en verso, `pp. 18–21`, para formar dos pliegos) → Símbolos y notación (en verso, `pp. 22–23`) → relleno de paridad `p. 24` hasta el folio 25. `\PreliminarEnRecto` y `\PreliminarEnVerso` ponen una página en blanco limpia (motivo `preliminares`) solo cuando la paridad lo exige: con un índice de dos páginas (semanas 1–4) cae en la `p. 17`; con el de tres (ocho semanas), no hace falta. Si la Parte 0 crece, `build.py` falla («Parte 0 desbordó el presupuesto») y hay que subir `PRIMER_FOLIO` (impar) y el valor por defecto de `\FinPreliminares`. **Miniaturas de «Cómo está organizado»:** son páginas reales de la semana 3 congeladas en `clase/comousar/`; antes de componer el libro, `build.py --libro` compila `salida/semana_03.pdf` si no corresponde al contenido actual (`huella_pdf` en `folios.json`) o a sus folios, regenera las miniaturas con `scripts/miniaturas_como_usar.py` si son más antiguas que ese PDF y, si al terminar la portadilla de la semana 3 cambió de folio, las regenera y compone el libro otra vez. El script busca por separado la página con «Trampa» y «Lo que te llevas» y la de la Práctica gemela del Problema 55 (pueden ser la misma o dos seguidas), toma el pie «Primera aplicación» de la última página de la Herramienta (ocupe una o dos); si la Discusión empieza en la página siguiente, su marca va justo bajo el recorte de la Solución, con el rótulo «La Discusión sigue en la p. N» (`\CUSigue`) y toma los rótulos por su letra (Source Sans seminegra), no por la palabra suelta. Con `--libro`, `build.py` falla si una miniatura del cuerpo (portadilla, Herramienta, Problema, Solución, Para profundizar, día 7) muestra un folio distinto del que tiene en el libro. → cuerpo de cada semana terminada en orden (cada una cierra en verso) → **Solucionario unificado al final de todas las semanas** (`\SolucionarioLibro`: portadilla con índice clicable por semana en recto + dorso limpio + Pistas y respuestas de cada semana en orden).
+- **En `--libro` (Parte 0 + Semanas + Solucionario al final):** Parte 0 (`pp. 1–24`, en el orden del Chart; `Generador.preliminares`): portada en blanco y su dorso `pp. 1–2` → **Formulario** (`clase/mextformulario.sty` y `contenido/preliminares/formulario.tex`; empieza en recto, `pp. 3–10`) → portada interior (recto, `p. 11`) y colofón `p. 12` → Índice general automático (recto, `pp. 13–14`; `pp. 13–15` con las ocho semanas) → Plan general de nueve semanas (una página) → Introducción (una página) → **Cómo está organizado este libro** (`clase/mextcomousar.sty`; cuatro páginas que empiezan en verso, `pp. 18–21`, para formar dos pliegos) → Símbolos y notación (en verso, `pp. 22–23`) → relleno de paridad `p. 24` hasta el folio 25. `\PreliminarEnRecto` y `\PreliminarEnVerso` ponen una página en blanco limpia (motivo `preliminares`) solo cuando la paridad lo exige: con un índice de dos páginas (semanas 1–4) cae en la `p. 17`; con el de tres (ocho semanas), no hace falta. Si la Parte 0 crece, `build.py` falla («Parte 0 desbordó el presupuesto») y hay que subir `PRIMER_FOLIO` (impar) y el valor por defecto de `\FinPreliminares`. **Miniaturas de «Cómo está organizado»:** son páginas reales de la semana 3 congeladas en `clase/comousar/`; antes de componer el libro, `build.py --libro` compila `salida/semana_03.pdf` si no corresponde al contenido actual (`huella_pdf` en `folios.json`) o a sus folios, regenera las miniaturas con `scripts/miniaturas_como_usar.py` si son más antiguas que ese PDF y, si al terminar la portadilla de la semana 3 cambió de folio, las regenera y compone el libro otra vez. El script busca por separado la página con «Trampa» y «Lo que te llevas» y la de la Práctica gemela del Problema 55 (pueden ser la misma o dos seguidas), toma el pie «Primera aplicación» de la última página de la Herramienta (ocupe una o dos); si la Discusión empieza en la página siguiente, su marca va justo bajo el recorte de la Solución, con el rótulo «La Discusión sigue en la p. N» (`\CUSigue`) y toma los rótulos por su letra (Source Sans seminegra), no por la palabra suelta. Con `--libro`, `build.py` falla si una miniatura del cuerpo (portadilla, Herramienta, Problema, Solución, Para profundizar, día 7) muestra un folio distinto del que tiene en el libro. → cuerpo de cada semana terminada en orden (cada una cierra en verso) → **Solucionario unificado al final de todas las semanas** (`\SolucionarioLibro`: portadilla con índice clicable por semana en recto + dorso limpio + Pistas y respuestas de cada semana en orden) → soluciones de los simulacros (§18) → **parte final «Reconstrucciones»** (§19), solo si está completa: portadilla (recto, justo después de lo anterior), «Qué es una reconstrucción» al dorso, las piezas por examen y sus Pistas y respuestas; acaba en verso. Con la parte, cinco textos de la Parte 0 la mencionan: la línea de edición de la portada interior, el colofón, el índice general (grupo «RECONSTRUCCIONES (AL FINAL DEL LIBRO)»), el plan general y la introducción. Sin la parte, ninguno la menciona.
 - **Cuerpo de cada semana:** portadilla de la semana (recto; dorso limpio en blanco antes del día 1) → por día (página nueva): cabecera y Plan del día (calentamiento, herramientas, oficiales con «intento + estudio de la solución + práctica gemela», cierre; total = `min_esencial`; opcional con variaciones y Para profundizar; en días de problema largo sin herramienta, tarjeta «Cómo abordar la sesión de hoy») → cada Herramienta antes del primer oficial de su sub-tema → Problema (recto) → Solución (al dorso) → Práctica → Para profundizar (páginas exclusivas con marco lavanda a sangre en los 4 lados) → … → día 7 (si existe `dia7.tex`: portada con «Lo esencial», Mixto en página nueva con `\PrecargarEnFrio` para oficiales de semanas previas y Corrección/registro al dorso) → cierre en verso (`\FinSemana`). En el PDF semanal independiente (`--semana N`), Pistas y respuestas de esa semana se añaden al final del cuerpo conservando idénticos los folios de todo el cuerpo.
 
 **Reglas de flujo:**
@@ -797,9 +853,11 @@ La clase implementa el API de §6 tal cual sobre `clase/mextestilo.sty`, la hoja
 - **Texto e interlineado:** las cifras no se separan de su unidad ni las citas se parten antes de « · » («10~puntos», «MEXT~2019~· Sección~1~· Pregunta~3»); la ficha técnica, el título del día, `\Respuesta` y el razonamiento tachado de la Trampa van en bandera. En `Cuenta`, `BandaFormula` y `Practica` se aplica `\lineskiplimit=1.5pt \lineskip=3pt` para evitar roces de fracciones y casillas, y `\idea` traza su onda por debajo de descendentes (`-0.80ex`). `build.py` avisa de los renglones con huecos (Underfull, badness 10000) con su archivo de contenido.
 - **Valores de la respuesta:** `\Valor` imprime el valor en negrita; un número simple en fórmula (`$-1$`) sale en texto negrito (−1), como en el diseño base. Tras la última casilla, punto final.
 
-**Ítems sin contenido:** `build.py` omite, con un aviso, el ítem cuya carpeta o algún archivo obligatorio falta, que todavía contiene «TODO» (plantilla) o que cita una figura que no existe; la compilación sigue. Con `--borradores` se incluyen los que tienen «TODO».
+**Ítems sin contenido:** `build.py` omite, con un aviso, el ítem cuya carpeta o algún archivo obligatorio falta, que todavía contiene «TODO» (plantilla) o que cita una figura que no existe; la compilación sigue. Con `--borradores` se incluyen los que tienen «TODO». La parte final no se compone a medias: en `--libro` entra entera o no entra, salvo con `--borradores` (§19).
 
-**Cambios de aspecto respecto del diseño base en `mextlibro.cls`** (`mextestilo.sty` es la copia del diseño base con sus cuatro cambios, que son los (1)–(4) de su cabecera): (5) casillas □ apoyadas en la línea base y centradas; (6) ficha técnica, título del día y razonamiento tachado en bandera; (7) marco de página en letra recta; (8) sin pestaña en la portadilla de las semanas 1 y 2; (9) aire de la primera fila de `Cuenta` tras línea de texto (mínimo 3 pt); (10) rótulos de marcas de pgfplots encima de los trazos (`layers/mx`); (11) `∎` de `\FinDemostracion` siempre a ≥ 1 em; (12) cabecera «Plan del día» centrada ópticamente entre ambas barras azules; (13) sin cuadrículas de Desarrollo, Mixto ni Hojas de trabajo, con registro compacto al pie de Cara A y páginas en blanco limpias de paridad; (14) saltos de página editoriales (días nuevos, Problema en cabeza de recto, Para profundizar, Mixto, Corrección); (15) `\Respuesta` en bandera; (16) pie «Primera aplicación» en `finherr:`, paridad inteligente y corte equilibrado de Herramientas, Día 1 en recto tras portadilla, blinde de `Lista`/`CuandoSirve`, columna `N.º` de 5.2 mm, `\lineskip=3pt` en Cuenta/BandaFormula/Practica, onda `\idea` bajo descendentes, tarjeta `\NotaDiaLargo`, `LoEsencial` compacto y separador en `\EnFrio`; (17) `Para profundizar` en páginas exclusivas con marco lavanda a sangre en los 4 lados, registro invisible de páginas en blanco `\mx@pagBlanca` (en papel blanco cuando cae al dorso de Respuestas), `Practica` medida con `\Needspace`, `\Ini` seguro para `pmatrix`, `\PrecargarEnFrio` y `\SolucionarioLibro` unificado al final del libro; (18) Parte 0 de 24 páginas en el orden del Chart, con `mextformulario.sty` y `mextcomousar.sty` cargados al final de la clase y `\PreliminarEnRecto`/`\PreliminarEnVerso` para la paridad.
+**Parte final** (`clase/mextreconstruccion.sty`, `Generador.bloque_reconstrucciones`): `build.py` carga el paquete solo cuando el documento compone la parte (el libro con ella y sus vistas previas). Al cargarse no cambia nada de lo anterior: sus redefiniciones se instalan en `\IniciarReconstrucciones`, cuando todas las páginas anteriores ya salieron, y `\FinReconstrucciones` las deshace. En el libro, `build.py` falla si la parte empieza en verso, si delante de ella hay una página en blanco de paridad, si alguna etiqueta de fuera de la parte queda en ella o después, o si el documento acaba en recto. Composición y vistas previas en §19.
+
+**Cambios de aspecto respecto del diseño base en `mextlibro.cls`** (`mextestilo.sty` es la copia del diseño base con sus cuatro cambios, que son los (1)–(4) de su cabecera): (5) casillas □ apoyadas en la línea base y centradas; (6) ficha técnica, título del día y razonamiento tachado en bandera; (7) marco de página en letra recta; (8) sin pestaña en la portadilla de las semanas 1 y 2; (9) aire de la primera fila de `Cuenta` tras línea de texto (mínimo 3 pt); (10) rótulos de marcas de pgfplots encima de los trazos (`layers/mx`); (11) `∎` de `\FinDemostracion` siempre a ≥ 1 em; (12) cabecera «Plan del día» centrada ópticamente entre ambas barras azules; (13) sin cuadrículas de Desarrollo, Mixto ni Hojas de trabajo, con registro compacto al pie de Cara A y páginas en blanco limpias de paridad; (14) saltos de página editoriales (días nuevos, Problema en cabeza de recto, Para profundizar, Mixto, Corrección); (15) `\Respuesta` en bandera; (16) pie «Primera aplicación» en `finherr:`, paridad inteligente y corte equilibrado de Herramientas, Día 1 en recto tras portadilla, blinde de `Lista`/`CuandoSirve`, columna `N.º` de 5.2 mm, `\lineskip=3pt` en Cuenta/BandaFormula/Practica, onda `\idea` bajo descendentes, tarjeta `\NotaDiaLargo`, `LoEsencial` compacto y separador en `\EnFrio`; (17) `Para profundizar` en páginas exclusivas con marco lavanda a sangre en los 4 lados, registro invisible de páginas en blanco `\mx@pagBlanca` (en papel blanco cuando cae al dorso de Respuestas), `Practica` medida con `\Needspace`, `\Ini` seguro para `pmatrix`, `\PrecargarEnFrio` y `\SolucionarioLibro` unificado al final del libro; (18) Parte 0 de 24 páginas en el orden del Chart, con `mextformulario.sty` y `mextcomousar.sty` cargados al final de la clase y `\PreliminarEnRecto`/`\PreliminarEnVerso` para la paridad; (19) `\SiReconstrucciones{con la parte}{sin ella}` en el colofón y en la introducción de la Parte 0: la clase compone la segunda rama, y `mextreconstruccion.sty`, la primera.
 
 ## 18. Simulacros de la semana 9
 
@@ -838,7 +896,7 @@ El simulacro *n* es el *n*-ésimo día `simulacro` del calendario.
 2. Sigue la **página de advertencia** (recto, `\AdvertenciaSimulacros`).
 3. Después, la portadilla de la semana 9, con «Cómo se presenta un simulacro» y el registro de resultados al dorso (`contenido/semanas/semana_09/como_presentar.tex`).
 4. Luego, en orden, los seis cuadernillos, cada uno precedido de la página de su día (salvo el del simulacro 1), y las páginas de los días 9.6 y 9.7.
-5. **Las soluciones** van al final del libro, después del Solucionario de las semanas 1–8. Tienen su propia portadilla y, por simulacro, una **página de sello** (recto), la clave al dorso y las soluciones.
+5. **Las soluciones** van después del Solucionario de las semanas 1–8 (solo la parte final, §19, va detrás). Tienen su propia portadilla y, por simulacro, una **página de sello** (recto), la clave al dorso y las soluciones.
 
 **Cuadernillo** (tipo de página `simulacro`, marco y pestaña de la semana 9):
 - portada en inglés generada desde `meta.json` (instrucciones, páginas y puntos);
@@ -875,3 +933,100 @@ El simulacro *n* es el *n*-ésimo día `simulacro` del calendario.
 - `figuras/` (opcional).
 
 **Comandos.** `python scripts/build.py --simulacro N` compone la vista previa del simulacro en `salida/previa_SELLADO/S<N>/`. `--semana 9 --borradores` compone el bloque con los simulacros en borrador. Un simulacro entra en `--libro` cuando su `meta.json` dice `terminado`.
+
+## 19. Reconstrucciones (parte final)
+
+**Qué son.** El MEXT no ha publicado los cuadernillos de Matemáticas B de 2021, 2022, 2026 y 2027. De esos exámenes existen **reconstrucciones**: versiones escritas de memoria, después de la prueba, por aspirantes que la presentaron, de acceso libre. La parte final del libro reproduce 29 de sus problemas, con el crédito de quienes compilaron cada reconstrucción. Un problema que no se puede fijar sin inventar parte del enunciado no entra. Una reconstrucción no es un oficial: no tiene clave oficial, su enunciado no se presenta como literal y no conserva el puntaje. Ni su redacción, ni su orden, ni sus datos, ni sus casillas tienen por qué coincidir con los del examen real.
+
+**Lugar en el libro.** La parte va después de las soluciones de los simulacros, fuera del plan de nueve semanas. Se trabaja después de la semana 8, cuando ya se han visto todas las Herramientas, y de preferencia al terminar la semana 9. Las piezas remiten al cuerpo; el cuerpo no remite a ellas. Su orden:
+
+1. **Portadilla** (recto, `\PortadillaReconstrucciones`): banda azul con «PARTE FINAL» y «Reconstrucciones», «Cómo trabajar esta parte» e índice clicable: la introducción, una fila por examen («MEXT 2026 · Problemas R15 a R20») y las pistas y respuestas.
+2. **«Qué es una reconstrucción»** (`introduccion.tex`), al dorso de la portadilla, como una página de la Parte 0: sin cornisa ni pestaña, solo folio.
+3. **Las piezas**, por año del examen y, dentro de cada año, en el orden del CSV (sección y pregunta): Problema (recto) → Solución (al dorso) → práctica gemela.
+4. **Pistas y respuestas** de la parte. Si hace falta, una página en blanco final: la parte acaba en verso.
+
+**Datos: `contenido/reconstrucciones/reconstrucciones.csv`.** Se edita a mano y se versiona; `datos/` no cambia (`datos/problemas.csv` sigue con los 125 oficiales y ninguna reconstrucción, y `scripts/datos.py` lo comprueba). Tiene el formato de los CSV de `datos/`: UTF-8 con BOM, una fila por problema y en el orden (año, sección, pregunta), que es el orden del libro. El docstring de `scripts/reconstrucciones.py` describe cada columna:
+
+| Columna | Qué contiene |
+|---|---|
+| `id` | `R<año>-<sección>-<pregunta>` (corta) o `R<año>-<sección>` (larga) |
+| `numero` | R1, R2, … consecutivos en el orden del archivo: el número que se imprime |
+| `anio`, `seccion`, `problema`, `cita`, `cita_breve` | derivadas del id: «Corta» o «Larga», «1-(3)», «MEXT 2026 · Sección 1 · Pregunta 3», «2026 · 1-(3)» |
+| `supuestos` | «sí» si la pieza lleva `\NotaReconstruccion`; si no, «no» |
+| `cambios_fuente` | diferencias entre el enunciado impreso y el texto de la fuente, separadas por `<br>`; vacía si se imprime tal como se conservó |
+| `tema`, `subtema` | tema (uno de los del libro) y sub-tema |
+| `herramienta` | código de la Herramienta principal (`datos/herramientas.csv`) o vacío |
+| `similares` | ids de oficiales afines, separados por espacios; puede ir vacía |
+| `dificultad` | de 1 a 5 (§10) |
+| `t_obj`, `t_techo` | minutos objetivo y límite, con `t_obj < t_techo` |
+| `puntos` | puntaje si la fuente lo da; vacío imprime «sin puntaje conocido» |
+| `casillas` | número de casillas, igual al de elementos de `clave` |
+| `orden_libre` | grupos de casillas de orden libre («1 2», «4 5 ; 7 8»); vacía si no hay |
+| `enunciado` | texto en inglés que se imprime, con el formato de la columna `enunciado` de `datos/problemas.csv`: fórmulas en `\( \)` y `\[ \]`, casillas `\boxed{…}`, `<br>` como salto de renglón |
+| `respuesta` | clave completa, una casilla por renglón |
+| `clave` | valores de las casillas, separados por « \| »: la clave consensuada (§7.6) |
+| `clave_fuente`, `fuente` | procedencia de la clave (texto fijo) y del enunciado |
+
+`python scripts/reconstrucciones.py` valida el archivo: ids bien formados, no repetidos y que no coinciden con ningún oficial (ni por id ni por año y problema); `numero` consecutivo; año entre los cuatro; columnas derivadas coherentes con el id; `supuestos` «sí» o «no», y «sí» si hay `cambios_fuente`; tema conocido, sub-tema no vacío, Herramienta y similares existentes; dificultad, tiempos y puntos válidos; `casillas` igual al número de valores de `clave`, sin casillas vacías; `orden_libre` bien formado; enunciado no vacío, sin `$` ni `\casilla` y con tantas casillas `\boxed` como la clave; `respuesta` y `clave` que dicen lo mismo; y filas en orden.
+
+**Carpeta de una pieza** `contenido/reconstrucciones/<id>/` (la crea `python scripts/nuevo.py <id>` desde `plantillas/reconstruccion/`):
+
+| Archivo | Qué contiene |
+|---|---|
+| `enunciado.tex` | Cara A: enunciado en inglés (igual a la columna `enunciado` palabra por palabra y fórmula por fórmula: mismas palabras, cifras, letras, comandos y signos, en el mismo orden; §7.6), `\NotaReconstruccion` si `supuestos` = sí, traducción y vocabulario |
+| `solucion.tex` | Cara B completa, como un oficial (§4.4) |
+| `practica.tex` | Solo la práctica gemela |
+| `respuestas.tex` | Pistas, respuesta y solución completa de la gemela |
+| `figuras/*.tex` | Si hay figuras (§9) |
+| `meta.json` | Como el de un oficial, con `"tipo": "reconstruccion"` y sin `profundizar` |
+| `verificar.py` | Verificación (§7.1 y §7.6) |
+| `resolucion_ciega.json` | Dos resoluciones independientes (§7.6) |
+
+**Anatomía.** Como un oficial (§4.3, §4.4 y §4.7), con estas diferencias:
+
+- **Cabecera** (clase): antetítulo «RECONSTRUCCIÓN · MEXT 2026» en gris sobre la cabecera de la cara A; número R, cita y «Nivel n de 5». La cabecera de la Solución no repite la etiqueta: ya la lleva la cornisa.
+- **Ficha técnica** (clase, desde el CSV): tipo, tema › sub-tema, tiempo objetivo, tiempo límite, puntos (o «sin puntaje conocido») y casillas; después, la Herramienta con su página y los problemas afines (oficiales, con su número, su cita y su página). No lleva la frecuencia del tema en los 17 exámenes.
+- **Enunciado** (contenido): el texto en inglés de la columna `enunciado`, tal como se imprime. Si `supuestos` = sí, sigue `\NotaReconstruccion{…}` (§6.1), con el qué y el porqué de cada suposición o corrección; luego, la traducción y el vocabulario.
+- **Instrucción de intento** (clase): la de los oficiales, sin remisión a la Herramienta: las reconstrucciones se intentan sin consultar el libro.
+- **Solución** (contenido): completa y en el orden de §4.4, con su Discusión, su Trampa y «Lo que te llevas».
+- **Práctica** (contenido): solo la gemela (§4.5, punto 1), con el rótulo «R5 a». Su respuesta no es la clave de ningún oficial ni de ninguna reconstrucción. No lleva variación, transferencia ni prácticas adicionales, y la pieza no lleva «Para profundizar».
+- **Pistas y respuestas** (contenido): las de la gemela, como en §4.7, en las Pistas y respuestas de la parte.
+
+**Remisiones.** Una pieza solo remite al cuerpo: `\VerProblema{B…}` y `\VerHerramienta{…}`. El lint rechaza `\VerProblema{R…}`, `\VerProfundizar{R…}` y `\Cita{R…}` (salvo `\Cita` en la introducción de la parte), el id y el número R escritos a mano en una pieza, `\NotaReconstruccion` fuera de una pieza, repetida o fuera de su lugar, cualquier práctica distinta de la gemela y un `profundizar.tex`.
+
+**Introducción de la parte** (`contenido/reconstrucciones/introduccion.tex`, «Qué es una reconstrucción»): qué son y qué puede diferir del original; qué indican la etiqueta y la nota de reconstrucción; qué problemas no entran y por qué; cómo se verificó cada clave sin clave oficial; el crédito y las condiciones de uso de quienes compilaron las reconstrucciones; y cuándo se trabajan. Solo usa el API de §6; el título y el folio los pone la clase.
+
+**API de composición** (`clase/mextreconstruccion.sty`; lo escribe `build.py`, nunca el contenido):
+
+| Firma | Qué hace |
+|---|---|
+| `\RefRecons{id}{cita}{número}{nivel}{cita breve}` | Datos de remisión de cada pieza, en `refs.tex` |
+| `\IniciarReconstrucciones` · `\FinReconstrucciones` | Entrada y salida de la parte: instalan y deshacen la cabecera, la instrucción, los rótulos y el marco propios. `\FinReconstrucciones` deja la parte en verso |
+| `\IniciarReconstruccion{id}{año}{número}{cita}` | Examen, número y cita de la pieza para la cornisa, tras la última página de la anterior |
+| `\PortadillaReconstrucciones{filas}` · `\FilaIndiceRecons{rótulo}{texto}{páginas}` | Portadilla en recto con su índice |
+| `\IntroduccionReconstrucciones{título}` | Título de la introducción de la parte |
+| `\PistasYRespuestasReconstrucciones` | Pistas y respuestas de la parte |
+| `\SiReconstrucciones{con la parte}{sin ella}` | Texto de la Parte 0 que cambia con la parte (§17) |
+
+Cada pieza se compone con las mismas piezas de la clase que un oficial (`\IniciarProblema`, `\FinCaraA`, `\IniciarSolucion`, `\FinOficial`).
+
+**Composición.**
+
+- **Marco de las piezas:** cornisa «Reconstrucciones · MEXT 2026» en el verso y «R17 · MEXT 2026 · Sección 1 · Pregunta 3» en el recto; pestaña azul «Reconstrucciones» en la ranura 10. Rótulo de continuación: «R5 MEXT 2026 · Sección 1 · Pregunta 3 · continuación».
+- **Pistas y respuestas:** pistas en recto y papel crema; respuestas en papel blanco. Se agrupan por problema («Problema R5 · MEXT 2026 · Sección 1 · Pregunta 3»). Cornisa «Pistas y respuestas · Reconstrucciones» y pestaña gris «Pistas y respuestas». Las piezas guardan su `SolucionPractica` con una clave de semana propia (10), que ninguna semana usa.
+- **Marcadores del PDF:** «Reconstrucciones», uno por examen y uno por pieza.
+- **Comprobaciones:** las del cuerpo (§7.3 y §17: barrera, folios, pies, remisiones, también los números del índice de la portadilla) y las propias de la parte (§17).
+
+**En el libro** (`build.py --libro`):
+
+- La parte entra solo **completa**: todas las filas del CSV con su pieza con contenido y `meta.json` en «terminado», y `introduccion.tex` escrita. Con `--borradores` entran las piezas que tengan contenido, también las plantillas, y las demás se omiten con un aviso.
+- Si el CSV existe y la parte no entra, `build.py` avisa con el motivo («la parte final no entra: N de 29 piezas sin terminar: …»). Desde la versión 1.1.0 (archivo `VERSION`) es [FALLA], salvo con `--sin-reconstrucciones`, que la omite a propósito. Un CSV al que le faltan columnas no impide componer el cuerpo: el libro sale sin la parte.
+- Un libro con la parte guarda en `salida/folios.json` la clave `reconstrucciones`: su primer y su último folio, y el folio del Problema de cada pieza (`items`).
+
+**Vistas previas.**
+
+- `build.py --item <id>`: la pieza y sus pistas y respuestas, en `salida/previa/<id>/` (PDF y PNG). Empieza en el folio que la pieza tiene en el último libro compuesto (`salida/folios.json` o `salida/build/libro/libro.aux`). Si ese libro no llevaba la parte, empieza en el recto que seguiría a la portadilla y la introducción. Sin libro compuesto, empieza en el folio por omisión de las vistas previas. `--folio N` fija otro.
+- `build.py --reconstrucciones`: la parte completa, desde su primer folio en el libro (o el recto que sigue a la última página del último libro), en `salida/previa/reconstrucciones/`. Las piezas sin contenido se omiten con un aviso.
+- Las dos leen los folios del cuerpo en el último libro compuesto (`refs_libro.tex`): las remisiones al cuerpo imprimen la misma página que en el libro, en azul y sin vínculo. Sin libro compuesto, salen como «día s.d» y `build.py` avisa.
+
+**Verificación:** §7.6. **Lista de «terminado»:** §14.
