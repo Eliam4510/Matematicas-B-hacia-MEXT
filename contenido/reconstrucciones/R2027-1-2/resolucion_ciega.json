@@ -1,0 +1,24 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "0",
+        "2",
+        "1",
+        "\\dfrac{-1 \\pm \\sqrt{3}\\,i}{2}"
+      ],
+      "notas": "Como x = 0 no es raíz, se divide entre x^2: (x^2 + 1/x^2) + 2(x + 1/x) + 3 = 0. Con x^2 + 1/x^2 = t^2 - 2 queda t^2 + 2t + 1 = 0: a = 2, b = 1 y segundo miembro 0. Entonces (t + 1)^2 = 0 y t = -1. De x + 1/x = -1 se obtiene x^2 + x + 1 = 0, cuyas raíces son (-1 + sqrt(3) i)/2 y (-1 - sqrt(3) i)/2. El polinomio es (x^2 + x + 1)^2: las dos raíces son dobles y no hay raíces reales."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "0",
+        "2",
+        "1",
+        "\\dfrac{-1 \\pm \\sqrt{3}\\,i}{2}"
+      ],
+      "notas": "Como x = 0 no es raíz, se divide entre x^2: x^2 + 1/x^2 + 2(x + 1/x) + 3 = 0. Con t = x + 1/x, x^2 + 1/x^2 = t^2 - 2 y la ecuación queda t^2 + 2t + 1 = 0: a = 2, b = 1 y segundo miembro 0. Entonces t = -1, y x + 1/x = -1 da x^2 + x + 1 = 0, de raíces (-1 ± sqrt(3) i)/2; la cuártica es (x^2 + x + 1)^2, así que cada raíz es doble. La forma t^2 + at + b = [1] solo fija [1], a y b con el segundo miembro 0, que es la lectura natural y la de la nota."
+    }
+  ]
+}

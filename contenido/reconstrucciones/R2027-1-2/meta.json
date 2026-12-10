@@ -1,0 +1,17 @@
+{
+  "id": "R2027-1-2",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [],
+  "herramientas_citadas": [
+    "ALG.SIM",
+    "CUA.DISC",
+    "CPX.OPER"
+  ],
+  "problemas_citados": [
+    "B2007-1-2",
+    "B2009-1-1"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: la Solución ocupa unas 2.5 páginas, por encima del tope de 2 de un corto de nivel 2 (ESTANDAR §8), porque además de la cuenta fija la lectura de la casilla ① (la forma t^2 + at + b = ① no determina sola los tres números), prueba la multiplicidad de las raíces y la Discusión da la generalización con sus casos frontera (|t0| = 2). La Solución tiene 14 renglones (6 de la ecuación en t, 5 de las casillas y las raíces, 3 de la multiplicidad), por encima de los 6–10 orientativos de nivel 2 (ESTANDAR §8), porque el paso de la ecuación dada a la ecuación en t justifica en un renglón propio cada operación (división entre x^2, agrupación simétrica, identidad x^2 + 1/x^2 = t^2 - 2, sustitución) y la multiplicidad de las raíces exige factorizar el polinomio. La Estrategia ocupa unas 8 líneas (dentro de las 3–8 de ESTANDAR §4.4, por encima de las 4–6 orientativas de §8) porque recorre los cuatro pasos de la cuenta, cada uno con su herramienta, y cuál de ellos da cada casilla. Gemela: 4x^4 - 12x^3 + 17x^2 - 12x + 4 = (2x^2 - 3x + 2)^2 conserva los coeficientes simétricos, la ecuación en t con raíz doble y |t| < 2 (dos raíces complejas conjugadas, cada una doble); el coeficiente principal 4 obliga a dividir entre 4 para la forma t^2 + at + b."
+}

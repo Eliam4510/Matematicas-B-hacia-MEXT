@@ -1,0 +1,27 @@
+% =====================================================================
+%  Pistas y respuestas · R22 · MEXT 2027 · Sección 1 · Pregunta 2 (R2027-1-2) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Los coeficientes $4, -12, 17, -12, 4$ son simétricos y $x = 0$ no es raíz: dividir entre $x^2$ y agrupar cada potencia $x^n$ con $1/x^n$.}
+\Pista{Usar $x^2 + \frac{1}{x^2} = t^2 - 2$. En la forma $t^2 + at + b$, el coeficiente de $t^2$ es $1$: hay que dividir además entre $4$ y dejar todos los términos en el primer miembro, como en el problema.}
+\Pista{La ecuación en $t$ es un cuadrado perfecto. Con su raíz $t_0$, resolver $x^2 - t_0 x + 1 = 0$ y mirar el signo del discriminante.}
+\Respuesta{\Valor{1}{0}\Valor{2}{$-3$}\Valor{3}{$\dfrac{9}{4}$}\Valor{4}{$\dfrac{3 \pm \sqrt{7}\,i}{4}$}}
+% verif dato: P(x) = 4*x**4 - 12*x**3 + 17*x**2 - 12*x + 4; t = x + 1/x
+% verif: a = -3; b = 9/4; D = -7
+\begin{Cuenta}
+\F{Sea $P(x) = 4x^4 - 12x^3 + 17x^2 - 12x + 4$, el primer miembro. $P(0) = 4 \neq 0$: $x = 0$ no es raíz}{se puede dividir entre $x^2$}
+\F{\M{4\left(x^2 + \dfrac{1}{x^2}\right) - 12\left(x + \dfrac{1}{x}\right) + 17 = 0}}{se divide entre $x^2$ y se agrupa}
+\F{\M{4(t^2 - 2) - 12t + 17 = 4t^2 - 12t + 9}}{$x^2 + \frac{1}{x^2} = t^2 - 2$}
+\F{\M{t^2 - 3t + \dfrac{9}{4} = 0}: casilla \cnum{1}, $0$; $a = -3$ y $b = \dfrac{9}{4}$}{se divide entre $4$; segundo miembro $0$}
+\F{\M{4t^2 - 12t + 9 = (2t - 3)^2}, de donde $t = \dfrac{3}{2}$, raíz doble}{cuadrado perfecto}
+\F{$x + \dfrac{1}{x} = \dfrac{3}{2} \iff 2x^2 - 3x + 2 = 0$}{se multiplica por $2x \neq 0$}
+\F{\M{D = (-3)^2 - 4 \cdot 2 \cdot 2 = 9 - 16 = -7 < 0}}{sin raíces reales, pues $\frac{3}{2} < 2$}
+\F{\M{x = \dfrac{3 \pm \sqrt{-7}}{4} = \dfrac{3 \pm \sqrt{7}\,i}{4}}}{fórmula de segundo grado}
+\F{\M{P(x) = 4x^2\left(t - \dfrac{3}{2}\right)^2 = (2x^2 - 3x + 2)^2}}{cada raíz es doble; $2 + 2 = 4$: no hay otras}
+\end{Cuenta}
+\SiSeObtuvo{$a = -12$ y $b = 9$}{se tomó $4t^2 - 12t + 9 = 0$ sin dividir entre $4$. La forma $t^2 + at + b$ exige coeficiente $1$ en $t^2$.}
+\end{SolucionPractica}
