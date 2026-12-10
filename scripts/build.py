@@ -786,7 +786,7 @@ class Generador:
              rf"\PortadillaReconstrucciones{{{''.join(filas)}}}",
              r"\IntroduccionReconstrucciones{Qué es una reconstrucción}"]
         if (C.RECONSTRUCCIONES / "introduccion.tex").exists():
-            L.append(rf"\input{{{self.carpeta_recons()}/introduccion}}")
+            L.append(rf"{{\ParrafosIntroReconstrucciones\input{{{self.carpeta_recons()}/introduccion}}\par}}")
         else:
             aviso("falta contenido/reconstrucciones/introduccion.tex: la introducción de la parte sale vacía")
         for anio, grupo in self.examenes_recons(ids):
