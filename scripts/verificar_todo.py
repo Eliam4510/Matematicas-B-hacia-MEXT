@@ -11,7 +11,13 @@ Uso:
   python scripts/verificar_todo.py --semana 3         solo los ítems de la semana 3 (y lo que falta)
   python scripts/verificar_todo.py --compilar         además, vista previa de cada ítem
   python scripts/verificar_todo.py --estricto         la resolución ciega pendiente también es [FALLA]
-  python scripts/verificar_todo.py B2019-1-3 CAL.TANGEN
+  python scripts/verificar_todo.py --semana R         solo la parte final: las reconstrucciones (R1 … Rn)
+  python scripts/verificar_todo.py --reconstrucciones lo mismo que --semana R
+  python scripts/verificar_todo.py B2019-1-3 CAL.TANGEN R2026-1-3
+Las reconstrucciones (contenido/reconstrucciones/<id>) entran sin --semana y con --semana R: antes de ellas se
+valida contenido/reconstrucciones/reconstrucciones.csv (un error es [FALLA]), cada carpeta debe ser una fila del CSV
+y, al final, se avisa (sin fallar) si la respuesta impresa de alguna práctica del cuerpo es la clave de una
+reconstrucción. En ellas la resolución ciega doble es obligatoria (lo exige su verificar.py).
 Código de salida 1 si algún ítem falla.
 """
 import os
@@ -37,6 +43,8 @@ def main():
     semana = None
     if "--semana" in args:
         semana = args[args.index("--semana") + 1]
+    if "--reconstrucciones" in args:
+        semana = "R"
     ids = [a for a in args if not a.startswith("--") and a != semana]
 
     plan = C.leer_csv(C.DATOS / "plan.csv")
@@ -72,6 +80,27 @@ def main():
             if carpeta.is_dir():
                 en_disco[f"S{n}"] = carpeta
             orden.append({"id": f"S{n}", "semana": str(s_), "dia": str(d_), "tipo": "simulacro"})
+    # Parte final: las reconstrucciones (contenido/reconstrucciones/<id>, filas de reconstrucciones.csv)
+    errores_csv, validos_r = [], set()
+    con_reconstrucciones = semana == "R" or (semana is None and (C.RECONSTRUCCIONES / "reconstrucciones.csv").exists())
+    if con_reconstrucciones:
+        import reconstrucciones as R
+        try:
+            recons = R.leer()
+            errores_csv = R.validar()
+        except Exception as e:          # columnas que faltan o datos/ ilegibles
+            recons, errores_csv = [], [f"{type(e).__name__}: {e}"]
+        for e in errores_csv:
+            print(f"[FALLA] contenido/reconstrucciones/reconstrucciones.csv: {e}")
+        validos_r = {r["id"] for r in recons}
+        for carpeta in sorted(p for p in C.RECONSTRUCCIONES.iterdir() if p.is_dir()) \
+                if C.RECONSTRUCCIONES.is_dir() else []:
+            en_disco[carpeta.name] = carpeta
+            if carpeta.name not in validos_r:
+                print(f"[FALLA] {carpeta.relative_to(C.LIBRO).as_posix()}: no es un id de reconstrucciones.csv")
+                errores_csv.append(f"carpeta sin fila: {carpeta.name}")
+        orden += [{"id": r["id"], "semana": "R", "dia": r["numero"][1:], "tipo": "reconstruccion"}
+                  for r in recons if not ids or r["id"] in ids]
     filas, fallas, faltan = [], 0, []
     for r in orden:
         item = r["id"]
@@ -85,9 +114,14 @@ def main():
             estado["verificar"] = "OK" if code == 0 else "FALLA"
             ultimas = [ln for ln in out.splitlines() if ln.startswith("[FALLA]")]
             estado["detalle"] = ultimas[:3]
-            estado["ciega"] = ("coincide" if "[OK] resolución ciega" in out else
-                               "pendiente" if "resolución ciega: pendiente" in out else
-                               "NO coincide" if "resolución ciega" in out else "—")
+            if r.get("tipo") == "reconstruccion":    # dos resoluciones: basta que una no coincida
+                estado["ciega"] = ("pendiente" if "resolución ciega: pendiente" in out else
+                                   "NO coincide" if "[FALLA] resolución ciega" in out else
+                                   "coincide" if "[OK] resolución ciega" in out else "—")
+            else:
+                estado["ciega"] = ("coincide" if "[OK] resolución ciega" in out else
+                                   "pendiente" if "resolución ciega: pendiente" in out else
+                                   "NO coincide" if "resolución ciega" in out else "—")
         else:
             estado["verificar"], estado["detalle"], estado["ciega"] = "FALLA", ["falta verificar.py"], "—"
         inf = lint.Informe()
@@ -114,7 +148,8 @@ def main():
         else:
             estado["compila"] = "—"
         mal = (estado["verificar"] != "OK" or estado["lint"] != "OK" or estado["compila"] == "FALLA"
-               or estado["ciega"] == "NO coincide" or (estricto and estado["ciega"] == "pendiente" and item in validos_of))
+               or estado["ciega"] == "NO coincide"
+               or (estricto and estado["ciega"] == "pendiente" and (item in validos_of or item in validos_r)))
         fallas += mal
         estado["ok"] = not mal
         filas.append(estado)
@@ -126,13 +161,24 @@ def main():
         if not e["ok"]:
             for d in e["detalle"]:
                 print(f"           · {d}")
+    if con_reconstrucciones and not ids:
+        try:
+            from claves_oficiales import practicas_del_cuerpo_con_clave_r
+            for ruta, tipo, impresas, choques in practicas_del_cuerpo_con_clave_r():
+                print(f"[AVISO] {ruta} ({tipo}): la respuesta {impresas} es la clave de {', '.join(choques)} "
+                      "(el cuerpo no se cambia; solo informativo)")
+        except Exception as e:
+            print(f"[AVISO] no se pudo cotejar las prácticas del cuerpo con las claves de las reconstrucciones "
+                  f"({type(e).__name__}: {e})")
     total = len(orden)
     hechos = len(filas)
-    print(f"\n{hechos} de {total} ítems con contenido" + (f" en la semana {semana}" if semana else "")
-          + f" · {hechos - fallas} en verde · {fallas} con fallas · {len(faltan)} sin empezar")
+    donde = " en las reconstrucciones" if semana == "R" else f" en la semana {semana}" if semana else ""
+    print(f"\n{hechos} de {total} ítems con contenido" + donde
+          + f" · {hechos - fallas} en verde · {fallas} con fallas · {len(faltan)} sin empezar"
+          + (" · reconstrucciones.csv con errores" if errores_csv else ""))
     if semana and faltan:
         print("Sin empezar: " + ", ".join(faltan))
-    if fallas:
+    if fallas or errores_csv:
         sys.exit(1)
 
 

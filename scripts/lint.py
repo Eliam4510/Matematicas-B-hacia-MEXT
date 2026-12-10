@@ -13,12 +13,17 @@ Revisa cada .tex de contenido/ salvo la Parte 0 (ver abajo) y señala:
     · notación: «sen», «∗»/\\ast;
     · API: macros con mayúscula inicial y entornos fuera de las fórmulas que no son de ESTANDAR.md §6;
     · anatomía: piezas obligatorias y su orden en cada archivo (enunciado, solución, práctica, respuestas,
-      herramienta, para profundizar con \\Puente, día 7 y sus respuestas, semana.json).
+      herramienta, para profundizar con \\Puente, día 7 y sus respuestas, semana.json);
+    · reconstrucciones (contenido/reconstrucciones/<id>): solo la práctica gemela, sin «Para profundizar»,
+      \\NotaReconstruccion como mucho una vez y entre el enunciado original y la traducción; \\NotaReconstruccion
+      fuera de la parte final es macro fuera del API; ningún id «R2026-1-3» ni número «R17» escrito a mano;
+      ninguna remisión a una reconstrucción (\\VerProblema{R…}, \\VerProfundizar{R…}, ni \\Cita{R…} salvo en la
+      introducción de la parte): las reconstrucciones solo remiten al cuerpo y el cuerpo no remite a ellas.
   AVISOS (no bloquean): imperativos de tú en medio de frase, \\log sin base fuera del inglés, más de dos
     \\idea por archivo, casillas fuera del enunciado en inglés, «claramente», «trivial», «simplemente»,
     macros de texto en minúscula poco habituales.
 
-Uso:  python scripts/lint.py                      (oficiales, herramientas, semanas y simulacros)
+Uso:  python scripts/lint.py                      (oficiales, herramientas, semanas, simulacros y reconstrucciones)
       python scripts/lint.py contenido/oficiales/B2019-1-3   (una carpeta o un archivo)
 
 La Parte 0 (contenido/preliminares: formulario, introducción, «Cómo está organizado este libro» y símbolos)
@@ -49,6 +54,7 @@ IMPERATIVOS_TU = ("calcula", "resuelve", "usa", "aplica", "sustituye", "despeja"
                   "considera", "imagina", "nota", "mira", "checa", "ojo", "ve", "haz", "pon", "di", "sal")
 AMBIGUOS_SUSTANTIVO = {"suma", "resta", "nota", "toma", "ojo", "di", "ve", "sal"}
 JERGA = [(r"\b[A-Z]{2,4}\.[A-Z0-9]{2,}\b", "código de sub-tema"), (r"\bB20\d\d-\d", "id interno"),
+         (r"\bR20\d\d-\d", "id interno"),
          (r"\[B \d{4}", "cita interna «[B …]»"), (r"\bS[1-4]\b", "«S1–S4»"), (r"\bRuta\b", "«Ruta»"),
          (r"\bR[12]\b", "«R1/R2»"), (r"\bcara [AB]\b", "«cara A/B»"), (r"\bfichas?\b", "«ficha» (el término es «Herramienta»)"),
          (r"\bbarrera\b", "«barrera»"), (r"\bhueco\b", "«hueco»"), (r"\bagentes?\b", "«agente»"), (r"\bpiloto\b", "«piloto»"),
@@ -270,6 +276,16 @@ def revisar_tex(ruta, inf):
     elif ruta.parent == C.SEMANAS / "semana_09":
         macros = macros | {"TituloSimulacros", "FilaRegistroSim"}
         entornos = entornos | {"RegistroSim", "PlanSemanaSim"}
+    reconstruccion = ruta.parent.parent == C.RECONSTRUCCIONES      # archivo de una pieza R (no la introducción)
+    if reconstruccion:
+        macros = macros | {"NotaReconstruccion"}
+    # remisiones a una reconstrucción: ninguna (solo la introducción de la parte puede citarlas con \Cita)
+    intro_parte = ruta == C.RECONSTRUCCIONES / "introduccion.tex"
+    for m in re.finditer(r"\\(VerProblema|VerProfundizar|Cita)\s*(?:\[[^\]]*\])?\s*\{\s*(R[^}]*)\}", fuente):
+        if m.group(1) == "Cita" and intro_parte:
+            continue
+        inf.error(rel, linea_de(fuente, m.start()), f"remisión a una reconstrucción: «{m.group()}» (las "
+                  "reconstrucciones solo remiten al cuerpo del libro y el cuerpo no remite a ellas)")
 
     # registro y tono
     for m in re.finditer(TUTEO, imp, re.I):
@@ -304,6 +320,10 @@ def revisar_tex(ruta, inf):
         fuente_busqueda = imp if que in ("«S1–S4»", "«R1/R2»", "código interno") else imp_todo_sin_mates
         for m in re.finditer(pat, fuente_busqueda):
             inf.error(rel, linea_de(fuente_busqueda, m.start()), f"jerga interna visible ({que}): «{m.group()}»")
+    if reconstruccion:
+        # el número de la pieza (R1 … R29) lo pone la clase; escrito a mano sería una remisión sin enlace
+        for m in re.finditer(r"\bR\d{1,2}\b", imp):
+            inf.error(rel, linea_de(imp, m.start()), f"número de reconstrucción escrito a mano: «{m.group()}»")
     for m in re.finditer(r"\bpp?\.\s*~?\s*\d+", imp):
         inf.error(rel, linea_de(imp, m.start()), f"página escrita a mano: «{m.group()}» (usar \\VerProblema, \\VerHerramienta…)")
     # maquetación a mano y piezas generadas
@@ -373,29 +393,84 @@ def exige_orden(fuente, marcas, rel, inf, que):
         inf.error(rel, 1, f"anatomía ({que}): el orden debe ser {' → '.join(marcas)}")
 
 
+def _anatomia_solucion(fuente, rel, inf):
+    """solucion.tex de un oficial o de una reconstrucción."""
+    exige_orden(fuente, [r"\begin{Estrategia}", r"\begin{Solucion}", r"\Respuesta", r"\begin{Discusion}",
+                         r"\begin{Trampa}", r"\begin{LoQueTeLlevas}"], rel, inf, "solución")
+    for env in ("Estrategia", "Solucion", "Discusion", "Trampa", "LoQueTeLlevas"):
+        if len(re.findall(r"\\begin\{%s\}" % env, fuente)) > 1:
+            inf.error(rel, 1, f"anatomía: {env} aparece más de una vez")
+    if r"\Valor{" not in fuente:
+        inf.error(rel, 1, "anatomía: \\Respuesta sin \\Valor{n}{…} (casillas de la clave)")
+    d = re.search(r"\\begin\{Discusion\}(.*?)\\end\{Discusion\}", fuente, re.S)
+    if d and not re.search(r"\\Apartado\{", d.group(1)):
+        inf.error(rel, 1, "anatomía: la Discusión necesita al menos un \\Apartado")
+    tr = re.search(r"\\begin\{Trampa\}(.*?)\\end\{Trampa\}", fuente, re.S)
+    if tr:
+        exige_orden(tr.group(1), [r"\Error{", r"\DondeError{", r"\Comprobacion{"], rel, inf, "Trampa")
+    lq = re.search(r"\\begin\{LoQueTeLlevas\}(.*?)\\end\{LoQueTeLlevas\}", fuente, re.S)
+    if lq and not 1 <= len(re.findall(r"\\Regla\b", lq.group(1))) <= 3:
+        inf.error(rel, 1, "anatomía: «Lo que te llevas» lleva de 1 a 3 \\Regla")
+
+
+def _anatomia_soluciones_practica(fuente, rel, inf):
+    """Cada SolucionPractica de respuestas.tex: 1–3 pistas, \\Respuesta y solución completa (Cuenta), en ese orden."""
+    for m in re.finditer(r"\\begin\{SolucionPractica\}\{(\w+)\}(.*?)\\end\{SolucionPractica\}", fuente, re.S):
+        cuerpo = m.group(2)
+        n_p = len(re.findall(r"\\Pista\{", cuerpo))
+        if not 1 <= n_p <= 3:
+            inf.error(rel, linea_de(fuente, m.start()), f"respuestas ({m.group(1)}): {n_p} pistas (deben ser 1–3)")
+        if len(re.findall(r"\\Respuesta\b", cuerpo)) != 1:
+            inf.error(rel, linea_de(fuente, m.start()), f"respuestas ({m.group(1)}): falta \\Respuesta o está repetida")
+        if r"\begin{Cuenta}" not in cuerpo:
+            inf.error(rel, linea_de(fuente, m.start()), f"respuestas ({m.group(1)}): falta la solución completa (Cuenta)")
+        exige_orden(cuerpo, [r"\Pista{", r"\Respuesta", r"\begin{Cuenta}"], rel, inf, f"respuestas ({m.group(1)})")
+
+
+def _anatomia_reconstruccion(nombre, fuente, rel, inf):
+    """Pieza R: como un oficial, pero solo con la gemela, sin «Para profundizar» y con \\NotaReconstruccion opcional
+    entre el enunciado original y la traducción."""
+    if nombre == "enunciado.tex":
+        exige_orden(fuente, [r"\begin{EnunciadoOriginal}", r"\begin{Traduccion}", r"\begin{Vocabulario}"], rel, inf,
+                    "enunciado")
+        notas = [m.start() for m in re.finditer(r"\\NotaReconstruccion(?![A-Za-z])", fuente)]
+        if len(notas) > 1:
+            inf.error(rel, linea_de(fuente, notas[1]), "anatomía: \\NotaReconstruccion aparece más de una vez")
+        fin_eo = fuente.find(r"\end{EnunciadoOriginal}")
+        ini_tr = fuente.find(r"\begin{Traduccion}")
+        for p in notas:
+            if not (0 <= fin_eo < p and (ini_tr < 0 or p < ini_tr)):
+                inf.error(rel, linea_de(fuente, p), "anatomía: \\NotaReconstruccion va entre \\end{EnunciadoOriginal} "
+                                                    "y \\begin{Traduccion}")
+    elif nombre == "solucion.tex":
+        _anatomia_solucion(fuente, rel, inf)
+    elif nombre == "practica.tex":
+        exige_orden(fuente, [r"\begin{Practica}", r"\Gemela"], rel, inf, "práctica")
+        if len(re.findall(r"\\Gemela(?![A-Za-z])", fuente)) != 1:
+            inf.error(rel, 1, "anatomía: \\Gemela debe aparecer exactamente una vez")
+        for _, mk in PRACTICAS_FIJAS[1:] + PRACTICAS_NUEVAS:
+            if re.search(re.escape(mk) + r"(?![A-Za-z])", fuente):
+                inf.error(rel, 1, f"anatomía: una reconstrucción solo lleva la gemela (sobra {mk})")
+    elif nombre == "respuestas.tex":
+        tipos = tipos_respuestas_de(fuente)
+        if tipos != ["gemela"]:
+            inf.error(rel, 1, "anatomía (respuestas): una reconstrucción lleva exactamente una "
+                              f"SolucionPractica{{gemela}} y ninguna otra (hay: {', '.join(tipos) or 'ninguna'})")
+        _anatomia_soluciones_practica(fuente, rel, inf)
+    elif nombre == "profundizar.tex":
+        inf.error(rel, 1, "anatomía: las reconstrucciones no llevan «Para profundizar»")
+
+
 def anatomia(ruta, fuente, rel, inf):
     nombre = ruta.name
     carpeta = ruta.parent.parent.name
-    if carpeta == "oficiales" or ruta.parent.parent.name == "oficiales":
+    if ruta.parent.parent == C.RECONSTRUCCIONES:
+        _anatomia_reconstruccion(nombre, fuente, rel, inf)
+    elif carpeta == "oficiales" or ruta.parent.parent.name == "oficiales":
         if nombre == "enunciado.tex":
             exige_orden(fuente, [r"\begin{EnunciadoOriginal}", r"\begin{Traduccion}", r"\begin{Vocabulario}"], rel, inf, "enunciado")
         elif nombre == "solucion.tex":
-            exige_orden(fuente, [r"\begin{Estrategia}", r"\begin{Solucion}", r"\Respuesta", r"\begin{Discusion}",
-                                 r"\begin{Trampa}", r"\begin{LoQueTeLlevas}"], rel, inf, "solución")
-            for env in ("Estrategia", "Solucion", "Discusion", "Trampa", "LoQueTeLlevas"):
-                if len(re.findall(r"\\begin\{%s\}" % env, fuente)) > 1:
-                    inf.error(rel, 1, f"anatomía: {env} aparece más de una vez")
-            if r"\Valor{" not in fuente:
-                inf.error(rel, 1, "anatomía: \\Respuesta sin \\Valor{n}{…} (casillas de la clave)")
-            d = re.search(r"\\begin\{Discusion\}(.*?)\\end\{Discusion\}", fuente, re.S)
-            if d and not re.search(r"\\Apartado\{", d.group(1)):
-                inf.error(rel, 1, "anatomía: la Discusión necesita al menos un \\Apartado")
-            tr = re.search(r"\\begin\{Trampa\}(.*?)\\end\{Trampa\}", fuente, re.S)
-            if tr:
-                exige_orden(tr.group(1), [r"\Error{", r"\DondeError{", r"\Comprobacion{"], rel, inf, "Trampa")
-            lq = re.search(r"\\begin\{LoQueTeLlevas\}(.*?)\\end\{LoQueTeLlevas\}", fuente, re.S)
-            if lq and not 1 <= len(re.findall(r"\\Regla\b", lq.group(1))) <= 3:
-                inf.error(rel, 1, "anatomía: «Lo que te llevas» lleva de 1 a 3 \\Regla")
+            _anatomia_solucion(fuente, rel, inf)
         elif nombre == "practica.tex":
             exige_orden(fuente, [r"\begin{Practica}", r"\Gemela", r"\Variacion", r"\Transferencia"], rel, inf, "práctica")
             for mk in (r"\Gemela", r"\Variacion", r"\Transferencia"):
@@ -423,16 +498,7 @@ def anatomia(ruta, fuente, rel, inf):
             if conocidos != sorted(conocidos, key=validos.index):
                 inf.error(rel, 1, "anatomía (respuestas): el orden debe ser " + " → ".join(validos)
                           + " (de las tres últimas, solo las que existan)")
-            for m in re.finditer(r"\\begin\{SolucionPractica\}\{(\w+)\}(.*?)\\end\{SolucionPractica\}", fuente, re.S):
-                cuerpo = m.group(2)
-                n_p = len(re.findall(r"\\Pista\{", cuerpo))
-                if not 1 <= n_p <= 3:
-                    inf.error(rel, linea_de(fuente, m.start()), f"respuestas ({m.group(1)}): {n_p} pistas (deben ser 1–3)")
-                if len(re.findall(r"\\Respuesta\b", cuerpo)) != 1:
-                    inf.error(rel, linea_de(fuente, m.start()), f"respuestas ({m.group(1)}): falta \\Respuesta o está repetida")
-                if r"\begin{Cuenta}" not in cuerpo:
-                    inf.error(rel, linea_de(fuente, m.start()), f"respuestas ({m.group(1)}): falta la solución completa (Cuenta)")
-                exige_orden(cuerpo, [r"\Pista{", r"\Respuesta", r"\begin{Cuenta}"], rel, inf, f"respuestas ({m.group(1)})")
+            _anatomia_soluciones_practica(fuente, rel, inf)
         elif nombre == "profundizar.tex":
             m = re.search(r"\\begin\{ParaProfundizar\}\{[^}]*\}\s*(\\[A-Za-z]+)", fuente)
             if not m or m.group(1) != r"\Puente":
@@ -497,7 +563,7 @@ def revisar_carpeta_item(carpeta, inf):
         revisar_semana(carpeta, inf)
         return
     req = (["enunciado.tex", "solucion.tex", "practica.tex", "respuestas.tex", "meta.json", "verificar.py"]
-           if tipo == "oficiales" else
+           if tipo in ("oficiales", "reconstrucciones") else
            ["examen.tex", "soluciones.tex", "meta.json", "verificar.py"] if tipo == "simulacros" else
            ["herramienta.tex", "meta.json", "verificar.py"])
     for r in req:
@@ -521,16 +587,17 @@ def objetivos(args):
     if args:
         rutas = [Path(a).resolve() for a in args]
     else:
-        rutas = [C.CONTENIDO / sub for sub in ("oficiales", "herramientas", "semanas", "simulacros")]
+        rutas = [C.CONTENIDO / sub for sub in ("oficiales", "herramientas", "semanas", "simulacros", "reconstrucciones")]
     tex, carpetas = [], []
+    subs = ("oficiales", "herramientas", "semanas", "simulacros", "reconstrucciones")
     for r in rutas:
         if r.is_file():
             tex.append(r)
         else:
             tex += sorted(r.rglob("*.tex"))
-            for sub in ("oficiales", "herramientas", "semanas", "simulacros"):
+            for sub in subs:
                 carpetas += [c for c in sorted(r.rglob("*")) if c.is_dir() and c.parent.name == sub]
-            if r.parent.name in ("oficiales", "herramientas", "semanas", "simulacros"):
+            if r.parent.name in subs:
                 carpetas.append(r)
     tex = [t for t in tex if "figuras" not in t.parts]
     return tex, sorted(set(carpetas))
