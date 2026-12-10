@@ -1,0 +1,240 @@
+% =====================================================================
+%  mextreconstruccion.sty · Parte final «Reconstrucciones»
+%  Lo carga build.py después de mextsimulacro, solo cuando el documento
+%  compone la parte final (libro con la parte; vistas previas --item R…
+%  y --reconstrucciones, con la opción «previa»).
+%
+%  Problemas de los exámenes cuyos cuadernillos no se publicaron (2021,
+%  2022, 2026 y 2027), reconstruidos por aspirantes. Cada pieza es como un
+%  oficial (Problema en recto, Solución al dorso, práctica gemela) con
+%  estas diferencias:
+%   · antetítulo «RECONSTRUCCIÓN · MEXT 2026» sobre la cabecera de la cara A;
+%   · instrucción de intento sin remisión a la Herramienta;
+%   · cornisa «Reconstrucciones · MEXT 2026» (verso) y «R17 · MEXT 2026 ·
+%     Sección 1 · Pregunta 3» (recto); pestaña «Reconstrucciones» en la
+%     ranura 10;
+%   · sus pistas y respuestas, al final de la parte, con la cornisa
+%     «Pistas y respuestas · Reconstrucciones» (pistas en papel crema,
+%     respuestas en papel blanco).
+%
+%  Al cargarse no cambia nada del cuerpo: solo define macros, añade un
+%  gancho de página que no dibuja nada fuera de la parte y hace que
+%  \SiReconstrucciones (Parte 0) componga el texto «con la parte». Las
+%  redefiniciones se instalan en \IniciarReconstrucciones, cuando ya
+%  salieron todas las páginas anteriores, y \FinReconstrucciones las
+%  deshace.
+%
+%  Las piezas de la parte usan la clave de semana 10 (\est@semana), que
+%  ninguna semana usa: sus SolucionPractica se guardan aparte y se
+%  componen con las reglas de las semanas finales (\ifnum\est@semana>…).
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mextreconstruccion}[2026/12/09 Parte final: reconstrucciones]
+\newif\ifmx@rprevia
+\DeclareOption{previa}{\mx@rpreviatrue}
+\ProcessOptions\relax
+
+% Texto de la Parte 0 que cambia si el libro lleva la parte final
+\renewcommand\SiReconstrucciones[2]{#1}
+
+\def\mx@semR{10}% clave de semana de la parte: sus pistas y respuestas van aparte
+\newif\ifmx@enRecons
+\def\mx@t@cuerpoR{semana}\def\mx@t@rpistas{rpistas}\def\mx@t@rrespuestas{rrespuestas}
+\gdef\mx@rexamen{}\gdef\mx@rnum{}\gdef\mx@rcita{}
+
+% ---- Datos que escribe build.py en refs.tex ----------------------------
+% \RefRecons{id}{cita}{número}{nivel}{cita breve}. Con mx@p@<id>@num, el
+% id cuenta como problema en las Pistas (rótulo «R5 a», nivel, cita).
+\newcommand\RefRecons[5]{\csgdef{mx@p@#1@cita}{#2}\csgdef{mx@p@#1@num}{#3}%
+  \csgdef{mx@p@#1@nivel}{#4}\csgdef{mx@p@#1@breve}{#5}\csgdef{mx@p@#1@dia}{}}
+
+% ---- API de contenido ---------------------------------------------------
+% Nota de reconstrucción: en enunciado.tex, tras \end{EnunciadoOriginal} y
+% antes de \begin{Traduccion}. Dice qué se supuso o se corrigió y por qué.
+\newcommand\NotaReconstruccion[1]{\par\vspace{1.4mm}\noindent{\fDatos\color{gris60}\bandera
+  \textbf{Nota de reconstrucción.}\ #1\par}}
+
+% ---- Cabecera de la cara A ----------------------------------------------
+% Antetítulo «RECONSTRUCCIÓN · MEXT 2026» sobre la cabecera (en el renglón
+% del número no cabe). Lleva el ancla y la etiqueta prob: de la pieza, para
+% que la pieza empiece arriba del todo. El marcador del examen sale de
+% \Dato{marcaexamen}, que build.py llena solo en el primer problema de cada
+% examen: si \FinCaraA vuelve a componer una cara A larga, la primera caja
+% se descarta entera y el marcador no se duplica.
+\newcommand\mx@cabeceraProblemaR[1]{%
+  \mx@siDato{marcaexamen}{\pdfbookmark[1]{MEXT \mx@D{marcaexamen}}{rexamen.\mx@D{marcaexamen}}}%
+  \pdfbookmark[2]{\mx@D{num} · \mx@D{cita} · Problema}{prob.#1}%
+  \par\noindent\mx@inicioPieza[prob:#1]{\textbf{\mx@D{num}}\hspace{1.6mm}\mx@D{cita}\hspace{1.4mm}·\hspace{1.4mm}continuación}%
+  {\fEspaciado\color{gris60}RECONSTRUCCIÓN · MEXT \mx@rexamen}\par\vspace{1mm}%
+  \mx@Cabecera{Problema}{\mx@D{num}}{\mx@D{cita}}{}{\mx@D{nivel}}{}%
+  \FichaTecnica{\mx@D{ficha}}{\mx@D{ficharef}}}
+% Instrucción de intento: la de los oficiales, sin la remisión a la
+% Herramienta (las reconstrucciones se intentan siempre sin consultar)
+\newcommand\mx@instruccionR{Resolver en el tiempo límite, \mx@D{techo}~min, sin consultar
+  el libro. Anotar la respuesta y el tiempo empleado antes de pasar la hoja.}
+
+% ---- Pistas y respuestas: rótulos -----------------------------------------
+% Como \mx@EntradaRespuesta de la clase, con 17 mm para el número («R15 a»)
+\newcommand\mx@EntradaRespuestaR[5]{% número, título, remisión, nivel, inicio de pieza
+  \par\addvspace{7.5pt}\Needspace{\mx@espacioEntrada}\FileteH[gris80]{.4pt}{0pt}{2.4mm}
+  \noindent#5\makebox[17mm][l]{\sffamily\bfseries\fontsize{15}{15}\selectfont\color{tinta}#1}%
+  {\sffamily\bfseries\fontsize{10.5}{12}\selectfont #2}%
+  \if\relax\detokenize{#3}\relax\else\hspace{1.6mm}{\fDatos\color{gris60}#3}\fi
+  \edef\mx@nv{#4}\ifx\mx@nv\@empty\else\hfill{\fDatos\color{gris60}Nivel \mx@nv\ de 5}\hspace{1.4mm}\nivelmarcasgris[1.8mm]{\mx@nv}\fi
+  \par\nopagebreak\vspace{2.2mm}}
+% Como \mx@grupo de la clase, sin semana ni día: «Problema R5 · MEXT 2026 · …»
+\newcommand\mx@grupoR[2]{% id, pistas|respuestas
+  \def\mx@g{#1}\ifx\mx@g\mx@grupoActual\else\gdef\mx@grupoActual{#1}%
+    \par\addvspace{8.5pt}\Needspace{\dimexpr\mx@espacioEntrada+9mm\relax}%
+    \noindent\mx@inicioGrupo\global\let\mx@inicioGrupo\@empty{\fDatos
+    \textbf{\ifstrequal{#2}{respuestas}{Respuestas · }{}Problema \csuse{mx@p@#1@num}
+      · \csuse{mx@p@#1@cita}}%
+    \ifstrequal{#2}{pistas}{\mx@siEtiqueta{prac:#1}{ (práctica de la \mx@enlace{prac:#1}{p.~})}{}}%
+      {\mx@siEtiqueta{pist:#1-a}{ {\color{gris60}(pistas en la
+        \mx@enlace{pist:#1-a}{p.~})}}{}}}\par\nopagebreak\fi}
+
+% ---- Marco de página: franja, folio, cornisa y pestaña ------------------
+% \FinCaraA, \IniciarSolucion y \mx@paginaBlanca fijan el tipo «semana».
+% Dentro de la parte, \IniciarReconstrucciones cambia \est@t@semana para
+% que el fondo de la clase no reconozca esas páginas (solo pone el papel,
+% el rótulo de continuación y el pie) y este gancho dibuja el marco.
+\newcommand\mx@marcoRecons[5]{% color, tinte de la franja, cornisa verso, cornisa recto, pestaña
+  \normalfont\est@lados % el marco no hereda la letra del punto de corte
+  \begin{tikzpicture}[overlay, x=1mm, y=1mm]
+    \fill[#2] (0,0) rectangle (177.8,-9);
+    \draw[#1, line width=.6pt] (0,-9) -- (177.8,-9);
+    \ifnum\est@lado=0
+      \node[anchor=base west, inner sep=0pt, font=\est@ffolio, text=#1] (f) at (24,-6) {\thepage};
+      \node[anchor=base west, inner sep=0pt, font=\est@fcornisa, text=#1] at ([xshift=3mm]f.base east) {#3};
+    \else
+      \node[anchor=base east, inner sep=0pt, font=\est@ffolio, text=#1] (f) at (153.8,-6) {\thepage};
+      \node[anchor=base east, inner sep=0pt, font=\est@fcornisa, text=#1] at ([xshift=-3mm]f.base west) {#4};
+    \fi
+    \est@pestana{10}{#1}{\rotatebox{\ifnum\est@lado=1 -90\else 90\fi}%
+      {\sffamily\bfseries\fontsize{8}{9}\selectfont #5}}%
+  \end{tikzpicture}}
+\newcommand\mx@marcoRPistas{\mx@marcoRecons{gris80}{gris08}%
+  {\textbf{Pistas y respuestas}\enspace·\enspace Reconstrucciones}%
+  {\textbf{Pistas y respuestas}\enspace·\enspace Reconstrucciones}{Pistas y respuestas}}
+\newcommand\mx@fondoRecons{\ifmx@enRecons
+  \ifx\est@tipo\mx@t@cuerpoR
+    \mx@marcoRecons{azul}{tinteAzul}{\textbf{Reconstrucciones}\enspace·\enspace MEXT \mx@rexamen}%
+      {\textbf{\mx@rnum}\enspace·\enspace\mx@rcita}{Reconstrucciones}%
+  \else\ifx\est@tipo\mx@t@rpistas\mx@marcoRPistas
+  \else\ifx\est@tipo\mx@t@rrespuestas\mx@marcoRPistas\fi\fi\fi
+  \fi}
+% Fuera de la parte (\ifmx@enRecons falso) el gancho no deja nada en la página
+\AddToHook{shipout/background}{\put(0,0){\mx@fondoRecons}}
+
+% ---- Vista previa con los folios del libro (opción previa) --------------
+% build.py escribe refs_libro.tex con \csgdef{mx@ext@<etiqueta>}{folio}
+% desde el último libro compuesto: las remisiones al cuerpo imprimen el
+% mismo «p. 205» que en el libro, en azul y sin vínculo.
+\newcommand\mx@siEtiquetaExt[3]{\@ifundefined{r@#1}{\ifcsdef{mx@ext@#1}{#2}{#3}}{#2}}
+\newcommand\mx@enlaceExt[2]{\@ifundefined{r@#1}%
+  {\textcolor{azul}{#2\csuse{mx@ext@#1}}}{\hyperref[#1]{\textcolor{azul}{#2\getpagerefnumber{#1}}}}}
+
+% ---- Entrada y salida de la parte -----------------------------------------
+\let\mx@r@cabeceraProblema\mx@cabeceraProblema
+\let\mx@r@instruccion\mx@instruccion
+\let\mx@r@grupo\mx@grupo
+\let\mx@r@EntradaRespuesta\mx@EntradaRespuesta
+\let\mx@r@siEtiqueta\mx@siEtiqueta
+\let\mx@r@enlace\mx@enlace
+\newcommand\IniciarReconstrucciones{%
+  \mx@vaciarFigura\clearpage % todo lo anterior ya salió: lo de abajo no lo alcanza
+  \global\mx@enReconstrue
+  \gdef\est@t@semana{semana-fuera-de-la-parte}% las páginas «semana» las dibuja \mx@fondoRecons
+  \expandafter\FijarSemana\expandafter{\mx@semR}{Reconstrucciones}%
+  \global\let\mx@cabeceraProblema\mx@cabeceraProblemaR
+  \global\let\mx@instruccion\mx@instruccionR
+  \global\let\mx@grupo\mx@grupoR
+  \global\let\mx@EntradaRespuesta\mx@EntradaRespuestaR
+  \ifmx@rprevia\global\let\mx@siEtiqueta\mx@siEtiquetaExt\global\let\mx@enlace\mx@enlaceExt\fi}
+% Examen, número y cita de la pieza para la cornisa: se fijan tras un
+% \clearpage, cuando ya salió la última página de la pieza anterior
+\newcommand\IniciarReconstruccion[4]{% id, año, número, cita
+  \mx@vaciarFigura\clearpage\gdef\mx@rexamen{#2}\gdef\mx@rnum{#3}\gdef\mx@rcita{#4}}
+\newcommand\FinReconstrucciones{\clearpage
+  \ifodd\value{page}\else\mx@paginaBlanca[fin-reconstrucciones]\fi % la parte acaba en verso
+  \ifmx@papelblanco\else\global\est@blancofalse\fi
+  \global\mx@enReconsfalse\gdef\est@t@semana{semana}%
+  \global\let\mx@cabeceraProblema\mx@r@cabeceraProblema
+  \global\let\mx@instruccion\mx@r@instruccion
+  \global\let\mx@grupo\mx@r@grupo
+  \global\let\mx@EntradaRespuesta\mx@r@EntradaRespuesta
+  \global\let\mx@siEtiqueta\mx@r@siEtiqueta
+  \global\let\mx@enlace\mx@r@enlace}
+
+% ---- Portadilla (recto) con índice por examen -----------------------------
+\newcommand\PortadillaReconstrucciones[1]{% filas del índice (\FilaIndiceRecons)
+  \mx@vaciarFigura
+  \mx@recto[portadilla-reconstrucciones]\gdef\est@tipo{blanco}\mx@marcaCont{}%
+  \pdfbookmark[0]{Reconstrucciones}{reconstrucciones}%
+  \noindent\mx@posicion\mx@etiqueta{reconstrucciones}%
+  \begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm, shift={(current page.north west)}]
+    \fill[azul] (0,0) rectangle (177.8,-64);
+    \node[anchor=base east, inner sep=0pt, text=white!25!azul, font=\fontsize{58}{58}\selectfont]
+      at (153.8,-50) {\faIcon{clock-rotate-left}};
+    \node[anchor=base west, inner sep=0pt, text=white!75!azul, font=\fEspaciado\fontsize{9}{10}\selectfont]
+      at (20,-21) {PARTE FINAL};
+    \node[anchor=base west, inner sep=0pt, text=white, align=left,
+      font=\sffamily\bfseries\fontsize{25}{29}\selectfont] at (20,-34.5) {Reconstrucciones};
+    \node[anchor=base west, inner sep=0pt, text=white!85!azul, text width=112mm, align=left,
+      font=\rmfamily\itshape\fontsize{10.5}{13}\selectfont] at (20,-48.5)
+      {Problemas de los exámenes de 2021, 2022, 2026 y 2027, cuyos cuadernillos no se publicaron, reconstruidos por aspirantes después del examen.};
+    \fill[gris80] (0,-64) rectangle (177.8,-66.5);
+  \end{tikzpicture}%
+  \par\vspace*{54mm}%
+  \Subtitulo{Cómo trabajar esta parte}%
+  \begin{Lista}
+    \item \textbf{Cuándo:} después de la semana~8, cuando ya se han estudiado todas las Herramientas; de preferencia, al terminar la semana~9.
+    \item \textbf{Cómo:} igual que un problema del cuerpo del libro: intento con reloj, Solución al dorso y práctica gemela, con sus pistas y respuestas al final de esta parte.
+  \end{Lista}\par\vspace{4mm}%
+  \Subtitulo{Índice}%
+  \FileteH[azul]{.6pt}{1mm}{1mm}%
+  #1\par
+  \clearpage}
+\newcommand\FilaIndiceRecons[3]{% rótulo, texto, páginas (como las filas del índice del solucionario)
+  \par\vspace{1.8mm}\noindent
+  \makebox[24mm][l]{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{azul}#1}%
+  {\fDatos\color{tinta}#2}\hspace{1.4mm}\est@guia\hspace{1.4mm}%
+  {\fTab\fontsize{8.5}{10.5}\selectfont #3}\par
+  \FileteH[gris15]{.4pt}{1.6mm}{0pt}}
+
+% ---- Introducción de la parte (dorso de la portadilla) --------------------
+% Como una página de la Parte 0: sin cornisa ni pestaña, solo folio
+\newcommand\IntroduccionReconstrucciones[1]{% título
+  \clearpage\gdef\est@tipo{leyenda}\mx@marcaCont{}%
+  \pdfbookmark[1]{#1}{intro-reconstrucciones}%
+  \noindent\mx@inicioPieza[intro-reconstrucciones]{}%
+  {\sffamily\bfseries\fontsize{21}{25}\selectfont\color{tinta}#1}\par
+  \vspace{2.5mm}}
+
+% ---- Pistas y respuestas de la parte (al final) ---------------------------
+% Como \mx@PistasYRespuestasDe de la clase: pistas en recto y papel crema;
+% respuestas en papel blanco, que se fija tras el \clearpage (la última
+% página de pistas ya salió en crema). Etiquetas pistas:R, finpistas:R,
+% respuestas:R y finresp:R.
+\newcommand\PistasYRespuestasReconstrucciones{\mx@vaciarFigura
+  \mx@hayEntradasDe{\mx@semR}{%
+  \mx@recto[pistas]%
+  \gdef\est@tipo{rpistas}\gdef\mx@grupoActual{}%
+  \pdfbookmark[1]{Pistas}{rpistas}%
+  \noindent\mx@inicioPieza[pistas:R]{}%
+  {\sffamily\bfseries\fontsize{20}{24}\selectfont\color{tinta}Pistas y respuestas}%
+  \hspace{3mm}{\color{gris60}\fontsize{12}{12}\selectfont\faIcon{magnifying-glass}}%
+  \hfill{\fDatos\bfseries\color{azul}Reconstrucciones}\par
+  \vspace{2.2mm}%
+  \noindent{\fDatos\color{gris60}Leer una sola pista y volver a intentar el ejercicio; pasar a la
+    siguiente solo si es necesario. \mx@dondeRespuestas{R}}\par
+  \setlength\sepFila{3pt}%
+  \mx@paraCadaEntradaDe{\mx@semR}\mx@imprimirPista
+  \par\mx@pie{finpistas:R}{\mx@pieParte{\mx@pieRespuestasSemana{R}}}%
+  \clearpage\gdef\est@tipo{rrespuestas}\global\est@blancotrue
+  \gdef\mx@grupoActual{}%
+  \pdfbookmark[1]{Respuestas}{rrespuestas}%
+  \gdef\mx@inicioGrupo{\mx@inicioPieza[respuestas:R]{}}%
+  \mx@paraCadaEntradaDe{\mx@semR}\mx@imprimirRespuesta
+  \par\nopagebreak\label{finresp:R}\clearpage\mx@vaciarEntradasDe{\mx@semR}}}
+\endinput

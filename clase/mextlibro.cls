@@ -1560,8 +1560,10 @@
    Este libro puede copiarse, imprimirse, modificarse, adaptarse y redistribuirse
    libremente, citando la obra original. Es gratuito y lo será siempre: ni el libro,
    ni su contenido, ni ninguna obra derivada pueden venderse ni cobrarse, y toda obra
-   derivada debe compartirse con esta misma licencia. La licencia cubre el contenido
-   original del libro; los enunciados oficiales pertenecen al MEXT.\par\vspace{1.2mm}%
+   derivada debe compartirse con esta misma licencia. \SiReconstrucciones{La licencia cubre el contenido
+   original del libro, no los enunciados: los oficiales pertenecen al MEXT, y los reconstruidos se
+   reproducen con el crédito de quienes los compilaron.}{La licencia cubre el contenido
+   original del libro; los enunciados oficiales pertenecen al MEXT.}\par\vspace{1.2mm}%
    \textbf{Contacto.} \href{mailto:\mx@contacto}{\color{azul}\mx@contacto}\par}%
   \clearpage}
 \newcommand\TituloPreliminar[2]{% etiqueta, título
@@ -1602,6 +1604,9 @@
     \mx@paginaBlanca[fin-preliminares]%
   \repeat
   \gdef\est@tipo{semana}}
+% Texto de la Parte 0 que cambia si el libro lleva la parte final:
+% \SiReconstrucciones{con la parte}{sin ella} (mextreconstruccion.sty la redefine)
+\providecommand\SiReconstrucciones[2]{#2}
 
 % ---------------------------------------------------------------------
 % 17. Al empezar el documento
