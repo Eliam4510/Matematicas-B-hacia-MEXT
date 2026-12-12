@@ -1,0 +1,50 @@
+% Figura de la solución · MEXT 2026 · Sección 2 (reconstrucción)
+% Parábola x^2 - 2xy + y^2 - 4x - 4y + 4 = 0, de foco A(1, 1) y directriz x + y = 0,
+% con la parametrización x = (u - r)^2, y = (u + r)^2, r = sqrt(2)/2 = 0.70711.
+% El intervalo de u va de x = 4 (u = -1.2929) a y = 9 (u = 2.2929).
+% Eje y = x (guía punteada), vértice V(1/2, 1/2), recta x = 2 (guía) con los
+% puntos (2, 0) y (2, 8), y la tangente y = 2x + 4 en (2, 8), de x = -1 a x = 2.5 (y = 9).
+% Misma escala en los dos ejes, 1 u = 6.5 mm (ventana x de -1 a 4, y de -1 a 9): los
+% ángulos se conservan y el eje y = x se ve perpendicular a la directriz.
+% El rótulo V va a la izquierda del vértice, entre la rama superior y los ejes,
+% con fondo de papel sobre la guía del eje.
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=6.5mm, y=6.5mm,
+  xmin=-1, xmax=4, ymin=-1, ymax=9,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-2mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.06)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.04)}, anchor=south, inner sep=1pt},
+]
+% eje de la parábola y = x (guía punteada)
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:-0.8,-0.8) -- (axis cs:3.6,3.6);
+% recta x = 2 (guía punteada) entre los dos puntos
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:2,0) -- (axis cs:2,8);
+% directriz x + y = 0 (referencia: discontinua)
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-1:1, samples=2] {-x};
+% parábola (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=-1.2929:2.2929, samples=140, smooth, variable=\u]
+  ({(\u-0.70711)^2}, {(\u+0.70711)^2});
+% tangente y = 2x + 4 en (2, 8) (elemento buscado)
+\addplot[line width=.9pt, color=azul, domain=-1:2.5, samples=2] {2*x + 4}
+  node[pos=.14, sloped, above, inner sep=1.2pt, text=azul, font=\sffamily\fontsize{8}{9}\selectfont] {tangente};
+% puntos: foco y vértice (datos de la figura); (2, 0) y (2, 8) (resultados)
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:1,1) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:0.5,0.5) circle[radius=.6mm];
+\fill[color=azul] (axis cs:2,0) circle[radius=.65mm];
+\fill[color=azul] (axis cs:2,8) circle[radius=.65mm];
+% rótulos
+\node[anchor=north east, inner sep=1.2pt] at (axis cs:0,0) {O};
+\node[anchor=west, inner sep=1.5pt] at (axis cs:1.08,1.25) {$\mathrm{A}$};
+\node[anchor=east, inner sep=.3pt, fill=papel] at (axis cs:0.36,0.316) {$\mathrm{V}$};
+\node[anchor=north, inner sep=1.6pt] at (axis cs:2,-0.15) {$(2, 0)$};
+\node[anchor=west, inner sep=1.6pt] at (axis cs:2.12,7.8) {$(2, 8)$};
+\node[anchor=north west, inner sep=1pt, text=gris60, font=\sffamily\fontsize{8}{9}\selectfont] at (axis cs:-1,-1.1) {directriz};
+\end{axis}
+\end{tikzpicture}%

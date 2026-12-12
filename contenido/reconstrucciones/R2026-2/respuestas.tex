@@ -1,0 +1,29 @@
+% =====================================================================
+%  Pistas y respuestas · R20 · MEXT 2026 · Sección 2 (R2026-2) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Igualar los cuadrados de las dos distancias. La distancia de un punto $(s, t)$ a la recta $x + y - k = 0$ es $\lvert s + t - k \rvert / \sqrt{2}$.}
+\Pista{En (2), una de las dos raíces se conoce de antemano: el punto de (1) cumple la igualdad con ese valor de $k$.}
+\Pista{En (4), ordenar la ecuación de (3) en $y$, despejar con la fórmula de segundo grado la rama que contiene el punto y derivarla.}
+\Respuesta[La casilla \cnum{5} admite cualquier forma equivalente de la ecuación, por ejemplo $(x - y)^2 = 16(y + 1)$.]{\Valor{1}{$-6$}\Valor{2}{14}\Valor{3}{0}\Valor{4}{24}\Valor{5}{$x^{2} - 2xy + y^{2} - 16y - 16 = 0$}\Valor{6}{$\dfrac{5}{3}$}}
+\begin{Cuenta}
+\F{\M{\mathrm{AP} = \sqrt{(4 + 3)^2 + (0 - 1)^2} = \sqrt{50} = 5\sqrt{2}}}{$\mathrm{A}(-3, 1)$ y $\mathrm{P}(4, 0)$}
+\F{\M{d(\mathrm{P}, l) = \dfrac{\lvert 4 + 0 - k \rvert}{\sqrt{2}}}}{distancia a $x + y - k = 0$}
+\F{\M{\lvert 4 - k \rvert = 10}, de donde $k = -6$ o $k = 14$}{se multiplica por $\sqrt{2}$}
+\F{Con $k = -6$ y $\mathrm{P} = (4, y)$: \M{2\left[49 + (y - 1)^2\right] = (y + 10)^2}}{el valor menor que $4$; se igualan los cuadrados}
+\F{\M{2y^2 - 4y + 100 = y^2 + 20y + 100}}{se desarrolla}
+\F{$y^2 - 24y = y\,(y - 24) = 0$: $y = 0$ o $y = 24$}{$y = 0$ es el punto de (1)}
+\F{\M{2\left[(x + 3)^2 + (y - 1)^2\right] = (x + y + 6)^2}}{lugar con $k = -6$}
+\F{\M{x^2 - 2xy + y^2 - 16y - 16 = 0}}{se desarrolla: casilla \cnum{5}}
+\F{\M{y^2 - (2x + 16)\,y + x^2 - 16 = 0}}{ecuación ordenada en $y$}
+\F{\Ini{y}{= x + 8 \pm \sqrt{(x + 8)^2 - (x^2 - 16)}}}{fórmula de segundo grado}
+\F{\Sig{= x + 8 \pm 4\sqrt{x + 5}}}{$16x + 80 = 16(x + 5)$}
+\F{En $x = 4$: $y = 12 \pm 12$. El punto $(4, 24)$ está en la rama $y = x + 8 + 4\sqrt{x + 5}$}{la otra rama da $(4, 0)$}
+\F{\M{y' = 1 + \dfrac{2}{\sqrt{x + 5}}, \qquad y'(4) = 1 + \dfrac{2}{3} = \dfrac{5}{3}}}{casilla \cnum{6}}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{1}{3}$}{se derivó la rama inferior, $y = x + 8 - 4\sqrt{x + 5}$, que pasa por $(4, 0)$ y no por $(4, 24)$: su pendiente en $x = 4$ es $1 - \frac{2}{3}$.}
+\end{SolucionPractica}

@@ -1,0 +1,18 @@
+{
+  "id": "R2026-2",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "GEO.BISEC",
+    "GEO.CONICA",
+    "CAL.TANGEN"
+  ],
+  "problemas_citados": [
+    "B2025-1-3"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: la Solución, de la Estrategia a «Lo que te llevas», ocupa unas 4.1 páginas en la vista previa compuesta (0.67 de la primera, dos completas, 0.76 de la cuarta y 0.66 de la quinta, porque el recuadro de la Trampa no cabe en el resto de la cuarta; la práctica empieza en la página siguiente), por encima del tope de 3 de un largo (ESTANDAR §8), porque la Solución fija y justifica la lectura de «k < 2» (con otro k los valores cambian), despeja las dos ramas del lugar para justificar cuál contiene el punto de (4) y comprueba la tangente, y la Discusión da la familia completa con sus casos k = 4 y k = 2 (A en la directriz), los elementos de la parábola de eje oblicuo, la propiedad de la tangente como bisectriz con su prueba y la derivación implícita con su punto excluido (0, 2). La Solución tiene 26 renglones (5, 6, 5 y 10 por inciso), dentro de los 15–36 orientativos. La Estrategia ocupa 13 líneas en el ancho lateral que deja la figura (6–10 orientativas) porque recorre los cuatro incisos con la herramienta de cada uno. La Trampa ocupa 10 líneas (5–8 orientativas) porque nombra la fórmula de la distancia completa y la curva que resulta sin el denominador. La solución de la gemela tiene 13 renglones (4–12 orientativos) porque desarrolla las dos ramas del lugar y la derivada de la que contiene el punto, como la Solución. La cara A ocupa dos páginas: el enunciado de cuatro incisos con seis casillas, la nota de reconstrucción y la traducción no dejan sitio en la primera para la instrucción y las rayas de respuesta. Gemela: A(−3, 1) y P = (4, 0) conservan √2·AP entero (k = −6 o 14, uno a cada lado de k = −2, que pondría A en la recta), la raíz y = 0 de (2) conocida de antemano y un radicando 16(x + 5) que es cuadrado perfecto en x = 4; su enunciado deja explícitas las dos lecturas que en el original fija la nota."
+}

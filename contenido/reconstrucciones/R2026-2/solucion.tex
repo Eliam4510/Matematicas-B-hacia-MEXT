@@ -1,0 +1,119 @@
+% =====================================================================
+%  Cara B · R20 · MEXT 2026 · Sección 2 (R2026-2) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Modelo: contenido/oficiales/B2012-2/.
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+\FiguraLateral[Parábola de foco $\mathrm{A}(1, 1)$ y directriz $x + y = 0$ (discontinua), con su eje $y = x$ (punteado) y su vértice $\mathrm{V}\left(\frac{1}{2}, \frac{1}{2}\right)$. Los puntos $(2, 0)$ y $(2, 8)$ están en la recta $x = 2$; la tangente en $(2, 8)$ es $y = 2x + 4$.]{solucion}
+\begin{Estrategia}
+Se estudian los puntos que equidistan de $\mathrm{A}(1, 1)$ y de la recta $l\colon x + y = k$: primero con $\mathrm{P}$ fijo, para hallar $k$; después, el lugar completo y su pendiente en un punto. MEXT evalúa la fórmula de la distancia de un punto a una recta (\VerHerramienta{GEO.BISEC}) y si se reconoce en el lugar \idea{la parábola de foco $\mathrm{A}$ y directriz $l$} (\VerHerramienta{GEO.CONICA}). Las dos distancias son no negativas: igualarlas equivale a igualar sus cuadrados, y así desaparecen la raíz y el valor absoluto. La directriz es oblicua y la ecuación conserva un término en $xy$, de modo que no hay forma canónica que leer. Para la pendiente se despeja $y$ en la rama que contiene el punto y se deriva.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Los valores de $k$}
+\begin{Cuenta}
+\F{\M{\mathrm{AP} = \sqrt{(2 - 1)^2 + (0 - 1)^2} = \sqrt{2}}}{distancia entre $\mathrm{A}(1, 1)$ y $\mathrm{P}(2, 0)$}
+\F{\M{d(\mathrm{P}, l) = \dfrac{\lvert 2 + 0 - k \rvert}{\sqrt{1^2 + 1^2}} = \dfrac{\lvert 2 - k \rvert}{\sqrt{2}}}}{$l\colon x + y - k = 0$; distancia de un punto a una recta (\VerHerramienta{GEO.BISEC})}
+\F{\M{\sqrt{2} = \dfrac{\lvert 2 - k \rvert}{\sqrt{2}} \iff \lvert 2 - k \rvert = 2}}{se multiplica por $\sqrt{2}$}
+\F{$2 - k = 2$ o $2 - k = -2$, de donde $k = 0$ o $k = 4$}{los dos signos del valor absoluto}
+\F{Casillas \cnum{1} y \cnum{2}: $0$ y $4$}{en orden creciente}
+\end{Cuenta}
+
+\Parte{(2)}{Los puntos de abscisa $2$}
+La condición «$k < 2$» no fija por sí sola un número, y con otro $k$ los valores de $y$ cambian: con $k = 1$, por ejemplo, la misma cuenta da $y = 3 \pm \sqrt{6}$. Como dice la nota de reconstrucción, $k$ es uno de los dos valores hallados en (1), y el único menor que $2$ es $k = 0$. La recta es, pues, $l\colon x + y = 0$.
+\begin{Cuenta}
+\F{\M{\mathrm{AP}^2 = (2 - 1)^2 + (y - 1)^2 = y^2 - 2y + 2}}{$\mathrm{P} = (2, y)$}
+\F{\M{d(\mathrm{P}, l)^2 = \dfrac{(2 + y)^2}{2}}}{$l\colon x + y = 0$}
+\F{\M{\mathrm{AP} = d(\mathrm{P}, l) \iff 2\,(y^2 - 2y + 2) = (y + 2)^2}}{distancias no negativas: se igualan los cuadrados}
+\F{\M{2y^2 - 4y + 4 = y^2 + 4y + 4 \iff y^2 - 8y = 0}}{se desarrolla y se reduce}
+\F{$y\,(y - 8) = 0$, de donde $y = 0$ o $y = 8$}{factor común}
+\F{Casillas \cnum{3} y \cnum{4}: $0$ y $8$}{en orden creciente}
+\end{Cuenta}
+La raíz $y = 0$ se podía anticipar: $(2, 0)$ es el punto $\mathrm{P}$ de (1), y $k = 0$ es uno de los valores para los que ese punto cumple la igualdad.
+
+\Parte{(3)}{El lugar geométrico}
+\begin{Cuenta}
+\F{\M{\mathrm{AP}^2 = (x - 1)^2 + (y - 1)^2, \qquad d(\mathrm{P}, l)^2 = \dfrac{(x + y)^2}{2}}}{$\mathrm{P} = (x, y)$ y $l\colon x + y = 0$}
+\F{\M{\mathrm{AP} = d(\mathrm{P}, l) \iff 2\left[(x - 1)^2 + (y - 1)^2\right] = (x + y)^2}}{distancias no negativas: se igualan los cuadrados}
+\F{\Ini{2x^2 - 4x + 2 + 2y^2 - 4y + 2}{= x^2 + 2xy + y^2}}{se desarrollan los dos miembros}
+\F{\M{x^2 - 2xy + y^2 - 4x - 4y + 4 = 0}}{todo al primer miembro: casilla \cnum{5}}
+\F{En $(2, 0)$: $4 - 0 + 0 - 8 - 0 + 4 = 0$. En $(2, 8)$: $4 - 32 + 64 - 8 - 32 + 4 = 0$}{los puntos de (1) y (2) están en el lugar}
+\end{Cuenta}
+El lugar es la parábola de foco $\mathrm{A}$ y directriz $l$ (\VerHerramienta{GEO.CONICA}). Su eje es la perpendicular a $l$ por $\mathrm{A}$, la recta $y = x$, y por eso la ecuación conserva el término $-2xy$.
+
+\Parte{(4)}{La pendiente en $(2, 8)$}
+Según la nota, la razón de cambio es la pendiente $dy/dx$ del lugar de (3) en $(2, y_0)$, con $y_0 = 8$. El lugar no es la gráfica de una función, porque sobre $x = 2$ tiene dos puntos: se ordena la ecuación en $y$ y se despeja la rama que contiene $(2, 8)$.
+\begin{Cuenta}
+\F{\M{y^2 - 2(x + 2)\,y + (x - 2)^2 = 0}}{ecuación de (3) ordenada en $y$; $x^2 - 4x + 4 = (x - 2)^2$}
+\F{\M{y = x + 2 \pm \sqrt{(x + 2)^2 - (x - 2)^2} = x + 2 \pm 2\sqrt{2x}}}{fórmula de segundo grado; $(x + 2)^2 - (x - 2)^2 = 8x$}
+\F{Hay puntos solo con $x \ge 0$. Con $x > 0$, las dos ramas distan $4\sqrt{2x} > 0$}{el radicando $8x$ no puede ser negativo}
+\F{En $x = 2$: $y = 4 \pm 4$. El punto $(2, 8)$ está en la rama $y = x + 2 + 2\sqrt{2x}$}{la otra rama da $(2, 0)$}
+\F{\M{y' = 1 + 2\sqrt{2}\cdot\dfrac{1}{2\sqrt{x}} = 1 + \dfrac{\sqrt{2}}{\sqrt{x}}}}{derivada de la rama superior, con $x > 0$}
+\F{\M{y'(2) = 1 + \dfrac{\sqrt{2}}{\sqrt{2}} = 2}}{pendiente en $x = 2$: casilla \cnum{6}}
+\end{Cuenta}
+Como comprobación, la recta de pendiente $2$ por $(2, 8)$ toca el lugar solo en ese punto:
+\begin{Cuenta}
+\F{\M{y = 2(x - 2) + 8 = 2x + 4}}{recta tangente por $(2, 8)$ (\VerHerramienta{CAL.TANGEN})}
+\F{\M{x^2 - 2x(2x + 4) + (2x + 4)^2 - 4x - 4(2x + 4) + 4}}{se sustituye $y = 2x + 4$ en el primer miembro de (3)}
+\F{\SigA{= x^2 - 4x + 4 = (x - 2)^2}}{se desarrolla y se reduce}
+\F{Raíz doble $x = 2$: el único punto común es $(2, 8)$}{la recta toca el lugar sin cortarlo}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La casilla \cnum{5} admite cualquier forma equivalente de la ecuación: un múltiplo no nulo de la dada, o los mismos términos en otro orden o agrupados, como $(x - y)^2 = 4(x + y - 1)$.]{\Valor{1}{0}\Valor{2}{4}\Valor{3}{0}\Valor{4}{8}\Valor{5}{$x^{2} - 2xy + y^{2} - 4x - 4y + 4 = 0$}\Valor{6}{2}}
+
+\begin{Discusion}
+\Apartado{Generalización}Con la misma recta $l\colon x + y = k$ y un $k$ cualquiera, igualar los cuadrados da la familia completa de lugares:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{2\left[(x - 1)^2 + (y - 1)^2\right] = (x + y - k)^2}}{$\mathrm{AP}^2 = d(\mathrm{P}, l)^2$}
+\F{\M{x^2 - 2xy + y^2 + (2k - 4)(x + y) + 4 - k^2 = 0}}{se desarrolla}
+\F{Con $k = 0$: $x^2 - 2xy + y^2 - 4x - 4y + 4 = 0$}{la casilla \cnum{5}}
+\F{Con $k = 4$ y $x = 2$: $4 - 4y + y^2 + 4(2 + y) - 12 = y^2$, que solo se anula en $y = 0$}{la otra solución de (1)}
+\F{Con $k = 2$: $(x - y)^2 = 0$, es decir, la recta $y = x$}{$\mathrm{A}$ está en $l$}
+\end{Cuenta}
+Así, con $k = 4$ el inciso (2) tendría un único valor, y no dos como con $k = 0$; con $k = 2$, el lugar degenera en la perpendicular a $l$ por $\mathrm{A}$. Que $\mathrm{A}$ no esté en $l$ es la hipótesis que asegura una parábola.
+
+\Apartado{La matemática detrás}Una parábola es el conjunto de los puntos que equidistan de un punto, el foco, y de una recta que no lo contiene, la directriz. Las formas canónicas de las cónicas (\VerHerramienta{GEO.CONICA}) suponen los ejes de la cónica paralelos a los coordenados; en la parábola, eso deja la directriz paralela a un eje coordenado, como en \VerProblema{B2025-1-3}, donde el foco $(0, p)$ se lee en la forma canónica $x^2 = 4py$. Aquí la directriz es oblicua y se aplica la definición, como en el ejemplo de «Cuándo no sirve» de esa Herramienta. Los elementos de la parábola se leen en la figura:
+% verif: limpiar
+\begin{Cuenta}
+\F{El pie de la perpendicular desde $\mathrm{A}$ a $l\colon x + y = 0$ es el origen $\mathrm{O}$; el eje es $y = x$}{$\overrightarrow{\mathrm{OA}} = (1, 1)$ es normal a $l$}
+\F{Vértice: punto medio de $\mathrm{A}$ y $\mathrm{O}$, $\mathrm{V}\left(\dfrac{1}{2}, \dfrac{1}{2}\right)$}{equidista del foco y de la directriz}
+\F{Parte de segundo grado: $x^2 - 2xy + y^2 = (x - y)^2$}{la misma para todo $k$ de la Generalización}
+\F{Con $y = 0$: $x^2 - 4x + 4 = (x - 2)^2 = 0$}{el eje $x$ toca la parábola en $(2, 0)$}
+\end{Cuenta}
+Por eso, en la rama inferior $y = x + 2 - 2\sqrt{2x}$, la pendiente en $(2, 0)$ es $1 - \sqrt{2}/\sqrt{2} = 0$. Por la simetría respecto del eje $y = x$, el eje $y$ toca la parábola en $(0, 2)$.
+
+\Apartado{Método directo y método general}La pendiente de (4) sale también de la geometría de la parábola, sin derivar. Sea $\mathrm{P}$ un punto de la parábola distinto del vértice y sea $\mathrm{H}$ el pie de la perpendicular desde $\mathrm{P}$ a la directriz. Como $\mathrm{PA} = \mathrm{PH}$, la tangente en $\mathrm{P}$ es la bisectriz del ángulo $\mathrm{APH}$ (\VerHerramienta{GEO.BISEC}). La razón: esa bisectriz es la mediatriz de $\mathrm{AH}$, y todo otro punto $\mathrm{Q}$ de ella cumple $\mathrm{QA} = \mathrm{QH} > d(\mathrm{Q}, l)$, porque $\mathrm{H}$ solo es el pie de la perpendicular para los puntos de la recta $\mathrm{PH}$. La recta solo tiene en común con la parábola el punto $\mathrm{P}$, y todos sus demás puntos quedan fuera de ella.
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · parábola de foco y directriz conocidos, en un punto distinto del vértice}
+\begin{Cuenta}
+\F{Con $\mathrm{P} = (2, 8)$: \M{\mathrm{H} = (2, 8) - 5\,(1, 1) = (-3, 3)}}{pie en $x + y = 0$: se resta $\frac{2 + 8}{2}\,(1, 1)$}
+\F{\M{\overrightarrow{\mathrm{PA}} = (-1, -7), \qquad \overrightarrow{\mathrm{PH}} = (-5, -5)}}{las dos de longitud $5\sqrt{2}$}
+\F{\M{\overrightarrow{\mathrm{PA}} + \overrightarrow{\mathrm{PH}} = (-6, -12)}, de pendiente $\dfrac{-12}{-6} = 2$}{dirección de la bisectriz}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · curva dada por una ecuación polinómica en $x$ e $y$}
+En la Solución se despeja la rama. Sin despejar, se deriva la ecuación de (3) respecto de $x$, con $y$ función de $x$ (regla de la cadena):
+\begin{Cuenta}
+\F{\M{2x - 2y - 2xy' + 2yy' - 4 - 4y' = 0}}{derivada de $x^2 - 2xy + y^2 - 4x - 4y + 4$}
+\F{\M{y' = \dfrac{y - x + 2}{y - x - 2}}, si $y - x \neq 2$}{se despeja $y'$}
+\F{En $(2, 8)$: $y' = \dfrac{8}{4} = 2$}{coincide con la Solución}
+\end{Cuenta}
+La fórmula no vale donde $y - x = 2$, que en el lugar es solo el punto $(0, 2)$: allí la tangente es el eje $y$ y la pendiente no existe. El método directo exige conocer el foco y la directriz; el general sirve para cualquier ecuación polinómica en $x$ e $y$, en los puntos en que el coeficiente de $y'$ no se anula.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Se toma $d(\mathrm{P}, l) = \lvert x + y \rvert$ y se igualan los cuadrados: $(x - 1)^2 + (y - 1)^2 = (x + y)^2$, es decir, $xy + x + y - 1 = 0$.}
+\DondeError{Falta el denominador de la fórmula de la distancia: la de un punto $(x, y)$ a la recta $ax + by + c = 0$ vale $\lvert ax + by + c \rvert / \sqrt{a^2 + b^2}$. Con $a = b = 1$, el denominador es $\sqrt{2}$, y $d(\mathrm{P}, l)^2 = (x + y)^2/2$. Sin él se iguala $\mathrm{AP}$ con $\sqrt{2}\,d(\mathrm{P}, l)$, y la curva es otra: la hipérbola $(x + 1)(y + 1) = 2$.}
+\Comprobacion{El punto $(2, 0)$ cumple la igualdad con $k = 0$, así que tiene que estar en el lugar; en $xy + x + y - 1$ da $0 + 2 + 0 - 1 = 1 \neq 0$. Además, la parte de segundo grado de la ecuación de toda parábola de directriz $x + y = k$ es un múltiplo no nulo de $(x - y)^2$, y la de $xy + x + y - 1$ es $xy$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Sean $g\colon ax + by + c = 0$ una recta, con $a^2 + b^2 \neq 0$, y $\mathrm{F}(u, v)$ un punto. Los puntos $\mathrm{P}(x, y)$ que cumplen $\mathrm{PF} = d(\mathrm{P}, g)$ son las soluciones de la ecuación $(a^2 + b^2)\left[(x - u)^2 + (y - v)^2\right] = (ax + by + c)^2$. Si $\mathrm{F}$ no está en $g$, forman la parábola de foco $\mathrm{F}$ y directriz $g$, y en esa ecuación, con todo en el primer miembro, la parte de segundo grado es $(bx - ay)^2$; si $\mathrm{F}$ está en $g$, forman la recta perpendicular a $g$ por $\mathrm{F}$.
+\Regla Si la ecuación de una curva es $y^2 + \beta(x)\,y + \gamma(x) = 0$, con $\beta$ y $\gamma$ polinomios, la fórmula de segundo grado da dos ramas $y = -\frac{\beta(x)}{2} \pm \sqrt{\Delta(x)}$, con $\Delta = \frac{\beta^2}{4} - \gamma$. Donde $\Delta(x) > 0$, cada punto de la curva está en una sola rama, y la pendiente es la derivada de esa rama. Donde $\Delta(x) = 0$ las dos ramas se juntan y el punto se estudia aparte (en esta parábola, $(0, 2)$, con tangente vertical).
+\Regla En una parábola de foco $\mathrm{F}$ y directriz $g$, sean $\mathrm{P}$ un punto distinto del vértice y $\mathrm{H}$ el pie de la perpendicular desde $\mathrm{P}$ a $g$. La tangente en $\mathrm{P}$ es la bisectriz del ángulo $\mathrm{FPH}$, y como $\mathrm{PF} = \mathrm{PH}$, su dirección es $\overrightarrow{\mathrm{PF}} + \overrightarrow{\mathrm{PH}}$.
+\end{LoQueTeLlevas}

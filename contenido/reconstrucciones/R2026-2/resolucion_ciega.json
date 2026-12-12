@@ -1,0 +1,28 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "0",
+        "4",
+        "0",
+        "8",
+        "x^{2} - 2xy + y^{2} - 4x - 4y + 4 = 0",
+        "2"
+      ],
+      "notas": "En (1), AP = sqrt(2) y d = |2 - k|/sqrt(2), así que |2 - k| = 2 y k = 0 o 4. En (2), k < 2 da k = 0. Con P = (2, y), 1 + (y - 1)^2 = (y + 2)^2/2 se reduce a y^2 - 8y = 0, es decir, y = 0 o 8. En (3), AP^2 = d^2 da 2[(x - 1)^2 + (y - 1)^2] = (x + y)^2, escrita como (x - y)^2 - 4(x + y) + 4 = 0; desarrollada, x^2 - 2xy + y^2 - 4x - 4y + 4 = 0. En (4), se deriva implícitamente: 2(x - y)(1 - y') - 4(1 + y') = 0. En (2, 8), x - y = -6, así que -12(1 - y') - 4 - 4y' = 0 y y' = 2. El punto (2, 8) cumple la ecuación del lugar geométrico."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "0",
+        "4",
+        "0",
+        "8",
+        "x^{2} - 2xy + y^{2} - 4x - 4y + 4 = 0",
+        "2"
+      ],
+      "notas": "(1) Con P = (2, 0): AP = sqrt(2) y d(P, l) = |2 - k|/sqrt(2); al igualar, |2 - k| = 2, de donde k = 0 o k = 4. (2) Según la nota, se toma k = 0 (recta x + y = 0); con P = (2, y): 2[1 + (y - 1)^2] = (y + 2)^2, es decir, y^2 - 8y = 0, así que y = 0 o y = 8. (3) Para P = (x, y) con k = 0: 2[(x - 1)^2 + (y - 1)^2] = (x + y)^2, que al desarrollar da x^2 - 2xy + y^2 - 4x - 4y + 4 = 0 (parábola de foco A y directriz x + y = 0). (4) Derivando implícitamente: y' = (y - x + 2)/(y - x - 2); en (2, 8) resulta 8/4 = 2. La casilla 5 admite formas equivalentes, como (x - y)^2 = 4(x + y - 1). La lectura de «k < 2» como k = 0 depende de la nota de reconstrucción; sin ella, el lugar geométrico dependería de k."
+    }
+  ]
+}
