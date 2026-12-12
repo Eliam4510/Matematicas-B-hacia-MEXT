@@ -97,7 +97,7 @@ def iguales(a, b):
 
 
 def claves_ajenas():
-    """Formas canónicas y variantes legibles de las claves del corpus."""
+    """Formas canónicas y variantes legibles de las claves del corpus y de las reconstrucciones."""
     claves = []
     for fila in C.leer_csv(C.DATOS / "problemas.csv"):
         canonica = [valor_tex(x) for x in fila["clave"].split(" | ") if x.strip()]
@@ -119,6 +119,12 @@ def claves_ajenas():
                     v = _simple(linea)
                     valores.append(v if v is not None else valor_tex(linea))
                 claves.append((f"R{fila['MEXT_Year']}-{fila['Problem']}", valores))
+    # Claves de las reconstrucciones del libro: el cotejo no depende del corpus de fuera del repositorio.
+    import reconstrucciones as R
+    for fila in R.leer():
+        canonica = [valor_tex(x) for x in R.clave(fila)]
+        if canonica:
+            claves.append((fila["id"], canonica))
     return claves
 
 
@@ -151,9 +157,11 @@ def _valores_respuesta(cuerpo):
 def respuestas_practica():
     """Respuestas impresas en las prácticas del libro: [(origen, [valores])].
 
-    Origen «<ID>#k (tipo)»: el k-ésimo \\Respuesta del archivo de respuestas de un oficial o de un día 7."""
+    Origen «<ID>#k (tipo)»: el k-ésimo \\Respuesta del archivo de respuestas de un oficial, de una reconstrucción
+    o de un día 7."""
     from verif import _grupo, _opcional, _sin_comentarios
-    fuentes = sorted(C.OFICIALES.glob("*/respuestas.tex")) + sorted(C.SEMANAS.glob("*/respuestas_dia7.tex"))
+    fuentes = (sorted(C.OFICIALES.glob("*/respuestas.tex")) + sorted(C.SEMANAS.glob("*/respuestas_dia7.tex"))
+               + sorted(C.RECONSTRUCCIONES.glob("*/respuestas.tex")))
     res = []
     for ruta in fuentes:
         texto = _sin_comentarios(ruta.read_text(encoding="utf-8"))
