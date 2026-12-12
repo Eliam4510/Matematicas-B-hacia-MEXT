@@ -1,0 +1,17 @@
+{
+  "id": "R2021-2",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "VEC.AREAS",
+    "VEC.PARAL"
+  ],
+  "problemas_citados": [
+    "B2009-3"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: la Solución ocupa unas 3.5 páginas, por encima del tope de 3 de un largo (ESTANDAR §8), porque la Solución justifica en renglones propios la ecuación de cada recta, la igualación de coeficientes con el determinante del sistema (punto único) y la condición de suma 1 para F, y la Discusión da la generalización con sus casos frontera (pq = 1, p = q = 1, signo del producto ab), la relación de Ceva con sus hipótesis y el método directo por pesos. El inciso (1) tiene 13 renglones (6–12 orientativos) y la Solución 19 en total (15–36 de ESTANDAR §8): hay que despejar dos parámetros y confirmar el resultado por la otra recta. La Estrategia ocupa unas 10 líneas en el ancho lateral que deja la figura (6–10 orientativas). Gemela: OC : CA = 5 : 2 y OD : DB = 2 : 1 conservan C y D interiores a sus lados, E interior y F dentro de AB, con coeficientes de denominador 11 y respuesta única."
+}

@@ -1,0 +1,30 @@
+% =====================================================================
+%  Pistas y respuestas · R5 · MEXT 2021 · Sección 2 (R2021-2) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Escribir $\overrightarrow{\mathrm{OC}}$ y $\overrightarrow{\mathrm{OD}}$ como fracciones de $\overrightarrow{\mathrm{OA}}$ y $\overrightarrow{\mathrm{OB}}$, y expresar $\overrightarrow{\mathrm{OE}}$ dos veces: sobre la recta $\mathrm{AD}$ y sobre la recta $\mathrm{BC}$, con un parámetro para cada una.}
+\Pista{Igualar los coeficientes de $\overrightarrow{\mathrm{OA}}$ y de $\overrightarrow{\mathrm{OB}}$ y resolver el sistema de dos ecuaciones en los dos parámetros.}
+\Pista{Para $\mathrm{F}$, escribir $\overrightarrow{\mathrm{OF}} = k\,\overrightarrow{\mathrm{OE}}$ y exigir que los dos coeficientes sumen $1$. La fracción de $\mathrm{AB}$ que se recorre desde $\mathrm{A}$ es el coeficiente de $\overrightarrow{\mathrm{OB}}$.}
+\Respuesta{\Valor{1}{$\dfrac{5}{11}$}\Valor{2}{$\dfrac{4}{11}$}\Valor{3}{$\dfrac{4}{5}$}}
+Sean $\vec{u} = \overrightarrow{\mathrm{OA}}$ y $\vec{v} = \overrightarrow{\mathrm{OB}}$, no paralelos.
+% verif dato: p = Rational(5, 7); q = Rational(2, 3)
+% verif: s = Rational(6, 11); t = Rational(7, 11); a = Rational(5, 11); b = Rational(4, 11); k = Rational(11, 9); r = Rational(4, 9)
+\begin{Cuenta}
+\F{\M{\overrightarrow{\mathrm{OC}} = \dfrac{5}{7}\,\vec{u}, \qquad \overrightarrow{\mathrm{OD}} = \dfrac{2}{3}\,\vec{v}}}{$\frac{5}{5 + 2}$ de $\mathrm{OA}$ y $\frac{2}{2 + 1}$ de $\mathrm{OB}$}
+\F{$\mathrm{E} \in \mathrm{AD}$: \M{\overrightarrow{\mathrm{OE}} = (1 - s)\,\vec{u} + \dfrac{2s}{3}\,\vec{v}}}{recta por $\mathrm{A}$ y $\mathrm{D}$}
+\F{$\mathrm{E} \in \mathrm{BC}$: \M{\overrightarrow{\mathrm{OE}} = \dfrac{5t}{7}\,\vec{u} + (1 - t)\,\vec{v}}}{recta por $\mathrm{B}$ y $\mathrm{C}$}
+\F{\M{1 - s = \dfrac{5t}{7}, \qquad \dfrac{2s}{3} = 1 - t}}{coeficientes de $\vec{u}$ y de $\vec{v}$}
+\F{\M{\begin{vmatrix} 1 & \frac{5}{7} \\[2pt] \frac{2}{3} & 1 \end{vmatrix} = 1 - \dfrac{5}{7}\cdot\dfrac{2}{3} = \dfrac{11}{21} \neq 0}}{solución única}
+\F{De la segunda, $t = 1 - \dfrac{2s}{3}$. En la primera: \M{1 - s = \dfrac{5}{7} - \dfrac{10s}{21}, \qquad \dfrac{11s}{21} = \dfrac{2}{7}}}{se despeja $s$}
+\F{\M{s = \dfrac{6}{11}, \qquad t = 1 - \dfrac{2}{3}\cdot\dfrac{6}{11} = \dfrac{7}{11}}}{valores de los parámetros}
+\F{\M{\overrightarrow{\mathrm{OE}} = \left(1 - \dfrac{6}{11}\right)\vec{u} + \dfrac{2}{3}\cdot\dfrac{6}{11}\,\vec{v} = \dfrac{5}{11}\,\vec{u} + \dfrac{4}{11}\,\vec{v}}}{con la recta $\mathrm{BC}$: $\frac{5}{7}\cdot\frac{7}{11} = \frac{5}{11}$ y $1 - \frac{7}{11} = \frac{4}{11}$}
+\F{\M{\overrightarrow{\mathrm{OF}} = k\,\overrightarrow{\mathrm{OE}}, \qquad \dfrac{5k}{11} + \dfrac{4k}{11} = \dfrac{9k}{11} = 1, \qquad k = \dfrac{11}{9}}}{los coeficientes de un punto de $\mathrm{AB}$ suman $1$}
+\F{\M{\overrightarrow{\mathrm{OF}} = \dfrac{5}{9}\,\vec{u} + \dfrac{4}{9}\,\vec{v}, \qquad r = \dfrac{4}{9}}}{$\mathrm{AF} = r\,\mathrm{AB}$, con $0 < r < 1$}
+\F{\M{\dfrac{\mathrm{AF}}{\mathrm{BF}} = \dfrac{r}{1 - r} = \dfrac{4/9}{5/9} = \dfrac{4}{5}}}{casilla \cnum{3}; coincide con $b/a$}
+\end{Cuenta}
+\SiSeObtuvo{$\dfrac{5}{4}$}{se leyó la razón en el orden de los coeficientes de $\overrightarrow{\mathrm{OF}}$ ($5$ y $4$). La fracción de $\mathrm{AB}$ recorrida desde $\mathrm{A}$ es el coeficiente de $\vec{v}$, de modo que $\mathrm{AF} : \mathrm{FB} = 4 : 5$.}
+\end{SolucionPractica}

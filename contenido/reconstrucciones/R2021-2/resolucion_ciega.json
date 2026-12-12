@@ -1,0 +1,22 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "\\dfrac{4}{9}",
+        "\\dfrac{1}{3}",
+        "\\dfrac{3}{4}"
+      ],
+      "notas": "Con O como origen, OC = (2/3)OA y OD = (3/5)OB. E en AD: OE = (1 - s)OA + (3s/5)OB. E en BC: OE = (2t/3)OA + (1 - t)OB. Igualando coeficientes: 1 - s = 2t/3 y 3s/5 = 1 - t, de donde s = 5/9 y t = 2/3, y OE = (4/9)OA + (1/3)OB. Como OE = (1/9)(4OA + 3OB), la recta OE corta AB en F = (4OA + 3OB)/7, que divide AB en AF : FB = 3 : 4, así que AF/BF = 3/4."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "\\dfrac{4}{9}",
+        "\\dfrac{1}{3}",
+        "\\dfrac{3}{4}"
+      ],
+      "notas": "Con OC : CA = 2 : 1 y OD : DB = 3 : 2 se tiene OC = (2/3)OA y OD = (3/5)OB. Un punto de AD es (1 - s)OA + (3s/5)OB y uno de BC es (2t/3)OA + (1 - t)OB; como OA y OB son independientes, t = 2/3 y s = 5/9, de modo que OE = (4/9)OA + (1/3)OB. F está en la recta OE y en AB: OF = k OE con suma de coeficientes igual a 1, k = 9/7 y OF = (4/7)OA + (3/7)OB. Por tanto AF : FB = 3 : 4 y AF/BF = 3/4. El teorema de Ceva lo confirma: 2 · (3/4) · (2/3) = 1."
+    }
+  ]
+}

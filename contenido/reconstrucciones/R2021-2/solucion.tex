@@ -1,0 +1,101 @@
+% =====================================================================
+%  Cara B · R5 · MEXT 2021 · Sección 2 (R2021-2) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Modelo: contenido/oficiales/B2012-2/.
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+\FiguraLateral[Los vértices $\mathrm{O}$, $\mathrm{A}$ y $\mathrm{B}$, y los puntos $\mathrm{C}$ y $\mathrm{D}$, son datos. Las rectas $\mathrm{AD}$ y $\mathrm{BC}$ (discontinuas) se cortan en $\mathrm{E}$, y la recta $\mathrm{OE}$ (azul) corta $\mathrm{AB}$ en $\mathrm{F}$. Los números junto a los lados dan las razones $\mathrm{OC} : \mathrm{CA} = 2 : 1$, $\mathrm{OD} : \mathrm{DB} = 3 : 2$ y $\mathrm{AF} : \mathrm{FB} = 3 : 4$.]{solucion}
+\begin{Estrategia}
+Se piden las coordenadas de $\mathrm{E}$ respecto de $\overrightarrow{\mathrm{OA}}$ y $\overrightarrow{\mathrm{OB}}$ y la razón en que la recta $\mathrm{OE}$ parte el lado $\mathrm{AB}$. MEXT evalúa la técnica estándar de vectores en un triángulo: \idea{escribir $\mathrm{E}$ dos veces}, una por cada recta y con un parámetro propio, e igualar coeficientes, porque $\overrightarrow{\mathrm{OA}}$ y $\overrightarrow{\mathrm{OB}}$ no son paralelos (\VerHerramienta{VEC.PARAL}). Para $\mathrm{F}$ se escribe $\overrightarrow{\mathrm{OF}} = k\,\overrightarrow{\mathrm{OE}}$ y se impone que $\mathrm{F}$ esté en la recta $\mathrm{AB}$, es decir, que los coeficientes sumen $1$; esos coeficientes dan la razón en que $\mathrm{F}$ divide el lado (\VerHerramienta{VEC.AREAS}). La relación de Ceva sirve de comprobación.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{La posición de $\mathrm{E}$}
+Sean $\vec{u} = \overrightarrow{\mathrm{OA}}$ y $\vec{v} = \overrightarrow{\mathrm{OB}}$. No son paralelos, porque $\mathrm{O}$, $\mathrm{A}$ y $\mathrm{B}$ son los vértices de un triángulo.
+% verif dato: p = Rational(2, 3); q = Rational(3, 5)
+\begin{Cuenta}
+\F{\M{\overrightarrow{\mathrm{OC}} = \dfrac{2}{3}\,\vec{u}, \qquad \overrightarrow{\mathrm{OD}} = \dfrac{3}{5}\,\vec{v}}}{$\mathrm{OC}$ es $\frac{2}{2 + 1}$ de $\mathrm{OA}$ y $\mathrm{OD}$ es $\frac{3}{3 + 2}$ de $\mathrm{OB}$}
+\F{\Ini[$\mathrm{E} \in \mathrm{AD}$:]{\overrightarrow{\mathrm{OE}}}{= (1 - s)\,\vec{u} + s\,\overrightarrow{\mathrm{OD}}}}{recta por $\mathrm{A}$ y $\mathrm{D}$, con $s \in \mathbb{R}$ (\VerHerramienta{VEC.PARAL})}
+\F{\Sig{= (1 - s)\,\vec{u} + \dfrac{3s}{5}\,\vec{v}}}{se sustituye $\overrightarrow{\mathrm{OD}}$}
+\F{\Ini[$\mathrm{E} \in \mathrm{BC}$:]{\overrightarrow{\mathrm{OE}}}{= (1 - t)\,\vec{v} + t\,\overrightarrow{\mathrm{OC}}}}{recta por $\mathrm{B}$ y $\mathrm{C}$, con $t \in \mathbb{R}$}
+\F{\Sig{= \dfrac{2t}{3}\,\vec{u} + (1 - t)\,\vec{v}}}{se sustituye $\overrightarrow{\mathrm{OC}}$}
+\F{\M{1 - s = \dfrac{2t}{3}, \qquad \dfrac{3s}{5} = 1 - t}}{la diferencia de las dos expresiones es nula y $\vec{u}$, $\vec{v}$ no son paralelos: cada coeficiente se anula}
+\F{\M{\begin{vmatrix} 1 & \frac{2}{3} \\[2pt] \frac{3}{5} & 1 \end{vmatrix} = 1 - \dfrac{2}{3}\cdot\dfrac{3}{5} = \dfrac{3}{5} \neq 0}}{el sistema en $s$ y $t$ tiene solución única: $\mathrm{AD}$ y $\mathrm{BC}$ no son paralelas}
+\end{Cuenta}
+% verif: s = Rational(5, 9); t = Rational(2, 3); a = Rational(4, 9); b = Rational(1, 3)
+\begin{Cuenta}
+\F{De la segunda ecuación, $t = 1 - \dfrac{3s}{5}$. En la primera: \M{1 - s = \dfrac{2}{3} - \dfrac{2s}{5}, \qquad \dfrac{3s}{5} = \dfrac{1}{3}}}{se despeja $s$}
+\F{\M{s = \dfrac{5}{9}, \qquad t = 1 - \dfrac{3}{5}\cdot\dfrac{5}{9} = \dfrac{2}{3}}}{valores de los parámetros}
+\F{\Ini{\overrightarrow{\mathrm{OE}}}{= \left(1 - \dfrac{5}{9}\right)\vec{u} + \dfrac{3}{5}\cdot\dfrac{5}{9}\,\vec{v}}}{$s = \frac{5}{9}$ en la recta $\mathrm{AD}$}
+\F{\Sig{= \dfrac{4}{9}\,\vec{u} + \dfrac{1}{3}\,\vec{v}}}{coincide con la recta $\mathrm{BC}$: $\frac{2}{3}\cdot\frac{2}{3} = \frac{4}{9}$ y $1 - \frac{2}{3} = \frac{1}{3}$}
+\F{Casillas \cnum{1} y \cnum{2}: $a = \dfrac{4}{9}$ y $b = \dfrac{1}{3}$}{los coeficientes de $\vec{u}$ y $\vec{v}$ son únicos}
+\F{\M{\dfrac{4}{9} > 0, \quad \dfrac{1}{3} > 0, \quad \dfrac{4}{9} + \dfrac{1}{3} = \dfrac{7}{9} < 1}}{$\mathrm{E}$ es interior al triángulo $\mathrm{OAB}$ (\VerHerramienta{VEC.AREAS})}
+\end{Cuenta}
+
+\Parte{(2)}{La razón $\mathrm{AF}/\mathrm{BF}$}
+% verif: k = Rational(9, 7); r = Rational(3, 7)
+\begin{Cuenta}
+\F{$\mathrm{F}$ está en la recta $\mathrm{OE}$, con $\overrightarrow{\mathrm{OE}} \neq \vec{0}$:\newline
+   \M{\overrightarrow{\mathrm{OF}} = k\,\overrightarrow{\mathrm{OE}} = \dfrac{4k}{9}\,\vec{u} + \dfrac{k}{3}\,\vec{v}}}{puntos alineados con $\mathrm{O}$, con $k \in \mathbb{R}$}
+\F{$\mathrm{F}$ está en la recta $\mathrm{AB}$:\newline
+   \M{\overrightarrow{\mathrm{OF}} = (1 - r)\,\vec{u} + r\,\vec{v}, \qquad \dfrac{4k}{9} = 1 - r, \quad \dfrac{k}{3} = r}}{recta por $\mathrm{A}$ y $\mathrm{B}$; coeficientes únicos}
+\F{\M{\dfrac{4k}{9} + \dfrac{k}{3} = \dfrac{7k}{9} = 1, \qquad k = \dfrac{9}{7}, \quad r = \dfrac{k}{3} = \dfrac{3}{7}}}{se suman las dos ecuaciones: los coeficientes de un punto de $\mathrm{AB}$ suman $1$}
+\F{\M{\overrightarrow{\mathrm{OF}} = \dfrac{4}{7}\,\vec{u} + \dfrac{3}{7}\,\vec{v}}}{con $k = \frac{9}{7}$}
+\F{\M{\overrightarrow{\mathrm{AF}} = r\,\overrightarrow{\mathrm{AB}}, \qquad \overrightarrow{\mathrm{FB}} = (1 - r)\,\overrightarrow{\mathrm{AB}}, \qquad 0 < \dfrac{3}{7} < 1}}{$\overrightarrow{\mathrm{OF}} = \vec{u} + r\,(\vec{v} - \vec{u})$; $\mathrm{F}$ cae dentro del lado $\mathrm{AB}$}
+\F{\M{\dfrac{\mathrm{AF}}{\mathrm{BF}} = \dfrac{r}{1 - r} = \dfrac{3/7}{4/7} = \dfrac{3}{4}}}{las longitudes son proporcionales a $r$ y $1 - r$, ambos positivos}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{4}{9}$}\Valor{2}{$\dfrac{1}{3}$}\Valor{3}{$\dfrac{3}{4}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Sean $\overrightarrow{\mathrm{OC}} = p\,\vec{u}$ y $\overrightarrow{\mathrm{OD}} = q\,\vec{v}$, con $0 < p < 1$ y $0 < q < 1$ ($\mathrm{C}$ y $\mathrm{D}$ interiores a sus lados). Aquí, $p = \frac{2}{3}$ y $q = \frac{3}{5}$. Las ecuaciones de la Solución pasan a ser $1 - s = p\,t$ y $q\,s = 1 - t$:
+% verif: limpiar
+% verif dato: p = Rational(2, 3); q = Rational(3, 5)
+\begin{Cuenta}
+\F{\M{\begin{vmatrix} 1 & p \\ q & 1 \end{vmatrix} = 1 - pq > 0}}{$0 < pq < 1$: $\mathrm{AD}$ y $\mathrm{BC}$ se cortan siempre en un único punto}
+\F{\M{s = \dfrac{1 - p}{1 - pq}, \qquad t = \dfrac{1 - q}{1 - pq}}}{se resuelve el sistema}
+\F{\M{a = \dfrac{p\,(1 - q)}{1 - pq}, \qquad b = \dfrac{q\,(1 - p)}{1 - pq}}}{$a = p\,t$ y $b = q\,s$}
+\F{\M{\dfrac{\mathrm{AF}}{\mathrm{BF}} = \dfrac{b}{a} = \dfrac{q\,(1 - p)}{p\,(1 - q)}}}{con $r = b/(a + b)$, se tiene $r/(1 - r) = b/a$}
+\F{Con $p = \dfrac{2}{3}$ y $q = \dfrac{3}{5}$: \M{a = \dfrac{4}{9}, \quad b = \dfrac{1}{3}, \quad \dfrac{\mathrm{AF}}{\mathrm{BF}} = \dfrac{3}{4}}}{coincide con la Solución}
+\end{Cuenta}
+La condición $pq \neq 1$ es la que asegura el punto único. Con $\mathrm{C} = \mathrm{A}$ y $\mathrm{D} = \mathrm{B}$, que da $p = q = 1$, las rectas $\mathrm{AD}$ y $\mathrm{BC}$ son la misma recta $\mathrm{AB}$ y $\mathrm{E}$ no queda determinado. Con $\mathrm{C}$ fuera del lado, por ejemplo $p = 2$ y $q = \frac{1}{2}$, se tiene $pq = 1$ y las dos rectas son paralelas distintas. La regla $\mathrm{AF}/\mathrm{BF} = b/a$ vale cuando $ab > 0$: con $a, b > 0$ ($\mathrm{E}$ interior al ángulo $\mathrm{AOB}$) o con $a, b < 0$ ($\mathrm{E}$ en el ángulo opuesto por el vértice), $\mathrm{F}$ cae dentro del lado $\mathrm{AB}$. Con $a$ y $b$ de signos opuestos, $\mathrm{F}$ cae fuera del lado y el cociente $b/a$, negativo, deja de ser la razón de longitudes, que vale $|b/a|$; si $a + b = 0$, la recta $\mathrm{OE}$ es paralela a $\mathrm{AB}$ y no existe $\mathrm{F}$.
+
+\Apartado{La matemática detrás}El teorema de Ceva dice que tres rectas trazadas desde los vértices de un triángulo a puntos interiores de los lados opuestos pasan por un mismo punto si y solo si el producto de las razones en que parten los lados, recorridos en un solo sentido, vale $1$. Geométricamente, un punto interior $\mathrm{E}$ reparte los tres lados con razones que no son independientes: dos de ellas fijan la tercera. Aquí las tres rectas son $\mathrm{AD}$, $\mathrm{BC}$ y $\mathrm{OF}$, que pasan por $\mathrm{E}$ por construcción:
+% verif: limpiar
+% verif dato: OC_CA = 2; BD_DO = Rational(2, 3)
+\begin{Cuenta}
+\F{\M{\dfrac{\mathrm{OC}}{\mathrm{CA}} = 2, \qquad \dfrac{\mathrm{BD}}{\mathrm{DO}} = \dfrac{2}{3}}}{$\mathrm{OC} : \mathrm{CA} = 2 : 1$ y $\mathrm{DB} : \mathrm{OD} = 2 : 3$}
+\F{\M{\dfrac{\mathrm{OC}}{\mathrm{CA}} \cdot \dfrac{\mathrm{AF}}{\mathrm{FB}} \cdot \dfrac{\mathrm{BD}}{\mathrm{DO}} = 1}}{Ceva, con $\mathrm{C}$, $\mathrm{F}$ y $\mathrm{D}$ interiores a los lados $\mathrm{OA}$, $\mathrm{AB}$ y $\mathrm{BO}$}
+\F{\M{2 \cdot \dfrac{\mathrm{AF}}{\mathrm{FB}} \cdot \dfrac{2}{3} = 1, \qquad \dfrac{\mathrm{AF}}{\mathrm{FB}} = \dfrac{3}{4}}}{se despeja; $\mathrm{FB} = \mathrm{BF}$}
+\end{Cuenta}
+Coincide con la Solución, sin parámetros. Además, la suma de coeficientes explica el paso clave: $\overrightarrow{\mathrm{OP}} = x\,\vec{u} + y\,\vec{v}$ está en la recta $\mathrm{AB}$ si y solo si $x + y = 1$, y está dentro del triángulo $\mathrm{OAB}$ si y solo si $x > 0$, $y > 0$ y $x + y < 1$. Como $\frac{7}{9} < 1$, $\mathrm{E}$ queda entre $\mathrm{O}$ y $\mathrm{AB}$, y estirar $\overrightarrow{\mathrm{OE}}$ por el factor $\frac{9}{7}$ lleva a $\mathrm{F}$.
+
+\Apartado{Método directo y método general}Si los datos son las razones en que dos rectas desde vértices distintos parten los lados opuestos, se asignan pesos a los vértices como en el reparto por áreas (\VerHerramienta{VEC.AREAS}), con cada razón leída al revés: $\mathrm{OC} : \mathrm{CA} = w_{\mathrm{A}} : w_{\mathrm{O}}$. Es el mismo reparto de pesos que en \VerProblema{B2009-3}, donde los datos son las áreas.
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · dos rectas desde vértices distintos a puntos interiores de los lados opuestos}
+% verif dato: wO = 2; wA = 4; wB = 3
+\begin{Cuenta}
+\F{$\mathrm{OC} : \mathrm{CA} = w_{\mathrm{A}} : w_{\mathrm{O}} = 2 : 1$ y $\mathrm{OD} : \mathrm{DB} = w_{\mathrm{B}} : w_{\mathrm{O}} = 3 : 2$; con $w_{\mathrm{O}} = 2$: $w_{\mathrm{A}} = 4$ y $w_{\mathrm{B}} = 3$}{pesos de los vértices $\mathrm{O}$, $\mathrm{A}$ y $\mathrm{B}$; $\mathrm{BC}$ y $\mathrm{AD}$ se cortan en el punto con esos pesos}
+\F{\M{\overrightarrow{\mathrm{OE}} = \dfrac{w_{\mathrm{A}}\,\vec{u} + w_{\mathrm{B}}\,\vec{v}}{w_{\mathrm{O}} + w_{\mathrm{A}} + w_{\mathrm{B}}} = \dfrac{4\,\vec{u} + 3\,\vec{v}}{9}}}{$\mathrm{O}$ es el origen: su vector es nulo}
+\F{\M{\dfrac{\mathrm{AF}}{\mathrm{BF}} = \dfrac{w_{\mathrm{B}}}{w_{\mathrm{A}}} = \dfrac{3}{4}}}{la recta $\mathrm{OE}$ parte $\mathrm{AB}$ en razón inversa a los pesos de sus extremos}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · la Solución, con cualquier posición de los puntos}
+El general no necesita que $\mathrm{C}$ y $\mathrm{D}$ estén dentro de los lados. Con $p = \frac{3}{2}$ ($\mathrm{C}$ más allá de $\mathrm{A}$) y $q = \frac{3}{5}$, las mismas ecuaciones dan $a = 6$ y $b = -3$. Leídas con signo, las razones dan $w_{\mathrm{A}}/w_{\mathrm{O}} = p/(1 - p) = -3$ y $w_{\mathrm{B}}/w_{\mathrm{O}} = q/(1 - q) = \frac{3}{2}$: un peso sale negativo y $\mathrm{C}$ deja de ser interior. Con los pesos con signo $(1, -3, \frac{3}{2})$, como las áreas con signo fuera del triángulo, la fórmula del método directo todavía da $\overrightarrow{\mathrm{OE}} = 6\,\vec{u} - 3\,\vec{v}$; pero la recta $\mathrm{OE}$ corta la recta $\mathrm{AB}$ en $\overrightarrow{\mathrm{OF}} = 2\,\vec{u} - \vec{v}$, con $r = -1$, fuera del lado. El método directo, pensado para pesos positivos y puntos dentro de los lados, ya no se aplica tal cual; la cuenta con parámetros sigue funcionando sin cambios.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{De $\overrightarrow{\mathrm{OF}} = \frac{4}{7}\,\vec{u} + \frac{3}{7}\,\vec{v}$ se lee la razón en el orden de los coeficientes: $\mathrm{AF} : \mathrm{FB} = 4 : 3$, y $\frac{\mathrm{AF}}{\mathrm{BF}} = \frac{4}{3}$.}
+\DondeError{Con $\overrightarrow{\mathrm{OF}} = (1 - r)\,\vec{u} + r\,\vec{v}$, la fracción del lado $\mathrm{AB}$ que se recorre desde $\mathrm{A}$ es $r$, el coeficiente de $\vec{v}$: $\mathrm{AF} = \frac{3}{7}\,\mathrm{AB}$ y $\mathrm{FB} = \frac{4}{7}\,\mathrm{AB}$. El coeficiente de un vértice mide cuánto se acerca $\mathrm{F}$ a él, no su distancia.}
+\Comprobacion{El coeficiente de $\vec{u}$ es $\frac{4}{7} > \frac{1}{2}$: $\mathrm{F}$ queda más cerca de $\mathrm{A}$ que de $\mathrm{B}$, así que $\mathrm{AF} < \mathrm{BF}$ y el cociente es menor que $1$. El valor $\frac{4}{3}$ lo pondría más cerca de $\mathrm{B}$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En un triángulo $\mathrm{OAB}$ ($\overrightarrow{\mathrm{OA}}$ y $\overrightarrow{\mathrm{OB}}$ no paralelos), sean $\overrightarrow{\mathrm{OC}} = p\,\overrightarrow{\mathrm{OA}}$ y $\overrightarrow{\mathrm{OD}} = q\,\overrightarrow{\mathrm{OB}}$. Las rectas $\mathrm{AD}$ y $\mathrm{BC}$ se escriben con un parámetro cada una y se igualan los coeficientes de $\overrightarrow{\mathrm{OA}}$ y $\overrightarrow{\mathrm{OB}}$. Se cortan en un único punto $\mathrm{E}$ si y solo si $pq \neq 1$, y entonces $\overrightarrow{\mathrm{OE}} =\dfrac{p(1 - q)}{1 - pq}\,\overrightarrow{\mathrm{OA}} + \dfrac{q(1 - p)}{1 - pq}\,\overrightarrow{\mathrm{OB}}$.
+\Regla Con $\overrightarrow{\mathrm{OA}}$ y $\overrightarrow{\mathrm{OB}}$ no paralelos, un punto $x\,\overrightarrow{\mathrm{OA}} + y\,\overrightarrow{\mathrm{OB}}$ está en la recta $\mathrm{AB}$ si y solo si $x + y = 1$. Si $\overrightarrow{\mathrm{OE}} = a\,\overrightarrow{\mathrm{OA}} + b\,\overrightarrow{\mathrm{OB}}$ con $a, b > 0$, la recta $\mathrm{OE}$ corta el lado $\mathrm{AB}$ en $\mathrm{F}$ con $\dfrac{\mathrm{AF}}{\mathrm{BF}} = \dfrac{b}{a}$: el numerador es el coeficiente del otro extremo, $\mathrm{B}$ ($b/a$, no $a/b$).
+\Regla Si $\mathrm{C}$, $\mathrm{F}$ y $\mathrm{D}$ son interiores a los lados $\mathrm{OA}$, $\mathrm{AB}$ y $\mathrm{BO}$, las rectas $\mathrm{AD}$, $\mathrm{BC}$ y $\mathrm{OF}$ concurren si y solo si $\dfrac{\mathrm{OC}}{\mathrm{CA}}\cdot\dfrac{\mathrm{AF}}{\mathrm{FB}}\cdot\dfrac{\mathrm{BD}}{\mathrm{DO}} = 1$.
+\end{LoQueTeLlevas}

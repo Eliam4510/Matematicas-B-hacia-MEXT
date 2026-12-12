@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=6.5mm,y=5mm,font=\fontsize{8.5}{10}\selectfont]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (5,1);
+  \coordinate (B) at (2,7);
+  \coordinate (C) at (3.3333333,0.6666667);
+  \coordinate (D) at (1.2,4.2);
+  \coordinate (E) at (2.8888889,2.7777778);
+  \coordinate (F) at (3.7142857,3.5714286);
+  \draw[tinta,line width=.7pt] (O)--(A)--(B)--cycle;
+  \draw[gris60,line width=.6pt,dash pattern=on 2.6pt off 1.8pt] (A)--(D) (B)--(C);
+  \draw[azul,line width=.9pt] (O)--(F);
+  \begin{scope}[gris60,font=\sffamily\fontsize{8}{9.6}\selectfont,inner sep=1.5pt]
+    \path (O)--(C) node[midway,below] {2};
+    \path (C)--(A) node[midway,below] {1};
+    \path (O)--(D) node[midway,left] {3};
+    \path (D)--(B) node[midway,left] {2};
+    \path (A)--(F) node[midway,right] {3};
+    \path (F)--(B) node[midway,above right] {4};
+  \end{scope}
+  \foreach \p/\pos in {O/below left,A/below right,B/above,C/below,D/left} {
+    \filldraw[fill=papel,draw=tinta] (\p) circle[radius=.6mm] node[\pos,inner sep=2pt] {$\mathrm{\p}$};
+  }
+  \fill[azul] (E) circle[radius=.65mm] node[right,inner sep=2.5pt] {$\mathrm{E}$};
+  \fill[azul] (F) circle[radius=.65mm] node[above right,inner sep=1.5pt] {$\mathrm{F}$};
+\end{tikzpicture}
