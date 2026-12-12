@@ -1,0 +1,18 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "2"
+      ],
+      "notas": "Para t > 0, e^{ln t} = t, porque la exponencial y el logaritmo natural son funciones inversas. Entonces 2 = e^{ln t} = t, así que t = 2. Comprobación: e^{ln 2} = 2."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "2"
+      ],
+      "notas": "La exponencial natural y el logaritmo natural son funciones inversas: para todo t > 0 se cumple e^{ln t} = t. La ecuación 2 = e^{ln t} se reduce entonces a 2 = t. El valor t = 2 es positivo, así que está en el dominio de ln t y es válido. La resolución de la ecuación sobre los reales positivos con SymPy da el conjunto {2}."
+    }
+  ]
+}

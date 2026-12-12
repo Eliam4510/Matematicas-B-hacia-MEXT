@@ -1,0 +1,56 @@
+% =====================================================================
+%  Cara B · R26 · MEXT 2027 · Sección 1 · Pregunta 6 (R2027-1-6) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: es una ecuación con logaritmos
+%  (ESTANDAR §9).
+%  «% verif: …» declara los resultados, que verificar.py confirma con
+%  V.confirmar.
+% =====================================================================
+\begin{Estrategia}
+El exponente de $e$ es $\ln t$, el logaritmo natural de la incógnita. MEXT evalúa si se reconoce que la exponencial de base $e$ y el logaritmo natural son funciones inversas: \idea{$e^{\ln t} = t$ para todo $t > 0$}, el caso $b = e$ de $b^{\log_b x} = x$, válida para toda base $b > 0$ con $b \neq 1$ y todo $x > 0$ (\VerHerramienta{LOG.PROP}). Se fija primero el dominio, $t > 0$, porque $\ln t$ solo existe ahí; la identidad convierte la ecuación en $2 = t$, y al final se comprueba que ese valor está en el dominio.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{Dominio: $t > 0$}{$\ln t$ solo existe para $t$ positivo}
+\F{Para todo $t > 0$: $e^{\ln t} = t$}{$b^{\log_b x} = x$ con $b = e$}
+\F{La ecuación $2 = e^{\ln t}$ equivale a $2 = t$}{se sustituye $e^{\ln t}$ por $t$}
+% verif: t = 2
+\F{$t = 2 > 0$: el valor está en el dominio}{se cumple $t > 0$}
+\F{Comprobación: $e^{\ln 2} = 2$}{se sustituye en la ecuación}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{2}}
+
+\begin{Discusion}
+\Apartado{Generalización}Si el primer miembro es un número real $c$ cualquiera y el exponente es $k\ln t$, con $k$ real no nulo, la ecuación $c = e^{k\ln t}$ se resuelve igual. Con $t > 0$:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{e^{k\ln t} = \left(e^{\ln t}\right)^k = t^k}}{potencia de una potencia}
+\F{Si $c \le 0$, no hay solución}{$e^{k\ln t} > 0$ para todo $t > 0$}
+\F{Si $c > 0$, la única solución es $t = c^{1/k}$}{$t \mapsto t^k$ es estrictamente monótona en $(0, \infty)$}
+\F{Aquí $c = 2$ y $k = 1$: $t = 2^{1/1} = 2$}{la solución del problema}
+\end{Cuenta}
+Con $c > 0$ y $k$ par, la ecuación $t^k = c$ tiene además la raíz negativa $-c^{1/k}$, que el dominio $t > 0$ descarta. Con $k = 0$ la regla no vale: $e^{0 \cdot \ln t} = 1$ para todo $t > 0$, de modo que $c = 1$ admite infinitas soluciones y cualquier otro $c$, ninguna.
+
+\Apartado{La matemática detrás}La función $y \mapsto e^y$ lleva los reales a los positivos, y $\ln$ es su inversa, de los positivos a los reales. Las dos composiciones dan la identidad, pero en dominios distintos:
+\begin{Cuenta}
+\F{$\ln\left(e^y\right) = y$ para todo $y$ real}{$e^y > 0$: el logaritmo siempre existe}
+\F{$e^{\ln t} = t$ solo para $t > 0$}{$\ln t$ no existe si $t \le 0$}
+\end{Cuenta}
+Por eso la ecuación $-2 = e^{\ln t}$ no tiene solución, aunque la identidad $e^{\ln t} = t$, aplicada sin mirar el dominio, daría $t = -2$. La misma lectura entre forma exponencial y forma logarítmica sirve en \VerProblema{B2023-1-1}, donde $\log_{81} X = \frac{5}{8}$ equivale a $X = 81^{5/8}$, y la identidad $2^{\log_2 v} = v$, para $v > 0$, elimina el logaritmo en \VerProblema{B2015-1-3}.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{De $2 = e^{\ln t}$ se despeja el exponente pasando la base al otro miembro: $\ln t = e^2$, de donde $t = e^{e^2}$.}
+\DondeError{Para despejar $u$ en $e^u = 2$ se aplica la inversa de la exponencial, el logaritmo natural: $u = \ln 2$, no $e^2$. Entonces $\ln t = \ln 2$ y, como $\ln$ es inyectiva, $t = 2$.}
+\Comprobacion{Sustituir en la ecuación. Con $t = 2$, $e^{\ln 2} = 2$; con $t = e^{e^2}$, $e^{\ln t} = e^{e^2} > e^7 > 1000$, muy lejos de $2$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para $b > 0$ con $b \neq 1$: $\log_b\left(b^y\right) = y$ para todo $y$ real, pero $b^{\log_b x} = x$ solo para $x > 0$, porque $\log_b x$ no existe si $x \le 0$. En una ecuación con $\ln t$ se fija primero $t > 0$.
+\Regla Con $k$ real, $k \neq 0$, la ecuación $c = e^{k\ln t}$ equivale a $t^k = c$ con $t > 0$: tiene una sola solución, $t = c^{1/k}$, si $c > 0$, y ninguna si $c \le 0$.
+\end{LoQueTeLlevas}

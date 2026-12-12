@@ -1,0 +1,23 @@
+% =====================================================================
+%  Pistas y respuestas · R26 · MEXT 2027 · Sección 1 · Pregunta 6 (R2027-1-6) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Fijar primero el dominio: $\ln t$ solo existe para $t > 0$.}
+\Pista{El coeficiente $2$ del exponente pasa al argumento del logaritmo: $2\ln t = \ln t^2$ para $t > 0$, y entonces $e^{\ln w} = w$, válida para todo $w > 0$, elimina la exponencial.}
+\Pista{De las dos raíces de $t^2 = 6$, solo una cumple $t > 0$.}
+\Respuesta{\Valor{1}{$\sqrt{6}$}}
+\begin{Cuenta}
+\F{Dominio: $t > 0$}{$\ln t$ solo existe para $t$ positivo}
+\F{\M{e^{2\ln t} = e^{\ln t^2} = t^2}}{$2\ln t = \ln t^2$ para $t > 0$; $e^{\ln w} = w$ con $w = t^2 > 0$}
+\F{La ecuación $6 = e^{2\ln t}$ equivale a $t^2 = 6$ con $t > 0$}{se sustituye $e^{2\ln t}$}
+\F{$t^2 = 6$ tiene las raíces $\sqrt{6}$ y $-\sqrt{6}$}{}
+\F{$-\sqrt{6} < 0$ queda fuera del dominio: $t = \sqrt{6}$}{solo vale $t > 0$}
+\F{Comprobación: $e^{2\ln\sqrt{6}} = e^{\ln 6} = 6$}{$2\ln\sqrt{6} = \ln 6$, pues $\left(\sqrt{6}\right)^2 = 6$}
+\end{Cuenta}
+\SiSeObtuvo{$t = \pm\sqrt{6}$}{se resolvió $t^2 = 6$ sin el dominio. $\ln\left(-\sqrt{6}\right)$ no existe, y la casilla recibe solo $\sqrt{6}$.}
+\SiSeObtuvo{$t = 3$}{se tomó $e^{2\ln t} = 2t$, pero el factor $2$ está en el exponente, y entonces $e^{2\ln t} = \left(e^{\ln t}\right)^2 = t^2$, no $2t$.}
+\end{SolucionPractica}
