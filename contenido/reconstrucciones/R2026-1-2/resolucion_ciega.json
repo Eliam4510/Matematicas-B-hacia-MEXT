@@ -1,0 +1,22 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "4",
+        "-1",
+        "-2"
+      ],
+      "notas": "Las raíces de f son -1 ± sqrt(6), irracionales y distintas. Como g, mónico de grado 3, tiene las dos, g(x) = (x^2 + 2x - 5)(x - c). El término independiente de g es (-5)(-c) = 5c = -10, así que c = -2 y la tercera raíz es -2. Al desarrollar, (x^2 + 2x - 5)(x + 2) = x^3 + 4x^2 - x - 10, luego a = 4 y b = -1."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "4",
+        "-1",
+        "-2"
+      ],
+      "notas": "El discriminante de f es 24 > 0: sus dos raíces son distintas y, si g las tiene, f divide a g. Al ser ambos mónicos, g(x) = (x^2 + 2x - 5)(x - r), con r la tercera raíz. Del término independiente, 5r = -10 y r = -2. Desarrollando (x^2 + 2x - 5)(x + 2) = x^3 + 4x^2 - x - 10 se obtienen a = 4 y b = -1. Comprobación con las relaciones entre raíces y coeficientes: la suma de las raíces es -2 + (-2) = -4 = -a y el producto es (-5)(-2) = 10 = -(-10)."
+    }
+  ]
+}
