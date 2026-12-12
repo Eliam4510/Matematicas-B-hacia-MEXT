@@ -1,0 +1,20 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "b",
+        "2"
+      ],
+      "notas": "a/b = 101^100/100^101 = 1.01^100/100, luego log(a/b) = 100 log 1.01 - 2 = 0.43 - 2 = -1.57. Como es negativo, a/b < 1 y el mayor es b. Además a/b = 10^0.43 · 10^(-2). Con los datos, 3 log 3 - 1 = 0.4313 = log 2.7, de modo que 0.43 ≈ log 2.7 y 10^0.43 queda un poco por debajo de 2.7, cerca de 2.69: a/b ≈ 0.0269, y la segunda cifra después del punto es 2. Concuerda con el valor exacto 1.01^100 = 2.7048..., a/b = 0.02705... Duda de lectura: la casilla 1 se responde con la letra b; si se esperara la expresión, sería su valor, 100^101."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "b",
+        "2"
+      ],
+      "notas": "log a = 100 log 101 = 100(2 + log 1.01) = 200.43 y log b = 101 log 100 = 202: el mayor es b. log(a/b) = 200.43 - 202 = -1.57 = -2 + 0.43, es decir, a/b = 10^0.43 · 10^(-2). Para acotar 10^0.43: log 2.7 = 3 log 3 - 1 = 0.4313 > 0.43 y log(2.7/1.01) = 0.4313 - 0.0043 = 0.4270 < 0.43, así que 2.673 < 10^0.43 < 2.7 (en particular, entre 2 y 3). Por tanto a/b = 0.026... y la segunda cifra decimal es 2. En aritmética exacta, a/b = 0.0270481..., con la misma segunda cifra, aunque la tercera difiere (6 frente a 7). Dudas de lectura: «the largest one» se entiende como la letra b, no como el valor 100^101; la respuesta solo cambiaría si «second digit» se leyera como segunda cifra significativa."
+    }
+  ]
+}

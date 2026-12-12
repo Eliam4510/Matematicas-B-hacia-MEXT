@@ -1,0 +1,82 @@
+% =====================================================================
+%  Cara B · R17 · MEXT 2026 · Sección 1 · Pregunta 3 (R2026-1-3) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: logaritmos y cifras (ESTANDAR §9).
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+% verif dato: a = 101**100; b = 100**101
+\begin{Estrategia}
+Las dos casillas dependen del cociente $a/b$: si es menor que $1$, el mayor es $b$, y su segunda cifra decimal se lee en la parte entera y la mantisa de $\log_{10}(a/b)$ (\VerHerramienta{LOG.DIG}). MEXT evalúa la comparación de potencias enormes con logaritmos (\VerHerramienta{LOG.COMPAR}) y la lectura de las cifras de un número menor que $1$, de logaritmo negativo. Como $101 = 100 \cdot 1.01$, \idea{el cociente es $1.01^{100}/100$}, y su logaritmo solo pide el dato $\log_{10} 1.01$. Su mantisa, cercana a $0.43$, cae entre $\log_{10} 2$ y $\log_{10} 3$; al final se certifica que el redondeo de los datos no cambia ninguna casilla.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{\M{\dfrac{a}{b} = \dfrac{101^{100}}{100^{101}} = \dfrac{1}{100}\left(\dfrac{101}{100}\right)^{100} = \dfrac{1.01^{100}}{100}}}{$100^{101} = 100 \cdot 100^{100}$}
+\F{\Ini{\log_{10}\dfrac{a}{b}}{= 100\log_{10} 1.01 - \log_{10} 100}}{logaritmo de un cociente y de una potencia (\VerHerramienta{LOG.PROP})}
+\F{\Sig{= 100\log_{10} 1.01 - 2}}{$\log_{10} 100 = 2$}
+\F{\Sig{\approx 100 \cdot 0.0043 - 2 = -1.57}}{dato $\log_{10} 1.01 \approx 0.0043$}
+\F{$\log_{10}(a/b) < 0$, de donde $a/b < 1$ y, como $b > 0$, $a < b$: el mayor es $b$}{$\log_{10}$ creciente (\VerHerramienta{LOG.COMPAR})}
+\end{Cuenta}
+Para la segunda casilla se separan la parte entera y la mantisa de ese logaritmo negativo.
+% verif: r = 100*log(101/100, 10)
+\begin{Cuenta}
+\F{Sea $r = 100\log_{10} 1.01 \approx 0.43$. Entonces $\log_{10}(a/b) = -2 + r$, con $0 \le r < 1$}{característica $-2$, mantisa $r$}
+\F{\M{\dfrac{a}{b} = 10^{-2 + r} = 10^{r} \cdot 10^{-2}}}{definición de $\log_{10}$}
+\F{$\log_{10} 2 \approx 0.3010 < 0.43 < 0.4771 \approx \log_{10} 3$, de donde $2 < 10^{r} < 3$}{valores centrales; $t \mapsto 10^{t}$ creciente}
+\F{$0.02 < a/b < 0.03$: tras el punto, la primera cifra es $0$ y la segunda, $2$}{se multiplica por $10^{-2}$}
+\end{Cuenta}
+\Entrada{Certificación del redondeo.}Cada dato de cuatro decimales tiene error $\le 0.00005$; en $r = 100\log_{10} 1.01$ ese error se multiplica por $100$.
+\begin{Cuenta}
+\F{$0.00425 \le \log_{10} 1.01 \le 0.00435$, luego $0.425 \le r \le 0.435$}{error $\le 0.00005$; por $100$}
+\F{$\log_{10} 2 \le 0.30105 < 0.425$ y $0.435 < 0.47705 \le \log_{10} 3$}{datos con su error; holguras $> 0.04$}
+\F{Luego $\log_{10} 2 < r < \log_{10} 3$ con certeza, y $\log_{10}(a/b) = r - 2 \le 0.435 - 2 < 0$}{ninguna casilla cambia}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La casilla \cnum{1} se llena con la letra $b$, que designa el número mayor (es decir, $100^{101}$).]{\Valor{1}{$b$}\Valor{2}{$2$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Con $n = 100$, los números del problema son $(n + 1)^n$ y $n^{n+1}$. Su cociente es $(1 + 1/n)^n$ entre $n$, y para todo entero $n \ge 1$ se cumple $2 \le (1 + 1/n)^n < 3$ (apartado 2). De ahí, para un entero $n \ge 1$ cualquiera:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\dfrac{(n + 1)^n}{n^{n+1}} = \dfrac{1}{n}\left(1 + \dfrac{1}{n}\right)^n < \dfrac{3}{n} \le 1} si $n \ge 3$}{el mayor es $n^{n+1}$}
+\F{$n = 1$: $2^1 = 2 > 1 = 1^2$; $n = 2$: $3^2 = 9 > 8 = 2^3$}{con $n \le 2$ gana $(n + 1)^n$}
+\F{Si $n = 10^k$ con $k \ge 1$ entero: \M{2 \cdot 10^{-k} \le \dfrac{(n + 1)^n}{n^{n+1}} < 3 \cdot 10^{-k}}}{$k - 1$ ceros tras el punto y luego la cifra $2$}
+\end{Cuenta}
+Con $k = 2$ se recupera el problema: la segunda cifra es $2$ sin los logaritmos dados. Para otros valores de $n$ el cociente solo queda entre $2/n$ y $3/n$, y esas cotas pueden no bastar: con $n = 50$ son $0.04$ y $0.06$, y la segunda cifra queda sin fijar.
+
+\Apartado{La matemática detrás}La potencia $1.01^{100}$ es el término $n = 100$ de la sucesión $(1 + 1/n)^n$, que tiende al número $e = 2.718\ldots$, la base del logaritmo natural. Dos desigualdades la encierran para todo entero $n \ge 1$:
+\begin{Cuenta}
+\F{Para todo real $x \ge 0$: $(1 + x)^n \ge 1 + nx$. Con $x = \frac{1}{n}$: \M{\left(1 + \dfrac{1}{n}\right)^n \ge 1 + 1 = 2}}{Bernoulli: los demás términos del binomio son $\ge 0$}
+\F{Para todo real $x > 0$: $\ln(1 + x) < x$. Con $x = \frac{1}{n}$: \M{n\ln\left(1 + \dfrac{1}{n}\right) < 1}}{$x - \ln(1 + x)$ vale $0$ en $x = 0$ y su derivada $\frac{x}{1 + x}$ es $> 0$}
+\F{\M{\left(1 + \dfrac{1}{n}\right)^n = e^{n\ln(1 + 1/n)} < e^1 < 3}}{$t \mapsto e^{t}$ creciente}
+\end{Cuenta}
+Geométricamente, la desigualdad de Bernoulli dice que, para $x \ge 0$, la gráfica de $(1 + x)^n$ no baja de su recta tangente en $(0, 1)$, de pendiente $n$, que es la gráfica de $1 + nx$; la segunda, que para $x > 0$ la gráfica de $\ln(1 + x)$ queda estrictamente por debajo de su tangente en el origen, de pendiente $1$, que es la gráfica de $x$.
+% verif: limpiar
+% verif dato: a = 101**100; b = 100**101
+Aquí el valor exacto de la mantisa es $r = 0.4321\ldots$, cerca de $\log_{10} e = 0.4342\ldots$: el cociente vale $a/b = 0.02704\ldots$, casi $e/100$. La lectura de las cifras con la mantisa es la de \VerProblema{B2019-1-6}, que pide el número de cifras y la primera cifra de $6^{100}$; aquí el número es menor que $1$, y la característica negativa, $-2$, dice cuántos ceros siguen al punto.
+
+\Apartado{Método directo y método general}La Generalización con $n = 100$ da las dos casillas sin los datos:
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · solo para $(n + 1)^n$ frente a $n^{n+1}$ con $n = 10^k$, $k \ge 1$}
+\begin{Cuenta}
+\F{\M{\dfrac{a}{b} = \dfrac{1.01^{100}}{100}, \qquad 2 \le 1.01^{100} < 3}}{apartado 2 con $n = 100$}
+\F{\M{0.02 \le \dfrac{a}{b} < 0.03}: casillas $b$ y $2$}{se divide entre $100$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · logaritmos con los datos, como en la Solución}
+Sirve con bases y exponentes cualesquiera, como $6^{100}$ en \VerProblema{B2019-1-6}, a cambio de certificar el redondeo. Con números pequeños, como los cuatro valores de \VerProblema{B2025-1-1}, basta elevar a potencias enteras; con exponentes del orden de $100$, esas potencias no se calculan a mano y el camino general son los logaritmos.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $\log_{10}(a/b) \approx -1.57$ está entre $-2$ y $-1$, la primera cifra tras el punto es $0$. La siguiente se lee en la parte decimal, $0.57$, que está entre $\log_{10} 3 \approx 0.4771$ y $\log_{10} 4 = 2\log_{10} 2 \approx 0.6020$: $a/b = 0.03\ldots$ y la segunda cifra es $3$.}
+\DondeError{Con un logaritmo negativo no entero, la mantisa es $1$ menos sus decimales: hay que escribir $-1.57 = -2 + 0.43$, un entero más un número de $[0, 1)$. La mantisa es $0.43 = 1 - 0.57$, y da la cifra $2$ (\VerHerramienta{LOG.DIG}).}
+\Comprobacion{El cociente es $a/b = 1.01^{100}/100$, y $1.01^{100}$ está entre $2$ y $3$ (apartado 2 de la Discusión): $a/b$ empieza por $0.02$, no por $0.03$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $0 < y < 1$ y $\log_{10} y = -m + s$ con $m$ entero y $0 \le s < 1$, entonces $y = 10^{s} \cdot 10^{-m}$: tras el punto hay $m - 1$ ceros, y la primera cifra no nula es el dígito $d$ con $\log_{10} d \le s < \log_{10}(d + 1)$. Si además $\log_{10} y$ no es entero, $s = 1 - f$, con $f$ la parte decimal de $|\log_{10} y|$: $-1.57 = -2 + 0.43$ y $s = 0.43 = 1 - 0.57$; los decimales $0.57$ no se leen.
+\Regla Para todo entero $n \ge 1$, $2 \le (1 + 1/n)^n < 3$; por eso $(n + 1)^n < n^{n+1}$ si $n \ge 3$, y la desigualdad se invierte con $n = 1$ y $n = 2$.
+\end{LoQueTeLlevas}

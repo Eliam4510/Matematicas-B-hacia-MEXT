@@ -1,0 +1,28 @@
+% =====================================================================
+%  Pistas y respuestas · R17 · MEXT 2026 · Sección 1 · Pregunta 3 (R2026-1-3) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{$51 = 50 \cdot 1.02$: escribir el cociente $a/b$ como $1.02^{50}$ entre $50$.}
+\Pista{$\log_{10}(a/b) = 50\log_{10} 1.02 - \log_{10} 50$, con $\log_{10} 50 = 2 - \log_{10} 2$; su signo da la casilla \cnum{1}.}
+\Pista{Escribir $\log_{10}(a/b) = -2 + r$ con $0 \le r < 1$ y comparar la mantisa $r$ con los logaritmos de los dígitos que salen de los datos: $\log_{10} 4 = 2\log_{10} 2$, $\log_{10} 5 = 1 - \log_{10} 2$, $\log_{10} 6 = \log_{10} 2 + \log_{10} 3$.}
+\Respuesta{\Valor{1}{$b$}\Valor{2}{$5$}}
+% verif dato: a = 51**50; b = 50**51
+% verif: r = 50*log(51/50, 10) - log(50, 10) + 2
+\begin{Cuenta}
+\F{\M{\dfrac{a}{b} = \dfrac{51^{50}}{50^{51}} = \dfrac{1}{50}\left(\dfrac{51}{50}\right)^{50} = \dfrac{1.02^{50}}{50}}}{$50^{51} = 50 \cdot 50^{50}$}
+\F{\M{\log_{10} 50 = \log_{10}\dfrac{100}{2} = 2 - \log_{10} 2 \approx 1.6990}}{$50 = 100/2$}
+\F{\Ini{\log_{10}\dfrac{a}{b}}{= 50\log_{10} 1.02 - \log_{10} 50}}{logaritmo de un cociente}
+\F{\Sig{\approx 50 \cdot 0.0086 - 1.6990 = -1.269}}{datos}
+\F{$\log_{10}(a/b) < 0$: $a/b < 1$ y $a < b$; el mayor es $b$}{$\log_{10}$ creciente; $b > 0$}
+\F{Sea $r = \log_{10}(a/b) + 2 \approx 0.731$, con $0 \le r < 1$: \M{\dfrac{a}{b} = 10^{r} \cdot 10^{-2}}}{característica $-2$}
+\F{$\log_{10} 5 = 1 - \log_{10} 2 \approx 1 - 0.3010 = 0.6990$ y\newline
+   $\log_{10} 6 = \log_{10} 2 + \log_{10} 3 \approx 0.3010 + 0.4771 = 0.7781$}{umbrales con los datos}
+\F{$0.6990 < 0.731 < 0.7781$: $5 < 10^{r} < 6$ y $0.05 < a/b < 0.06$; la segunda cifra es $5$}{valores centrales}
+\F{Redondeo: $50\log_{10} 1.02$ y $\log_{10} 50$ tienen error $\le 0.0025$ y $\le 0.00005$, luego $0.7284 < r < 0.7337$}{holguras $> 0.029$ con los dos umbrales}
+\end{Cuenta}
+\SiSeObtuvo{$1$}{se leyó la segunda cifra en la parte decimal de $-1.269$, que es $0.269 < \log_{10} 2$. La mantisa es $-1.269 + 2 = 0.731$.}
+\end{SolucionPractica}
