@@ -1,0 +1,18 @@
+{
+  "id": "R2027-1-5",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "GEO.CIRREC",
+    "GEO.G3D",
+    "CUA.VIETA"
+  ],
+  "problemas_citados": [
+    "B2018-1-6"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: compuesta por la clase, la cara B, de la Estrategia a «Lo que te llevas», ocupa unas 3.15 páginas (0.8 + 1 + 0.85 + 0.5, medidas en las PNG compuestas; la Trampa no cabe al pie de la tercera y pasa entera a la cuarta), por encima del tope de 2 de un corto de nivel 3 (ESTANDAR §8), porque además de la cuenta justifica que el origen está entre los dos cortes de cada eje (sin ello la fórmula del volumen puede no valer) y la descomposición del octaedro en dos pirámides, y la Discusión da la generalización en el caso general con un contraejemplo por hipótesis (origen fuera de la esfera, diagonales oblicuas), la potencia del origen con su signo y el método directo con la cuerda 2√(r² − d²) en los tres ejes. La Solución tiene 14 renglones, dentro de los 8–14 de nivel 3. La Estrategia ocupa 14 líneas (medidas en la PNG compuesta), por encima de las 5–8 orientativas, porque va en el ancho de 8 columnas que deja la figura lateral, enlaza las dos casillas con sus dos herramientas y define σ y h en la fórmula del volumen. Gemela: centro K(1, 5, 6) y radio 9 conservan lo que aprovecha la solución: el origen está dentro de la esfera (1 + 25 + 36 = 62 < 81), así que los dos cortes de cada eje tienen signos opuestos y el octaedro tiene sus diagonales perpendiculares concurrentes en un punto interior a las tres, y el producto de los radicandos de las cuerdas, 20 · 44 · 55 = 220^2, es un cuadrado perfecto, de modo que el volumen es racional (880/3) aunque ninguna diagonal lo sea."
+}

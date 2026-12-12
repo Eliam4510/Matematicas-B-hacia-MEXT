@@ -1,0 +1,91 @@
+% =====================================================================
+%  Cara B · R25 · MEXT 2027 · Sección 1 · Pregunta 5 (R2027-1-5) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Figura lateral: geometría del espacio
+%  (ESTANDAR §9); va en la solución porque sus coordenadas dan la clave.
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+% verif dato: r = 5
+\FiguraLateral[Los seis cortes con los ejes (en azul), $\mathrm{A}$, $\mathrm{C}$ y $\mathrm{E}$ en la parte negativa de cada eje; el origen $\mathrm{O}$ queda dentro de las tres diagonales $\mathrm{AB}$, $\mathrm{CD}$ y $\mathrm{EF}$. Las aristas ocultas, discontinuas; $\mathrm{K}$, el centro de la esfera.]{solucion}
+\begin{Estrategia}
+La esfera corta cada eje en dos puntos; la casilla \cnum{1} pide la distancia entre los dos cortes del eje $x$, y la \cnum{2}, el volumen del sólido que forman los seis cortes. MEXT evalúa dos cosas: escribir la ecuación de la esfera, que es la de la circunferencia (\VerHerramienta{GEO.CIRREC}) con una coordenada más, y ver que el octaedro tiene \idea{sus tres diagonales sobre los ejes}, perpendiculares entre sí. En cada eje se anulan las otras dos coordenadas y queda una ecuación de segundo grado cuyas raíces son los cortes. Si el origen queda entre los dos cortes de cada eje, el plano $z = 0$ parte el octaedro en dos pirámides con la misma base, y $V = \frac{1}{3}\sigma h$, con $\sigma$ el área de la base y $h$ la altura (\VerHerramienta{GEO.G3D}), da el volumen.
+\end{Estrategia}
+
+\begin{Solucion}
+El enunciado no dice cuál de los dos cortes de cada eje es $\mathrm{A}$, $\mathrm{C}$ o $\mathrm{E}$; ni las longitudes ni el octaedro dependen de esa elección. Se nombra primero el corte de coordenada menor.
+\begin{Cuenta}
+\F{La esfera es el conjunto de los puntos a distancia $5$ de $\mathrm{K}(1, 2, 3)$:\newline
+   \M{(x - 1)^2 + (y - 2)^2 + (z - 3)^2 = 25}}{la ecuación de la circunferencia con una coordenada más}
+\F{Eje $x$ ($y = z = 0$): $(x - 1)^2 + 4 + 9 = 25$, de donde $(x - 1)^2 = 12$}{se anulan las otras dos coordenadas}
+\F{$x = 1 \pm 2\sqrt{3}$: $\mathrm{A}(1 - 2\sqrt{3}, 0, 0)$ y $\mathrm{B}(1 + 2\sqrt{3}, 0, 0)$}{$\sqrt{12} = 2\sqrt{3}$}
+\F{\M{\mathrm{AB} = (1 + 2\sqrt{3}) - (1 - 2\sqrt{3}) = 4\sqrt{3}}}{casilla \cnum{1}}
+\F{Eje $y$ ($x = z = 0$): $(y - 2)^2 = 25 - 1 - 9 = 15$, de donde $y = 2 \pm \sqrt{15}$ y $\mathrm{CD} = 2\sqrt{15}$}{$\mathrm{C}(0, 2 - \sqrt{15}, 0)$, $\mathrm{D}(0, 2 + \sqrt{15}, 0)$}
+\F{Eje $z$ ($x = y = 0$): $(z - 3)^2 = 25 - 1 - 4 = 20$, de donde $z = 3 \pm 2\sqrt{5}$ y $\mathrm{EF} = 4\sqrt{5}$}{$\mathrm{E}(0, 0, 3 - 2\sqrt{5})$, $\mathrm{F}(0, 0, 3 + 2\sqrt{5})$}
+\end{Cuenta}
+Para el volumen importa dónde queda el origen $\mathrm{O}$ respecto de los cortes:
+\begin{Cuenta}
+\F{$2\sqrt{3} > 1$, $\sqrt{15} > 2$ y $2\sqrt{5} > 3$, pues $12 > 1$, $15 > 4$ y $20 > 9$}{se comparan los cuadrados}
+\F{$1 - 2\sqrt{3} < 0$, $2 - \sqrt{15} < 0$ y $3 - 2\sqrt{5} < 0$: $\mathrm{O}$ está entre los dos cortes de cada eje}{los otros tres cortes son positivos}
+\end{Cuenta}
+Así, $\mathrm{AB}$, $\mathrm{CD}$ y $\mathrm{EF}$ son perpendiculares dos a dos y se cortan en $\mathrm{O}$, interior a las tres: son las diagonales del octaedro, cuyas ocho caras son los triángulos con un vértice en cada eje. $\mathrm{A}$, $\mathrm{C}$, $\mathrm{B}$ y $\mathrm{D}$ están en el plano $z = 0$, $\mathrm{E}$ queda debajo y $\mathrm{F}$ encima, y $\mathrm{EF}$ atraviesa ese plano en $\mathrm{O}$, dentro del cuadrilátero $\mathrm{ACBD}$: el octaedro es la unión de las dos pirámides de base $\mathrm{ACBD}$ y vértices $\mathrm{E}$ y $\mathrm{F}$. Sea $\sigma$ el área de esa base.
+% verif: OA = 2*sqrt(3) - 1; OB = 2*sqrt(3) + 1; OC = sqrt(15) - 2; OD = sqrt(15) + 2; OE = 2*sqrt(5) - 3; OF = 2*sqrt(5) + 3; AB = 4*sqrt(3); CD = 2*sqrt(15); EF = 4*sqrt(5); sigma = 12*sqrt(5); V = 80
+\begin{Cuenta}
+\F{\Ini{\sigma}{= \dfrac{\mathrm{OA} \cdot \mathrm{OC} + \mathrm{OC} \cdot \mathrm{OB} + \mathrm{OB} \cdot \mathrm{OD} + \mathrm{OD} \cdot \mathrm{OA}}{2}}}{cuatro triángulos rectángulos en $\mathrm{O}$}
+\F{\Sig{= \dfrac{(\mathrm{OA} + \mathrm{OB})(\mathrm{OC} + \mathrm{OD})}{2} = \dfrac{\mathrm{AB} \cdot \mathrm{CD}}{2}}}{$\mathrm{O}$ está entre $\mathrm{A}$ y $\mathrm{B}$, y entre $\mathrm{C}$ y $\mathrm{D}$}
+\F{\Sig{= \dfrac{4\sqrt{3} \cdot 2\sqrt{15}}{2} = 4\sqrt{45} = 12\sqrt{5}}}{$\sqrt{45} = 3\sqrt{5}$}
+\F{Alturas $h$ de las dos pirámides: $\mathrm{OE} = 2\sqrt{5} - 3$ y $\mathrm{OF} = 2\sqrt{5} + 3$, con $\mathrm{OE} + \mathrm{OF} = \mathrm{EF} = 4\sqrt{5}$}{$\mathrm{EF}$ es perpendicular al plano $z = 0$}
+\F{\Ini{V}{= \dfrac{1}{3}\sigma \cdot \mathrm{OE} + \dfrac{1}{3}\sigma \cdot \mathrm{OF} = \dfrac{1}{3}\sigma \cdot \mathrm{EF}}}{$V = \frac{1}{3}\sigma h$ en cada pirámide}
+\F{\Sig{= \dfrac{1}{3} \cdot 12\sqrt{5} \cdot 4\sqrt{5} = \dfrac{240}{3} = 80}}{casilla \cnum{2}}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$4\sqrt{3}$}\Valor{2}{$80$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Sea la esfera de centro $\mathrm{K}(p, q, s)$ y radio $r$, con $p^2 + q^2 + s^2 < r^2$, es decir, $\mathrm{OK} < r$: el origen está dentro de la esfera. Sean $\mathrm{A}$, $\mathrm{B}$, \ldots, $\mathrm{F}$ sus cortes con los ejes, como en el enunciado.
+% verif: limpiar
+\begin{Cuenta}
+\F{Eje $x$: \M{x^2 - 2px + p^2 + q^2 + s^2 - r^2 = 0}}{$(x - p)^2 + q^2 + s^2 = r^2$}
+\F{Producto de las raíces: $p^2 + q^2 + s^2 - r^2 = \mathrm{OK}^2 - r^2 < 0$; una raíz es negativa y la otra, positiva}{\VerHerramienta{CUA.VIETA}}
+\F{Raíces $p \pm \sqrt{r^2 - q^2 - s^2}$, de donde \M{\mathrm{AB} = 2\sqrt{r^2 - q^2 - s^2}}}{$q^2 + s^2 \le \mathrm{OK}^2 < r^2$}
+\F{En los otros ejes, \M{\mathrm{CD} = 2\sqrt{r^2 - p^2 - s^2}, \qquad \mathrm{EF} = 2\sqrt{r^2 - p^2 - q^2}}}{el mismo producto, $\mathrm{OK}^2 - r^2$}
+\F{\Ini{V}{= \dfrac{\mathrm{AB} \cdot \mathrm{CD} \cdot \mathrm{EF}}{6}}}{la Solución: $V = \frac{1}{3} \cdot \frac{\mathrm{AB} \cdot \mathrm{CD}}{2} \cdot \mathrm{EF}$}
+\F{\Sig{= \dfrac{4}{3}\sqrt{(r^2 - q^2 - s^2)(r^2 - p^2 - s^2)(r^2 - p^2 - q^2)}}}{$2 \cdot 2 \cdot 2 = 8$}
+\end{Cuenta}
+En la esfera del enunciado, con $p = 1$, $q = 2$, $s = 3$ y $r = 5$, el volumen es $\frac{4}{3}\sqrt{12 \cdot 15 \cdot 20}$, es decir, $\frac{4}{3}\sqrt{3600} = \frac{4}{3} \cdot 60 = 80$: el producto de los tres radicandos es un cuadrado perfecto, y por eso el volumen es racional (aquí, entero) aunque ninguna diagonal lo sea. La hipótesis $\mathrm{OK} < r$ no sobra. Con centro $(2, 2, 2)$ y radio $3$, $\mathrm{OK}^2 = 12 > 9$: cada eje se corta en $1$ y en $3$, el origen queda fuera de los tres segmentos y el sólido que tiene por vértices los seis cortes es el tronco $\{x, y, z \ge 0,\ 1 \le x + y + z \le 3\}$, de volumen $\frac{27}{6} - \frac{1}{6} = \frac{13}{3}$, no $\frac{2 \cdot 2 \cdot 2}{6} = \frac{4}{3}$. Ni siquiera es un octaedro: tiene cinco caras.
+
+\Apartado{La matemática detrás}La fórmula $V = \frac{1}{6}\,\mathrm{AB} \cdot \mathrm{CD} \cdot \mathrm{EF}$ es la versión espacial del área $\frac{1}{2} d_1 d_2$ de un cuadrilátero de diagonales perpendiculares $d_1$ y $d_2$. Los tres planos coordenados parten el octaedro en ocho tetraedros con un vértice en $\mathrm{O}$ y tres aristas perpendiculares sobre los ejes; cada uno vale el producto de esas tres aristas entre $6$, y la suma de los ocho es $\frac{1}{6}(\mathrm{OA} + \mathrm{OB})(\mathrm{OC} + \mathrm{OD})(\mathrm{OE} + \mathrm{OF})$. En el espacio, las dos hipótesis cuentan: sin el punto de corte interior a los tres segmentos, la fórmula puede fallar, como en el tronco de la Generalización; con las diagonales oblicuas, como en el octaedro de vértices $(\pm 1, 0, 0)$, $\pm(1, 1, 0)$ y $(0, 0, \pm 1)$, el volumen es $\frac{4}{3}$ y no $\frac{1}{6} \cdot 2 \cdot 2\sqrt{2} \cdot 2 = \frac{4\sqrt{2}}{3}$. El producto de las raíces de la Generalización, $\mathrm{OK}^2 - r^2$, tiene además un significado propio: es la potencia del origen respecto de la esfera, la misma en toda recta que pasa por $\mathrm{O}$; cambiada de signo, es $\mathrm{OA} \cdot \mathrm{OB} = r^2 - \mathrm{OK}^2$. De vuelta a la esfera del enunciado, de centro $\mathrm{K}(1, 2, 3)$ y radio $r = 5$, en los tres ejes,
+% verif: limpiar
+\begin{Cuenta}
+\F{\Ini{(2\sqrt{3} - 1)(2\sqrt{3} + 1)}{= (\sqrt{15} - 2)(\sqrt{15} + 2)}}{$\mathrm{OA} \cdot \mathrm{OB} = \mathrm{OC} \cdot \mathrm{OD} = \mathrm{OE} \cdot \mathrm{OF}$}
+\F{\Sig{= (2\sqrt{5} - 3)(2\sqrt{5} + 3) = 11}}{diferencias de cuadrados: $12 - 1 = 15 - 4 = 20 - 9$}
+\F{\M{r^2 - \mathrm{OK}^2 = 25 - 14 = 11}}{$\mathrm{OK}^2 = 1 + 4 + 9$}
+\end{Cuenta}
+Es el resultado de las cuerdas que se cortan, en el espacio. Como en \VerProblema{B2018-1-6}, el volumen sale de $V = \frac{1}{3}\sigma h$ una vez que se ve qué segmento es perpendicular a la base; aquí lo da la posición de los ejes.
+
+\Apartado{Método directo y método general}En el plano que contiene el eje $x$ y $\mathrm{K}$, la esfera deja una circunferencia de centro $\mathrm{K}$ y radio $5$, y el eje es una recta de ese plano a distancia $\sqrt{2^2 + 3^2} = \sqrt{13}$ de $\mathrm{K}$:
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · origen dentro de la esfera}
+\begin{Cuenta}
+\F{$\mathrm{OK}^2 = 1 + 4 + 9 = 14 < 25$: el origen está dentro de la esfera}{cortes de signos opuestos en cada eje}
+\F{\M{\mathrm{AB} = 2\sqrt{25 - 13} = 2\sqrt{12} = 4\sqrt{3}}}{cuerda $2\sqrt{5^2 - (\sqrt{13})^2}$ (\VerHerramienta{GEO.CIRREC})}
+\F{Del mismo modo, $\mathrm{CD} = 2\sqrt{25 - 10} = 2\sqrt{15}$ y $\mathrm{EF} = 2\sqrt{25 - 5} = 4\sqrt{5}$}{distancias $\sqrt{1^2 + 3^2} = \sqrt{10}$ y $\sqrt{1^2 + 2^2} = \sqrt{5}$ de $\mathrm{K}$ a los ejes $y$ y $z$}
+\F{\M{V =\dfrac{4\sqrt{3} \cdot 2\sqrt{15} \cdot 4\sqrt{5}}{6} = \dfrac{32 \cdot 15}{6} = 80}}{$\sqrt{3 \cdot 15 \cdot 5} = 15$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 5 min · la Solución, con las coordenadas de los seis cortes}
+El general no exige recordar la fórmula de $\frac{1}{6}$: la deduce de $V = \frac{1}{3}\sigma h$. Además muestra dónde está cada corte, y con ello si el origen está dentro de las tres diagonales; si no lo está, la fórmula puede no valer y hay que describir el sólido a partir de las coordenadas.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Las diagonales de la base miden $\mathrm{AB} = 4\sqrt{3}$ y $\mathrm{CD} = 2\sqrt{15}$, así que su área es $4\sqrt{3} \cdot 2\sqrt{15} = 24\sqrt{5}$, y el volumen, $\frac{1}{3} \cdot 24\sqrt{5} \cdot 4\sqrt{5} = 160$.}
+\DondeError{El producto de las diagonales es el área del rectángulo de lados $\mathrm{AB}$ y $\mathrm{CD}$ que contiene al cuadrilátero $\mathrm{ACBD}$; los cuatro triángulos rectángulos en $\mathrm{O}$ ocupan la mitad: $\sigma = \frac{1}{2}\,\mathrm{AB} \cdot \mathrm{CD} = 12\sqrt{5}$.}
+\Comprobacion{El octaedro de vértices $(\pm 1, 0, 0)$, $(0, \pm 1, 0)$ y $(0, 0, \pm 1)$ es la unión de dos pirámides de altura $1$ sobre el cuadrado de diagonales $2$ y área $2$: su volumen es $2 \cdot \frac{1}{3} \cdot 2 \cdot 1 = \frac{4}{3} = \frac{2 \cdot 2 \cdot 2}{6}$; la cuenta errónea da $8/3$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla La esfera de centro $(p, q, s)$ y radio $r$ es $(x - p)^2 + (y - q)^2 + (z - s)^2 = r^2$. Si $q^2 + s^2 < r^2$, corta al eje $x$ en dos puntos que distan $2\sqrt{r^2 - q^2 - s^2}$, y lo mismo en los otros ejes con la condición análoga ($p^2 + s^2 < r^2$ para el eje $y$, $p^2 + q^2 < r^2$ para el eje $z$). Si el origen está dentro de la esfera, los dos cortes de cada eje tienen signos opuestos.
+\Regla Si tres segmentos perpendiculares dos a dos, de longitudes $d_1$, $d_2$ y $d_3$, se cortan en un punto interior a los tres, el octaedro que tiene por vértices sus extremos tiene volumen $\frac{1}{6} d_1 d_2 d_3$. Sin la perpendicularidad, o si el punto de corte queda fuera de alguno de los segmentos, la fórmula puede fallar.
+\end{LoQueTeLlevas}

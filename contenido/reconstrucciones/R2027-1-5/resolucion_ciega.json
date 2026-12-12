@@ -1,0 +1,20 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "4\\sqrt{3}",
+        "80"
+      ],
+      "notas": "Con y = z = 0, la ecuación (x - 1)^2 + 4 + 9 = 25 da x = 1 ± 2√3, así que AB = 4√3. En el eje y, (y - 2)^2 + 1 + 9 = 25 da y = 2 ± √15 y CD = 2√15. En el eje z, (z - 3)^2 + 1 + 4 = 25 da z = 3 ± 2√5 y EF = 4√5. Los tres segmentos contienen el origen (x de -2.46 a 4.46; y de -1.87 a 5.87; z de -1.47 a 7.47). El octaedro ABCDEF es entonces la unión de 8 tetraedros, uno por octante, de volumen abc/6 cada uno; su suma es AB · CD · EF/6 = 4√3 · 2√15 · 4√5/6 = 32 · 15/6 = 80."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "4\\sqrt{3}",
+        "80"
+      ],
+      "notas": "La esfera es (x - 1)^2 + (y - 2)^2 + (z - 3)^2 = 25. En el eje x (y = z = 0): (x - 1)^2 = 25 - 4 - 9 = 12, x = 1 ± 2√3 y AB = 4√3. En el eje y: (y - 2)^2 = 15, y = 2 ± √15, CD = 2√15. En el eje z: (z - 3)^2 = 20, z = 3 ± 2√5, EF = 4√5. En cada eje un corte es positivo y el otro negativo, de modo que el origen queda dentro del octaedro y este se descompone en 8 tetraedros trirrectángulos con vértice en el origen; la suma de sus volúmenes es AB · CD · EF/6 = (4√3)(2√15)(4√5)/6 = 80 (comprobado también sumando los ocho determinantes). La nota de reconstrucción (centro llamado K; casilla 1 asignada a AB) no cambia los valores. Como las tres diagonales son perpendiculares dos a dos y concurren en un punto interior a las tres, el volumen no es ambiguo."
+    }
+  ]
+}

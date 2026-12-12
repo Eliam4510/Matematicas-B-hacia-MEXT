@@ -1,0 +1,40 @@
+% Figura lateral · el octaedro ABCDEF y sus tres diagonales sobre los ejes
+% Proyección oblicua: (x, y, z) -> (y - 0.85 x, z - 0.35 x), tres decimales.
+% A(1 - 2√3, 0, 0), B(1 + 2√3, 0, 0), C(0, 2 - √15, 0), D(0, 2 + √15, 0),
+% E(0, 0, 3 - 2√5), F(0, 0, 3 + 2√5); centro K(1, 2, 3) (dato).
+% Vistas desde (1, 0.85, 0.35), las aristas AC, AD, AE, AF, BC, CE y CF quedan ocultas.
+% Escala: 3.3 mm por unidad (ancho de -4.505 a 6.8: 37.3 mm; con rótulos <= 41.9 mm).
+\begin{tikzpicture}[x=3.3mm, y=3.3mm, font=\fontsize{8.5}{10}\selectfont]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (2.094,0.862);
+  \coordinate (B) at (-3.794,-1.562);
+  \coordinate (C) at (-1.873,0);
+  \coordinate (D) at (5.873,0);
+  \coordinate (E) at (0,-1.472);
+  \coordinate (F) at (0,7.472);
+  \coordinate (K) at (1.15,2.65);
+  % ejes
+  \draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (2.338,0.963) -- (-4.505,-1.855);
+  \draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (-2.5,0) -- (6.8,0);
+  \draw[line width=.4pt, color=tinta, -{Stealth[length=1.8mm, width=1.3mm]}] (0,-2.3) -- (0,8.6);
+  % aristas ocultas (discontinuas)
+  \draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt] (A) -- (C) (A) -- (D) (A) -- (E) (A) -- (F) (B) -- (C) (C) -- (E) (C) -- (F);
+  % aristas visibles
+  \draw[line width=.7pt, color=tinta] (B) -- (D) (B) -- (E) (B) -- (F) (D) -- (E) (D) -- (F);
+  % diagonales AB, CD y EF sobre los ejes (elemento buscado)
+  \draw[line width=.9pt, color=azul] (A) -- (B) (C) -- (D) (E) -- (F);
+  % centro de la esfera (dato) y cortes con los ejes (resultados)
+  \draw[line width=.5pt, color=tinta, fill=papel] (K) circle[radius=.6mm];
+  \foreach \p in {A,B,C,D,E,F} {\fill[azul] (\p) circle[radius=.65mm];}
+  \node[anchor=south west, inner sep=1.5pt] at (A) {$\mathrm{A}$};
+  \node[anchor=south east, inner sep=1.4pt] at (B) {$\mathrm{B}$};
+  \node[anchor=south east, inner sep=1pt] at (C) {$\mathrm{C}$};
+  \node[anchor=north west, inner sep=1.4pt] at (D) {$\mathrm{D}$};
+  \node[anchor=north west, inner sep=1.4pt] at (E) {$\mathrm{E}$};
+  \node[anchor=west, inner sep=2pt] at (F) {$\mathrm{F}$};
+  \node[anchor=east, inner sep=2pt] at (K) {$\mathrm{K}$};
+  \node[anchor=north west, inner sep=1pt] at (O) {$\mathrm{O}$};
+  \node[anchor=north east, inner sep=1pt] at (-4.505,-1.855) {$x$};
+  \node[anchor=south, inner sep=1.5pt] at (6.8,0) {$y$};
+  \node[anchor=south, inner sep=1.5pt] at (0,8.6) {$z$};
+\end{tikzpicture}%
