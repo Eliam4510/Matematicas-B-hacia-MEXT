@@ -1,0 +1,14 @@
+{
+  "id": "R2022-1-4",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "ALG.ENT"
+  ],
+  "problemas_citados": [],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: compuesta por la clase, la Solución (de la Estrategia a «Lo que te llevas») ocupa unas 2.6 páginas (de la Estrategia, que empieza a unos 133 pt en la primera página, tras la cabecera y la reimpresión del enunciado, hasta unos 508 pt en la tercera, alrededor de tres cuartas partes de la caja de texto de 603 pt), por encima del tope de 2 de un corto de nivel 2 (ESTANDAR §8), porque además del recuento prueba que ningún punto cae sobre la recta, fija la lectura de la nota (sin el cero, 30; con el cero, 49) y la Discusión da la fórmula (a − 1)(b − 1)/2 con su demostración y un contraejemplo por hipótesis, y el teorema de Pick como control. La Solución tiene 13 renglones (9 del recuento por filas, 2 de la recta y 2 de la lectura con el cero), por encima de los 6–10 orientativos de nivel 2, porque cada fila es un caso propio con su cociente. La Estrategia ocupa 10 líneas en la columna estrecha junto a la figura lateral (231 pt de ancho, frente a unos 377 pt de la caja de texto), equivalentes a unas 6 líneas a ancho completo: dentro de las 3–8 de ESTANDAR §4.4 y en el límite de las 4–6 orientativas de §8 y la Trampa unas 8 líneas (por encima de las 4–7) porque su error recorre las seis filas con su cuenta. Gemela: 5x + 9y ≤ 45 conserva la propiedad que usa la solución: coeficientes primos entre sí y segundo miembro igual a su producto, de modo que ningún punto de coordenadas positivas cae sobre la recta y la cuenta cumple (a − 1)(b − 1)/2; su enunciado deja explícita la lectura «positive integers»."
+}

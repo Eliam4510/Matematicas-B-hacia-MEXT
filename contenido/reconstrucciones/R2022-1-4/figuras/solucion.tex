@@ -1,0 +1,45 @@
+% Figura de la solución · triángulo 7x + 11y ≤ 77 del primer cuadrante y sus puntos de coordenadas enteras positivas.
+% Vértices (0, 0), (11, 0) y (0, 7); recta 7x + 11y = 77, es decir, y = 7 − 7x/11.
+% Puntos (resultado): filas y = 1, …, 6 con x = 1, …, 9 / 7 / 6 / 4 / 3 / 1 (30 en total).
+% Escala: 2.9 mm por unidad (así cabe en las 4 columnas con sus rótulos) en los dos ejes; ventana x ∈ [−0.5, 11.7], y ∈ [−0.5, 7.7].
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=2.9mm, y=2.9mm,
+  xmin=-0.5, xmax=11.7, ymin=-0.5, ymax=7.7,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-2mm},
+  xtick={11}, ytick={7},
+  xticklabels={$11$}, yticklabels={$7$},
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm},
+  yticklabel style={inner sep=1pt, xshift=-.2mm},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.04)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.04)}, anchor=south, inner sep=1pt},
+]
+% región 7x + 11y ≤ 77 con x, y ≥ 0 (rosa)
+\addplot[name path=recta, draw=none, domain=0:11, samples=2] {7 - 7*x/11};
+\addplot[name path=eje, draw=none, domain=0:11, samples=2] {0};
+\addplot[fill=rosa, draw=none] fill between[of=recta and eje];
+% recta 7x + 11y = 77 (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=-0.3:11.4, samples=2] {7 - 7*x/11}
+  node[pos=.62, sloped, above, inner sep=1.5pt] {$7x + 11y = 77$};
+% puntos de coordenadas enteras positivas con 7x + 11y ≤ 77 (resultado: azul relleno)
+\fill[color=azul]
+  (axis cs:1,1) circle[radius=.65mm] (axis cs:2,1) circle[radius=.65mm] (axis cs:3,1) circle[radius=.65mm]
+  (axis cs:4,1) circle[radius=.65mm] (axis cs:5,1) circle[radius=.65mm] (axis cs:6,1) circle[radius=.65mm]
+  (axis cs:7,1) circle[radius=.65mm] (axis cs:8,1) circle[radius=.65mm] (axis cs:9,1) circle[radius=.65mm]
+  (axis cs:1,2) circle[radius=.65mm] (axis cs:2,2) circle[radius=.65mm] (axis cs:3,2) circle[radius=.65mm]
+  (axis cs:4,2) circle[radius=.65mm] (axis cs:5,2) circle[radius=.65mm] (axis cs:6,2) circle[radius=.65mm]
+  (axis cs:7,2) circle[radius=.65mm]
+  (axis cs:1,3) circle[radius=.65mm] (axis cs:2,3) circle[radius=.65mm] (axis cs:3,3) circle[radius=.65mm]
+  (axis cs:4,3) circle[radius=.65mm] (axis cs:5,3) circle[radius=.65mm] (axis cs:6,3) circle[radius=.65mm]
+  (axis cs:1,4) circle[radius=.65mm] (axis cs:2,4) circle[radius=.65mm] (axis cs:3,4) circle[radius=.65mm]
+  (axis cs:4,4) circle[radius=.65mm]
+  (axis cs:1,5) circle[radius=.65mm] (axis cs:2,5) circle[radius=.65mm] (axis cs:3,5) circle[radius=.65mm]
+  (axis cs:1,6) circle[radius=.65mm];
+% rótulos
+\node[anchor=north east, inner sep=1pt] at (axis cs:0,0) {O};
+\end{axis}
+\end{tikzpicture}%

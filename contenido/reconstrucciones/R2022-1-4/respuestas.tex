@@ -1,0 +1,24 @@
+% =====================================================================
+%  Pistas y respuestas · R10 · MEXT 2022 · Sección 1 · Pregunta 4 (R2022-1-4) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Se trata de contar los puntos de coordenadas enteras positivas de un triángulo. Conviene fijar la variable de mayor coeficiente, que toma pocos valores.}
+\Pista{Con $x \ge 1$, la variable $y$ solo puede valer de $1$ a $4$. Para cada uno de esos valores, contar los enteros $x$ con $1 \le x \le (45 - 9y)/5$, redondeando hacia abajo.}
+\Pista{Control: $45 = 5 \cdot 9$ y $5$ y $9$ son primos entre sí, así que la recta parte por la mitad el rectángulo $1 \le x \le 8$, $1 \le y \le 4$.}
+\Respuesta{\Valor{1}{16}}
+\begin{Cuenta}
+\F{$x \ge 1$ da $9y \le 45 - 5x \le 40$, de donde $y \le \dfrac{40}{9} < 5$: $y = 1, 2, 3, 4$}{$5x \ge 5$; $y$ entero positivo}
+\F{Para cada $y$: $5x \le 45 - 9y \iff x \le \dfrac{45 - 9y}{5}$}{despejar $x$}
+\F{$y = 1$: $x \le \dfrac{36}{5} = 7 + \dfrac{1}{5}$: $7$ pares}{parte entera del cociente}
+\F{$y = 2$: $x \le \dfrac{27}{5} = 5 + \dfrac{2}{5}$: $5$ pares}{}
+\F{$y = 3$: $x \le \dfrac{18}{5} = 3 + \dfrac{3}{5}$: $3$ pares}{}
+\F{$y = 4$: $x \le \dfrac{9}{5} = 1 + \dfrac{4}{5}$: $1$ par}{}
+\F{Total: $7 + 5 + 3 + 1 = 16$}{suma de las cuatro filas}
+\F{Control: $\dfrac{(9 - 1)(5 - 1)}{2} = \dfrac{8 \cdot 4}{2} = 16$}{$\operatorname{mcd}(5, 9) = 1$: ningún punto sobre la recta}
+\end{Cuenta}
+\SiSeObtuvo{$18$}{se redondeó cada cociente al entero más cercano ($27/5 \approx 5.4$ da $5$, pero $18/5 \approx 3.6$ y $9/5 \approx 1.8$ dan $4$ y $2$). El par $(4, 3)$ da $5 \cdot 4 + 9 \cdot 3 = 47 > 45$: el redondeo es siempre hacia abajo.}
+\end{SolucionPractica}

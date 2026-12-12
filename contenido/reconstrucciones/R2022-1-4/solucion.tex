@@ -1,0 +1,80 @@
+% =====================================================================
+%  Cara B · R10 · MEXT 2022 · Sección 1 · Pregunta 4 (R2022-1-4) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Figura de región (ESTANDAR §9): el
+%  triángulo y los puntos que se cuentan.
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+\FiguraLateral[El triángulo $7x + 11y \le 77$ del primer cuadrante (rosa), de vértices $(0, 0)$, $(11, 0)$ y $(0, 7)$, y la recta $7x + 11y = 77$. En azul, los $30$ puntos de coordenadas enteras positivas, por filas: $9$, $7$, $6$, $4$, $3$ y $1$ para $y = 1, \ldots, 6$. Ninguno está sobre la recta.]{solucion}
+\begin{Estrategia}
+Se pide cuántos puntos de coordenadas enteras positivas hay en el triángulo $7x + 11y \le 77$ del primer cuadrante. MEXT evalúa si se cuenta con orden y sin errores en los bordes: \idea{se fija la variable de mayor coeficiente}, $y$, que solo vale de $1$ a $6$, y en cada fila se cuentan los enteros $x$ con $1 \le x \le (77 - 11y)/7$. Es la acotación de las ecuaciones lineales con incógnitas naturales (\VerHerramienta{ALG.ENT}), llevada a una desigualdad. Al final se comprueba si algún punto cae sobre la recta y qué cambia con el cero.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{$x \ge 1$ da $11y \le 77 - 7x \le 70$, de donde $y \le \dfrac{70}{11} < 7$: $y = 1, 2, \ldots, 6$}{$7x \ge 7$; $y$ entero positivo}
+\F{Para cada $y$: $7x \le 77 - 11y \iff x \le \dfrac{77 - 11y}{7}$}{despejar $x$}
+\F{$y = 1$: $x \le \dfrac{66}{7} = 9 + \dfrac{3}{7}$, es decir, $x = 1, \ldots, 9$: $9$ pares}{el mayor entero que no pasa del cociente}
+\F{$y = 2$: $x \le \dfrac{55}{7} = 7 + \dfrac{6}{7}$: $7$ pares}{}
+\F{$y = 3$: $x \le \dfrac{44}{7} = 6 + \dfrac{2}{7}$: $6$ pares}{}
+\F{$y = 4$: $x \le \dfrac{33}{7} = 4 + \dfrac{5}{7}$: $4$ pares}{}
+\F{$y = 5$: $x \le \dfrac{22}{7} = 3 + \dfrac{1}{7}$: $3$ pares}{}
+\F{$y = 6$: $x \le \dfrac{11}{7} = 1 + \dfrac{4}{7}$: $1$ par}{}
+\F{Total: $9 + 7 + 6 + 4 + 3 + 1 = 30$}{suma de las seis filas}
+\end{Cuenta}
+Ningún par queda en un borde dudoso: sobre la recta no hay puntos de coordenadas positivas, de modo que con $<$ en lugar de $\le$ la respuesta sería la misma.
+\begin{Cuenta}
+\F{Si $7x + 11y = 77$, entonces $11y = 7(11 - x)$ es múltiplo de $7$ y, como $7$ no divide a $11$, $y$ es múltiplo de $7$}{$7$ es primo}
+\F{Entre $1$ y $6$ no hay múltiplos de $7$: ningún par está sobre la recta}{}
+\end{Cuenta}
+La nota fija que $x$ e $y$ son enteros positivos, y la notación lo respalda: en $\mathbb{Z}_{+}^{*}$ el asterisco excluye el cero, tanto si $\mathbb{Z}_{+}$ se lee con el cero como sin él. Si se admitiera el cero, la respuesta cambiaría: se sumarían los puntos de los ejes:
+\begin{Cuenta}
+\F{$y = 0$: $7x \le 77$ da $x = 0, 1, \ldots, 11$, $12$ pares; $x = 0$ e $y \ge 1$: $11y \le 77$ da $y = 1, \ldots, 7$, $7$ pares}{puntos de los ejes}
+\F{Con el cero serían $30 + 12 + 7 = 49$; con enteros positivos, como fija la nota, la casilla \cnum{1} es $30$}{}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{30}}
+
+\begin{Discusion}
+\Apartado{Generalización}Sean $a$ y $b$ enteros positivos primos entre sí. Los pares de enteros positivos $(x, y)$ con $bx + ay \le ab$ son exactamente $(a - 1)(b - 1)/2$; aquí $a = 11$, $b = 7$ y $10 \cdot 6/2 = 30$. La razón es una simetría del rectángulo $1 \le x \le a - 1$, $1 \le y \le b - 1$:
+% verif: limpiar
+\begin{Cuenta}
+\F{Si $x, y \ge 1$ y $bx + ay \le ab$, entonces $bx \le ab - a$ y $ay \le ab - b$: $x \le a - 1$ e $y \le b - 1$}{todo par buscado está en el rectángulo}
+\F{El rectángulo tiene $(a - 1)(b - 1)$ puntos, y el cambio de $(x, y)$ por $(a - x, b - y)$ lo deja en sí mismo}{simetría respecto de su centro}
+\F{\M{b(a - x) + a(b - y) = 2ab - (bx + ay)}}{la simetría cambia «menor que $ab$» por «mayor que $ab$»}
+\F{Si $bx + ay = ab$, $ay$ es múltiplo de $b$ y, por ser $a$ y $b$ primos entre sí, también $y$: imposible con $1 \le y \le b - 1$}{sobre la recta no hay ninguno}
+\F{Los puntos del rectángulo se reparten a partes iguales: $(a - 1)(b - 1)/2$ quedan por debajo de la recta}{}
+\end{Cuenta}
+Las dos hipótesis cuentan. Sin $\operatorname{mcd}(a, b) = 1$ falla: con $a = 4$ y $b = 2$, la desigualdad $2x + 4y \le 8$ tiene los pares $(1, 1)$ y $(2, 1)$, el segundo sobre la recta, y la fórmula daría $3/2$. Con otro segundo miembro tampoco vale: $7x + 11y \le 70$ tiene $24$ pares, no $30$.
+
+\Apartado{La matemática detrás}El teorema de Pick da un control independiente. Si un polígono sin autointersecciones tiene los vértices en puntos de coordenadas enteras, su área $S$, el número $I$ de puntos de coordenadas enteras interiores y el número $B$ de los del borde cumplen $S = I + B/2 - 1$. En el triángulo de vértices $(0, 0)$, $(11, 0)$ y $(0, 7)$:
+\begin{Cuenta}
+\F{$S = \dfrac{11 \cdot 7}{2} = \dfrac{77}{2}$}{triángulo rectángulo}
+\F{$B = 12 + 8 - 1 = 19$}{$12$ en el eje $x$, $8$ en el eje $y$, el origen una vez; $\operatorname{mcd}(11, 7) = 1$: la hipotenusa no tiene otros}
+\F{\M{I = S - \dfrac{B}{2} + 1 = \dfrac{77}{2} - \dfrac{19}{2} + 1 = 30}}{teorema de Pick}
+\end{Cuenta}
+Los puntos interiores son los pares con $x, y \ge 1$ y $7x + 11y < 77$; como ninguno está sobre la recta, son los $30$ del problema. En el triángulo de vértices $(0, 0)$, $(a, 0)$ y $(0, b)$, con $a$ y $b$ primos entre sí, hay $B = a + b + 1$ puntos en el borde y la misma cuenta da $I = ab/2 - (a + b + 1)/2 + 1 = (a - 1)(b - 1)/2$, la fórmula de la Generalización. Los vértices enteros son necesarios: el triángulo de vértices $(0, 0)$, $(1/2, 0)$ y $(0, 1/2)$ tiene $I = 0$ y $B = 1$, y $I + B/2 - 1 = -1/2$ no es su área, $1/8$.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · coeficientes primos entre sí y segundo miembro igual a su producto}
+Como $77 = 7 \cdot 11$ y $\operatorname{mcd}(7, 11) = 1$, vale la Generalización con $a = 11$ y $b = 7$: la recta parte el rectángulo de $10 \cdot 6 = 60$ puntos en dos mitades, y la respuesta es $60/2 = 30$.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · cualquier desigualdad $ux + vy \le w$ con $u$, $v$, $w$ positivos}
+Es el recuento por filas de la Solución, sin condiciones sobre los coeficientes, y da además cuántos puntos hay en cada fila. Conviene fijar la variable de mayor coeficiente: con $y$ fijo hay $6$ filas; con $x$ fijo habría $9$, pues $7x \le 77 - 11 = 66$ da $x \le 9$, con el mismo total.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Se redondea cada cociente al entero más cercano: $66/7 \approx 9.4$, $55/7 \approx 7.9$, $44/7 \approx 6.3$, $33/7 \approx 4.7$, $22/7 \approx 3.1$ y $11/7 \approx 1.6$ dan $9 + 8 + 6 + 5 + 3 + 2 = 33$.}
+\DondeError{La condición es $x \le (77 - 11y)/7$: el mayor $x$ admisible es la parte entera del cociente, redondeada siempre hacia abajo. Con $y = 2$, el par $(8, 2)$ da $7 \cdot 8 + 11 \cdot 2 = 78 > 77$; lo mismo ocurre con $(5, 4)$ y $(2, 6)$, que dan $79$ y $80$.}
+\Comprobacion{Sustituir el último punto de cada fila en $7x + 11y$: debe quedar en $77$ o por debajo. Además, el total debe ser $(11 - 1)(7 - 1)/2 = 30$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para contar los pares de enteros positivos con $ux + vy \le w$, con $u$, $v$, $w$ positivos, se fija $y$, que recorre los enteros de $1$ a $(w - u)/v$, y cada fila aporta la parte entera de $(w - vy)/u$, redondeada hacia abajo. Si $v \ge u$, fijar $y$ nunca da más filas que fijar $x$.
+\Regla Si $a$ y $b$ son enteros positivos primos entre sí, hay $(a - 1)(b - 1)/2$ pares de enteros positivos con $bx + ay \le ab$, y ninguno está sobre la recta: con $<$ la cuenta es la misma. Sin la coprimalidad falla: $2x + 4y \le 8$ tiene $2$ pares, uno de ellos sobre la recta.
+\Regla Antes de contar se fija si las coordenadas admiten el cero: los puntos de los ejes cambian la cuenta (aquí, de $30$ a $49$).
+\end{LoQueTeLlevas}

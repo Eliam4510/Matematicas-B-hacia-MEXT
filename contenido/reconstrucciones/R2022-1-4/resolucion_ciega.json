@@ -1,0 +1,18 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "30"
+      ],
+      "notas": "Con x, y enteros positivos, se fija y y se cuentan los x con 7x <= 77 - 11y, es decir, x <= floor((77 - 11y)/7). Para y = 1, ..., 6 salen 9, 7, 6, 4, 3 y 1 valores; para y = 7 no queda ningún x positivo, y y >= 8 es imposible. Total: 9 + 7 + 6 + 4 + 3 + 1 = 30."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "30"
+      ],
+      "notas": "Fijando y = 1, ..., 6, se tiene x <= floor((77 - 11y)/7): 9, 7, 6, 4, 3 y 1 valores, que suman 30. Comprobación con el teorema de Pick en el triángulo de vértices (0, 0), (11, 0) y (0, 7): área 77/2, 19 puntos en el borde y 77/2 - 19/2 + 1 = 30 interiores; como mcd(7, 11) = 1, ningún punto de coordenadas positivas está sobre la hipotenusa. La respuesta depende de la lectura de la nota (enteros positivos, sin el cero): con enteros no negativos se sumarían 12 puntos con y = 0 y 7 con x = 0, y el total sería 49."
+    }
+  ]
+}
