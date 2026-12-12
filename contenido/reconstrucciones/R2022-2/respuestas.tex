@@ -1,0 +1,30 @@
+% =====================================================================
+%  Pistas y respuestas · R13 · MEXT 2022 · Sección 2 (R2022-2) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Las tres funciones valen $0$ en $t = 0$. Estudiar a cada lado de $0$ el signo de las diferencias $\tan t - t$ y $\frac{t}{\cos t} - \tan t = \frac{t - \sin t}{\cos t}$, con las derivadas de $\tan t - t$ y de $t - \sin t$.}
+\Pista{Para (2), dividir entre $t$ la cadena de (1), cuidando el signo, y acotar $\tan t/t$ entre $1$ y $1/\cos t$.}
+\Pista{En (3), $n\left(1 + \frac{2}{x}\right) = \frac{x + 2}{x/n}$. En (4), el numerador es la mitad de la derivada de $x^2 + 4x$: sustituir $u = x^2 + 4x$.}
+\Respuesta{\Valor{1}{$t$}\Valor{2}{$\tan t$}\Valor{3}{$\frac{t}{\cos t}$}\Valor{4}{$\frac{t}{\cos t}$}\Valor{5}{$\tan t$}\Valor{6}{$t$}\Valor{7}{1}\Valor{8}{$x + 2$}\Valor{9}{$x + 2$}\Valor{10}{$\dfrac{1}{10}$}}
+Sean $k(t) = \tan t - t$ y $g(t) = t - \sin t$, con $k(0) = g(0) = 0$, en $-\frac{\pi}{2} < t < \frac{\pi}{2}$. La otra diferencia es $\frac{t}{\cos t} - \tan t = \frac{g(t)}{\cos t}$, con $\cos t > 0$: tiene el signo de $g(t)$.
+% verif: variable u
+\begin{Cuenta}
+\F{$k'(t) = \frac{1}{\cos^2 t} - 1 = \tan^2 t > 0$ y $g'(t) = 1 - \cos t > 0$ si $0 < \lvert t \rvert < \frac{\pi}{2}$}{$\tan t \neq 0$ y $\cos t \neq 1$ si $t \neq 0$}
+\F{Si $0 < t < \frac{\pi}{2}$: $k(t) > 0$ y $g(t) > 0$, luego $t < \tan t < \frac{t}{\cos t}$}{crecen desde $0$}
+\F{Si $-\frac{\pi}{2} < t < 0$: $k(t) < 0$ y $g(t) < 0$, luego $\frac{t}{\cos t} < \tan t < t$}{a la izquierda, el orden se invierte}
+\F{\M{1 < \dfrac{\tan t}{t} < \dfrac{1}{\cos t}} si $0 < \lvert t \rvert < \frac{\pi}{2}$}{se divide la cadena entre $t$; si $t < 0$, el sentido se invierte}
+\F{\M{\lim_{t \to 0} \dfrac{\tan t}{t} = 1}: casilla \cnum{7}}{sándwich: $\frac{1}{\cos t} \to 1$}
+\F{\M{n\left(1 + \dfrac{2}{x}\right)\tan\dfrac{x}{n} = (x + 2)\cdot\dfrac{\tan(x/n)}{x/n}}}{$x \neq 0$ fijo; $\frac{x}{n} \to 0$}
+\F{\M{\lim_{n \to \infty} \dfrac{n\left(1 + \frac{2}{x}\right)\tan\frac{x}{n}}{\left(x^2 + 4x + \frac{5}{n}\right)^2} = \dfrac{x + 2}{(x^2 + 4x)^2}}}{inciso (2); $x \neq 0, -4$}
+\F{Casillas \cnum{8} y \cnum{9}: $x + 2$; el integrando de (4) es ese límite en cada $x \in [1, b]$}{$x^2 + 4x \ge 5$ en $[1, b]$}
+\F{$u = x^2 + 4x$, $du = 2(x + 2)\,dx$; $u$ va de $5$ a $b^2 + 4b$}{sustitución}
+\F{\Ini{\int_1^b \dfrac{x + 2}{(x^2 + 4x)^2}\,dx}{= \dfrac{1}{2}\left[-\dfrac{1}{u}\right]_5^{b^2 + 4b}}}{$(x + 2)\,dx = \frac{1}{2}\,du$}
+\F{\Sig{= \dfrac{1}{10} - \dfrac{1}{2(b^2 + 4b)}}}{regla de Barrow}
+\F{\M{\lim_{b \to \infty}\left(\dfrac{1}{10} - \dfrac{1}{2(b^2 + 4b)}\right) = \dfrac{1}{10}}: casilla \cnum{10}}{$b^2 + 4b \to \infty$}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{1}{5}$ en la casilla \cnum{10}}{se olvidó el factor $\frac{1}{2}$ de $(x + 2)\,dx = \frac{1}{2}\,du$: la derivada de $x^2 + 4x$ es $2(x + 2)$, no $x + 2$.}
+\end{SolucionPractica}

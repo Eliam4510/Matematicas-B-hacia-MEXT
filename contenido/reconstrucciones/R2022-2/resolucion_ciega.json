@@ -1,0 +1,36 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "t\\cos t",
+        "\\sin t",
+        "t",
+        "t",
+        "\\sin t",
+        "t\\cos t",
+        "1",
+        "x+1",
+        "x+1",
+        "\\frac{1}{6}"
+      ],
+      "notas": "(1) Para 0 < t < pi/2, tan t > t, es decir sin t > t cos t, y sin t < t; por tanto t cos t < sin t < t. Para -pi/2 < t < 0 las desigualdades se invierten, porque t, sin t y t cos t son impares: t < sin t < t cos t (con t = -1: -1 < -0.84 < -0.54). (2) Al dividir t cos t < sin t < t entre t > 0 queda cos t < sin t / t < 1; por el criterio del sándwich el límite es 1 (el caso t < 0 es simétrico). (3) n(1 + 1/x) sin(x/n) = x(1 + 1/x) · sin(x/n)/(x/n) tiende a x(1 + 1/x) = x + 1, y el denominador tiende a (x^2 + 2x)^2. (4) El integrando (x + 1)/(x^2 + 2x)^2 es (1/2) · d/dx[-1/(x^2 + 2x)]; la integral de 1 a b vale (1/2)[1/3 - 1/(b^2 + 2b)], que tiende a 1/6."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "t\\cos t",
+        "\\sin t",
+        "t",
+        "t",
+        "\\sin t",
+        "t\\cos t",
+        "1",
+        "x+1",
+        "x+1",
+        "\\dfrac{1}{6}"
+      ],
+      "notas": "Para 0 < t < pi/2 se cumple sin t < t < tan t; al multiplicar t < tan t por cos t > 0 queda t cos t < sin t < t. Para -pi/2 < t < 0 las tres funciones son impares y el orden se invierte: t < sin t < t cos t. Al dividir entre t, con su signo, en los dos casos se obtiene cos t < sin t / t < 1, y por el criterio del sándwich el límite es 1. En (3), n sin(x/n) = x · [sin(x/n)/(x/n)] tiende a x, de modo que el numerador tiende a (1 + 1/x) x = x + 1 y el denominador a (x^2 + 2x)^2; el límite presupone x distinto de 0 y de -2. En (4), con u = x^2 + 2x y du = 2(x + 1) dx, la integral es (1/2) por la integral de u^(-2) entre 3 e infinito, es decir, (1/2)(1/3) = 1/6. Las casillas 8 y 9 son la misma expresión x + 1."
+    }
+  ]
+}

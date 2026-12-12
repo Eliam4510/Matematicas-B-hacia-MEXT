@@ -1,0 +1,34 @@
+% =====================================================================
+%  Práctica · R13 · MEXT 2022 · Sección 2 (R2022-2) · reconstrucción
+%  Solo la gemela: mismo esqueleto, otros números, en inglés con
+%  casillas. Conserva lo que la solución aprovecha: tres funciones
+%  impares que valen 0 en t = 0 (el orden se invierte a la izquierda),
+%  un cociente acotado que tiende a 1, el factor (1 + c/x) que convierte
+%  n·(x/n) en x + c, y un numerador que es la mitad de la derivada de la
+%  base del denominador. El rótulo lo pone la clase; la solución va en
+%  respuestas.tex.
+% =====================================================================
+\begin{Practica}
+\Gemela
+\begin{VozExamen}
+Answer the following questions:
+
+\Inciso{(1)}Consider the three functions: $t$, $\tan t$, and $\frac{t}{\cos t}$.
+When $0 < t < \frac{\pi}{2}$, arrange the functions in ascending order:
+\[ \casilla{1} < \casilla{2} < \casilla{3} \]
+When $-\frac{\pi}{2} < t < 0$, arrange the functions in ascending order:
+\[ \casilla{4} < \casilla{5} < \casilla{6} \]
+
+\Inciso{(2)}Find the value of the following limit using the results obtained in (1):
+\[ \lim_{t \to 0} \dfrac{\tan t}{t} = \casilla{7} \]
+
+\Inciso{(3)}Find the value of the following limit using the results obtained in (2):
+\[ \lim_{n \to \infty} \dfrac{n\left(1 + \frac{2}{x}\right)\tan\left(\frac{x}{n}\right)}{\left(x^{2} + 4x + \frac{5}{n}\right)^{2}} = \dfrac{\casilla{8}}{(x^{2} + 4x)^{2}} \]
+
+\Inciso{(4)}Find the value of the following limit using the results obtained in (3):
+\[ \begin{aligned}
+&\lim_{b \to \infty} \int_{1}^{b} \lim_{n \to \infty} \dfrac{n\left(1 + \frac{2}{x}\right)\tan\left(\frac{x}{n}\right)}{\left(x^{2} + 4x + \frac{5}{n}\right)^{2}}\, dx = {} \\
+&\qquad \lim_{b \to \infty} \int_{1}^{b} \dfrac{\casilla{9}}{(x^{2} + 4x)^{2}}\, dx = \casilla{10}
+\end{aligned} \]
+\end{VozExamen}
+\end{Practica}

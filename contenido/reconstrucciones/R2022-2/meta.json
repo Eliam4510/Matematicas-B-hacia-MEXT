@@ -1,0 +1,19 @@
+{
+  "id": "R2022-2",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "CAL.COMPF",
+    "CAL.LIM",
+    "CAL.INTDEF",
+    "CAL.TFC"
+  ],
+  "problemas_citados": [
+    "B2019-3"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: medida en las PNG compuestas, la Solución ocupa unas 4.5 páginas (cuatro páginas y la mitad de la quinta), por encima del tope de 3 de un largo (ESTANDAR §8). De ellas, unas 0.5 son la reimpresión del enunciado, con cuatro fórmulas en display y una integral en dos renglones; unas 0.25, la figura centrada de (1); y unas 0.15, el blanco al pie de la cuarta página, porque el recuadro de la Trampa no se parte. El resto se debe a que la Solución deduce cada inciso del anterior en renglones propios (signo de cada diferencia a cada lado de 0, acotación con el sentido de la desigualdad para t < 0, límite de un cociente con x ≠ 0, −2, sustitución y límite en b) y a que la Discusión da la regla de imparidad con su contraejemplo, el límite inferior general con su caso frontera a ≤ 0, la prueba por áreas que evita el círculo vicioso con la derivada del seno y el método directo. La Solución tiene 22 renglones (6, 4, 6 y 6 por inciso), dentro de los 15–36 de un largo; la Estrategia ocupa 10 líneas (6–10). Gemela: t, tan t y t/cos t conservan tres funciones impares que valen 0 en t = 0 (el orden t < tan t < t/cos t se invierte a la izquierda, porque t/cos t − tan t = (t − sin t)/cos t) y un cociente acotado, 1 < tan t/t < 1/cos t, que tiende a 1; su solución tiene 12 renglones; el factor (1 + 2/x) y la base x² + 4x conservan un numerador x + 2 que es la mitad de la derivada de la base, con valor de la integral 1/10."
+}
