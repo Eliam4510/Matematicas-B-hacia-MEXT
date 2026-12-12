@@ -1,0 +1,18 @@
+{
+  "id": "R2021-1-3",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "TRI.ECTRI",
+    "TRI.MAXMIN"
+  ],
+  "problemas_citados": [
+    "B2017-1-2",
+    "B2019-1-5"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: la Solución, de la Estrategia al final de «Lo que te llevas», ocupa unas 3.2 páginas compuestas, medidas en las PNG (la primera desde el 20 % de su altura, la segunda entera, la tercera hasta el 82 % y la cuarta hasta el 57 %), por encima del tope de 2 de un corto de nivel 3 (ESTANDAR §8), porque además de la cuenta fija el orden en que se llenan las casillas (el enunciado no dice cuál intervalo va primero), explica por qué dos casillas valen los extremos del dominio, la Discusión da la generalización por casos con su umbral (el valor de la expresión en x = 0 y en x = 2π) y la lectura geométrica como arco único, y el método general resuelve sin síntesis (ceros por elevación al cuadrado, con sus raíces ajenas, y signo por tramos). La Solución tiene 11 renglones (dentro de los 8–14 del nivel 3). La Estrategia ocupa 10 líneas compuestas en la columna que deja la figura lateral, por encima de las 5–8 orientativas del nivel 3 (ESTANDAR §8), porque se compone en esa columna estrecha y porque nombra las dos herramientas, define el ángulo nuevo u = x + π/6 y dice sobre qué arco se lee la inecuación y por qué deja dos tramos. Gemela: cos x + 1 > sin x conserva la reunión de seno y coseno en una sola onda de ángulo notable (amplitud √2, desfase π/4), un umbral con arco notable (−√2/2, cortes en ±3π/4) y un valor de la expresión en 0 mayor que el umbral, de modo que la solución son dos intervalos que terminan en 0 y en 2π; su enunciado fija el orden creciente de los intervalos."
+}

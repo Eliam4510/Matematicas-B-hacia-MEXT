@@ -1,0 +1,94 @@
+% =====================================================================
+%  Cara B · R2 · MEXT 2021 · Sección 1 · Pregunta 3 (R2021-1-3) · reconstrucción
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Modelo: contenido/oficiales/B2019-1-3/.
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados (se confirman en verificar.py con V.confirmar).
+% =====================================================================
+% verif dato: f(x) = sqrt(3)*cos(x) - sin(x)
+\FiguraLateral[La curva $y = 2\cos\left(x + \frac{\pi}{6}\right)$ y la recta $y = 1$ (discontinua). En azul, los tramos de la curva que quedan por encima de la recta: $0 < x < \frac{\pi}{6}$ y $\frac{3\pi}{2} < x < 2\pi$. Los extremos $x = 0$ y $x = 2\pi$ son huecos. Los cortes con $y = 1$, donde hay igualdad, no pertenecen a la solución.]{solucion}
+\begin{Estrategia}
+Se pide el conjunto de $x \in (0, 2\pi)$ que cumple una inecuación con $\cos x$ y $\sin x$ a la vez. MEXT evalúa si se reconoce que $\sqrt{3}\cos x - \sin x$ es una sola onda, $2\cos\left(x + \frac{\pi}{6}\right)$ (síntesis armónica, \VerHerramienta{TRI.MAXMIN}), y si la inecuación resultante se lee en la circunferencia unitaria (\VerHerramienta{TRI.ECTRI}) sobre el arco que recorre el ángulo nuevo, no sobre $(0, 2\pi)$. Sumamos $\frac{\pi}{6}$ al intervalo, \idea{leemos $\cos u > \frac{1}{2}$, con $u = x + \frac{\pi}{6}$, en el arco $\left(\frac{\pi}{6}, \frac{13\pi}{6}\right)$}, que cruza de una vuelta a la siguiente y deja dos tramos, y restamos $\frac{\pi}{6}$ de nuevo.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{\M{\sqrt{3}\cos x - 1 > \sin x \iff \sqrt{3}\cos x - \sin x > 1}}{se suma $1 - \sin x$ a los dos miembros}
+\F{\Ini{\sqrt{3}\cos x - \sin x}{= 2\left(\dfrac{\sqrt{3}}{2}\cos x - \dfrac{1}{2}\sin x\right)}}{factor común $\sqrt{(\sqrt{3})^2 + (-1)^2} = 2$}
+\F{\Sig{= 2\left(\cos x\cos\dfrac{\pi}{6} - \sin x\sin\dfrac{\pi}{6}\right)}}{$\cos\frac{\pi}{6} = \frac{\sqrt{3}}{2}$, $\sin\frac{\pi}{6} = \frac{1}{2}$}
+\F{\Sig{= 2\cos\left(x + \dfrac{\pi}{6}\right)}}{coseno de una suma}
+\F{\M{2\cos\left(x + \dfrac{\pi}{6}\right) > 1 \iff \cos\left(x + \dfrac{\pi}{6}\right) > \dfrac{1}{2}}}{se divide entre $2 > 0$: el sentido no cambia}
+\F{Con $u = x + \dfrac{\pi}{6}$:\newline
+   \M{0 < x < 2\pi \iff \dfrac{\pi}{6} < u < \dfrac{13\pi}{6}}}{se suma $\frac{\pi}{6}$: $u$ recorre una vuelta con extremos huecos}
+\F{\M{\cos u > \dfrac{1}{2} \iff -\dfrac{\pi}{3} + 2n\pi < u < \dfrac{\pi}{3} + 2n\pi,\quad n \in \mathbb{Z}}}{en la circunferencia unitaria $X^2 + Y^2 = 1$, $\cos u$ es la abscisa $X$: la recta $X = \frac{1}{2}$ corta en $\pm\frac{\pi}{3}$ (\VerHerramienta{TRI.ECTRI})}
+\F{El arco con $n$ corta $\left(\dfrac{\pi}{6}, \dfrac{13\pi}{6}\right)$ solo si $n = 0$ o $n = 1$}{$\frac{\pi}{3} + 2n\pi > \frac{\pi}{6}$ y $-\frac{\pi}{3} + 2n\pi < \frac{13\pi}{6}$}
+% verif: limpiar
+% verif dato: f(x) = sqrt(3)*cos(x) - sin(x)
+\F{\M{\dfrac{\pi}{6} < u < \dfrac{\pi}{3} \quad\text{o}\quad \dfrac{5\pi}{3} < u < \dfrac{13\pi}{6}}}{$n = 0$ recortado por $\frac{\pi}{6}$; $n = 1$, por $\frac{13\pi}{6}$}
+\F{\M{0 < x < \dfrac{\pi}{6} \quad\text{o}\quad \dfrac{3\pi}{2} < x < 2\pi}}{$x = u - \frac{\pi}{6}$}
+\F{En $x = \dfrac{\pi}{6}$ y en $x = \dfrac{3\pi}{2}$ hay igualdad, no desigualdad: $\sqrt{3}\cos\dfrac{\pi}{6} - 1 = \dfrac{1}{2} = \sin\dfrac{\pi}{6}$ y $\sqrt{3}\cos\dfrac{3\pi}{2} - 1 = -1 = \sin\dfrac{3\pi}{2}$}{la desigualdad estricta los excluye}
+\end{Cuenta}
+Según la nota de reconstrucción, los dos intervalos se escriben en orden creciente, y así $\cnum{1} < x < \cnum{2}$ es el que empieza en el extremo izquierdo del dominio. Con otro orden, las casillas tomarían otros valores. Los números $0$ y $2\pi$ no salen de ninguna igualdad: son los extremos del dominio, donde la expresión vale $\sqrt{3} > 1$ y la desigualdad se cumpliría de no estar excluidos por ser abierto el intervalo. Por eso la solución son dos intervalos que terminan en $0$ y en $2\pi$.
+\end{Solucion}
+
+\Respuesta{\Valor{1}{0}\Valor{2}{$\dfrac{\pi}{6}$}\Valor{3}{$\dfrac{3\pi}{2}$}\Valor{4}{$2\pi$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para $\sqrt{3}\cos x - \sin x > k$ en $(0, 2\pi)$, la Solución da $\cos u > \frac{k}{2}$ en $\left(\frac{\pi}{6}, \frac{13\pi}{6}\right)$. Con $-2 \le k < 2$, sea $\theta_0 = \arccos\frac{k}{2} \in (0, \pi]$:
+% verif: limpiar
+% verif dato: f(x) = sqrt(3)*cos(x) - sin(x)
+\begin{Cuenta}
+\F{\M{\cos u > \dfrac{k}{2} \iff -\theta_0 + 2n\pi < u < \theta_0 + 2n\pi,\quad n \in \mathbb{Z}}}{arco a la derecha de la recta $X = \frac{k}{2}$}
+\F{Si $-2 \le k < \sqrt{3}$ (es decir, $\theta_0 > \dfrac{\pi}{6}$), con $n = 0$ y $n = 1$:\newline
+   \M{0 < x < \theta_0 - \dfrac{\pi}{6} \quad\text{o}\quad \dfrac{11\pi}{6} - \theta_0 < x < 2\pi}}{dos intervalos, uno en cada extremo}
+\F{Si $\sqrt{3} \le k < 2$ (es decir, $\theta_0 \le \dfrac{\pi}{6}$), solo con $n = 1$:\newline
+   \M{\dfrac{11\pi}{6} - \theta_0 < x < \dfrac{11\pi}{6} + \theta_0}}{un intervalo dentro de $(0, 2\pi)$}
+\F{Si $k \ge 2$, ningún $x$; si $k < -2$, todo $(0, 2\pi)$}{$-2 \le \sqrt{3}\cos x - \sin x \le 2$}
+\end{Cuenta}
+El umbral $\sqrt{3}$ es el valor de la expresión en $x = 0$ y en $x = 2\pi$: con $-2 \le k < \sqrt{3}$ la expresión supera $k$ en los extremos del dominio, y las casillas \cnum{1} y \cnum{4} valen $0$ y $2\pi$ (el problema es el caso $k = 1$, con $\theta_0 = \frac{\pi}{3}$). Con $\sqrt{3} \le k < 2$ la solución es un solo intervalo; con $k < -2$ también lo es, pero es todo $(0, 2\pi)$ y no hay cuatro casillas que llenar.
+
+\Apartado{La matemática detrás}La expresión es el producto escalar de $\vec{v} = (\sqrt{3}, -1)$ con el vector $\overrightarrow{\mathrm{OP}}$, donde $\mathrm{O}$ es el origen y $\mathrm{P}(\cos x, \sin x)$ es el punto de la circunferencia unitaria de ángulo $x$. Como $\lvert\vec{v}\rvert = 2$ y $\vec{v}$ apunta a $-\frac{\pi}{6}$, ese producto es $2$ por la proyección de $\mathrm{P}$ sobre esa dirección:
+% verif: limpiar
+% verif dato: f(x) = sqrt(3)*cos(x) - sin(x)
+\begin{Cuenta}
+\F{\Ini{(\sqrt{3}, -1) \cdot (\cos x, \sin x)}{= \sqrt{3}\cos x - \sin x}\newline\Sig{= 2\cos\left(x + \dfrac{\pi}{6}\right)}}{módulo $2$, dirección $-\frac{\pi}{6}$}
+\end{Cuenta}
+La inecuación pide los puntos de la circunferencia cuya proyección supera $\frac{1}{2}$: un único arco, de semiancho $\frac{\pi}{3}$ y centro en $-\frac{\pi}{6}$, que es $-\frac{\pi}{2} < x < \frac{\pi}{6}$ (módulo $2\pi$), como se ve en el Método directo (apartado 3). Al recorrer la circunferencia con $x \in (0, 2\pi)$, el punto de ángulo $0$, que está dentro del arco, queda fuera por ser abierto el dominio: el arco se parte en dos intervalos. La síntesis armónica es la de \VerProblema{B2019-1-5}, allí para el máximo y el mínimo, y la lectura de arcos en la circunferencia es la de \VerProblema{B2017-1-2}.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · con la síntesis a la vista}
+Con $\sqrt{3}\cos x - \sin x = 2\cos\left(x + \frac{\pi}{6}\right)$ a la vista, la inecuación se lee sin cambiar de variable:
+\begin{Cuenta}
+\F{\M{-\dfrac{\pi}{3} < x + \dfrac{\pi}{6} < \dfrac{\pi}{3} \pmod{2\pi}}}{$\cos\left(x + \frac{\pi}{6}\right) > \frac{1}{2}$: arco de semiancho $\frac{\pi}{3}$ centrado en $0$}
+\F{\M{-\dfrac{\pi}{2} < x < \dfrac{\pi}{6} \pmod{2\pi}}}{se resta $\frac{\pi}{6}$}
+\F{\M{0 < x < \dfrac{\pi}{6} \quad\text{o}\quad \dfrac{3\pi}{2} < x < 2\pi}}{$-\frac{\pi}{2} + 2\pi = \frac{3\pi}{2}$; se recorta con $(0, 2\pi)$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · sin síntesis: ceros de la diferencia y signo por tramos}
+Con $g(x) = \sqrt{3}\cos x - \sin x - 1$, se buscan los ceros de $g$ en $(0, 2\pi)$ y se toma el signo de $g$ en cada tramo. Al elevar al cuadrado aparecen raíces ajenas, que se descartan sustituyendo en $\sin x = \sqrt{3}\cos x - 1$:
+% verif: limpiar
+% verif dato: g(x) = sqrt(3)*cos(x) - sin(x) - 1
+\begin{Cuenta}
+\F{Con $t = \cos x$: \M{1 - t^2 = 3t^2 - 2\sqrt{3}\,t + 1 \iff t\left(2t - \sqrt{3}\right) = 0}}{se eleva al cuadrado $\sin x = \sqrt{3}\,t - 1$}
+\F{\M{t = 0 \Rightarrow x \in \left\{\dfrac{\pi}{2}, \dfrac{3\pi}{2}\right\}}}{candidatos en $(0, 2\pi)$}
+\F{\M{t = \dfrac{\sqrt{3}}{2} \Rightarrow x \in \left\{\dfrac{\pi}{6}, \dfrac{11\pi}{6}\right\}}}{candidatos en $(0, 2\pi)$}
+\F{Solo valen $\dfrac{\pi}{6}$ y $\dfrac{3\pi}{2}$: $\sin\dfrac{\pi}{2} = 1 \neq -1$ y $\sin\dfrac{11\pi}{6} = -\dfrac{1}{2} \neq \dfrac{1}{2}$}{$\sin x = \sqrt{3}\cos x - 1$}
+\F{$g\left(\dfrac{\pi}{12}\right) = \sqrt{2} - 1 > 0$}{tramo $\left(0, \frac{\pi}{6}\right)$: $g$ es continua y solo se anula en los ceros}
+\F{$g\left(\dfrac{\pi}{2}\right) = -2 < 0$}{tramo $\left(\frac{\pi}{6}, \frac{3\pi}{2}\right)$}
+\F{$g\left(\dfrac{11\pi}{6}\right) = 1 > 0$}{tramo $\left(\frac{3\pi}{2}, 2\pi\right)$}
+\end{Cuenta}
+El método no necesita reconocer el desfase $\frac{\pi}{6}$: sirve aunque el ángulo no sea notable, pero cuesta más y obliga a comprobar cada candidato.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{La inecuación $\cos u > \frac{1}{2}$, con $u \in (0, 2\pi)$, da $0 < u < \frac{\pi}{3}$ o $\frac{5\pi}{3} < u < 2\pi$. Al restar $\frac{\pi}{6}$: $-\frac{\pi}{6} < x < \frac{\pi}{6}$ o $\frac{3\pi}{2} < x < \frac{11\pi}{6}$.}
+\DondeError{El intervalo $(0, 2\pi)$ es el de $x$, no el de $u$: al sumar $\frac{\pi}{6}$, $u$ recorre $\left(\frac{\pi}{6}, \frac{13\pi}{6}\right)$. Leer $u$ en $(0, 2\pi)$ incluye $0 < u \le \frac{\pi}{6}$, que no corresponde a ningún $x$, y pierde $2\pi \le u < \frac{13\pi}{6}$, que sí.}
+\Comprobacion{Un intervalo con $x < 0$ no cabe en $(0, 2\pi)$. Y $x = \frac{11\pi}{6}$ cumple la desigualdad, pues $\sqrt{3}\cdot\frac{\sqrt{3}}{2} - 1 = \frac{1}{2} > -\frac{1}{2} = \sin\frac{11\pi}{6}$, pero el resultado erróneo la deja fuera.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $(a, b) \neq (0, 0)$ y $r = \sqrt{a^2 + b^2}$, entonces $a\cos x + b\sin x = r\cos(x - \varphi)$, con $\cos\varphi = \frac{a}{r}$ y $\sin\varphi = \frac{b}{r}$; como $r > 0$, dividir entre $r$ no cambia el sentido de la desigualdad. Aquí, $a = \sqrt{3}$, $b = -1$, $r = 2$ y $\varphi = -\frac{\pi}{6}$.
+\Regla Si $\lvert c \rvert < 1$ y $\theta_0 = \arccos c$, entonces $\cos u > c$ equivale a $-\theta_0 + 2n\pi < u < \theta_0 + 2n\pi$ ($n \in \mathbb{Z}$). Si $u = x + \alpha$, los arcos se recortan con el intervalo que recorre $u$, el de $x$ desplazado $\alpha$, no con el de $x$. Si $c = 1$ no hay solución, y si $c = -1$ solo se excluye $u = \pi + 2n\pi$.
+\Regla Si $f(x) = r\cos(x - \varphi)$ con $r > 0$, y $k$ cumple $-r \le k < f(0)$, la solución de $f(x) > k$ en $(0, 2\pi)$ son exactamente dos intervalos, uno que empieza en $0$ y otro que termina en $2\pi$: extremos del dominio, no ceros. Si $f(0) < k$, ningún tramo llega a esos extremos. Con $k < -r$ la solución es todo $(0, 2\pi)$, y si $f$ no tiene esa forma puede haber más tramos: $\cos 2x > 0$ da tres.
+\end{LoQueTeLlevas}

@@ -1,0 +1,24 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "0",
+        "\\frac{\\pi}{6}",
+        "\\frac{3\\pi}{2}",
+        "2\\pi"
+      ],
+      "notas": "Se reescribe la desigualdad como √3 cos x − sin x > 1. Como √3 cos x − sin x = 2cos(x + π/6), queda cos(x + π/6) > 1/2. Para 0 < x < 2π, θ = x + π/6 recorre (π/6, 13π/6). En ese intervalo cos θ > 1/2 se da para θ en (π/6, π/3) o en (5π/3, 13π/6). Restando π/6 se obtiene 0 < x < π/6 y 3π/2 < x < 2π. En x = π/6 y en x = 3π/2 hay igualdad (1 = 1), y cerca de 0 y de 2π la desigualdad se cumple (la expresión vale casi √3 > 1). Los dos intervalos se escriben en orden creciente."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "0",
+        "\\dfrac{\\pi}{6}",
+        "\\dfrac{3\\pi}{2}",
+        "2\\pi"
+      ],
+      "notas": "Se reescribe la desigualdad como sqrt(3) cos x - sin x > 1 y se compone el primer miembro: sqrt(3) cos x - sin x = 2 cos(x + pi/6). Queda cos(x + pi/6) > 1/2. Con 0 < x < 2pi, el ángulo t = x + pi/6 recorre (pi/6, 13pi/6). El coseno supera 1/2 cuando t está en (-pi/3, pi/3) módulo 2pi, es decir, dentro del rango, en (pi/6, pi/3) y en (5pi/3, 13pi/6). Al restar pi/6 se obtiene 0 < x < pi/6 y 3pi/2 < x < 2pi. Comprobación numérica: la expresión sqrt(3) cos x - sin x - 1 vale 0 en x = pi/6 y x = 3pi/2, es positiva en pi/12 y 7pi/4, y negativa en pi/3 y pi. Se asume que los intervalos se escriben en orden creciente, de modo que las casillas 1 y 4 son los extremos del dominio dado."
+    }
+  ]
+}

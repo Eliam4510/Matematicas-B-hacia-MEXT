@@ -1,0 +1,49 @@
+% Figura de la solución · y = 2 cos(x + π/6) en (0, 2π) y la recta y = 1.
+% Cortes con y = 1: x = π/6 ≈ 0.523599 y x = 3π/2 ≈ 4.712389; extremos del dominio: (0, √3) y (2π, √3),
+% con √3 ≈ 1.732051 y 2π ≈ 6.283185; mínimo −2 en x = 5π/6, máximo 2 en x = 11π/6.
+% Escala: 5.0 mm por unidad en x (2π → 31.4 mm) y 6.6 mm en y; ventana x ∈ [−0.35, 6.7], y ∈ [−2.7, 2.35].
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont,
+  declare function={f(\x)=2*cos(deg(\x+0.523599));}]
+\begin{axis}[
+  x=5.0mm, y=6.6mm,
+  xmin=-0.35, xmax=6.7, ymin=-2.7, ymax=2.35,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-2mm},
+  xtick={0.523599,4.712389,6.283185}, ytick={1},
+  xticklabels={$\frac{\pi}{6}$,$\frac{3\pi}{2}$,$2\pi$}, yticklabels={$1$},
+  tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
+  xticklabel style={inner sep=1pt, yshift=-.2mm},
+  yticklabel style={inner sep=1pt, xshift=-.2mm},
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.04)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.04)}, anchor=south, inner sep=1pt},
+]
+% regiones donde la curva queda por encima de la recta (rosa)
+\addplot[name path=ca, draw=none, domain=0:0.523599, samples=12] {f(x)};
+\addplot[name path=ra, draw=none, domain=0:0.523599, samples=2] {1};
+\addplot[fill=rosa, draw=none] fill between[of=ca and ra];
+\addplot[name path=cb, draw=none, domain=4.712389:6.283185, samples=24] {f(x)};
+\addplot[name path=rb, draw=none, domain=4.712389:6.283185, samples=2] {1};
+\addplot[fill=rosa, draw=none] fill between[of=cb and rb];
+% guías verticales punteadas hasta el eje x
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:0.523599,1) -- (axis cs:0.523599,0)
+  (axis cs:4.712389,1) -- (axis cs:4.712389,0);
+% recta y = 1 (referencia: discontinua)
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-0.2:6.6, samples=2] {1};
+% curva y = 2 cos(x + π/6) en (0, 2π) (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=0:6.283185, samples=140, smooth] {f(x)};
+% tramos solución (elemento buscado: azul, continuo)
+\addplot[line width=.9pt, color=azul, domain=0:0.523599, samples=12] {f(x)};
+\addplot[line width=.9pt, color=azul, domain=4.712389:6.283185, samples=24] {f(x)};
+% extremos del dominio y cortes con y = 1: huecos, porque la desigualdad estricta y el dominio abierto los excluyen
+\draw[line width=.5pt, color=azul, fill=papel] (axis cs:0,1.732051) circle[radius=.6mm];
+\draw[line width=.5pt, color=azul, fill=papel] (axis cs:6.283185,1.732051) circle[radius=.6mm];
+\draw[line width=.5pt, color=azul, fill=papel] (axis cs:0.523599,1) circle[radius=.6mm];
+\draw[line width=.5pt, color=azul, fill=papel] (axis cs:4.712389,1) circle[radius=.6mm];
+% rótulos
+\node[anchor=north east, inner sep=1pt] at (axis cs:0,0) {O};
+\node[anchor=north, inner sep=1pt] at (axis cs:3.0,-2.12) {$y = 2\cos\left(x + \frac{\pi}{6}\right)$};
+\end{axis}
+\end{tikzpicture}%
