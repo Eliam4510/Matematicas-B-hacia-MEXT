@@ -1,0 +1,22 @@
+% =====================================================================
+%  Pistas y respuestas · R21 · MEXT 2027 · Sección 1 · Pregunta 1 (R2027-1-1) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Las dos expresiones pedidas dependen solo del producto $\sin\theta\cos\theta$: elevar al cuadrado la condición y usar $\sin^2\theta + \cos^2\theta = 1$.}
+\Pista{$\sin 2\theta = 2\sin\theta\cos\theta$; para la segunda casilla, sumar las fracciones con denominador común $\sin^2\theta\cos^2\theta$.}
+\Respuesta{\Valor{1}{$-\dfrac{5}{6}$}\Valor{2}{$\dfrac{144}{25}$}}
+\begin{Cuenta}
+\F{\Ini{(\cos\theta + \sin\theta)^2}{= 1 + 2\sin\theta\cos\theta}}{$\sin^2\theta + \cos^2\theta = 1$}
+\F{\M{1 + 2\sin\theta\cos\theta = \left(\dfrac{1}{\sqrt{6}}\right)^2 = \dfrac{1}{6}}}{se eleva al cuadrado el dato}
+\F{\M{\sin 2\theta = 2\sin\theta\cos\theta = \dfrac{1}{6} - 1 = -\dfrac{5}{6}}}{ángulo doble}
+\F{\M{\sin\theta\cos\theta = -\dfrac{5}{12} \neq 0}}{ni $\sin\theta$ ni $\cos\theta$ se anulan}
+\F{\Ini{\dfrac{1}{\sin^2\theta} + \dfrac{1}{\cos^2\theta}}{= \dfrac{\cos^2\theta + \sin^2\theta}{\sin^2\theta\cos^2\theta} = \dfrac{1}{(\sin\theta\cos\theta)^2}}}{denominador común}
+\F{\Sig{= \dfrac{1}{25/144} = \dfrac{144}{25}}}{$\left(-\frac{5}{12}\right)^2 = \frac{25}{144}$}
+\F{Existe $\theta$: $\dfrac{1}{\sqrt{6}} < \sqrt{2}$}{$\cos\theta + \sin\theta$ toma todos los valores de $[-\sqrt{2}, \sqrt{2}]$}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{36}{25}$ en la segunda casilla}{se tomó $\sin\theta\cos\theta = \sin 2\theta$ y se olvidó el factor $\frac{1}{2}$: lo correcto es $\frac{4}{\sin^2 2\theta}$. Además, $\frac{36}{25} < 4$ es imposible para esa expresión.}
+\end{SolucionPractica}

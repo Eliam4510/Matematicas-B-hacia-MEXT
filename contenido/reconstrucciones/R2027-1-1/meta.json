@@ -1,0 +1,18 @@
+{
+  "id": "R2027-1-1",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [],
+  "herramientas_citadas": [
+    "TRI.PIT",
+    "TRI.DOBLE",
+    "TRI.MAXMIN",
+    "CUA.VIETA"
+  ],
+  "problemas_citados": [
+    "B2014-1-1",
+    "B2009-1-5"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: compuesta por la clase, la Solución (de la Estrategia a «Lo que te llevas») ocupa unas 2.4 páginas, por encima del tope de 2 de un corto de nivel 2 (ESTANDAR §8), porque además de las dos casillas prueba que no dependen del cuadrante y que θ existe, y la Discusión da la generalización con un contraejemplo de cada hipótesis (s = 2 y s = 1), las cotas |sin 2θ| ≤ 1 y 4/sin²2θ ≥ 4 que sostienen la comprobación de la Trampa, y el método general por Vieta con los dos cuadrantes posibles. La Solución tiene 11 renglones (6 de la casilla ①, 3 de la ②, 2 de la existencia de θ), uno más que los 6–10 orientativos de nivel 2, porque el producto sin θ cos θ se despeja en dos renglones (se resta 1, se divide entre 2). La Estrategia ocupa 7 líneas (dentro de las 3–8 de ESTANDAR §4.4, por encima de las 4–6 orientativas de §8) porque nombra la herramienta de cada casilla y la comprobación de existencia. Sin figura: el problema es una identidad trigonométrica sin curva ni región (ESTANDAR §9, figura opcional). Gemela: cos θ + sin θ = 1/√6 conserva lo que aprovecha la solución: el cuadrado de la suma es racional, |suma| ≤ √2 (θ existe), suma² ≠ 1 (sin θ cos θ ≠ 0), y ni θ es un ángulo notable ni cos θ y sin θ salen racionales, de modo que el camino corto sigue siendo elevar al cuadrado."
+}

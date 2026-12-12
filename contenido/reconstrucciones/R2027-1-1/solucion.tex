@@ -1,0 +1,82 @@
+% =====================================================================
+%  Cara B · R21 · MEXT 2027 · Sección 1 · Pregunta 1 (R2027-1-1) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: es una identidad trigonométrica
+%  sin curva ni región (ESTANDAR §9).
+%  «% verif: …» declara resultados, que verificar.py confirma con
+%  V.confirmar; los renglones con theta libre los cubre verificar.py.
+% =====================================================================
+\begin{Estrategia}
+Se da la suma $\cos\theta + \sin\theta = 1/\sqrt{3}$, sin intervalo para $\theta$, y se piden $\sin 2\theta$ y $1/\sin^2\theta + 1/\cos^2\theta$. MEXT evalúa si se reconoce que \idea{las dos casillas dependen solo del producto $\sin\theta\cos\theta$}, y que el producto sale de elevar al cuadrado la suma y usar $\sin^2\theta + \cos^2\theta = 1$ (\VerHerramienta{TRI.PIT}). Con él, $\sin 2\theta = 2\sin\theta\cos\theta$ (\VerHerramienta{TRI.DOBLE}) da \cnum{1}, y la suma de fracciones con denominador común $\sin^2\theta\cos^2\theta$ da \cnum{2}. No hace falta hallar $\theta$ ni su cuadrante; sí hay que comprobar que algún $\theta$ real cumple la condición.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{\Ini{(\cos\theta + \sin\theta)^2}{= \cos^2\theta + 2\sin\theta\cos\theta + \sin^2\theta}}{cuadrado de un binomio}
+\F{\Sig{= 1 + 2\sin\theta\cos\theta}}{$\sin^2\theta + \cos^2\theta = 1$}
+\F{\M{1 + 2\sin\theta\cos\theta = \left(\dfrac{1}{\sqrt{3}}\right)^2 = \dfrac{1}{3}}}{se eleva al cuadrado el dato}
+\F{\M{2\sin\theta\cos\theta = \dfrac{1}{3} - 1 = -\dfrac{2}{3}}}{se resta $1$}
+\F{\M{\sin\theta\cos\theta = -\dfrac{1}{3}}}{se divide entre $2$}
+\F{\M{\sin 2\theta = 2\sin\theta\cos\theta = -\dfrac{2}{3}}}{ángulo doble: casilla \cnum{1}}
+\end{Cuenta}
+Para \cnum{2}, el producto $\sin\theta\cos\theta = -1/3$ no es cero: ni $\sin\theta$ ni $\cos\theta$ se anulan, y la expresión está definida.
+\begin{Cuenta}
+\F{\Ini{\dfrac{1}{\sin^2\theta} + \dfrac{1}{\cos^2\theta}}{= \dfrac{\cos^2\theta + \sin^2\theta}{\sin^2\theta\cos^2\theta}}}{denominador común}
+\F{\Sig{= \dfrac{1}{(\sin\theta\cos\theta)^2}}}{$\sin^2\theta + \cos^2\theta = 1$}
+\F{\Sig{= \dfrac{1}{1/9} = 9}}{$\left(-\frac{1}{3}\right)^2 = \frac{1}{9}$: casilla \cnum{2}}
+\end{Cuenta}
+Las dos casillas dependen solo de $\sin\theta\cos\theta$, y el dato fija ese producto sin elegir cuadrante: cualquier $\theta$ que cumpla la condición da los mismos valores. Falta ver que la condición no es imposible: la suma $\cos\theta + \sin\theta$ toma todos los valores de $[-\sqrt{2}, \sqrt{2}]$.
+\begin{Cuenta}
+\F{\M{\cos\theta + \sin\theta = \sqrt{2}\sin\left(\theta + \dfrac{\pi}{4}\right)}}{síntesis armónica (\VerHerramienta{TRI.MAXMIN})}
+\F{$\dfrac{1}{\sqrt{3}} < \sqrt{2}$: existe $\theta$ real con $\sin\left(\theta + \dfrac{\pi}{4}\right) = \dfrac{1}{\sqrt{6}}$}{$\frac{1}{\sqrt{3}} \cdot \frac{1}{\sqrt{2}} = \frac{1}{\sqrt{6}}$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$-\dfrac{2}{3}$}\Valor{2}{$9$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Sea $s = \cos\theta + \sin\theta$ el dato, con $\lvert s\rvert \le \sqrt{2}$ para que exista $\theta$. El mismo cuadrado da las dos casillas en función de $s$:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\sin\theta\cos\theta = \dfrac{s^2 - 1}{2}, \qquad \sin 2\theta = s^2 - 1}}{$s^2 = 1 + 2\sin\theta\cos\theta$}
+\F{Si $s^2 \neq 1$: \M{\dfrac{1}{\sin^2\theta} + \dfrac{1}{\cos^2\theta} = \dfrac{4}{(s^2 - 1)^2}}}{$\frac{1}{(\sin\theta\cos\theta)^2}$}
+\F{Aquí $s^2 = \dfrac{1}{3}$: $\sin 2\theta = -\dfrac{2}{3}$ y $\dfrac{4}{(-2/3)^2} = 9$}{coincide con la Solución}
+\end{Cuenta}
+Las dos hipótesis hacen falta. Con $s = 2 > \sqrt{2}$, la fórmula daría $\sin 2\theta = 3 > 1$: ningún $\theta$ real tiene $\cos\theta + \sin\theta = 2$. Con $s = 1$, el producto es $0$: $\theta$ es $0$ o $\pi/2$ (salvo vueltas enteras), uno de los dos factores se anula y la segunda expresión no está definida.
+
+\Apartado{La matemática detrás}Para $\cos\theta$ y $\sin\theta$, la suma y el producto no son independientes: el cuadrado de la suma es $1$ más el doble del producto. Es la relación de \VerProblema{B2014-1-1}, donde la suma de las raíces sale de los coeficientes de la ecuación $\sqrt{2}x^2 - \sqrt{3}x + k = 0$ y el producto fija la constante $k$; aquí la suma es dato y el producto alimenta dos expresiones distintas. La relación da además dos cotas que sirven de comprobación: $\lvert\sin 2\theta\rvert \le 1$, y por tanto
+\begin{Cuenta}
+\F{\M{\dfrac{1}{\sin^2\theta} + \dfrac{1}{\cos^2\theta} = \dfrac{4}{\sin^2 2\theta} \ge 4}}{$(\sin\theta\cos\theta)^2 = \frac{1}{4}\sin^2 2\theta$, con $0 < \sin^2 2\theta \le 1$}
+\end{Cuenta}
+Reducir la suma de dos fracciones a un solo denominador y simplificar el numerador con la identidad pitagórica es la maniobra de \VerProblema{B2009-1-5}, donde los denominadores conjugados $1 \pm \sin\theta$ dejan $\cos^2\theta$ abajo.
+
+\Apartado{Método directo y método general}La Solución ya es casi el camino corto; con el ángulo doble desde el principio se escribe en dos renglones:
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · se da $\cos\theta + \sin\theta$ y lo pedido depende solo de $\sin\theta\cos\theta$}
+\begin{Cuenta}
+\F{\M{\sin 2\theta = (\cos\theta + \sin\theta)^2 - 1 = \dfrac{1}{3} - 1 = -\dfrac{2}{3}}}{ángulo doble dentro del cuadrado}
+\F{\M{\dfrac{1}{\sin^2\theta} + \dfrac{1}{\cos^2\theta} = \dfrac{4}{\sin^2 2\theta} = \dfrac{4}{4/9} = 9}}{$\sin\theta\cos\theta = \frac{1}{2}\sin 2\theta$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · hallar $\cos\theta$ y $\sin\theta$; conviene si se pide una razón por separado}
+Con la suma $\frac{1}{\sqrt{3}}$ y el producto $-\frac{1}{3}$, los números $\cos\theta$ y $\sin\theta$ son las raíces de una ecuación en $u$ (\VerHerramienta{CUA.VIETA}):
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{u^2 - \dfrac{1}{\sqrt{3}}\,u - \dfrac{1}{3} = 0 \iff u = \dfrac{1 \pm \sqrt{5}}{2\sqrt{3}}}}{fórmula de segundo grado; $\frac{1}{3} + \frac{4}{3} = \frac{5}{3}$}
+\F{\M{\left(\dfrac{1 \pm \sqrt{5}}{2\sqrt{3}}\right)^2 = \dfrac{6 \pm 2\sqrt{5}}{12} = \dfrac{3 \pm \sqrt{5}}{6}}}{cuadrado de cada raíz}
+\F{\M{\dfrac{6}{3 + \sqrt{5}} + \dfrac{6}{3 - \sqrt{5}} = \dfrac{6 \cdot 6}{9 - 5} = 9}}{suma de los inversos de los cuadrados}
+\end{Cuenta}
+Una raíz es positiva y la otra negativa, y el dato no dice cuál es el coseno: $\theta$ está en el II o en el IV cuadrante. Las dos expresiones pedidas son simétricas en $\cos\theta$ y $\sin\theta$, y por eso valen lo mismo en los dos casos; el método general solo compensa si se pide una de las razones por separado.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Con $\sin 2\theta = -\frac{2}{3}$, se escribe $\frac{1}{\sin^2\theta} + \frac{1}{\cos^2\theta} = \frac{1}{(\sin\theta\cos\theta)^2} = \frac{1}{\sin^2 2\theta} = \frac{1}{4/9} = \frac{9}{4}$.}
+\DondeError{El producto $\sin\theta\cos\theta$ es la mitad de $\sin 2\theta$, no $\sin 2\theta$: $(\sin\theta\cos\theta)^2 = \frac{1}{4}\sin^2 2\theta$, y el resultado es $\frac{4}{\sin^2 2\theta} = 9$.}
+\Comprobacion{La segunda casilla vale $\frac{4}{\sin^2 2\theta}$ con $\sin^2 2\theta \le 1$: nunca es menor que $4$, y $\frac{9}{4} < 4$ queda descartado.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $\cos\theta + \sin\theta = s$, al elevar al cuadrado resulta $\sin\theta\cos\theta = \frac{s^2 - 1}{2}$ y $\sin 2\theta = s^2 - 1$, sin hallar $\theta$ ni su cuadrante; tal $\theta$ real existe si y solo si $\lvert s\rvert \le \sqrt{2}$.
+\Regla Si $\sin\theta\cos\theta \neq 0$, $\frac{1}{\sin^2\theta} + \frac{1}{\cos^2\theta} = \frac{1}{(\sin\theta\cos\theta)^2} = \frac{4}{\sin^2 2\theta} \ge 4$.
+\end{LoQueTeLlevas}
