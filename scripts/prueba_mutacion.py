@@ -264,6 +264,12 @@ _constante_quitada = _en_formula(r"\\(?:pi|infty)(?![A-Za-z])", lambda s: "", "\
 FORMULA = "difiere de la columna «enunciado» de reconstrucciones.csv (en una fórmula"
 
 
+def _choque(pid):
+    """Motivo que debe dar V.clave_ajena cuando la gemela repite la clave de `pid`. El id puede ir en
+    cualquier lugar de la lista «coincide con …», porque dos piezas con la misma clave se listan juntas."""
+    return re.compile(rf"coincide con [^)]*(?<![\w-]){re.escape(pid)}(?![\w-])")
+
+
 def prueba_reconstruccion(arg):
     import reconstrucciones as R
     carpeta = Path(arg).resolve() if Path(arg).is_dir() else C.RECONSTRUCCIONES / arg
@@ -299,9 +305,9 @@ def prueba_reconstruccion(arg):
         ("una resolución distinta de la clave", (ciega, _ciega_distinta), None, "resolución ciega 2"),
         ("los dos «resolutor» iguales", (ciega, _resolutores_iguales), None, "«resolutor» propio y distinto"),
         ("la gemela con la clave de un oficial (B2019-1-3)", (resp, _gemela_con(oficial)),
-         {"clave_ajena": oficial}, "coincide con B2019-1-3"),
+         {"clave_ajena": oficial}, _choque("B2019-1-3")),
         (f"la gemela con la clave de la propia reconstrucción ({rid})", (resp, _gemela_con(propia)),
-         {"clave_ajena": propia}, f"coincide con {rid}"),
+         {"clave_ajena": propia}, _choque(rid)),
         ("V.clave_ajena con valores distintos de los impresos", None, {"clave_ajena": otras},
          "V.clave_ajena no usa la respuesta impresa"),
         ("«supuestos» = sí sin \\NotaReconstruccion",
@@ -335,7 +341,8 @@ def prueba_reconstruccion(arg):
                 ruta.write_bytes(nuevo.encode("utf-8"))
             p = correr(ver, cambios)
             fallas = [ln for ln in p.stdout.splitlines() if ln.startswith("[FALLA]")]
-            motivo = next((ln for ln in fallas if esperado in ln), "")
+            motivo = next((ln for ln in fallas
+                           if (esperado.search(ln) if isinstance(esperado, re.Pattern) else esperado in ln)), "")
             detectada = p.returncode != 0 and bool(motivo)
             if detectada:
                 print(f"[OK] {que}: detectada · {motivo[:110]}")
