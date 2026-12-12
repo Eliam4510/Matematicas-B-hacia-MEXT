@@ -18,7 +18,7 @@ Sea $f(x) = x(2 - x)$, que se anula en $x = 0$ y en $x = 2$ y es no negativa ent
 \F{\Sig{= \pi\left[\dfrac{4x^3}{3} - x^4 + \dfrac{x^5}{5}\right]_0^2}}{primitiva término a término}
 \F{\Sig{= \pi\left(\dfrac{32}{3} - 16 + \dfrac{32}{5}\right) = \dfrac{16\pi}{15}}}{casilla \cnum{1}}
 \F{\M{f(x) = -(x - 1)^2 + 1}: en $[0, 2]$, $0 \le f(x) \le 1$, con máximo $1$ en $x = 1$}{vértice $(1, 1)$}
-\F{La recta $y = t$ corta $A$ si y solo si \M{0 \le t \le 1}}{con el borde: el eje $x$ y la tangente en el vértice; casilla \cnum{2}}
+\F{La recta $y = t$ corta $A$ si y solo si \M{0 \le t \le 1}}{borde: eje $x$ y tangente en el vértice; casilla \cnum{2}}
 \end{Cuenta}
 % verif: variable t
 % verif: x_1 = 1 - sqrt(1 - t); x_2 = 1 + sqrt(1 - t); V_y = 8*pi/3
@@ -28,7 +28,7 @@ Sea $f(x) = x(2 - x)$, que se anula en $x = 0$ y en $x = 2$ y es no negativa ent
 \F{\M{x_1 + x_2 = 2, \qquad x_2 - x_1 = 2\sqrt{1 - t}}}{suma y diferencia de las raíces}
 \F{Corona de radios $x_1$ y $x_2$: \M{\pi\,(x_2 + x_1)(x_2 - x_1) = 4\pi\sqrt{1 - t}}}{sección por $y = t$}
 \F{\Ini{V_y}{= \int_0^1 4\pi\sqrt{1 - t}\,dt = 4\pi\left[-\dfrac{2}{3}(1 - t)^{3/2}\right]_0^1 = \dfrac{8\pi}{3}}}{casilla \cnum{3}}
-\F{Por capas: \M{2\pi\int_0^2 (2x^2 - x^3)\,dx = 2\pi\left(\dfrac{16}{3} - 4\right) = \dfrac{8\pi}{3}}}{$A$ está en $x \ge 0$; coincide}
+\F{\M{2\pi\int_0^2 (2x^2 - x^3)\,dx = 2\pi\left(\dfrac{16}{3} - 4\right) = \dfrac{8\pi}{3}}}{por capas: $A$ está en $x \ge 0$; coincide}
 \end{Cuenta}
 \SiSeObtuvo{$\frac{17\pi}{6}$}{se tomó como sección por $y = t$ el disco de radio $x_2$. Los puntos con $x < x_1$ quedan fuera de $A$: falta restar $\pi\int_0^1 x_1^2\,dt = \frac{\pi}{6}$, y $\frac{17\pi}{6} - \frac{\pi}{6} = \frac{8\pi}{3}$.}
 \end{SolucionPractica}

@@ -415,7 +415,7 @@ Vyg_capas = 2 * sp.pi * sp.integrate(x * fg, (x, 0, 2))
 V.ok(Vyg == Vyg_capas == R(8, 3) * sp.pi, "gemela (3): por coronas y por capas, 8π/3")
 V.confirmar("respuestas", "V_y", Vyg)
 cubre("respuestas", Vyg_capas == R(8, 3) * sp.pi and sp.expand(x * fg) == 2 * x**2 - x**3,
-      "gemela: comprobación por capas, 2π∫₀² (2x² − x³) dx = 8π/3", "Por capas:")
+      "gemela: comprobación por capas, 2π∫₀² (2x² − x³) dx = 8π/3", "por capas:")
 d2g = sp.integrate(sp.pi * sp.expand(x2g**2), (t, 0, 1))
 d1g = sp.integrate(sp.pi * sp.expand(x1g**2), (t, 0, 1))
 V.ok(sp.simplify(d2g - R(17, 6) * sp.pi) == 0 and sp.simplify(d1g - sp.pi / 6) == 0
