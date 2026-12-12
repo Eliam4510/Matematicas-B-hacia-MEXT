@@ -24,16 +24,16 @@
   % diagonales AB, CD y EF sobre los ejes (elemento buscado)
   \draw[line width=.9pt, color=azul] (A) -- (B) (C) -- (D) (E) -- (F);
   % centro de la esfera (dato) y cortes con los ejes (resultados)
-  \draw[line width=.5pt, color=tinta, fill=papel] (K) circle[radius=.6mm];
+  \draw[line width=.5pt, color=tinta, fill=papel] (K) circle[radius=.45mm];
   \foreach \p in {A,B,C,D,E,F} {\fill[azul] (\p) circle[radius=.65mm];}
   \node[anchor=south west, inner sep=1.5pt] at (A) {$\mathrm{A}$};
   \node[anchor=south east, inner sep=1.4pt] at (B) {$\mathrm{B}$};
-  \node[anchor=south east, inner sep=1pt] at (C) {$\mathrm{C}$};
+  \node[anchor=south east, inner sep=1pt, xshift=-.1mm, yshift=1.1mm] at (C) {$\mathrm{C}$};
   \node[anchor=north west, inner sep=1.4pt] at (D) {$\mathrm{D}$};
   \node[anchor=north west, inner sep=1.4pt] at (E) {$\mathrm{E}$};
   \node[anchor=west, inner sep=2pt] at (F) {$\mathrm{F}$};
   \node[anchor=east, inner sep=2pt] at (K) {$\mathrm{K}$};
-  \node[anchor=north west, inner sep=1pt] at (O) {$\mathrm{O}$};
+  \node[anchor=north west, inner sep=1pt, xshift=-.05mm, yshift=.05mm, font=\fontsize{8}{9.5}\selectfont] at (O) {$\mathrm{O}$};
   \node[anchor=north east, inner sep=1pt] at (-4.505,-1.855) {$x$};
   \node[anchor=south, inner sep=1.5pt] at (6.8,0) {$y$};
   \node[anchor=south, inner sep=1.5pt] at (0,8.6) {$z$};

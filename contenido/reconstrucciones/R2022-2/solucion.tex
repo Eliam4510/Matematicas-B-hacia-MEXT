@@ -12,7 +12,7 @@ Cada inciso se apoya en el anterior: un orden entre funciones da una acotación,
 
 \begin{Solucion}
 \Parte{(1)}{El orden a cada lado de $0$}
-Sean $g(t) = t - \sin t$ y $h(t) = \sin t - t\cos t$, derivables en $-\frac{\pi}{2} < t < \frac{\pi}{2}$ y con $g(0) = h(0) = 0$. La tercera diferencia, $t - t\cos t$, es $g(t) + h(t)$.
+Sean $g(t) = t - \sin t$ y $h(t) = \sin t - t\cos t$, con $g(0) = h(0) = 0$; las dos son derivables en $-\frac{\pi}{2} < t < \frac{\pi}{2}$. La tercera diferencia, $t - t\cos t$, es $g(t) + h(t)$.
 \begin{Cuenta}
 \F{$g'(t) = 1 - \cos t > 0$ para $0 < \lvert t \rvert < \frac{\pi}{2}$}{$\cos t = 1$ solo en $t = 0$ dentro del intervalo}
 \F{$h'(t) = \cos t - (\cos t - t\sin t) = t\sin t > 0$ para $0 < \lvert t \rvert < \frac{\pi}{2}$}{$t$ y $\sin t$ tienen el mismo signo}
@@ -55,7 +55,7 @@ Para $1 \le x \le b$ se tiene $x^2 + 2x \ge 3$. El límite en $n$ está dentro d
 \end{Cuenta}
 \end{Solucion}
 
-\Respuesta{\Valor{1}{$t\cos t$}\Valor{2}{$\sin t$}\Valor{3}{$t$}\Valor{4}{$t$}\Valor{5}{$\sin t$}\Valor{6}{$t\cos t$}\Valor{7}{1}\Valor{8}{$x + 1$}\Valor{9}{$x + 1$}\Valor{10}{$\dfrac{1}{6}$}}
+\Respuesta{\Valor{1}{$t\cos t$}\Valor{2}{$\sin t$}\Valor{3}{$t$}\Valor{4}{$t$}\Valor{5}{$\sin t$}\Valor{6}{$t\cos t$}\Valor{7}{1}\Valor{8}{$x + 1$}\Valor{9}{$x + 1$}\Valor{10}{$\tfrac{1}{6}$}}
 
 \begin{Discusion}
 \Apartado{Generalización}La segunda mitad de (1) se obtiene de la primera sin derivar. Sean $p$ y $q$ funciones impares en $-c < t < c$, con $c > 0$, y tales que $p(t) < q(t)$ para $0 < t < c$. Si $-c < t < 0$, se toma $s = -t$, con $0 < s < c$:
@@ -79,7 +79,7 @@ Si $a \le 0$, el intervalo contiene $x = 0$, donde el denominador se anula y el 
 \F{\M{\dfrac{1}{2}\sin t < \dfrac{1}{2}\,t < \dfrac{1}{2}\tan t}}{áreas: base $\mathrm{OA} = 1$ y altura $\sin t$; sector de ángulo $t$; base $1$ y altura $\tan t$}
 \F{\M{\sin t < t < \tan t}, y al multiplicar por $\cos t > 0$: \M{t\cos t < \sin t < t}}{el orden de (1) para $t > 0$}
 \end{Cuenta}
-Esta prueba importa porque, en el desarrollo habitual del cálculo, la derivada $(\sin t)' = \cos t$ se obtiene a partir de $\lim_{t \to 0} \frac{\sin t}{t} = 1$: el cociente incremental es $\sin t \cdot \frac{\cos \delta - 1}{\delta} + \cos t \cdot \frac{\sin \delta}{\delta}$, con incremento $\delta$. En el examen la derivada del seno se da por conocida, y la prueba de (1) con derivadas es válida; para fundar el límite sin círculo vicioso hace falta una prueba que no use esa derivada, como la de las áreas. El límite de (3) es la versión para sucesiones: $\sin(x/n)$ y $x/n$ son casi iguales cuando $n$ es grande, de modo que $n\sin(x/n)$ se acerca a $x$.
+Esta prueba importa porque, en el desarrollo habitual del cálculo, el límite $\lim_{t \to 0} \frac{\sin t}{t} = 1$ se usa para obtener la derivada $(\sin t)' = \cos t$: con incremento $\delta$, el cociente incremental es $\sin t \cdot \frac{\cos \delta - 1}{\delta} + \cos t \cdot \frac{\sin \delta}{\delta}$. En el examen la derivada del seno se da por conocida, y la prueba de (1) con derivadas es válida; para fundar el límite sin círculo vicioso hace falta una prueba que no use esa derivada, como la de las áreas. El límite de (3) es la versión para sucesiones: $\sin(x/n)$ y $x/n$ son casi iguales cuando $n$ es grande, de modo que $n\sin(x/n)$ se acerca a $x$.
 
 \Apartado{Método directo y método general}Si se recuerdan $\sin t < t < \tan t$ y el límite de (2), las casillas salen casi sin cuentas.
 % verif: limpiar

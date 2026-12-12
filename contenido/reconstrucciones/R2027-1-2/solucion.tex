@@ -76,7 +76,7 @@ El general deduce $a$ y $b$ sin recordar $b = q - 2$. Reconocer $1, 2, 3, 2, 1$ 
 
 % verif: limpiar
 \begin{Trampa}
-\Error{Con $t = x + \frac{1}{x}$, se escribe $x^2 + \frac{1}{x^2} = t^2 + 2$, y la ecuación queda $(t^2 + 2) + 2t + 3 = t^2 + 2t + 5 = 0$: $a = 2$ y $b = 5$.}
+\Error{Con $t = x + 1/x$, se escribe $x^2 + 1/x^2 = t^2 + 2$, y la ecuación queda $(t^2 + 2) + 2t + 3 = t^2 + 2t + 5 = 0$: $a = 2$ y $b = 5$.}
 \DondeError{En $t^2 = x^2 + 2 + \frac{1}{x^2}$, el doble producto va sumado; al despejar pasa restando: $x^2 + \frac{1}{x^2} = t^2 - 2$. La fórmula con $+2$ es la de la diferencia $a - \frac{1}{a}$ de \VerProblema{B2007-1-2}.}
 \Comprobacion{Con $x = 1$ se tiene $t = 2$ y $P(1) = 9$. Como $P(x) = x^2(t^2 + at + b)$, tiene que ser $9 = 4 + 2a + b$, y así es con $a = 2$ y $b = 1$; con $b = 5$ saldría $4 + 4 + 5 = 13$.}
 \end{Trampa}

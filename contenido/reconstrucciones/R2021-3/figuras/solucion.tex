@@ -11,7 +11,7 @@
   axis line style={line width=.4pt, color=tinta,
     -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-2mm},
   xtick={1.5708, 3.14159}, ytick={-1,1},
-  xticklabels={$\frac{\pi}{2}$, $\pi$}, yticklabels={$-1$,$1$},
+  xticklabels={$\frac{\pi}{2}$, {}}, yticklabels={$-1$,$1$},
   tick style={line width=.4pt, color=tinta}, major tick length=1.1mm,
   xticklabel style={inner sep=1pt, yshift=-.2mm},
   yticklabel style={inner sep=1pt, xshift=-.2mm},
@@ -38,5 +38,7 @@
 \node[anchor=west, inner sep=1pt] at (axis cs:0.52,0.66) {$y = \cos^{13}x$};
 \node[inner sep=.8pt] at (axis cs:0.30,0.12) {$A$};
 \node[inner sep=.8pt] at (axis cs:2.84,-0.12) {$A$};
+% rótulo de x = pi por encima del eje: debajo está la región sombreada con su A
+\node[anchor=south, inner sep=1pt, yshift=.6mm] at (axis cs:3.14159,0) {$\pi$};
 \end{axis}
 \end{tikzpicture}%

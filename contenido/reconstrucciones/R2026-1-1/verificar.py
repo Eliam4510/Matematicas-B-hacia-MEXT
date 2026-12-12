@@ -251,7 +251,7 @@ V.ok(sp.cos(t3) == R(-1, 3) and t3 in INTERVALO and sp.tan(t3) > 0 and sp.cos(3 
 # =============================================================================================
 PRACTICA = (Path(__file__).parent / "practica.tex").read_text(encoding="utf-8")
 m_dato = re.search(r"Given \$\\cos\\theta = (.+?)\$", PRACTICA)
-m_int = re.search(r"For \$(.+?) < \\theta < (.+?)\$", PRACTICA)
+m_int = re.search(r"For[ ~]\$(.+?) < \\theta < (.+?)\$", PRACTICA)
 G0 = L.a_sympy(m_dato.group(1), {}) if m_dato else None          # dato de la gemela, leído de practica.tex
 INT_G = sp.Interval.open(L.a_sympy(m_int.group(1), {}), L.a_sympy(m_int.group(2), {})) if m_int else None
 V.ok(G0 is not None and INT_G == INTERVALO and G0.is_rational and G0 > 0,
@@ -261,7 +261,7 @@ V.ok(TG is not None and sp.simplify(TG - (2 * PI - sp.acos(G0))) == 0
      and TG in sp.Interval.open(3 * PI / 2, 2 * PI),
      f"gemela: cos θ = {G0} tiene una única solución en (π, 2π), 2π − arccos({G0}), en el IV cuadrante "
      "(misma propiedad que el problema)",
-     en=("respuestas", "IV cuadrante, $\\dfrac{3\\pi}{2} < \\theta < 2\\pi$"))
+     en=("respuestas", "IV cuadrante, $3\\pi/2 < \\theta < 2\\pi$"))
 g1 = (1 + sp.cos(TG)) / 2
 V.ok(g1 == R(7, 10) and abs(sp.N(sp.cos(TG / 2)**2 - g1, 40)) < 1e-35,
      f"gemela, casilla ①: cos²(θ/2) = (1 + {G0})/2 = {g1}, comprobado también con el θ del enunciado",

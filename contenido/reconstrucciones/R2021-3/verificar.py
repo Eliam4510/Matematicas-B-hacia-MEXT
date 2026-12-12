@@ -388,6 +388,7 @@ V.ok(sp.simplify(sp.expand_trig(sp.cos(t + sp.pi)) + sp.cos(t)) == 0
 FIG = (Path(__file__).resolve().parent / "figuras" / "solucion.tex").read_text(encoding="utf-8")
 ROT_CURVA = "$y = \\cos^{13}x$"              # rótulo de la curva
 ROT_AREA = "$A$"                             # rótulo de cada región
+ROT_PI = "$\\pi$"                            # rótulo de la marca x = π, por encima del eje
 
 
 def leer_figura(fig):
@@ -451,10 +452,25 @@ dentro = all(opc["xmin"] <= px <= opc["xmax"] and opc["ymin"] <= py <= opc["ymax
 # ancho: ejes (xmax − xmin)·escala, más una holgura para la punta del eje y el rótulo x
 HOLGURA_MM, COLUMNA_MM = 6.9, 41.9
 ancho = (opc["xmax"] - opc["xmin"]) * esc_x + HOLGURA_MM
-V.ok(dentro and len(nodos) == 4 and caja_A and caja_B and float(f13.subs(x, xr)) < yr - 0.2
+V.ok(dentro and len(nodos) == 5 and caja_A and caja_B and float(f13.subs(x, xr)) < yr - 0.2
      and sp.simplify(f13.subs(x, sp.pi - x) + f13) == 0,
      "figura: rótulos y marcas dentro de la ventana; cada «A» cabe entera dentro de su región (la derecha es la simétrica "
      "respecto de (π/2, 0), donde la curva también es simétrica); rótulo de la curva sobre ella")
+# rótulo de x = π: la marca del eje no lleva etiqueta propia (la segunda de xticklabels está vacía) y el rótulo
+# va en un nodo anclado por debajo (anchor=south, desplazado hacia arriba) en (π, 0), es decir, sobre el eje;
+# la «A» derecha queda entera bajo el eje (su caja no llega a y = 0) y la curva, en (π/2, π], también, así que
+# el rótulo no toca ni la «A» ni la región sombreada
+m_pi = re.search(r"\\node\[([^\]]*)\] at \(axis cs:(-?[\d.]+),(-?[\d.]+)\) \{\$\\pi\$\};", FIG)
+m_xtl = re.search(r"xticklabels=\{(.*?)\}, yticklabels", FIG)
+opc_pi = m_pi.group(1) if m_pi else ""
+m_ysh = re.search(r"yshift=([\d.]+)mm", opc_pi)
+V.ok(m_pi is not None and m_xtl is not None and m_xtl.group(1).split(",")[1].strip() == "{}"
+     and abs(float(m_pi.group(2)) - ticks[1]) < 1e-9 and float(m_pi.group(3)) == 0
+     and "anchor=south" in opc_pi and m_ysh is not None and float(m_ysh.group(1)) > 0
+     and sum(1 for t_, _, _ in nodos if t_ == ROT_PI) == 1
+     and yB + hy < 0 and all(f13.subs(x, sp.pi / 2 + R(k, 100)) <= 0 for k in range(1, 158)),
+     "figura: el rótulo π va sobre el eje en x = π (la marca no lleva etiqueta bajo el eje) y la «A» derecha, con su "
+     "caja, queda entera bajo el eje: no se juntan")
 V.ok(ancho <= COLUMNA_MM,
      f"figura: ejes de {(opc['xmax'] - opc['xmin']) * esc_x:.1f} mm más {HOLGURA_MM} mm de rótulos = {ancho:.1f} mm "
      f"≤ {COLUMNA_MM} mm de la columna lateral")

@@ -70,21 +70,21 @@ $f$ divide a $g$ si y solo si el resto de $g$ entre $f$ es nulo. Se reduce con $
 \F{\SigA{= 9x - 10}}{}
 \F{\M{g(x) \equiv (9x - 10) + a(-2x + 5) + bx - 10}}{se sustituyen $x^3$ y $x^2$}
 \F{\SigA{= (b - 2a + 9)x + 5a - 20}}{se agrupan los términos}
-\F{$5a - 20 = 0$ y $b - 2a + 9 = 0$, de donde $a = 4$ y $b = 2a - 9 = -1$}{resto nulo: sus dos coeficientes son $0$}
-\F{El cociente es $x + a - 2 = x + 2$, y la tercera raíz, $r = -2$}{su coeficiente de $x^2$ por $f$: $2 + (a - 2) = a$}
+\F{$5a - 20 = 0$ y $b - 2a + 9 = 0$: $a = 4$ y $b = 2a - 9 = -1$}{resto nulo: coeficientes nulos}
+\F{El cociente es $x + a - 2 = x + 2$, y la tercera raíz, $r = -2$}{por $f$, en $x^2$: $2 + (a - 2) = a$}
 \end{Cuenta}
 El general es la misma reducción de \VerProblema{B2010-2}, que sustituye $x^2 = 2 - 2x$; no exige que $g$ sea mónico. El directo es más corto, pero depende del signo del producto de las raíces de la cúbica, que es justo donde está la Trampa.
 \end{Discusion}
 
 % verif: limpiar
 \begin{Trampa}
-\Error{El producto de las tres raíces de $g$ es su término independiente: $\alpha\beta r = -10$, y con $\alpha\beta = -5$ sale $r = 2$; entonces $a = -(-2 + 2) = 0$ y $b = -5 + 2 \cdot (-2) = -9$.}
+\Error{El producto de las raíces de $g$ es su término independiente: $\alpha\beta r = -10$ y, con $\alpha\beta = -5$, $r = 2$, $a = -(-2 + 2) = 0$ y $b = -5 + 2 \cdot (-2) = -9$.}
 \DondeError{En la cúbica mónica, $(x - x_1)(x - x_2)(x - x_3)$ termina en $-x_1x_2x_3$: el producto de las raíces es el opuesto del término independiente, $-(-10) = 10$. Sin cambio de signo es el producto de las raíces de la cuadrática mónica, $(x - \alpha)(x - \beta)$, que termina en $\alpha\beta$.}
 \Comprobacion{Con $r = 2$, el término independiente de $f(x)(x - r)$, que es $5r$, valdría $10$ y no $-10$. O sustituir: con $a = 4$ y $b = -1$, $g(-2) = -8 + 16 + 2 - 10 = 0$.}
 \end{Trampa}
 
 \begin{LoQueTeLlevas}
 \Regla Si las dos raíces de $P(x) = x^2 + px + q$ son distintas y las dos anulan a un polinomio, $P$ divide a ese polinomio. Si $P$ tiene una raíz doble $c$, no basta que el polinomio se anule en $c$: hace falta además que su derivada se anule en $c$.
-\Regla En la cúbica mónica $Q(x) = x^3 + sx^2 + tx + u$, de raíces $x_1$, $x_2$, $x_3$ (contadas con su multiplicidad), $x_1 + x_2 + x_3 = -s$, $x_1x_2 + x_1x_3 + x_2x_3 = t$ y $x_1x_2x_3 = -u$; en la cuadrática mónica, el producto de las raíces es el término independiente, sin cambio de signo.
-\Regla Si $P(x) = x^2 + px + q$, con $q \neq 0$, divide a la cúbica mónica $Q(x) = x^3 + sx^2 + tx + u$, la tercera raíz de $Q$ es $r = -u/q$. Si $p$, $q$ y $u$ son racionales y las raíces de $P$ son irracionales, $r$ es distinta de ellas.
+\Regla En la cúbica mónica $Q(x) = x^3 + sx^2 + tx + u$, de raíces $x_1$, $x_2$, $x_3$ (con multiplicidad), $x_1 + x_2 + x_3 = -s$, $x_1x_2 + x_1x_3 + x_2x_3 = t$ y $x_1x_2x_3 = -u$; en la cuadrática mónica, el producto de las raíces es el término independiente, sin cambio de signo.
+\Regla Si $P(x) = x^2 + px + q$, con $q \neq 0$, divide a esa cúbica $Q$, su tercera raíz es $r = -u/q$. Si $p$, $q$ y $u$ son racionales y las raíces de $P$ son irracionales, $r$ es distinta de ellas.
 \end{LoQueTeLlevas}

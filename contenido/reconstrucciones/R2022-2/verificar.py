@@ -59,7 +59,7 @@ def datos(texto):
     den = L.a_sympy(entre(inc3, r"\dfrac{\casilla{8}}{", r"} \]"), {})
     inc4 = texto[texto.index(r"\Inciso{(4)}"):]
     lim_inf = int(re.search(r"\\int_\{(-?\d+)\}\^\{b\}", inc4).group(1))
-    expr4 = L.a_sympy(entre(inc4, r"\lim_{n \to \infty} ", r"\, dx = {}"), {})
+    expr4 = L.a_sympy(entre(inc4, r"\lim_{n \to \infty} ", r"\, dx = "), {})
     return funciones, expr, den, lim_inf, expr4
 
 

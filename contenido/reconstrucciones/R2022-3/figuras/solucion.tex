@@ -2,13 +2,13 @@
 % Caso a = 0: f(x) = x^3/3 + x^2 + 1. Máximo local (-2, 7/3), mínimo local (0, 1);
 % las horizontales y = 7/3 e y = 1 vuelven a cortar la curva en (1, 7/3) y (-3, 1),
 % extremos del intervalo [c, d] = [-3, 1] (arco azul). Coordenadas exactas.
-% Ventana x en [-3.7, 1.8], y en [-1.5, 3.3]. Escala: x = 6.4 mm, y = 6.6 mm
+% Ventana x en [-3.7, 1.8], y en [-0.5, 3.3] (el eje y termina sobre la llave). Escala: x = 6.4 mm, y = 6.6 mm
 % (ancho del eje 5.5 * 6.4 = 35.2 mm; con rótulos cabe en 41.9 mm).
 \begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont,
   declare function={f(\x)=\x*\x*\x/3 + \x*\x + 1;}]
 \begin{axis}[
   x=6.4mm, y=6.6mm,
-  xmin=-3.7, xmax=1.8, ymin=-1.5, ymax=3.3,
+  xmin=-3.7, xmax=1.8, ymin=-0.5, ymax=3.3,
   axis lines=middle, clip=false,
   axis line style={line width=.4pt, color=tinta,
     -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},

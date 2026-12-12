@@ -8,7 +8,7 @@
 % =====================================================================
 % verif dato: S = a_1 + a_2 + a_3 + a_4 + a_5; F = 5*a_1 + 4*a_2 + 3*a_3 + 2*a_4 + a_5
 \begin{Estrategia}
-Se pide el mínimo de una expresión lineal en cinco enteros sujetos a tres desigualdades lineales. MEXT evalúa si se distingue un ejemplo de una demostración: probar quintuplas da valores de la expresión, pero no prueba que ninguna otra dé menos. Un mínimo exige una cota inferior válida para toda quintupla que cumpla las condiciones y una de ellas que la alcance, el mismo esquema que en la desigualdad de las medias (\VerHerramienta{ALG.AMGM}). La cota sale de \idea{escribir la expresión como suma de las tres condiciones multiplicadas por números no negativos}; esos números se hallan igualando los coeficientes de $a_1, \ldots, a_5$, un sistema lineal pequeño. Después se comprueba que la cota se alcanza con enteros.
+Se pide el mínimo de una expresión lineal en cinco enteros sujetos a tres desigualdades lineales. MEXT evalúa si se distingue un ejemplo de una demostración: probar quintuplas da valores de la expresión, pero no prueba que ninguna otra dé menos. Un mínimo exige una cota inferior válida para toda quintupla que cumpla las condiciones y una de ellas que la alcance, el mismo esquema que en la desigualdad de las medias (\VerHerramienta{ALG.AMGM}). La cota sale de \idea{combinar las condiciones}: escribir la expresión como suma de ellas, cada una multiplicada por un número no negativo; esos números se hallan igualando los coeficientes de $a_1, \ldots, a_5$, un sistema lineal pequeño. Después se comprueba que la cota se alcanza con enteros.
 \end{Estrategia}
 
 \begin{Solucion}
