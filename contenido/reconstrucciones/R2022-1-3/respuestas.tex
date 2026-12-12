@@ -1,0 +1,25 @@
+% =====================================================================
+%  Pistas y respuestas · R9 · MEXT 2022 · Sección 1 · Pregunta 3 (R2022-1-3) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Separar la desigualdad doble en dos y dividir cada una entre su cota, que es positiva.}
+\Pista{Escribir cada cociente como una potencia de $r = b/a$, una base que se sabe comparar con $1$: $r > 1$.}
+\Pista{Con $r > 1$, $r^u \ge 1$ equivale a $u \ge 0$ para todo $u$ real: el sentido se conserva.}
+\Respuesta{\Valor{1}{$-3$}\Valor{2}{1}}
+% verif dato: r = b/a
+\begin{Cuenta}
+\F{$a^4 > 0$, $b^4 > 0$ y $r = \dfrac{b}{a} > 1$ porque $0 < a < b$}{dividir entre las cotas conserva el sentido}
+\F{\M{a^4 \le a^{x+3} b^{1-x} \iff 1 \le a^{x-1} b^{1-x} = r^{1-x}}}{se divide entre $a^4 > 0$}
+\F{\M{r^{1-x} \ge 1 \iff 1 - x \ge 0 \iff x \le 1}}{$r > 1$ conserva el sentido}
+\F{\M{a^{x+3} b^{1-x} \le b^4 \iff a^{x+3} b^{-3-x} = r^{-(x+3)} \le 1}}{se divide entre $b^4 > 0$}
+\F{\M{r^{-(x+3)} \le 1 \iff 1 \le r^{x+3}}}{se multiplica por $r^{x+3} > 0$}
+\F{\M{r^{x+3} \ge 1 \iff x + 3 \ge 0 \iff x \ge -3}}{$r > 1$ conserva el sentido}
+\F{Las dos a la vez: \M{-3 \le x \le 1}}{intersección}
+\F{Comprobación: con $x = -3$, $a^{0} b^{4} = b^4$; con $x = 1$, $a^{4} b^{0} = a^4$}{los extremos alcanzan las cotas}
+\end{Cuenta}
+\SiSeObtuvo{$x \le -3$}{se pasó de $r^{-(x+3)} = (a/b)^{x+3} \le 1$ a $x + 3 \le 0$ sin invertir el sentido. La base $a/b$ está entre $0$ y $1$; con $a = 1$, $b = 2$ y $x = 0$ se cumple $1 \le 1^{3} \cdot 2^{1} = 2 \le 16$, y $x = 0$ no cumple $x \le -3$.}
+\end{SolucionPractica}

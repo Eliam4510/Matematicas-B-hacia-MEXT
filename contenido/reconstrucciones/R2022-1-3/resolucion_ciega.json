@@ -1,0 +1,20 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "-1",
+        "2"
+      ],
+      "notas": "Se separa la desigualdad doble en dos. Dividiendo a^3 <= a^(x+1) b^(2-x) entre a^3 queda 1 <= (b/a)^(2-x); como b/a > 1, equivale a 2 - x >= 0, es decir, x <= 2. Dividiendo a^(x+1) b^(2-x) <= b^3 entre b^3 queda (a/b)^(x+1) <= 1; como 0 < a/b < 1, equivale a x + 1 >= 0, es decir, x >= -1. En los extremos, x = -1 da b^3 y x = 2 da a^3. El conjunto es -1 <= x <= 2."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "-1",
+        "2"
+      ],
+      "notas": "Como a y b son positivos, se divide sin cambiar el sentido. Izquierda: 1 <= a^(x-2) b^(2-x) = (b/a)^(2-x), y con b/a > 1 esto equivale a x <= 2. Derecha: (a/b)^(x+1) <= 1, y con 0 < a/b < 1 esto equivale a x + 1 >= 0, es decir, x >= -1. Por tanto -1 <= x <= 2; con x = -1 la expresión vale b^3 y con x = 2 vale a^3."
+    }
+  ]
+}

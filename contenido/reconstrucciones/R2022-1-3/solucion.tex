@@ -1,0 +1,87 @@
+% =====================================================================
+%  Cara B · R9 · MEXT 2022 · Sección 1 · Pregunta 3 (R2022-1-3) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: es una inecuación exponencial
+%  con bases literales, sin gráfica que leer (ESTANDAR §9).
+%  «% verif dato: …» declara los datos del enunciado y las definiciones
+%  impresas (r = b/a, E(x)); las equivalencias con desigualdades las
+%  cubre verificar.py.
+% =====================================================================
+% verif dato: E(x) = a**(x+1)*b**(2-x); r = b/a
+\begin{Estrategia}
+Se pide el conjunto de los $x$ que cumplen una desigualdad doble entre potencias de dos bases literales, $a$ y $b$. MEXT evalúa si se sabe quitar los exponentes de una inecuación exponencial: el sentido se conserva si la base es mayor que $1$ y se invierte si está entre $0$ y $1$, porque, para una base $c > 0$, $u \mapsto c^u$ ($u$ real) es estrictamente creciente en el primer caso y estrictamente decreciente en el segundo (\VerHerramienta{EXP.ECEXP}). Como las bases no tienen valor, \idea{cada desigualdad se reduce a una potencia de $b/a$}, una base que sí se sabe comparar con $1$, a diferencia de $a$ y de $b$. Se separa la desigualdad en dos, se divide cada mitad entre su cota, se compara el exponente con $0$ y se intersecan los resultados.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{$a > 0$ y $b > 0$, de donde $a^3 > 0$ y $b^3 > 0$}{dividir entre ellas conserva el sentido}
+\F{Sea $r = \dfrac{b}{a}$. Como $0 < a < b$, se tiene $r > 1$}{se divide $a < b$ entre $a > 0$}
+\end{Cuenta}
+Desigualdad de la izquierda:
+\begin{Cuenta}
+\F{\M{a^3 \le a^{x+1} b^{2-x} \iff 1 \le a^{x-2} b^{2-x}}}{se divide entre $a^3 > 0$}
+\F{\Ini{a^{x-2} b^{2-x}}{= \left(\dfrac{b}{a}\right)^{2-x} = r^{2-x}}}{$a^{x-2} = (1/a)^{2-x}$}
+\F{\M{r^{2-x} \ge 1 = r^{0} \iff 2 - x \ge 0 \iff x \le 2}}{$r > 1$: $u \mapsto r^u$ es estrictamente creciente y conserva el sentido}
+\end{Cuenta}
+Desigualdad de la derecha:
+\begin{Cuenta}
+\F{\M{a^{x+1} b^{2-x} \le b^3 \iff a^{x+1} b^{-1-x} \le 1}}{se divide entre $b^3 > 0$}
+\F{\Ini{a^{x+1} b^{-1-x}}{= \left(\dfrac{a}{b}\right)^{x+1} = r^{-(x+1)}}}{$a/b = 1/r$}
+\F{\M{r^{-(x+1)} \le 1 \iff 1 \le r^{x+1}}}{se multiplica por $r^{x+1} > 0$}
+\F{\M{r^{x+1} \ge 1 \iff x + 1 \ge 0 \iff x \ge -1}}{$r > 1$ conserva el sentido}
+\F{Las dos a la vez: \M{-1 \le x \le 2}}{intersección de $x \ge -1$ y $x \le 2$}
+\F{Comprobación: con $x = -1$, $a^{0} b^{3} = b^3$; con $x = 2$, $a^{3} b^{0} = a^3$}{los extremos alcanzan las cotas y entran, por ser $\le$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$-1$}\Valor{2}{2}}
+
+\begin{Discusion}
+\Apartado{Generalización}La cota inferior es $a^3$, la superior es $b^3$, y $3 = 1 + 2$ es la suma de los números que acompañan a $x$ en los exponentes. Sean $m$ y $n$ números reales cualesquiera, con $0 < a < b$ y $r = b/a$ como antes. La misma cuenta da:
+% verif: limpiar
+% verif dato: r = b/a
+\begin{Cuenta}
+\F{\M{a^{m+n} \le a^{x+m} b^{n-x} \iff 1 \le r^{n-x} \iff x \le n}}{se divide entre $a^{m+n} > 0$; $r > 1$}
+\F{\M{a^{x+m} b^{n-x} \le b^{m+n} \iff r^{-(x+m)} \le 1 \iff x \ge -m}}{se divide entre $b^{m+n} > 0$; $r > 1$}
+\F{Las dos a la vez: \M{-m \le x \le n}; aquí $m = 1$ y $n = 2$}{vacía si $m + n < 0$}
+\end{Cuenta}
+Los extremos son los valores de $x$ que anulan uno de los dos exponentes: con $x = -m$ queda $b^{m+n}$ y con $x = n$ queda $a^{m+n}$. La hipótesis $a < b$ es la que fija el sentido. Si $a = b$, los tres miembros valen $a^{m+n}$ y todo $x$ real cumple la desigualdad. Si $0 < b < a$, entonces $r < 1$, las dos equivalencias se invierten y el conjunto es $n \le x \le -m$, vacío en el caso del problema porque $2 > -1$.
+
+\Apartado{La matemática detrás}Todo descansa en la monotonía estricta de $u \mapsto c^u$, con $u$ real, para $c > 0$ y $c \neq 1$: creciente si $c > 1$ y decreciente si $0 < c < 1$ (con $c = 1$ es constante). Por eso, con $c > 0$ y $c \neq 1$, una desigualdad $c^u \le c^v$ entre dos potencias de base $c$, con $u$ y $v$ reales, equivale a una desigualdad entre los exponentes, con el mismo sentido si $c > 1$ y con el contrario si $0 < c < 1$. Con $c = 1$ no hay tal equivalencia: $1^u \le 1^v$ se cumple aunque $u > v$. El mismo principio, aplicado a la inversa $\log_2$ de $u \mapsto 2^u$, es el que usan \VerProblema{B2008-1-3} y \VerProblema{B2014-1-4}: quitan $\log_2$ conservando el sentido porque $\log_2$ es estrictamente creciente, ya que $2 > 1$ (\VerHerramienta{LOG.INEC}). Aquí la base no tiene valor y solo se sabe que $b/a > 1$, lo que basta. Hay una diferencia: en esos dos problemas el extremo izquierdo, abierto, sale del dominio del logaritmo; aquí no hay dominio que imponer, porque $a^{x+1} b^{2-x}$ está definida y es positiva para todo $x$ real, y los dos extremos son cerrados porque las desigualdades son $\le$.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif dato: E(x) = a**(x+1)*b**(2-x)
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · cotas $a^{m+n}$ y $b^{m+n}$}
+Sea $E(x) = a^{x+1} b^{2-x}$, el miembro central. Es una exponencial en $x$, de base $a/b$:
+\begin{Cuenta}
+\F{\M{E(x) = a^{x+1} b^{2-x} = ab^2\left(\dfrac{a}{b}\right)^{x}}}{leyes de los exponentes}
+\F{$E(-1) = b^3$ y $E(2) = a^3$}{se anula el exponente de $a$ o el de $b$}
+\F{$E$ es estrictamente decreciente: $E(x) \le E(-1) \iff x \ge -1$, y $E(x) \ge E(2) \iff x \le 2$}{base $a/b$ entre $0$ y $1$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · cotas positivas cualesquiera}
+Con logaritmos se resuelve cualquier desigualdad doble de este tipo con cotas positivas, también cuando no son $a^{m+n}$ y $b^{m+n}$. Sea $L = \ln b - \ln a$, positivo porque $\ln$ es estrictamente creciente y $b > a$:
+% verif dato: L = log(b) - log(a)
+\begin{Cuenta}
+\F{\Ini{\ln E(x)}{= (x+1)\ln a + (2-x)\ln b}}{$\ln$ de un producto y de una potencia, con $a, b > 0$}
+\F{\Sig{= \ln a + 2\ln b - xL}}{se agrupan los términos en $x$}
+\F{\M{3\ln a \le \ln E(x) \iff xL \le 2L \iff x \le 2}}{$\ln$ conserva $\le$; se divide entre $L > 0$}
+\F{\M{\ln E(x) \le 3\ln b \iff -L \le xL \iff x \ge -1}}{se divide entre $L > 0$}
+\end{Cuenta}
+El signo que decide es el de $L$, no el de $\ln a$ ni el de $\ln b$, que pueden ser negativos: $\ln a < 0$ si $a < 1$, y $\ln b < 0$ si $b < 1$. El directo es más rápido, pero solo es inmediato cuando cada cota es el valor de $E$ en un $x$ que se ve a simple vista, como aquí los que anulan un exponente.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{En la desigualdad de la derecha, $(a/b)^{x+1} \le 1 = (a/b)^{0}$ se pasa a los exponentes sin más: $x + 1 \le 0$, es decir, $x \le -1$. Junto con $x \le 2$, la solución sería $x \le -1$.}
+\DondeError{La base $a/b$ está entre $0$ y $1$, así que $u \mapsto (a/b)^u$ es decreciente e invierte el sentido: lo correcto es $x + 1 \ge 0$. El mismo descuido aparece al tomar logaritmos y dividir entre $\ln a$, que es negativo si $a < 1$.}
+\Comprobacion{Probar $a = 1$, $b = 2$ y $x = 0$: $1 \le 1 \cdot 2^2 = 4 \le 8$ se cumple, de modo que $x = 0$ es solución, y no cumple $x \le -1$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Sea $c > 0$ y sea $u$ real. Si $c > 1$, entonces $c^u \ge 1 \iff u \ge 0$; si $0 < c < 1$, entonces $c^u \ge 1 \iff u \le 0$; si $c = 1$, $1^u = 1$ para todo $u$ y no se puede quitar el exponente.
+\Regla Si $0 < a < b$ y $m$, $n$ son reales, $a^{m+n} \le a^{x+m} b^{n-x} \le b^{m+n} \iff -m \le x \le n$: los extremos anulan un exponente. Con $a = b > 0$ la cumple todo $x$, y con $0 < b < a$ el conjunto es $n \le x \le -m$.
+\Regla Al dividir los dos miembros de una desigualdad entre un número no nulo, el sentido se conserva si el número es positivo y se invierte si es negativo. Tras tomar logaritmos, $\ln b - \ln a > 0$ si $b > a > 0$, pero $\ln a < 0$ si $0 < a < 1$.
+\end{LoQueTeLlevas}
