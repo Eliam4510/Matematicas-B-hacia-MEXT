@@ -1,0 +1,24 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "3",
+        "4",
+        "6b",
+        "3^{n} - 4^{n} + 3"
+      ],
+      "notas": "Con X_n = r^n, la ecuación se reduce a r^2 - 7r + 12 = 0, es decir (r - 3)(r - 4) = 0, así que r_1 = 3 y r_2 = 4. En (2), los términos A·3^n y B·4^n cumplen la ecuación homogénea y dan 0; la constante b aporta b - 7b + 12b = 6b, así que c = 6b. En (3), la solución es z_n = A·3^n + B·4^n + k, con 6k = 18, o sea k = 3. Las condiciones z_1 = 2 y z_2 = -4 dan 3A + 4B = -1 y 9A + 16B = -7, de donde B = -1 y A = 1. Por tanto z_n = 3^n - 4^n + 3. Comprobación: z_1 = 3 - 4 + 3 = 2 y z_2 = 9 - 16 + 3 = -4."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "3",
+        "4",
+        "6b",
+        "3^{n} - 4^{n} + 3"
+      ],
+      "notas": "Sustituyendo X_n = r^n en la ecuación homogénea y dividiendo entre r^n (r distinto de 0) queda r^2 - 7r + 12 = 0, es decir (r - 3)(r - 4) = 0, así que r_1 = 3 y r_2 = 4. En (2), los términos A·3^n y B·4^n se anulan al sustituir en el primer miembro, y la constante b aporta b - 7b + 12b = 6b, luego c = 6b. En (3), c = 18 da b = 3, de modo que z_n = A·3^n + B·4^n + 3. Las condiciones z_1 = 2 y z_2 = -4 dan 3A + 4B = -1 y 9A + 16B = -7, de donde B = -1 y A = 1. Por tanto z_n = 3^n - 4^n + 3; comprobación: z_1 = 3 - 4 + 3 = 2, z_2 = 9 - 16 + 3 = -4 y z_3 = 7·(-4) - 12·2 + 18 = -34 = 27 - 64 + 3."
+    }
+  ]
+}

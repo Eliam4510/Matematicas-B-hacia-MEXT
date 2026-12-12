@@ -1,0 +1,34 @@
+% =====================================================================
+%  Pistas y respuestas · R28 · MEXT 2027 · Sección 2 (R2027-2) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Sustituir $X_n = r^n$ y sacar factor común $r^n$: como $r \neq 0$, queda una ecuación de segundo grado en $r$.}
+\Pista{En (2), las potencias $r_1^n$ y $r_2^n$ no aportan nada al primer miembro; solo cuenta la constante $b$.}
+\Pista{En (3), elegir $b$ con el resultado de (2) y ajustar $A$ y $B$ a $z_1$ y $z_2$, sin olvidar la constante.}
+\Respuesta{\Valor{1}{2}\Valor{2}{3}\Valor{3}{$2b$}\Valor{4}{$2^n - 3^n + 4$}}
+% verif: b = 4; A = 1; B = -1
+\begin{Cuenta}
+\F{\Ini{r^{n+2} - 5r^{n+1} + 6r^n}{= r^n(r^2 - 5r + 6)}}{factor común $r^n \neq 0$}
+\F{\Sig{= r^n(r - 2)(r - 3)}}{$2 \cdot 3 = 6$ y $2 + 3 = 5$}
+\F{$r = 2$ o $r = 3$: casillas \cnum{1} y \cnum{2}, $r_1 = 2$ y $r_2 = 3$}{$r_2 > r_1$}
+\F{\M{Y_{n+2} - 5Y_{n+1} + 6Y_n = A \cdot 0 + B \cdot 0 + (1 - 5 + 6)\,b = 2b}}{$2$ y $3$ son raíces; casilla \cnum{3}}
+\F{\M{2b = 8, \qquad b = 4, \qquad z_n = A \cdot 2^n + B \cdot 3^n + 4}}{segundo miembro $8$}
+\F{\M{2A + 3B + 4 = 3, \qquad 4A + 9B + 4 = -1}}{$z_1 = 3$ y $z_2 = -1$}
+\F{\M{2A + 3B = -1, \qquad 4A + 9B = -5}}{se pasa el $4$ al segundo miembro}
+\F{\M{(4A + 9B) - 2(2A + 3B) = 3B = -5 - 2 \cdot (-1) = -3}}{se elimina $A$}
+\F{\M{B = -1, \qquad 2A = -1 - 3B = 2, \qquad A = 1}}{se sustituye}
+\F{Casilla \cnum{4}: \M{z_n = 2^n - 3^n + 4}}{$A = 1$, $B = -1$, $b = 4$}
+\end{Cuenta}
+% verif: limpiar
+% verif dato: z_1 = 3; z_2 = -1
+% verif: z_3 = -15
+\begin{Cuenta}
+\F{\M{z_3 = 5z_2 - 6z_1 + 8 = -5 - 18 + 8 = -15}}{recurrencia con $n = 1$}
+\F{\M{2^3 - 3^3 + 4 = 8 - 27 + 4 = -15}}{la fórmula da el mismo $z_3$}
+\end{Cuenta}
+\SiSeObtuvo{$z_n = 5 \cdot 2^n - 7 \cdot 3^{n-1}$}{se omitió la constante $4$. Esa fórmula reproduce $z_1 = 3$ y $z_2 = -1$, pero da $z_3 = 40 - 63 = -23$, no $-15$: cumple la homogénea, no la recurrencia con segundo miembro $8$.}
+\end{SolucionPractica}

@@ -1,0 +1,105 @@
+% =====================================================================
+%  Cara B · R28 · MEXT 2027 · Sección 2 (R2027-2) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: es una sucesión (ESTANDAR §9).
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+\begin{Estrategia}
+Se pide resolver, en tres pasos guiados, una recurrencia lineal de segundo orden con segundo miembro constante. MEXT evalúa si se reconoce que una potencia $r^n$ con $r \neq 0$ cumple la recurrencia homogénea exactamente cuando $r$ es raíz de una ecuación de segundo grado, y que la parte constante se trata por separado. En (1) se sustituye $X_n = r^n$ y se divide entre $r^n \neq 0$. En (2), \idea{la parte en $r_1^n$ y en $r_2^n$ se anula} y solo la constante $b$ aporta al segundo miembro. En (3), el resultado de (2) con segundo miembro $18$ fija $b$, y los datos $z_1$ y $z_2$ fijan $A$ y $B$ con un sistema de dos ecuaciones. Como la recurrencia determina cada término a partir de los dos anteriores, la fórmula que cumple la recurrencia y los dos datos es la sucesión pedida. El Método general de la Discusión llega al mismo resultado con dos recurrencias de primer orden (\VerHerramienta{SUC.REC1}).
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Las raíces $r_1$ y $r_2$}
+La igualdad debe valer para todo $n \ge 1$.
+\begin{Cuenta}
+\F{\Ini{X_{n+2} - 7X_{n+1} + 12X_n}{= r^{n+2} - 7r^{n+1} + 12r^n}}{se sustituye $X_n = r^n$}
+\F{\Sig{= r^n(r^2 - 7r + 12)}}{factor común $r^n$}
+\F{Con $r \neq 0$, también $r^n \neq 0$, y queda $r^2 - 7r + 12 = 0$}{se divide entre $r^n$}
+\F{\M{r^2 - 7r + 12 = (r - 3)(r - 4) = 0}}{$3 \cdot 4 = 12$ y $3 + 4 = 7$}
+\F{Raíces $3$ y $4$. Casillas \cnum{1} y \cnum{2}: $r_1 = 3$ y $r_2 = 4$}{la condición $r_2 > r_1$ fija el orden}
+\end{Cuenta}
+Las dos condiciones de la nota de reconstrucción son las que dejan exactamente dos valores. Sin $r \neq 0$, la sucesión nula ($r = 0$) cumpliría la ecuación para todo $n$ y habría un tercer valor. Y si el segundo miembro fuera una constante $c$, como en la versión mecanografiada, la igualdad $r^n(r^2 - 7r + 12) = c$ para todo $n$ admitiría también $r = 1$, con $c = 1 - 7 + 12 = 6$.
+
+\Parte{(2)}{La constante $c$}
+Con $A$ y $B$ constantes cualesquiera (no dependen de $n$), el segundo miembro debe ser constante en $n$.
+\begin{Cuenta}
+\F{\M{3^{n+2} - 7 \cdot 3^{n+1} + 12 \cdot 3^n = 3^n(9 - 21 + 12) = 0}}{$r_1 = 3$ es raíz de $r^2 - 7r + 12$}
+\F{\M{4^{n+2} - 7 \cdot 4^{n+1} + 12 \cdot 4^n = 4^n(16 - 28 + 12) = 0}}{también $r_2 = 4$}
+\F{\M{b - 7b + 12b = 6b}}{la constante no cambia al avanzar el índice}
+\F{\M{Y_{n+2} - 7Y_{n+1} + 12Y_n = A \cdot 0 + B \cdot 0 + 6b = 6b}}{se agrupan los términos en $3^n$, en $4^n$ y los constantes}
+\F{Casilla \cnum{3}: $c = 6b$, sin $A$, $B$ ni $n$}{vale para cualesquiera $A$ y $B$}
+\end{Cuenta}
+
+\Parte{(3)}{El término general de $z_n$}
+Por (2), toda sucesión $A \cdot 3^n + B \cdot 4^n + b$ cumple la recurrencia con segundo miembro $6b$. Basta elegir $b$ para que sea $18$ y ajustar $A$ y $B$ a los dos primeros términos.
+% verif: b = 3; A = 1; B = -1
+\begin{Cuenta}
+\F{\M{6b = 18, \qquad b = 3}}{segundo miembro de (3) con $c = 6b$}
+\F{Se busca $z_n = A \cdot 3^n + B \cdot 4^n + 3$}{cumple la recurrencia de (3) para cualesquiera $A$ y $B$}
+\F{$n = 1$: \M{3A + 4B + 3 = 2, \qquad 3A + 4B = -1}}{dato $z_1 = 2$}
+\F{$n = 2$: \M{9A + 16B + 3 = -4, \qquad 9A + 16B = -7}}{dato $z_2 = -4$}
+\F{\M{\begin{vmatrix} 3 & 4 \\ 9 & 16 \end{vmatrix} = 48 - 36 = 12 \neq 0}}{el sistema tiene solución única}
+\F{\M{(9A + 16B) - 3(3A + 4B) = 4B}}{se elimina $A$}
+\F{\M{4B = -7 - 3 \cdot (-1) = -4}}{lo mismo con los segundos miembros}
+\F{\M{B = -1, \qquad 3A = -1 - 4B = 3, \qquad A = 1}}{se sustituye en la primera ecuación}
+\F{Casilla \cnum{4}: \M{z_n = 3^n - 4^n + 3}}{$A = 1$, $B = -1$, $b = 3$}
+\end{Cuenta}
+La fórmula cumple la recurrencia y los dos primeros términos. Como la recurrencia, escrita $z_{n+2} = 7z_{n+1} - 12z_n + 18$, fija cada término a partir de los dos anteriores, la fórmula coincide con $z_n$ término a término (inducción sobre $n$). Comprobación con un término más:
+% verif: limpiar
+% verif dato: z_1 = 2; z_2 = -4
+% verif: z_3 = -34
+\begin{Cuenta}
+\F{\M{3^1 - 4^1 + 3 = 2 = z_1, \qquad 3^2 - 4^2 + 3 = -4 = z_2}}{los datos del enunciado}
+\F{\M{z_3 = 7z_2 - 12z_1 + 18 = -28 - 24 + 18 = -34}}{recurrencia con $n = 1$}
+\F{\M{3^3 - 4^3 + 3 = 27 - 64 + 3 = -34}}{la fórmula da el mismo $z_3$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{3}\Valor{2}{4}\Valor{3}{$6b$}\Valor{4}{$3^n - 4^n + 3$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Sean $p$, $q$ y $d$ números reales con $q \neq 0$, y sea $s_n$ una sucesión que cumple $s_{n+2} + p\,s_{n+1} + q\,s_n = d$ para todo $n \ge 1$ (aquí, $s_n = z_n$, con $p = -7$, $q = 12$ y $d = 18$). Si la ecuación $r^2 + pr + q = 0$ tiene dos raíces distintas y $1 + p + q \neq 0$, el mismo razonamiento da:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{r^{n+2} + p\,r^{n+1} + q\,r^n = r^n(r^2 + pr + q)}}{con $r \neq 0$, $r^n$ cumple la homogénea si y solo si $r^2 + pr + q = 0$}
+\F{Sean $\alpha$ y $\beta$ las dos raíces, distintas; ninguna es nula, porque $\alpha\beta = q \neq 0$}{producto de las raíces}
+\F{Con $1 + p + q \neq 0$, la constante $k = d/(1 + p + q)$ cumple la recurrencia}{$k + pk + qk = d$, como $b$ en (2)}
+\F{\M{s_n = A\,\alpha^n + B\,\beta^n + k, \qquad \begin{vmatrix} \alpha & \beta \\ \alpha^2 & \beta^2 \end{vmatrix} = \alpha\beta(\beta - \alpha) \neq 0}}{$A$ y $B$ quedan fijados por $s_1$ y $s_2$}
+\F{Aquí, $\alpha = 3$, $\beta = 4$, $k = 18/(1 - 7 + 12) = 3$ y $\alpha\beta(\beta - \alpha) = 12$}{coincide con la Solución}
+\end{Cuenta}
+Las tres hipótesis ($q \neq 0$, raíces distintas y $1 + p + q \neq 0$) hacen falta. Si $r^2 + pr + q = 0$ tiene una raíz doble $\gamma$ ($p^2 = 4q$), la familia se reduce a $(A + B)\,\gamma^n$ y no alcanza dos datos iniciales cualesquiera: $s_{n+2} - 4s_{n+1} + 4s_n = 0$ tiene la raíz doble $2$, y su solución $s_n = n \cdot 2^n$ ($s_1 = 2$, $s_2 = 8$) no es un múltiplo de $2^n$. Si $1 + p + q = 0$, es decir, si $r = 1$ es raíz, no hay solución constante con $d \neq 0$: en $s_{n+2} - 3s_{n+1} + 2s_n = 2$, una constante $m$ da $m - 3m + 2m = 0$. Y con $q = 0$ una raíz es nula: en $s_{n+2} - 2s_{n+1} = 0$, la solución con $s_1 = 1$ y $s_2 = 0$ no es de la forma $B \cdot 2^n$.
+
+\Apartado{La matemática detrás}La recurrencia es lineal. Si dos sucesiones $g_n$ y $h_n$ cumplen la homogénea (segundo miembro $0$), toda combinación $A\,g_n + B\,h_n$ también la cumple, y sumarle una solución de la completa da otra solución de la completa: es lo que hace el inciso (2), con $3^n$ y $4^n$ en la homogénea y la constante $b$, que aporta $6b$. Como cada solución de la homogénea queda fijada por sus dos primeros términos, esas soluciones forman un espacio vectorial de dimensión $2$, y $3^n$ y $4^n$ son una base. Restar la constante $3$ es la misma idea que restar el punto fijo en \VerProblema{B2016-3}; la técnica general está en \VerHerramienta{SUC.ITER}. Aquí, $w_n = z_n - 3$ cumple la homogénea, porque la sucesión constante igual a $3$ es una solución de la completa.
+
+\Apartado{Método directo y método general}El directo es el de la Solución: proponer la forma y ajustar las constantes.
+\begin{MetodoDirecto}{Método directo}{≈ 5 min · raíces distintas y $1 + p + q \neq 0$}
+Raíces de $r^2 - 7r + 12 = 0$, constante $18/(1 - 7 + 12) = 3$ y el sistema en $A$ y $B$ con $z_1$ y $z_2$. Se cierra con la comprobación de $z_3$.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 8 min · dos recurrencias de primer orden, sin proponer la forma}
+Sea $w_n = z_n - 3$, con $w_1 = -1$, $w_2 = -7$ y $w_{n+2} = 7w_{n+1} - 12w_n$. Las dos combinaciones siguientes son progresiones geométricas:
+% verif: limpiar
+% verif dato: w_1 = -1; w_2 = -7
+\begin{Cuenta}
+\F{$u_n = w_{n+1} - 3w_n$: \M{u_{n+1} = 4w_{n+1} - 12w_n = 4u_n}}{se sustituye $w_{n+2} = 7w_{n+1} - 12w_n$}
+\F{\M{u_1 = w_2 - 3w_1 = -4, \qquad u_n = -4 \cdot 4^{n-1} = -4^n}}{progresión geométrica de razón $4$}
+\F{$v_n = w_{n+1} - 4w_n$: \M{v_{n+1} = 3w_{n+1} - 12w_n = 3v_n}}{la misma sustitución}
+\F{\M{v_1 = w_2 - 4w_1 = -3, \qquad v_n = -3 \cdot 3^{n-1} = -3^n}}{progresión geométrica de razón $3$}
+\F{\M{w_n = u_n - v_n = 3^n - 4^n, \qquad z_n = 3^n - 4^n + 3}}{$u_n - v_n = (-3 + 4)\,w_n$}
+\end{Cuenta}
+El general no necesita saber de antemano qué forma tiene la solución. Si $r^2 + pr + q = 0$ tiene una raíz doble $\gamma$, solo queda una de las dos combinaciones, $t_n = s_{n+1} - \gamma\,s_n$, que cumple $t_{n+1} = \gamma\,t_n + d$. Las dos recurrencias, la de $t_n$ y $s_{n+1} = \gamma\,s_n + t_n$, son de primer orden y se resuelven con la \VerHerramienta{SUC.REC1}; con $d = 0$, la segunda es $s_{n+1} = \gamma\,s_n + t_1\,\gamma^{n-1}$, del mismo tipo que la recurrencia de \VerProblema{B2025-1-5}.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Se toma $z_n = A \cdot 3^n + B \cdot 4^n$, sin la constante, y se ajusta a los datos: $3A + 4B = 2$ y $9A + 16B = -4$, de donde $A = 4$, $B = -\frac{5}{2}$ y $z_n = 4 \cdot 3^n - \frac{5}{2} \cdot 4^n$.}
+\DondeError{Esa familia cumple la homogénea, con segundo miembro $0$, no $18$: por (2), el segundo miembro es $6b$, y hace falta $b = 3$. La fórmula reproduce $z_1$ y $z_2$ porque se ajustó a ellos, pero no cumple la recurrencia.}
+\Comprobacion{Un término más delata el error. Con la recurrencia, $z_3 = 7 \cdot (-4) - 12 \cdot 2 + 18$, es decir, $z_3 = -34$. La fórmula errónea da $4 \cdot 27 - \frac{5}{2} \cdot 64$, es decir, $108 - 160 = -52$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Sean $p$ y $q$ reales con $q \neq 0$, y $s_n$ una sucesión que cumple $s_{n+2} + p\,s_{n+1} + q\,s_n = 0$ para todo $n \ge 1$. Una potencia $r^n$ con $r \neq 0$ cumple esa recurrencia si y solo si $r^2 + pr + q = 0$. Si esta ecuación tiene dos raíces distintas $\alpha$ y $\beta$, entonces $s_n = A\,\alpha^n + B\,\beta^n$, con $A$ y $B$ fijados por $s_1$ y $s_2$.
+\Regla Con segundo miembro constante $d$ y $1 + p + q \neq 0$, la constante $k = d/(1 + p + q)$ es una solución, y todas las demás son $k$ más una solución de la homogénea. Los dos datos iniciales se imponen al final, sobre la fórmula completa.
+\Regla Un término general obtenido se comprueba con los dos datos iniciales y con un término calculado por la recurrencia, como $z_3$.
+\end{LoQueTeLlevas}
