@@ -1,0 +1,17 @@
+{
+  "id": "R2027-3",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "CAL.VOLSEC"
+  ],
+  "problemas_citados": [
+    "B2020-3",
+    "B2017-3"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: la Solución, de la Estrategia a «Lo que te llevas», ocupa unas 4.2 páginas medidas en las PNG compuestas (0.74 + 1 + 1 + 0.84 + 0.59), por encima del tope de 3 de un largo (ESTANDAR §8), porque (2) justifica en renglones propios por qué entran los dos extremos del intervalo y qué daría cada otra lectura del enunciado, (3) obtiene la corona a partir de las raíces de x(1 − x) = t, y la Discusión da la generalización con el contraejemplo de su hipótesis, el teorema de Pappus, que comprueba los dos volúmenes, y el método directo por capas con su alcance; la cuarta página de la Solución termina con unas 0.16 páginas libres porque la Trampa no se parte y pasa entera a la página siguiente. La Solución tiene 21 renglones (6, 6 y 9 por inciso), dentro de los 15–36 y 6–12 orientativos. La Estrategia ocupa unas 15 líneas en el ancho lateral que deja la figura (6–10 orientativas), porque explica la sección de cada giro y cómo (2) prepara (3). Gemela: y = x(2 − x) conserva las raíces en 0 y en otro x > 0 (región a un lado del eje y), el vértice en el punto medio de las raíces y las raíces de x(2 − x) = t con suma constante; su enunciado declara la región cerrada."
+}

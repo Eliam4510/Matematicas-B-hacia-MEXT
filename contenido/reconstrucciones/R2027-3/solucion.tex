@@ -1,0 +1,109 @@
+% =====================================================================
+%  Cara B · R29 · MEXT 2027 · Sección 3 (R2027-3) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Modelo: contenido/oficiales/B2012-2/.
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+\FiguraLateral[La región $A$ (en rosa), bajo la parábola $y = x(1 - x)$, con vértice $(\frac{1}{2}, \frac{1}{4})$. La recta $y = t$, aquí con $t = \frac{3}{16}$, corta $A$ en el segmento azul que va de $x_1 = \frac{1}{4}$ a $x_2 = \frac{3}{4}$; al girar alrededor del eje $y$, ese segmento barre la corona de radios $x_1$ y $x_2$. En discontinuo, la parábola reflejada respecto del eje $y$: el contorno del sólido de (3).]{solucion}
+\begin{Estrategia}
+Se piden los volúmenes de los sólidos que genera la región $A$ al girar alrededor de cada eje y, entre ambos, las alturas $t$ de las rectas horizontales que cortan $A$. MEXT evalúa si se reconoce la sección perpendicular a cada eje de giro (\VerHerramienta{CAL.VOLSEC}): alrededor del eje $x$, la sección por $x$ fijo es un disco de radio $x(1 - x)$; alrededor del eje $y$, la sección por $y = t$ es la corona que barre el segmento en que la recta $y = t$ corta $A$. Por eso (2) prepara (3): \idea{los extremos de ese segmento son las raíces de $x(1 - x) = t$}, y ese segmento solo existe para los $t$ de (2). Procedemos así: (1) con la fórmula de los discos; (2) con el vértice de la parábola; (3) integrando el área de la corona entre los límites de (2). La Discusión obtiene (3) también por capas cilíndricas.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{Volumen al girar alrededor del eje $x$}
+Sea $f(x) = x(1 - x)$.
+% verif dato: f(x) = x*(1 - x)
+% verif: V_x = pi/30
+\begin{Cuenta}
+\F{$f(x) = 0 \iff x = 0$ o $x = 1$, y $f(x) \ge 0$ para $0 \le x \le 1$}{la parábola abre hacia abajo y corta el eje $x$ en $0$ y en $1$}
+\F{\M{A = \{(x, y) : 0 \le x \le 1,\ 0 \le y \le f(x)\}}}{región entre la curva y el eje, con su borde (nota de reconstrucción)}
+\F{La sección por un plano perpendicular al eje $x$ es un disco de radio $f(x)$:\newline
+   \M{V_x = \pi\int_0^1 f(x)^2\,dx}}{fórmula de revolución (\VerHerramienta{CAL.VOLSEC})}
+\F{\Ini{V_x}{= \pi\int_0^1 x^2(1 - x)^2\,dx = \pi\int_0^1 (x^2 - 2x^3 + x^4)\,dx}}{cuadrado del binomio}
+\F{\Sig{= \pi\left[\dfrac{x^3}{3} - \dfrac{x^4}{2} + \dfrac{x^5}{5}\right]_0^1}}{primitiva término a término}
+\F{\Sig{= \pi\left(\dfrac{1}{3} - \dfrac{1}{2} + \dfrac{1}{5}\right) = \dfrac{\pi}{30}}}{$\frac{10 - 15 + 6}{30} = \frac{1}{30}$; casilla \cnum{1}}
+\end{Cuenta}
+
+\Parte{(2)}{Las rectas $y = t$ que cortan $A$}
+\begin{Cuenta}
+\F{\M{f(x) = -\left(x - \dfrac{1}{2}\right)^2 + \dfrac{1}{4}}}{se completa el cuadrado}
+\F{Para $0 \le x \le 1$: $0 \le f(x) \le \frac{1}{4}$, y $f(x) = \frac{1}{4}$ solo en $x = \frac{1}{2}$}{máximo en el vértice $(\frac{1}{2}, \frac{1}{4})$}
+\F{Si $(x, y) \in A$, entonces $0 \le y \le f(x) \le \frac{1}{4}$; y si $0 \le t \le \frac{1}{4}$, el punto $(\frac{1}{2}, t)$ está en $A$}{las alturas de los puntos de $A$ llenan $[0, \frac{1}{4}]$}
+\F{La recta $y = t$ corta $A$ si y solo si \M{0 \le t \le \dfrac{1}{4}}}{casilla \cnum{2}}
+\F{En $t = 0$, la recta es el eje $x$ y contiene la base de $A$, de $(0, 0)$ a $(1, 0)$}{el borde inferior pertenece a $A$}
+\F{En $t = \frac{1}{4}$, la recta toca $A$ solo en el vértice $(\frac{1}{2}, \frac{1}{4})$}{tangente a la parábola en el vértice}
+\end{Cuenta}
+Los dos extremos entran porque la nota de reconstrucción toma $A$ con su borde, y esa convención es la que hace única la respuesta. Con solo el interior de $A$, ni el eje $x$ ni la tangente en el vértice lo tocarían, y el intervalo sería $0 < t < \frac{1}{4}$. Si, además de cortar $A$, la recta tuviera que cortar a la parábola en dos puntos distintos, quedaría fuera $t = \frac{1}{4}$, donde la recta es tangente, y el intervalo sería $0 \le t < \frac{1}{4}$; con $t = 0$ los dos puntos son $(0, 0)$ y $(1, 0)$. Con la parábola completa, $x$ real, toda recta con $t \le \frac{1}{4}$ la cortaría, también con $t < 0$.
+
+\Parte{(3)}{Volumen al girar alrededor del eje $y$}
+% verif: variable t
+% verif: x_1 = (1 - sqrt(1 - 4*t))/2; x_2 = (1 + sqrt(1 - 4*t))/2; V_y = pi/6
+\begin{Cuenta}
+\F{Para $0 \le t \le \frac{1}{4}$: \M{f(x) = t \iff x^2 - x + t = 0}}{la recta $y = t$ y la parábola}
+\F{\M{x_1 = \dfrac{1 - \sqrt{1 - 4t}}{2}, \qquad x_2 = \dfrac{1 + \sqrt{1 - 4t}}{2}}}{fórmula de segundo grado; $1 - 4t \ge 0$ por (2)}
+\F{A la altura $t$, la recta $y = t$ corta $A$ en el segmento $x_1 \le x \le x_2$, con $0 \le x_1 \le x_2 \le 1$}{$f(x) \ge t$ entre las raíces}
+\F{Al girar alrededor del eje $y$, el segmento barre la corona de radios $x_1$ y $x_2$, de área\newline
+   \M{\pi\,(x_2^2 - x_1^2) = \pi\,(x_2 + x_1)(x_2 - x_1)}}{disco de radio $x_2$ menos disco de radio $x_1$}
+\F{\M{x_1 + x_2 = 1, \qquad x_2 - x_1 = \sqrt{1 - 4t}}}{suma de las raíces y su diferencia}
+\F{Área de la sección por $y = t$: \M{\pi\sqrt{1 - 4t}}}{producto de los dos factores por $\pi$}
+\F{\Ini{V_y}{= \int_0^{1/4} \pi\sqrt{1 - 4t}\,dt}}{volumen por secciones, de $t = 0$ a $t = \frac{1}{4}$ según (2)}
+\F{\Sig{= \pi\left[-\dfrac{(1 - 4t)^{3/2}}{6}\right]_0^{1/4}}}{la derivada de $(1 - 4t)^{3/2}$ es $-6\,(1 - 4t)^{1/2}$}
+\F{\Sig{= \pi\left(0 + \dfrac{1}{6}\right) = \dfrac{\pi}{6}}}{casilla \cnum{3}}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{\pi}{30}$}\Valor{2}{$0 \le t \le \dfrac{1}{4}$}\Valor{3}{$\dfrac{\pi}{6}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Sea $g(x) = k(x - p)(q - x)$, con $k > 0$ y $p < q$, y sea $h = q - p$ la distancia entre sus raíces. La región cerrada entre la gráfica de $g$ y el eje $x$ ocupa $p \le x \le q$. Aquí, $k = 1$, $p = 0$ y $q = 1$:
+% verif: limpiar
+% verif dato: g(x) = k*(x - p)*(q - x); h = q - p
+\begin{Cuenta}
+\F{\Ini{\pi\int_p^q g(x)^2\,dx}{= \pi k^2\int_p^q (x - p)^2(q - x)^2\,dx}}{giro alrededor del eje $x$}
+\F{\Sig{= \dfrac{\pi k^2 h^5}{30}}}{con $x = p + hs$: $\int_0^1 s^2(1 - s)^2\,ds = \frac{1}{30}$}
+\F{\M{g\left(\dfrac{p + q}{2}\right) = \dfrac{k h^2}{4}}}{máximo, en el punto medio de las raíces}
+\F{La recta $y = t$ corta la región si y solo si $0 \le t \le \frac{k h^2}{4}$}{alturas de la región cerrada, como en (2)}
+\F{\M{\int_p^q g(x)\,dx = \dfrac{k h^3}{6}}}{área de la región}
+\F{Si $p \ge 0$: \M{2\pi\int_p^q x\,g(x)\,dx = 2\pi \cdot \dfrac{p + q}{2} \cdot \dfrac{k h^3}{6} = \dfrac{\pi k (p + q) h^3}{6}}}{giro alrededor del eje $y$, por capas; $g$ es simétrica respecto de $x = \frac{p + q}{2}$}
+\end{Cuenta}
+Con $k = 1$, $p = 0$ y $q = 1$ se recuperan $\frac{\pi}{30}$, $0 \le t \le \frac{1}{4}$ y $\frac{\pi}{6}$. El primer volumen no depende de $p$, solo de $k$ y de $h$, porque trasladar la región a lo largo del eje de giro solo traslada el sólido, sin cambiar su forma ni su volumen; el segundo crece con la distancia $\frac{p + q}{2}$ del centro de la región al eje. La hipótesis $p \ge 0$ deja toda la región a un lado del eje $y$. Con $y = 1 - x^2$ ($k = 1$, $p = -1$, $q = 1$), la región cruza el eje, las dos mitades barren el mismo sólido, y la fórmula da $0$; el sólido, que genera la mitad $x \ge 0$, mide $2\pi\int_0^1 x(1 - x^2)\,dx = \frac{\pi}{2}$.
+
+\Apartado{La matemática detrás}Los dos volúmenes son casos del teorema de Pappus: si una región plana de área $S$ está a un solo lado de una recta de su plano (puede tocarla en su borde), el sólido que genera al girar alrededor de esa recta tiene volumen $2\pi d\,S$, donde $d$ es la distancia del centroide de la región a la recta: el volumen es el área por el camino $2\pi d$ que recorre el centroide en una vuelta, la longitud de su circunferencia. El área de $A$ es $\frac{1}{6}$; por la simetría respecto de $x = \frac{1}{2}$, el centroide está a distancia $\frac{1}{2}$ del eje $y$; su distancia al eje $x$ se calcula abajo:
+% verif: limpiar
+% verif dato: f(x) = x*(1 - x)
+\begin{Cuenta}
+\F{\M{S = \int_0^1 x(1 - x)\,dx = \dfrac{1}{2} - \dfrac{1}{3} = \dfrac{1}{6}}}{área de $A$}
+\F{\M{2\pi \cdot \dfrac{1}{2} \cdot \dfrac{1}{6} = \dfrac{\pi}{6}}}{giro alrededor del eje $y$: coincide con (3)}
+\F{\M{\dfrac{1}{S}\int_0^1 \dfrac{f(x)^2}{2}\,dx = 6 \cdot \dfrac{1}{60} = \dfrac{1}{10}}}{altura del centroide: la franja de altura $f(x)$ aporta $\frac{1}{2}f(x)^2\,dx$ al momento}
+\F{\M{2\pi \cdot \dfrac{1}{10} \cdot \dfrac{1}{6} = \dfrac{\pi}{30}}}{giro alrededor del eje $x$: coincide con (1)}
+\end{Cuenta}
+La hipótesis «a un solo lado» es necesaria, como con $y = 1 - x^2$ en la generalización: su centroide está sobre el eje $y$, y Pappus daría $0$ frente al volumen $\frac{\pi}{2}$ del sólido. La fórmula de los discos es la de \VerProblema{B2020-3}, donde la región está bajo un arco de cicloide, y la integral de las áreas de las secciones es la de \VerProblema{B2017-3}.
+
+\Apartado{Método directo y método general}La franja vertical de abscisa $x$, altura $f(x)$ y anchura $dx$ genera, al girar alrededor del eje $y$, una capa cilíndrica de radio $x$ y volumen $2\pi x\,f(x)\,dx$ (\VerHerramienta{CAL.VOLSEC}).
+% verif: limpiar
+% verif dato: f(x) = x*(1 - x)
+% verif: V_y = pi/6
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · región entre una gráfica $y \ge 0$ y el eje $x$, toda en $x \ge 0$}
+\begin{Cuenta}
+\F{\Ini{V_y}{= 2\pi\int_0^1 x\,f(x)\,dx = 2\pi\int_0^1 (x^2 - x^3)\,dx}}{capas cilíndricas de radio $x$ y altura $f(x)$}
+\F{\Sig{= 2\pi\left(\dfrac{1}{3} - \dfrac{1}{4}\right) = \dfrac{\pi}{6}}}{coincide con (3)}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · coronas, como en la Solución}
+Las secciones sirven para cualquier región, pero exigen despejar $x$ en función de $y$: aquí, la fórmula de segundo grado, y en otras curvas puede no haber despeje. Las capas evitan ese despeje y son el camino corto cuando la región está a un lado del eje de giro; si lo cruza, como la región bajo $y = 1 - x^2$ de la generalización, la integral por capas deja de ser el volumen. Con secciones, lo único que se pide es leer el corte a cada altura: si la región está a un lado del eje de giro y cada recta $y = t$ la corta en dos segmentos, la sección son dos coronas, y no una sola con los radios extremos.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{En (3), la sección por $y = t$ es el disco de radio $x_2$, y el volumen es $\pi\int_0^{1/4} x_2^2\,dt = \frac{17\pi}{96}$.}
+\DondeError{A la altura $t$, los puntos con $0 \le x < x_1$ cumplen $f(x) < t$: quedan por encima de la rama izquierda de la parábola, fuera de $A$; el segmento empieza en $x_1$ y la sección es una corona. Falta restar el disco de radio $x_1$, que da $\pi\int_0^{1/4} x_1^2\,dt = \frac{\pi}{96}$; y $\frac{17\pi}{96} - \frac{\pi}{96} = \frac{\pi}{6}$.}
+\Comprobacion{Con Pappus: $A$ tiene área $\frac{1}{6}$ y su centroide está a distancia $\frac{1}{2}$ del eje $y$, así que el volumen es $2\pi \cdot \frac{1}{2} \cdot \frac{1}{6} = \frac{\pi}{6}$, no $\frac{17\pi}{96}$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Al girar alrededor del eje $x$ la región entre la gráfica de una función $u$ continua en $[a, b]$ y ese eje, el volumen es $\pi\int_a^b u(x)^2\,dx$. Para la región entre la parábola $y = k(x - p)(q - x)$, con $k \neq 0$ y $p < q$, y el eje $x$, vale $\frac{\pi k^2 (q - p)^5}{30}$.
+\Regla Si $u$ es continua y no negativa en $[a, b]$, con $0 \le a < b$, la región entre su gráfica y el eje $x$ genera al girar alrededor del eje $y$ un volumen $2\pi\int_a^b x\,u(x)\,dx$ (capas). Por secciones: si cada recta $y = t$, con $t$ entre $0$ y el máximo de $u$, corta la región en un solo segmento $x_1 \le x \le x_2$, la sección es la corona de área $\pi(x_2^2 - x_1^2) = \pi(x_2 + x_1)(x_2 - x_1)$.
+\Regla Si $k > 0$ y $p < q$, la recta $y = t$ corta la región cerrada entre la parábola $y = k(x - p)(q - x)$ y el eje $x$ si y solo si $0 \le t \le \frac{k(q - p)^2}{4}$, la altura del vértice; sin el borde, los dos extremos quedan fuera.
+\end{LoQueTeLlevas}

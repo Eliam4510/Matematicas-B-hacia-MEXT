@@ -1,0 +1,59 @@
+% Figura lateral · R29 · MEXT 2027 · Sección 3
+% Región A bajo y = x(1 - x) en [0, 1] (rosa), vértice (1/2, 1/4). Recta y = t con t = 3/16
+% (referencia, discontinua) y segmento azul de x1 = 1/4 a x2 = 3/4, raíces de x(1 - x) = 3/16.
+% Corona de radios x1 y x2 en perspectiva: elipses de centro (0, 3/16) y semiejes horizontales
+% x1 y x2 (el vertical, 0.045 veces el horizontal). En discontinuo, la parábola reflejada
+% y = -x(1 + x) en [-1, 0]. Flecha de giro alrededor del eje y.
+% Ventana x en [-1.15, 1.3], y en [-0.07, 0.36]. Escala x = 14 mm, y = 85 mm
+% (ejes 34.3 mm; con los rótulos, dentro de los 41.9 mm de la columna lateral).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=14mm, y=85mm,
+  xmin=-1.15, xmax=1.3, ymin=-0.07, ymax=0.36,
+  axis lines=middle, clip=false, trig format plots=rad,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.03)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% región A
+\addplot[name path=curva, draw=none, domain=0:1, samples=80] {x*(1-x)};
+\addplot[name path=eje, draw=none, domain=0:1, samples=2] {0};
+\addplot[fill=rosa, draw=none] fill between[of=curva and eje];
+% parábola reflejada respecto del eje y (referencia)
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-1:0, samples=80, smooth] {-x*(1+x)};
+% recta y = t (referencia)
+\addplot[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt, domain=-1.1:1.15, samples=2] {0.1875};
+% guías punteadas: vértice y extremos del segmento
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:0.5,0.25) -- (axis cs:0,0.25)
+  (axis cs:0.25,0.1875) -- (axis cs:0.25,0)
+  (axis cs:0.75,0.1875) -- (axis cs:0.75,0);
+% corona barrida por el segmento (elipses en perspectiva)
+\addplot[parametric, variable=\s, domain=0:6.283185, samples=90, smooth, line width=.5pt, color=azul]
+  ({0.75*cos(\s)}, {0.1875+0.03375*sin(\s)});
+\addplot[parametric, variable=\s, domain=0:6.283185, samples=60, smooth, line width=.5pt, color=azul]
+  ({0.25*cos(\s)}, {0.1875+0.01125*sin(\s)});
+% parábola y = x(1 - x) (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=0:1, samples=100, smooth] {x*(1-x)};
+% segmento de A a la altura t (elemento buscado)
+\addplot[line width=.9pt, color=azul, domain=0.25:0.75, samples=2] {0.1875};
+% flecha de giro alrededor del eje y
+\addplot[parametric, variable=\s, domain=3.6:5.8, samples=40, smooth, line width=.5pt, color=tinta,
+  -{Stealth[length=1.4mm, width=1mm]}] ({0.13*cos(\s)}, {0.318+0.018*sin(\s)});
+% puntos: vértice y extremos del segmento (resultados)
+\fill[color=azul] (axis cs:0.5,0.25) circle[radius=.65mm];
+\fill[color=azul] (axis cs:0.25,0.1875) circle[radius=.65mm];
+\fill[color=azul] (axis cs:0.75,0.1875) circle[radius=.65mm];
+% rótulos
+\node[anchor=north east, inner sep=1.2pt] at (axis cs:0,0) {O};
+\node[anchor=north, inner sep=1.2pt, yshift=-.4mm] at (axis cs:0.25,0) {$x_1$};
+\node[anchor=north, inner sep=1.2pt, yshift=-.4mm] at (axis cs:0.75,0) {$x_2$};
+\node[anchor=north west, inner sep=1.2pt, yshift=-.4mm, xshift=-.5mm] at (axis cs:1,0) {$1$};
+\node[anchor=east, inner sep=1pt, xshift=-.4mm] at (axis cs:0,0.262) {$\frac{1}{4}$};
+\node[anchor=west, inner sep=1pt, text=gris60, font=\sffamily\fontsize{8}{9}\selectfont] at (axis cs:1.15,0.1875) {$y = t$};
+\node[anchor=center, inner sep=1pt] at (axis cs:0.5,0.075) {$A$};
+\end{axis}
+\end{tikzpicture}%
