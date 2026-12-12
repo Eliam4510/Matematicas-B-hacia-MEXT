@@ -1,0 +1,76 @@
+% =====================================================================
+%  Cara B · R8 · MEXT 2022 · Sección 1 · Pregunta 2 (R2022-1-2) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: es una identidad
+%  trigonométrica, sin curvas ni geometría (ESTANDAR §9).
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+\begin{Estrategia}
+La relación $4a + 2b = \pi$ equivale a $b = \frac{\pi}{2} - 2a$: el ángulo $b$ es el complementario de $2a$. MEXT evalúa si se reconoce que entonces \idea{$\sin b = \cos 2a$}, y que la forma $\cos 2a = 1 - 2\sin^2 a$ del ángulo doble (\VerHerramienta{TRI.DOBLE}) lo da con el único dato $\sin a = \frac{1}{4}$, sin calcular $a$ ni $\cos a$. Las condiciones $a, b > 0$ y $b > a$ no cambian ese valor; tras la cuenta se comprueba que algún par $(a, b)$ las cumple y que es único.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: a = asin(1/4); b = pi/2 - 2*asin(1/4)
+\begin{Cuenta}
+\F{\M{4a + 2b = \pi \iff b = \dfrac{\pi}{2} - 2a}}{se resta $4a$ y se divide entre $2$}
+\F{\Ini{\sin b}{= \sin\left(\dfrac{\pi}{2} - 2a\right) = \cos 2a}}{$\sin\left(\frac{\pi}{2} - \theta\right) = \cos\theta$, con $\theta = 2a$}
+\F{\Sig{= 1 - 2\sin^2 a}}{ángulo doble, la forma con $\sin a$}
+\F{\Sig{= 1 - 2 \cdot \dfrac{1}{16} = 1 - \dfrac{1}{8} = \dfrac{7}{8}}}{$\sin^2 a = \left(\frac{1}{4}\right)^2 = \frac{1}{16}$}
+\end{Cuenta}
+La cuenta vale para todo $a$ con $\sin a = \frac{1}{4}$, porque solo interviene $\sin^2 a$. Las condiciones del enunciado deciden si existe el par $(a, b)$; se comprueba que existe y que es único:
+\begin{Cuenta}
+\F{\M{b > 0 \iff \dfrac{\pi}{2} - 2a > 0 \iff a < \dfrac{\pi}{4}}}{$b = \frac{\pi}{2} - 2a$}
+\F{\M{b > a \iff \dfrac{\pi}{2} - 2a > a \iff a < \dfrac{\pi}{6}}}{se suma $2a$ y se divide entre $3$}
+\F{Junto con $a > 0$, las condiciones equivalen a $0 < a < \frac{\pi}{6}$}{$\frac{\pi}{6} < \frac{\pi}{4}$}
+\F{En $\left(0, \frac{\pi}{6}\right)$, $\sin a$ crece estrictamente de $0$ a $\frac{1}{2}$, y $0 < \frac{1}{4} < \frac{1}{2}$: un único $a$ cumple $\sin a = \frac{1}{4}$}{continuidad y monotonía del seno}
+\F{$a = \arcsin\frac{1}{4} \approx 0.2527$ y $b = \frac{\pi}{2} - 2a \approx 1.0654$, con $0 < a < b$}{el par existe}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{7}{8}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Sean $s$ un número real y $a$, $b$ reales con $\sin a = s$ y $4a + 2b = \pi$. La Solución, con $s$ en lugar de $\frac{1}{4}$, da $\sin b = 1 - 2s^2$ para cualquier $a$. Las condiciones $a, b > 0$ y $b > a$ equivalen, como allí, a $0 < a < \frac{\pi}{6}$, intervalo en el que $\sin a$ toma cada valor de $\left(0, \frac{1}{2}\right)$ exactamente una vez. Así:
+% verif: limpiar
+\begin{Cuenta}
+\F{Si $0 < s < \frac{1}{2}$, existe un único par $(a, b)$, y $\sin b = 1 - 2s^2$}{aquí, $s = \frac{1}{4}$}
+\F{Si $s \ge \frac{1}{2}$ o $s \le 0$, ningún par cumple las condiciones}{en $\left(0, \frac{\pi}{6}\right)$, $0 < \sin a < \frac{1}{2}$}
+\F{Con $s = \frac{1}{2}$, el ángulo $a = \frac{\pi}{6}$ da $b = \frac{\pi}{2} - \frac{\pi}{3} = \frac{\pi}{6}$, igual a $a$}{falla $b > a$}
+\end{Cuenta}
+Las condiciones no intervienen en el valor de $\sin b$: solo deciden si el enunciado describe algún par.
+
+\Apartado{La matemática detrás}Dos identidades sostienen la cuenta. La del complementario, $\sin\left(\frac{\pi}{2} - \theta\right) = \cos\theta$, es el seno de una resta con $\sin\frac{\pi}{2} = 1$ y $\cos\frac{\pi}{2} = 0$. La del ángulo doble tiene tres formas para $\cos 2a$, y la elige el dato: con $\sin a$ conocido, $1 - 2\sin^2 a$ evita calcular $\cos a$. Es la misma elección que en \VerProblema{B2012-1-4}, donde la ecuación traía $\cos x$ y convenía la forma $2\cos^2 x - 1$. Como $a$ y $\pi - a$ tienen el mismo seno, $\cos 2a$ es el mismo para todos los ángulos con $\sin a = \frac{1}{4}$: por eso aquí el cuadrante no importa. Sí importa cuando se pide un ángulo, como el doble de un ángulo del que se conocen el coseno y el seno en \VerProblema{B2015-1-2}, o una razón que depende del signo de $\cos a$, como $\sin 2a$.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif: a = asin(1/4); b = pi/2 - 2*asin(1/4)
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · $b$ complementario de $2a$ y dato $\sin a$}
+\begin{Cuenta}
+\F{\M{\sin b = \cos 2a = 1 - 2\left(\dfrac{1}{4}\right)^2 = \dfrac{7}{8}}}{$b = \frac{\pi}{2} - 2a$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · cualquier razón de $b$, con el intervalo de $a$}
+Se obtiene $\cos a$ con su signo, después $\cos 2a$ y $\sin 2a$, y se aplican las fórmulas de la resta, que dan también $\cos b$:
+\begin{Cuenta}
+\F{Como $0 < a < \frac{\pi}{6}$, $\cos a > 0$ y $\cos a = \sqrt{1 - \frac{1}{16}} = \frac{\sqrt{15}}{4}$}{$\cos^2 a = 1 - \sin^2 a$}
+\F{\M{\cos 2a = \cos^2 a - \sin^2 a = \dfrac{15}{16} - \dfrac{1}{16} = \dfrac{7}{8}}}{ángulo doble}
+\F{\M{\sin 2a = 2\sin a\cos a = 2 \cdot \dfrac{1}{4} \cdot \dfrac{\sqrt{15}}{4} = \dfrac{\sqrt{15}}{8}}}{ángulo doble}
+\F{\Ini{\sin b}{= \sin\dfrac{\pi}{2}\cos 2a - \cos\dfrac{\pi}{2}\sin 2a = \cos 2a = \dfrac{7}{8}}}{seno de una resta}
+\F{\Ini{\cos b}{= \cos\dfrac{\pi}{2}\cos 2a + \sin\dfrac{\pi}{2}\sin 2a = \sin 2a = \dfrac{\sqrt{15}}{8}}}{coseno de una resta}
+\end{Cuenta}
+Para $\sin b$ basta el método directo, que es más corto; el general hace falta si se pide $\cos b$ o $\tan b$, porque el signo de $\cos a$ cambia el resultado.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Con $b = \frac{\pi}{2} - 2a$, se escribe $\sin b = \sin\left(\frac{\pi}{2} - 2a\right) = \sin 2a = 2\sin a\cos a = 2 \cdot \frac{1}{4} \cdot \frac{\sqrt{15}}{4} = \frac{\sqrt{15}}{8}$.}
+\DondeError{Se aplicó la identidad del suplementario, $\sin(\pi - \theta) = \sin\theta$, a un ángulo complementario. Para el complementario, $\sin\left(\frac{\pi}{2} - \theta\right) = \cos\theta$: el valor $\frac{\sqrt{15}}{8}$ es $\cos b$, no $\sin b$.}
+\Comprobacion{Las condiciones dan $0 < a < \frac{\pi}{6}$, luego $\frac{\pi}{6} < b < \frac{\pi}{2}$ y, por tanto, $\frac{1}{2} < \sin b < 1$: $\frac{7}{8}$ cumple esa cota y $\frac{\sqrt{15}}{8} \approx 0.48$ no.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $4a + 2b = \pi$, es decir, $b = \frac{\pi}{2} - 2a$, entonces $\sin b = \cos 2a$ y $\cos b = \sin 2a$, para todos los reales $a$ y $b$ que cumplan la relación.
+\Regla La forma $\cos 2a = 1 - 2\sin^2 a$ da $\cos 2a$ con solo $\sin a$, cualquiera que sea el cuadrante de $a$. En cambio, $\sin 2a = 2\sin a\cos a$ necesita el signo de $\cos a$, y ese signo lo fija el intervalo de $a$: $a$ y $\pi - a$ tienen el mismo seno y valores opuestos de $\sin 2a$.
+\end{LoQueTeLlevas}

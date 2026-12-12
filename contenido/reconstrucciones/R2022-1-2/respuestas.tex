@@ -1,0 +1,23 @@
+% =====================================================================
+%  Pistas y respuestas · R8 · MEXT 2022 · Sección 1 · Pregunta 2 (R2022-1-2) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Despejar $b$ de $4a + 2b = \pi$ y ver qué relación guarda con $2a$.}
+\Pista{Usar $\sin\left(\frac{\pi}{2} - \theta\right) = \cos\theta$ y, para $\cos 2a$, la forma del ángulo doble que solo contiene $\sin a$.}
+\Pista{Comprobar que algún par cumple las condiciones: $a, b > 0$ y $b > a$ equivalen a $0 < a < \frac{\pi}{6}$, donde $0 < \sin a < \frac{1}{2}$.}
+\Respuesta{\Valor{1}{$\dfrac{7}{9}$}}
+% verif: a = asin(1/3); b = pi/2 - 2*asin(1/3)
+\begin{Cuenta}
+\F{\M{4a + 2b = \pi \iff b = \dfrac{\pi}{2} - 2a}}{se resta $4a$ y se divide entre $2$}
+\F{\Ini{\sin b}{= \sin\left(\dfrac{\pi}{2} - 2a\right) = \cos 2a}}{ángulo complementario}
+\F{\Sig{= 1 - 2\sin^2 a = 1 - 2 \cdot \dfrac{1}{9} = \dfrac{7}{9}}}{ángulo doble; $\sin a = \frac{1}{3}$}
+\F{$b > 0 \iff a < \frac{\pi}{4}$, y $b > a \iff a < \frac{\pi}{6}$}{$b = \frac{\pi}{2} - 2a$}
+\F{En $\left(0, \frac{\pi}{6}\right)$, $\sin a$ crece estrictamente de $0$ a $\frac{1}{2}$, y $0 < \frac{1}{3} < \frac{1}{2}$: un único $a$ cumple $\sin a = \frac{1}{3}$}{continuidad y monotonía del seno}
+\F{$a = \arcsin\frac{1}{3} \approx 0.3398$ y $b \approx 0.8911$, con $0 < a < b$}{el par existe}
+\end{Cuenta}
+\SiSeObtuvo{$\frac{4\sqrt{2}}{9}$}{se tomó $\sin\left(\frac{\pi}{2} - 2a\right) = \sin 2a = 2\sin a\cos a$, con $\cos a = \frac{2\sqrt{2}}{3}$. Ese valor es $\cos b$; para el complementario, $\sin\left(\frac{\pi}{2} - \theta\right) = \cos\theta$.}
+\end{SolucionPractica}

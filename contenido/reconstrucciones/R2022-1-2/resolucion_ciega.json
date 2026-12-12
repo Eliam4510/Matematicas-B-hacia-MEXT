@@ -1,0 +1,18 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "\\frac{7}{8}"
+      ],
+      "notas": "De 4a + 2b = π se tiene b = π/2 − 2a, así que sin b = cos 2a = 1 − 2 sin² a = 1 − 2/16 = 7/8. La condición b > a con b = π/2 − 2a equivale a a < π/6; como sin a = 1/4 < 1/2, el valor a = arcsin(1/4) la cumple, y las demás soluciones positivas de sin a = 1/4 son mayores que π/6, por lo que no sirven. Entonces b = π/2 − 2a > 0 y b > a, y el resultado es 7/8 en cualquier caso."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "\\frac{7}{8}"
+      ],
+      "notas": "De 4a + 2b = π se despeja b = π/2 − 2a. Entonces sin b = sin(π/2 − 2a) = cos 2a, y con la fórmula del ángulo doble, cos 2a = 1 − 2 sin² a = 1 − 2 · (1/16) = 7/8. Las condiciones a, b > 0 y b > a obligan a a < π/4, es decir, a = arcsin(1/4) ≈ 0.2527 y b ≈ 1.0654 > a, así que el caso existe y es coherente; la otra rama, a = π − arcsin(1/4), daría b < 0 y queda descartada. Las condiciones solo fijan la rama de a; el valor cos 2a = 7/8 no depende de ella."
+    }
+  ]
+}
