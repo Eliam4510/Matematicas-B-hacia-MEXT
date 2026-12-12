@@ -25,15 +25,16 @@
 
 Este libro es para quienes postulan a la beca de pregrado del Gobierno de Japón (MEXT) y van a presentar el examen de Matemáticas B, el de las carreras de ciencias e ingeniería.
 
-Reúne todos los problemas que el MEXT ha publicado de ese examen: 17 exámenes, de 2006 a 2025 (2006–2010, 2012–2020 y 2023–2025). Ninguno se queda en la respuesta sola. Cada problema llega con la técnica que lo resuelve, el camino más directo para plantearlo y el error típico que conviene evitar. Después vienen ejercicios nuevos para comprobar que la idea quedó clara.
+Reúne todos los problemas que el MEXT ha publicado de ese examen: 17 exámenes, de 2006 a 2025 (2006–2010, 2012–2020 y 2023–2025). Al final, en una parte aparte, trae además 29 problemas de 2021, 2022, 2026 y 2027, reconstruidos de memoria por aspirantes porque el MEXT no ha publicado esos cuadernillos. Ninguno se queda en la respuesta sola. Cada problema llega con la técnica que lo resuelve, el camino más directo para plantearlo y el error típico que conviene evitar. Después vienen ejercicios nuevos para comprobar que la idea quedó clara.
 
 ## Qué incluye
 
 - **Los 125 problemas oficiales,** con el enunciado original en inglés, su traducción y el vocabulario clave.
 - **72 técnicas explicadas** (el libro las llama *herramientas*), cada una con su demostración y con los casos en que sirve y en que no.
-- **Casi 600 ejercicios nuevos,** con pistas graduadas y respuestas completas.
+- **Más de 650 ejercicios nuevos,** con pistas graduadas y respuestas completas.
 - **Un plan de nueve semanas,** día por día y con tiempos, que recorre todos los temas que han salido en el examen.
 - **Seis simulacros de examen inéditos,** uno por cada etapa del examen, con su solucionario.
+- **29 problemas reconstruidos** de los exámenes de 2021, 2022, 2026 y 2027, cuyos cuadernillos el MEXT no ha publicado. Van en una parte aparte, al final del libro, con su solución completa y una práctica gemela.
 - **Un formulario** de ocho páginas, ordenado por temas.
 
 ## Descargar
@@ -42,8 +43,8 @@ La última versión está en **[Releases](../../releases/latest)**, en dos edici
 
 | Edición | Para qué | Páginas |
 |---|---|:---:|
-| `Matematicas_B_hacia_MEXT_digital.pdf` | Para leer en pantalla o en tableta. Unos 22 MB | 1624 |
-| `Matematicas_B_hacia_MEXT.pdf` | Para imprimir. Incluye páginas en blanco a propósito, para que cada solución quede al dorso de su problema. Unos 23 MB | 1696 |
+| `Matematicas_B_hacia_MEXT_digital.pdf` | Para leer en pantalla o en tableta. Unos 24 MB | 1810 |
+| `Matematicas_B_hacia_MEXT.pdf` | Para imprimir. Incluye páginas en blanco a propósito, para que cada solución quede al dorso de su problema. Unos 25 MB | 1892 |
 
 El formato es de 7 × 10 pulgadas (17,8 × 25,4 cm), a color. Cada versión incluye además el archivo `SHA256SUMS.txt`, con las huellas SHA-256 de las dos ediciones, para comprobar que la descarga es la original.
 
@@ -114,7 +115,7 @@ En la semana 8, ese día es el primer simulacro.
   <img src="docs/img/pistas_respuestas.jpg" alt="Dos páginas del solucionario con las respuestas y las soluciones de los ejercicios" width="92%">
 </p>
 
-Las pistas y las respuestas de todos los ejercicios forman el solucionario, casi al final del libro; después solo vienen las soluciones de los simulacros. Las pistas van de menos a más, para usarlas solo cuando hace falta.
+Las pistas y las respuestas de todos los ejercicios forman el solucionario, casi al final del libro; después vienen las soluciones de los simulacros y la parte de reconstrucciones. Las pistas van de menos a más, para usarlas solo cuando hace falta.
 
 <p align="center">
   <img src="docs/img/formulario.jpg" alt="Dos páginas del formulario, ordenado por temas" width="92%">
@@ -124,9 +125,23 @@ Al principio del libro hay un formulario de ocho páginas, ordenado por temas. E
 
 ### Los simulacros
 
-Los seis simulacros completos van después de la semana 8, tras una página de aviso, y sus soluciones cierran el libro. Cada uno tiene la duración, el formato y el estilo de una etapa del examen real. El primero ocupa el día 7 de la semana 8, y los otros cinco, los días 1 a 5 de la semana 9. El día 6 de la semana 9 analiza el último simulacro y cierra el plan, y el día 7 es de descanso.
+Los seis simulacros completos van después de la semana 8, tras una página de aviso, y sus soluciones van después del solucionario. Cada uno tiene la duración, el formato y el estilo de una etapa del examen real. El primero ocupa el día 7 de la semana 8, y los otros cinco, los días 1 a 5 de la semana 9. El día 6 de la semana 9 analiza el último simulacro y cierra el plan, y el día 7 es de descanso.
 
 Conviene no hojearlos antes de su día: solo sirven para medirse una vez.
+
+### Las reconstrucciones
+
+El MEXT no ha publicado los cuadernillos de 2021, 2022, 2026 y 2027. De esos exámenes solo hay reconstrucciones: versiones escritas de memoria por aspirantes que los presentaron. La última parte del libro, *Reconstrucciones*, trae 29 problemas de esos cuatro años, cada uno con la etiqueta «Reconstrucción».
+
+- El enunciado en inglés es el de la reconstrucción, no el original. La redacción, el orden, algún dato o las casillas pueden diferir del examen real.
+- Cuando hay que corregir una errata o fijar una lectura, una nota de reconstrucción dice qué se supuso y por qué.
+- Tres problemas de esas reconstrucciones no entran, porque no se pueden fijar sin inventar parte del enunciado.
+- No hay clave oficial. Cada respuesta sale de dos resoluciones independientes que coinciden, y sus cuentas se comprobaron con cálculo simbólico.
+- Cada problema trae su solución completa y una práctica gemela, con pistas y respuestas al final de la parte.
+
+Conviene trabajarlos después de la semana 8, cuando ya se vieron todas las técnicas, y mejor aún después de la semana 9, como repaso final con los exámenes más recientes. No sustituyen a los simulacros.
+
+Las reconstrucciones de 2021 y 2027 están firmadas por «alpaca & anonymous»; la de 2022, por «alpaca», y la de 2026 no lleva firma. Quienes las compilaron piden que sigan siendo de acceso libre y que no se vendan, y la licencia del libro respeta esa condición.
 
 ## Cómo se revisó
 
@@ -154,7 +169,7 @@ Cualquier versión modificada debe compartirse con esta misma licencia, así que
 
 La licencia es Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0). El texto legal completo está en [`LICENSE`](LICENSE).
 
-Los enunciados oficiales pertenecen al Ministerio de Educación, Cultura, Deportes, Ciencia y Tecnología de Japón (MEXT) y se reproducen con fines de estudio. La licencia cubre todo lo demás. Es un trabajo independiente, sin relación con el Gobierno de Japón.
+Los enunciados oficiales pertenecen al Ministerio de Educación, Cultura, Deportes, Ciencia y Tecnología de Japón (MEXT) y se reproducen con fines de estudio. Los enunciados de la parte «Reconstrucciones» son preguntas del examen del MEXT recordadas de memoria; se reproducen con el crédito de quienes los compilaron y deben seguir siendo de acceso libre y sin venta. La licencia del libro no los cubre. La licencia cubre todo lo demás. Es un trabajo independiente, sin relación con el Gobierno de Japón.
 
 ## Contacto
 
