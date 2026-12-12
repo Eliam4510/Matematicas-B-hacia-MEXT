@@ -1,0 +1,80 @@
+% =====================================================================
+%  Cara B · R24 · MEXT 2027 · Sección 1 · Pregunta 4 (R2027-1-4) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: es probabilidad (ESTANDAR §9).
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+\begin{Estrategia}
+Se piden dos probabilidades de sumas de dados. MEXT evalúa si se cuentan \textbf{resultados ordenados}: con dos dados hay $6^2 = 36$ pares equiprobables y con tres, $6^3 = 216$ ternas (\VerHerramienta{PRO.DADOS}). Las sumas no son equiprobables, de modo que se cuentan los resultados que dan la suma pedida. Para la casilla \cnum{2}, las ternas se agrupan por las caras que contienen, sin orden: \idea{tres caras distintas dan seis ternas; dos iguales y una distinta, solo tres}. El recuento se comprueba fijando la cara del primer dado.
+\end{Estrategia}
+
+\begin{Solucion}
+El enunciado no lo dice, pero se sobreentiende, como en \VerProblema{B2020-2}, que los dados son equilibrados, de seis caras, y que se lanzan de forma independiente. Las hipótesis son necesarias: sin ellas la respuesta no queda determinada; por ejemplo, si cada dado muestra la cara $1$ con probabilidad $1/2$ y las otras con $1/10$, las probabilidades son otras. Sean $a$, $b$ y $c$ las caras del primer, el segundo y el tercer dado.
+\begin{Cuenta}
+\F{Con dos dados hay $6^2 = 36$ pares $(a, b)$, cada uno con probabilidad $1/36$}{dados equilibrados e independientes}
+\F{$a + b = 4$: $(1, 3)$, $(2, 2)$ y $(3, 1)$, es decir, $3$ pares}{$b = 4 - a$, con $1 \le a \le 3$}
+\F{Casilla \cnum{1}: \M{\dfrac{3}{36} = \dfrac{1}{12}}}{casos favorables entre casos posibles}
+\end{Cuenta}
+Con tres dados hay $6^3 = 216$ ternas $(a, b, c)$ equiprobables. Las que suman $10$ se agrupan por sus caras sin orden, listadas de menor a mayor y según la menor cara:
+\begin{Cuenta}
+\F{Menor cara $1$: $\{1, 3, 6\}$ y $\{1, 4, 5\}$}{las otras dos suman $9$, ninguna mayor que $6$}
+\F{Menor cara $2$: $\{2, 2, 6\}$, $\{2, 3, 5\}$ y $\{2, 4, 4\}$}{las otras dos suman $8$}
+\F{Menor cara $3$: $\{3, 3, 4\}$; con menor cara $4$ o más, la suma pasa de $10$}{$4 + 4 + 4 = 12 > 10$}
+\F{Caras distintas: $\{1, 3, 6\}$, $\{1, 4, 5\}$ y $\{2, 3, 5\}$, con $3 \cdot 6 = 18$ ternas}{$3! = 6$ órdenes de tres caras distintas}
+\F{Dos caras iguales: $\{2, 2, 6\}$, $\{2, 4, 4\}$ y $\{3, 3, 4\}$, con $3 \cdot 3 = 9$ ternas}{$3$ posiciones para la cara distinta}
+\F{$18 + 9 = 27$ ternas con $a + b + c = 10$}{sin tres caras iguales: $3 \nmid 10$}
+\F{Casilla \cnum{2}: \M{\dfrac{27}{216} = \dfrac{1}{8}}}{casos favorables entre casos posibles}
+\end{Cuenta}
+Para comprobarlo, se fija la cara $a$ del primer dado: queda $b + c = 10 - a$, una suma de dos dados.
+\begin{Cuenta}
+\F{Para $a = 1, \ldots, 6$, la suma $b + c$ vale $9, 8, 7, 6, 5, 4$, con $4, 5, 6, 5, 4, 3$ pares}{pares de dos dados con cada suma}
+\F{\M{4 + 5 + 6 + 5 + 4 + 3 = 27}}{coincide con el recuento anterior}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{1}{12}$}\Valor{2}{$\dfrac{1}{8}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Sean $D_2(s)$ el número de pares $(a, b)$ con $a + b = s$ y $D_3(s)$ el de ternas $(a, b, c)$ con $a + b + c = s$, para un entero $s$. La comprobación de la Solución, escrita para cualquier suma:
+% verif: limpiar
+\begin{Cuenta}
+\F{$D_2(s) = 6 - \lvert s - 7 \rvert$ si $2 \le s \le 12$, y $D_2(s) = 0$ para cualquier otro $s$}{$a$ va de $1$ a $s - 1$ si $s \le 7$, y de $s - 6$ a $6$ si $s \ge 7$}
+\F{\M{D_3(s) = D_2(s - 1) + D_2(s - 2) + \cdots + D_2(s - 6)}}{se fija la cara $a$ del primer dado}
+\F{De $s = 3$ a $s = 10$: $D_3(s)$ vale $1, 3, 6, 10, 15, 21, 25, 27$}{suma de seis valores consecutivos de $D_2$}
+\F{$D_3(s) = D_3(21 - s)$ para todo entero $s$}{$(a, b, c) \mapsto (7 - a, 7 - b, 7 - c)$ cambia la suma $s$ por $21 - s$}
+\F{Las sumas más probables son $10$ y $11$, con probabilidad $1/8$ cada una}{la tabla crece hasta $s = 10$; simetría $s \leftrightarrow 21 - s$}
+\end{Cuenta}
+La cota importa: $6 - \lvert s - 7 \rvert$ coincide con $D_2(s)$ solo para $1 \le s \le 13$ (en $s = 1$ y $s = 13$ ambas valen $0$); para $s \le 0$ o $s \ge 14$ es negativa, por ejemplo $-1$ con $s = 14$.
+
+\Apartado{La matemática detrás}Lo equiprobable son las listas ordenadas de caras, no las sumas ni las combinaciones de caras sin orden: con tres dados hay $56$ combinaciones, y tomarlas como equiprobables daría $6/56 = 3/28$ para la suma $10$. Cada combinación pesa tanto como el número de órdenes distintos de sus caras; es el reparto que aparece en \VerProblema{B2023-3}, donde un conjunto de tres caras distintas da exactamente una terna creciente entre sus seis órdenes. Los números $D_3(s)$ son, además, los coeficientes de $(z + z^2 + \cdots + z^6)^3$, polinomio en la variable $z$: al desarrollarlo se elige un exponente por dado, y $z^s$ aparece una vez por cada terna con suma $s$; el coeficiente de $z^{10}$ es $27$.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · tres dados, con los recuentos de dos dados presentes}
+Fijar la cara del primer dado y sumar los pares de los otros dos: es la comprobación de la Solución, que da las $27$ ternas sin listar combinaciones. Los recuentos de dos dados, de $1$ a $6$ y de vuelta a $1$, se escriben de memoria.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · cualquier número de dados y cualquier suma}
+Se cuentan soluciones enteras con cotas. Con $a = 1 + a'$, $b = 1 + b'$ y $c = 1 + c'$, la condición $a + b + c = 10$ pasa a $a' + b' + c' = 7$, con $0 \le a', b', c' \le 5$:
+\begin{Cuenta}
+\F{Sin la cota superior: \M{\binom{9}{2} = 36} soluciones}{$7$ unidades y $2$ separadores en fila}
+\F{Con $a' \ge 6$: $a' - 6 + b' + c' = 1$, con \M{\binom{3}{2} = 3} soluciones; igual con $b'$ o con $c'$}{se descuenta lo que viola la cota}
+\F{Dos variables no pasan de $5$ a la vez: $6 + 6 = 12 > 7$}{no hay intersecciones}
+\F{\M{36 - 3 \cdot 3 = 27}}{exclusión}
+\end{Cuenta}
+Con tres dados, el recuento por combinaciones de la Solución es igual de rápido que el método general; con cuatro o más, la lista crece y es fácil olvidar una.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Las combinaciones de caras con suma $10$ son seis y cada una se ordena de $3! = 6$ maneras: hay $6 \cdot 6 = 36$ ternas y la probabilidad es $\frac{36}{216} = \frac{1}{6}$.}
+\DondeError{Una combinación con dos caras iguales no tiene seis órdenes: $\{2, 2, 6\}$ da solo $(2, 2, 6)$, $(2, 6, 2)$ y $(6, 2, 2)$. Las tres combinaciones con una cara repetida aportan $3$ ternas cada una, no $6$, y sobran $3 \cdot 3 = 9$.}
+\Comprobacion{El mismo error, con dos dados, daría $4$ pares para la suma $4$: dos órdenes de $\{1, 3\}$ y dos de $\{2, 2\}$; pero la lista tiene solo $3$, porque $(2, 2)$ es un único par. La comprobación por la primera cara, $4 + 5 + 6 + 5 + 4 + 3 = 27$, tampoco da $36$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Con $k \ge 2$ dados equilibrados de seis caras, lanzados de forma independiente, la probabilidad de una suma es el número de listas ordenadas de caras con esa suma dividido entre $6^k$; las sumas no son equiprobables.
+\Regla Al contar las ternas de una suma por combinaciones de caras, tres caras distintas aportan $3! = 6$ ternas; exactamente dos iguales, $3$; tres iguales, $1$.
+\Regla Con tres dados equilibrados de seis caras, lanzados de forma independiente, las sumas $s$ y $21 - s$ tienen la misma probabilidad para todo entero $s$, y las más probables son $10$ y $11$, con $27$ ternas cada una.
+\end{LoQueTeLlevas}

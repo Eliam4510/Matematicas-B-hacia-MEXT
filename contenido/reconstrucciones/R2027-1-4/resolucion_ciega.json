@@ -1,0 +1,20 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "\\frac{1}{12}",
+        "\\frac{1}{8}"
+      ],
+      "notas": "Con dos dados hay 36 resultados equiprobables; la suma 4 sale con (1,3), (2,2) y (3,1): 3/36 = 1/12. Con tres dados hay 216 resultados. Las combinaciones con suma 10 son {1,3,6}, {1,4,5} y {2,3,5}, con 6 órdenes cada una, y {2,2,6}, {2,4,4} y {3,3,4}, con 3 cada una: 18 + 9 = 27 y 27/216 = 1/8."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "\\dfrac{1}{12}",
+        "\\dfrac{1}{8}"
+      ],
+      "notas": "Con dos dados hay 36 resultados equiprobables; la suma 4 se obtiene con (1,3), (2,2) y (3,1): 3/36 = 1/12. Con tres dados hay 216 resultados; con a' = a - 1, b' = b - 1, c' = c - 1 se pide a' + b' + c' = 7 con 0 <= a', b', c' <= 5: sin tope hay C(9,2) = 36 soluciones y se restan las 3 C(3,2) = 9 en que alguna variable vale al menos 6, de modo que quedan 27 y la probabilidad es 27/216 = 1/8. La enumeración directa da los mismos valores. Se suponen dados equilibrados de seis caras."
+    }
+  ]
+}

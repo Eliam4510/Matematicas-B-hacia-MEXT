@@ -1,0 +1,27 @@
+% =====================================================================
+%  Pistas y respuestas · R24 · MEXT 2027 · Sección 1 · Pregunta 4 (R2027-1-4) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Contar resultados ordenados: $36$ pares con dos dados y $216$ ternas con tres. Las sumas no son equiprobables.}
+\Pista{Para la suma $13$, listar las combinaciones de tres caras según la menor cara y separar las que tienen una cara repetida.}
+\Pista{Tres caras distintas dan $6$ ternas; dos iguales y una distinta, solo $3$. Para comprobar, fijar la cara del primer dado: los otros dos suman de $7$ a $12$.}
+\Respuesta{\Valor{1}{$\dfrac{5}{36}$}\Valor{2}{$\dfrac{7}{72}$}}
+Sean $a$, $b$ y $c$ las caras del primer, el segundo y el tercer dado, equilibrados e independientes.
+\begin{Cuenta}
+\F{$a + b = 8$: $(2, 6)$, $(3, 5)$, $(4, 4)$, $(5, 3)$ y $(6, 2)$, es decir, $5$ pares}{$b = 8 - a$, con $2 \le a \le 6$}
+\F{Casilla \cnum{1}: \M{\dfrac{5}{36}}}{$36$ pares equiprobables}
+\F{Menor cara $1$: $\{1, 6, 6\}$; menor cara $2$: $\{2, 5, 6\}$}{las otras dos suman $12$ y $11$}
+\F{Menor cara $3$: $\{3, 4, 6\}$ y $\{3, 5, 5\}$}{las otras dos suman $10$}
+\F{Menor cara $4$: $\{4, 4, 5\}$; con menor cara $5$ o más, la suma pasa de $13$}{$5 + 5 + 5 = 15 > 13$}
+\F{Caras distintas: $\{2, 5, 6\}$ y $\{3, 4, 6\}$, con $2 \cdot 6 = 12$ ternas}{$3! = 6$ órdenes}
+\F{Dos caras iguales: $\{1, 6, 6\}$, $\{3, 5, 5\}$ y $\{4, 4, 5\}$, con $3 \cdot 3 = 9$ ternas}{$3$ posiciones para la cara distinta}
+\F{$12 + 9 = 21$ ternas con suma $13$}{$13$ no es múltiplo de $3$}
+\F{Casilla \cnum{2}: \M{\dfrac{21}{216} = \dfrac{7}{72}}}{casos favorables entre casos posibles}
+\F{Por la primera cara $a = 1, \ldots, 6$: $b + c$ vale $12, 11, \ldots, 7$, con $1 + 2 + 3 + 4 + 5 + 6 = 21$ pares}{comprobación}
+\end{Cuenta}
+\SiSeObtuvo{\cnum{2} igual a $5/36$}{se multiplicó cada una de las cinco combinaciones por $3! = 6$, lo que da $30$ ternas en lugar de $21$; el valor $30/216 = 5/36$ coincide con el de la casilla \cnum{1} solo por casualidad. Las tres combinaciones con una cara repetida tienen solo $3$ órdenes cada una.}
+\end{SolucionPractica}

@@ -1,0 +1,15 @@
+{
+  "id": "R2027-1-4",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [],
+  "herramientas_citadas": [
+    "PRO.DADOS"
+  ],
+  "problemas_citados": [
+    "B2020-2",
+    "B2023-3"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: compuesta por la clase, la Solución (de la Estrategia a «Lo que te llevas») ocupa unas 2.6 páginas de la caja de texto (0.8 + 1 + 0.8), por encima del tope de 2 de un corto de nivel 2 (ESTANDAR §8), porque la Discusión da la generalización D2(s), D3(s) con su simetría y la cota de validez, y el método general por soluciones enteras con cotas, que es el que sirve con más dados. La Estrategia ocupa 7 líneas (dentro de las 3–8 de ESTANDAR §4.4, por encima de las 4–6 orientativas de §8) porque fija el espacio equiprobable de cada casilla, la agrupación por combinaciones con sus pesos y la comprobación por la primera cara. La Solución tiene 12 renglones (3 de la casilla ①, 7 de la casilla ② y 2 de la comprobación por la primera cara), por encima de los 6–10 orientativos de nivel 2, porque el recuento de la casilla ② lista las combinaciones por su menor cara, una por renglón, para que no falte ninguna, y separa las de caras distintas de las de una cara repetida, que es donde está el error típico. La Trampa ocupa 9 líneas, por encima de las 4–7 orientativas, porque su comprobación da dos controles independientes (el caso de dos dados y la cuenta por la primera cara). Gemela: las sumas 8 (dos dados) y 13 (tres dados) conservan lo que aprovecha la solución: la suma de dos dados es par e incluye un par de caras iguales, y la de tres dados no es múltiplo de 3 y reúne combinaciones de caras distintas y con una cara repetida."
+}
