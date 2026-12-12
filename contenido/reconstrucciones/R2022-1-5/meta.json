@@ -1,0 +1,16 @@
+{
+  "id": "R2022-1-5",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [],
+  "herramientas_citadas": [
+    "CAL.INTDEF",
+    "CAL.EXTR"
+  ],
+  "problemas_citados": [
+    "B2019-3",
+    "B2012-2"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: la Solución (de la Estrategia a «Lo que te llevas») ocupa unas 2.4 páginas en la composición (0.7 + 1 + 0.65), por encima del tope de 2 de un corto de nivel 2 (ESTANDAR §8), porque además de la cuenta justifica la unicidad del factor de cada casilla (la forma de las casillas es supuesta), prueba la fórmula de g_n por inducción y la Discusión da la generalización (ax + b)e^x con un contraejemplo por hipótesis (x^2 e^x y x e^{2x}), la regla de Leibniz y el mínimo global de cada g_n. La Estrategia ocupa 7 líneas (dentro de las 3–8 de ESTANDAR §4.4, por encima de las 4–6 orientativas de §8) porque enlaza la definición recursiva con la derivada n-ésima, la regla del producto y la inducción. La Trampa ocupa 9 líneas, por encima de las 4–7 orientativas, porque la comprobación compara g_2 con el patrón erróneo y da la razón del grado. Sin figura: derivadas sucesivas de una función dada, sin curva, tangente, área ni región que dibujar (ESTANDAR §9). La regla del producto se cita en la Herramienta de integración por partes, cuya demostración parte de ella; la de extremos, por el criterio del crítico único que usa la Discusión. Gemela: f(x) = 2(3x - 1)e^x conserva un polinomio de primer grado por e^x con el factor constante fuera del paréntesis; el coeficiente 3 de x hace que cada derivada sume 3, no 1."
+}

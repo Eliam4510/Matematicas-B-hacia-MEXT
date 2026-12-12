@@ -1,0 +1,96 @@
+% =====================================================================
+%  Cara B · R11 · MEXT 2022 · Sección 1 · Pregunta 5 (R2022-1-5) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: derivadas sucesivas, sin
+%  curva ni región que dibujar (ESTANDAR §9).
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+% verif dato: f(x) = 3*x*exp(x)
+\begin{Estrategia}
+Por la definición, $g_1 = f'$ y cada $g_n$ es la derivada de la anterior: $g_n$ es la derivada $n$-ésima de $f$, y la casilla \cnum{2} pide una fórmula válida para todo $n$. MEXT evalúa la regla del producto, $(uv)' = u'v + uv'$ para funciones derivables $u$ y $v$ (\VerHerramienta{CAL.INTDEF}), y que se \idea{reconozca un patrón y se demuestre}. Como $(e^x)' = e^x$, cada derivada conserva el factor $3e^x$ y solo cambia el polinomio de primer grado que lo multiplica: se calculan $g_1$, $g_2$ y $g_3$, se conjetura la forma de $g_n$ y se prueba por inducción.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: g_1(x) = 3*exp(x)*(1 + x)
+\begin{Cuenta}
+\F{\Ini{g_1(x)}{= f'(x) = 3 \cdot e^x + 3x \cdot e^x}}{regla del producto; $e^x$ es su propia derivada}
+\F{\Sig{= 3e^x(1 + x)}}{factor común $3e^x$}
+\F{Casilla \cnum{1}: $1 + x$}{$3e^x > 0$: el factor es único}
+\end{Cuenta}
+La nota de reconstrucción advierte que la forma de las casillas es supuesta. Con el factor $3e^x$ impreso fuera del paréntesis, cada casilla recibe el factor que lo multiplica, y ese factor es único porque $3e^x$ no se anula: es $g_1(x)/(3e^x)$, y lo mismo con $g_n$. El patrón se ve derivando dos veces más:
+% verif: g_2(x) = 3*exp(x)*(2 + x); g_3(x) = 3*exp(x)*(3 + x)
+\begin{Cuenta}
+\F{\Ini{g_2(x)}{= g_1'(x) = 3e^x(1 + x) + 3e^x \cdot 1}}{regla del producto; la derivada de $1 + x$ es $1$}
+\F{\Sig{= 3e^x(2 + x)}}{factor común $3e^x$}
+\F{\Ini{g_3(x)}{= g_2'(x) = 3e^x(2 + x) + 3e^x \cdot 1 = 3e^x(3 + x)}}{igual que el renglón anterior}
+\end{Cuenta}
+Cada derivada conserva $3e^x$ y suma $1$ dentro del paréntesis, porque la derivada del paréntesis es $1$. Se conjetura $g_n(x) = 3e^x(n + x)$ y se prueba por inducción sobre $n \ge 1$:
+% verif: g_n(x) = 3*exp(x)*(n + x)
+\begin{Cuenta}
+\F{Para $n = 1$ es la casilla \cnum{1}: $g_1(x) = 3e^x(1 + x)$}{base de la inducción}
+\F{Si $g_{n-1}(x) = 3e^x(n - 1 + x)$ para un $n \ge 2$, entonces}{hipótesis de inducción}
+\F{\Ini{g_n(x)}{= 3e^x(n - 1 + x) + 3e^x \cdot 1 = 3e^x(n + x)}}{$g_n = g_{n-1}'$ y regla del producto}
+\F{Casilla \cnum{2}: $n + x$, válida para todo $n \ge 1$}{con $n = 1$ da la casilla \cnum{1}}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[El orden de los sumandos no importa: $x + 1$ y $x + n$ son la misma respuesta.]{\Valor{1}{$1 + x$}\Valor{2}{$n + x$}}
+
+\begin{Discusion}
+\Apartado{Generalización}El cálculo solo aprovecha que el factor que acompaña a $e^x$ es un polinomio de primer grado. Sean $a$ y $b$ constantes, $h(x) = (ax + b)e^x$ y $h^{(k)}$ su derivada $k$-ésima, con $h^{(0)} = h$:
+% verif: limpiar
+% verif dato: h(x) = (a*x + b)*exp(x)
+\begin{Cuenta}
+\F{\Ini{h'(x)}{= a e^x + (ax + b)e^x = e^x(ax + b + a)}}{regla del producto}
+\F{Si $h^{(k)}(x) = e^x(ax + b + ka)$ para un $k \ge 0$, al derivar:}{hipótesis de inducción}
+\F{\Ini{h^{(k+1)}(x)}{= e^x(ax + b + ka) + a e^x}}{regla del producto}
+\F{\Sig{= e^x\bigl(ax + b + (k + 1)a\bigr)}}{factor común $e^x$}
+\F{Para todo $n \ge 1$, $h^{(n)}(x) = e^x(ax + b + na)$; con $a = 3$ y $b = 0$ queda $3e^x(n + x)$}{cada derivada suma $a$}
+\end{Cuenta}
+Las dos hipótesis cuentan. Si el polinomio es de segundo grado, el término en $n$ deja de ser lineal; si la exponencial es $e^{2x}$, cada derivada multiplica además por $2$:
+% verif: limpiar
+\begin{Cuenta}
+\F{La derivada $n$-ésima de $x^2e^x$ es $e^x\bigl(x^2 + 2nx + n(n - 1)\bigr)$; la segunda, $e^x(x^2 + 4x + 2)$}{inducción, como arriba}
+\F{La derivada $n$-ésima de $xe^{2x}$ es $2^{n-1}e^{2x}(2x + n)$; la segunda, $4e^{2x}(x + 1)$}{la derivada de $e^{2x}$ es $2e^{2x}$}
+\end{Cuenta}
+
+\Apartado{La matemática detrás}La función $e^x$ es su propia derivada. Por eso, para un polinomio $p$ no nulo, $(p\,e^x)' = (p + p')\,e^x$: derivar no cambia la exponencial, solo suma al polinomio su derivada, y el grado de $p$ se conserva. Es la misma propiedad, $(e^x)' = e^x$, que forma la cadena de derivadas de \VerProblema{B2019-3}. Con la fórmula de $g_n$ se estudia además cada $g_n$ sin más cuentas, porque $g_n' = g_{n+1}$ y el signo de un producto por una exponencial positiva es el del otro factor, como en el estudio de la derivada del área en \VerProblema{B2012-2}:
+% verif: limpiar
+% verif dato: f(x) = 3*x*exp(x)
+% verif: g_n(x) = 3*exp(x)*(n + x)
+\begin{Cuenta}
+\F{$g_n'(x) = g_{n+1}(x) = 3e^x(x + n + 1)$ tiene el signo de $x + n + 1$}{$3e^x > 0$}
+\F{$g_n'(x) < 0$ si $x < -(n + 1)$ y $g_n'(x) > 0$ si $x > -(n + 1)$: un único crítico, con cambio de signo de $-$ a $+$}{crítico único (\VerHerramienta{CAL.EXTR})}
+\F{Mínimo global de $g_n$ en $\mathbb{R}$: \M{g_n(-n - 1) = 3e^{-n-1}(-1) = -3e^{-n-1}}}{en $x = -(n + 1)$}
+\F{Lo mismo para $f$, cuya derivada es $g_1$: mínimo global $f(-1) = -\dfrac{3}{e}$}{$g_1$ cambia de signo solo en $x = -1$}
+\end{Cuenta}
+
+\Apartado{Método directo y método general}La regla de Leibniz da la derivada $n$-ésima de un producto de una vez: si $u$ y $v$ son derivables $n$ veces,
+\[ (uv)^{(n)} = \sum_{j=0}^{n} \binom{n}{j}\, u^{(j)}\, v^{(n-j)}. \]
+Es la regla del producto aplicada $n$ veces, y se prueba por inducción, como la fórmula del binomio.
+% verif: limpiar
+% verif: g_n(x) = 3*exp(x)*(n + x)
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · un polinomio de primer grado por $e^x$}
+\begin{Cuenta}
+\F{Con $u = 3x$ y $v = e^x$: $u' = 3$, $u^{(j)} = 0$ para $j \ge 2$ y $v^{(j)} = e^x$ para todo $j$}{solo quedan los términos $j = 0$ y $j = 1$}
+\F{\M{g_n(x) = \binom{n}{0}\,3x\,e^x + \binom{n}{1}\,3\,e^x = 3e^x(n + x)}}{$\binom{n}{0} = 1$ y $\binom{n}{1} = n$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · la Solución: derivar, conjeturar y probar por inducción}
+El general no exige recordar la regla de Leibniz y deja escrita la prueba. El directo da la fórmula sin conjeturar, y la conjetura, leída en pocos términos, es justo donde se equivoca la Trampa.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $g_1(x) = 3e^x(1 + x)$, se supone que cada derivada vuelve a multiplicar por $1 + x$: $g_n(x) = 3e^x(1 + x)^n$, y la casilla \cnum{2} sería $(1 + x)^n$.}
+\DondeError{La derivada de $3e^x(1 + x)$ es $3e^x(1 + x) + 3e^x$: el segundo término se suma, no multiplica. El patrón se leyó en un solo término y no se comprobó con $g_2$.}
+\Comprobacion{Calcular $g_2(x) = 3e^x(2 + x)$ y compararlo con $3e^x(1 + x)^2 = 3e^x(x^2 + 2x + 1)$, de segundo grado. Para un polinomio $p$ no nulo, derivar $p\,e^x$ da $(p + p')\,e^x$, del mismo grado que $p$: el paréntesis no puede crecer de grado.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para un polinomio $p(x)$ no nulo, $\bigl(p(x)\,e^x\bigr)' = \bigl(p(x) + p'(x)\bigr)e^x$: derivar conserva $e^x$ y el grado de $p$.
+\Regla Si $a$ y $b$ son constantes, la derivada $n$-ésima de $(ax + b)e^x$ es $e^x(ax + b + na)$ para todo $n \ge 1$: cada derivada suma $a$. La fórmula no vale para $x^2e^x$ ni para $xe^{2x}$.
+\Regla Un patrón leído en las primeras derivadas se prueba por inducción: se supone para $n - 1$ y se deriva una vez. Leído en un solo término puede fallar, como $(1 + x)^n$ en lugar de $n + x$.
+\end{LoQueTeLlevas}

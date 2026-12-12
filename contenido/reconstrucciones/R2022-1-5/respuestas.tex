@@ -1,0 +1,27 @@
+% =====================================================================
+%  Pistas y respuestas · R11 · MEXT 2022 · Sección 1 · Pregunta 5 (R2022-1-5) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Por la definición, $g_n$ es la derivada $n$-ésima de $f$. Derivar $f$ con la regla del producto y sacar el factor común $2e^x$.}
+\Pista{Derivar $g_1$ una vez más y comparar los dos paréntesis: el factor $2e^x$ se conserva y el paréntesis aumenta en su propia derivada.}
+\Pista{Conjeturar la forma de $g_n$ y probarla por inducción: suponerla para $n - 1$ y derivar una vez.}
+\Respuesta[El orden de los sumandos no importa.]{\Valor{1}{$3x + 2$}\Valor{2}{$3x + 3n - 1$}}
+% verif dato: f(x) = 2*(3*x - 1)*exp(x)
+% verif: g_1(x) = 2*exp(x)*(3*x + 2); g_2(x) = 2*exp(x)*(3*x + 5); g_n(x) = 2*exp(x)*(3*x + 3*n - 1)
+\begin{Cuenta}
+\F{\Ini{g_1(x)}{= f'(x) = 6e^x + 2(3x - 1)e^x}}{regla del producto}
+\F{\Sig{= 2e^x(3 + 3x - 1) = 2e^x(3x + 2)}}{factor común $2e^x$}
+\F{Casilla \cnum{1}: $3x + 2$}{$2e^x > 0$: el factor es único}
+\F{\Ini{g_2(x)}{= g_1'(x) = 2e^x(3x + 2) + 2e^x \cdot 3 = 2e^x(3x + 5)}}{la derivada de $3x + 2$ es $3$}
+\F{Cada derivada suma $3$: se conjetura $g_n(x) = 2e^x(3x + 3n - 1)$}{$2 + 3(n - 1) = 3n - 1$}
+\F{Si $g_{n-1}(x) = 2e^x(3x + 3n - 4)$ para un $n \ge 2$, entonces}{hipótesis de inducción}
+\F{\Ini{g_n(x)}{= 2e^x(3x + 3n - 4) + 2e^x \cdot 3}}{$g_n = g_{n-1}'$ y regla del producto}
+\F{\Sig{= 2e^x(3x + 3n - 1)}}{factor común $2e^x$}
+\F{Casilla \cnum{2}: $3x + 3n - 1$, válida para todo $n \ge 1$}{con $n = 1$ da la casilla \cnum{1}}
+\end{Cuenta}
+\SiSeObtuvo{$3x + n + 1$}{se supuso que cada derivada suma $1$, como con $3xe^x$. Aquí la derivada del paréntesis es $3$: $g_2(x) = 2e^x(3x + 5)$, no $2e^x(3x + 3)$.}
+\end{SolucionPractica}

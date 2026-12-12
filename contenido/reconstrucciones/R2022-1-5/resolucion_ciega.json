@@ -1,0 +1,20 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "x+1",
+        "x+n"
+      ],
+      "notas": "Por la regla del producto, f'(x) = 3e^x + 3xe^x = 3e^x(x + 1), así que g_1(x) = 3e^x(x + 1). Derivando de nuevo, g_2(x) = 3e^x(x + 1) + 3e^x = 3e^x(x + 2): cada derivada conserva e^x y suma 1 al polinomio de primer grado. Por inducción, si g_{n-1}(x) = 3e^x(x + n - 1), entonces g_n(x) = 3e^x(x + n - 1) + 3e^x = 3e^x(x + n)."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "x+1",
+        "x+n"
+      ],
+      "notas": "Por la regla del producto, f'(x) = 3e^x + 3xe^x = 3e^x(x + 1), así que la casilla 1 es x + 1. Cada derivada de 3e^x(x + k) da 3e^x(x + k) + 3e^x = 3e^x(x + k + 1); por inducción, g_n(x) = 3e^x(x + n). Comprobado para n = 1, ..., 7. Se toma cada casilla como el factor completo entre paréntesis; si la casilla fuera solo el término constante, los valores serían 1 y n, con la misma función g_n."
+    }
+  ]
+}
