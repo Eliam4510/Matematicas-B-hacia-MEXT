@@ -1,0 +1,21 @@
+{
+  "id": "R2022-3",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [
+    "solucion",
+    "silla"
+  ],
+  "herramientas_citadas": [
+    "ALG.RESTO",
+    "CAL.CUBICA",
+    "CAL.EXTR",
+    "CAL.INFLEX"
+  ],
+  "problemas_citados": [
+    "B2014-3",
+    "B2023-2"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: la Solución ocupa 4.9 páginas (de la reimpresión del enunciado, que llena casi media página, a «Lo que te llevas»), por encima del tope de 3 de un largo (ESTANDAR §8), porque el problema tiene cinco incisos y 11 casillas con un parámetro, el inciso (4) exige fijar qué significa el mayor intervalo y probar con dos factorizaciones y el signo de cada factor que el conjunto donde los dos valores son absolutos es exactamente [c, d], y la Discusión da la regla general para toda cúbica (con A > 0 y con A < 0), el cambio de papeles para a < -1 y un contraejemplo de cada hipótesis. La Solución tiene 27 renglones (15-36 de ESTANDAR §8); el inciso (4) tiene 13 (6-12 orientativos) porque calcula los dos valores extremos, sus dos factorizaciones con raíz doble y las dos equivalencias de signo antes de leer c y d. La Estrategia ocupa 14 líneas en el ancho lateral que deja la figura (6-10 orientativas) porque nombra la herramienta de cada inciso. La cara A ocupa dos páginas por el párrafo de definiciones del enunciado. La solución de la gemela tiene 14 renglones (4-12 orientativos): uno por casilla o par de casillas, con una equivalencia por renglón en (4). Gemela: f(x) = x^3/3 + (2 - a)x^2 - 8ax + 2 conserva f' = (x + 4)(x - 2a), con una raíz fija y otra 2a que coinciden solo en el caso límite a = -2 (punto de silla), y los extremos del intervalo, -a - 6 y 3a + 2, salen de raíces dobles con coeficientes enteros."
+}

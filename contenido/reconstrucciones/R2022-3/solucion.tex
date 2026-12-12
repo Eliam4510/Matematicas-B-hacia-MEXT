@@ -1,0 +1,115 @@
+% =====================================================================
+%  Cara B · R14 · MEXT 2022 · Sección 3 (R2022-3) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Modelo: contenido/oficiales/B2012-2/.
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+% verif dato: f(x) = x**3/3 + (1 - a)*x**2 - 4*a*x + 1
+\FiguraLateral[Caso $a = 0$: $f(x) = \frac{1}{3}x^3 + x^2 + 1$, con máximo local $\frac{7}{3}$ en $x = -2$ y mínimo local $1$ en $x = 0$. Las horizontales $y = \frac{7}{3}$ e $y = 1$ (discontinuas) vuelven a cortar la curva en $x = 1$ y en $x = -3$. En $[c, d] = [-3, 1]$ (arco azul), los dos extremos locales son absolutos.]{solucion}
+\begin{Estrategia}
+Se pide derivar $f$, hallar sus puntos críticos y su tipo según el parámetro $a$, el mayor intervalo en que esos extremos locales son absolutos y el caso límite $a = -1$. MEXT evalúa el estudio de una cúbica con parámetro: \idea{$f'$ se factoriza} con una raíz fija, $-2$, y otra que se mueve con $a$, $2a$, y el signo de $f'$ da el tipo de cada punto con la definición del propio enunciado (\VerHerramienta{CAL.CUBICA}). En (4), el valor de cada extremo local se repite en otra abscisa: $f(x) - f(-2)$ tiene raíz doble en $-2$, porque $f'(-2) = 0$ (\VerHerramienta{ALG.RESTO}), y su tercera raíz sale de la suma de raíces; lo mismo con $2a$. Esas dos abscisas son los extremos del intervalo (\VerHerramienta{CAL.EXTR}). En (5), las dos raíces de $f'$ coinciden y $f'$ no cambia de signo.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{La derivada}
+\begin{Cuenta}
+\F{\M{f'(x) = x^2 + 2(1 - a)x - 4a}}{se deriva término a término}
+\F{Frente a la forma $\cnum{1} \cdot x^2 + 2\bigl(\cnum{2}\bigr)x - \cnum{3}$: casillas \cnum{1}, \cnum{2} y \cnum{3}, $1$, $1 - a$ y $4a$}{se igualan los coeficientes de $x^2$, de $x$ y el término independiente}
+\end{Cuenta}
+
+\Parte{(2)}{Los puntos críticos}
+\begin{Cuenta}
+\F{\M{f'(x) = (x + 2)(x - 2a)}}{$2 \cdot (-2a) = -4a$ y $2 - 2a = 2(1 - a)$}
+\F{$f'(x) = 0 \iff x = -2$ o $x = 2a$}{un producto se anula si y solo si se anula un factor}
+\end{Cuenta}
+Las casillas \cnum{4} y \cnum{5} reciben $-2$ y $2a$. El enunciado no dice cuál de los dos es $x_1$, y la nota de reconstrucción lo declara indistinto: valen en cualquier orden. Si $a = -1$, los dos coinciden; es el caso de (5).
+
+\Parte{(3)}{El tipo de cada punto crítico}
+\begin{Cuenta}
+\F{$a > -1 \iff 2a > -2$: el punto crítico $2a$ queda a la derecha de $-2$}{se multiplica por $2 > 0$}
+\F{$f'(x) > 0$ si $x < -2$; $f'(x) < 0$ si $-2 < x < 2a$; $f'(x) > 0$ si $x > 2a$}{signo de $(x + 2)(x - 2a)$, con $-2 < 2a$}
+\F{En $x = -2$, $f'$ pasa de positiva a negativa: máximo local. En $x = 2a$, pasa de negativa a positiva: mínimo local}{definiciones del enunciado}
+\F{Casillas \cnum{6} y \cnum{7}: $2a$ y $-2$}{el enunciado pide primero el mínimo}
+\end{Cuenta}
+
+\Parte{(4)}{El mayor intervalo}
+Sean $M = f(-2)$ el máximo local y $m = f(2a)$ el mínimo local. $M$ y $m$ son el máximo y el mínimo absolutos de $f$ en un intervalo si y solo si $m \le f(x) \le M$ en todo él y los dos valores se alcanzan en él (por ejemplo, en $-2$ y en $2a$). Por tanto, el mayor intervalo es el conjunto donde $m \le f(x) \le M$, si es un intervalo y contiene puntos donde $f$ vale $M$ y $m$. Hay que hallar dónde vuelve $f$ a tomar los valores $M$ y $m$.
+% verif: M = 4*a + Rational(7, 3); m = -Rational(4, 3)*a**3 - 4*a**2 + 1
+\begin{Cuenta}
+\F{\M{M = f(-2) = -\dfrac{8}{3} + 4(1 - a) + 8a + 1 = 4a + \dfrac{7}{3}}}{se sustituye $x = -2$}
+\F{$f(x) - M$ se anula en $x = -2$, y su derivada, $f'(x)$, también: $(x + 2)^2$ divide a $f(x) - M$}{raíz doble (\VerHerramienta{ALG.RESTO})}
+\F{Las tres raíces de $f(x) - M$ suman $-3(1 - a) = 3a - 3$; la tercera es $3a - 3 - 2 \cdot (-2) = 3a + 1$}{suma de raíces: $-\frac{1 - a}{1/3}$}
+\F{\M{f(x) - M = \dfrac{1}{3}(x + 2)^2(x - 3a - 1)}}{coeficiente principal $\frac{1}{3}$}
+\F{\Ini{m}{= f(2a) = \dfrac{8a^3}{3} + 4a^2(1 - a) - 8a^2 + 1}}{se sustituye $x = 2a$}
+\F{\Sig{= -\dfrac{4a^3}{3} - 4a^2 + 1}}{}
+\F{La raíz doble de $f(x) - m$ es $2a$, porque $f'(2a) = 0$; la tercera es $3a - 3 - 2 \cdot 2a = -a - 3$}{la misma suma de raíces}
+\F{\M{f(x) - m = \dfrac{1}{3}(x - 2a)^2(x + a + 3)}}{coeficiente principal $\frac{1}{3}$}
+\end{Cuenta}
+Con las dos factorizaciones, el signo de $f(x) - M$ y el de $f(x) - m$ dependen solo del último factor, porque los cuadrados no son negativos:
+\begin{Cuenta}
+\F{$-a - 3 < -2 < 2a < 3a + 1$}{cada desigualdad equivale a $a > -1$}
+\F{$f(x) \le M \iff x \le 3a + 1$}{$(x + 2)^2 \ge 0$; en $x = -2$ vale la igualdad y $-2 < 3a + 1$}
+\F{$f(x) \ge m \iff x \ge -a - 3$}{$(x - 2a)^2 \ge 0$; en $x = 2a$ vale la igualdad y $2a > -a - 3$}
+\F{$m \le f(x) \le M \iff -a - 3 \le x \le 3a + 1$, intervalo que contiene $-2$ y $2a$}{se cumplen las dos condiciones}
+\F{Casillas \cnum{8} y \cnum{9}: $c = -a - 3$ y $d = 3a + 1$}{fuera de él, $f(x) < m$ a la izquierda y $f(x) > M$ a la derecha}
+\end{Cuenta}
+En $x = c$ el mínimo se alcanza por segunda vez, y en $x = d$, el máximo. Un valor absoluto puede alcanzarse en más de un punto, de modo que los dos extremos del intervalo se incluyen.
+
+\Parte{(5)}{El caso $a = -1$}
+\Figura[Caso $a = -1$: $f(x) = \frac{1}{3}(x + 2)^3 - \frac{5}{3}$ crece en todo $\mathbb{R}$. En $x = -2$ la tangente es horizontal (discontinua) y la curva la atraviesa: no hay extremo.]{silla}
+% verif: limpiar
+% verif dato: a = -1; f(x) = x**3/3 + 2*x**2 + 4*x + 1
+\begin{Cuenta}
+\F{\M{f(x) = \dfrac{1}{3}x^3 + 2x^2 + 4x + 1}, con $a = -1$}{$1 - a = 2$ y $-4a = 4$}
+\F{\M{f'(x) = x^2 + 4x + 4 = (x + 2)^2}}{derivada; cuadrado perfecto}
+\F{$f'(x) = 0 \iff x = -2$: único punto crítico; casilla \cnum{10}, $-2$}{raíz doble; también $2a = -2$}
+\F{$f'(x) = (x + 2)^2 > 0$ para todo $x \neq -2$: $f'$ no cambia de signo en $x = -2$}{cuadrado de un número no nulo}
+\F{Según la definición del enunciado, $x = -2$ es un punto de silla: casilla \cnum{11}, «yes»}{$f$ crece en todo $\mathbb{R}$ y no tiene extremos}
+\F{\M{f(x) = \dfrac{1}{3}(x + 2)^3 - \dfrac{5}{3}, \qquad f''(x) = 2(x + 2)}}{$f''$ cambia de signo en $-2$: inflexión con tangente horizontal (\VerHerramienta{CAL.INFLEX})}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[Las casillas \cnum{4} y \cnum{5} admiten cualquier orden.]{\Valor{1}{1}\Valor{2}{$1 - a$}\Valor{3}{$4a$}\Valor{4}{$-2$}\Valor{5}{$2a$}\Valor{6}{$2a$}\Valor{7}{$-2$}\Valor{8}{$-a - 3$}\Valor{9}{$3a + 1$}\Valor{10}{$-2$}\Valor{11}{$\text{yes}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Lo que se usó en (4) vale para toda cúbica con dos puntos críticos distintos. Sea $h$ una función cúbica de coeficiente principal $A \neq 0$, con $h'(x) = 3A(x - \alpha)(x - \beta)$ y $\alpha < \beta$:
+% verif: limpiar
+% verif dato: h(x) = A*x**3 - Rational(3, 2)*A*(alpha + beta)*x**2 + 3*A*alpha*beta*x + K
+\begin{Cuenta}
+\F{\M{h(x) - h(\alpha) = A(x - \alpha)^2\left(x - \dfrac{3\beta - \alpha}{2}\right)}}{raíz doble en $\alpha$; las tres raíces suman $\frac{3}{2}(\alpha + \beta)$}
+\F{\M{h(x) - h(\beta) = A(x - \beta)^2\left(x - \dfrac{3\alpha - \beta}{2}\right)}}{raíz doble en $\beta$}
+\F{\M{\dfrac{3\beta - \alpha}{2} = \beta + \dfrac{\beta - \alpha}{2}, \qquad \dfrac{3\alpha - \beta}{2} = \alpha - \dfrac{\beta - \alpha}{2}}}{el valor en cada punto crítico se repite a media distancia más allá del otro}
+\F{El mayor intervalo en que los dos extremos locales son absolutos es $\left[\alpha - \dfrac{\beta - \alpha}{2},\ \beta + \dfrac{\beta - \alpha}{2}\right]$}{el razonamiento de (4), con $A > 0$ o con $A < 0$}
+\end{Cuenta}
+Con $A > 0$, el máximo local está en $\alpha$ y el mínimo en $\beta$; con $A < 0$, al revés, y el intervalo es el mismo. Mide $2(\beta - \alpha)$ y su centro es $(\alpha + \beta)/2$, el punto de inflexión de la cúbica (\VerHerramienta{CAL.INFLEX}). Si $a < -1$, los papeles de $-2$ y $2a$ se cambian: $\alpha = 2a$ y $\beta = -2$, el máximo local pasa a $x = 2a$ y el intervalo es $[3a + 1, -a - 3]$; por eso (3) y (4) fijan $a > -1$. Con $a = -1$, las fórmulas darían $c = d = -2$: el intervalo se reduce al punto de silla de (5). La regla necesita dos puntos críticos distintos y grado $3$: con grado $5$, $p(x) = \frac{1}{5}x^5 - \frac{1}{2}x^4 + \frac{1}{3}x^3 - x^2$ tiene $p'(x) = x(x - 2)(x^2 + 1)$, máximo local en $0$ y mínimo local en $2$, pero $p(3) = \frac{81}{10} \neq p(0) = 0$.
+
+\Apartado{La matemática detrás}El enunciado define los extremos locales por el cambio de signo de la derivada: es el criterio de la primera derivada (\VerHerramienta{CAL.EXTR}). Un extremo local compara $f(x_0)$ solo con los valores cercanos; uno absoluto, con todos los del intervalo. Una cúbica no tiene extremos absolutos en $\mathbb{R}$, porque toma valores tan grandes y tan pequeños como se quiera; por eso (4) busca el mayor intervalo en que sí los tiene. El enunciado identifica punto de silla y punto de inflexión, y en una cúbica la identificación es exacta. Sea $q$ una cúbica de coeficiente principal $B \neq 0$. Su derivada $q'$ es de segundo grado y no cambia de signo en una raíz $r$ si y solo si $r$ es raíz doble de $q'$. Entonces $q'(x) = 3B(x - r)^2$ y $q''(x) = 6B(x - r)$ cambia de signo en $r$: el punto es de inflexión con tangente horizontal. Recíprocamente, $q''$ es de primer grado y se anula en un único punto $s$, el único punto de inflexión de $q$; $s$ es el vértice de la parábola $y = q'(x)$, de modo que $q'(x) = 3B(x - s)^2 + q'(s)$. Si $s$ es además punto crítico, $q'(s) = 0$ y $q'(x) = 3B(x - s)^2$: $s$ es raíz doble de $q'$ y, por tanto, punto de silla. Aquí, las raíces $-2$ y $2a$ de $f'$ coinciden si y solo si $a = -1$. Una cúbica de coeficiente principal $\frac{1}{3}$ escrita con su raíz doble, como $f(x) - M$, es también la de \VerProblema{B2023-2}.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+% verif dato: alpha = -2; beta = 2*a
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · cúbicas con dos puntos críticos distintos}
+\begin{Cuenta}
+\F{$\alpha = -2$, $\beta = 2a$ (con $a > -1$) y $\dfrac{\beta - \alpha}{2} = a + 1$}{semidistancia entre los puntos críticos}
+\F{\M{c = \alpha - \dfrac{\beta - \alpha}{2} = -a - 3}}{regla de la Generalización}
+\F{\M{d = \beta + \dfrac{\beta - \alpha}{2} = 3a + 1}}{}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · la Solución: raíz doble y suma de raíces}
+El general no necesita recordar la regla: se factorizan $f(x) - M$ y $f(x) - m$ y se estudia el signo del factor que queda, de modo que sirve también para comprobar el directo. El mismo empate aparece en \VerProblema{B2014-3}: la cúbica $X^3 - 9X^2 + 15X$, con $X = 2^x$, tiene puntos críticos $1$ y $5$, y su máximo local $7$ se repite en $X = 7 = 5 + (5 - 1)/2$, el extremo derecho de $1 \le X \le 7$, que equivale al intervalo $0 \le x \le \log_2 7$ de ese problema.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{El máximo local está a la izquierda, en $-2$: el extremo izquierdo $c$ sale de $f(x) = f(-2)$, es decir, $c = 3a + 1$, y el derecho, de $f(x) = f(2a)$, es decir, $d = -a - 3$.}
+\DondeError{A la izquierda de $-2$, $f$ crece y nunca supera $f(-2)$; lo que falla al ir hacia la izquierda es el mínimo, porque $f$ baja sin límite. El extremo izquierdo es donde $f$ vuelve al valor mínimo, y el derecho, donde vuelve al máximo. Con $a = 0$, el error da $c = 1 > d = -3$.}
+\Comprobacion{Debe cumplirse $c < -2 < 2a < d$. Con $a = 0$: $c = -3$, $d = 1$, $f(-3) = 1 = f(0)$ y $f(1) = \frac{7}{3} = f(-2)$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si una cúbica $h$ tiene dos puntos críticos distintos $\alpha < \beta$, $h(x) - h(\alpha)$ tiene raíz doble en $\alpha$ y su tercera raíz es $\beta + \frac{\beta - \alpha}{2}$; la de $h(x) - h(\beta)$ es $\alpha - \frac{\beta - \alpha}{2}$. Cada una sale de la suma de raíces.
+\Regla Por eso, en una cúbica con dos puntos críticos distintos $\alpha < \beta$, el mayor intervalo cerrado en que los dos extremos locales son absolutos es $\left[\alpha - \frac{\beta - \alpha}{2},\ \beta + \frac{\beta - \alpha}{2}\right]$, centrado en el punto de inflexión.
+\Regla Sea $q$ una cúbica. Un punto crítico de $q$ es punto de silla (sin extremo) si y solo si es raíz doble de $q'$, y si y solo si es punto de inflexión: en él, $q'$ no cambia de signo y la tangente es horizontal.
+\end{LoQueTeLlevas}

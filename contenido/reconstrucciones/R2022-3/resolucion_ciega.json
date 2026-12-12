@@ -1,0 +1,38 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "1",
+        "1 - a",
+        "4a",
+        "-2",
+        "2a",
+        "2a",
+        "-2",
+        "-a - 3",
+        "3a + 1",
+        "-2",
+        "\\text{yes}"
+      ],
+      "notas": "f'(x) = x^2 + 2(1 - a)x - 4a = (x + 2)(x - 2a): los puntos críticos son -2 y 2a. Si a > -1, 2a > -2 y f' es positiva, negativa y positiva: máximo local en -2 y mínimo local en 2a. Para que los dos sean absolutos en [c, d], c < -2 debe cumplir f(c) = f(2a) y d > 2a, f(d) = f(-2). Como f(x) - f(2a) = (1/3)(x - 2a)^2(x + a + 3) y f(x) - f(-2) = (1/3)(x + 2)^2(x - 3a - 1), resulta c = -a - 3 y d = 3a + 1, y ambos cumplen c < -2 y d > 2a exactamente cuando a > -1. Con a = -1, f'(x) = (x + 2)^2 >= 0 no cambia de signo en -2: es un punto de silla."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "1",
+        "1 - a",
+        "4a",
+        "-2",
+        "2a",
+        "2a",
+        "-2",
+        "-a - 3",
+        "3a + 1",
+        "-2",
+        "\\text{yes}"
+      ],
+      "notas": "Al derivar, f'(x) = x^2 + 2(1 - a)x - 4a = (x + 2)(x - 2a), con puntos críticos x = -2 y x = 2a (en cualquier orden). Si a > -1, -2 < 2a y el signo de f' es +, -, +: máximo local en -2 y mínimo local en 2a. El máximo es absoluto mientras f(x) <= f(-2); como f(x) - f(-2) = (x + 2)^2(x - 3a - 1)/3, vale hasta x = 3a + 1, mayor que 2a, de modo que d = 3a + 1. El mínimo es absoluto mientras f(x) >= f(2a); como f(x) - f(2a) = (x - 2a)^2(x + a + 3)/3, vale desde x = -a - 3, menor que -2, de modo que c = -a - 3. Con a = -1, f'(x) = (x + 2)^2 >= 0: el único punto crítico es -2 y es un punto de silla. En (4) se lee «el mayor intervalo» como el mayor intervalo cerrado que contiene los dos puntos críticos y en el que f(2a) <= f(x) <= f(-2)."
+    }
+  ]
+}

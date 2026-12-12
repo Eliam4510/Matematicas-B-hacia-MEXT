@@ -1,0 +1,37 @@
+% Figura del inciso (5) · R14 · MEXT 2022 · Sección 3 (R2022-3) · reconstrucción
+% Caso a = -1: f(x) = (x + 2)^3/3 - 5/3. Punto crítico (-2, -5/3) con tangente
+% horizontal y = -5/3 (referencia discontinua); la curva crece y la atraviesa.
+% Coordenadas exactas. Ventana x en [-4.4, 0.9], y en [-4.6, 1.5].
+% Escala: x = 8 mm, y = 5 mm (ancho del eje 5.3 * 8 = 42.4 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont,
+  declare function={f(\x)=(\x + 2)^3/3 - 5/3;}]
+\begin{axis}[
+  x=8mm, y=5mm,
+  xmin=-4.4, xmax=0.9, ymin=-4.6, ymax=1.5,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.04)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% guía punteada hasta el eje x
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:-2,-5/3) -- (axis cs:-2,0);
+% tangente horizontal y = -5/3 (referencia discontinua)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt]
+  (axis cs:-3.4,-5/3) -- (axis cs:-0.6,-5/3)
+  node[pos=.12, above, inner sep=1.2pt, text=gris60, font=\sffamily\fontsize{8}{9}\selectfont] {tangente};
+% curva (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=-4:0, samples=120, smooth] {f(x)};
+% punto crítico (resultado)
+\fill[color=azul] (axis cs:-2,-5/3) circle[radius=.65mm];
+% marca y rótulo de -2 sobre el eje
+\draw[line width=.4pt, color=tinta] (axis cs:-2,-0.18) -- (axis cs:-2,0.18);
+\node[anchor=south, inner sep=1.2pt, yshift=.6mm] at (axis cs:-2,0) {$-2$};
+\node[anchor=north west, inner sep=1.2pt] at (axis cs:0,0) {O};
+% rótulo del punto
+\node[anchor=north west, inner sep=1.2pt] at (axis cs:-1.85,-1.85) {$\left(-2, -\frac{5}{3}\right)$};
+\end{axis}
+\end{tikzpicture}%

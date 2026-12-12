@@ -1,0 +1,55 @@
+% Figura de la solución · R14 · MEXT 2022 · Sección 3 (R2022-3) · reconstrucción
+% Caso a = 0: f(x) = x^3/3 + x^2 + 1. Máximo local (-2, 7/3), mínimo local (0, 1);
+% las horizontales y = 7/3 e y = 1 vuelven a cortar la curva en (1, 7/3) y (-3, 1),
+% extremos del intervalo [c, d] = [-3, 1] (arco azul). Coordenadas exactas.
+% Ventana x en [-3.7, 1.8], y en [-1.5, 3.3]. Escala: x = 6.4 mm, y = 6.6 mm
+% (ancho del eje 5.5 * 6.4 = 35.2 mm; con rótulos cabe en 41.9 mm).
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont,
+  declare function={f(\x)=\x*\x*\x/3 + \x*\x + 1;}]
+\begin{axis}[
+  x=6.4mm, y=6.6mm,
+  xmin=-3.7, xmax=1.8, ymin=-1.5, ymax=3.3,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-1.5mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.04)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.03)}, anchor=south, inner sep=1pt},
+]
+% guías punteadas hasta el eje x
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:-3,1) -- (axis cs:-3,0)
+  (axis cs:-2,7/3) -- (axis cs:-2,0)
+  (axis cs:1,7/3) -- (axis cs:1,0);
+% horizontales y = 7/3 e y = 1 (referencias discontinuas)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt]
+  (axis cs:-3.3,7/3) -- (axis cs:1.4,7/3)
+  (axis cs:-3.3,1) -- (axis cs:1.4,1);
+% curva fuera de [c, d] (trazo principal)
+\addplot[line width=.7pt, color=tinta, domain=-3.3:-3, samples=20, smooth] {f(x)};
+\addplot[line width=.7pt, color=tinta, domain=1:1.25, samples=20, smooth] {f(x)};
+% arco sobre [c, d] = [-3, 1] (elemento buscado: azul, continuo)
+\addplot[line width=.9pt, color=azul, domain=-3:1, samples=120, smooth] {f(x)};
+% puntos: extremos locales y extremos del intervalo
+\fill[color=azul] (axis cs:-2,7/3) circle[radius=.65mm];
+\fill[color=azul] (axis cs:0,1) circle[radius=.65mm];
+\fill[color=azul] (axis cs:-3,1) circle[radius=.65mm];
+\fill[color=azul] (axis cs:1,7/3) circle[radius=.65mm];
+% marcas del eje x en -3, -2 y 1
+\draw[line width=.4pt, color=tinta]
+  (axis cs:-3,-0.12) -- (axis cs:-3,0.12)
+  (axis cs:-2,-0.12) -- (axis cs:-2,0.12)
+  (axis cs:1,-0.12) -- (axis cs:1,0.12);
+\node[anchor=north, inner sep=1.2pt, yshift=-.6mm] at (axis cs:-3,0) {$-3$};
+\node[anchor=north, inner sep=1.2pt, yshift=-.6mm] at (axis cs:-2,0) {$-2$};
+\node[anchor=north, inner sep=1.2pt, yshift=-.6mm] at (axis cs:1,0) {$1$};
+\node[anchor=north west, inner sep=1.2pt] at (axis cs:0,0) {O};
+% valores de las horizontales, a la izquierda
+\node[anchor=east, inner sep=1.2pt] at (axis cs:-3.3,7/3) {$\frac{7}{3}$};
+\node[anchor=east, inner sep=1.2pt] at (axis cs:-3.3,1) {$1$};
+% llave del intervalo [c, d] bajo el eje
+\draw[line width=.45pt, color=gris60, decorate, decoration={brace, mirror, amplitude=1.1mm}]
+  (axis cs:-3,-0.75) -- (axis cs:1,-0.75) node[midway, below=1.2mm, inner sep=.5pt, text=gris60] {$[c, d]$};
+\end{axis}
+\end{tikzpicture}%
