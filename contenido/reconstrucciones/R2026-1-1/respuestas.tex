@@ -1,0 +1,23 @@
+% =====================================================================
+%  Pistas y respuestas · R15 · MEXT 2026 · Sección 1 · Pregunta 1 (R2026-1-1) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Una casilla se obtiene solo con $\cos\theta$; la otra necesita además el intervalo de $\theta$.}
+\Pista{La casilla \cnum{1} no depende del intervalo: escribir $\cos^2\frac{\theta}{2}$ en función de $\cos\theta$ con la reducción de grado.}
+\Pista{Para la tangente, hallar $\sin^2\theta$ con la identidad pitagórica y elegir el signo de $\sin\theta$ con el intervalo $\pi < \theta < 2\pi$.}
+\Respuesta{\Valor{1}{$\dfrac{7}{10}$}\Valor{2}{$-\dfrac{\sqrt{21}}{2}$}}
+% verif dato: theta = 2*pi - acos(Rational(2, 5))
+\begin{Cuenta}
+\F{\M{\cos^2\dfrac{\theta}{2} = \dfrac{1 + \cos\theta}{2} = \dfrac{1}{2}\left(1 + \dfrac{2}{5}\right) = \dfrac{7}{10}}}{reducción de grado; casilla \cnum{1}}
+\F{\M{\sin^2\theta = 1 - \cos^2\theta = 1 - \dfrac{4}{25} = \dfrac{21}{25}}}{identidad pitagórica}
+\F{$\pi < \theta < 2\pi$, de donde $\sin\theta < 0$ y $\sin\theta = -\dfrac{\sqrt{21}}{5}$}{seno negativo en $(\pi, 2\pi)$}
+\F{$\cos\theta > 0$ y $\sin\theta < 0$: IV cuadrante, $\dfrac{3\pi}{2} < \theta < 2\pi$}{dato compatible con el intervalo}
+\F{\M{\tan\theta = \dfrac{\sin\theta}{\cos\theta} = -\dfrac{\sqrt{21}}{5} \cdot \dfrac{5}{2} = -\dfrac{\sqrt{21}}{2}}}{casilla \cnum{2}}
+\end{Cuenta}
+\SiSeObtuvo{\cnum{1} igual a $3/10$}{se usó $\frac{1 - \cos\theta}{2}$, que es $\sin^2\frac{\theta}{2}$, no $\cos^2\frac{\theta}{2}$.}
+\SiSeObtuvo{\cnum{2} igual a $\sqrt{21}/2$}{se tomó la raíz positiva de $\sin^2\theta$ sin mirar el intervalo; con $\pi < \theta < 2\pi$, $\sin\theta < 0$.}
+\end{SolucionPractica}

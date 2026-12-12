@@ -1,0 +1,80 @@
+% =====================================================================
+%  Cara B · R15 · MEXT 2026 · Sección 1 · Pregunta 1 (R2026-1-1) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: valores de razones
+%  trigonométricas, sin curvas ni geometría (ESTANDAR §9).
+%  «% verif dato: …» declara los datos del enunciado: el único ángulo de
+%  (π, 2π) con coseno 2/3, que verificar.py deduce del enunciado.
+% =====================================================================
+% verif dato: theta = 2*pi - acos(Rational(2, 3))
+\begin{Estrategia}
+Se dan $\cos\theta$ y un intervalo para $\theta$, y se piden dos valores. MEXT evalúa si se distingue qué casilla necesita el intervalo y cuál no. La casilla \cnum{1} sale de la reducción de grado aplicada al ángulo $\theta/2$, cuyo doble es $\theta$ (\VerHerramienta{TRI.DOBLE}): da $\cos^2(\theta/2)$ a partir de $\cos\theta$ sin mirar signos. La casilla \cnum{2} necesita $\sin\theta$: la identidad pitagórica (\VerHerramienta{TRI.PIT}) da su cuadrado, y \idea{el intervalo $\pi < \theta < 2\pi$ fija su signo}.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{\Ini{\cos^2\dfrac{\theta}{2}}{= \dfrac{1 + \cos\theta}{2}}}{reducción de grado con el ángulo $\theta/2$}
+\F{\Sig{= \dfrac{1}{2}\left(1 + \dfrac{2}{3}\right) = \dfrac{1}{2} \cdot \dfrac{5}{3} = \dfrac{5}{6}}}{$\cos\theta = \frac{2}{3}$}
+\F{Casilla \cnum{1}: $5/6$}{independiente del intervalo de $\theta$}
+\end{Cuenta}
+El cuadrado borra el signo de $\cos(\theta/2)$, y por eso la casilla \cnum{1} no depende del intervalo. La tangente, en cambio, necesita $\sin\theta$ con su signo:
+\begin{Cuenta}
+\F{\M{\sin^2\theta = 1 - \cos^2\theta = 1 - \dfrac{4}{9} = \dfrac{5}{9}}}{identidad pitagórica}
+\F{$\pi < \theta < 2\pi$, de donde $\sin\theta < 0$}{seno negativo en $(\pi, 2\pi)$}
+\F{\M{\sin\theta = -\sqrt{\dfrac{5}{9}} = -\dfrac{\sqrt{5}}{3}}}{se toma la raíz negativa}
+\F{Como $\cos\theta > 0$ y $\sin\theta < 0$, $\theta$ está en el IV cuadrante: $3\pi/2 < \theta < 2\pi$}{el dato es compatible con el intervalo}
+\F{\M{\tan\theta = \dfrac{\sin\theta}{\cos\theta} = -\dfrac{\sqrt{5}}{3} \cdot \dfrac{3}{2} = -\dfrac{\sqrt{5}}{2}}}{$\cos\theta \neq 0$}
+\F{Casilla \cnum{2}: $-\sqrt{5}/2$}{negativa, como en todo el IV cuadrante}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{5}{6}$}\Valor{2}{$-\dfrac{\sqrt{5}}{2}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Sea $c = \cos\theta$, con $\pi < \theta < 2\pi$ y $c \neq 0$. En el intervalo abierto el coseno crece estrictamente de $-1$ a $1$, de modo que $-1 < c < 1$ y $\theta$ es el único ángulo del intervalo con ese coseno. La misma cuenta da:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\cos^2\dfrac{\theta}{2} = \dfrac{1 + c}{2}}}{reducción de grado}
+\F{\M{\sin\theta = -\sqrt{1 - c^2}, \qquad \tan\theta = -\dfrac{\sqrt{1 - c^2}}{c}}}{$\sin\theta < 0$ en todo el intervalo}
+\F{Con $c > 0$, como aquí, $\theta$ está en el IV cuadrante y $\tan\theta < 0$; con $c < 0$, en el III, y $\tan\theta > 0$}{$\sqrt{1 - c^2} > 0$}
+\F{Sin el intervalo, otro ángulo cumple la misma ecuación: $\theta' = \arccos c \in (0, \pi)$, con $\cos\theta' = c$ y $\sin\theta' = \sqrt{1 - c^2} > 0$; con $\theta'$, \cnum{1} no cambia y \cnum{2} cambia de signo}{el seno es positivo en $(0, \pi)$}
+\end{Cuenta}
+
+\Apartado{La matemática detrás}La identidad $\cos\theta = 2\cos^2(\theta/2) - 1$ es la del ángulo doble aplicada a $\theta/2$; despejada, da $\cos^2(\theta/2)$ en función de $\cos\theta$ para todo $\theta$ real. El signo de $\cos(\theta/2)$, que el problema no pide, sí depende del intervalo:
+% verif dato: theta = 2*pi - acos(Rational(2, 3))
+\begin{Cuenta}
+\F{De $\dfrac{3\pi}{2} < \theta < 2\pi$ se sigue $\dfrac{3\pi}{4} < \dfrac{\theta}{2} < \pi$, donde $\cos\dfrac{\theta}{2} < 0$}{se divide entre $2$; II cuadrante}
+\F{\M{\cos\dfrac{\theta}{2} = -\sqrt{\dfrac{5}{6}} = -\dfrac{\sqrt{30}}{6}}}{raíz negativa de la casilla \cnum{1}}
+\end{Cuenta}
+En \VerProblema{B2015-1-2} se recorre el camino inverso: se dan el coseno y el seno de un ángulo como radicales anidados y se pide el doble del ángulo; elevar al cuadrado elimina los radicales y los signos de las dos razones fijan el cuadrante. En \VerProblema{B2012-1-4}, la misma identidad del ángulo doble convierte una ecuación con el coseno de un ángulo y el de su doble en una cuadrática en el coseno.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · una razón conocida y el cuadrante fijado}
+\begin{Cuenta}
+\F{Triángulo rectángulo con cateto contiguo $2$ e hipotenusa $3$: el cateto opuesto mide $\sqrt{5}$, pues $3^2 - 2^2 = 5$, y la tangente vale $\sqrt{5}/2$ en valor absoluto}{triángulo de referencia}
+\F{IV cuadrante, tangente negativa: \cnum{2} es $-\sqrt{5}/2$; y \cnum{1} es $\dfrac{1}{2}\left(1 + \dfrac{2}{3}\right) = \dfrac{5}{6}$}{signo por el cuadrante}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · identidades, sin calcular el valor del seno}
+Con $1 + \tan^2\theta = 1/\cos^2\theta$, válida si $\cos\theta \neq 0$ (\VerHerramienta{TRI.PIT}), se llega a la tangente directamente:
+% verif dato: theta = 2*pi - acos(Rational(2, 3))
+\begin{Cuenta}
+\F{\M{\tan^2\theta = \dfrac{1}{\cos^2\theta} - 1 = \dfrac{9}{4} - 1 = \dfrac{5}{4}}}{$\cos\theta = \frac{2}{3} \neq 0$}
+\F{$\sin\theta < 0 < \cos\theta$, de donde $\tan\theta < 0$ y $\tan\theta = -\dfrac{\sqrt{5}}{2}$}{el signo, otra vez del intervalo}
+\end{Cuenta}
+En los dos caminos el valor absoluto sale de una identidad y el signo, del intervalo. El directo es más rápido cuando la razón dada es un cociente sencillo; el general no necesita dibujar nada.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Por la identidad pitagórica, $\sin\theta =\sqrt{1 - \frac{4}{9}} = \frac{\sqrt{5}}{3}$ y se responde $\tan\theta = \frac{\sqrt{5}}{3} \cdot \frac{3}{2} = \frac{\sqrt{5}}{2}$.}
+\DondeError{La raíz cuadrada da el valor absoluto: $\sqrt{\sin^2\theta} = \lvert\sin\theta\rvert$. El signo lo decide el intervalo, que el enunciado da al final: en $(\pi, 2\pi)$, $\sin\theta < 0$.}
+\Comprobacion{En el IV cuadrante el coseno es positivo y el seno negativo, así que la tangente es negativa. Una tangente positiva con $\cos\theta > 0$ y $\pi < \theta < 2\pi$ es imposible.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para todo $\theta$ real, $\cos^2\frac{\theta}{2} = \frac{1 + \cos\theta}{2}$ y $\sin^2\frac{\theta}{2} = \frac{1 - \cos\theta}{2}$: los cuadrados del ángulo mitad salen de $\cos\theta$ sin mirar el cuadrante. Si $\cos\theta \neq -1$, el signo de $\cos\frac{\theta}{2}$ exige saber dónde está $\frac{\theta}{2}$; con $\cos\theta = -1$, $\cos\frac{\theta}{2} = 0$ y no hay signo que decidir. Lo mismo vale para $\sin\frac{\theta}{2}$ con $\cos\theta \neq 1$ (si $\cos\theta = 1$, $\sin\frac{\theta}{2} = 0$).
+\Regla Si $\pi < \theta < 2\pi$, entonces $\sin\theta < 0$ y $\sin\theta = -\sqrt{1 - \cos^2\theta}$; si además $\cos\theta \neq 0$, $\tan\theta$ tiene el signo contrario al de $\cos\theta$.
+\end{LoQueTeLlevas}

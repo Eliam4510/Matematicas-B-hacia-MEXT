@@ -1,0 +1,16 @@
+{
+  "id": "R2026-1-1",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [],
+  "herramientas_citadas": [
+    "TRI.DOBLE",
+    "TRI.PIT"
+  ],
+  "problemas_citados": [
+    "B2015-1-2",
+    "B2012-1-4"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: la Solución, de la Estrategia a «Lo que te llevas», ocupa unas 2.3 páginas (0.86 + 1 + 0.44, medidas en las páginas compuestas), por encima del tope de 2 de un corto de nivel 2 (ESTANDAR §8), porque la Discusión da la generalización con sus dos hipótesis (c ≠ 0 y el intervalo, con el ángulo de (0, π) que invierte el signo de la casilla ②), el signo de cos(θ/2), que explica por qué la casilla ① no depende del intervalo, y los dos métodos con sus cuentas. La Trampa ocupa 7 líneas en la página compuesta (2 + 2 + 3), dentro de las 4–7. Solución: 9 renglones (6–10) y Estrategia de 6 líneas (4–6). Gemela: cos θ = 2/5 con π < θ < 2π conserva la propiedad que usa la solución: coseno positivo en (π, 2π), que sitúa θ en el IV cuadrante con seno negativo, y 1 − cos²θ = 21/25 sin raíz racional, como 5/9."
+}
