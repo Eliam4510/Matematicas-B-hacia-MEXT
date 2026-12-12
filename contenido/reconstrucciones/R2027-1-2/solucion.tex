@@ -52,6 +52,15 @@ Falta la multiplicidad. Leídas al revés, las cuentas anteriores dan la factori
 \end{Cuenta}
 Aquí $2^2 = 4(3 - 2)$ y $t_0 = -1$, con $\lvert t_0 \rvert < 2$: por eso las dos raíces son complejas y dobles. Si la raíz doble es $t_0 = \pm 2$, el polinomio es $(x \mp 1)^4$ y la única raíz, $x = \pm 1$, es cuádruple.
 
+\Apartado{La matemática detrás}Las raíces de una ecuación recíproca van por pares: si $\alpha$ es raíz, también lo es $1/\alpha$, porque al sustituir $x$ por $1/x$ y multiplicar por $x^4$ el polinomio no cambia. Por eso todo se escribe con $t = x + 1/x$, la suma de cada par: el mismo tipo de expresión en un número y su inverso que en \VerProblema{B2007-1-2}, donde el dato era la diferencia $a - 1/a$. Aquí cada raíz es inversa de la otra:
+% verif: limpiar
+% verif dato: omega = -1/2 + sqrt(3)*I/2
+\begin{Cuenta}
+\F{\M{(\omega - 1)(\omega^2 + \omega + 1) = \omega^3 - 1 = 0}, de donde $\omega^3 = 1$}{se multiplica por $\omega - 1$}
+\F{$\dfrac{1}{\omega} = \omega^2 = \dfrac{-1 - \sqrt{3}\,i}{2}$, la otra raíz, conjugada de $\omega$}{$\omega \cdot \omega^2 = \omega^3 = 1$}
+\end{Cuenta}
+Las soluciones son las raíces cúbicas de la unidad distintas de $1$, las mismas de \VerProblema{B2009-1-1}, que parte de la ecuación $x^2 + x + 1 = 0$.
+
 \Apartado{Método directo y método general}Con la Generalización, $a$ y $b$ se leen en los coeficientes de la ecuación, sin dividir:
 % verif: limpiar
 % verif dato: P(x) = x**4 + 2*x**3 + 3*x**2 + 2*x + 1
@@ -63,15 +72,6 @@ Aquí $2^2 = 4(3 - 2)$ y $t_0 = -1$, con $\lvert t_0 \rvert < 2$: por eso las do
 \end{MetodoDirecto}
 \TituloMetodo{Método general}{≈ 3 min · la Solución, con cualquier ecuación recíproca}
 El general deduce $a$ y $b$ sin recordar $b = q - 2$. Reconocer $1, 2, 3, 2, 1$ como los coeficientes de $(x^2 + x + 1)^2$ solo sirve cuando el polinomio es un cuadrado; el cambio de variable funciona siempre.
-
-\Apartado{La matemática detrás}Las raíces de una ecuación recíproca van por pares: si $\alpha$ es raíz, también lo es $1/\alpha$, porque al sustituir $x$ por $1/x$ y multiplicar por $x^4$ el polinomio no cambia. Por eso todo se escribe con $t = x + 1/x$, la suma de cada par: el mismo tipo de expresión en un número y su inverso que en \VerProblema{B2007-1-2}, donde el dato era la diferencia $a - 1/a$. Aquí cada raíz es inversa de la otra:
-% verif: limpiar
-% verif dato: omega = -1/2 + sqrt(3)*I/2
-\begin{Cuenta}
-\F{\M{(\omega - 1)(\omega^2 + \omega + 1) = \omega^3 - 1 = 0}, de donde $\omega^3 = 1$}{se multiplica por $\omega - 1$}
-\F{$\dfrac{1}{\omega} = \omega^2 = \dfrac{-1 - \sqrt{3}\,i}{2}$, la otra raíz, conjugada de $\omega$}{$\omega \cdot \omega^2 = \omega^3 = 1$}
-\end{Cuenta}
-Las soluciones son las raíces cúbicas de la unidad distintas de $1$, las mismas de \VerProblema{B2009-1-1}, que parte de la ecuación $x^2 + x + 1 = 0$.
 \end{Discusion}
 
 % verif: limpiar

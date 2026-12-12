@@ -12,6 +12,7 @@ V.fin() comprueba solo cada renglón con los valores «% verif» de los .tex; aq
 
 Uso:  python contenido/reconstrucciones/R2027-1-2/verificar.py      (código de salida 0 = verde)
 """
+import re
 import sys
 from pathlib import Path
 
@@ -57,16 +58,19 @@ V.ok(sp.expand(P / x**2 - (x**2 + 2 * x + 3 + 2 / x + 1 / x**2)) == 0
      en=[("solucion", "x^2 + 2x + 3 + \\dfrac{2}{x} + \\dfrac{1}{x^2} = 0"),
          ("solucion", "\\left(x^2 + \\dfrac{1}{x^2}\\right) + 2\\left(x + \\dfrac{1}{x}\\right) + 3 = 0")])
 sol_ab = forma_t(P, 1)
-V.ok(sol_ab == [{a: 2, b: 1}],
-     "con segundo miembro 0 y coeficiente 1 en t², P(x) = x²(t² + at + b) idénticamente solo para a = 2, b = 1",
-     en=("solucion", "La ecuación en $t$ es"))
+if not V.ok(sol_ab == [{a: 2, b: 1}],
+            "con segundo miembro 0 y coeficiente 1 en t², P(x) = x²(t² + at + b) idénticamente solo para a = 2, b = 1",
+            en=("solucion", "La ecuación en $t$ es")):
+    V.fin()                                # sin a y b no tiene sentido seguir: el informe termina aquí
 V.confirmar("solucion", "a", sol_ab[0][a])
 V.confirmar("solucion", "b", sol_ab[0][b])
 # La forma sola no fija los tres números: con segundo miembro c, t² + at + b = c tiene a = 2 y b − c = 1
 fam = sp.solve(sp.Poly(sp.expand(P - x**2 * ((x + 1 / x)**2 + a * (x + 1 / x) + b - c)), x).coeffs(), [a, b], dict=True)
-V.ok(fam == [{a: 2, b: c + 1}] and fam[0][b].subs(c, -1) == 0,
-     "la forma t² + at + b = ① no fija los tres números: vale con a = 2 y b = ① + 1 (p. ej., t² + 2t = −1, b = 0)")
-V.ok(fam[0][a] == 2 and fam[0][b].subs(c, 0) == 1,
+V.ok(fam == [{a: 2, b: c + 1}],
+     "la forma t² + at + b = ① no fija los tres números: vale con a = 2 y b = ① + 1")
+V.ok(sp.expand(P - x**2 * ((x + 1 / x)**2 + 2 * (x + 1 / x) + 0 - (-1))) == 0,
+     "p. ej., t² + 2t = −1 (b = 0, ① = −1) da el mismo polinomio: P(x) = x²(t² + 2t + 1)")
+V.ok(len(fam) == 1 and {k: v.subs(c, 0) for k, v in fam[0].items()} == sol_ab[0],
      "con segundo miembro 0 (lectura de la nota): ① = 0, a = 2, b = 1",
      en=("solucion", "Casilla \\cnum{1}: $0$; además"))
 V.ok(sp.roots(t**2 + 2 * t + 1, t) == {-1: 2}, "t² + 2t + 1 = (t + 1)² = 0: t = −1, raíz doble",
@@ -93,7 +97,7 @@ V.ok(mult == {R1: 2, R2: 2} and sum(mult.values()) == sp.degree(P, x) == 4,
 V.ok(valores_pm(r"\dfrac{-1 \pm \sqrt{3}\,i}{2}") == set(mult),
      "la casilla ④ «(−1 ± √3 i)/2» denota exactamente las soluciones de la ecuación")
 V.clave([0, sol_ab[0][a], sol_ab[0][b], r"\dfrac{-1 \pm \sqrt{3}\,i}{2}"])
-V.ok(set(mult) == {R1, sp.conjugate(R1)} and len(mult) == 2,
+V.ok(set(mult) == {R1, sp.conjugate(R1)} and sp.im(R1) != 0,
      "nota de la respuesta: la casilla ④ recoge las dos soluciones, conjugadas entre sí")
 
 # =============================================================================================
@@ -147,7 +151,7 @@ V.ok(sp.expand((x - 1)**4 - G2.subs(p, -4)) == 0 and sp.expand((x + 1)**4 - G2.s
      "contraejemplo de la regla «raíces dobles»: con t₀ = ±2 el polinomio es (x ∓ 1)⁴ y x = ±1 es raíz cuádruple")
 simple = x**4 - 3 * x**3 + 4 * x**2 - 3 * x + 1
 V.ok(forma_t(simple, 1) == [{a: -3, b: 2}] and sp.roots(t**2 - 3 * t + 2, t) == {1: 1, 2: 1}
-     and sp.expand(simple - (x - 1)**2 * (x**2 - x + 1)) == 0 and raices(simple)[1] == 2,
+     and sp.expand(simple - (x - 1)**2 * (x**2 - x + 1)) == 0 and raices(simple).get(1) == 2,
      "hipótesis «raíz doble» en el caso t₀ = 2: si t₀ = 2 es raíz simple (t² − 3t + 2 = 0), el polinomio es "
      "(x − 1)²(x² − x + 1) y x = 1 es solo doble, no cuádruple")
 # Hipótesis «raíz doble» con |t₀| < 2: x⁴ + x² + 1 = x²(t² − 1), con t₀ = 1 raíz simple de t² − 1; sus raíces en x
@@ -156,7 +160,7 @@ simple2 = x**4 + x**2 + 1
 r_simple2 = raices(simple2)
 r_t1 = raices(x**2 - x + 1)
 V.ok(forma_t(simple2, 1) == [{a: 0, b: -1}] and sp.roots(t**2 - 1, t) == {1: 1, -1: 1}
-     and len(r_t1) == 2 and all(r_simple2[r] == 1 for r in r_t1) and all(not r.is_real for r in r_t1)
+     and len(r_t1) == 2 and all(r_simple2.get(r) == 1 for r in r_t1) and all(not r.is_real for r in r_t1)
      and sum(r_simple2.values()) == 4 and len(r_simple2) == 4,
      "regla 2, hipótesis «raíz doble»: si t₀ = 1 (|t₀| < 2) es raíz simple de t² − 1 = 0, como en x⁴ + x² + 1, "
      "las raíces complejas de x² − x + 1 son raíces simples del polinomio, no dobles")
@@ -210,7 +214,8 @@ V.ok(set(raices(x**2 + x + 1)) == valores_pm(r"\dfrac{-1 \pm \sqrt{3}\,i}{2}"),
 # =============================================================================================
 # 3. Trampa
 # =============================================================================================
-V.ok(sp.expand((t**2 + 2) + 2 * t + 3) == t**2 + 2 * t + 5 and forma_t(P, 1)[0][b] != 5,
+V.ok(sp.expand((t**2 + 2) + 2 * t + 3) == t**2 + 2 * t + 5 and sol_ab[0][b] != 5
+     and sp.expand(x**2 + 1 / x**2 - ((x + 1 / x)**2 + 2)) != 0,
      "Trampa: con x² + 1/x² = t² + 2 sale t² + 2t + 5, b = 5, que no es la forma correcta")
 V.ok(sp.expand((x + 1 / x)**2 - (x**2 + 2 + 1 / x**2)) == 0, "Trampa: t² = x² + 2 + 1/x², doble producto sumado")
 tt = (x + 1 / x).subs(x, 1)
@@ -220,48 +225,106 @@ V.ok(tt == 2 and P.subs(x, 1) == 9 == (t**2 + 2 * t + 1).subs(t, tt) and (t**2 +
 # =============================================================================================
 # 4. Práctica gemela (practica.tex) y su solución (respuestas.tex)
 # =============================================================================================
-Q = 4 * x**4 - 12 * x**3 + 17 * x**2 - 12 * x + 4
+# Valores esperados de la gemela. Cada condición los compara con lo que sale de Q y cada mensaje se construye con
+# ellos, de modo que ningún mensaje afirma un número que su comprobación no haya probado.
+COEF_G = [4, -12, 17, -12, 4]                          # coeficientes de Q, de x⁴ a x⁰
+A_G, B_G, T_G = -3, sp.Rational(9, 4), sp.Rational(3, 2)  # t² + at + b = 0 y su raíz doble t = T_G
+FAC_G = (2, -3, 2)                                     # Q = (2x² − 3x + 2)²
+RAIZ_G = (3, 7, 4)                                     # x = (3 ± √7 i)/4
+MULT_G = 2                                             # multiplicidad de cada raíz de Q
+N_CAS = 4                                              # casillas del enunciado
+GRADO_G = len(COEF_G) - 1
+
+
+def tx(v):
+    """Un número como se imprime en el texto: signo menos tipográfico."""
+    return str(v).replace("-", "−")
+
+
+def cuad(c2, c1, c0, v):
+    """«c2 v² ± c1 v ± c0» con signos tipográficos."""
+    s = f"{'' if c2 == 1 else c2}{v}²"
+    for cf, pot in ((c1, v), (c0, "")):
+        s += f" {'+' if cf >= 0 else '−'} {abs(cf)}{pot}"
+    return s
+
+
+FAC_P = FAC_G[0] * x**2 + FAC_G[1] * x + FAC_G[2]
+FAC_TXT = cuad(*FAC_G, "x")
+CAS4_TXT = f"({RAIZ_G[0]} ± √{RAIZ_G[1]} i)/{RAIZ_G[2]}"
+CAS4_TEX = rf"\dfrac{{{RAIZ_G[0]} \pm \sqrt{{{RAIZ_G[1]}}}\,i}}{{{RAIZ_G[2]}}}"
+S1, S2 = [(RAIZ_G[0] + s * sp.sqrt(RAIZ_G[1]) * I) / RAIZ_G[2] for s in (1, -1)]
+
+# El polinomio de la gemela se lee del enunciado impreso (practica.tex), no se escribe a mano: si cambia el texto,
+# cambia Q y fallan las comprobaciones siguientes (que cortan el informe en la primera falla de forma o de datos).
+PRACTICA = (Path(__file__).parent / "practica.tex").read_text(encoding="utf-8")
+m_g = re.search(r"\\begin\{VozExamen\}(.*?)\\end\{VozExamen\}", PRACTICA, re.S)
+enun_g = m_g.group(1) if m_g else ""
+# Un único display «… = 0»; la captura no cruza un cierre «\]».
+m_q = re.findall(r"\\\[\s*((?:(?!\\\]).)+?)\s*=\s*0\s*\\\]", enun_g, re.S)
+try:
+    Q = L.a_sympy(m_q[0], {}) if len(m_q) == 1 else sp.Integer(0)
+except Exception:
+    Q = sp.Integer(0)
+casillas_g = re.findall(r"\\casilla\{(\d+)\}", enun_g)
+if not V.ok(len(m_q) == 1 and re.search(r"\$t = x \+ \\dfrac\{1\}\{x\}\$", enun_g) is not None
+            and casillas_g == [str(k) for k in range(1, N_CAS + 1)]
+            and Q.free_symbols == {x} and sp.degree(Q, x) == GRADO_G,
+            f"gemela: el enunciado impreso tiene la forma esperada: t = x + 1/x, un polinomio de grado {GRADO_G} en x "
+            f"igualado a 0 y las casillas 1 a {N_CAS}, en ese orden"):
+    V.fin()
 cq = sp.Poly(Q, x).all_coeffs()
-V.ok(cq == cq[::-1] and Q.subs(x, 0) == 4, "gemela: coeficientes simétricos 4, −12, 17, −12, 4 y x = 0 no es raíz",
-     en=("respuestas", "$P(0) = 4 \\neq 0$"))
-V.ok(sp.expand(Q / x**2 - (4 * (x**2 + 1 / x**2) - 12 * (x + 1 / x) + 17)) == 0,
-     "gemela: Q(x)/x² = 4(x² + 1/x²) − 12(x + 1/x) + 17",
+q0 = Q.subs(x, 0)
+if not V.ok(cq == cq[::-1] == COEF_G and q0 != 0,
+            f"gemela: coeficientes simétricos {', '.join(map(tx, COEF_G))} y x = 0 no es raíz (Q(0) = {q0} ≠ 0)",
+            en=("respuestas", "$P(0) = 4 \\neq 0$")):
+    V.fin()
+c0_, c1_, c2_ = COEF_G[:3]
+V.ok(sp.expand(Q / x**2 - (c0_ * (x**2 + 1 / x**2) + c1_ * (x + 1 / x) + c2_)) == 0,
+     f"gemela: Q(x)/x² = {c0_}(x² + 1/x²) {'+' if c1_ >= 0 else '−'} {abs(c1_)}(x + 1/x) "
+     f"{'+' if c2_ >= 0 else '−'} {abs(c2_)}",
      en=("respuestas", "4\\left(x^2 + \\dfrac{1}{x^2}\\right) - 12\\left(x + \\dfrac{1}{x}\\right) + 17 = 0"))
-ab_g = forma_t(Q, 4)
-V.ok(ab_g == [{a: -3, b: sp.Rational(9, 4)}],
-     "gemela: Q(x) = 4x²(t² + at + b) idénticamente solo para a = −3, b = 9/4 (segundo miembro 0)",
-     en=("respuestas", "t^2 - 3t + \\dfrac{9}{4} = 0"))
+ab_g = forma_t(Q, c0_)
+if not V.ok(ab_g == [{a: A_G, b: B_G}],
+            f"gemela: Q(x) = {c0_}x²(t² + at + b) idénticamente solo para a = {tx(A_G)}, b = {B_G} (segundo miembro 0)",
+            en=("respuestas", "t^2 - 3t + \\dfrac{9}{4} = 0")):
+    V.fin()
 V.confirmar("respuestas", "a", ab_g[0][a])
 V.confirmar("respuestas", "b", ab_g[0][b])
-V.ok(sp.roots(4 * t**2 - 12 * t + 9, t) == {sp.Rational(3, 2): 2} and sp.Abs(sp.Rational(3, 2)) < 2,
-     "gemela: 4t² − 12t + 9 = (2t − 3)², t = 3/2 raíz doble, con |t| < 2 (se conserva la propiedad del problema)",
-     en=("respuestas", "de donde $t = \\dfrac{3}{2}$, raíz doble"))
-V.ok(sp.expand(2 * x * (x + 1 / x - sp.Rational(3, 2))) == 2 * x**2 - 3 * x + 2,
-     "gemela: x + 1/x = 3/2 ⇔ 2x² − 3x + 2 = 0 (por 2x ≠ 0)",
-     en=("respuestas", "\\iff 2x^2 - 3x + 2 = 0"))
-Dg = sp.discriminant(2 * x**2 - 3 * x + 2, x)
-V.confirmar("respuestas", "D", Dg)
-mq = raices(Q)
-S1, S2 = (3 + sp.sqrt(7) * I) / 4, (3 - sp.sqrt(7) * I) / 4
-V.ok(mq == {S1: 2, S2: 2} and sum(mq.values()) == sp.degree(Q, x) and sp.Poly(Q, x).count_roots() == 0,
-     "gemela: Q = (2x² − 3x + 2)² tiene solo las raíces (3 ± √7 i)/4, cada una doble (2 + 2 = 4 = grado), y ninguna real",
-     en=[("respuestas", "x = \\dfrac{3 \\pm \\sqrt{-7}}{4} = \\dfrac{3 \\pm \\sqrt{7}\\,i}{4}"),
-         ("respuestas", "(2x^2 - 3x + 2)^2"), ("respuestas", "$2 + 2 = 4$: no hay otras")])
-V.ok(sp.expand(Q - (2 * x**2 - 3 * x + 2)**2) == 0 and valores_pm(r"\dfrac{3 \pm \sqrt{7}\,i}{4}") == set(mq),
-     "gemela: la casilla ④ «(3 ± √7 i)/4» denota exactamente las soluciones; respuesta única y limpia")
 # «Si se obtuvo…»: los coeficientes de Q(x)/x² en t, sin dividir entre el principal, se deducen de Q
 A_, B_, C_ = sp.symbols("A_ B_ C_")
 sin_div = sp.solve(sp.Poly(sp.expand(Q - x**2 * (A_ * (x + 1 / x)**2 + B_ * (x + 1 / x) + C_)), x).coeffs(),
                    [A_, B_, C_], dict=True)
-V.ok(len(sin_div) == 1 and sin_div[0][A_] == cq[0] == 4 and (sin_div[0][B_], sin_div[0][C_]) == (-12, 9)
-     and (ab_g[0][a], ab_g[0][b]) == (sin_div[0][B_] / sin_div[0][A_], sin_div[0][C_] / sin_div[0][A_])
-     and (ab_g[0][a], ab_g[0][b]) != (-12, 9),
-     "gemela, «Si se obtuvo a = −12 y b = 9»: Q(x) = x²(4t² − 12t + 9), y −12 y 9 son los coeficientes antes de "
-     "dividir entre 4; divididos dan a = −3, b = 9/4")
+SD_G = (c0_, c1_, c2_ - 2 * c0_)                       # x² + 1/x² = t² − 2
+if not V.ok(len(sin_div) == 1 and (sin_div[0][A_], sin_div[0][B_], sin_div[0][C_]) == SD_G
+            and (ab_g[0][a], ab_g[0][b]) == (sin_div[0][B_] / sin_div[0][A_], sin_div[0][C_] / sin_div[0][A_])
+            and (ab_g[0][a], ab_g[0][b]) != (SD_G[1], SD_G[2]),
+            f"gemela, «Si se obtuvo a = {tx(SD_G[1])} y b = {SD_G[2]}»: Q(x) = x²({cuad(*SD_G, 't')}), y {tx(SD_G[1])} "
+            f"y {SD_G[2]} son los coeficientes antes de dividir entre {SD_G[0]}; divididos dan a = {tx(A_G)}, b = {B_G}"):
+    V.fin()
+PT_G = SD_G[0] * t**2 + SD_G[1] * t + SD_G[2]
+V.ok(sp.roots(PT_G, t) == {T_G: 2} and sp.expand(PT_G - (2 * t - 3)**2) == 0 and sp.Abs(T_G) < 2,
+     f"gemela: {cuad(*SD_G, 't')} = (2t − 3)², t = {T_G} raíz doble, con |t| < 2 (se conserva la propiedad del problema)",
+     en=("respuestas", "de donde $t = \\dfrac{3}{2}$, raíz doble"))
+V.ok(sp.expand(FAC_G[0] * x * (x + 1 / x - T_G)) == FAC_P and FAC_P.subs(x, 0) != 0,
+     f"gemela: x + 1/x = {T_G} ⇔ {FAC_TXT} = 0 (por {FAC_G[0]}x ≠ 0; x = 0 no es solución de ninguna)",
+     en=("respuestas", "\\iff 2x^2 - 3x + 2 = 0"))
+Dg = sp.discriminant(FAC_P, x)
+V.confirmar("respuestas", "D", Dg)
+mq = raices(Q)
+if not V.ok(mq == {S1: MULT_G, S2: MULT_G} and sum(mq.values()) == sp.degree(Q, x)
+            and sp.Poly(Q, x).count_roots() == 0 and sp.expand(Q - FAC_P**2) == 0,
+            f"gemela: Q = ({FAC_TXT})² tiene solo las raíces {CAS4_TXT}, cada una doble "
+            f"({MULT_G} + {MULT_G} = {2 * MULT_G} = grado), y ninguna real",
+            en=[("respuestas", "x = \\dfrac{3 \\pm \\sqrt{-7}}{4} = \\dfrac{3 \\pm \\sqrt{7}\\,i}{4}"),
+                ("respuestas", "(2x^2 - 3x + 2)^2"), ("respuestas", "$2 + 2 = 4$: no hay otras")]):
+    V.fin()
+V.ok(valores_pm(CAS4_TEX) == set(mq),
+     f"gemela: la casilla ④ «{CAS4_TXT}» denota exactamente las soluciones; respuesta única y limpia")
 s1, s2 = list(mq)
 V.ok(all(sp.simplify(sp.Abs(r) - 1) == 0 for r in mq) and sp.simplify(s1 * s2 - 1) == 0
      and sp.simplify(sp.conjugate(s1) - s2) == 0 and not s1.is_real and set(mq).isdisjoint(set(mult)),
      "gemela: raíces de módulo 1, inversas entre sí (producto 1) y conjugadas, distintas de las del problema")
-V.clave_ajena([0, ab_g[0][a], ab_g[0][b], r"\dfrac{3 \pm \sqrt{7}\,i}{4}"])
+V.clave_ajena([0, ab_g[0][a], ab_g[0][b], CAS4_TEX])
 
 V.fin()

@@ -16,6 +16,7 @@ V.fin() comprueba solo cada renglón con los valores «% verif» de los .tex; aq
 Uso:  python contenido/reconstrucciones/R2021-1-4/verificar.py      (código de salida 0 = verde)
 """
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -57,14 +58,14 @@ def primos_hasta(L):
 # =============================================================================================
 N = 2021
 V.ok(44**2 == 1936 < N < 2025 == 45**2 and 44 < sp.sqrt(N) < 45 and sp.sqrt(N).is_irrational,
-     "44² = 1936 < 2021 < 2025 = 45² y √2021 no es entero",
+     f"44² = 1936 < {N} < 2025 = 45² y √{N} no es entero",
      en=("solucion", "44 < \\sqrt{2021} < 45"))
 c1 = menor_entero_mayor_que_raiz(N)
 V.ok(c1 == 45 == math.isqrt(N) + 1 and c1 > sp.sqrt(N) and (c1 - 1) < sp.sqrt(N),
-     "casilla ①: 45 es el menor entero mayor que √2021 (44 queda por debajo de la raíz)",
+     f"casilla ①: {c1} es el menor entero mayor que √{N} ({c1 - 1} queda por debajo de la raíz)",
      en=("solucion", "Casilla \\cnum{1}: $45$"))
 V.ok(45**2 - N == 4 == 2**2 and N == (45 - 2) * (45 + 2) == 43 * 47 and sp.factorint(N) == {43: 1, 47: 1},
-     "2021 = 45² − 2² = (45 − 2)(45 + 2) = 43 · 47, con factorización en primos {43, 47}",
+     f"{N} = 45² − 2² = (45 − 2)(45 + 2) = 43 · 47, con factorización en primos {{43, 47}}",
      en=("solucion", "2025 - 4 = 45^2 - 2^2"))
 V.ok(43 == 2 * 21 + 1 == 3 * 14 + 1 == 5 * 8 + 3 and 47 == 2 * 23 + 1 == 3 * 15 + 2 == 5 * 9 + 2
      and all(43 % p and 47 % p for p in (2, 3, 5)),
@@ -81,7 +82,7 @@ V.ok(sp.primefactors(N) == [43, 47]
      en=("solucion", "Si un primo $p$ divide a $43 \\cdot 47$"))
 c2 = menor_divisor_primo(N)
 V.ok(c2 == 43 == min(sp.primefactors(N)) and sp.isprime(c2) and c2 < 47,
-     "casilla ②: el menor divisor de 2021 mayor que 1 es 43, y es primo",
+     f"casilla ②: el menor divisor de {N} mayor que 1 es {c2}, y es primo",
      en=("solucion", "Casilla \\cnum{2}: $43$"))
 V.clave([c1, c2])
 
@@ -96,7 +97,7 @@ V.ok(sp.expand((m - s) * (m + s) - (m**2 - s**2)) == 0
 ok_fermat, ok_par = True, True
 for N_ in range(3, 4002, 2):
     m_ = menor_entero_mayor_que_raiz(N_)
-    ok_fermat &= (m_ - 1) ** 2 <= N_ < m_**2
+    ok_fermat &= m_ == math.isqrt(N_) + 1 and (m_ - 1) ** 2 <= N_ < m_**2
     while not es_cuadrado(m_**2 - N_):
         m_ += 1
     s_ = math.isqrt(m_**2 - N_)
@@ -134,8 +135,8 @@ V.ok(m1 == 2 > sp.Rational(1 + 1, 2)
      "generalización, hipótesis n ≥ 3: con n = 1 el menor m con m² > 1 es 2 > (n + 1)/2 = 1, y para todo m ≥ 2 "
      "se tiene (m − 1)² < m² − 1 < m² (diferencias 2(m − 1) > 0 y 1), de modo que m² − 1 nunca es un cuadrado")
 V.ok(ok_par and menor_divisor_primo(2022) == 2, "generalización: si n es par, el menor primo divisor es 2 (n = 2 a 4000)")
-V.ok((45 - 1)**2 <= N < 45**2 and N == 45**2 - 2**2 and es_cuadrado(45**2 - N),
-     "generalización, caso del problema: m = 45 cumple (m − 1)² ≤ 2021 < m² y m² − n = 4 = 2²")
+V.ok((45 - 1)**2 <= N < 45**2 and N == 45**2 - 2**2,
+     f"generalización, caso del problema: m = 45 cumple (m − 1)² ≤ {N} < m² y m² − n = 4 = 2²")
 # Hipótesis 1 (m² − n cuadrado con m pequeño): 2019 = 3 · 673
 o19 = OFICIALES["B2019-1-1"]
 V.ok("2019" in o19["enunciado"] and o19["clave"].replace(" ", "") == "4|2696",
@@ -156,21 +157,21 @@ V.ok(2009 == 45**2 - 4**2 == (45 - 4) * (45 + 4) == 41 * 49 and sp.factorint(200
 V.ok(sp.isprime(41) and not sp.isprime(49) and 49 == 7**2 and 2009 == 7**2 * 41,
      "hipótesis 2: m − s = 41 es primo, pero m + s = 49 = 7² no lo es",
      en=("solucion", "$m - s = 41$ es primo, pero"))
-V.ok(menor_divisor_primo(2009) == 7 and 7 < 41 and min(sp.primefactors(2009)) != 41,
+V.ok(menor_divisor_primo(2009) == min(sp.primefactors(2009)) == 7 and 2009 % 41 == 0,
      "hipótesis 2: el menor primo divisor de 2009 es 7, no m − s = 41",
      en=("solucion", "El menor primo que divide a $2009$ es $7$"))
 
 # 2.2 Método directo y método general
 V.ok(45**2 - N == 4 == 2**2 and N == 43 * 47 and sp.isprime(43) and sp.isprime(47) and menor_divisor_primo(N) == 43,
-     "método directo: 45² − 2021 = 2², 2021 = 43 · 47 con 43 y 47 primos, y el menor primo divisor es 43")
+     f"método directo: 45² − {N} = 2², {N} = 43 · 47 con 43 y 47 primos, y el menor primo divisor es {menor_divisor_primo(N)}")
 cota = [p for p in primos_hasta(60) if p * p <= N]
 V.ok(math.isqrt(N) == 44 and not sp.isprime(44) and max(cota) == 43 and len(cota) == 14 and 45**2 > N,
-     "método general: p² ≤ 2021 < 45² da p ≤ 44, y como 44 no es primo p ≤ 43; los candidatos son los 14 primos hasta 43")
+     f"método general: p² ≤ {N} < 45² da p ≤ {math.isqrt(N)}, y como {math.isqrt(N)} no es primo p ≤ {max(cota)}; "
+     f"los candidatos son los {len(cota)} primos hasta {max(cota)}")
 divs = [(p, N // p, N % p) for p in cota]
-V.ok(all(r != 0 for p, q, r in divs if p < 43) and divs[-1] == (43, 47, 0) and len(divs) == 14
-     and [d[2] for d in divs] == [1, 2, 1, 5, 8, 6, 15, 7, 20, 20, 6, 23, 12, 0],
-     "método general: los restos de dividir 2021 entre los primos hasta 43 son 1, 2, 1, 5, 8, 6, 15, 7, 20, 20, 6, 23, 12 y 0; "
-     "el primero nulo es el de 43",
+V.ok(divs[-1] == (43, 47, 0) and [d[2] for d in divs] == [1, 2, 1, 5, 8, 6, 15, 7, 20, 20, 6, 23, 12, 0],
+     f"método general: los restos de dividir {N} entre los primos hasta {cota[-1]} son "
+     f"{', '.join(str(d[2]) for d in divs[:-1])} y {divs[-1][2]}; el primero nulo es el de {divs[-1][0]}",
      en=[("solucion", "2 \\cdot 1010 + 1 = 3 \\cdot 673 + 2"), ("solucion", "= 7 \\cdot 288 + 5"),
          ("solucion", "= 17 \\cdot 118 + 15"), ("solucion", "= 29 \\cdot 69 + 20"),
          ("solucion", "= 41 \\cdot 49 + 12 = 43 \\cdot 47 + 0")])
@@ -184,8 +185,8 @@ for q in range(4, 6001):
 V.ok(spf_ok, "el menor primo divisor p de un compuesto q cumple p ≤ q/p, es decir, p² ≤ q (q de 4 a 6000)")
 V.ok(sp.isprime(2027) and menor_divisor_primo(2027) == 2027 and 2027**2 > 2027
      and 47**2 == 2209 > N and 47 in sp.primefactors(N),
-     "hipótesis «compuesto»: si q = 2027 es primo, su único primo divisor es q y q² > q; "
-     "y el otro primo divisor de 2021, 47, cumple 47² = 2209 > 2021",
+     f"hipótesis «compuesto»: si q = 2027 es primo, su único primo divisor es q y q² > q; "
+     f"y el otro primo divisor de {N}, 47, cumple 47² = {47**2} > {N}",
      en=("solucion", "$47^2 = 2209 > 2021$"))
 oB = OFICIALES["B2012-1-5"]
 A_ = sp.Symbol("A_")
@@ -201,17 +202,20 @@ V.ok(menor_entero_mayor_que_raiz(2025) == 46 == math.isqrt(2025) + 1 and sp.sqrt
 # 3. Trampa
 # =============================================================================================
 V.ok(round(float(sp.sqrt(N)), 2) == 44.96 and math.isqrt(N) == 44 and 44**2 == 1936 < N and 44 < sp.sqrt(N),
-     "Trampa: √2021 ≈ 44.96 y su parte entera es 44, que queda por debajo de la raíz (44² = 1936 < 2021)")
+     f"Trampa: √{N} ≈ {round(float(sp.sqrt(N)), 2)} y su parte entera es {math.isqrt(N)}, que queda por debajo de la "
+     f"raíz ({math.isqrt(N)}² = {math.isqrt(N)**2} < {N})")
 V.ok(all(N % p != 0 for p in (2, 3, 5, 7)) and N == 2 * 1010 + 1 == 3 * 673 + 2 == 5 * 404 + 1 == 7 * 288 + 5
      and not sp.isprime(N),
-     "Trampa: 2021 no es múltiplo de 2, 3, 5 ni 7, pero no es primo; la conclusión «2021 es primo» es falsa")
-V.ok(cota[-1] == 43 and N % 43 == 0 and 7 < 43 and 43 * 47 == N,
-     "Trampa: el criterio exige probar hasta 43 (el mayor primo con p² ≤ 2021), y 43 divide a 2021")
+     f"Trampa: {N} no es múltiplo de 2, 3, 5 ni 7, pero no es primo; la conclusión «{N} es primo» es falsa")
+V.ok(cota[-1] == 43 and N % 43 == 0 and 43 * 47 == N,
+     f"Trampa: el criterio exige probar hasta {cota[-1]} (el mayor primo con p² ≤ {N}), y {cota[-1]} divide a {N}")
 
 # =============================================================================================
 # 4. Lo que te llevas (una comprobación y un contraejemplo por hipótesis)
 # =============================================================================================
-reg1 = all(menor_entero_mayor_que_raiz(k) == math.isqrt(k) + 1 and math.isqrt(k)**2 <= k < (math.isqrt(k) + 1)**2
+# para cada n hay un único j con j² ≤ n < (j + 1)², buscado entre todos los candidatos, y el entero pedido es j + 1
+reg1 = all(menor_entero_mayor_que_raiz(k) == math.isqrt(k) + 1
+           and [j for j in range(80) if j * j <= k < (j + 1)**2] == [menor_entero_mayor_que_raiz(k) - 1]
            for k in range(1, 6001))
 V.ok(reg1 and menor_entero_mayor_que_raiz(2025) == 46 and math.ceil(sp.sqrt(2025)) == 45 != 46,
      "regla 1: k² ≤ n < (k + 1)² da k + 1 para n de 1 a 6000, también con n = k² (el redondeo hacia arriba daría 45 "
@@ -220,8 +224,8 @@ V.ok(reg1 and menor_entero_mayor_que_raiz(2025) == 46 and math.ceil(sp.sqrt(2025
 k_ = sp.Rational(89, 2)
 V.ok(k_**2 <= N < (k_ + 1)**2 and k_**2 == sp.Rational(7921, 4) and not (k_ + 1).is_integer
      and k_ + 1 != menor_entero_mayor_que_raiz(N) == 45,
-     "regla 1, hipótesis «k entero»: k = 89/2 cumple 1980.25 ≤ 2021 < 2070.25 y k + 1 = 45.5 no es el menor "
-     "entero mayor que √2021, que es 45")
+     f"regla 1, hipótesis «k entero»: k = 89/2 cumple {float(k_**2)} ≤ {N} < {float((k_ + 1)**2)} y k + 1 = {float(k_ + 1)} "
+     f"no es el menor entero mayor que √{N}, que es {menor_entero_mayor_que_raiz(N)}")
 V.ok(sp.expand((m - s) * (m + s) - m**2 + s**2) == 0 and sp.factorint(2009) == {7: 2, 41: 1}
      and min(sp.primefactors(2009)) == 7 != 41 and not sp.isprime(49)
      and min(sp.primefactors(N)) == 43 and sp.isprime(43) and sp.isprime(47),
@@ -233,37 +237,54 @@ V.ok(spf_ok and sp.isprime(2027) and menor_divisor_primo(2027)**2 > 2027,
 # =============================================================================================
 # 5. Práctica gemela (practica.tex) y su solución (respuestas.tex)
 # =============================================================================================
-G = 1517
+# El dato de la gemela se lee del enunciado impreso (practica.tex), sin copiarlo a mano: si cambia el texto, cambia G.
+PRACTICA = "\n".join(r for r in (Path(__file__).parent / "practica.tex").read_text(encoding="utf-8").splitlines()
+                     if not r.lstrip().startswith("%"))
+forma = re.search(r"smallest integer that is larger than \$\\sqrt\{(\d+)\}\$ is \\casilla\{1\}, "
+                  r"and the smallest prime number that divides \$(\d+)\$ evenly is \\casilla\{2\}\.", PRACTICA)
+if not V.ok(forma is not None and forma.group(1) == forma.group(2) and PRACTICA.count("\\casilla{") == 2,
+            "gemela: el enunciado impreso de practica.tex tiene la forma «el menor entero mayor que √G es ① y el menor "
+            "primo que divide a G es ②», con el mismo G en las dos frases y solo dos casillas"):
+    V.fin()   # sin la forma esperada no hay dato que verificar: la verificación termina aquí con falla
+G = int(forma.group(1))
 g1, g2 = menor_entero_mayor_que_raiz(G), menor_divisor_primo(G)
-V.ok(G % 2 == 1 and not es_cuadrado(G) and G == 39**2 - 2**2 == 37 * 41 and sp.factorint(G) == {37: 1, 41: 1}
-     and 45**2 - N == 39**2 - G == 4 and sp.isprime(37) and sp.isprime(41),
-     "gemela: igual esqueleto que el problema: número impar a 4 = 2² del cuadrado perfecto siguiente "
-     "(1521 − 1517 = 4 = 2025 − 2021), con los dos factores de la diferencia de cuadrados primos")
-V.ok(38**2 == 1444 < G < 1521 == 39**2 and 38 < sp.sqrt(G) < 39 and g1 == 39 == math.isqrt(G) + 1,
-     "gemela: 38² = 1444 < 1517 < 1521 = 39², y el menor entero mayor que √1517 es 39",
-     en=("respuestas", "Casilla \\cnum{1}: $39$"))
-V.ok(G == 1521 - 4 == 39**2 - 2**2 == (39 - 2) * (39 + 2) == 37 * 41,
-     "gemela: 1517 = 39² − 2² = 37 · 41",
-     en=("respuestas", "1521 - 4 = 39^2 - 2^2"))
-V.ok(37 == 2 * 18 + 1 == 3 * 12 + 1 == 5 * 7 + 2 and 41 == 2 * 20 + 1 == 3 * 13 + 2 == 5 * 8 + 1
-     and all(37 % p and 41 % p for p in (2, 3, 5)),
-     "gemela: 37 y 41 no son múltiplos de 2, 3 ni 5 (restos no nulos)",
+S0 = math.isqrt(g1**2 - G)                      # s con G = g1² − s², cuando g1² − G es un cuadrado
+P1, P2 = g1 - S0, g1 + S0                       # los dos factores de la diferencia de cuadrados
+i1 = math.isqrt(G)                              # parte entera de √G, por otro método que la búsqueda de g1
+raiz2 = round(float(sp.sqrt(G)), 2)
+if not V.ok(G % 2 == 1 and not es_cuadrado(G) and es_cuadrado(g1**2 - G) and g1**2 - G == 4 == 45**2 - N
+            and S0 == 2 and sp.factorint(G) == {P1: 1, P2: 1} and sp.isprime(P1) and sp.isprime(P2),
+            f"gemela: igual esqueleto que el problema: número impar a 4 = 2² del cuadrado perfecto siguiente "
+            f"({g1**2} − {G} = 4 = {45**2} − {N}), con los dos factores de la diferencia de cuadrados primos "
+            f"({P1} y {P2})"):
+    V.fin()   # sin el esqueleto, los cálculos siguientes (restos, cotas) no describen la gemela
+V.ok(i1**2 < G < (i1 + 1)**2 and g1 == i1 + 1 and g1 - 1 < sp.sqrt(G) < g1,
+     f"gemela: {i1}² = {i1**2} < {G} < {(i1 + 1)**2} = {i1 + 1}², y el menor entero mayor que √{G} es {g1}",
+     en=[("respuestas", f"{i1}^2 = {i1**2} < {G} < {(i1 + 1)**2} = {i1 + 1}^2"),
+         ("respuestas", f"Casilla \\cnum{{1}}: ${g1}$")])
+V.ok(G == g1**2 - 2**2 == (g1 - 2) * (g1 + 2) and (P1, P2) == (g1 - 2, g1 + 2),
+     f"gemela: {G} = {g1}² − 2² = {P1} · {P2}",
+     en=("respuestas", f"{g1**2} - 4 = {g1}^2 - 2^2"))
+V.ok([P1 % d for d in (2, 3, 5)] == [1, 1, 2] and [P1 // d for d in (2, 3, 5)] == [18, 12, 7]
+     and [P2 % d for d in (2, 3, 5)] == [1, 2, 1] and [P2 // d for d in (2, 3, 5)] == [20, 13, 8]
+     and all(P1 % d and P2 % d for d in (2, 3, 5)),
+     f"gemela: {P1} y {P2} no son múltiplos de 2, 3 ni 5 (restos no nulos)",
      en=[("respuestas", "2 \\cdot 18 + 1 = 3 \\cdot 12 + 1 = 5 \\cdot 7 + 2"),
          ("respuestas", "2 \\cdot 20 + 1 = 3 \\cdot 13 + 2 = 5 \\cdot 8 + 1")])
-V.ok([p for p in primos_hasta(41) if p * p <= 41] == [2, 3, 5] and 7**2 == 49 > 41 and sp.isprime(37) and sp.isprime(41),
-     "gemela: los primos p con p² ≤ 41 son 2, 3 y 5 y 37 y 41 son primos",
-     en=("respuestas", "$7^2 = 49 > 41$: basta probar"))
-V.ok(sp.primefactors(G) == [37, 41]
-     and all(((37 * 41) % p == 0) == (37 % p == 0 or 41 % p == 0) for p in primos_hasta(G)),
-     "gemela: los únicos primos que dividen a 1517 son 37 y 41",
-     en=("respuestas", "Si un primo $p$ divide a $37 \\cdot 41$"))
-V.ok(g2 == 37 == min(sp.primefactors(G)) and sp.isprime(g2) and g2 < 41,
-     "gemela: el menor divisor de 1517 mayor que 1 es 37, y es primo (respuesta única)",
-     en=("respuestas", "Casilla \\cnum{2}: $37$"))
-V.ok(g1 == 39 and g2 == 37 and (g1, g2) != (c1, c2),
-     "gemela: respuesta limpia (39, 37), distinta de la del problema (45, 43)")
-V.ok(math.isqrt(G) == 38 and 38**2 == 1444 < G and round(float(sp.sqrt(G)), 2) == 38.95,
-     "gemela, «Si se obtuvo ① igual a 38»: es la parte entera de √1517 ≈ 38.95, que queda por debajo de la raíz")
+V.ok([p for p in primos_hasta(P2) if p * p <= P2] == [2, 3, 5] and 7**2 == 49 > P2 and sp.isprime(P1) and sp.isprime(P2),
+     f"gemela: los primos p con p² ≤ {P2} son 2, 3 y 5 (7² = 49 > {P2}) y {P1} y {P2} son primos",
+     en=("respuestas", f"$7^2 = 49 > {P2}$: basta probar"))
+V.ok(sp.primefactors(G) == [P1, P2]
+     and all(((P1 * P2) % p == 0) == (P1 % p == 0 or P2 % p == 0) for p in primos_hasta(G)),
+     f"gemela: los únicos primos que dividen a {G} son {P1} y {P2}",
+     en=("respuestas", f"Si un primo $p$ divide a ${P1} \\cdot {P2}$"))
+V.ok(g2 == P1 == min(sp.primefactors(G)) and sp.isprime(g2) and g2 < P2,
+     f"gemela: el menor divisor de {G} mayor que 1 es {g2}, y es primo (respuesta única)",
+     en=("respuestas", f"Casilla \\cnum{{2}}: ${g2}$"))
+V.ok((g1, g2) != (c1, c2),
+     f"gemela: respuesta limpia ({g1}, {g2}), distinta de la del problema ({c1}, {c2})")
+V.ok(i1 == g1 - 1 == 38 and (g1 - 1)**2 == 1444 < G and raiz2 == 38.95,
+     f"gemela, «Si se obtuvo ① igual a {i1}»: es la parte entera de √{G} ≈ {raiz2}, que queda por debajo de la raíz")
 V.clave_ajena([g1, g2])
 
 V.fin()

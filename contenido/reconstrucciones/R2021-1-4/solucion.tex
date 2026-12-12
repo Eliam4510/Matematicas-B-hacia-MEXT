@@ -41,6 +41,8 @@ El cuadrado $45^2 = 2025$ queda a $4$ de $2021$, y eso lo factoriza:
 \F{El menor primo que divide a $2009$ es $7$, no $41$}{$7 < 41$}
 \end{Cuenta}
 
+\Apartado{La matemática detrás}Basta probar los primos con $p^2 \le q$ porque el menor primo divisor $p$ de un compuesto $q$, escrito $q = pe$ con $e$ entero, cumple $p \le e$: como $q$ es compuesto, $q \ne p$, así que $e > 1$ y $e$ tiene algún divisor primo, que divide a $q$ y es, por tanto, mayor o igual que $p$; así, $e \ge p$ y $p^2 \le pe = q$. La condición «compuesto» importa: si $q$ es primo, su único primo divisor es $q$ y $q^2 > q$. Tampoco vale para los demás primos divisores: $47^2 = 2209 > 2021$. Es el mismo criterio que se aplica en \VerProblema{B2019-1-1} para decidir si un número es primo. La diferencia de cuadrados con que se descompone $2021$ es la misma que descompone el trinomio $n^2 - 18n + 77 = (n - 9)^2 - 2^2$ de \VerProblema{B2012-1-5}, con $A = n - 9$ y $B = 2$; allí $n$ designa la incógnita de ese problema, no el entero impar de la Generalización. Por último, «mayor que» es estricto: con $2025 = 45^2$ la raíz es exacta, $\sqrt{2025} = 45$, y el menor entero mayor que ella es $46$, no $45$.
+
 \Apartado{Método directo y método general}
 % verif: limpiar
 \begin{MetodoDirecto}{Método directo}{≈ 1 min · $n$ impar con $m^2 - n$ cuadrado perfecto pequeño}
@@ -56,8 +58,6 @@ La casilla \cnum{1} da la cota. Si $2021$ es compuesto, su menor primo divisor $
 \F{\Sig{= 41 \cdot 49 + 12 = 43 \cdot 47 + 0}}{resto nulo solo en 43: el primer primo que divide a 2021}
 \end{Cuenta}
 Son catorce divisiones, y un error en cualquiera falsea la conclusión, frente a una sola factorización. Sirve para cualquier entero mayor que $1$, también para decidir si es primo, y no exige que esté cerca de un cuadrado.
-
-\Apartado{La matemática detrás}Basta probar los primos con $p^2 \le q$ porque el menor primo divisor $p$ de un compuesto $q$, escrito $q = pe$ con $e$ entero, cumple $p \le e$: como $q$ es compuesto, $q \ne p$, así que $e > 1$ y $e$ tiene algún divisor primo, que divide a $q$ y es, por tanto, mayor o igual que $p$; así, $e \ge p$ y $p^2 \le pe = q$. La condición «compuesto» importa: si $q$ es primo, su único primo divisor es $q$ y $q^2 > q$. Tampoco vale para los demás primos divisores: $47^2 = 2209 > 2021$. Es el mismo criterio que se aplica en \VerProblema{B2019-1-1} para decidir si un número es primo. La diferencia de cuadrados con que se descompone $2021$ es la misma que descompone el trinomio $n^2 - 18n + 77 = (n - 9)^2 - 2^2$ de \VerProblema{B2012-1-5}, con $A = n - 9$ y $B = 2$; allí $n$ designa la incógnita de ese problema, no el entero impar de la Generalización. Por último, «mayor que» es estricto: con $2025 = 45^2$ la raíz es exacta, $\sqrt{2025} = 45$, y el menor entero mayor que ella es $46$, no $45$.
 \end{Discusion}
 
 % verif: limpiar
