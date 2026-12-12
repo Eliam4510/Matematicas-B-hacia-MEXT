@@ -1,0 +1,79 @@
+% =====================================================================
+%  Cara B · R4 · MEXT 2021 · Sección 1 · Pregunta 5 (R2021-1-5) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: es álgebra (ESTANDAR §9).
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+% verif dato: a_n = Rational(3, 2)**(n - 1)
+\begin{Estrategia}
+El enunciado da una sucesión geométrica y los datos $\log_{10} 2$ y $\log_{10} 3$, y pide el primer término que pasa de $1000 = 10^3$: es la lectura del orden de magnitud con logaritmos decimales (\VerHerramienta{LOG.DIG}). MEXT evalúa si se escribe el término general $a_n = 1.5^{n-1}$, con exponente $n - 1$ porque $a_1 = 1$, y si se pasa a logaritmos (\VerHerramienta{LOG.INEC}) para que \idea{el exponente quede multiplicando} (\VerHerramienta{LOG.PROP}). Como $1.5 = 3/2$, $\log_{10} 1.5 = \log_{10} 3 - \log_{10} 2$ sale de los datos, y la desigualdad $(n - 1)\log_{10} 1.5 > 3$ da el menor $n$. Al final se certifica que el redondeo de cuatro decimales no cambia la respuesta.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: n = 19
+\begin{Cuenta}
+\F{El término general es $a_n = 1 \cdot 1.5^{n-1} = 1.5^{n-1}$}{desde $a_1 = 1$ se multiplica por la razón $n - 1$ veces}
+\F{Como $1.5 > 1$, $a_{n+1} = 1.5\,a_n > a_n$: la sucesión es estrictamente creciente, y si $a_j > 1000$, también $a_n > 1000$ para todo $n \ge j$}{términos positivos y razón mayor que $1$: el primer $n$ que pasa de $1000$ no se vuelve a perder}
+\F{\M{a_n > 1000 \iff (n - 1)\log_{10} 1.5 > \log_{10} 1000 = 3}}{$\log_{10}$ creciente (\VerHerramienta{LOG.INEC}); logaritmo de una potencia (\VerHerramienta{LOG.PROP})}
+\F{\Ini{\log_{10} 1.5}{= \log_{10}\dfrac{3}{2}}}{$1.5 = 3/2$}
+\F{\Sig{= \log_{10} 3 - \log_{10} 2}}{logaritmo de un cociente (\VerHerramienta{LOG.PROP})}
+\F{\Sig{\approx 0.4771 - 0.3010 = 0.1761}}{valores dados}
+\F{\M{n - 1 > \dfrac{3}{0.1761} \approx 17.04}}{se divide entre $0.1761 > 0$: el sentido se conserva}
+\F{$17 \cdot 0.1761 = 2.9937 < 3 < 3.1698 = 18 \cdot 0.1761$: el exponente $17$ no basta y el $18$ sí, de modo que $n - 1 = 18$ y $n = 19$}{el menor entero mayor que $17.04$ es $18$}
+\end{Cuenta}
+\Entrada{Certificación del redondeo.}Cada dato de cuatro decimales tiene un error de como mucho $0.00005$, y la diferencia $\log_{10} 3 - \log_{10} 2$ acumula hasta $0.0001$. Basta que $17$ y $18$ sigan a cada lado de $3/\log_{10} 1.5$ para todos los valores compatibles con los datos.
+\begin{Cuenta}
+\F{$0.30095 \le \log_{10} 2 < 0.30105$ y $0.47705 \le \log_{10} 3 < 0.47715$}{error $\le 0.00005$ por dato}
+\F{\M{0.1760 < \log_{10} 3 - \log_{10} 2 < 0.1762}}{se resta de la cota inferior de $\log_{10} 3$ la superior de $\log_{10} 2$, y al revés}
+\F{$17 \cdot 0.1762 = 2.9954 < 3 < 3.168 = 18 \cdot 0.1760$}{con la cota mayor $17$ aún no llega a $3$; con la menor, $18$ ya lo pasa}
+\end{Cuenta}
+El resultado $n = 19$ no depende del redondeo: para todo valor de $\log_{10} 1.5$ compatible con los datos, $17\log_{10} 1.5 < 3 < 18\log_{10} 1.5$.
+\end{Solucion}
+
+\Respuesta{\Valor{1}{19}}
+
+\begin{Discusion}
+\Apartado{Generalización}Sean $a_1 > 0$ el primer término, $r > 1$ la razón y $M \ge a_1$ el umbral. El mismo cálculo da el menor $n$ con $a_n = a_1 r^{n-1} > M$:
+% verif: limpiar
+% verif dato: x = log(M/a_1, r)
+\begin{Cuenta}
+\F{\M{a_1 r^{n-1} > M \iff (n - 1)\log_{10} r > \log_{10}\dfrac{M}{a_1}}}{$\log_{10}$ estrictamente creciente; $a_1 > 0$}
+\F{\M{n - 1 > \dfrac{\log_{10}(M/a_1)}{\log_{10} r} = \log_r\dfrac{M}{a_1} = x}}{$\log_{10} r > 0$ porque $r > 1$: el sentido se conserva}
+\F{El menor entero mayor que $x$ es $\lfloor x \rfloor + 1$, de donde $n = \lfloor x \rfloor + 2$}{vale también si $x$ es entero, pues la desigualdad es estricta}
+\F{Aquí, $a_1 = 1$, $r = \frac{3}{2}$ y $M = 1000$: $x = \log_{3/2} 1000 \approx 17.04$ y $n = 17 + 2 = 19$}{coincide con la Solución}
+\end{Cuenta}
+Las hipótesis cuentan. Si $M < a_1$, el primer término ya supera $M$ y $n = 1$, que la fórmula no siempre da: con $a_1 = 1$, $r = \frac{3}{2}$ y $M = \frac{1}{2}$ daría $\lfloor \log_{3/2} \frac{1}{2} \rfloor + 2 = 0$. Si $0 < r < 1$, la sucesión decrece y puede no existir tal $n$: con $a_1 = 1$, $r = \frac{2}{3}$ y $M = 1000$, $a_n \le 1$ para todo $n$ y ningún término pasa de $M$. Aquí ningún $a_n$ vale exactamente $1000$: $a_n = 1000$ equivaldría a $3^{n-1} = 1000 \cdot 2^{n-1}$, y para $n \ge 2$ el primer miembro es impar y el segundo, par, mientras que $a_1 = 1$. Con «$\ge$» en lugar de «$>$» la respuesta sería la misma.
+
+\Apartado{La matemática detrás}Los logaritmos de los términos de una sucesión geométrica forman una sucesión aritmética: $\log_{10} a_n = (n - 1)\log_{10} 1.5$, de diferencia $\log_{10} 1.5 \approx 0.1761$. El problema pregunta cuándo esa progresión aritmética rebasa $3$. Es la lectura del número de cifras con logaritmos (\VerHerramienta{LOG.DIG}), que vale para todo real positivo: $\lfloor \log_{10} a_n \rfloor \ge 3$ equivale a $a_n \ge 10^3$, es decir, a que la parte entera de $a_n$ tenga al menos $4$ cifras. Además, cada $1/0.1761 \approx 5.68$ términos el valor se multiplica por $10$. Es la misma herramienta que da el número de cifras de $6^{100}$ en \VerProblema{B2019-1-6}, con el exponente como incógnita en lugar de dato.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · $\log_{10} r$ sale de los datos y $3/\log_{10} r$ queda lejos de un entero}
+Con $a_n = 1.5^{n-1}$ y $\log_{10} 1.5 \approx 0.1761$, el cociente $3/0.1761 \approx 17.04$ queda a $0.04$ del entero $17$, y el error de los datos lo mueve unos $0.01$: $n - 1 = 18$ y $n = 19$.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · sin logaritmos ni datos, con cuadrados sucesivos}
+Si el cociente cae cerca de un entero y los datos no deciden, se calculan las potencias:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{1.5^2 = 2.25,\quad 1.5^4 = 2.25^2 = 5.0625}}{cuadrados sucesivos}
+\F{\M{1.5^8 = 5.0625^2 = 25.62890625}}{el cuadrado de $5 + 0.0625$ es $25 + 0.625$ más $0.00390625$: todavía exacto}
+\F{\M{1.5^{16} = 25.62890625^2 \approx 656.84}}{se sigue elevando al cuadrado y se redondea a centésimas}
+\F{\M{1.5^{17} \approx 656.84 \cdot 1.5 = 985.26 < 1000}}{$a_{18} = 1.5^{17}$ aún no pasa de $1000$}
+\F{\M{1.5^{18} \approx 985.26 \cdot 1.5 \approx 1477.9 > 1000}}{$a_{19} = 1.5^{18}$ ya lo pasa}
+\end{Cuenta}
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{El término general es $a_n = 1.5^n$; entonces $n \cdot 0.1761 > 3$, $n > 17.04$ y el menor entero es $n = 18$.}
+\DondeError{El primer término es $a_1 = 1 = 1.5^0$, no $1.5$: el exponente es $n - 1$. Con $n = 18$, $a_{18} = 1.5^{17} \approx 985.3 < 1000$, y todavía no se ha pasado de $1000$.}
+\Comprobacion{Evaluar la fórmula en $n = 1$: debe dar el primer término, $1$. La fórmula $1.5^n$ da $1.5$; la fórmula $1.5^{n-1}$ da $1$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla En una sucesión geométrica de primer término $a_1 > 0$ y razón $r > 1$, $a_n = a_1 r^{n-1}$ crece, y si $M \ge a_1$, el menor $n$ con $a_n > M$ es $n = \lfloor \log_r (M/a_1) \rfloor + 2$ (el exponente es $n - 1$). Si $M < a_1$, es $n = 1$; si $0 < r < 1$, puede no existir.
+\Regla Con datos de cuatro decimales, cada uno con un error de como mucho $0.00005$: si $r = p/q$, con $p > 0$ y $q > 0$, y los valores $\log_{10} p$ y $\log_{10} q$ son datos, entonces $\log_{10} r = \log_{10} p - \log_{10} q$ tiene error $\le 0.0001$; y si $r = 3^k/2$, con $k \ge 1$ entero, entonces $\log_{10} r = k\log_{10} 3 - \log_{10} 2$ tiene error $\le (k + 1) \cdot 0.00005$.
+\Regla Si $r > 1$, $M \ge a_1 > 0$, $0 < L_{\min} < \log_{10} r < L_{\max}$, $c = \log_{10}(M/a_1)$ y un entero $m \ge 1$ cumple $(m - 1)L_{\max} \le c \le m L_{\min}$, entonces $m$ es el menor entero con $m\log_{10} r > c$, y $n = m + 1$ es el menor con $a_n > M$, para cualquier valor de $\log_{10} r$ entre las cotas; si ningún $m$ lo cumple, los datos pueden no decidir.
+\end{LoQueTeLlevas}

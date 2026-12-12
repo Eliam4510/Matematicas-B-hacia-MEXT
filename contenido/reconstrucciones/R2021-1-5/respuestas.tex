@@ -1,0 +1,26 @@
+% =====================================================================
+%  Pistas y respuestas · R4 · MEXT 2021 · Sección 1 · Pregunta 5 (R2021-1-5) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{El primer término es $a_1 = 1$: el término general es $a_n = 4.5^{n-1}$, con exponente $n - 1$. Como $4.5 > 1$, la sucesión crece.}
+\Pista{Tomar $\log_{10}$ en $a_n > 10^{12}$ da $(n - 1)\log_{10} 4.5 > 12$. Escribir $4.5 = 9/2 = 3^2/2$ para obtener $\log_{10} 4.5$ con los datos.}
+\Pista{Con $\log_{10} 4.5 \approx 0.6532$, despejar $n - 1 > 12/0.6532$ y tomar el menor entero que lo cumple.}
+\Respuesta{\Valor{1}{20}}
+% verif dato: a_n = Rational(9, 2)**(n - 1)
+% verif: n = 20
+\begin{Cuenta}
+\F{$a_n = 1 \cdot 4.5^{n-1} = 4.5^{n-1}$, creciente porque $4.5 > 1$}{desde $a_1 = 1$ se multiplica por la razón $n - 1$ veces}
+\F{\M{a_n > 10^{12} \iff (n - 1)\log_{10} 4.5 > \log_{10} 10^{12} = 12}}{$\log_{10}$ estrictamente creciente}
+\F{\Ini{\log_{10} 4.5}{= \log_{10}\dfrac{9}{2} = 2\log_{10} 3 - \log_{10} 2}}{$4.5 = 9/2 = 3^2/2$}
+\F{\Sig{\approx 2 \cdot 0.4771 - 0.3010 = 0.6532}}{valores dados}
+\F{\M{n - 1 > \dfrac{12}{0.6532} \approx 18.37}}{se divide entre $0.6532 > 0$}
+\F{$18 \cdot 0.6532 = 11.7576 < 12 < 12.4108 = 19 \cdot 0.6532$: $n - 1 = 19$ y $n = 20$}{el menor entero mayor que $18.37$ es $19$}
+\F{Con el error de los datos, $0.6530 < \log_{10} 4.5 < 0.6534$ y $18 \cdot 0.6534 = 11.7612 < 12 < 12.407 = 19 \cdot 0.6530$}{error de $\log_{10} 4.5$ menor que $0.00015$}
+\F{Sin logaritmos: $a_{19} = 4.5^{18} \approx 5.73 \cdot 10^{11} < 10^{12}$ y $a_{20} = 4.5^{19} \approx 2.58 \cdot 10^{12} > 10^{12}$}{comprobación directa de los dos términos vecinos}
+\end{Cuenta}
+\SiSeObtuvo{$n = 19$}{se tomó $a_n = 4.5^n$; el primer término es $a_1 = 1 = 4.5^0$ y $a_{19} = 4.5^{18}$, que vale unos $5.73 \cdot 10^{11}$, aún no pasa de $10^{12}$.}
+\end{SolucionPractica}

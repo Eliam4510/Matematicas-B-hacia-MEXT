@@ -1,0 +1,16 @@
+{
+  "id": "R2021-1-5",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [],
+  "herramientas_citadas": [
+    "LOG.DIG",
+    "LOG.INEC",
+    "LOG.PROP"
+  ],
+  "problemas_citados": [
+    "B2019-1-6"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: la Solución (de la Estrategia a «Lo que te llevas») ocupa unas 2.5 páginas (medidas en la vista previa compuesta: 0.85 + 1 + 0.6 de la caja de texto), por encima del tope de 2 de un corto de nivel 2 (ESTANDAR §8), porque además de la cuenta incluye la certificación del redondeo con intervalos para los dos datos, la generalización con sus hipótesis (M ≥ a_1, r > 1, desigualdad estricta) y el método general sin logaritmos. La Solución tiene 11 renglones \\F (8 de la cuenta, 3 de ellos el valor de log10 1.5 con \\Ini/\\Sig, y 3 de la certificación del redondeo), por encima de los 6–10 orientativos de nivel 2, porque cada paso (término general, crecimiento, equivalencia con logaritmos, valor de log10 1.5, cociente, candidatos 17 y 18) va en su propio renglón y la certificación exige acotar los dos datos por separado. La Estrategia ocupa 8 líneas, por encima de las 4–6 orientativas de §8 y dentro de las 3–8 de §4.4, porque nombra la herramienta de cifras, el exponente n − 1 y la certificación. Gemela: razón 4.5 = 3^2/2 y umbral 10^12; conserva que la razón sea un cociente de potencias de 2 y 3, que ningún término valga el umbral y que el cociente 12/log10 4.5 ≈ 18.37 quede lejos de un entero, con respuesta 20."
+}
