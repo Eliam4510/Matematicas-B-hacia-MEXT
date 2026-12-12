@@ -1,0 +1,20 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "-15",
+        "1"
+      ],
+      "notas": "Se agrupa el polinomio: x^3 - x^2 - 6x + m(x - 3) = x(x - 3)(x + 2) + m(x - 3) = (x - 3)(x^2 + 2x + m). Hay raíz doble en dos casos. Si el factor cuadrático tiene raíz doble, el discriminante 4 - 4m es nulo y m = 1: queda (x - 3)(x + 1)^2. Si x = 3 es raíz del factor cuadrático, 9 + 6 + m = 0 y m = -15: queda (x - 3)^2 (x + 5). No hay otros casos. Los dos valores pueden darse en cualquier orden, según la nota."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "1",
+        "-15"
+      ],
+      "notas": "Al sustituir x = 3 el polinomio se anula para todo m (27 - 9 + 3m - 18 - 3m = 0), así que x^3 - x^2 + (m - 6)x - 3m = (x - 3)(x^2 + 2x + m). Si el factor cuadrático tiene raíz doble, 4 - 4m = 0 y m = 1, con raíces 3, -1, -1. Si x = 3 es también raíz del cuadrático, 9 + 6 + m = 0 y m = -15, con raíces 3, 3, -5. El discriminante de la cúbica, -4(m - 1)(m + 15)^2, se anula solo en esos dos valores, y en ninguno hay raíz triple. El orden de las casillas no se conserva, de modo que se escriben 1 y -15 de forma arbitraria."
+    }
+  ]
+}

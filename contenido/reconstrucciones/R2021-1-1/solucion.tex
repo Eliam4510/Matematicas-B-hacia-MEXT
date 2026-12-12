@@ -1,0 +1,90 @@
+% =====================================================================
+%  Cara B · R1 · MEXT 2021 · Sección 1 · Pregunta 1 (R2021-1-1) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: es álgebra (ESTANDAR §9).
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+% verif dato: P(x) = x**3 - x**2 + (m - 6)*x - 3*m
+\begin{Estrategia}
+Sea $P(x) = x^3 - x^2 + (m - 6)x - 3m$ el primer miembro. Buscar el valor de $m$ que anula el discriminante de una cúbica es largo; MEXT evalúa si se ve antes la estructura: $m$ aparece solo en primer grado, $P(x) = (x^3 - x^2 - 6x) + m\,(x - 3)$, y los dos grupos se anulan en $x = 3$, de modo que \idea{$x = 3$ es raíz para todo valor de $m$} (\VerHerramienta{ALG.RESTO}). Sacado el factor $x - 3$, queda un cuadrático, y una raíz doble de $P$ solo puede nacer de dos maneras: que el cuadrático tenga raíz doble (discriminante nulo, \VerHerramienta{CUA.DISC}) o que $3$ también sea raíz del cuadrático. Cada caso da un valor de $m$, y se comprueba la multiplicidad de cada uno.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif dato: Q(x) = x**2 + 2*x + m
+\begin{Cuenta}
+\F{\Ini[Ordenado según $m$:]{P(x)}{= (x^3 - x^2 - 6x) + m\,(x - 3)}}{$m$ aparece solo en primer grado}
+\F{\Sig{= x\,(x - 3)(x + 2) + m\,(x - 3)}}{$x^2 - x - 6 = (x - 3)(x + 2)$}
+\F{\Sig{= (x - 3)\,(x^2 + 2x + m)}}{factor común $x - 3$}
+\F{$P(3) = 0$ para todo $m$}{teorema del resto: $x - 3$ divide a $P$}
+\end{Cuenta}
+Sea $Q(x) = x^2 + 2x + m$, de modo que $P(x) = (x - 3)\,Q(x)$. Sea $r$ una raíz doble de $P$, es decir, $(x - r)^2$ divide a $P$. Si $r \neq 3$, el factor $x - 3$ no tiene factor común con $(x - r)^2$, de modo que $(x - r)^2$ divide a $Q$ y, por el grado, $Q = (x - r)^2$. Si $r = 3$, $(x - 3)^2$ divide a $(x - 3)\,Q$ si y solo si $x - 3$ divide a $Q$, es decir, $Q(3) = 0$. Hay, por tanto, dos casos, y solo dos; las cuentas valen también si $m$ es complejo.
+% verif: D = 4 - 4*m; m = 1
+\begin{Cuenta}
+\F{Caso 1: $Q$ tiene raíz doble, de modo que $D = 2^2 - 4 \cdot 1 \cdot m = 4 - 4m = 0$ y $m = 1$}{discriminante nulo (\VerHerramienta{CUA.DISC})}
+\F{Con $m = 1$: $Q(x) = x^2 + 2x + 1 = (x + 1)^2$, de donde $P(x) = (x - 3)(x + 1)^2$}{raíz doble $-1$, distinta de $3$}
+% verif: m = -15
+\F{Caso 2: $Q(3) = 3^2 + 2 \cdot 3 + m = 15 + m = 0$ y $m = -15$}{$3$ es también raíz de $Q$}
+\F{Con $m = -15$: $Q(x) = x^2 + 2x - 15 = (x - 3)(x + 5)$, de donde $P(x) = (x - 3)^2 (x + 5)$}{raíz doble $3$; la otra raíz, $-5$, es simple}
+\end{Cuenta}
+Las dos raíces dobles lo son exactamente, es decir, con multiplicidad $2$: ningún valor de $m$ da raíz triple, de modo que la respuesta no depende de si «raíz doble» se lee como multiplicidad al menos $2$ o exactamente $2$. Una raíz triple $r \neq 3$ exigiría $(x - r)^3 \mid Q$, imposible por el grado; una raíz triple $r = 3$ exigiría $Q = (x - 3)^2 = x^2 - 6x + 9$, y el coeficiente de $x$ de $Q$ es $2$, no $-6$.
+\end{Solucion}
+
+\Respuesta[Las casillas \cnum{1} y \cnum{2} pueden darse en cualquier orden.]{\Valor{1}{$-15$}\Valor{2}{1}}
+
+\begin{Discusion}
+\Apartado{Generalización}La estructura del problema es una raíz fija $c$ y un cuadrático $x^2 + px + m$, con $c$ y $p$ constantes. Sea $G(x) = (x - c)(x^2 + px + m)$; en general:
+% verif: limpiar
+% verif dato: G(x) = (x - c)*(x**2 + p*x + m)
+\begin{Cuenta}
+\F{Caso 1: $D = p^2 - 4m = 0$, de donde $m = p^2/4$ y\newline \M{G(x) = (x - c)\left(x + \dfrac{p}{2}\right)^2}}{discriminante nulo}
+\F{Caso 2: $c^2 + pc + m = 0$, de donde $m = -c\,(c + p)$ y\newline \M{G(x) = (x - c)^2 (x + c + p)}}{$c$ es raíz del cuadrático; la otra raíz es $-p - c$ (suma $-p$)}
+\F{Los dos valores coinciden si y solo si\newline \M{\dfrac{p^2}{4} + c\,(c + p) = \left(c + \dfrac{p}{2}\right)^2 = 0,\quad \text{es decir, } c = -\dfrac{p}{2}}}{$p^2/4 + c^2 + cp = (c + p/2)^2$}
+\F{Aquí $c = 3$ y $p = 2$: $c \neq -p/2 = -1$, de modo que hay dos valores, $m = 1$ y $m = -15$}{$p^2/4 = 1$ y $-c\,(c + p) = -15$}
+\end{Cuenta}
+Si $c = -p/2$, los dos casos coinciden y la raíz doble es triple. Por ejemplo, con $c = -1$ y $p = 2$ el producto $(x + 1)(x^2 + 2x + m)$ solo tiene raíz doble con $m = 1$, y entonces es $(x + 1)^3$: una sola casilla tendría valor. Por eso la propiedad «dos valores» necesita la hipótesis $c \neq -p/2$.
+
+\Apartado{La matemática detrás}Una cúbica con coeficiente principal $1$, como $P$, tiene una raíz múltiple si y solo si su discriminante $\Delta$, el producto de los cuadrados de las diferencias de sus raíces, se anula. Con las raíces $3$, $r_1$ y $r_2$ (las de $Q$, con $r_1 + r_2 = -2$ y $r_1 r_2 = m$):
+% verif: limpiar
+\begin{Cuenta}
+\F{$(3 - r_1)(3 - r_2) = Q(3) = 15 + m$}{$Q(x) = (x - r_1)(x - r_2)$}
+\F{$(r_1 - r_2)^2 = (r_1 + r_2)^2 - 4 r_1 r_2 = 4 - 4m$}{relaciones de Vieta}
+\F{\Ini{\Delta}{= (3 - r_1)^2 (3 - r_2)^2 (r_1 - r_2)^2 = (15 + m)^2 (4 - 4m)}}{producto de cuadrados de las diferencias}
+\F{\Sig{= -4\,(m - 1)(m + 15)^2}}{$4 - 4m = -4(m - 1)$}
+\end{Cuenta}
+Los factores explican los dos casos: $4 - 4m$ es el discriminante de $Q$ (raíces $r_1 = r_2$) y $(15 + m)^2$ es $Q(3)^2$ (raíz $3$ común a $Q$ y a $x - 3$). La cuenta tentadora, igualar a cero solo el discriminante de $Q$, ve el primer factor y no el segundo, y por eso pierde $m = -15$ (Trampa). El segundo va al cuadrado porque la raíz $3$ entra en dos diferencias, $3 - r_1$ y $3 - r_2$, y cada diferencia aparece al cuadrado en $\Delta$. La condición $P(r) = P'(r) = 0$ de \VerProblema{B2018-1-3}, allí con $r = 1$ dado, aquí se resuelve con $r$ incógnita (método general); la raíz fija para todo valor del parámetro ya aparecía en \VerProblema{B2024-2}.
+
+\Apartado{Método directo y método general}Con la Generalización, los dos valores se leen sin factorizar de nuevo:
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · cúbica $(x - c)(x^2 + px + m)$ con $c$ y $p$ conocidos}
+\begin{Cuenta}
+\F{Con $c = 3$ y $p = 2$: \M{m = \dfrac{p^2}{4} = 1}}{caso 1 de la Generalización}
+\F{\M{m = -c\,(c + p) = -3 \cdot 5 = -15}}{caso 2 de la Generalización}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · cualquier polinomio con $m$ en primer grado, sin ver la raíz fija}
+Una raíz doble $r$ cumple $P(r) = P'(r) = 0$ (\VerHerramienta{ALG.RESTO}). Con $P = A + m\,B$, $A$ y $B$ sin $m$, si $B'(r) \neq 0$ se despeja $m$ de $A'(r) + m\,B'(r) = 0$ y se sustituye en $P(r)$; un $r$ con $B'(r) = 0$ se estudia aparte, porque el despeje lo puede perder:
+% verif dato: P(x) = x**3 - x**2 + (m - 6)*x - 3*m
+\begin{Cuenta}
+\F{$P'(x) = 3x^2 - 2x + m - 6$; $P'(r) = 0$ da $m = 6 + 2r - 3r^2$}{$B(x) = x - 3$ y $B' = 1 \neq 0$}
+\F{\Ini{P(r)}{= r^3 - r^2 + (2r - 3r^2)\,r - 3\,(6 + 2r - 3r^2)}}{$m - 6 = 2r - 3r^2$ y $3m = 18 + 6r - 9r^2$}
+\F{\Sig{= -2r^3 + 10r^2 - 6r - 18 = -2\,(r - 3)^2 (r + 1)}}{factorización}
+\F{$P(r) = 0$ si y solo si $r = 3$ o $r = -1$}{producto nulo}
+\F{$r = 3$: $m = 6 + 6 - 27 = -15$. $r = -1$: $m = 6 - 2 - 3 = 1$}{$m = 6 + 2r - 3r^2$}
+\F{$P''(r) = 6r - 2$ vale $16$ en $r = 3$ y $-8$ en $r = -1$: ninguna raíz es triple}{$P(r) = P'(r) = P''(r) = 0$ daría raíz triple}
+\end{Cuenta}
+El general recupera los dos valores sin reconocer la raíz fija, pero exige derivar, factorizar un cúbico en $r$ y comprobar $P''$.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Con $P(x) = (x - 3)(x^2 + 2x + m)$, la raíz doble tiene que venir del cuadrático: $4 - 4m = 0$, de donde $m = 1$. La segunda casilla queda sin valor.}
+\DondeError{Un producto tiene raíz doble también cuando sus factores comparten una raíz. El discriminante de $x^2 + 2x + m$ solo detecta que el cuadrático se repite a sí mismo; no ve el caso en que se anula en $x = 3$, la raíz del otro factor.}
+\Comprobacion{El enunciado pide dos valores y la cuenta dio uno. Con $m = -15$, el cuadrático en $x = 3$ vale $9 + 6 - 15 = 0$: $3$ queda como raíz de los dos factores.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si un polinomio es $P(x) = A(x) + m\,B(x)$, con $A$ y $B$ sin $m$, y existe $c$ con $A(c) = B(c) = 0$, entonces $P(c) = 0$ para todo $m$ y $x - c$ es factor común; $c$ se busca como raíz de $B$ y se comprueba en $A$. Si $B(c)$ no es nulo, $c$ solo es raíz para $m = -A(c)/B(c)$; si $B(c) = 0$ y $A(c) \neq 0$, para ningún valor de $m$.
+\Regla Si $P = (x - c)\,Q$ con $Q$ de grado $2$, $P$ tiene raíz doble solo cuando $Q$ tiene raíz doble ($D = 0$) o $Q(c) = 0$; con $Q = x^2 + px + m$ son $m = p^2/4$ y $m = -c\,(c + p)$, distintos salvo que $c = -p/2$ (entonces la raíz es triple).
+\end{LoQueTeLlevas}

@@ -1,0 +1,16 @@
+{
+  "id": "R2021-1-1",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [],
+  "herramientas_citadas": [
+    "ALG.RESTO",
+    "CUA.DISC"
+  ],
+  "problemas_citados": [
+    "B2018-1-3",
+    "B2024-2"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: la Solución ocupa 2.6 páginas medidas en la vista previa compuesta (de la Estrategia a «Lo que te llevas»: 0.86 + 1 + 0.74 de una caja de 601 pt), por encima del tope de 2 de un corto de nivel 3 (ESTANDAR §8), porque además de los dos casos prueba que son los únicos y que las raíces son exactamente dobles (ninguna triple), y la Discusión da la generalización con su caso frontera (c = -p/2, raíz triple), el método general con P = P' = 0 y el discriminante de la cúbica, que explica por qué un caso aparece al cuadrado. La Solución tiene 8 renglones, dentro de los 8–14 de nivel 3. La Trampa ocupa 9 líneas impresas (3 + 3 + 3), una más que las 5–8 de nivel 3, porque cada una de sus tres partes necesita su cuenta: el discriminante del cuadrático que da solo m = 1, el factor que comparte la raíz 3 y la evaluación del cuadrático en x = 3 con m = −15. Gemela: x^3 + 8x^2 + (m + 12)x + 2m = (x + 2)(x^2 + 6x + m) conserva que m aparece en primer grado, la raíz fija para todo m, los dos valores distintos de m (c distinto de -p/2) y la ausencia de raíz triple."
+}

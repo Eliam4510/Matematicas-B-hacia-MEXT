@@ -1,0 +1,28 @@
+% =====================================================================
+%  Pistas y respuestas · R1 · MEXT 2021 · Sección 1 · Pregunta 1 (R2021-1-1) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{El parámetro $m$ aparece solo en primer grado: ordenar el primer miembro como un polinomio sin $m$ más $m$ por un factor lineal, y buscar un número que anule los dos grupos.}
+\Pista{Ese número es raíz para todo $m$; sacado el factor correspondiente, queda un cuadrático que depende de $m$.}
+\Pista{Una raíz doble aparece en dos casos: el cuadrático tiene discriminante nulo, o se anula en la raíz fija.}
+\Respuesta[Las casillas \cnum{1} y \cnum{2} pueden darse en cualquier orden.]{\Valor{1}{8}\Valor{2}{9}}
+% verif dato: P(x) = x**3 + 8*x**2 + (m + 12)*x + 2*m
+\begin{Cuenta}
+\F{Sea $P(x) = x^3 + 8x^2 + (m + 12)x + 2m$, el primer miembro. Ordenado según $m$: $P(x) = (x^3 + 8x^2 + 12x) + m\,(x + 2)$}{$m$ aparece solo en primer grado}
+\F{$x^3 + 8x^2 + 12x = x\,(x^2 + 8x + 12) = x\,(x + 2)(x + 6)$, de donde $P(x) = (x + 2)(x^2 + 6x + m)$}{$2 \cdot 6 = 12$ y $2 + 6 = 8$; factor común $x + 2$}
+% verif dato: Q(x) = x**2 + 6*x + m
+% verif: m = 9
+\F{Sea $Q(x) = x^2 + 6x + m$, de modo que $P(x) = (x + 2)\,Q(x)$. Una raíz doble $r \neq -2$ de $P$ es raíz doble de $Q$; una raíz doble $-2$ exige que $-2$ también sea raíz de $Q$: solo hay dos casos}{si $r \neq -2$, $(x - r)^2$ no comparte factor con $x + 2$, luego divide a $Q$}
+\F{Caso 1: $D = 6^2 - 4m = 36 - 4m = 0$ y $m = 9$}{discriminante nulo}
+\F{Con $m = 9$: $Q(x) = x^2 + 6x + 9 = (x + 3)^2$, de donde $P(x) = (x + 2)(x + 3)^2$}{raíz doble $-3$, distinta de $-2$}
+% verif: m = 8
+\F{Caso 2: $Q(-2) = (-2)^2 + 6 \cdot (-2) + m = m - 8 = 0$ y $m = 8$}{$-2$ es también raíz de $Q$}
+\F{Con $m = 8$: $Q(x) = x^2 + 6x + 8 = (x + 2)(x + 4)$, de donde $P(x) = (x + 2)^2 (x + 4)$}{raíz doble $-2$; la otra raíz, $-4$, es simple}
+\F{Raíz triple: una raíz triple $r \neq -2$ exigiría $(x - r)^3 \mid Q$, imposible por el grado; con $r = -2$, $Q = (x + 2)^2 = x^2 + 4x + 4$ tendría coeficiente $4$ en $x$, y es $6$: no la hay}{$Q$ es de grado $2$; su coeficiente de $x$ es $6$}
+\end{Cuenta}
+\SiSeObtuvo{solo $m = 9$}{se igualó a cero el discriminante del cuadrático y se olvidó el caso en que el cuadrático se anula en la raíz fija $x = -2$, que da $m = 8$.}
+\end{SolucionPractica}
