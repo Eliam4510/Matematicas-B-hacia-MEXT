@@ -1,0 +1,22 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "2x_n^{2} - y_n^{2}",
+        "29",
+        "41"
+      ],
+      "notas": "Se sustituye x_{n+1} = 3x_n + 2y_n e y_{n+1} = 4x_n + 3y_n: 2(3x + 2y)^2 - (4x + 3y)^2 = 18x^2 + 24xy + 8y^2 - 16x^2 - 24xy - 9y^2 = 2x^2 - y^2, de modo que la expresión es invariante. Luego se resuelve 2x^2 - y^2 = 1 en enteros: las soluciones positivas son (1, 1), (5, 7), (29, 41), (169, 239), ..., generadas por la misma recurrencia. Con 10 < x, y < 100 solo queda (29, 41); comprobación: 2 · 841 - 1681 = 1."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "2x_n^{2} - y_n^{2}",
+        "29",
+        "41"
+      ],
+      "notas": "Se sustituye la recurrencia: 2(3x_n + 2y_n)^2 - (4x_n + 3y_n)^2 = 2(9x_n^2 + 12x_n y_n + 4y_n^2) - (16x_n^2 + 24x_n y_n + 9y_n^2) = 2x_n^2 - y_n^2, es decir, la expresión es invariante. Luego se pide 2x_n^2 - y_n^2 = 1 con enteros 10 < x_n, y_n < 100. Las soluciones positivas de esta ecuación de tipo Pell se generan con la misma recurrencia a partir de (1, 1): (1, 1), (5, 7), (29, 41), (169, 239), ... La única dentro del rango es (29, 41): 2 · 841 - 1681 = 1. Una búsqueda exhaustiva con x_n e y_n de 11 a 99 da solo (29, 41). El enunciado escribe «1y_{n+1}^2» con el coeficiente 1 explícito y llama «equation» a lo que es una expresión; ninguna de las dos cosas cambia la respuesta."
+    }
+  ]
+}

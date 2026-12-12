@@ -1,0 +1,30 @@
+% =====================================================================
+%  Pistas y respuestas · R19 · MEXT 2026 · Sección 1 · Pregunta 6 (R2026-1-6) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Sustituir el sistema en $3x_{n+1}^2 - 2y_{n+1}^2$ y desarrollar: los términos en $x_n y_n$ se cancelan.}
+\Pista{Si $3x_n^2 - 2y_n^2 = 1$, el par que da el sistema también cumple la ecuación. Partir de la solución evidente $(1, 1)$ y aplicar el sistema hasta entrar en el intervalo.}
+\Pista{Para ver que no hay otras soluciones, aplicar el sistema al revés, $x_{n-1} = 5x_n - 4y_n$, $y_{n-1} = -6x_n + 5y_n$, que baja de una solución positiva a otra con $x_n$ menor.}
+\Respuesta{\Valor{1}{$3x_n^2 - 2y_n^2$}\Valor{2}{89}\Valor{3}{109}}
+\begin{Cuenta}
+\F{\M{3x_{n+1}^2 - 2y_{n+1}^2 = 3(5x_n + 4y_n)^2 - 2(6x_n + 5y_n)^2}}{se sustituye el sistema}
+\F{\M{3(5x_n + 4y_n)^2 = 75x_n^2 + 120x_n y_n + 48y_n^2}}{cuadrado de un binomio}
+\F{\M{2(6x_n + 5y_n)^2 = 72x_n^2 + 120x_n y_n + 50y_n^2}}{cuadrado de un binomio}
+\F{\M{3x_{n+1}^2 - 2y_{n+1}^2 = 3x_n^2 - 2y_n^2}: casilla \cnum{1}}{se restan: los términos en $x_n y_n$ se cancelan}
+\F{$3 \cdot 1^2 - 2 \cdot 1^2 = 1$: el par $(1, 1)$ es solución}{solución evidente}
+\F{$(5 \cdot 1 + 4 \cdot 1,\ 6 \cdot 1 + 5 \cdot 1) = (9, 11)$, y $3 \cdot 81 - 2 \cdot 121 = 243 - 242 = 1$}{$9 < 50$: fuera del intervalo}
+\F{$(5 \cdot 9 + 4 \cdot 11,\ 6 \cdot 9 + 5 \cdot 11) = (89, 109)$, y $3 \cdot 7921 - 2 \cdot 11881 = 23763 - 23762 = 1$}{$50 < 89 < 150$ y $50 < 109 < 150$}
+\F{$(5 \cdot 89 + 4 \cdot 109,\ 6 \cdot 89 + 5 \cdot 109) = (881, 1079)$, y los siguientes crecen}{$881 > 150$: fuera del intervalo; $x_{n+1} - x_n = 4x_n + 4y_n > 0$}
+\F{$x_{n-1} = 5x_n - 4y_n$, $y_{n-1} = -6x_n + 5y_n$ también conserva $3x_n^2 - 2y_n^2$}{sistema al revés; determinante $25 - 24 = 1$}
+\F{Sea $(x_n, y_n)$ una solución con $x_n$, $y_n$ enteros positivos y $x_n \ge 2$. Con $x_n = 2$ sería $2y_n^2 = 11$, imposible: así, $x_n \ge 3$}{$2y_n^2 = 3x_n^2 - 1$}
+\F{$25x_n^2 - 16y_n^2 = 25x_n^2 - 8(3x_n^2 - 1) = x_n^2 + 8 > 0$, de donde $x_{n-1} = 5x_n - 4y_n > 0$}{$5x_n > 4y_n$}
+\F{$y_n^2 - x_n^2 = \dfrac{x_n^2 - 1}{2} > 0$, de donde $y_n > x_n$ y $x_{n-1} < x_n$}{$x_{n-1} - x_n = 4(x_n - y_n)$}
+\F{$25y_n^2 - 36x_n^2 = \dfrac{3x_n^2 - 25}{2} > 0$, de donde $y_{n-1} = 5y_n - 6x_n > 0$}{$3x_n^2 \ge 27$}
+\F{Cada solución positiva con $x_n \ge 2$ viene de otra positiva con $x_n$ menor: se baja hasta $(1, 1)$, y en el intervalo solo está $(89, 109)$}{toda solución positiva está en la cadena}
+\end{Cuenta}
+\SiSeObtuvo{$x_n = 9$, $y_n = 11$}{se aplicó el sistema una sola vez. El par cumple la ecuación, pero $9 < 50$ y $11 < 50$: hay que aplicarlo otra vez.}
+\end{SolucionPractica}

@@ -1,0 +1,15 @@
+{
+  "id": "R2026-1-6",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [],
+  "herramientas_citadas": [
+    "ALG.ENT",
+    "ALG.RACI"
+  ],
+  "problemas_citados": [
+    "B2013-1-4"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: compuesta por la clase, la Solución (de la Estrategia a «Lo que te llevas») ocupa unas 2.9 páginas (0.78 de la primera, 0.99 de la segunda, 0.84 de la tercera y 0.25 de la cuarta, medidas sobre la caja de texto de la vista previa compuesta), por encima del tope de 2 de un corto (ESTANDAR §8), porque además de las casillas prueba que la solución es única en el intervalo: el descenso con el sistema al revés necesita tres desigualdades, cada una en su renglón, y el caso x_n = 2 aparte. La Solución tiene 17 renglones (5 de la casilla ①, 5 de la cadena desde (1, 1) y 7 del descenso), por encima de los 8–14 orientativos de nivel 3, por esa misma prueba de unicidad; la Discusión da la identidad general con p, q, r y un contraejemplo por hipótesis. La Estrategia ocupa 10 líneas, por encima de las 5–8 de nivel 3, porque sus 2 últimas líneas nombran la razón de fondo del método (el sistema multiplica y_n + √2 x_n por 3 + 2√2 y el sistema al revés, por su conjugado, que es su inverso) y remiten a la Herramienta ALG.RACI. La Trampa ocupa 8 (2 del razonamiento erróneo, 2 de dónde está el error y 4 de la comprobación). La solución de la gemela tiene 14 renglones, por encima de los 4–12 de las pistas y respuestas, porque repite la prueba de unicidad: el sistema al revés, el caso x_n = 2 aparte y tres desigualdades. Sin figura: es álgebra de enteros (ESTANDAR §9). Gemela: el sistema x_{n+1} = 5x_n + 4y_n, y_{n+1} = 6x_n + 5y_n conserva la propiedad que usa la solución (mismo coeficiente en la diagonal y p^2 - qr = 25 - 24 = 1, de modo que 3x^2 - 2y^2 no cambia), con la solución evidente (1, 1) y el tercer par de la cadena, (89, 109), como único en 50 < x_n, y_n < 150."
+}

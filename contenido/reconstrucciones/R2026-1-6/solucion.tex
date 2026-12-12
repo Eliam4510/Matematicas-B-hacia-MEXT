@@ -1,0 +1,88 @@
+% =====================================================================
+%  Cara B · R19 · MEXT 2026 · Sección 1 · Pregunta 6 (R2026-1-6) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: es álgebra de enteros
+%  (ESTANDAR §9). Los renglones con x_{n+1}, y_{n+1} o pares ordenados
+%  los cubre verificar.py con comprobaciones explícitas.
+% =====================================================================
+\begin{Estrategia}
+La casilla \cnum{1} pide sustituir el sistema en $2x_{n+1}^2 - y_{n+1}^2$ y desarrollar: los términos en $x_n y_n$ se cancelan y vuelve la misma expresión, $2x_n^2 - y_n^2$. MEXT evalúa si se ve que esa cuenta \idea{es la llave de la segunda parte}: si un par de enteros cumple $2x_n^2 - y_n^2 = 1$, el par que da el sistema también la cumple, así que basta aplicarlo desde $(1, 1)$ hasta entrar en el intervalo. Los recursos de las ecuaciones en números enteros (\VerHerramienta{ALG.ENT}) no cierran esta ecuación: no se factoriza con coeficientes enteros y tiene infinitas soluciones. Para asegurar que en el intervalo no hay otra, se aplica el sistema al revés, que baja de una solución positiva a otra menor hasta $(1, 1)$. De fondo están la norma y el conjugado (\VerHerramienta{ALG.RACI}): el sistema multiplica $y_n + \sqrt{2}\,x_n$ por $3 + 2\sqrt{2}$, y el sistema al revés, por su conjugado, que es su inverso; la Discusión lo desarrolla.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{\M{2x_{n+1}^2 - y_{n+1}^2 = 2(3x_n + 2y_n)^2 - (4x_n + 3y_n)^2}}{se sustituye el sistema}
+\F{\M{2(3x_n + 2y_n)^2 = 18x_n^2 + 24x_n y_n + 8y_n^2}}{cuadrado de un binomio}
+\F{\M{(4x_n + 3y_n)^2 = 16x_n^2 + 24x_n y_n + 9y_n^2}}{cuadrado de un binomio}
+\F{\M{2x_{n+1}^2 - y_{n+1}^2 = (18 - 16)x_n^2 + (8 - 9)y_n^2 = 2x_n^2 - y_n^2}}{se restan: los términos en $x_n y_n$ se cancelan}
+\F{Casilla \cnum{1}: $2x_n^2 - y_n^2$, la misma expresión con $n$ en lugar de $n + 1$}{el sistema la conserva}
+\end{Cuenta}
+Con \cnum{1} igual a $1$ se buscan los enteros con $2x_n^2 - y_n^2 = 1$ y $10 < x_n, y_n < 100$. Por lo anterior, si un par la cumple, el par que da el sistema también la cumple. Se parte de la solución evidente:
+\begin{Cuenta}
+\F{$2 \cdot 1^2 - 1^2 = 1$: el par $(1, 1)$ es solución}{solución evidente, con el menor $x_n$ entero positivo}
+\F{$(3 \cdot 1 + 2 \cdot 1,\ 4 \cdot 1 + 3 \cdot 1) = (5, 7)$, y $2 \cdot 25 - 49 = 1$}{$5 < 10$: fuera del intervalo}
+\F{$(3 \cdot 5 + 2 \cdot 7,\ 4 \cdot 5 + 3 \cdot 7) = (29, 41)$, y $2 \cdot 841 - 1681 = 1$}{$10 < 29 < 100$ y $10 < 41 < 100$}
+\F{$(3 \cdot 29 + 2 \cdot 41,\ 4 \cdot 29 + 3 \cdot 41) = (169, 239)$}{$169 > 100$: fuera del intervalo}
+\F{Con $x_n, y_n > 0$, $x_{n+1} > x_n$ e $y_{n+1} > y_n$: los pares siguientes también quedan fuera}{$x_{n+1} - x_n = 2x_n + 2y_n > 0$}
+\end{Cuenta}
+Falta probar que ninguna otra solución entera cae en el intervalo, es decir, que toda solución positiva está en esa cadena. Se recorre el sistema al revés:
+\begin{Cuenta}
+\F{$x_{n-1} = 3x_n - 2y_n$, $y_{n-1} = -4x_n + 3y_n$}{se despeja el sistema; determinante $3 \cdot 3 - 2 \cdot 4 = 1$}
+\F{\M{2(3x_n - 2y_n)^2 - (-4x_n + 3y_n)^2 = 2x_n^2 - y_n^2}}{se desarrolla como en \cnum{1}}
+\F{Sea $(x_n, y_n)$ una solución con $x_n$, $y_n$ enteros positivos y $x_n \ge 2$. Con $x_n = 2$ sería $y_n^2 = 7$: así, $x_n \ge 3$}{$y_n^2 = 2x_n^2 - 1$; $7$ no es un cuadrado}
+\F{$9x_n^2 - 4y_n^2 = 9x_n^2 - 4(2x_n^2 - 1) = x_n^2 + 4 > 0$, de donde $x_{n-1} = 3x_n - 2y_n > 0$}{$3x_n > 2y_n$, ambos positivos}
+\F{$y_n^2 - x_n^2 = x_n^2 - 1 > 0$, de donde $y_n > x_n$ y $x_{n-1} = 3x_n - 2y_n < x_n$}{$x_n \ge 3$}
+\F{$9y_n^2 - 16x_n^2 = 18x_n^2 - 9 - 16x_n^2 = 2x_n^2 - 9 > 0$, de donde $y_{n-1} = 3y_n - 4x_n > 0$}{$x_n^2 \ge 9$}
+\F{Cada solución positiva con $x_n \ge 2$ viene de otra positiva con $x_n$ menor. Los enteros positivos no bajan sin fin: se llega a una solución con $x_n = 1$, que es $(1, 1)$}{toda solución positiva está en la cadena}
+\end{Cuenta}
+En la cadena $(1, 1)$, $(5, 7)$, $(29, 41)$, $(169, 239)$, \ldots{} solo el par $(29, 41)$ cumple $10 < x_n, y_n < 100$.
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$2x_n^2 - y_n^2$}\Valor{2}{29}\Valor{3}{41}}
+
+\begin{Discusion}
+\Apartado{Generalización}La cancelación de los términos en $x_n y_n$ no es casual. Sean $p$, $q$ y $r$ números, con $q$ y $r$ no ambos nulos, y sea $(u, v)$ la imagen de $(x_n, y_n)$ por el sistema $u = p x_n + q y_n$, $v = r x_n + p y_n$, que lleva el mismo coeficiente $p$ en $x_n$ en la primera ecuación y en $y_n$ en la segunda:
+\begin{Cuenta}
+\F{\Ini{r u^2 - q v^2}{= r(p x_n + q y_n)^2 - q(r x_n + p y_n)^2}}{se sustituye}
+\F{\Sig{= (p^2 - qr)(r x_n^2 - q y_n^2)}}{los términos $\pm 2pqr\,x_n y_n$ se cancelan}
+% verif dato: p = 3; q = 2; r = 4
+\F{En el problema, $p = 3$, $q = 2$, $r = 4$, $(u, v) = (x_{n+1}, y_{n+1})$: $p^2 - qr = 9 - 8 = 1$ y $4x_n^2 - 2y_n^2 = 2(2x_n^2 - y_n^2)$}{por eso \cnum{1} repite la expresión}
+% verif dato: p = 3; q = 1; r = 2
+\F{Con $u = 3x_n + y_n$ y $v = 2x_n + 3y_n$: $p^2 - qr = 7$ y $2u^2 - v^2 = 7(2x_n^2 - y_n^2)$}{la expresión no se conserva}
+\end{Cuenta}
+Así, $r x_n^2 - q y_n^2$ se conserva para todo par $(x_n, y_n)$ si y solo si $p^2 - qr = 1$. La hipótesis de los coeficientes iguales cuenta: con el sistema $3x_n + 2y_n$, $4x_n + 2y_n$ (diagonal 3 y 2), $4(3x_n + 2y_n)^2 - 2(4x_n + 2y_n)^2 = 4x_n^2 + 16x_n y_n + 8y_n^2$, y el término en $x_n y_n$ ya no se cancela.
+
+\Apartado{La matemática detrás}Escrita como $y_n^2 - 2x_n^2 = -1$, la ecuación del problema es una ecuación de tipo Pell (la ecuación de Pell negativa, con $-1$ en el segundo miembro), y con $\sqrt{2}$ su primer miembro se factoriza. El sistema es la multiplicación por $3 + 2\sqrt{2}$:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{y_n^2 - 2x_n^2 = (y_n + \sqrt{2}\,x_n)(y_n - \sqrt{2}\,x_n)}}{diferencia de cuadrados}
+\F{\M{(3 + 2\sqrt{2})(y_n + \sqrt{2}\,x_n)}}{}
+\F{\SigA{= (4x_n + 3y_n) + \sqrt{2}\,(3x_n + 2y_n)}}{es $y_{n+1} + \sqrt{2}\,x_{n+1}$}
+\F{\M{3 + 2\sqrt{2} = (1 + \sqrt{2})^2}}{cuadrado de un binomio}
+\F{\M{(3 + 2\sqrt{2})(3 - 2\sqrt{2}) = 9 - 8 = 1}}{el conjugado es el inverso}
+\F{\M{(1 + \sqrt{2})^3 = 7 + 5\sqrt{2}, \quad (1 + \sqrt{2})^5 = 41 + 29\sqrt{2}}}{los pares $(5, 7)$ y $(29, 41)$}
+\end{Cuenta}
+Que el sistema conserve $y_n^2 - 2x_n^2$ se debe a que la norma es multiplicativa. Sean $a$, $b$, $c$, $d$ números racionales, $\alpha = a + b\sqrt{2}$ y $\beta = c + d\sqrt{2}$. La norma de $\alpha$ es su producto por el conjugado, $N(\alpha) = (a + b\sqrt{2})(a - b\sqrt{2}) = a^2 - 2b^2$ (\VerHerramienta{ALG.RACI}), y cumple $N(\alpha\beta) = N(\alpha)\,N(\beta)$. Aquí $N(3 + 2\sqrt{2}) = 9 - 8 = 1$. La norma y la ecuación de Pell, allí con $\sqrt{6}$, se tratan en \VerProblema{B2013-1-4}.
+
+Las soluciones positivas son los pares con $y_n + \sqrt{2}\,x_n = (1 + \sqrt{2})^{2k + 1}$, con $k = 0, 1, 2, \ldots$ Como $y_n^2 = 2x_n^2 - 1 < 2x_n^2$, cada cociente $y_n/x_n$ aproxima $\sqrt{2}$ por defecto, cada vez mejor: $1$, $7/5 = 1.4$, $41/29 \approx 1.4138$, frente a $\sqrt{2} \approx 1.4142$. La ecuación tiene infinitas soluciones enteras: solo el intervalo del enunciado la vuelve finita.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · el sistema conserva la expresión y hay una solución evidente}
+Aplicar el sistema a $(1, 1)$ hasta entrar en el intervalo: $(1, 1)$, $(5, 7)$, $(29, 41)$, $(169, 239)$. Solo el tercer par cumple $10 < x_n, y_n < 100$. Da las casillas, pero no prueba que no haya otras soluciones.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 5 min · la Solución completa, con el descenso}
+El sistema al revés prueba que no hay otras soluciones. Sin él habría que tantear: $y_n < 100$ da $2x_n^2 = y_n^2 + 1 \le 9802$, es decir, $x_n \le 70$, y quedarían $60$ valores, de $x_n = 11$ a $x_n = 70$, en cada uno decidiendo si $2x_n^2 - 1$ es un cuadrado perfecto.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{El sistema conserva $2x_n^2 - y_n^2$ y $(1, 1)$ es solución; se aplica el sistema una vez y se obtiene $(5, 7)$, con $2 \cdot 25 - 49 = 1$: $x_n = 5$, $y_n = 7$.}
+\DondeError{El par cumple la ecuación, pero no el intervalo: $5 < 10$ y $7 < 10$; hay que aplicar el sistema otra vez.}
+\Comprobacion{Comprobar las tres condiciones con el par hallado, $(29, 41)$: la ecuación, pues $2 \cdot 29^2 - 41^2 = 1682 - 1681 = 1$; $10 < x_n < 100$, pues $10 < 29 < 100$; y $10 < y_n < 100$, pues $10 < 41 < 100$. El par siguiente, $(169, 239)$, ya pasa de $100$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $p$, $q$, $r$ son enteros y $(u, v)$ es la imagen de $(x_n, y_n)$ por el sistema $u = p x_n + q y_n$, $v = r x_n + p y_n$, con el mismo coeficiente $p$ en la diagonal, entonces $r u^2 - q v^2 = (p^2 - qr)(r x_n^2 - q y_n^2)$. Con $p^2 - qr = 1$, la expresión $r x_n^2 - q y_n^2$ no cambia y el sistema transforma toda solución entera de $r x_n^2 - q y_n^2 = 1$ en una solución entera de la misma ecuación.
+\Regla Las soluciones de $2x_n^2 - y_n^2 = 1$ en enteros positivos son exactamente los pares que da el sistema $x_{n+1} = 3x_n + 2y_n$, $y_{n+1} = 4x_n + 3y_n$ a partir de $(1, 1)$: $(1, 1)$, $(5, 7)$, $(29, 41)$, $(169, 239)$, \ldots{} Para probar que no hay otras, se aplica el sistema al revés, que lleva toda solución positiva distinta de $(1, 1)$ a otra positiva con $x_n$ menor.
+\end{LoQueTeLlevas}
