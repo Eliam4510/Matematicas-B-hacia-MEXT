@@ -1,0 +1,17 @@
+{
+  "id": "R2021-3",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "CAL.INTDEF",
+    "TRI.PIT"
+  ],
+  "problemas_citados": [
+    "B2006-1-5"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: la Solución, de la Estrategia a «Lo que te llevas», ocupa unas 3.7 páginas medidas en las PNG compuestas, por encima de las 3 de un largo (ESTANDAR §8), porque deduce completa la fórmula de reducción (ninguna Herramienta la enseña), justifica la extensión a n = 0 y prueba la unicidad de a (también con n = 4, sin I_0) y de la pareja (b, c), y la Discusión da la fórmula cerrada con su exponente de 2, la simetría respecto de π/2 con el caso de [π, 2π] y el contraste en [0, π/2] y el método directo con sus tiempos. La Solución tiene 18 renglones (8, 4 y 6 por inciso), dentro de los 15–36 de un largo. El inciso (2) usa 4 renglones, por debajo de los 6–12 por inciso, porque reutiliza la fórmula deducida en (1); la Trampa ocupa unas 10 líneas compuestas, por encima de las 5–8, porque da las tres partes (error, dónde está y comprobación) con sus cuentas. La Estrategia ocupa unas 14 líneas junto a la figura lateral, por encima de las 6–10 de ESTANDAR §8, porque nombra los tres pasos (partes, identidad pitagórica, cadena con el arranque que corresponde a cada paridad) y la condición de b impar. La nota de la respuesta no se usa: la clave no trae puntos ni orden libre. Gemela: K_n = ∫_0^{2π} cos^n x dx conserva la reducción por partes con término evaluado nulo, los índices impares con integral 0 y un índice par con K_12 = 231π/2^9 (b impar); el valor de arranque K_0 = 2π cambia respecto del problema, y la solución justifica su extensión a n = 0 como en el problema."
+}

@@ -1,0 +1,28 @@
+% =====================================================================
+%  Pistas y respuestas · R6 · MEXT 2021 · Sección 3 (R2021-3) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Integrar por partes con $u = \cos^{n-1}x$ y $v' = \cos x$: el término evaluado se anula, y $\sin^2 x = 1 - \cos^2 x$ lleva a $K_{n-2}$ y $K_n$. Para $n = 2$ basta $\cos^2 x = \frac{1 + \cos 2x}{2}$.}
+\Pista{Despejar $K_n = \frac{n-1}{n}\,K_{n-2}$. Los valores de arranque en $[0, 2\pi]$ son $K_0$ y $K_1$, y $K_1 = 0$ anula todos los índices impares.}
+\Pista{Para $K_{12}$, aplicar la fórmula seis veces hasta $K_0$ y descomponer numerador y denominador en factores primos: como $b$ es impar, $c$ es el exponente de $2$ que queda abajo.}
+\Respuesta{\Valor{1}{$-1$}\Valor{2}{0}\Valor{3}{231}\Valor{4}{9}}
+% verif dato: K_0 = 2*pi; K_2 = pi
+\begin{Cuenta}
+\F{Sea $n \ge 2$. Con $u = \cos^{n-1}x$ y $v' = \cos x$: $K_n = \bigl[\cos^{n-1}x\,\sin x\bigr]_0^{2\pi} + (n - 1)\displaystyle\int_0^{2\pi}\operatorname{cos}^{n-2}x\,\sin^2 x\,dx$}{partes; $(\cos x)' = -\sin x$}
+\F{El término evaluado vale $0$, pues $\sin 0 = \sin 2\pi = 0$; con $\sin^2 x = 1 - \cos^2 x$: $K_n = (n - 1)(K_{n-2} - K_n)$}{$\cos^{n-2}x\,\cos^2 x = \cos^n x$}
+\F{El enunciado define $K_n$ para $n \ge 1$; con $n = 0$ la misma fórmula da $K_0 = \int_0^{2\pi}dx = 2\pi$, y con esa extensión la relación vale desde $n = 2$}{$\cos^0 x = 1$}
+\F{Para $n = 2$: $K_2 = \displaystyle\int_0^{2\pi}\frac{1 + \cos 2x}{2}\,dx = \pi$ y $K_0 = 2\pi$, de donde $\pi = (2 + a)\,\pi$ y $a = -1$}{con $n = 2$ la relación fija $a$}
+\F{Sin $K_0$, $n = 4$ da lo mismo: $K_4 = 3\pi/4$ y $K_2 - K_4 = \pi/4$, de donde $4 + a = 3$}{$\cos^4 x = \frac{3 + 4\cos 2x + \cos 4x}{8}$}
+\F{$n\,K_n = (n - 1)\,K_{n-2}$, es decir, $K_n = \dfrac{n - 1}{n}\,K_{n-2}$}{se despeja $K_n$}
+\F{$K_1 = \displaystyle\int_0^{2\pi}\cos x\,dx = \bigl[\sin x\bigr]_0^{2\pi} = 0$, y por tanto $K_3 = K_5 = K_7 = K_9 = 0$}{la fórmula propaga el $0$ de dos en dos}
+\F{\M{K_{12} = \dfrac{11 \cdot 9 \cdot 7 \cdot 5 \cdot 3 \cdot 1}{12 \cdot 10 \cdot 8 \cdot 6 \cdot 4 \cdot 2}\,K_0 = \dfrac{10395}{46080} \cdot 2\pi}}{seis pasos hasta $K_0 = 2\pi$}
+\F{$10395 = 3^3 \cdot 5 \cdot 7 \cdot 11$ y $46080 = 2^6 \cdot 6! = 2^{10} \cdot 3^2 \cdot 5$}{un $2$ por factor par; $6! = 2^4 \cdot 3^2 \cdot 5$}
+\F{\M{K_{12} = \dfrac{3 \cdot 7 \cdot 11}{2^{10}} \cdot 2\pi = \dfrac{231\,\pi}{2^9}}}{se cancelan $3^2 \cdot 5$; $\frac{2}{2^{10}} = \frac{1}{2^9}$}
+\F{$b \cdot 2^9 = 231 \cdot 2^c$ y $231$ es impar, luego $b = 231$ y $c = 9$}{$b$ impar}
+\end{Cuenta}
+\SiSeObtuvo{$c = 10$}{se partió de $K_0 = \pi$, el valor de $\int_0^{\pi}dx$, en lugar de $K_0 = \int_0^{2\pi}dx = 2\pi$: sale $231\pi/2^{10}$.}
+\end{SolucionPractica}

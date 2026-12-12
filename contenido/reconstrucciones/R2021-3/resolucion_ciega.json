@@ -1,0 +1,24 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "-1",
+        "0",
+        "429",
+        "11"
+      ],
+      "notas": "Integrando por partes, I_n = [cos^{n-1}x sin x]_0^pi + (n-1) ∫ cos^{n-2}x sin^2 x dx. El término de frontera vale 0 y sin^2 = 1 - cos^2, así que I_n = (n-1)(I_{n-2} - I_n). Por tanto n + a = n - 1 y a = -1. Con la sustitución x -> pi - x, cos^13 cambia de signo, así que I_13 = -I_13 y I_13 = 0. De la recurrencia se obtiene I_n = ((n-1)/n) I_{n-2}, con I_0 = pi. Entonces I_14 = pi · (13·11·9·7·5·3·1)/(14·12·10·8·6·4·2) = pi · 135135/645120 = 429 pi/2048 = 429 pi/2^11. Como 429 es impar, b = 429 y c = 11. Coincide con C(14,7)/2^14 · pi = 3432/16384 · pi."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "-1",
+        "0",
+        "429",
+        "11"
+      ],
+      "notas": "Integrando por partes con u = cos^{n-1}x y dv = cos x dx, el término de frontera [cos^{n-1}x sin x] se anula en 0 y en pi, y queda I_n = (n-1) * integral de cos^{n-2}x sin^2 x = (n-1)(I_{n-2} - I_n); por tanto a = -1. De ahí I_n = ((n-1)/n) I_{n-2}. Como I_1 = integral de cos x en [0, pi] = 0, todos los I_n con n impar valen 0 (también por la simetría cos(pi - x) = -cos x), así que I_13 = 0. Para n par, I_0 = pi e I_14 = pi * (13*11*9*7*5*3*1)/(14*12*10*8*6*4*2) = pi * 135135/645120. Factorizando, 135135 = 3^3*5*7*11*13 y 645120 = 2^11*3^2*5*7, de modo que la fracción se reduce a 429/2048 = 429/2^11. Entonces b = 429 (impar) y c = 11. Se comprobó la recurrencia con I_2 = pi/2."
+    }
+  ]
+}

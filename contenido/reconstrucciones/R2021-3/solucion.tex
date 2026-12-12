@@ -1,0 +1,110 @@
+% =====================================================================
+%  Cara B · R6 · MEXT 2021 · Sección 3 (R2021-3) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+\FiguraLateral[Gráfica de $y = \cos^{13}x$ en $[0, \pi]$. Las dos regiones sombreadas tienen la misma área $A$ y están en lados opuestos del eje $x$: la integral vale $A$ sobre la primera y $-A$ sobre la segunda, y en total $A - A = 0$.]{solucion}
+\begin{Estrategia}
+La segunda igualdad del enunciado, $\cos^{n-1}x\cdot\cos x$, señala el camino: integrar por partes con $u = \cos^{n-1}x$ y $v' = \cos x$ (\VerHerramienta{CAL.INTDEF}). El término evaluado se anula en $0$ y en $\pi$, y queda $\sin^2 x$, que la identidad pitagórica cambia por $1 - \cos^2 x$ (\VerHerramienta{TRI.PIT}): de ahí sale la relación de (1) y, despejando, la fórmula de reducción $n\,I_n = (n - 1)\,I_{n-2}$, que aquí se deduce completa. MEXT evalúa si se encadena con el valor de arranque correcto: \idea{$I_1 = 0$ anula todos los índices impares}, mientras que los pares arrancan en $I_0 = \pi$ y dan un producto de fracciones. En (3), la condición «$b$ impar» obliga a cancelar todos los factores $2$ del denominador, y así $b$ y $c$ quedan determinados.
+\end{Estrategia}
+
+\begin{Solucion}
+\Parte{(1)}{La relación entre $I_n$ e $I_{n-2}$}
+La relación solo tiene sentido para $n \ge 2$: con $n = 1$ aparecería $I_{-1}$, la integral de $1/\cos x$, que diverge en $x = \pi/2$. El enunciado define $I_n$ para $n \ge 1$; con $n = 0$ la misma fórmula da $I_0 = \int_0^{\pi}dx = \pi$ ($\cos^0 x = 1$), y con esa extensión la relación vale desde $n = 2$.
+% verif dato: I_0 = pi; I_2 = pi/2
+% verif: a = -1
+\begin{Cuenta}
+\F{Sea $n \ge 2$. Se toma $u = \cos^{n-1}x$ y $v' = \cos x$, de donde $u' = -(n - 1)\cos^{n-2}x\,\sin x$ y $v = \sin x$}{$(\cos x)' = -\sin x$}
+\F{\Ini{I_n}{= \bigl[\cos^{n-1}x\sin x\bigr]_0^{\pi} + (n - 1)\int_0^{\pi}\operatorname{cos}^{n-2}x\sin^2 x\,dx}}{partes: $[uv] - \int u'v$; $u'$ lleva el signo $-$}
+\F{Término evaluado: $\cos^{n-1}\pi\,\sin\pi - \cos^{n-1}0\,\sin 0 = 0$}{$\sin 0 = \sin\pi = 0$}
+\F{\Ini{I_n}{= (n - 1)\int_0^{\pi}\operatorname{cos}^{n-2}x\,(1 - \cos^2 x)\,dx}}{$\sin^2 x = 1 - \cos^2 x$}
+\F{\Sig{= (n - 1)\Bigl(\int_0^{\pi}\operatorname{cos}^{n-2}x\,dx - \int_0^{\pi}\operatorname{cos}^{n}x\,dx\Bigr)}}{$\cos^{n-2}x\,\cos^2 x = \cos^n x$}
+\F{\Sig{= (n - 1)\,(I_{n-2} - I_n)}}{definición de $I_{n-2}$ e $I_n$}
+\F{Para $n = 2$: $I_2 = \displaystyle\int_0^{\pi}\frac{1 + \cos 2x}{2}\,dx = \frac{\pi}{2}$ e $I_0 - I_2 = \dfrac{\pi}{2} \neq 0$}{$\cos^2 x = \frac{1 + \cos 2x}{2}$}
+\F{\M{2 + a = \dfrac{I_2}{I_0 - I_2} = 1, \quad a = -1}}{con $n = 2$ la relación del enunciado fija $a$}
+\end{Cuenta}
+Con $a = -1$ la relación del enunciado es la que se acaba de probar, para todo $n \ge 2$. Para $n$ impar no distingue valores de $a$, porque ambos miembros valen $0$ (como se ve en (2)); lo que fija $a$ es un índice par, como $n = 2$ o $n = 4$. El valor no depende de la extensión a $n = 0$: con $n = 4$ se tiene $I_4 = 3\pi/8$ (pues $\cos^4 x = \frac{3 + 4\cos 2x + \cos 4x}{8}$) e $I_2 - I_4 = \pi/8$, de donde $4 + a = I_4/(I_2 - I_4) = 3$ y otra vez $a = -1$.
+
+\Parte{(2)}{El valor de $I_{13}$}
+% verif: limpiar
+% verif dato: I_1 = 0
+\begin{Cuenta}
+\F{De $I_n = (n - 1)(I_{n-2} - I_n)$ se pasa $(n - 1)I_n$ al primer miembro: $n\,I_n = (n - 1)\,I_{n-2}$, es decir, $I_n = \dfrac{n - 1}{n}\,I_{n-2}$}{$n \neq 0$; vale para $n \ge 2$}
+\F{$I_1 = \displaystyle\int_0^{\pi}\cos x\,dx = \bigl[\sin x\bigr]_0^{\pi} = 0 - 0 = 0$}{$(\sin x)' = \cos x$}
+\F{Si $I_{n-2} = 0$, entonces $I_n = \dfrac{n - 1}{n}\cdot 0 = 0$: valen $0$ todos los $I_n$ con $n$ impar}{la fórmula propaga el $0$ de dos en dos}
+\F{\M{I_{13} = \dfrac{12}{13}\cdot\dfrac{10}{11}\cdot\dfrac{8}{9}\cdot\dfrac{6}{7}\cdot\dfrac{4}{5}\cdot\dfrac{2}{3}\cdot I_1 = 0}}{seis pasos desde $I_1 = 0$}
+\end{Cuenta}
+
+\Parte{(3)}{El valor de $I_{14}$ en la forma $b\pi/2^c$}
+% verif: limpiar
+% verif dato: I_0 = pi
+% verif: I_14 = 429*pi/2048; b = 429; c = 11
+\begin{Cuenta}
+\F{\M{I_{14} = \dfrac{13 \cdot 11 \cdot 9 \cdot 7 \cdot 5 \cdot 3 \cdot 1}{14 \cdot 12 \cdot 10 \cdot 8 \cdot 6 \cdot 4 \cdot 2}\,I_0 = \dfrac{135135}{645120}\,\pi}}{siete pasos de $I_n = \frac{n-1}{n}I_{n-2}$ hasta $I_0 = \pi$}
+\F{Numerador: $13 \cdot 11 \cdot 9 \cdot 7 \cdot 5 \cdot 3 \cdot 1 = 135135 = 3^3 \cdot 5 \cdot 7 \cdot 11 \cdot 13$}{impar; $9 = 3^2$}
+\F{\Ini[Denominador:]{14 \cdot 12 \cdot 10 \cdot 8 \cdot 6 \cdot 4 \cdot 2}{= 2^7 \cdot 7!}}{un $2$ de cada factor par}
+\F{Como $7! = 2^4 \cdot 3^2 \cdot 5 \cdot 7$, el denominador es $2^{11} \cdot 3^2 \cdot 5 \cdot 7 = 645120$}{descomposición en primos de $7!$}
+\F{\M{I_{14} = \dfrac{3^3 \cdot 5 \cdot 7 \cdot 11 \cdot 13}{2^{11} \cdot 3^2 \cdot 5 \cdot 7}\,\pi = \dfrac{3 \cdot 11 \cdot 13}{2^{11}}\,\pi = \dfrac{429\,\pi}{2^{11}}}}{se cancelan $3^2 \cdot 5 \cdot 7$}
+\F{Si $\dfrac{b\pi}{2^c} = \dfrac{429\pi}{2^{11}}$, entonces $b \cdot 2^{11} = 429 \cdot 2^c$, con $b$ y $429$ impares: $c = 11$ y $b = 429$}{a cada lado, la mayor potencia de $2$ que divide al número es $2^{11}$ y $2^c$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$-1$}\Valor{2}{0}\Valor{3}{429}\Valor{4}{11}}
+
+\begin{Discusion}
+\Apartado{Generalización}La fórmula de reducción da todas las integrales $I_n$, no solo la pedida. Con $m$ entero, $m \ge 1$:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{I_{2m+1} = 0}}{$I_1 = 0$ y la fórmula propaga el $0$}
+\F{\Ini{I_{2m}}{= \dfrac{(2m - 1)(2m - 3)\cdots 3 \cdot 1}{2m\,(2m - 2)\cdots 4 \cdot 2}\,\pi}}{la fórmula de reducción, de $I_{2m}$ a $I_0 = \pi$}
+\F{\Sig{= \dfrac{(2m)!}{\bigl(2^m\,m!\bigr)^2}\,\pi}}{$2m\,(2m - 2)\cdots 2 = 2^m\,m!$; el numerador es $(2m)!$ entre ese producto}
+\F{\Sig{= \binom{2m}{m}\dfrac{\pi}{4^m}}}{$\binom{2m}{m} = \frac{(2m)!}{(m!)^2}$}
+\F{Exponente de $2$ en $\binom{2m}{m}$: $\bigl(2m - s(2m)\bigr) - 2\bigl(m - s(m)\bigr) = s(m)$}{Legendre: el exponente de $2$ en $k!$ es $k - s(k)$, con $s(k)$ el número de cifras $1$ de $k$ en base $2$; $s(2m) = s(m)$}
+\F{$I_{2m} = \dfrac{b\pi}{2^c}$, con $b = \dbinom{2m}{m}\Big/2^{s(m)}$ impar y $c = 2m - s(m)$}{$4^m = 2^{2m}$}
+\F{$m = 7 = 111_2$: $s(7) = 3$, $\dbinom{14}{7} = 3432 = 2^3 \cdot 429$, $c = 14 - 3 = 11$}{coincide con la Solución}
+\end{Cuenta}
+La cuenta explica por qué en (3) hay que cancelar justo $2^3$ del numerador del binomio: tres cifras $1$ en $7 = 111_2$.
+
+\Apartado{La matemática detrás}Que $I_{13} = 0$ no es casual: respecto de $x = \pi/2$ el integrando de índice impar cambia de signo, y eso se ve en la figura. Con la sustitución $x = \pi - t$:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{I_n = \int_0^{\pi}\operatorname{cos}^n(\pi - t)\,dt}}{$x = \pi - t$; el cambio de signo de $dx$ intercambia los límites}
+\F{\M{\cos(\pi - t) = -\cos t, \quad \cos^n(\pi - t) = (-1)^n\cos^n t}}{$\cos\pi = -1$ y $\sin\pi = 0$}
+\F{\M{I_n = (-1)^n\,I_n}: si $n$ es impar, $I_n = -I_n$ y $I_n = 0$}{una cantidad igual a su opuesta es nula}
+\F{Si $n$ es par, la igualdad es $I_n = I_n$ y no informa: $I_n > 0$}{$\cos^n x \ge 0$; con $n \ge 2$ solo se anula en $x = \pi/2$}
+\end{Cuenta}
+La simetría depende del intervalo. En $[0, \pi/2]$ el término evaluado de la integración por partes también se anula, y la misma fórmula vale para $W_n = \int_0^{\pi/2}\operatorname{cos}^n x\,dx$, pero con otros valores de arranque, $W_0 = \pi/2$ y $W_1 = 1$:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{W_{13} = \dfrac{12 \cdot 10 \cdot 8 \cdot 6 \cdot 4 \cdot 2}{13 \cdot 11 \cdot 9 \cdot 7 \cdot 5 \cdot 3}\,W_1 = \dfrac{46080}{135135} = \dfrac{1024}{3003}}}{seis pasos desde $W_1 = \int_0^{\pi/2}\cos x\,dx = 1$}
+\end{Cuenta}
+Allí las potencias impares no se anulan. La regla «las potencias impares de $\cos x$ valen $0$» no sale solo de la fórmula de reducción, que es la misma en los dos intervalos: depende del arranque ($I_1 = 0$, pero $W_1 = 1$), y la razón de fondo es un cambio de variable que cambia el signo de $\cos x$ y conserva el intervalo, o lo lleva a otro intervalo de la misma longitud, donde la integral ya se conoce. En $[0, \pi]$ es la reflexión $x \mapsto \pi - x$, que conserva el intervalo. En $[\pi, 2\pi]$ es la traslación $x \mapsto x + \pi$, que lleva $[0, \pi]$ a $[\pi, 2\pi]$ con $\cos(x + \pi) = -\cos x$, y así $\int_{\pi}^{2\pi}\operatorname{cos}^n x\,dx = (-1)^n I_n$, que también vale $0$ con $n$ impar y es positiva con $n$ par. En $[0, \pi/2]$ no puede haber tal cambio de variable: en $(0, \pi/2)$ se tiene $\cos^n x > 0$, y la integral es positiva para todo $n$. Las pares sí se relacionan, porque $\cos^{2m}(\pi - x) = \cos^{2m}x$ duplica el área: $I_{2m} = 2\,W_{2m}$. Estas integrales se llaman integrales de Wallis. La integración por partes con un término evaluado nulo, que da la fórmula, es la misma técnica que en \VerProblema{B2006-1-5}.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · integrales de $\cos^n x$ en $[0, \pi]$}
+\begin{Cuenta}
+\F{\M{n = 2\colon\ I_2 = \dfrac{\pi}{2},\ I_0 = \pi, \quad \dfrac{\pi}{2} = (2 + a)\,\dfrac{\pi}{2}, \quad a = -1}}{con $\cos^2 x = \frac{1 + \cos 2x}{2}$}
+\F{\M{I_{13} = 0}}{simetría $x \mapsto \pi - x$: el integrando cambia de signo}
+\F{\M{I_{14} = \dbinom{14}{7}\dfrac{\pi}{2^{14}} = \dfrac{3432\,\pi}{2^{14}} = \dfrac{429\,\pi}{2^{11}}}}{$3432 = 2^3 \cdot 429$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 6 min · la integración por partes y la cadena, como en la Solución}
+El directo se apoya en que el enunciado asegura que $a$ existe: un solo valor de $n$ lo determina, y los otros dos incisos salen de la simetría y de la Generalización. El general es el único que demuestra la relación y no la supone, y sirve para cualquier índice. El directo exige recordar $I_{2m} = \binom{2m}{m}\pi/4^m$ y reconocer que el intervalo $[0, \pi]$ da la simetría, que explica «La matemática detrás».
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Al derivar $u = \cos^{n-1}x$ se escribe $u' = (n - 1)\cos^{n-2}x\,\sin x$, sin el signo menos de $(\cos x)' = -\sin x$. Queda $I_n = -(n - 1)(I_{n-2} - I_n)$, de donde $n + a = -(n - 1)$ y $a = 1 - 2n$.}
+\DondeError{El signo menos de $u'$ cancela el de la fórmula de partes, $\bigl[u\,v\bigr] - \int u'\,v$; sin él, $a = 1 - 2n$ depende de $n$ ($-3$ para $n = 2$ y $-7$ para $n = 4$), cuando el enunciado pide un entero $a$ fijo. Otro descuido: tomar $I_0 = \pi$ como arranque en (2); la cadena de los índices impares termina en $I_1$, no en $I_0$.}
+\Comprobacion{Sustituir $n = 2$: $I_2 = \pi/2 > 0$ e $I_0 - I_2 = \pi/2 > 0$, así que $2 + a$ debe ser positivo. El resultado erróneo da $2 + a = -1$, es decir, $I_2 = -\pi/2$, imposible para la integral de $\cos^2 x \ge 0$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Para $n \ge 2$, $\int_0^{\pi}\operatorname{cos}^n x\,dx = \frac{n-1}{n}\int_0^{\pi}\operatorname{cos}^{n-2}x\,dx$: partes con $u = \cos^{n-1}x$ y $v' = \cos x$, y el término evaluado se anula porque $\sin 0 = \sin\pi = 0$. En otro intervalo hay que comprobar ese término.
+\Regla En $[0, \pi]$ y en $[\pi, 2\pi]$, las potencias impares de $\cos x$ tienen integral $0$ (en $[0, \pi]$, la sustitución $x = \pi - t$ cambia el signo; en $[\pi, 2\pi]$, la sustitución $x = t + \pi$ da $(-1)^n I_n$) y las pares la tienen positiva; en $[0, \pi/2]$ las impares no se anulan.
+\Regla Para $m \ge 1$, $I_{2m} = \binom{2m}{m}\frac{\pi}{4^m} = \frac{b\pi}{2^c}$ con $b = \binom{2m}{m}\big/2^{s(m)}$ impar y $c = 2m - s(m)$, donde $s(m)$ es el número de cifras $1$ de $m$ en base $2$: no se deja el denominador sin cancelar.
+\end{LoQueTeLlevas}
