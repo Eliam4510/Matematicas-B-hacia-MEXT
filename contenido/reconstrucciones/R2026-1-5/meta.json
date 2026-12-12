@@ -1,0 +1,18 @@
+{
+  "id": "R2026-1-5",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [
+    "cubo",
+    "desarrollo"
+  ],
+  "herramientas_citadas": [
+    "GEO.G3D",
+    "GEO.TRIANG"
+  ],
+  "problemas_citados": [
+    "B2018-1-6"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: compuesta por la clase, la Solución (de la Estrategia a «Lo que te llevas») ocupa unas 3.4 páginas (0.74 + 0.98 + 1 + 0.72, medidas en las páginas compuestas de la vista previa), por encima del tope de 2 de un corto de nivel 4 (ESTANDAR §8), porque lleva dos figuras obligatorias (el cubo, lateral a la Estrategia, y el desarrollo de las tres caras, centrado, unas 0.3 páginas), fija y justifica el rotulado de la nota (también el rotulado simétrico de la base), deduce el desarrollo con los giros de las caras y por qué conserva las longitudes, y calcula el coseno en el espacio con el producto escalar y con la ley de cosenos; la Discusión da la generalización a una caja de aristas a, b, h, la igualdad de ángulos con la arista y el método por la desigualdad triangular para vectores. La Estrategia ocupa 11 líneas, por encima de las 6–9 orientativas de nivel 4 (ESTANDAR §8), porque se compone en la columna estrecha que deja la figura lateral del cubo y nombra las dos Herramientas y el porqué del desarrollo; la Solución tiene 19 renglones, dentro de los 12–20. Gemela: caja de aristas OA = OC = 2 y OD = 1, que conserva lo que aprovecha la solución (tres tramos en tres caras que se despliegan en una franja y un segmento recto que corta las dos aristas en puntos interiores de coordenadas racionales); el enunciado fija el rotulado y pide la razón DP/DE de forma explícita."
+}

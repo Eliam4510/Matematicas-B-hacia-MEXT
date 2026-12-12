@@ -1,0 +1,95 @@
+% =====================================================================
+%  Cara B · R18 · MEXT 2026 · Sección 1 · Pregunta 5 (R2026-1-5) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Figuras: el cubo con el camino mínimo
+%  (lateral) y el desarrollo de las tres caras (centrada).
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+\FiguraLateral[Cubo con el rotulado de la nota. El camino mínimo $\mathrm{O}$–$\mathrm{P}$–$\mathrm{Q}$–$\mathrm{B}$ (azul) recorre tres caras; el tramo $\mathrm{QB}$ está en la cara del fondo (discontinuo).]{cubo}
+\begin{Estrategia}
+Se pide dónde está $\mathrm{P}$ cuando la poligonal $\mathrm{O}$–$\mathrm{P}$–$\mathrm{Q}$–$\mathrm{B}$ es mínima, y el coseno de su ángulo en $\mathrm{P}$. MEXT evalúa si se ve que cada tramo está en una cara y que, al desplegar las tres caras en un plano, \idea{la poligonal más corta es un segmento recto}: cada cara se mueve como un cuerpo rígido y ninguna longitud cambia; la desigualdad triangular da la cota, y su caso de igualdad, $\mathrm{P}$ y $\mathrm{Q}$. El ángulo sí cambia al plegar: se calcula en el espacio, con coordenadas (\VerHerramienta{GEO.G3D}) y el producto escalar, y se comprueba con la ley de cosenos (\VerHerramienta{GEO.TRIANG}).
+\end{Estrategia}
+
+\begin{Solucion}
+Las cuentas usan el rotulado de la nota: el texto conservado no dice qué vértice está sobre cuál, y sin eso no quedan fijadas las aristas $\mathrm{DE}$ y $\mathrm{FG}$. Con él, $\mathrm{DE}$ y $\mathrm{FG}$ son aristas opuestas de la cara superior. Si la base se rotula en el otro sentido ($\mathrm{A}$ y $\mathrm{C}$ intercambiados, y con ellos $\mathrm{E}$ y $\mathrm{G}$), la figura es la simétrica respecto del plano $x = y$, que conserva longitudes y ángulos, y los valores no cambian.
+\begin{Cuenta}
+\F{Sean $\mathrm{P}(p, 0, 1)$ y $\mathrm{Q}(q, 1, 1)$, con $0 \le p \le 1$ y $0 \le q \le 1$; así, $\mathrm{DP} = p$ y $\mathrm{DE} = 1$}{puntos de los segmentos $\mathrm{DE}$ y $\mathrm{FG}$}
+\F{\M{\mathrm{OP} = \sqrt{p^2 + 1}, \qquad \mathrm{QB} = \sqrt{(1 - q)^2 + 1}}}{distancia entre dos puntos}
+\F{\M{\mathrm{PQ} = \sqrt{(q - p)^2 + 1}}}{$\mathrm{P}$ y $\mathrm{Q}$ a la misma altura, $z = 1$}
+\F{$\mathrm{OP}$ está en la cara $\mathrm{OAED}$ ($y = 0$), $\mathrm{PQ}$ en $\mathrm{DEFG}$ ($z = 1$) y $\mathrm{QB}$ en $\mathrm{GFBC}$ ($y = 1$)}{cada tramo une dos puntos de una misma cara}
+\F{Se gira $\mathrm{OAED}$ alrededor de $\mathrm{DE}$, y $\mathrm{GFBC}$ alrededor de $\mathrm{FG}$, hasta el plano $z = 1$: $\mathrm{O}$ pasa a $\mathrm{O'}(0, -1, 1)$, y $\mathrm{B}$, a $\mathrm{B'}(1, 2, 1)$}{un cuarto de vuelta en cada cara}
+\F{\M{\mathrm{O'P} = \sqrt{p^2 + 1} = \mathrm{OP}, \quad \mathrm{QB'} = \sqrt{(1 - q)^2 + 1} = \mathrm{QB}}}{$\mathrm{P}$ y $\mathrm{Q}$ están en los ejes de giro: no se mueven}
+\end{Cuenta}
+\Figura[Desarrollo de las tres caras en el plano de $\mathrm{DEFG}$: una franja de ancho $1$ y largo $3$. El segmento $\mathrm{O'B'}$ corta las aristas $\mathrm{DE}$ y $\mathrm{FG}$ en $\mathrm{P}$ y $\mathrm{Q}$, con $\mathrm{DP} = \frac{1}{3}$. $\mathrm{A'}$, $\mathrm{B'}$, $\mathrm{C'}$ y $\mathrm{O'}$ son las posiciones de $\mathrm{A}$, $\mathrm{B}$, $\mathrm{C}$ y $\mathrm{O}$ tras los giros.]{desarrollo}
+% verif: p = Rational(1, 3); q = Rational(2, 3)
+\begin{Cuenta}
+\F{\M{\mathrm{OP} + \mathrm{PQ} + \mathrm{QB} = \mathrm{O'P} + \mathrm{PQ} + \mathrm{QB'} \ge \mathrm{O'B'}}}{desigualdad triangular, dos veces}
+\F{\M{\mathrm{O'B'} = \sqrt{1^2 + 3^2 + 0^2} = \sqrt{10}}}{$\overrightarrow{\mathrm{O'B'}} = (1, 3, 0)$}
+\F{Hay igualdad si y solo si $\mathrm{P}$ y $\mathrm{Q}$ están en el segmento $\mathrm{O'B'}$, en ese orden}{caso de igualdad de la desigualdad triangular}
+\F{Los puntos de $\mathrm{O'B'}$ son $(t, -1 + 3t, 1)$, con $0 \le t \le 1$: cortan $y = 0$ en $t = \frac{1}{3}$, e $y = 1$ en $t = \frac{2}{3}$}{$\mathrm{O'} + t\,\overrightarrow{\mathrm{O'B'}}$}
+\F{\M{\mathrm{P}\left(\dfrac{1}{3}, 0, 1\right), \qquad \mathrm{Q}\left(\dfrac{2}{3}, 1, 1\right)}: el mínimo, $\sqrt{10}$, se alcanza solo ahí}{$0 < \frac{1}{3} < \frac{2}{3} < 1$: dentro de las aristas}
+\F{\M{\dfrac{\mathrm{DP}}{\mathrm{DE}} = \dfrac{1/3}{1} = \dfrac{1}{3}}: casilla \cnum{1}}{$\mathrm{DP} = p$}
+\end{Cuenta}
+El ángulo se mide en el espacio, con los puntos del cubo. En el desarrollo, $\mathrm{O'}$, $\mathrm{P}$ y $\mathrm{Q}$ están alineados y el ángulo sería llano (Trampa).
+\begin{Cuenta}
+\F{\M{\overrightarrow{\mathrm{PO}} = \left(-\dfrac{1}{3}, 0, -1\right), \qquad \overrightarrow{\mathrm{PQ}} = \left(\dfrac{1}{3}, 1, 0\right)}}{coordenadas de $\mathrm{O}$ y de $\mathrm{Q}$ menos las de $\mathrm{P}$}
+\F{\M{\overrightarrow{\mathrm{PO}} \cdot \overrightarrow{\mathrm{PQ}} = -\dfrac{1}{9} + 0 + 0 = -\dfrac{1}{9}}}{producto escalar}
+\F{\M{\mathrm{PO}^2 = \dfrac{1}{9} + 1 = \dfrac{10}{9}, \qquad \mathrm{PQ}^2 = \dfrac{1}{9} + 1 = \dfrac{10}{9}}}{suma de los cuadrados de las componentes}
+\F{\M{\cos\angle\mathrm{OPQ} = \dfrac{-1/9}{10/9} = -\dfrac{1}{10}}: casilla \cnum{2}}{$\cos\angle\mathrm{OPQ} = \frac{\overrightarrow{\mathrm{PO}} \cdot \overrightarrow{\mathrm{PQ}}}{\mathrm{PO} \cdot \mathrm{PQ}}$, con $\mathrm{PO} \cdot \mathrm{PQ} = \frac{10}{9}$}
+\F{Control: \M{\mathrm{OQ}^2 = \dfrac{4}{9} + 1 + 1 = \dfrac{22}{9}}}{$\mathrm{O}(0, 0, 0)$, $\mathrm{Q}\left(\frac{2}{3}, 1, 1\right)$}
+\F{\Ini{\cos\angle\mathrm{OPQ}}{= \dfrac{\mathrm{OP}^2 + \mathrm{PQ}^2 - \mathrm{OQ}^2}{2\,\mathrm{OP} \cdot \mathrm{PQ}}}}{ley de cosenos (\VerHerramienta{GEO.TRIANG})}
+\F{\Sig{= \dfrac{(10 + 10 - 22)/9}{20/9} = -\dfrac{1}{10}}}{$\mathrm{OP} \cdot \mathrm{PQ} = \frac{10}{9}$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{1}{3}$}\Valor{2}{$-\dfrac{1}{10}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Sea una caja $\mathrm{OABC}\text{-}\mathrm{DEFG}$ con el mismo rotulado y aristas $\mathrm{OA} = a$, $\mathrm{OC} = b$ y $\mathrm{OD} = h$, todas positivas, y sea $m = b + 2h$, el largo de la franja desplegada. Los mismos giros llevan $\mathrm{O}$ a $\mathrm{O'}(0, -h, h)$ y $\mathrm{B}$ a $\mathrm{B'}(a, b + h, h)$:
+% verif: limpiar
+% verif dato: m = b + 2*h
+\begin{Cuenta}
+\F{\M{\mathrm{OP} + \mathrm{PQ} + \mathrm{QB} \ge \mathrm{O'B'} = \sqrt{a^2 + m^2}}}{franja de ancho $a$ y largo $m$}
+\F{$\mathrm{O'B'}$ corta $y = 0$ en $t = \dfrac{h}{m}$: \M{\dfrac{\mathrm{DP}}{\mathrm{DE}} = \dfrac{h}{m} = \dfrac{h}{b + 2h}}}{no depende de $a$}
+\F{\M{\overrightarrow{\mathrm{PO}} = \left(-\dfrac{ah}{m}, 0, -h\right), \qquad \overrightarrow{\mathrm{PQ}} = \left(\dfrac{ab}{m}, b, 0\right)}}{$\mathrm{Q}$ corresponde a $t = \frac{b + h}{m}$}
+\F{\M{\cos\angle\mathrm{OPQ} = \dfrac{-a^2 bh/m^2}{bh\,(a^2 + m^2)/m^2} = -\dfrac{a^2}{a^2 + m^2}}}{$\lvert\overrightarrow{\mathrm{PO}}\rvert = \frac{h}{m}\sqrt{a^2 + m^2}$, $\lvert\overrightarrow{\mathrm{PQ}}\rvert = \frac{b}{m}\sqrt{a^2 + m^2}$}
+\end{Cuenta}
+Con $a = b = h = 1$, $m = 3$: $\frac{1}{3}$ y $-\frac{1}{10}$. El coseno está siempre entre $-1$ y $0$: el ángulo en $\mathrm{P}$ es obtuso en cualquier caja, y nunca es el ángulo llano del desarrollo.
+
+\Apartado{La matemática detrás}En el desarrollo, el segmento cruza la arista $\mathrm{DE}$ sin quebrarse y forma con ella ángulos opuestos por el vértice, iguales: $\angle\mathrm{O'PD} = \angle\mathrm{QPE}$. Cada uno está dentro de una cara, de modo que plegar no los cambia: $\angle\mathrm{OPD} = \angle\mathrm{QPE}$ también en el cubo. Es la ley de la reflexión de Herón: si dos puntos de un plano están del mismo lado de una recta, el camino más corto de uno al otro que toca la recta forma ángulos iguales con ella; aquí se aplica a $\mathrm{Q}$ y al reflejado de $\mathrm{O'}$ respecto de $\mathrm{DE}$, que quedan del mismo lado.
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\cos\angle\mathrm{OPD} = \dfrac{\mathrm{DP}}{\mathrm{OP}} = \dfrac{1/3}{\sqrt{10}/3} = \dfrac{1}{\sqrt{10}}}}{triángulo $\mathrm{ODP}$, rectángulo en $\mathrm{D}$}
+\F{\M{\cos\angle\mathrm{QPE} = \dfrac{\overrightarrow{\mathrm{PQ}} \cdot \overrightarrow{\mathrm{PE}}}{\mathrm{PQ} \cdot \mathrm{PE}} = \dfrac{2/9}{\left(\sqrt{10}/3\right)\left(2/3\right)} = \dfrac{1}{\sqrt{10}}}}{$\overrightarrow{\mathrm{PE}} = \left(\frac{2}{3}, 0, 0\right)$}
+\end{Cuenta}
+Colocar el cubo unidad en coordenadas, con un vértice en el origen, es también el método directo de \VerProblema{B2018-1-6}, donde las longitudes $1$, $\sqrt{2}$ y $\sqrt{3}$ del cubo identifican una pirámide.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 2 min · camino sobre caras de un poliedro}
+En la franja de $1 \times 3$, el segmento $\mathrm{O'B'}$ avanza $1$ a lo ancho mientras recorre $3$ a lo largo: por semejanza de triángulos, cruza la primera arista a $\frac{1}{3}$ y la segunda a $\frac{2}{3}$. Después, $\overrightarrow{\mathrm{PO}}$, $\overrightarrow{\mathrm{PQ}}$ y el producto escalar, como en la Solución.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 4 min · desigualdad triangular para vectores, sin figura}
+Sean $\vec{u} = (p, 1)$, $\vec{v} = (q - p, 1)$ y $\vec{w} = (1 - q, 1)$, cuyas normas son las tres longitudes:
+\begin{Cuenta}
+\F{\M{\lvert\vec{u}\rvert + \lvert\vec{v}\rvert + \lvert\vec{w}\rvert \ge \lvert\vec{u} + \vec{v} + \vec{w}\rvert = \lvert(1, 3)\rvert = \sqrt{10}}}{$\lvert\vec{u}\rvert + \lvert\vec{v}\rvert \ge \lvert\vec{u} + \vec{v}\rvert$, dos veces}
+\F{Igualdad si y solo si los tres vectores tienen el mismo sentido; como sus segundas componentes valen $1$, deben ser iguales: $p = q - p = 1 - q$}{un múltiplo positivo con segunda componente $1$ es el mismo vector}
+\F{\M{p = \dfrac{1}{3}, \qquad q = \dfrac{2}{3}}}{sistema $2p = q$, $2q = 1 + p$}
+\end{Cuenta}
+Es la misma desigualdad que el desarrollo, escrita con componentes: no exige ver las caras, pero sí reconocer cada longitud como la norma de un vector plano. El directo da además la figura, que hace evidente que el ángulo se calcula en el espacio.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{En el desarrollo, $\mathrm{O'}$, $\mathrm{P}$ y $\mathrm{Q}$ están sobre una recta; luego $\angle\mathrm{OPQ} = \pi$ y $\cos\angle\mathrm{OPQ} = -1$.}
+\DondeError{El desarrollo conserva las longitudes y los ángulos dentro de cada cara, pero no el ángulo entre tramos de caras distintas: $\mathrm{OP}$ está en la cara $y = 0$ y $\mathrm{PQ}$ en la cara $z = 1$, y al plegar por $\mathrm{DE}$ el ángulo en $\mathrm{P}$ se cierra. El coseno pedido se obtiene con $\mathrm{O}$, no con $\mathrm{O'}$.}
+\Comprobacion{Si el ángulo fuera llano, $\mathrm{O}$, $\mathrm{P}$ y $\mathrm{Q}$ estarían alineados y $\mathrm{OQ} = \mathrm{OP} + \mathrm{PQ} = \frac{2\sqrt{10}}{3}$, es decir, $\mathrm{OQ}^2 = \frac{40}{9}$; pero $\mathrm{OQ}^2 = \frac{22}{9}$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si cada tramo de una poligonal está en una cara de un poliedro y esas caras se despliegan en un plano, girándolas por sus aristas comunes, ningún tramo cambia de longitud. La poligonal mide al menos la distancia entre sus extremos desplegados, y la iguala solo si sus vértices están en ese segmento y en ese orden; si el segmento no corta las aristas dentro de la parte en que pueden estar los vértices, la cota no se alcanza.
+\Regla El desarrollo no conserva, en general, el ángulo entre dos tramos de caras distintas: cuando el camino mínimo es el segmento, ese ángulo es llano en el desarrollo, pero en el espacio se calcula con coordenadas: su coseno es el producto escalar de los dos vectores que salen del vértice común a lo largo de los tramos, dividido entre el producto de sus longitudes.
+\Regla Para vectores $\vec{r}$ y $\vec{s}$ cualesquiera del plano o del espacio, $\lvert\vec{r}\rvert + \lvert\vec{s}\rvert \ge \lvert\vec{r} + \vec{s}\rvert$, con igualdad si y solo si uno es múltiplo del otro por un número mayor o igual que $0$: así se acota sin derivar una suma de raíces $\sqrt{r_1^2 + r_2^2}$, normas de vectores $\vec{r} = (r_1, r_2)$ del plano.
+\end{LoQueTeLlevas}

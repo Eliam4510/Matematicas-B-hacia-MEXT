@@ -1,0 +1,36 @@
+% Figura centrada · R18 · MEXT 2026 · Sección 1 · Pregunta 5: desarrollo de las caras OAED, DEFG y GFBC
+% Plano z = 1 de la cara DEFG; el punto (x, y, 1) se dibuja en (u, v) = (y + 1, x).
+% O'(0,-1,1) -> (0,0), A'(1,-1,1) -> (0,1), D -> (1,0), E -> (1,1), G -> (2,0), F -> (2,1),
+% C'(0,2,1) -> (3,0), B'(1,2,1) -> (3,1); P(1/3,0,1) -> (1, 1/3), Q(2/3,1,1) -> (2, 2/3).
+% Escala: 24 mm por unidad (ancho 3 * 24 = 72 mm; con rótulos <= 87.9 mm).
+\begin{tikzpicture}[x=24mm, y=24mm, font=\fontsize{8.5}{10}\selectfont]
+% contorno de la franja y aristas de pliegue DE y FG
+\draw[line width=.7pt, color=tinta] (0,0) rectangle (3,1);
+\draw[line width=.7pt, color=tinta] (1,0) -- (1,1);
+\draw[line width=.7pt, color=tinta] (2,0) -- (2,1);
+% nombres de las caras
+\node[font=\sffamily\fontsize{8}{9}\selectfont, color=gris60] at (0.5,0.82) {OAED};
+\node[font=\sffamily\fontsize{8}{9}\selectfont, color=gris60] at (1.5,0.18) {DEFG};
+\node[font=\sffamily\fontsize{8}{9}\selectfont, color=gris60] at (2.5,0.18) {GFBC};
+% segmento O'B' (camino mínimo)
+\draw[line width=.9pt, color=azul] (0,0) -- (3,1);
+\draw[draw=none] (2,0.6667) -- (3,1) node[midway, below, sloped, inner sep=1.6pt, text=azul] {$\mathrm{O'B'} = \sqrt{10}$};
+% puntos
+\draw[line width=.5pt, color=tinta, fill=papel] (0,0) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (3,1) circle[radius=.6mm];
+\fill[color=azul] (1,0.3333) circle[radius=.65mm];
+\fill[color=azul] (2,0.6667) circle[radius=.65mm];
+% rótulos de vértices
+\node[anchor=north east, inner sep=1.4pt] at (0,0) {$\mathrm{O'}$};
+\node[anchor=south east, inner sep=1.4pt] at (0,1) {$\mathrm{A'}$};
+\node[anchor=north, inner sep=1.8pt] at (1,0) {$\mathrm{D}$};
+\node[anchor=south, inner sep=1.8pt] at (1,1) {$\mathrm{E}$};
+\node[anchor=north, inner sep=1.8pt] at (2,0) {$\mathrm{G}$};
+\node[anchor=south, inner sep=1.8pt] at (2,1) {$\mathrm{F}$};
+\node[anchor=north west, inner sep=1.4pt] at (3,0) {$\mathrm{C'}$};
+\node[anchor=south west, inner sep=1.4pt] at (3,1) {$\mathrm{B'}$};
+\node[anchor=north west, inner sep=1.6pt] at (1,0.3333) {$\mathrm{P}$};
+\node[anchor=north west, inner sep=1.6pt] at (2,0.6667) {$\mathrm{Q}$};
+% coordenada DP = 1/3 sobre la arista DE
+\node[anchor=east, inner sep=1.6pt, color=gris60] at (1,0.1667) {$\frac{1}{3}$};
+\end{tikzpicture}%

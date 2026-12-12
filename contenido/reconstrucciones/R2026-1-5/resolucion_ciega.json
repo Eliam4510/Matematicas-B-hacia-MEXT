@@ -1,0 +1,20 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "\\frac{1}{3}",
+        "-\\frac{1}{10}"
+      ],
+      "notas": "Con P = (p, 0, 1) en DE y Q = (q, 1, 1) en FG, OP = sqrt(p^2 + 1), PQ = sqrt((q - p)^2 + 1) y QB = sqrt((1 - q)^2 + 1). Cada término es sqrt(a^2 + 1) con a = p, q - p, 1 - q, y esos tres números suman 1; la función es convexa, así que la suma es mínima cuando los tres son iguales, a = 1/3. Equivale a desplegar las caras en un plano y trazar la recta. Entonces DP/DE = 1/3 y q = 2/3. Con PO = (-1/3, 0, -1) y PQ = (1/3, 1, 0), el producto escalar es -1/9 y cada norma al cuadrado vale 10/9, de donde cos(OPQ) = -1/10."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "\\dfrac{1}{3}",
+        "-\\dfrac{1}{10}"
+      ],
+      "notas": "Con el rotulado de la nota, P = (t, 0, 1) sobre DE y Q = (s, 1, 1) sobre FG, con O = (0, 0, 0) y B = (1, 1, 0). Al desplegar las caras ODEA, DEFG y FGCB en un plano, el camino O-P-Q-B es una poligonal entre dos puntos separados 1 en una dirección y 3 en la perpendicular; el mínimo es la recta, de longitud sqrt(10), que corta DE en t = 1/3 y FG en s = 2/3. Por tanto DP/DE = 1/3. Con P = (1/3, 0, 1) y Q = (2/3, 1, 1): PO = (-1/3, 0, -1) y PQ = (1/3, 1, 0), producto escalar -1/9 y ambos módulos sqrt(10)/3, de donde cos(OPQ) = -1/10. La respuesta depende del rotulado supuesto en la nota (D, E, F, G sobre O, A, B, C), porque la figura no se conserva; con él, DE y FG son aristas opuestas de la cara superior y el resultado es único."
+    }
+  ]
+}
