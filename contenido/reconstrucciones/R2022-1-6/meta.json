@@ -1,0 +1,12 @@
+{
+  "id": "R2022-1-6",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [],
+  "herramientas_citadas": [
+    "ALG.AMGM"
+  ],
+  "problemas_citados": [],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: compuesta por la clase, la Solución (de la Estrategia a «Lo que te llevas») ocupa unas 2.8 páginas (0.78 + 1 + 0.80 + 0.25, medidas sobre las PNG compuestas respecto de la caja de texto de 912 px; «Lo que te llevas» no cabe en el 0.20 libre de la tercera y pasa entero a la cuarta), por encima del tope de 2 de un corto de nivel 4 (ESTANDAR §8), porque la Discusión caracteriza todas las expresiones lineales con mínimo bajo las mismas condiciones, con un vector de descenso por cada hipótesis, da el método general con su hipótesis de condiciones independientes y un ejemplo con condiciones dependientes, y muestra que cada una de las tres condiciones es necesaria y qué cambia con enteros frente a reales. La Trampa ocupa 10 renglones más el rótulo (3 del razonamiento erróneo, 5 de dónde está el error y 2 de la comprobación), por encima de los 5–8 orientativos, porque separa la justificación inválida de la cota por el menor coeficiente del error decisivo (una cota que ninguna quintupla admisible alcanza). Gemela: 7a1 + 5a2 + 4a3 + 3a4 + a5 con suma al menos 8 conserva la propiedad que usa la solución: c1 + c5 = c2 + c4 = 2c3 y c1 > c2 > c3 > 0, de modo que la expresión es combinación de las tres condiciones con multiplicadores positivos (4, 2 y 1)."
+}

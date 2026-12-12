@@ -1,0 +1,92 @@
+% =====================================================================
+%  Cara B · R12 · MEXT 2022 · Sección 1 · Pregunta 6 (R2022-1-6) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: es álgebra (ESTANDAR §9).
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+% verif dato: S = a_1 + a_2 + a_3 + a_4 + a_5; F = 5*a_1 + 4*a_2 + 3*a_3 + 2*a_4 + a_5
+\begin{Estrategia}
+Se pide el mínimo de una expresión lineal en cinco enteros sujetos a tres desigualdades lineales. MEXT evalúa si se distingue un ejemplo de una demostración: probar quintuplas da valores de la expresión, pero no prueba que ninguna otra dé menos. Un mínimo exige una cota inferior válida para toda quintupla que cumpla las condiciones y una de ellas que la alcance, el mismo esquema que en la desigualdad de las medias (\VerHerramienta{ALG.AMGM}). La cota sale de \idea{escribir la expresión como suma de las tres condiciones multiplicadas por números no negativos}; esos números se hallan igualando los coeficientes de $a_1, \ldots, a_5$, un sistema lineal pequeño. Después se comprueba que la cota se alcanza con enteros.
+\end{Estrategia}
+
+\begin{Solucion}
+% verif: lambda = 3; nu = 1; mu = 1
+\begin{Cuenta}
+\F{Sean $S = a_1 + a_2 + a_3 + a_4 + a_5$ y $F = 5a_1 + 4a_2 + 3a_3 + 2a_4 + a_5$}{la suma y la expresión pedida}
+\F{Condiciones: $S \ge 10$, $a_1 - a_5 \ge 0$ y $a_1 + a_2 - a_4 - a_5 \ge 0$}{las del enunciado, con todo en el primer miembro}
+\F{Se buscan constantes $\lambda$, $\mu$ y $\nu$ con\newline
+   \M{F = \lambda S + \mu\,(a_1 - a_5) + \nu\,(a_1 + a_2 - a_4 - a_5)}}{igualdad para todos los valores de $a_1, \ldots, a_5$}
+\F{Coeficiente de $a_3$: $\lambda = 3$}{$a_3$ solo aparece en $S$}
+\F{Coeficiente de $a_2$: $\lambda + \nu = 4$, de donde $\nu = 1$}{$a_2$ aparece en $S$ y en la tercera}
+\F{Coeficiente de $a_1$: $\lambda + \mu + \nu = 5$, de donde $\mu = 1$}{$a_1$ aparece en las tres}
+\F{Coeficientes de $a_4$ y $a_5$: $\lambda - \nu = 2$ y $\lambda - \mu - \nu = 1$}{se cumplen: el sistema es compatible}
+\end{Cuenta}
+Con esos tres números se obtiene la identidad y, de ella, la cota:
+\begin{Cuenta}
+\F{\Ini{F}{= 3S + (a_1 - a_5) + (a_1 + a_2 - a_4 - a_5)}}{se comprueba desarrollando}
+\F{\Ini{F - 30}{= 3(S - 10) + (a_1 - a_5) + (a_1 + a_2 - a_4 - a_5)}}{se resta $30 = 3 \cdot 10$}
+\F{Los tres sumandos son $\ge 0$: $F \ge 30$ para toda quintupla que cumpla las condiciones}{multiplicadores $3$, $1$ y $1$, no negativos}
+\end{Cuenta}
+La cota es el mínimo solo si alguna quintupla admisible la alcanza:
+\begin{Cuenta}
+\F{$F = 30$ exactamente cuando $S = 10$, $a_1 = a_5$ y $a_1 + a_2 = a_4 + a_5$}{una suma de términos $\ge 0$ es nula solo si lo es cada uno}
+\F{Con $a_1 = a_5$, la tercera igualdad da $a_2 = a_4$}{se cancela $a_1$ con $a_5$}
+\F{$(2, 2, 2, 2, 2)$: suma $2 \cdot 5 = 10$ y $5 \cdot 2 + 4 \cdot 2 + 3 \cdot 2 + 2 \cdot 2 + 2 = 30$}{enteros que cumplen las tres igualdades}
+\F{$(0, 0, 10, 0, 0)$ también: suma $10$ y valor $3 \cdot 10 = 30$}{otra quintupla de igualdad}
+\F{El valor mínimo es $30$}{cota válida y alcanzada}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{30}}
+
+\begin{Discusion}
+\Apartado{Generalización}Con las mismas tres condiciones, sea
+\[ H = c_1a_1 + c_2a_2 + c_3a_3 + c_4a_4 + c_5a_5, \]
+con $c_1, \ldots, c_5$ reales. $H$ tiene mínimo si y solo si $c_1 + c_5 = c_2 + c_4 = 2c_3$ y $c_1 \ge c_2 \ge c_3 \ge 0$, y entonces el mínimo es $10c_3$. Aquí $5 + 1 = 4 + 2 = 2 \cdot 3$ y $5 \ge 4 \ge 3 \ge 0$: el mínimo es $10 \cdot 3 = 30$. Si en el sistema de la Solución se pone $H$ en lugar de $F$, las ecuaciones de los coeficientes de $a_3$, $a_2$ y $a_1$ tienen siempre solución única. Sean $p$, $q$ y $r$ los valores que dan para $\lambda$, $\mu$ y $\nu$, los multiplicadores de $S$, de $a_1 - a_5$ y de $a_1 + a_2 - a_4 - a_5$. Las ecuaciones de $a_4$ y $a_5$ deciden si $H$ es de verdad esa combinación de las condiciones.
+% verif: limpiar
+% verif dato: S = a_1 + a_2 + a_3 + a_4 + a_5; H = c_1*a_1 + c_2*a_2 + c_3*a_3 + c_4*a_4 + c_5*a_5
+% verif: p = c_3; r = c_2 - c_3; q = c_1 - c_2
+\begin{Cuenta}
+\F{El sistema de la Solución, con $H$ en lugar de $F$, da $p = c_3$, $r = c_2 - c_3$ y $q = c_1 - c_2$}{coeficientes de $a_3$, $a_2$ y $a_1$}
+\F{Las ecuaciones de $a_4$ y $a_5$ piden $c_4 = 2c_3 - c_2$ y $c_5 = 2c_3 - c_1$}{$c_4 = p - r$ y $c_5 = p - q - r$}
+\F{Si se cumplen y $p, q, r \ge 0$: $H \ge 10c_3$, con igualdad en $(0, 0, 10, 0, 0)$}{allí las tres condiciones se dan con igualdad}
+\end{Cuenta}
+Si falla alguna de esas condiciones, $H$ no tiene mínimo. Se parte de $(0, 0, 10, 0, 0)$ y se le suma un múltiplo entero $k$ de un vector que conserva las tres condiciones:
+\begin{Cuenta}
+\F{$k(1, 0, -2, 0, 1)$ y $k(0, 1, -2, 1, 0)$, con $k$ de cualquier signo, no cambian $S$, $a_1 - a_5$ ni $a_1 + a_2 - a_4 - a_5$}{$H$ cambia en $k(c_1 + c_5 - 2c_3)$ y en $k(c_2 + c_4 - 2c_3)$}
+\F{$k(1, -1, 0, 0, 0)$, $k(0, 1, -1, 0, 0)$ y $k(0, 0, 1, 0, 0)$, con $k \ge 0$, conservan las tres condiciones}{$H$ cambia en $kq$, en $kr$ y en $kp$}
+\end{Cuenta}
+Si $c_1 + c_5 \ne 2c_3$ o $c_2 + c_4 \ne 2c_3$, el primer par, con el signo de $k$ adecuado, hace bajar $H$ sin límite; si alguno de $p$, $q$ y $r$ es negativo, lo hace el segundo grupo al crecer $k$.
+
+\Apartado{La matemática detrás}Minimizar una expresión lineal con condiciones lineales es un problema de \textbf{programación lineal}, y los números $\lambda$, $\mu$ y $\nu$ son sus \textbf{multiplicadores}: sumar las condiciones multiplicadas por números no negativos da una cota inferior, y la cota es el mínimo cuando un punto admisible cumple con igualdad cada condición de multiplicador positivo. Aquí los tres son positivos y son los únicos posibles, porque las tres condiciones son independientes, y, en efecto, cada condición es necesaria: si se suprime una, se baja sin límite cumpliendo las otras dos, con $k$ entero positivo:
+% verif: limpiar
+\begin{Cuenta}
+\F{Sin $a_1 \ge a_5$: $(-k, k, 10, 0, 0)$ da $-5k + 4k + 30 = 30 - k$}{suma $10$ y $a_1 + a_2 = 0 = a_4 + a_5$}
+\F{Sin $a_1 + a_2 \ge a_4 + a_5$: $(0, -k, 10 + k, 0, 0)$ da $-4k + 3(10 + k) = 30 - k$}{suma $10$ y $a_1 = 0 = a_5$}
+\F{Sin la condición de la suma: $(0, 0, 10 - k, 0, 0)$ da $3(10 - k) = 30 - 3k$}{$a_1 = a_5$ y $a_1 + a_2 = a_4 + a_5$}
+\end{Cuenta}
+Que los $a_1, \ldots, a_5$ sean enteros no cambia el mínimo, porque la cota vale para números reales y se alcanza en quintuplas enteras. Sí importaría con $a_1 > a_5$ en lugar de $a_1 \ge a_5$. Con números reales no habría mínimo: la identidad da $F - 30 \ge a_1 - a_5 > 0$, y $(t, 0, 10 - t, 0, 0)$, con $t > 0$, cumple las condiciones y da $F = 30 + 2t$, tan cerca de $30$ como se quiera. Con enteros, en cambio, $a_1 > a_5$ equivale a $a_1 - a_5 \ge 1$, la identidad da $F \ge 30 + 1 = 31$, y $(1, 0, 8, 1, 0)$ alcanza $31$.
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · solo con estas tres condiciones}
+Con la Generalización: $5 + 1 = 4 + 2 = 2 \cdot 3$ y $5 \ge 4 \ge 3 \ge 0$, de modo que el mínimo es $10 \cdot 3 = 30$, alcanzado en $(0, 0, 10, 0, 0)$.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 5 min · una expresión lineal con condiciones lineales}
+Es el de la Solución: escribir la expresión como combinación de las condiciones con coeficientes desconocidos, resolver el sistema de los coeficientes, hallar una solución con todos los coeficientes no negativos y buscar un punto admisible que alcance la cota. Si no existe ninguna solución así, se busca un vector que conserve las condiciones y haga bajar la expresión, como en la Generalización. Cuando las condiciones son independientes (ninguna es combinación lineal de las demás), como aquí, la solución del sistema, si existe, es única, y basta mirar sus signos. Con condiciones dependientes, si el sistema tiene solución, tiene infinitas, y hay que buscar entre todas una no negativa: con $x \ge 0$ y $2x \ge 0$, la expresión $x$ es $3 \cdot x - 1 \cdot (2x)$, con un coeficiente negativo, pero también $1 \cdot x + 0 \cdot (2x)$, y su mínimo es $0$.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $S \ge 10$ y el menor coeficiente de $F$ es $1$, se acota $F \ge S \ge 10$, y la quintupla $(0, 0, 0, 0, 10)$ da $5 \cdot 0 + 4 \cdot 0 + 3 \cdot 0 + 2 \cdot 0 + 10 = 10$: el mínimo sería $10$.}
+\DondeError{Acotar cada término por el menor coeficiente solo se justifica así con variables no negativas, y el enunciado admite enteros negativos. El error decisivo es otro: la cota $10$ no se alcanza, porque $(0, 0, 0, 0, 10)$ incumple $a_1 \ge a_5$, ya que $0 < 10$. Una cota sin quintupla admisible que la alcance no es el mínimo; la identidad de la Solución muestra que toda quintupla admisible da $F \ge 30$.}
+\Comprobacion{Antes de evaluar $F$, sustituir la quintupla en las tres condiciones: con $(0, 0, 0, 0, 10)$ se tiene $a_1 = 0 < 10 = a_5$, y la primera falla.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si las condiciones son $g_j \ge b_j$, con $j = 1, \ldots, n$, y una expresión lineal $E$ se escribe, igual para todos los valores de las variables, como $E = m_1 g_1 + \cdots + m_n g_n$ con todos los $m_j \ge 0$, entonces $E \ge m_1 b_1 + \cdots + m_n b_n$. Con algún $m_j < 0$, ese razonamiento no da ninguna cota: multiplicar $g_j \ge b_j$ por $m_j < 0$ invierte la desigualdad.
+\Regla Esa cota es el mínimo solo si se alcanza: hace falta un punto que cumpla todas las condiciones y $g_j = b_j$ en cada una con $m_j > 0$, con coordenadas enteras si las variables son enteras.
+\Regla Si sumar $k$ veces un mismo vector a un punto admisible conserva las condiciones para todo entero $k \ge 0$ y hace bajar la expresión lineal $E$, entonces $E$ no tiene mínimo.
+\end{LoQueTeLlevas}

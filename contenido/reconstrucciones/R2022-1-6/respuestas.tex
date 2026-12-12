@@ -1,0 +1,28 @@
+% =====================================================================
+%  Pistas y respuestas · R12 · MEXT 2022 · Sección 1 · Pregunta 6 (R2022-1-6) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Probar quintuplas no demuestra un mínimo: hace falta una cota inferior válida para toda quintupla que cumpla las condiciones y una quintupla que la alcance.}
+\Pista{Sea $S$ la suma de las cinco variables. Buscar números $\lambda$, $\mu$ y $\nu$ tales que la expresión sea $\lambda S$, más $\mu$ veces $a_1 - a_5$, más $\nu$ veces $a_1 + a_2 - a_4 - a_5$, e igualar coeficientes, empezando por el de $a_3$, que solo aparece en $S$.}
+\Pista{Los tres multiplicadores salen positivos, de modo que la cota se alcanza solo si las tres condiciones se cumplen con igualdad.}
+\Respuesta{\Valor{1}{32}}
+% verif dato: S = a_1 + a_2 + a_3 + a_4 + a_5; T = 7*a_1 + 5*a_2 + 4*a_3 + 3*a_4 + a_5
+% verif: lambda = 4; nu = 1; mu = 2
+\begin{Cuenta}
+\F{Sean $S = a_1 + a_2 + a_3 + a_4 + a_5$ y $T = 7a_1 + 5a_2 + 4a_3 + 3a_4 + a_5$}{la suma y la expresión pedida}
+\F{\M{T = \lambda S + \mu\,(a_1 - a_5) + \nu\,(a_1 + a_2 - a_4 - a_5)}}{igualdad para todos los valores de $a_1, \ldots, a_5$}
+\F{Coeficiente de $a_3$: $\lambda = 4$}{$a_3$ solo aparece en $S$}
+\F{Coeficientes de $a_2$ y $a_1$: $\lambda + \nu = 5$ y $\lambda + \mu + \nu = 7$, de donde $\nu = 1$ y $\mu = 2$}{}
+\F{Coeficientes de $a_4$ y $a_5$: $\lambda - \nu = 3$ y $\lambda - \mu - \nu = 1$}{se cumplen: el sistema es compatible}
+\F{\Ini{T - 32}{= 4(S - 8) + 2(a_1 - a_5) + (a_1 + a_2 - a_4 - a_5)}}{se resta $32 = 4 \cdot 8$}
+\F{Los tres sumandos son $\ge 0$: $T \ge 32$ para toda quintupla que cumpla las condiciones}{$S \ge 8$, $a_1 \ge a_5$, $a_1 + a_2 \ge a_4 + a_5$}
+\F{$T = 32$ exactamente cuando $S = 8$, $a_1 = a_5$ y $a_2 = a_4$}{multiplicadores $4$, $2$ y $1$, positivos}
+\F{$(0, 0, 8, 0, 0)$: suma $8$ y valor $4 \cdot 8 = 32$}{enteros que cumplen las tres igualdades}
+\F{El valor mínimo es $32$}{cota válida y alcanzada}
+\end{Cuenta}
+\SiSeObtuvo{$8$}{se acotó la expresión por la suma con el menor coeficiente, $1$, y se tomó $(0, 0, 0, 0, 8)$, que incumple $a_1 \ge a_5$.}
+\end{SolucionPractica}

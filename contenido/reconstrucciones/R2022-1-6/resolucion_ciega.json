@@ -1,0 +1,18 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "30"
+      ],
+      "notas": "La expresión se escribe como combinación no negativa de las tres condiciones: 5a1 + 4a2 + 3a3 + 2a4 + a5 = (a1 − a5) + (a1 + a2 − a4 − a5) + 3(a1 + a2 + a3 + a4 + a5 − 10) + 30, que se comprueba coeficiente a coeficiente. Como los tres paréntesis son no negativos, la expresión vale al menos 30. La igualdad se alcanza con a1 = a5, a2 = a4 y suma 10, por ejemplo en (0, 0, 10, 0, 0), que son enteros y cumplen todas las condiciones. El mínimo es 30."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "30"
+      ],
+      "notas": "Se reescribe 5a1 + 4a2 + 3a3 + 2a4 + a5 = 3(a1 + a2 + a3 + a4 + a5) + (a1 − a5) + (a1 + a2 − a4 − a5). Por las hipótesis, la suma es al menos 10 y los otros dos paréntesis son no negativos, así que la expresión vale al menos 3 · 10 + 0 + 0 = 30. La igualdad se alcanza con enteros, por ejemplo en a1 = a2 = a3 = a4 = a5 = 2 (suma 10, a1 = a5, a1 + a2 = a4 + a5). El mínimo es 30; una búsqueda exhaustiva en [−12, 15]^5 da también 30."
+    }
+  ]
+}
