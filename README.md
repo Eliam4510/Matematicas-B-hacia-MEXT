@@ -43,8 +43,8 @@ La última versión está en **[Releases](../../releases/latest)**, en dos edici
 
 | Edición | Para qué | Páginas |
 |---|---|:---:|
-| `Matematicas_B_hacia_MEXT_digital.pdf` | Para leer en pantalla o en tableta. Unos 24 MB | 1810 |
-| `Matematicas_B_hacia_MEXT.pdf` | Para imprimir. Incluye páginas en blanco a propósito, para que cada solución quede al dorso de su problema. Unos 25 MB | 1892 |
+| `Matematicas_B_hacia_MEXT_digital.pdf` | Para leer en pantalla o en tableta. Unos 24 MB | 1806 |
+| `Matematicas_B_hacia_MEXT.pdf` | Para imprimir. Incluye páginas en blanco a propósito, para que cada solución quede al dorso de su problema. Unos 25 MB | 1886 |
 
 El formato es de 7 × 10 pulgadas (17,8 × 25,4 cm), a color. Cada versión incluye además el archivo `SHA256SUMS.txt`, con las huellas SHA-256 de las dos ediciones, para comprobar que la descarga es la original.
 
