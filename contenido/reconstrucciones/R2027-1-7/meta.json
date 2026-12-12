@@ -1,0 +1,15 @@
+{
+  "id": "R2027-1-7",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [],
+  "herramientas_citadas": [
+    "CAL.LIM",
+    "EXP.ECEXP"
+  ],
+  "problemas_citados": [
+    "B2024-1-1"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: la Solución, de la Estrategia a «Lo que te llevas», ocupa unas 2.2 páginas compuesta por la clase (el 81 % de la altura útil de la primera desde la Estrategia, una completa y el 44 % de la tercera), por encima del tope de 2 de un corto (ESTANDAR §8), porque además de la cuenta prueba que con a ≠ 1/2 los límites laterales son infinitos de signos opuestos (la respuesta no depende de si «exists» admite un límite infinito) y, como ninguna Herramienta trata la derivada de una exponencial de base distinta de e, la obtiene con 2^x = e^(x ln 2) y la regla de la cadena, y la Discusión de nuevo con el límite notable de la exponencial. La Estrategia ocupa 9 líneas compuestas, una más que el tope orientativo de 8 del nivel 3, porque remite a dos puntos distintos de «Cuándo sirve» de CAL.LIM (la condición necesaria sobre el numerador y la lectura del límite como derivada) y a la definición de la potencia de base positiva del primer renglón de la Demostración de EXP.ECEXP. La Solución tiene 11 renglones y la Trampa 8 líneas, dentro de lo orientativo para el nivel 3. Sin figura: el problema es un límite, no de curvas, tangentes ni áreas (ESTANDAR §9); la pendiente de la tangente se menciona en una frase. Gemela: el límite de (3^x − a)/(x + 2) cuando x → −2 conserva la base distinta de e (aparece ln 3) y el punto entero negativo, que da la fracción unitaria a = 3^(−2) = 1/9."
+}

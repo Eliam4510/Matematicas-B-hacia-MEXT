@@ -1,0 +1,83 @@
+% =====================================================================
+%  Cara B · R27 · MEXT 2027 · Sección 1 · Pregunta 7 (R2027-1-7) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: es un límite, no un problema
+%  de curvas, tangentes ni áreas (ESTANDAR §9).
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+% verif dato: f(x) = 2**x
+\begin{Estrategia}
+El denominador $x + 1$ tiende a $0$. Para que el cociente tenga límite, el numerador también debe tender a $0$ (último punto de «Cuándo sirve», \VerHerramienta{CAL.LIM}): eso fija $a$. Con ese valor, el cociente es \idea{el cociente incremental de $2^x$ en $x = -1$}, y su límite es la derivada en ese punto (segundo punto de la misma lista). MEXT evalúa las dos cosas: la condición necesaria sobre el numerador y la lectura del límite como derivada, ya que $2^x - a$ no es un polinomio y no hay factor $(x + 1)$ que cancelar. Falta derivar $2^x$, una exponencial de base $2$: se escribe $2^x = e^{x \ln 2}$, que es la definición de la potencia de base positiva (primer renglón de la Demostración, \VerHerramienta{EXP.ECEXP}), y se aplica la regla de la cadena.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{Sea $f(x) = 2^x$, continua en todo $\mathbb{R}$. Cuando $x \to -1$:\newline
+   $2^x - a \to 2^{-1} - a = \frac{1}{2} - a$ y $x + 1 \to 0$}{continuidad de $2^x$ y de $x + 1$}
+\F{Si el límite existe y vale $L$, para $x \neq -1$:\newline
+   \M{2^x - a = \dfrac{2^x - a}{x + 1} \cdot (x + 1)}}{se multiplica y divide por $x + 1 \neq 0$}
+\F{Al tender $x \to -1$: $\frac{1}{2} - a = L \cdot 0 = 0$}{límite de un producto}
+\F{$a = \frac{1}{2} = 2^{-1}$, es decir, $a = f(-1)$}{condición necesaria}
+\end{Cuenta}
+Con otro valor de $a$, el límite tampoco existe como límite infinito:
+\begin{Cuenta}
+\F{Si $a \neq \frac{1}{2}$, cerca de $-1$ el numerador tiene el signo de $\frac{1}{2} - a \neq 0$, y el denominador cambia de signo en $-1$}{el numerador tiende a $\frac{1}{2} - a$}
+\F{Los límites laterales son infinitos de signos opuestos: no hay límite, ni finito ni infinito}{$x + 1 \to 0$ con signo distinto a cada lado de $-1$}
+\end{Cuenta}
+Por eso la respuesta no depende de si «exists» admite un límite infinito: solo $a = \frac{1}{2}$ da límite. Con ese valor, el límite es una derivada.
+% verif: a = 1/2
+\begin{Cuenta}
+\F{Con $a = f(-1)$: \M{\dfrac{2^x - a}{x + 1} = \dfrac{f(x) - f(-1)}{x - (-1)}}}{cociente incremental de $f$ en $-1$}
+\F{\M{\lim_{x \to -1} \dfrac{f(x) - f(-1)}{x - (-1)} = f'(-1)}}{definición de derivada}
+\F{$2^x = e^{x \ln 2}$}{$2 = e^{\ln 2}$}
+\F{$f'(x) = e^{x \ln 2} \cdot \ln 2 = 2^x \ln 2$}{regla de la cadena; $(x \ln 2)' = \ln 2$}
+\F{\M{f'(-1) = 2^{-1} \ln 2 = \dfrac{\ln 2}{2}}}{casilla \cnum{2}}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta[La casilla \cnum{2} admite la forma equivalente $\frac{1}{2}\ln 2$.]{\Valor{1}{$\dfrac{1}{2}$}\Valor{2}{$\dfrac{\ln 2}{2}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para una base $b > 0$ y un punto $c$ cualesquiera, el mismo razonamiento da:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\lim_{x \to c} \dfrac{b^x - a}{x - c}} es finito si y solo si $a = b^c$}{el numerador tiende a $b^c - a$}
+\F{Con $a = b^c$: \M{\lim_{x \to c} \dfrac{b^x - b^c}{x - c} = b^c \ln b}}{$(b^x)' = b^x \ln b$}
+\F{Aquí $b = 2$ y $c = -1$: $a = 2^{-1} = \frac{1}{2}$, y el límite vale $2^{-1} \ln 2 = \frac{1}{2}\ln 2$}{}
+\end{Cuenta}
+La hipótesis $b > 0$ hace falta para que $b^x$ esté definida en todo número real: con $b = -2$, $b^x$ no es un número real en $x = -\frac{1}{2}$. Con $b = 1$ la fórmula sigue valiendo: $a = 1$ y el límite es $1 \cdot \ln 1 = 0$, porque el cociente es nulo.
+
+\Apartado{La matemática detrás}La derivada de $2^x$ también sale sin la regla de la cadena, del límite notable de la exponencial. Con $h = x + 1$, que tiende a $0$:
+% verif: limpiar
+% verif dato: h = x + 1
+\begin{Cuenta}
+\F{\M{\dfrac{2^x - 2^{-1}}{x + 1} = \dfrac{2^{-1}\left(2^{h} - 1\right)}{h}}}{$2^x = 2^{-1} \cdot 2^{x + 1}$}
+\F{\M{\dfrac{2^h - 1}{h} = \dfrac{e^{h \ln 2} - 1}{h \ln 2} \cdot \ln 2}}{$2^h = e^{h \ln 2}$; $\ln 2 \neq 0$}
+\F{\M{\lim_{u \to 0} \dfrac{e^u - 1}{u} = 1}, con $u = h \ln 2 \to 0$}{límite notable de la exponencial}
+\F{El límite vale \M{2^{-1} \cdot 1 \cdot \ln 2 = \dfrac{\ln 2}{2}}}{producto de los límites}
+\end{Cuenta}
+El factor $\lim_{h \to 0} (b^h - 1)/h = \ln b$ es la pendiente de $y = b^x$ en $x = 0$, y $e$ es la única base en la que vale $1$. El límite del problema es la pendiente de la tangente a $y = 2^x$ en el punto $(-1, \frac{1}{2})$.
+
+\Apartado{Método directo y método general}
+\begin{MetodoDirecto}{Método directo}{≈ 30 s · numerador $b^x - a$ y denominador $x - c$}
+\begin{Cuenta}
+\F{\M{a = 2^{-1} = \dfrac{1}{2},\qquad \lim_{x \to -1} \dfrac{2^x - 2^{-1}}{x + 1} = 2^{-1} \ln 2 = \dfrac{\ln 2}{2}}}{$a = b^c$; límite $b^c \ln b$}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 2 min · la Solución; cualquier numerador derivable}
+El general no exige recordar la fórmula: fija $a$ por la condición necesaria y reconoce la derivada. La regla de L'Hôpital da lo mismo, porque numerador y denominador tienden a $0$ y la derivada del denominador es $1$: el límite es $f'(-1)/1$. Frente a \VerProblema{B2024-1-1}, donde numerador y denominador son polinomios y basta cancelar el factor común, aquí el numerador es exponencial y la lectura como derivada ocupa el lugar de la factorización.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Al derivar $2^x$ como una potencia, $(2^x)' = x \cdot 2^{x - 1}$, el límite vale $(-1) \cdot 2^{-2} = -\frac{1}{4}$.}
+\DondeError{La regla $(x^n)' = n x^{n - 1}$ vale para la base variable $x$ con un exponente constante $n$; en $2^x$ la variable está en el exponente. Con $2^x = e^{x \ln 2}$, $(2^x)' = 2^x \ln 2$.}
+\Comprobacion{$2^x$ es creciente, así que $2^x - \frac{1}{2}$ y $x + 1$ tienen el mismo signo: el cociente es positivo y su límite no puede ser negativo. Como control aparte, más largo: con $x = -0.99$, el cociente vale unos $0.348$, cerca de $\frac{1}{2}\ln 2 \approx 0.347$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Sea $c$ un número real y $N$ una función definida cerca de $c$ (salvo quizá en $c$). Si $\lim_{x \to c} \frac{N(x)}{x - c}$ existe y es finito, entonces $N(x) \to 0$ cuando $x \to c$, pues $N(x) = \frac{N(x)}{x - c} \cdot (x - c)$; si además $N$ es continua en $c$, $N(c) = 0$. Esa ecuación fija el parámetro del numerador.
+\Regla Para $b > 0$ y $c$ real, $b^x = e^{x \ln b}$ y $(b^x)' = b^x \ln b$; por tanto, $\lim_{x \to c} \frac{b^x - b^c}{x - c} = b^c \ln b$. La regla de la potencia no se aplica a $b^x$.
+\end{LoQueTeLlevas}

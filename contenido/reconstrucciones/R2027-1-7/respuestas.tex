@@ -1,0 +1,23 @@
+% =====================================================================
+%  Pistas y respuestas · R27 · MEXT 2027 · Sección 1 · Pregunta 7 (R2027-1-7) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{El denominador tiende a $0$: para que el cociente tenga límite, el numerador también debe tender a $0$.}
+\Pista{Con ese valor de $a$, el cociente es el cociente incremental de $3^x$ en $x = -2$: su límite es una derivada.}
+\Pista{Escribir $3^x = e^{x \ln 3}$ y derivar con la regla de la cadena.}
+\Respuesta{\Valor{1}{$\dfrac{1}{9}$}\Valor{2}{$\dfrac{\ln 3}{9}$}}
+% verif dato: g(x) = 3**x
+\begin{Cuenta}
+\F{Sea $g(x) = 3^x$. Cuando $x \to -2$: $3^x - a \to 3^{-2} - a = \frac{1}{9} - a$ y $x + 2 \to 0$}{continuidad}
+\F{Si el límite existe y vale $L$: $\frac{1}{9} - a = L \cdot 0 = 0$, de donde $a = \frac{1}{9}$}{$3^x - a = \frac{3^x - a}{x + 2} \cdot (x + 2)$}
+\F{Si $a \neq \frac{1}{9}$, el numerador tiende a $\frac{1}{9} - a \neq 0$ y el denominador cambia de signo en $-2$: límites laterales infinitos de signos opuestos}{no hay límite}
+\F{Con $a = 3^{-2} = g(-2)$: \M{\dfrac{3^x - a}{x + 2} = \dfrac{g(x) - g(-2)}{x - (-2)}}}{cociente incremental de $g$ en $-2$}
+\F{$3^x = e^{x \ln 3}$, de donde $g'(x) = e^{x \ln 3} \cdot \ln 3 = 3^x \ln 3$}{regla de la cadena}
+\F{\M{\lim_{x \to -2} \dfrac{3^x - a}{x + 2} = g'(-2) = 3^{-2} \ln 3 = \dfrac{\ln 3}{9}}}{definición de derivada}
+\end{Cuenta}
+\SiSeObtuvo{$-\frac{2}{27}$}{se derivó $3^x$ como una potencia, $(3^x)' = x \cdot 3^{x - 1}$, que en $-2$ da $(-2) \cdot 3^{-3} = -\frac{2}{27}$. En $3^x$ la variable está en el exponente: $(3^x)' = 3^x \ln 3$.}
+\end{SolucionPractica}

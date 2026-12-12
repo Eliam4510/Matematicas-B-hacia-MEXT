@@ -1,0 +1,20 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "\\frac{1}{2}",
+        "\\frac{\\ln 2}{2}"
+      ],
+      "notas": "El denominador x + 1 tiende a 0 cuando x tiende a -1. Para que el límite exista y sea finito, el numerador también debe tender a 0: 2^{-1} - a = 0, es decir, a = 1/2. Con ese valor, (2^x - 2^{-1})/(x + 1) es el cociente incremental de 2^x en x = -1, y el límite es la derivada 2^x ln 2 evaluada en -1, que da (ln 2)/2. La regla de L'Hôpital da lo mismo."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "\\dfrac{1}{2}",
+        "\\dfrac{\\log 2}{2}"
+      ],
+      "notas": "El denominador x+1 tiende a 0 cuando x -> -1, así que para que el límite exista (finito) el numerador también debe tender a 0: 2^{-1} - a = 0, es decir a = 1/2. Con ese valor, el cociente (2^x - 2^{-1})/(x - (-1)) es exactamente el cociente incremental de f(x) = 2^x en x = -1, por lo que el límite es f'(-1) = 2^{-1} ln 2 = (ln 2)/2. Comprobado con SymPy (límite por ambos lados): log(2)/2. Notación: el resultado de [2] es el logaritmo natural de 2 dividido entre 2; en la convención japonesa se escribe (log 2)/2 (log = logaritmo natural), equivalente a (ln 2)/2 o a (1/2) log 2."
+    }
+  ]
+}
