@@ -1,0 +1,16 @@
+{
+  "id": "R2022-1-1",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [
+    "solucion"
+  ],
+  "herramientas_citadas": [
+    "CAL.EXTR"
+  ],
+  "problemas_citados": [
+    "B2010-5"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: la Solución (de la Estrategia a «Lo que te llevas») ocupa unas 2.85 páginas en la vista previa compuesta, medidas en las PNG como extensión vertical del texto sobre la caja de 212 mm (601 pt): 0.86 + 0.99 + 1.00 (787, 912 y 920 px de 918 a 110 ppp); queda por encima del tope de 2 de un corto de nivel 3 (ESTANDAR §8) porque la Discusión da la generalización con sus dos hipótesis (mismo lado del eje; puntos fuera de la recta), el método general con la derivada en 8 renglones (signo de L' fuera de (0, 4), la raíz espuria x = 8 que aparece al elevar al cuadrado y el criterio del crítico único) y la ley de la reflexión con su relación con el problema afín. La Estrategia ocupa 11 líneas compuestas en la columna que deja la figura lateral, por encima de las 5–8 orientativas de nivel 3 (ESTANDAR §8), porque se compone en esa columna estrecha y porque recorre la reflexión, la desigualdad triangular, el corte único y la alternativa con la derivada. La Solución tiene 11 renglones (5 de la reflexión y la desigualdad triangular, 6 del corte y la longitud mínima), dentro de los 8–14 de nivel 3. La Trampa ocupa 10 líneas bajo su título, por encima de las 5–8 orientativas, porque el error (prolongar la recta P1P2) se descarta con dos comprobaciones distintas: el valor de la suma en (8, 0) y la posición del óptimo entre las abscisas de los dos puntos. Gemela: P1 = (0, 1) y P2 = (12, 4) conservan lo que aprovecha la solución: los dos puntos del mismo lado del eje (hay que reflejar), un corte racional (12/5) y una longitud mínima entera (13, terna 5, 12, 13), con otra razón de alturas (1 : 4 frente a 2 : 1) y el punto más alto a la derecha."
+}

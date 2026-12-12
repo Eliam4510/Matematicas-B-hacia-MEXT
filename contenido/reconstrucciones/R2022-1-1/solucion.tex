@@ -1,0 +1,90 @@
+% =====================================================================
+%  Cara B · R7 · MEXT 2022 · Sección 1 · Pregunta 1 (R2022-1-1) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Figura obligatoria: geometría plana con un
+%  extremo (ESTANDAR §9).
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+\FiguraLateral[El reflejo $P_2'$ de $P_2$ respecto del eje $x$ y el segmento $P_1P_2'$ (discontinuo). Para todo $Q$ del eje, $QP_2 = QP_2'$: el camino azul $P_1Q + QP_2$ mide lo mismo que $P_1Q + QP_2'$, que es mínimo cuando $Q$ está en el segmento $P_1P_2'$.]{solucion}
+\begin{Estrategia}
+Se pide el punto $Q$ del eje $x$ que hace mínima la suma de sus distancias a $P_1$ y a $P_2$, los dos por encima del eje. MEXT evalúa si se reconoce el \idea{camino mínimo por reflexión}: el simétrico $P_2' = (4, -1)$ de $P_2$ dista de cada punto del eje lo mismo que $P_2$, así que la suma es la poligonal $P_1QP_2'$, con extremos a lados opuestos del eje. Ninguna poligonal es más corta que el segmento $P_1P_2'$ (desigualdad triangular), y ese segmento corta al eje en un solo punto: ese es $Q$. La derivada (\VerHerramienta{CAL.EXTR}) da el mismo punto con más cálculo.
+\end{Estrategia}
+
+\begin{Solucion}
+Las ordenadas de $P_1$ y $P_2$, $2$ y $1$, no son nulas: el punto del eje es $Q$, como dice el enunciado (véase la nota de reconstrucción), y la suma depende solo de su abscisa.
+\begin{Cuenta}
+\F{Sea $Q = (x, 0)$ y sea $P_2' = (4, -1)$ el simétrico de $P_2 = (4, 1)$ respecto del eje $x$}{se cambia el signo de la ordenada}
+\F{\M{QP_2 = \sqrt{(4 - x)^2 + 1^2} = QP_2'}}{$(-1)^2 = 1^2$: el eje es la mediatriz de $P_2P_2'$}
+\F{\M{P_1Q + QP_2 = P_1Q + QP_2' \ge P_1P_2'}}{desigualdad triangular en $P_1$, $Q$, $P_2'$}
+\F{La igualdad se da si y solo si $Q$ está en el segmento $P_1P_2'$}{caso de igualdad de la desigualdad triangular}
+\F{$P_1$ está por encima del eje ($2 > 0$) y $P_2'$ por debajo ($-1 < 0$): el segmento corta al eje en un único punto}{extremos a lados opuestos}
+\end{Cuenta}
+Ese punto de corte es $Q$, y se obtiene con la recta $P_1P_2'$:
+% verif: m = -3/4
+\begin{Cuenta}
+\F{\M{m = \dfrac{-1 - 2}{4 - 0} = -\dfrac{3}{4}}}{pendiente de $P_1P_2'$}
+\F{Recta $P_1P_2'$: \M{y = 2 - \dfrac{3}{4}\,x}}{pendiente $m$ y ordenada en el origen $2$, la de $P_1$}
+\F{\M{2 - \dfrac{3}{4}\,x = 0 \iff x = \dfrac{8}{3}}}{corte con el eje: $y = 0$}
+\F{$0 < \dfrac{8}{3} < 4$: el corte está dentro del segmento $P_1P_2'$}{entre las abscisas de sus extremos}
+\F{\M{P_1P_2' = \sqrt{(4 - 0)^2 + (-1 - 2)^2} = \sqrt{25} = 5}}{longitud mínima; terna $3$, $4$, $5$}
+\F{Cualquier otro $Q$ del eje queda fuera del segmento y da una suma mayor que $5$: el mínimo se alcanza solo en $Q = \left(\dfrac{8}{3}, 0\right)$}{igualdad solo en el segmento}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{$\dfrac{8}{3}$}}
+
+\begin{Discusion}
+\Apartado{Generalización}Sean $\mathrm{A} = (a, h_1)$ y $\mathrm{B} = (b, h_2)$ dos puntos por encima del eje $x$, con $h_1 > 0$ y $h_2 > 0$, y sea $\mathrm{B}' = (b, -h_2)$ el simétrico de $\mathrm{B}$. La Solución, repetida con letras para $Q = (x, 0)$:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\mathrm{A}Q + Q\mathrm{B} = \mathrm{A}Q + Q\mathrm{B}' \ge \mathrm{A}\mathrm{B}'}}{reflexión y desigualdad triangular}
+\F{La recta $\mathrm{A}\mathrm{B}'$ corta al eje en un solo punto, de abscisa\newline
+   \M{x = a + (b - a)\,\dfrac{h_1}{h_1 + h_2} = \dfrac{a h_2 + b h_1}{h_1 + h_2}}}{$h_1 > 0 > -h_2$: lados opuestos}
+\F{\M{\mathrm{A}\mathrm{B}' = \sqrt{(b - a)^2 + (h_1 + h_2)^2}}}{valor mínimo de la suma}
+\end{Cuenta}
+El punto $Q$ divide el tramo de $a$ a $b$ en la razón $h_1 : h_2$ de las alturas, y sus distancias a $\mathrm{A}$ y a $\mathrm{B}$ guardan esa misma razón: queda más cerca del punto más bajo, y equidista de los dos si $h_1 = h_2$. Reflejar solo hace falta si los dos puntos están del mismo lado; si están a lados opuestos, el segmento que los une ya corta al eje en el óptimo. Con $(0, 2)$ y $(4, -1)$, el óptimo es $x = 8/3$, y reflejar el segundo llevaría a la recta por $(0, 2)$ y $(4, 1)$, que corta al eje en $x = 8$.
+
+\Apartado{La matemática detrás}Es el principio de Herón: un rayo de luz que sale de $P_1$, se refleja en un espejo colocado sobre el eje y llega a $P_2$ sigue el camino más corto, y en el punto de reflexión los dos tramos forman ángulos iguales con el espejo. Aquí los dos tramos forman con el eje ángulos de la misma tangente (sus pendientes, $-\frac{3}{4}$ y $\frac{3}{4}$, son opuestas):
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{\dfrac{2}{8/3} = \dfrac{3}{4} = \dfrac{1}{4 - 8/3}}}{tangentes de los ángulos de $P_1Q$ y de $QP_2$ con el eje}
+\end{Cuenta}
+Los ángulos son iguales porque $QP_2$ es el simétrico de $QP_2'$, que prolonga a $P_1Q$ en línea recta. En \VerProblema{B2010-5} el escenario es el mismo, un punto del eje $x$ y dos puntos fijos por encima de él, pero la magnitud que se optimiza es un ángulo y el enunciado guía hacia la derivada de su tangente; aquí la suma de distancias se minimiza sin derivar.
+
+\Apartado{Método directo y método general}Con la fórmula de la Generalización, el punto y el mínimo se leen en los datos:
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · dos puntos del mismo lado del eje}
+\begin{Cuenta}
+\F{\M{x = \dfrac{0 \cdot 1 + 4 \cdot 2}{2 + 1} = \dfrac{8}{3}}}{$a = 0$, $h_1 = 2$, $b = 4$, $h_2 = 1$}
+\F{\M{\sqrt{(4 - 0)^2 + (2 + 1)^2} = 5}}{valor mínimo}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 5 min · la derivada de la suma (\VerHerramienta{CAL.EXTR})}
+Sin ver la reflexión, se minimiza la suma como función de la abscisa de $Q$:
+% verif dato: L(x) = sqrt(x**2 + 4) + sqrt((x - 4)**2 + 1)
+\begin{Cuenta}
+\F{\M{L(x) = P_1Q + QP_2 = \sqrt{x^2 + 4} + \sqrt{(x - 4)^2 + 1}}}{distancias desde $Q = (x, 0)$}
+\F{\M{L'(x) = \dfrac{x}{\sqrt{x^2 + 4}} - \dfrac{4 - x}{\sqrt{(x - 4)^2 + 1}}}}{regla de la cadena}
+\F{$L'(x) = 0$ exige que $x$ y $4 - x$ tengan el mismo signo, es decir, $0 < x < 4$}{las dos raíces cuadradas son positivas}
+\F{\M{x^2\left[(x - 4)^2 + 1\right] = (4 - x)^2 (x^2 + 4)}}{se eleva al cuadrado}
+\F{\M{x^2 = 4(4 - x)^2}}{se cancela $x^2(x - 4)^2$ en los dos miembros}
+\F{\M{x = 2(4 - x) \iff x = \dfrac{8}{3}}}{la otra raíz, $x = 8$, no cumple $0 < x < 4$}
+\F{$L'(0) = -\dfrac{4}{\sqrt{17}} < 0$ y $L'(4) = \dfrac{4}{\sqrt{20}} > 0$}{$L'$ cambia de signo en su único cero}
+\F{\M{L\left(\dfrac{8}{3}\right) = \dfrac{10}{3} + \dfrac{5}{3} = 5}, mínimo global de $L$ en $\mathbb{R}$}{crítico único con cambio de signo}
+\end{Cuenta}
+El general no necesita la idea, pero pide una derivada, una ecuación con raíces cuadradas y el descarte de $x = 8$, que aparece al elevar al cuadrado.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{El camino más corto entre $P_1$ y $P_2$ es el segmento que los une; basta prolongarlo hasta el eje. La recta por $(0, 2)$ y $(4, 1)$ es $y = 2 - \frac{x}{4}$, que corta al eje en $x = 8$: $Q = (8, 0)$.}
+\DondeError{Los dos puntos están del mismo lado del eje, y la recta $P_1P_2$ no lo corta entre ellos. En $(8, 0)$ la suma vale $\sqrt{68} + \sqrt{17} = 3\sqrt{17} \approx 12.4$, no $5$: ese punto hace máxima la diferencia $\lvert P_1Q - QP_2 \rvert$, no mínima la suma. Hay que reflejar antes uno de los dos puntos.}
+\Comprobacion{El óptimo está entre las abscisas $0$ y $4$ de los dos puntos: fuera de ese tramo, acercar $Q$ a él acorta las dos distancias a la vez. Como $8 > 4$, el punto $(8, 0)$ queda descartado.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Sean $\ell$ una recta y $\mathrm{A}$, $\mathrm{B}$ dos puntos fuera de ella y del mismo lado. Para $Q$ en $\ell$, la suma $\mathrm{A}Q + Q\mathrm{B}$ es mínima solo cuando $Q$ es el corte de $\ell$ con el segmento $\mathrm{A}\mathrm{B}'$, donde $\mathrm{B}'$ es el simétrico de $\mathrm{B}$ respecto de $\ell$, y el mínimo vale $\mathrm{A}\mathrm{B}'$. Si $\mathrm{A}$ y $\mathrm{B}$ están a lados opuestos, no se refleja: $Q$ es el corte de $\ell$ con el segmento $\mathrm{A}\mathrm{B}$.
+\Regla En ese punto, $\mathrm{A}Q$ y $Q\mathrm{B}$ forman ángulos iguales con $\ell$. Con $\ell$ el eje $x$, $\mathrm{A} = (a, h_1)$ y $\mathrm{B} = (b, h_2)$, donde $h_1 > 0$ y $h_2 > 0$, el punto es $Q = \left(\frac{a h_2 + b h_1}{h_1 + h_2}, 0\right)$ y el mínimo vale $\sqrt{(b - a)^2 + (h_1 + h_2)^2}$.
+\end{LoQueTeLlevas}

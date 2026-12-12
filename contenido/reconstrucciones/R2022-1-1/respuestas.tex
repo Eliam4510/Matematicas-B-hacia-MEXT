@@ -1,0 +1,24 @@
+% =====================================================================
+%  Pistas y respuestas · R7 · MEXT 2022 · Sección 1 · Pregunta 1 (R2022-1-1) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{Los dos puntos están por encima del eje $x$: la recta $P_1P_2$ no sirve. Hay que cambiar uno de ellos por otro punto que esté a la misma distancia de cada punto del eje.}
+\Pista{Con el simétrico $P_2' = (12, -4)$ de $P_2$ respecto del eje, $QP_2 = QP_2'$, y la suma es mínima cuando $Q$ está en el segmento $P_1P_2'$: hallar el corte de ese segmento con el eje.}
+\Respuesta{\Valor{1}{$\dfrac{12}{5}$}}
+% verif: m = -5/12
+\begin{Cuenta}
+\F{Sea $Q = (x, 0)$ y sea $P_2' = (12, -4)$ el simétrico de $P_2 = (12, 4)$ respecto del eje $x$}{se cambia el signo de la ordenada}
+\F{\M{QP_2 = \sqrt{(12 - x)^2 + 4^2} = QP_2'}}{el eje es la mediatriz de $P_2P_2'$}
+\F{\M{P_1Q + QP_2 = P_1Q + QP_2' \ge P_1P_2'}, con igualdad solo si $Q$ está en el segmento $P_1P_2'$}{desigualdad triangular}
+\F{$P_1$ está por encima del eje ($1 > 0$) y $P_2'$ por debajo ($-4 < 0$): el segmento corta al eje en un único punto}{lados opuestos}
+\F{\M{m = \dfrac{-4 - 1}{12 - 0} = -\dfrac{5}{12}}}{pendiente de $P_1P_2'$}
+\F{Recta $P_1P_2'$: \M{y = 1 - \dfrac{5}{12}\,x}}{ordenada en el origen $1$, la de $P_1$}
+\F{\M{1 - \dfrac{5}{12}\,x = 0 \iff x = \dfrac{12}{5}}, y $0 < \dfrac{12}{5} < 12$}{corte con el eje, dentro del segmento}
+\F{\M{P_1P_2' = \sqrt{12^2 + 5^2} = \sqrt{169} = 13}}{longitud mínima; terna $5$, $12$, $13$}
+\end{Cuenta}
+\SiSeObtuvo{$-4$}{se prolongó la recta $P_1P_2$, $y = 1 + \frac{x}{4}$, sin reflejar. Corta al eje fuera del tramo de $0$ a $12$, porque los dos puntos están del mismo lado; en $(-4, 0)$ la suma vale $\sqrt{17} + 4\sqrt{17} = 5\sqrt{17} \approx 20.6$, no $13$.}
+\end{SolucionPractica}

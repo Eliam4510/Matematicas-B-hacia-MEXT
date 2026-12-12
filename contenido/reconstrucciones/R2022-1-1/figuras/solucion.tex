@@ -1,0 +1,40 @@
+% Figura de la solución · P1 = (0, 2) y P2 = (4, 1) (datos), reflejo P2' = (4, -1)
+% y Q = (8/3, 0) ≈ (2.666667, 0) (resultado), corte del segmento P1P2' con el eje x.
+% Escala: 7.2 mm por unidad en los dos ejes (misma escala: los ángulos iguales de
+% la reflexión se ven iguales); ventana x ∈ [-0.5, 4.5], y ∈ [-1.6, 2.6].
+% Trazos: camino P1 → Q → P2 (elemento buscado) 0.9 pt azul; segmento P1P2'
+% (referencia) discontinuo 0.6 pt gris60; ejes 0.4 pt; guía punteada gris35.
+\begin{tikzpicture}[font=\fontsize{8.5}{10}\selectfont]
+\begin{axis}[
+  x=7.2mm, y=7.2mm,
+  xmin=-0.5, xmax=4.5, ymin=-1.6, ymax=2.6,
+  axis lines=middle, clip=false,
+  axis line style={line width=.4pt, color=tinta,
+    -{Stealth[length=1.8mm, width=1.3mm]}, shorten >=-2mm},
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1.04)}, anchor=west, inner sep=1pt},
+  ylabel style={at={(ticklabel* cs:1.04)}, anchor=south, inner sep=1pt},
+]
+% guía punteada de P2 a su reflejo P2' (el eje x es la mediatriz de P2P2')
+\draw[line width=.4pt, color=gris35, dash pattern=on .6pt off 1.2pt]
+  (axis cs:4,1) -- (axis cs:4,-1);
+% segmento P1P2' (referencia: discontinuo)
+\draw[line width=.6pt, color=gris60, dash pattern=on 2.6pt off 1.8pt]
+  (axis cs:0,2) -- (axis cs:4,-1);
+% camino P1 -> Q -> P2 (elemento buscado: azul, continuo)
+\draw[line width=.9pt, color=azul, line join=round]
+  (axis cs:0,2) -- (axis cs:2.666667,0) -- (axis cs:4,1);
+% puntos: datos huecos, reflejo hueco en gris, Q en azul relleno
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:0,2) circle[radius=.6mm];
+\draw[line width=.5pt, color=tinta, fill=papel] (axis cs:4,1) circle[radius=.6mm];
+\draw[line width=.5pt, color=gris60, fill=papel] (axis cs:4,-1) circle[radius=.6mm];
+\fill[color=azul] (axis cs:2.666667,0) circle[radius=.65mm];
+% rótulos
+\node[anchor=north east, inner sep=1pt] at (axis cs:0,0) {O};
+\node[anchor=south west, inner sep=1pt] at (axis cs:0.12,2.05) {$P_1(0, 2)$};
+\node[anchor=south east, inner sep=1pt] at (axis cs:4.05,1.12) {$P_2(4, 1)$};
+\node[anchor=north east, inner sep=1pt] at (axis cs:3.9,-1.05) {$P_2'(4, -1)$};
+\node[anchor=north east, inner sep=1pt] at (axis cs:2.5,-0.1) {$Q\left(\frac{8}{3}, 0\right)$};
+\end{axis}
+\end{tikzpicture}%

@@ -1,0 +1,18 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "\\frac{8}{3}"
+      ],
+      "notas": "Se refleja P2 = (4, 1) respecto del eje x y se obtiene P2' = (4, -1). Para Q en el eje x, QP2 = QP2', así que P1Q + QP2 = P1Q + QP2', que es mínimo cuando Q está en el segmento P1P2'. La recta por (0, 2) y (4, -1) tiene pendiente -3/4, es decir, y = 2 - (3/4)x, y corta y = 0 en x = 8/3. P1 y P2 quedan del mismo lado del eje x, de modo que la reflexión es necesaria. Comprobación con la derivada: x/sqrt(x^2 + 4) = (4 - x)/sqrt((4 - x)^2 + 1) da también x = 8/3."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "\\dfrac{8}{3}"
+      ],
+      "notas": "Como P1 y P2 están del mismo lado del eje x, se refleja P1 = (0, 2) respecto del eje y se obtiene P1' = (0, -2); entonces P1Q + QP2 = P1'Q + QP2 >= P1'P2, con igualdad cuando Q está en el segmento P1'P2. La recta por (0, -2) y (4, 1) tiene pendiente 3/4, y = (3/4)x - 2, y corta al eje x en x = 8/3. La longitud mínima es P1'P2 = sqrt(16 + 9) = 5. La derivada de sqrt(x^2 + 4) + sqrt((x - 4)^2 + 1) se anula solo en x = 8/3, con segunda derivada positiva (81/250). Con la lectura de la nota de reconstrucción (Q es el punto del eje x), la solución es única."
+    }
+  ]
+}
