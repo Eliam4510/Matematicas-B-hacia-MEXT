@@ -1,0 +1,20 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "155",
+        "10"
+      ],
+      "notas": "4^{4^4} = 4^{256} = 2^{512}. Entonces log10 = 512 · 0.3010 = 154.112, así que tiene floor(154.112) + 1 = 155 cifras. (4^4)^4 = 4^{16} = 2^{32}. Entonces log10 = 32 · 0.3010 = 9.632, así que tiene 9 + 1 = 10 cifras. Comprobación directa: 2^32 = 4294967296, que tiene 10 cifras."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "155",
+        "10"
+      ],
+      "notas": "Por convención, la torre de potencias se evalúa de arriba abajo: 4^{4^4} = 4^{256} = 2^{512}. Entonces log10(2^512) = 512 · 0.3010 = 154.112, de modo que 10^154 ≤ 2^512 < 10^155 y el número tiene 155 cifras. Para el segundo, (4^4)^4 = 4^16 = 2^32, con log10 = 32 · 0.3010 = 9.632, así que tiene 10 cifras (en efecto 2^32 = 4294967296). Las partes decimales .112 y .632 quedan lejos de un entero, así que el redondeo de log10 2 no afecta el resultado. Cuentas hechas a mano, contrastadas con los valores 2^32 = 4294967296 y 2^512 ≈ 1.34 · 10^154."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R2027-1-3",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [],
+  "herramientas_citadas": [
+    "LOG.DIG",
+    "LOG.PROP"
+  ],
+  "problemas_citados": [
+    "B2019-1-6"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: la Solución ocupa unas 2.2 páginas compuestas (0.8 de la primera, 1 de la segunda y 0.4 de la tercera, medidas en las PNG de la vista previa), por encima del tope de 2 de un corto de nivel 2 (ESTANDAR §8), porque además de la cuenta fija la lectura de la torre de exponentes, certifica que el redondeo del dato no cambia ninguna casilla y la Discusión da la condición general de validez del dato con su contraejemplo (n = 196); el recuadro de la Trampa, de unos 139 pt (medidos en la PNG) y 8 líneas, no cabe en los unos 57 pt que quedan al pie de la segunda página y pasa entero a la tercera. La Solución tiene 10 renglones (4 de la reducción a potencias de 2, 4 del número de cifras y 2 de la certificación del redondeo, cuya conclusión y comprobación con el valor exacto van en una frase), dentro de los 6–10 orientativos de nivel 2. La Estrategia ocupa 7 líneas compuestas (dentro de las 3–8 de ESTANDAR §4.4, por encima de las 4–6 orientativas de §8) porque explica la lectura de la torre, que es lo que el problema evalúa, además de la Herramienta y la certificación. Gemela: 5^(5^5) frente a (5^5)^5 conserva el esqueleto (torre frente a potencia con paréntesis), el mismo dato log10 2 = 0.3010 con la base expresada mediante él (5 = 10/2, como 4 = 2^2) y partes fraccionarias alejadas del entero más que el error del dato por el exponente (0.375 frente a 0.15625; 0.475 frente a 0.00125)."
+}

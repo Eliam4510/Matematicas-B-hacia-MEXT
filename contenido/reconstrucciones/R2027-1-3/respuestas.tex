@@ -1,0 +1,25 @@
+% =====================================================================
+%  Pistas y respuestas · R23 · MEXT 2027 · Sección 1 · Pregunta 3 (R2027-1-3) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{La torre $5^{5^5}$ se evalúa de arriba abajo: primero $5^5$. En $(5^5)^5$, los paréntesis multiplican los exponentes.}
+\Pista{El único dato es $\log_{10} 2$: escribir $5 = 10/2$, de modo que $\log_{10} 5 = 1 - \log_{10} 2$.}
+\Pista{Un entero $N \ge 1$ tiene $\lfloor \log_{10} N \rfloor + 1$ cifras. Comprobar que el error del dato, multiplicado por el exponente, no cambia la parte entera.}
+\Respuesta{\Valor{1}{2185}\Valor{2}{18}}
+% verif dato: P = 5**(5**5); Q = (5**5)**5
+\begin{Cuenta}
+\F{Sean $P = 5^{5^5}$ y $Q = (5^5)^5$. Como $5^5 = 3125$, $P = 5^{3125}$}{torre: de arriba abajo}
+\F{\Ini{Q}{= 5^{5 \cdot 5} = 5^{25}}}{potencia de una potencia}
+\F{$\log_{10} 5 = \log_{10} \dfrac{10}{2} = 1 - \log_{10} 2 \approx 1 - 0.3010 = 0.6990$}{$\log_{10} 10 = 1$}
+\F{$\log_{10} P = 3125\log_{10} 5 \approx 3125 \cdot 0.6990 = 2184.375$}{logaritmo de una potencia}
+\F{$2184 \le 2184.375 < 2185$: $P$ tiene $2184 + 1 = 2185$ cifras}{parte entera más uno}
+\F{$\log_{10} Q = 25\log_{10} 5 \approx 25 \cdot 0.6990 = 17.475$: $Q$ tiene $17 + 1 = 18$ cifras}{$17 \le 17.475 < 18$}
+\F{$0.69895 < \log_{10} 5 \le 0.69905$, y por $3125$: $2184.21875 < \log_{10} P \le 2184.53125$}{error del dato $\le 0.00005$}
+\F{Así $2184 < \log_{10} P < 2185$; en $Q$, el error es $\le 25 \cdot 0.00005 = 0.00125$, mucho menor que $0.475$}{ninguna casilla cambia}
+\end{Cuenta}
+\SiSeObtuvo{$18$ en las dos casillas}{se leyó la torre de abajo arriba, como $(5^5)^5 = 5^{25}$. El exponente de la torre es $5^5 = 3125$, no $5 \cdot 5 = 25$.}
+\end{SolucionPractica}

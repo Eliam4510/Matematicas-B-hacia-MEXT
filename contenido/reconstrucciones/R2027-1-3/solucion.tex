@@ -1,0 +1,80 @@
+% =====================================================================
+%  Cara B · R23 · MEXT 2027 · Sección 1 · Pregunta 3 (R2027-1-3) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: logaritmos y cifras (ESTANDAR §9).
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+% verif dato: A = 4**(4**4); B = (4**4)**4
+\begin{Estrategia}
+Las dos casillas piden el número de cifras de una potencia, y el único dato es $\log_{10} 2$: se escribe cada número como potencia de $2$, con $4 = 2^2$, y se usa que un entero $N \ge 1$ tiene $\lfloor \log_{10} N \rfloor + 1$ cifras (\VerHerramienta{LOG.DIG}). MEXT evalúa, antes que la cuenta, la lectura de las dos expresiones: una torre de exponentes se evalúa \idea{de arriba abajo}, de modo que el exponente de $4^{4^4}$ es $4^4 = 256$, mientras que en $(4^4)^4$ los paréntesis multiplican los exponentes, $4 \cdot 4 = 16$. Al final se comprueba que el redondeo del dato, multiplicado por el exponente, no cambia ninguna casilla.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{Sean $A = 4^{4^4}$ y $B = (4^4)^4$}{números cuyas cifras piden \cnum{1} y \cnum{2}}
+\F{$4^4 = 256$, luego $A = 4^{(4^4)} = 4^{256}$}{torre: el exponente $4^4$ se calcula primero}
+\F{\Ini{A}{= (2^2)^{256} = 2^{2 \cdot 256} = 2^{512}}}{$4 = 2^2$; se multiplican los exponentes}
+\F{\Ini{B}{= 4^{4 \cdot 4} = 4^{16} = (2^2)^{16} = 2^{32}}}{potencia de una potencia}
+\end{Cuenta}
+La lectura de la torre es la convención usual: $4^{4^4}$ significa $4^{(4^4)}$, porque la otra agrupación, $(4^4)^4$, ya se escribe con paréntesis. El enunciado distingue las dos expresiones precisamente así; si la torre se leyera de abajo arriba, las dos casillas pedirían el mismo número.
+\begin{Cuenta}
+\F{$\log_{10} A = 512\log_{10} 2 \approx 512 \cdot 0.3010 = 154.112$}{logaritmo de una potencia (\VerHerramienta{LOG.PROP})}
+\F{$154 \le 154.112 < 155$: si el redondeo no cambia la parte entera, $A$ tiene $154 + 1 = 155$ cifras}{\VerHerramienta{LOG.DIG}; se certifica abajo}
+\F{$\log_{10} B = 32\log_{10} 2 \approx 32 \cdot 0.3010 = 9.632$}{mismo cálculo con $2^{32}$}
+\F{$9 \le 9.632 < 10$: con la misma condición, $B$ tiene $9 + 1 = 10$ cifras}{}
+\end{Cuenta}
+\Entrada{Certificación del redondeo.}Con un dato de cuatro decimales, el valor verdadero cumple $0.30095 \le \log_{10} 2 < 0.30105$; al multiplicar por el exponente, el error también se multiplica.
+\begin{Cuenta}
+\F{$512 \cdot 0.30095 = 154.0864$ y $512 \cdot 0.30105 = 154.1376$: $154 < \log_{10} A < 155$}{error $\le 512 \cdot 0.00005 = 0.0256$}
+\F{$32 \cdot 0.30095 = 9.6304$ y $32 \cdot 0.30105 = 9.6336$: $9 < \log_{10} B < 10$}{error $\le 32 \cdot 0.00005 = 0.0016$}
+\end{Cuenta}
+Así, $10^{154} < A < 10^{155}$ y $10^9 < B < 10^{10}$: $A$ tiene $155$ cifras y $B$ tiene $10$. Con el valor exacto, $\log_{10} A = 154.127\ldots$, que tiene la misma parte entera que $154.112$: la casilla no depende del redondeo.
+\end{Solucion}
+
+\Respuesta{\Valor{1}{155}\Valor{2}{10}}
+
+\begin{Discusion}
+\Apartado{Generalización}Para un entero $k \ge 2$, la torre $k^{k^k}$ y la potencia $(k^k)^k$ tienen la misma base y los exponentes $k^k$ y $k^2$:
+% verif: limpiar
+\begin{Cuenta}
+\F{\M{k^{k^k} = k^{(k^k)}, \qquad (k^k)^k = k^{k \cdot k} = k^{k^2}}}{torre de arriba abajo; potencia de una potencia}
+\F{Si $k \ge 3$: $k^k = k^2 \cdot k^{k-2} \ge k^2 \cdot k > k^2$}{$k - 2 \ge 1$ y $k > 1$}
+\F{Luego $k^{k^k} > (k^k)^k$ si $k \ge 3$; con $k = 2$, $2^{2^2} = (2^2)^2 = 16$}{con base $k > 1$, mayor exponente da mayor potencia}
+\end{Cuenta}
+Con $k = 4$, los exponentes son $4^4 = 256$ y $4^2 = 16$. En base $2$ son $512$ y $32$, y como $512 = 16 \cdot 32$, se tiene $\log_{10} A = 16\log_{10} B$: el logaritmo de $A$ es dieciséis veces el de $B$, y $A$ tiene $155$ cifras frente a las $10$ de $B$.
+
+\Apartado{La matemática detrás}La regla de las cifras se aplica a $2^n$, con $n$ entero positivo, mediante un dato redondeado, y el redondeo no altera el resultado mientras no cruce un entero:
+% verif: limpiar
+% verif dato: L = log(2, 10)
+\begin{Cuenta}
+\F{$\log_{10} 2^n = nL$, con $L = \log_{10} 2$, y $\lvert nL - 0.3010\,n \rvert < 0.00005\,n$}{$\lvert L - 0.3010 \rvert < 0.00005$}
+\F{Si $0.3010\,n$ dista del entero más próximo más que $0.00005\,n$, entre $0.3010\,n$ y $nL$ no hay ningún entero}{misma parte entera: mismo número de cifras}
+\F{Aquí: $154.112$ dista $0.112$ de $154$, con $0.112 > 0.0256$; $9.632$ dista $0.368$ de $10$, con $0.368 > 0.0016$}{$n = 512$ y $n = 32$}
+\F{Con $n = 196$ no se cumple: $196 \cdot 0.3010 = 58.996$ daría $59$ cifras, pero $\log_{10} 2^{196} = 59.0018\ldots$ y $2^{196}$ tiene $60$. La distancia es $59 - 58.996 = 0.004$}{$0.004 < 196 \cdot 0.00005$}
+\end{Cuenta}
+La misma lectura del logaritmo, con dos datos y además la primera cifra, es la de \VerProblema{B2019-1-6}, que certifica el redondeo de la misma manera.
+
+\Apartado{Método directo y método general}La casilla \cnum{2} admite el cálculo directo; la \cnum{1}, no.
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · solo la casilla \cnum{2}, de exponente pequeño}
+\begin{Cuenta}
+\F{\M{2^{16} = 65536, \qquad 2^{32} = 65536^2 = 4294967296}}{se cuentan $10$ cifras}
+\end{Cuenta}
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · logaritmos, como en la Solución}
+Es el camino práctico para $2^{512}$, un número de $155$ cifras que no se calcula a mano en el tiempo del examen. Sirve con cualquier exponente, a cambio de comprobar que el redondeo del dato, multiplicado por el exponente, no altera la parte entera (apartado 2).
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{La torre se lee de abajo arriba: $4^{4^4} = (4^4)^4 = 4^{16} = 2^{32}$, y con $32 \cdot 0.3010 = 9.632$ las dos casillas valen $10$.}
+\DondeError{Una torre se evalúa de arriba abajo: el exponente de $4$ es $4^4 = 256$, no $4 \cdot 4 = 16$. Multiplicar los exponentes corresponde a la otra expresión, la que lleva paréntesis.}
+\Comprobacion{Si las dos casillas coincidieran, el enunciado no necesitaría paréntesis en la segunda. Además, el exponente de la torre, $4^4 = 256$, es mayor que el de la otra expresión, $4 \cdot 4 = 16$.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $a > 1$ y $b, c > 0$: una torre de exponentes se evalúa de arriba abajo, $a^{b^c} = a^{(b^c)}$, mientras que $(a^b)^c = a^{bc}$; las dos coinciden si y solo si $b^c = bc$.
+\Regla Si $n$ es un entero positivo, $2^n$ tiene $\lfloor n\log_{10} 2 \rfloor + 1$ cifras. Con el dato $0.3010$, el valor $\lfloor 0.3010\,n \rfloor + 1$ es correcto siempre que $0.3010\,n$ diste del entero más próximo más que $0.00005\,n$.
+\end{LoQueTeLlevas}
