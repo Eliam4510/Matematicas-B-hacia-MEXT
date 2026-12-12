@@ -1,0 +1,74 @@
+% =====================================================================
+%  Cara B · R3 · MEXT 2021 · Sección 1 · Pregunta 4 (R2021-1-4) · reconstrucción
+%  Cabecera, reimpresión del enunciado y folios: los pone la clase.
+%  Orden obligatorio: Estrategia · Solución · Respuesta · Discusión ·
+%  Trampa · Lo que te llevas.  Sin figura: es teoría de números (ESTANDAR §9).
+%  «% verif dato: …» declara los datos del enunciado; «% verif: …» los
+%  resultados, que verificar.py confirma con V.confirmar.
+% =====================================================================
+% verif dato: n = 2021
+\begin{Estrategia}
+La casilla \cnum{1} se obtiene encajando $2021$ entre los cuadrados de dos enteros consecutivos. MEXT evalúa si se reconoce que esa casilla \idea{prepara la \cnum{2}}: el cuadrado de la derecha, $45^2 = 2025$, está a $4 = 2^2$ de $2021$, de modo que $2021$ es una diferencia de cuadrados y se factoriza sin probar divisores uno por uno. Falta justificar que $43$ es el menor primo divisor y no solo un divisor: si los dos factores son primos, la unicidad de la factorización en primos (\VerHerramienta{ALG.DIV}) asegura que ningún otro primo divide a $2021$. Que ambos factores son primos se comprueba con los primos $p$ con $p^2 \le 43$ y con $p^2 \le 47$, es decir, con $2$, $3$ y $5$.
+\end{Estrategia}
+
+\begin{Solucion}
+\begin{Cuenta}
+\F{\M{44^2 = 1936 < 2021 < 2025 = 45^2}}{cuadrados de dos enteros consecutivos}
+\F{$44 < \sqrt{2021} < 45$}{la raíz cuadrada es creciente}
+\F{Casilla \cnum{1}: $45$}{entre 44 y 45 no hay enteros, y $\sqrt{2021}$ no es entero}
+\end{Cuenta}
+El cuadrado $45^2 = 2025$ queda a $4$ de $2021$, y eso lo factoriza:
+\begin{Cuenta}
+\F{\Ini{2021}{= 2025 - 4 = 45^2 - 2^2}}{$2025 - 2021 = 4$}
+\F{\Sig{= (45 - 2)(45 + 2) = 43 \cdot 47}}{diferencia de cuadrados: $A^2 - B^2 = (A - B)(A + B)$}
+\F{\Ini{43}{= 2 \cdot 21 + 1 = 3 \cdot 14 + 1 = 5 \cdot 8 + 3}}{restos no nulos}
+\F{\Ini{47}{= 2 \cdot 23 + 1 = 3 \cdot 15 + 2 = 5 \cdot 9 + 2}}{restos no nulos}
+\F{$7^2 = 49 > 47$: basta probar $2$, $3$ y $5$, y $43$ y $47$ son primos}{un compuesto $q$ tiene un divisor primo $p$ con $p^2 \le q$}
+\F{Si un primo $p$ divide a $43 \cdot 47$, divide a $43$ o a $47$; por ser ambos primos, $p = 43$ o $p = 47$}{un primo que divide a un producto divide a un factor}
+\F{Casilla \cnum{2}: $43$}{$43 < 47$, únicos primos divisores de $2021$}
+\end{Cuenta}
+\end{Solucion}
+
+\Respuesta{\Valor{1}{45}\Valor{2}{43}}
+
+\begin{Discusion}
+\Apartado{Generalización}Sea $n \ge 3$ un entero impar y sea $m$ el menor entero mayor que $\sqrt{n}$, es decir, el entero con $(m - 1)^2 \le n < m^2$. Si $m^2 - n = s^2$ es un cuadrado perfecto, entonces $n = (m - s)(m + s)$, como aquí con $m = 45$ y $s = 2$. Si no lo es, se prueba con $m + 1$, $m + 2$, \ldots, hasta que lo sea (método de Fermat), y siempre se llega, porque el $m$ de partida no pasa de $(n + 1)/2$ y $m = (n + 1)/2$ da $s = (n - 1)/2$. Con $n$ par no hace falta nada de esto: el menor primo divisor es $2$. Dos hipótesis cuentan. La primera, que $m^2 - n$ sea un cuadrado con $m$ pequeño, falla en $2019$, el número de \VerProblema{B2019-1-1}; la segunda, que los dos factores sean primos, falla en $2009$:
+% verif: limpiar
+\begin{Cuenta}
+\F{$45^2 - 2019 = 6$ no es un cuadrado, y el primer $m$ que lo logra es $m = 338$, con $338^2 - 2019 = 335^2$}{$2019 = 3 \cdot 673$: la diferencia de cuadrados no ahorra nada}
+\F{\Ini{2009}{= 45^2 - 4^2 = (45 - 4)(45 + 4) = 41 \cdot 49}}{$m = 45$ y $s = 4$}
+\F{$m - s = 41$ es primo, pero $m + s = 49 = 7^2$ no lo es: $2009 = 7^2 \cdot 41$}{hay que seguir factorizando}
+\F{El menor primo que divide a $2009$ es $7$, no $41$}{$7 < 41$}
+\end{Cuenta}
+
+\Apartado{Método directo y método general}
+% verif: limpiar
+\begin{MetodoDirecto}{Método directo}{≈ 1 min · $n$ impar con $m^2 - n$ cuadrado perfecto pequeño}
+Es el camino de la Solución sin las comprobaciones de primalidad, que con números pequeños se hacen de cabeza: $45^2 - 2021 = 4 = 2^2$, $2021 = 43 \cdot 47$ y, como $43$ y $47$ son primos, el menor primo divisor es $43$.
+\end{MetodoDirecto}
+\TituloMetodo{Método general}{≈ 3 min · cualquier entero mayor que 1}
+La casilla \cnum{1} da la cota. Si $2021$ es compuesto, su menor primo divisor $p$ cumple $p^2 \le 2021 < 45^2$, de modo que $p \le 44$ y, como $44$ no es primo, $p \le 43$. Se divide entre los primos hasta $43$, por orden:
+\begin{Cuenta}
+\F{\Ini{2021}{= 2 \cdot 1010 + 1 = 3 \cdot 673 + 2 = 5 \cdot 404 + 1}}{restos no nulos}
+\F{\Sig{= 7 \cdot 288 + 5 = 11 \cdot 183 + 8 = 13 \cdot 155 + 6}}{restos no nulos}
+\F{\Sig{= 17 \cdot 118 + 15 = 19 \cdot 106 + 7 = 23 \cdot 87 + 20}}{restos no nulos}
+\F{\Sig{= 29 \cdot 69 + 20 = 31 \cdot 65 + 6 = 37 \cdot 54 + 23}}{restos no nulos}
+\F{\Sig{= 41 \cdot 49 + 12 = 43 \cdot 47 + 0}}{resto nulo solo en 43: el primer primo que divide a 2021}
+\end{Cuenta}
+Son catorce divisiones, y un error en cualquiera falsea la conclusión, frente a una sola factorización. Sirve para cualquier entero mayor que $1$, también para decidir si es primo, y no exige que esté cerca de un cuadrado.
+
+\Apartado{La matemática detrás}Basta probar los primos con $p^2 \le q$ porque el menor primo divisor $p$ de un compuesto $q$, escrito $q = pe$ con $e$ entero, cumple $p \le e$: como $q$ es compuesto, $q \ne p$, así que $e > 1$ y $e$ tiene algún divisor primo, que divide a $q$ y es, por tanto, mayor o igual que $p$; así, $e \ge p$ y $p^2 \le pe = q$. La condición «compuesto» importa: si $q$ es primo, su único primo divisor es $q$ y $q^2 > q$. Tampoco vale para los demás primos divisores: $47^2 = 2209 > 2021$. Es el mismo criterio que se aplica en \VerProblema{B2019-1-1} para decidir si un número es primo. La diferencia de cuadrados con que se descompone $2021$ es la misma que descompone el trinomio $n^2 - 18n + 77 = (n - 9)^2 - 2^2$ de \VerProblema{B2012-1-5}, con $A = n - 9$ y $B = 2$; allí $n$ designa la incógnita de ese problema, no el entero impar de la Generalización. Por último, «mayor que» es estricto: con $2025 = 45^2$ la raíz es exacta, $\sqrt{2025} = 45$, y el menor entero mayor que ella es $46$, no $45$.
+\end{Discusion}
+
+% verif: limpiar
+\begin{Trampa}
+\Error{Como $\sqrt{2021} \approx 44.96$, se toma la parte entera: casilla \cnum{1} igual a $44$. Para la casilla \cnum{2}, se prueban $2$, $3$, $5$ y $7$, y $2021 = 2 \cdot 1010 + 1 = 3 \cdot 673 + 2 = 5 \cdot 404 + 1 = 7 \cdot 288 + 5$ no deja resto nulo: se concluye que $2021$ es primo y que la casilla \cnum{2} es $2021$.}
+\DondeError{La parte entera, $44$, es el mayor entero menor que $\sqrt{2021}$, no el menor mayor que ella: $44^2 = 1936 < 2021$. Por otra parte, probar hasta $7$ no basta: el criterio exige probar todos los primos $p$ con $p^2 \le 2021$, es decir, hasta $43$, y justo $43$ divide a $2021$.}
+\Comprobacion{Elevar al cuadrado: $44^2 = 1936$ es menor que $2021$, así que $44$ no es mayor que $\sqrt{2021}$. Y multiplicar $43 \cdot 47 = 2021$ muestra de inmediato que $2021$ no es primo.}
+\end{Trampa}
+
+\begin{LoQueTeLlevas}
+\Regla Si $n$ y $k$ son enteros con $k^2 \le n < (k + 1)^2$, el menor entero mayor que $\sqrt{n}$ es $k + 1$, incluso cuando $n = k^2$ es un cuadrado perfecto: «mayor que» es estricto.
+\Regla Un entero $n = m^2 - s^2$ se factoriza como $(m - s)(m + s)$. Si los dos factores son primos, son los únicos primos que dividen a $n$ y el menor es el menor primo divisor; si algún factor es compuesto, hay que seguir factorizando: $2009 = 41 \cdot 49$ tiene como menor primo divisor a $7$, no a $41$.
+\Regla El menor primo divisor $p$ de un entero compuesto $q$ cumple $p^2 \le q$, de modo que basta probar los primos hasta $\sqrt{q}$; para un primo $q$ no vale, porque su único primo divisor es $q$ y $q^2 > q$.
+\end{LoQueTeLlevas}

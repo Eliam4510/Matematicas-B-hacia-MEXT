@@ -1,0 +1,20 @@
+{
+  "resoluciones": [
+    {
+      "resolutor": "resolución independiente 1, sin consultar la clave",
+      "respuestas": [
+        "45",
+        "43"
+      ],
+      "notas": "Como 44^2 = 1936 < 2021 < 2025 = 45^2, se tiene 44 < sqrt(2021) < 45 y el menor entero mayor que sqrt(2021) es 45. Ningún primo hasta 41 divide a 2021, pero 2021 = 43 * 47, de modo que el menor primo que lo divide es 43."
+    },
+    {
+      "resolutor": "resolución independiente 2, sin consultar la clave",
+      "respuestas": [
+        "45",
+        "43"
+      ],
+      "notas": "Como 44^2 = 1936 < 2021 < 2025 = 45^2, el menor entero mayor que sqrt(2021) es 45. Además 2021 = 2025 - 4 = 45^2 - 2^2 = (45 - 2)(45 + 2) = 43 * 47, con 43 y 47 primos. Por la factorización única, los únicos primos que dividen a 2021 son 43 y 47, y el menor es 43."
+    }
+  ]
+}

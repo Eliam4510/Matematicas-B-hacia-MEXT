@@ -1,0 +1,15 @@
+{
+  "id": "R2021-1-4",
+  "tipo": "reconstruccion",
+  "estado": "terminado",
+  "figuras": [],
+  "herramientas_citadas": [
+    "ALG.DIV"
+  ],
+  "problemas_citados": [
+    "B2019-1-1",
+    "B2012-1-5"
+  ],
+  "dificultad_propuesta": null,
+  "notas": "Extensión justificada: la Solución ocupa unas 2.5 páginas, por encima del tope de 2 de un corto de nivel 2 (ESTANDAR §8), porque además de la cuenta justifica que 43 es el menor primo divisor y no solo un divisor, la Discusión da el método de Fermat con un contraejemplo por hipótesis (2019 y 2009) y el método general con sus catorce divisiones. La Estrategia ocupa 8 líneas (dentro de las 3–8 de ESTANDAR §4.4, por encima de las 4–6 orientativas de §8) porque enlaza las dos casillas y fija la unicidad de la factorización. La Trampa ocupa unas 11 líneas, por encima de las 4–7 orientativas, porque recoge dos errores independientes (la parte entera y el criterio de primalidad cortado) con su cuenta. Gemela: 1517 = 39^2 - 2^2 = 37 · 41 conserva la propiedad que usa la solución: número impar a 4 de un cuadrado perfecto, con los dos factores de la diferencia de cuadrados primos."
+}

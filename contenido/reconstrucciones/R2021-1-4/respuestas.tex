@@ -1,0 +1,27 @@
+% =====================================================================
+%  Pistas y respuestas · R3 · MEXT 2021 · Sección 1 · Pregunta 4 (R2021-1-4) · reconstrucción
+%  Van en las Pistas y respuestas de la parte final. Solo la gemela:
+%  pistas graduadas, Respuesta, solución completa en Cuenta y «Si se
+%  obtuvo…». Los \Valor de la Respuesta son los que se pasan a
+%  V.clave_ajena en verificar.py.
+% =====================================================================
+\begin{SolucionPractica}{gemela}
+\Pista{La casilla \cnum{1} sale de encajar $1517$ entre los cuadrados de dos enteros consecutivos. Conviene fijarse en cuánto falta para llegar al cuadrado mayor.}
+\Pista{Esa diferencia es un cuadrado perfecto: escribir $1517$ como diferencia de cuadrados y factorizar.}
+\Pista{Comprobar que los dos factores son primos (basta probar $2$, $3$ y $5$) y usar que, entonces, son los únicos primos que dividen a $1517$.}
+\Respuesta{\Valor{1}{39}\Valor{2}{37}}
+% verif dato: n = 1517
+\begin{Cuenta}
+\F{\M{38^2 = 1444 < 1517 < 1521 = 39^2}}{cuadrados de dos enteros consecutivos}
+\F{$38 < \sqrt{1517} < 39$}{la raíz cuadrada es creciente}
+\F{Casilla \cnum{1}: $39$}{entre 38 y 39 no hay enteros, y $\sqrt{1517}$ no es entero}
+\F{\Ini{1517}{= 1521 - 4 = 39^2 - 2^2}}{$1521 - 1517 = 4$}
+\F{\Sig{= (39 - 2)(39 + 2) = 37 \cdot 41}}{diferencia de cuadrados}
+\F{\Ini{37}{= 2 \cdot 18 + 1 = 3 \cdot 12 + 1 = 5 \cdot 7 + 2}}{restos no nulos}
+\F{\Ini{41}{= 2 \cdot 20 + 1 = 3 \cdot 13 + 2 = 5 \cdot 8 + 1}}{restos no nulos}
+\F{$7^2 = 49 > 41$: basta probar $2$, $3$ y $5$, y $37$ y $41$ son primos}{un compuesto $q$ tiene un divisor primo $p$ con $p^2 \le q$}
+\F{Si un primo $p$ divide a $37 \cdot 41$, divide a $37$ o a $41$, de modo que $p = 37$ o $p = 41$}{un primo que divide a un producto divide a un factor}
+\F{Casilla \cnum{2}: $37$}{$37 < 41$, únicos primos divisores de $1517$}
+\end{Cuenta}
+\SiSeObtuvo{\cnum{1} igual a $38$}{se tomó la parte entera de $\sqrt{1517} \approx 38.95$. Esa parte entera es menor que la raíz, pues $38^2 = 1444 < 1517$; la casilla pide el menor entero mayor que ella.}
+\end{SolucionPractica}
