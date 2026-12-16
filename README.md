@@ -131,6 +131,10 @@ Conviene no hojearlos antes de su día: solo sirven para medirse una vez.
 
 ### Las reconstrucciones
 
+<p align="center">
+  <img src="docs/img/reconstruccion_problema.jpg" alt="Dos páginas enfrentadas de la parte de reconstrucciones: a la izquierda, el final de una solución con su práctica gemela; a la derecha, un problema de 2026 con su nota de reconstrucción" width="92%">
+</p>
+
 El MEXT no ha publicado los cuadernillos de 2021, 2022, 2026 y 2027. De esos exámenes solo hay reconstrucciones: versiones escritas de memoria por aspirantes que los presentaron. La última parte del libro, *Reconstrucciones*, trae 29 problemas de esos cuatro años, cada uno con la etiqueta «Reconstrucción».
 
 - El enunciado en inglés es el de la reconstrucción, no el original. La redacción, el orden, algún dato o las casillas pueden diferir del examen real.
@@ -138,6 +142,12 @@ El MEXT no ha publicado los cuadernillos de 2021, 2022, 2026 y 2027. De esos ex�
 - Tres problemas de esas reconstrucciones no entran, porque no se pueden fijar sin inventar parte del enunciado.
 - No hay clave oficial. Cada respuesta sale de dos resoluciones independientes que coinciden, y sus cuentas se comprobaron con cálculo simbólico.
 - Cada problema trae su solución completa y una práctica gemela, con pistas y respuestas al final de la parte.
+
+Como en los problemas oficiales, la solución va al dorso:
+
+<p align="center">
+  <img src="docs/img/reconstruccion_solucion.jpg" alt="Dos páginas enfrentadas con la solución de ese problema, la figura del cubo y el desarrollo plano de sus caras" width="92%">
+</p>
 
 Conviene trabajarlos después de la semana 8, cuando ya se vieron todas las técnicas, y mejor aún después de la semana 9, como repaso final con los exámenes más recientes. No sustituyen a los simulacros.
 
